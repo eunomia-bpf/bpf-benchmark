@@ -58,6 +58,42 @@ for app in controller['apps']:
             shape = lambda phase: [(w['name'], [(c.get('workload_name'), c.get('config')) for c in w['components']]) for w in row['phases'][phase]['workloads']]
             row['same_workload_config'] = shape('baseline') == shape('post_rejit')
             row['same_workload_config_scope'] = 'Same launch configuration only; actual BPF/native work still requires program/map/work evidence.'
+        if 'native' in row and 'post_rejit' in row['phases']:
+            native_ids = {x['id'] for x in row['native']['program_ids'] if x['role'] == 'native'}
+            programs = row['phases']['post_rejit']['programs']
+            active = [x for x in programs if x['run_cnt_delta'] > 0]
+            row['measured_native_coverage'] = dict(active_programs=len(active), active_native_programs=sum(x['id'] in native_ids for x in active), active_without_native_id=[x for x in active if x['id'] not in native_ids], scope='Recorded app post-phase counters only. Does not cover zero-count programs, feature probes or internal programs omitted from app counters.')
+    if observer:
+        evidence = Path(observer['output']) / 'observer.json'
+        if evidence.exists():
+            observed = json.loads(evidence.read_text())
+            row['snapshots'] = dict(path=str(evidence), sha256=hashlib.sha256(evidence.read_bytes()).hexdigest(), observer_exception=observed.get('exception'), phases={})
+            for phase, value in observed['phases'].items():
+                starts, ends = value.get('start_times', []), value.get('finish_times', [])
+                window = (min(starts), max(ends)) if starts and ends else None
+                snapshots = []
+                for capture in value.get('snapshots', []):
+                    folder = Path(observer['output']) / capture['path']
+                    maps = folder / 'maps/snapshot.json'
+                    record = dict(path=str(folder), started=capture['started_monotonic'], ended=capture.get('ended_monotonic'), exception=capture.get('exception'), command_returncodes=[x['returncode'] for x in capture.get('commands', [])])
+                    if maps.exists():
+                        values = json.loads(maps.read_text())
+                        uptime = float(values['uptime'])
+                        record.update(map_snapshot_sha256=hashlib.sha256(maps.read_bytes()).hexdigest(), map_uptime=uptime, map_inside_phase=window[0] <= uptime <= window[1] if window else None, map_count=len(values['maps']), program_count=len(values['programs']))
+                    snapshots.append(record)
+                row['snapshots']['phases'][phase] = dict(window=window, observations=snapshots)
+    for phase, values in row.get('phases', {}).items():
+        packets = []
+        for workload in values['workloads']:
+            for component in workload['components']:
+                found = re.findall(r'pkts-sofar:\s*(\d+)\s+errors:\s*(\d+)', component.get('stdout', ''))
+                if found:
+                    packets.append(dict(worker=component.get('workload_name'), sent=int(found[-1][0]), errors=int(found[-1][1]), returncode=component.get('returncode')))
+        if packets:
+            values['packet_workers'] = packets
+            names = {'cilium/agent': 'cil_from_contai', 'katran': 'balancer_ingres'}
+            if app in names:
+                values['packet_entry_programs'] = [p for p in values['programs'] if p['name'] == names[app] and p['run_cnt_delta'] > 0]
 report['completed_apps'] = len(finished)
 destination.write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(dict(path=str(destination), completed_apps=len(finished), apps=[dict(app=x['app'], status=x['status'], installs=x.get('native', {}).get('installed_count'), native_failures=x.get('native', {}).get('failed_count'), poison_failures=x.get('native', {}).get('poison_failure_count'), marker_mentions=x.get('native', {}).get('marker_mentions')) for x in report['apps']]), indent=2))
