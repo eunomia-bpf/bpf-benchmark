@@ -1,0 +1,323 @@
+{
+  "utc": "2026-11-28T22:32:58.840051+00:00",
+  "controller_pid": 1746877,
+  "controller_path": "kprog/results/core-header-route-20261128/x86-check-usage-retry-controller.json",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "status_at_collection": "running",
+  "scope": "Only the first three completed retry cases. Remaining cases and whole-check acceptance are pending.",
+  "completed": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_222448_000516",
+      "app_status": "ok",
+      "app_error": "",
+      "native_replacements": 14,
+      "native_load_failures": 0,
+      "active_programs": [
+        {
+          "bytes_jited": 990,
+          "bytes_xlated": 16,
+          "id": 46,
+          "name": "tracepoint__sch",
+          "run_cnt_delta": 45,
+          "run_time_ns_delta": 197015,
+          "type": "tracepoint"
+        },
+        {
+          "bytes_jited": 3665,
+          "bytes_xlated": 16,
+          "id": 48,
+          "name": "native_tracer_e",
+          "run_cnt_delta": 9154180,
+          "run_time_ns_delta": 37253119402,
+          "type": "perf_event"
+        }
+      ],
+      "active_native_ids": [
+        46,
+        48
+      ],
+      "active_without_native_id": [],
+      "workloads": {
+        "baseline": [
+          {
+            "workload_name": "otel_mixed_workload"
+          }
+        ],
+        "post_rejit": [
+          {
+            "workload_name": "otel_mixed_workload"
+          }
+        ]
+      }
+    },
+    {
+      "app": "bcc/set",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_222714_723147",
+      "app_status": "ok",
+      "app_error": "",
+      "native_replacements": 25,
+      "native_load_failures": 0,
+      "active_programs": [
+        {
+          "bytes_jited": 34,
+          "bytes_xlated": 16,
+          "id": 128,
+          "name": "fentry_vfs_read",
+          "run_cnt_delta": 46245,
+          "run_time_ns_delta": 3859307,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 35,
+          "bytes_xlated": 16,
+          "id": 130,
+          "name": "fentry_vfs_writ",
+          "run_cnt_delta": 36877,
+          "run_time_ns_delta": 2642089,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 35,
+          "bytes_xlated": 16,
+          "id": 135,
+          "name": "fentry_vfs_fsyn",
+          "run_cnt_delta": 14,
+          "run_time_ns_delta": 2409,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 35,
+          "bytes_xlated": 16,
+          "id": 137,
+          "name": "fentry_vfs_open",
+          "run_cnt_delta": 1759981,
+          "run_time_ns_delta": 69879420,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 35,
+          "bytes_xlated": 16,
+          "id": 139,
+          "name": "fentry_vfs_crea",
+          "run_cnt_delta": 14,
+          "run_time_ns_delta": 1359,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 74,
+          "bytes_xlated": 16,
+          "id": 140,
+          "name": "sys_enter",
+          "run_cnt_delta": 48443446,
+          "run_time_ns_delta": 5690685610,
+          "type": "tracepoint"
+        },
+        {
+          "bytes_jited": 99,
+          "bytes_xlated": 16,
+          "id": 143,
+          "name": "kprobe__cap_cap",
+          "run_cnt_delta": 1796012,
+          "run_time_ns_delta": 185630716,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 110,
+          "bytes_xlated": 16,
+          "id": 152,
+          "name": "blk_account_io_",
+          "run_cnt_delta": 67,
+          "run_time_ns_delta": 14514,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 82,
+          "bytes_xlated": 16,
+          "id": 155,
+          "name": "sched_wakeup",
+          "run_cnt_delta": 1682537,
+          "run_time_ns_delta": 257090137,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 94,
+          "bytes_xlated": 16,
+          "id": 158,
+          "name": "tracepoint__sys",
+          "run_cnt_delta": 1759804,
+          "run_time_ns_delta": 182417615,
+          "type": "tracepoint"
+        },
+        {
+          "bytes_jited": 272,
+          "bytes_xlated": 16,
+          "id": 160,
+          "name": "sys_exit",
+          "run_cnt_delta": 48443467,
+          "run_time_ns_delta": 3619725064,
+          "type": "tracepoint"
+        },
+        {
+          "bytes_jited": 281,
+          "bytes_xlated": 16,
+          "id": 162,
+          "name": "kprobe__cap_cap",
+          "run_cnt_delta": 1796011,
+          "run_time_ns_delta": 826987867,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 82,
+          "bytes_xlated": 16,
+          "id": 168,
+          "name": "sched_wakeup_ne",
+          "run_cnt_delta": 64,
+          "run_time_ns_delta": 25659,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 337,
+          "bytes_xlated": 16,
+          "id": 174,
+          "name": "block_rq_issue",
+          "run_cnt_delta": 140,
+          "run_time_ns_delta": 151119,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 878,
+          "bytes_xlated": 16,
+          "id": 176,
+          "name": "sched_switch",
+          "run_cnt_delta": 3332673,
+          "run_time_ns_delta": 397119974,
+          "type": "tracing"
+        },
+        {
+          "bytes_jited": 283,
+          "bytes_xlated": 16,
+          "id": 177,
+          "name": "tracepoint__sys",
+          "run_cnt_delta": 1759804,
+          "run_time_ns_delta": 2330534940,
+          "type": "tracepoint"
+        },
+        {
+          "bytes_jited": 365,
+          "bytes_xlated": 16,
+          "id": 181,
+          "name": "block_rq_comple",
+          "run_cnt_delta": 148,
+          "run_time_ns_delta": 1158305,
+          "type": "tracing"
+        }
+      ],
+      "active_native_ids": [
+        128,
+        130,
+        135,
+        137,
+        139,
+        140,
+        143,
+        152,
+        155,
+        158,
+        160,
+        162,
+        168,
+        174,
+        176,
+        177,
+        181
+      ],
+      "active_without_native_id": [],
+      "workloads": {
+        "baseline": [
+          {
+            "workload_name": "stress_ng_bcc_hook_hot",
+            "config": {
+              "stressors": [
+                "syscall",
+                "cap",
+                "set",
+                "sockfd"
+              ],
+              "tool": "stress-ng"
+            },
+            "returncode": 0,
+            "duration_s": 11.074508079000012
+          }
+        ],
+        "post_rejit": [
+          {
+            "workload_name": "stress_ng_bcc_hook_hot",
+            "config": {
+              "stressors": [
+                "syscall",
+                "cap",
+                "set",
+                "sockfd"
+              ],
+              "tool": "stress-ng"
+            },
+            "returncode": 0,
+            "duration_s": 10.144253163999991
+          }
+        ]
+      }
+    },
+    {
+      "app": "cilium/agent",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_222958_136811",
+      "app_status": "ok",
+      "app_error": "",
+      "native_replacements": 99,
+      "native_load_failures": 0,
+      "active_programs": [
+        {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 282,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 4494947,
+          "run_time_ns_delta": 3443413712,
+          "type": "sched_cls"
+        },
+        {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 322,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 4570966,
+          "run_time_ns_delta": 3439794261,
+          "type": "sched_cls"
+        }
+      ],
+      "active_native_ids": [
+        282,
+        322
+      ],
+      "active_without_native_id": [],
+      "workloads": {
+        "baseline": [
+          {
+            "workload_name": "cilium_endpoint_pktgen",
+            "config": {
+              "path": "bidirectional-endpoint-to-endpoint"
+            }
+          }
+        ],
+        "post_rejit": [
+          {
+            "workload_name": "cilium_endpoint_pktgen",
+            "config": {
+              "path": "bidirectional-endpoint-to-endpoint"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
