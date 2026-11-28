@@ -1,0 +1,118 @@
+"""Archive the closed six-app check directly into bounded parts; verify before cleanup."""
+from pathlib import Path
+import datetime, hashlib, json, os, subprocess, sys, tarfile, threading
+
+ROOT = Path('/workspaces/repository')
+OUT = Path(__file__).resolve().parent
+MANIFEST = OUT / 'x86-check-archive.json'
+os.sched_setaffinity(0, {16, 18})
+now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+def verify(record):
+    parts = [OUT / x['name'] for x in record['parts']]
+    for p, x in zip(parts, record['parts']):
+        assert p.stat().st_size == x['bytes'] and sha(p) == x['sha256'], p
+    cat = subprocess.Popen(['cat', *map(str, parts)], stdout=subprocess.PIPE)
+    decoder = subprocess.Popen(['zstd', '-dc'], stdin=cat.stdout, stdout=subprocess.PIPE)
+    cat.stdout.close()
+    rows = {x['name']: x for x in record['members']}
+    seen = set()
+    with tarfile.open(fileobj=decoder.stdout, mode='r|') as archive:
+        for item in archive:
+            row = rows[item.name]
+            assert item.name not in seen
+            original = ROOT / item.name
+            if row['kind'] == 'symlink':
+                assert item.issym() and item.linkname == row['target'] and original.is_symlink() and os.readlink(original) == row['target'], item.name
+            else:
+                assert item.isfile() and item.size == row['bytes'] and not original.is_symlink(), item.name
+                with archive.extractfile(item) as data:
+                    assert hashlib.file_digest(data, 'sha256').hexdigest() == row['sha256'], item.name
+                assert original.stat().st_size == row['bytes'] and sha(original) == row['sha256'], item.name
+            seen.add(item.name)
+    decoder.stdout.close()
+    assert decoder.wait() == 0 and cat.wait() == 0 and seen == set(rows)
+
+if len(sys.argv) > 1:
+    assert len(sys.argv) == 3 and sys.argv[1] == '--cleanup'
+    commit = sys.argv[2]
+    record = json.loads(MANIFEST.read_text())
+    for p in [MANIFEST, *[OUT / x['name'] for x in record['parts']]]:
+        blob = subprocess.run(['git', 'cat-file', 'blob', commit + ':' + str(p.relative_to(ROOT))], cwd=ROOT, stdout=subprocess.PIPE, check=True).stdout
+        assert hashlib.sha256(blob).hexdigest() == sha(p), p
+    verify(record)
+    removed = []
+    for row in record['members']:
+        p = ROOT / row['name']
+        removed.append(dict(path=row['name'], bytes=row['bytes'], kind=row['kind'], allocated_bytes=p.lstat().st_blocks * 512))
+    for row in removed:
+        (ROOT / row['path']).unlink()
+    receipt = dict(utc=now(), archive_commit=commit, every_archive_member_and_original_verified=True, deleted_count=len(removed), logical_bytes=sum(x['bytes'] for x in removed), allocated_file_bytes=sum(x['allocated_bytes'] for x in removed), members=removed)
+    (OUT / 'x86-check-cleanup.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    print(json.dumps({k: v for k, v in receipt.items() if k != 'members'}), flush=True)
+    raise SystemExit
+
+assert not MANIFEST.exists() and not list(OUT.glob('x86-check-records.tar.zst.part-*'))
+controller = json.loads((OUT / 'x86-check-controller.json').read_text())
+assert controller['status'] in ('complete', 'failed'), controller['status']
+pid = controller['pid']
+status = Path('/proc') / str(pid) / 'stat'
+assert not status.exists() or status.read_text().split(') ', 1)[1].startswith('Z '), 'Check writer is still active'
+paths = [OUT / 'x86-check-controller.json', OUT / 'x86-check-job.log', *list((OUT / 'x86-check').rglob('*'))]
+run_names = {case['run'] for case in controller['checks'] if case['run']}
+run_names.update(observer['run'] for observer in controller['observers'])
+for name in run_names:
+    run = Path(name)
+    assert run.is_relative_to(ROOT / 'corpus/results'), run
+    paths.extend(run.rglob('*'))
+paths = sorted(set(p for p in paths if p.is_file() or p.is_symlink()))
+assert all(p.is_relative_to(ROOT) for p in paths)
+record = dict(utc=now(), controller_pid=pid, image=controller['image'], parts=[], members=[])
+for p in paths:
+    if p.is_symlink():
+        target = os.readlink(p)
+        row = dict(name=str(p.relative_to(ROOT)), kind='symlink', target=target, bytes=len(os.fsencode(target)))
+    else:
+        row = dict(name=str(p.relative_to(ROOT)), kind='file', bytes=p.stat().st_size, sha256=sha(p))
+    record['members'].append(row)
+encoder = subprocess.Popen(['zstd', '-q', '-T2', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+errors = []
+def produce():
+    try:
+        with tarfile.open(fileobj=encoder.stdin, mode='w|') as archive:
+            for p in paths:
+                archive.add(p, arcname=str(p.relative_to(ROOT)), recursive=False)
+    except BaseException as error:
+        errors.append(error)
+    finally:
+        encoder.stdin.close()
+writer = threading.Thread(target=produce)
+writer.start()
+index = 0
+while True:
+    first = encoder.stdout.read(1024 * 1024)
+    if not first:
+        break
+    part = OUT / ('x86-check-records.tar.zst.part-%03d' % index)
+    with part.open('xb') as stream:
+        stream.write(first)
+        remaining = 45 * 1024 * 1024 - len(first)
+        while remaining:
+            block = encoder.stdout.read(min(1024 * 1024, remaining))
+            if not block:
+                break
+            stream.write(block)
+            remaining -= len(block)
+    record['parts'].append(dict(name=part.name, bytes=part.stat().st_size, sha256=sha(part)))
+    index += 1
+encoder.stdout.close()
+writer.join()
+assert encoder.wait() == 0 and not errors, errors
+verify(record)
+record.update(every_archive_member_and_original_verified=True, raw_bytes=sum(x['bytes'] for x in record['members']))
+MANIFEST.write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps(dict(parts=len(record['parts']), members=len(record['members']), raw_bytes=record['raw_bytes'], compressed_bytes=sum(x['bytes'] for x in record['parts']))), flush=True)
