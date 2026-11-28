@@ -1,0 +1,37 @@
+{
+  "parent_commit": "972e637ade779ce8963683150c3c61d1a30aa03d",
+  "source_sha256": "f85bc82d4026da9313c696bf894d420d3d7d7eca106f7e2831a061e5e6f745f9",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-initializers/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.9202606678009033,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInitializers"
+    ],
+    "exit": 0,
+    "seconds": 2.2898080348968506,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1590,
+  "scope": "actual linked caller entry through all31 GPR stages and all62 original table pointer assignments on one source execution",
+  "boundary": "actual linked context and kind6 provider contracts explicit; no oldworld execution/trace transport or providerpurity; flags/vectors/header/native-global/wholeP/O1O2O4 open; captured Clight source is not asserted equal to current runtime artifacts"
+}

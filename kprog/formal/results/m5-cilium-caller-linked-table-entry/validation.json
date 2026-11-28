@@ -1,0 +1,123 @@
+{
+  "scope": "actual linked caller entry through all31 GPR stages and all62 original table pointer assignments on one source execution",
+  "parent_commit": "972e637ade779ce8963683150c3c61d1a30aa03d",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedInitializers": "f85bc82d4026da9313c696bf894d420d3d7d7eca106f7e2831a061e5e6f745f9",
+    "Arm64CiliumCallerLinkedTableEntry": "1c4ba62bc2ec139363346346e510cb0439c9069ebc93f3a0e0cde721e3ddd1d9"
+  },
+  "receipts": {
+    "cilium-caller-linked-initializers-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-initializers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9202606678009033,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-initializers-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInitializers"
+      ],
+      "exit": 0,
+      "seconds": 2.2898080348968506,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-table-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-table-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5360829830169678,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-table-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableEntry"
+      ],
+      "exit": 0,
+      "seconds": 1.792245864868164,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.608084201812744,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-table-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.193061351776123,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 323,
+  "full_jobs": 1590,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedInitializers": [
+      "store_row",
+      "initializer_store",
+      "run_rows",
+      "initialize_group",
+      "execute_framed"
+    ],
+    "Arm64CiliumCallerLinkedTableEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original row/name/start/afterTables/source equalities and pure Table/Cells/lastCell allocations/bindings; original pure table separation and GPR/ABI/default observation frames; mature CompCert evaluator, assignment steps and memory lemmas",
+  "execution": "actual linked assignment semantics derive each pointer store from real248byte table permissions; two31row groups compose186 internal transitions; each final slot retains its own actual linked1step execution and exact store; same linked GPR entry composes once",
+  "observations": "all31 GPR words/tags, both31slot pointer tables, actual linked finalslot resources, fullprovider trace, ABI/CB/default reads, temporaries, callerframe, permissions and allocation frontier on same heap at original afterTables",
+  "boundary": "actual linked context and kind6 provider contracts explicit; no oldworld execution/trace transport or providerpurity; flags/vectors/header/native-global/wholeP/O1O2O4 open; captured Clight source is not asserted equal to current runtime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
