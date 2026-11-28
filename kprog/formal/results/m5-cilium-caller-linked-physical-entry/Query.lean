@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeMemory.frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeMemory.frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedPhysicalEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedPhysicalEntry.entry

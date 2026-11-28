@@ -1,0 +1,144 @@
+{
+  "scope": "same actual linked entry/native registers and retained explicit old physical byte-region bindings",
+  "parent_commit": "9f5a313c6c783198fb202430a3eec917ac2d6728",
+  "source_sha256": {
+    "Arm64CiliumCallerNativeMemory": "eb85c8be80768041b069ab0e93de0166d1b1e011362b2b8a2f518f5c2e7ffd98",
+    "Arm64CiliumCallerLinkedPhysicalEntry": "aa1daec9dd632ca45205f1fa67f5ccfdd277fd5a75bbdf5934bf5aa72ac85074"
+  },
+  "receipts": {
+    "cilium-caller-native-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.250040054321289,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-native-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeMemory"
+      ],
+      "exit": 0,
+      "seconds": 2.0502068996429443,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-physical-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-physical-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 11.143043756484985,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-physical-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedPhysicalEntry"
+      ],
+      "exit": 0,
+      "seconds": 6.63244891166687,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.193955898284912,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-physical-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4365010261535645,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 363,
+  "full_jobs": 1633,
+  "root_queries": {
+    "Arm64CiliumCallerNativeMemory": [
+      "frame"
+    ],
+    "Arm64CiliumCallerLinkedPhysicalEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted actual LinkedNativeEntry once and its exactFrameBelow;existing PointerOrigins and full Reference.AArch64 memory view;native-memory interface contains no ISA operations",
+  "execution": "same original actual linked Callstate/wholeprefix witness;no new source/native execution or substitutions",
+  "observations": "allpriorresource/Reads/nativeRegisterrelation/providertraces/temps/frame-access-frontier;each explicitlymappedoldregion retainsread-writepermissions and defined-versus-Undef byteobservations at wrappingnativeaddresses",
+  "boundary": "invocationnativeMemory view and regionmappings explicit;mappingcoverage/aliasadmissibility/private32byte-stackinit/loadedtext-global/control-history/nativewhole-state/wholeP/O1O2O4 remainopen;no runtimefidelityclaim",
+  "prior_failed_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-physical-entry-stage1-source.lean",
+      "source_sha256": "b952a744206db65f8cf30bfe87cb0f590f72e8bfe974ed1fad9049c62e940330",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-physical-entry/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 6.383145809173584,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 229,
+      "full_log_sha256": "52a7875bb66182d91d2ed5a1b720fbcf61d820968c5eeffb63dbf605fd8cb517",
+      "reason": "obtain pattern incorrectly expected new regions/memoryView witnesses in accepted NativeEntry result; rcases descended into existing FrameBelow and reached recursion512; remove only the two extra pattern names; statement/contracts/limits unchanged"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

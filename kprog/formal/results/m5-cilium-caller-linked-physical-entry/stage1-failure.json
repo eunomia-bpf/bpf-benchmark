@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-physical-entry-stage1-source.lean",
+  "source_sha256": "b952a744206db65f8cf30bfe87cb0f590f72e8bfe974ed1fad9049c62e940330",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-physical-entry/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 6.383145809173584,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 229,
+  "full_log_sha256": "52a7875bb66182d91d2ed5a1b720fbcf61d820968c5eeffb63dbf605fd8cb517",
+  "reason": "obtain pattern incorrectly expected new regions/memoryView witnesses in accepted NativeEntry result; rcases descended into existing FrameBelow and reached recursion512; remove only the two extra pattern names; statement/contracts/limits unchanged"
+}

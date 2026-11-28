@@ -1,0 +1,37 @@
+{
+  "parent_commit": "9f5a313c6c783198fb202430a3eec917ac2d6728",
+  "source_sha256": "eb85c8be80768041b069ab0e93de0166d1b1e011362b2b8a2f518f5c2e7ffd98",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-memory/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.250040054321289,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeMemory"
+    ],
+    "exit": 0,
+    "seconds": 2.0502068996429443,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1633,
+  "scope": "same actual linked entry/native registers and retained explicit old physical byte-region bindings",
+  "boundary": "invocationnativeMemory view and regionmappings explicit;mappingcoverage/aliasadmissibility/private32byte-stackinit/loadedtext-global/control-history/nativewhole-state/wholeP/O1O2O4 remainopen;no runtimefidelityclaim"
+}
