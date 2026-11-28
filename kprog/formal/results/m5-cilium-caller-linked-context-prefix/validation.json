@@ -1,0 +1,152 @@
+{
+  "scope": "actual linked795-local entry and original two context-adapter callbacks/stores/source continuation",
+  "parent_commit": "c487e4d90a95c9c1e55c4ad94aad15e10e564bc5",
+  "context_source_sha256": "f4e47e484a48ecbe58a419cc6949bc0578ab8a13e3e1ea9f9ef3fc056043390d",
+  "prefix_source_sha256": "9516342ed81ec55aed6c2e00a0a6b4a431f861894b5969af6fd6116a5386ca5f",
+  "receipts": {
+    "context-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 313.15276551246643,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "context-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContext"
+      ],
+      "exit": 0,
+      "seconds": 302.6763925552368,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "prefix-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.770808458328247,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focus1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextPrefix"
+      ],
+      "exit": 0,
+      "seconds": 2.137620687484741,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.883294105529785,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.372647285461426,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 316,
+  "full_jobs": 1583,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedContext": [
+      "allocated",
+      "entry_valid",
+      "layout",
+      "callee_lookup",
+      "call_ready",
+      "writeback",
+      "execute_pair"
+    ],
+    "Arm64CiliumCallerLinkedContextPrefix": [
+      "execute_from_body",
+      "execute"
+    ]
+  },
+  "execution": "FunctionEntry2 in actual linked environment, actual context symbol/composite lookup, exact0/4argument casts, actual callbacks/returnstates/twoABI Mint64stores and original source continuations; one original caller entry",
+  "resources": "same795allocation/contexttemp/actualABI40B storage; data/data_end readbacks, complete provider traces/supplied heaps, twoactualstore witnesses, caller frame/access/frontier",
+  "boundary": "actual linked Inputs contract states reached-heap adapter availability/effects; no original-to-linked provider/Senv or globalenv equality assumption; downstream CB/default/GPR/flags/vector/header entry and full native/global/wholeP/O1O2O4 remain open",
+  "prior_failed_context_phases": [
+    {
+      "utc": "2026-11-28T19:36:22Z",
+      "phase": "context-stage1",
+      "source_sha256": "a192b3093f8bd92e319ea938c222beb87206be5d97d7bccc1c2cae9496b2dc96",
+      "source_lines": 219,
+      "log_sha256": "a5a22d4e2a9cda1804c05fe0a9b1e2159324d05809aa93aecf6ca12151ab7f6f",
+      "log_bytes": 224,
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-context/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 334.2910969257355,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "error": "maximum recursion at call_ready exact found: findFunctPtr proof used where findFunct(Vptr b 0) expected",
+      "repair": "explicitly unfold only findFunct and pointer-zero equality to obtain callable, preserving actual lookup and default limits"
+    }
+  ],
+  "old_APIs_changed": false,
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

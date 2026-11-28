@@ -1,0 +1,37 @@
+{
+  "parent_commit": "c487e4d90a95c9c1e55c4ad94aad15e10e564bc5",
+  "source_sha256": "f4e47e484a48ecbe58a419cc6949bc0578ab8a13e3e1ea9f9ef3fc056043390d",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-context/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 313.15276551246643,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContext"
+    ],
+    "exit": 0,
+    "seconds": 302.6763925552368,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1583,
+  "scope": "actual linked795-local entry and original two context-adapter callbacks/stores/source continuation",
+  "boundary": "actual linked Inputs contract states reached-heap adapter availability/effects; no original-to-linked provider/Senv or globalenv equality assumption; downstream CB/default/GPR/flags/vector/header entry and full native/global/wholeP/O1O2O4 remain open"
+}

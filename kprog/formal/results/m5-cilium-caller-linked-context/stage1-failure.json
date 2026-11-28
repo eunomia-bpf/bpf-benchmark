@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T19:36:22Z",
+  "phase": "context-stage1",
+  "source_sha256": "a192b3093f8bd92e319ea938c222beb87206be5d97d7bccc1c2cae9496b2dc96",
+  "source_lines": 219,
+  "log_sha256": "a5a22d4e2a9cda1804c05fe0a9b1e2159324d05809aa93aecf6ca12151ab7f6f",
+  "log_bytes": 224,
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-context/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 334.2910969257355,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "error": "maximum recursion at call_ready exact found: findFunctPtr proof used where findFunct(Vptr b 0) expected",
+  "repair": "explicitly unfold only findFunct and pointer-zero equality to obtain callable, preserving actual lookup and default limits"
+}
