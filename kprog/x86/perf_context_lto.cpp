@@ -19,6 +19,7 @@
 #include "llvm/Support/ToolOutputFile.h"
 #include "llvm/Support/TargetSelect.h"
 #include "llvm/Target/TargetMachine.h"
+#include "llvm/Transforms/Utils/GlobalStatus.h"
 #include "../libnativeloader/src/native_loader_lto.hpp"
 #include "bpf_function_bodies.hpp"
 #include "runtime_bpf_callee.hpp"
@@ -444,6 +445,10 @@ int main(int argc, char **argv) {
     // Mutable source globals share the application's BPF data map across
     // entries through their original names and interposable map binding.
     else if (G.hasLocalLinkage() && !G.isConstant()) {
+      // Initializer-only private storage follows normal constant folding.
+      GlobalStatus Status;
+      if (!GlobalStatus::analyzeGlobal(&G, Status) &&
+          Status.StoredType == GlobalStatus::NotStored) continue;
       G.setLinkage(GlobalValue::ExternalLinkage);
       G.setDSOLocal(false);
     }

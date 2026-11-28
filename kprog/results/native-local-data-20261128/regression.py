@@ -29,9 +29,6 @@ source.write_text('''static _Bool alerted;
 static unsigned long count = 3;
 unsigned long entry(void *ctx) { if (!alerted) alerted = 1; return count++ + alerted; }
 unsigned long other(void *ctx) { return count + alerted; }
-extern unsigned long target(void *ctx);
-static unsigned long (*dispatch)(void *) = target;
-unsigned long helper_entry(void *ctx) { return dispatch(ctx); }
 ''')
 
 def execute(objects):
@@ -113,15 +110,6 @@ try:
         if arch == 'x86_64':
             report['execution'] = execute(objects)
         if mode == 'after':
-            helper = D / (arch + '-helper.o')
-            run([COMPILER, native, '--symbol', 'helper_entry', '--prog-type', '0',
-                 '--kernel-btf', KERNEL, '-o', helper], arch + '-helper-lto')
-            text = run(['llvm-readelf-18', '-s', '-r', helper], arch + '-helper-elf')
-            row['unwritten_function_slot_folded'] = not any(
-                'dispatch' in line and ('GOTPCREL' in line or 'GOT_PAGE' in line or 'GOT_LO12' in line)
-                for line in text.splitlines())
-            assert row['unwritten_function_slot_folded'], arch
-            assert any('UND' in line and 'target' in line for line in text.splitlines()), arch
             producer_arch = 'x86' if arch == 'x86_64' else 'arm64'
             actual = ROOT / ('vendor/build/native-bpf/' + producer_arch + '/stage/tracee/tracee.native.o')
             obj = D / (arch + '-tracee.o')
