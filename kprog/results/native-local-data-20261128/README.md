@@ -31,6 +31,13 @@ subsequent correction are retained in `first-after-records.tar.gz`.
 single x86 runtime image, verifies its payload with the existing image recipe,
 then launches the frozen default six-app functional check on host CPUs 8–15.
 Application outcomes and work evidence remain the next acceptance step.
+The completed check supplies Tracee application evidence in `functional-result.md`
+and exposes Tetragon's initializer-only helper slot. LLVM global-use analysis
+now leaves initializer-only private storage to normal constant folding and
+preserves shared bindings for written or escaping storage. Both architecture
+checks pass on the unchanged Tracee and Tetragon source objects; the x86
+shared-storage execution results stay the same. The named `local-data-usage`
+validation run uses those results and preserves the previous run's records.
 These are component regression checks; application acceptance uses the frozen
 functional-check entry. The verbose six-app run passed five apps; Tracee's
 case returned 2 after its guest exited 255. Its raw evidence is collected by
