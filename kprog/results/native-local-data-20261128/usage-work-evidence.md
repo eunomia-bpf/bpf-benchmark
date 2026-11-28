@@ -80,3 +80,12 @@ do not demonstrate exact event parity. Workload output and program counters
 are in `retry-tetragon-work-20261128T2238Z.json`, and the source-defined policy
 reader output is `../core-header-route-20261128/retry-policy-work-20261128T2237Z.json`.
 Tracee and Katran remain pending in this retry.
+
+Tracee's retry then completed at 22:42:08Z with case exit 0 and application
+status `ok`. The same image completes 169 native replacements with zero load
+failures; all 66 programs with measured post-phase activity have native IDs.
+Both seven-stressor workloads return 0 (10.042834039 and 10.032820361 seconds).
+The console records the artifact path and exits without the earlier kernel
+panic. `retry-tracee-work-20261128T2242Z.json` preserves the case result, counters
+and workload output. The original shutdown failure remains preserved; no
+compiler, kernel or image change was needed for this retry. Katran is pending.
