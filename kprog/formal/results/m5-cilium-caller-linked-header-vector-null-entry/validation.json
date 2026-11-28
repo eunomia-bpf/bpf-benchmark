@@ -1,0 +1,192 @@
+{
+  "scope": "actual linked caller entry through all64 original vector-array null pointer stores on one source execution",
+  "parent_commit": "095975580502e29561918096d41be45ded1f715c",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedHeaderVectorNullSource": "ce664af0637b33f45694e1c6f9d3ca739288e7fe71b40c9f2b94739ed6b793e7",
+    "Arm64CiliumCallerLinkedHeaderVectorNullMemory": "1685d236fa5ffa8107c3b8ffe002d3971b120d2fc975e3b01b46ed8f01e09f3f",
+    "Arm64CiliumCallerLinkedHeaderVectorNullSequence": "8d2dfd11e222c0d678cdaf25123ebddc49176b935738ea6bb6bebb27e4aa8070",
+    "Arm64CiliumCallerLinkedHeaderVectorNullEntry": "0a52305237a514461ff8fcd94c49125c7774fe04076d67ab6b9470d556e9d953"
+  },
+  "receipts": {
+    "cilium-caller-linked-header-vector-null-source-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-vector-null-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 102.17535066604614,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-source-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderVectorNullSource"
+      ],
+      "exit": 0,
+      "seconds": 69.89891505241394,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-vector-null-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9783351421356201,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderVectorNullMemory"
+      ],
+      "exit": 0,
+      "seconds": 1.9413697719573975,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-vector-null-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6574199199676514,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderVectorNullSequence"
+      ],
+      "exit": 0,
+      "seconds": 2.0438387393951416,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-vector-null-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.8904242515563965,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-vector-null-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderVectorNullEntry"
+      ],
+      "exit": 0,
+      "seconds": 4.191007852554321,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7316744327545166,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-vector-null-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.364290475845337,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 347,
+  "full_jobs": 1614,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedHeaderVectorNullSource": [
+      "layout",
+      "array_values",
+      "target_locations",
+      "rhs_value"
+    ],
+    "Arm64CiliumCallerLinkedHeaderVectorNullMemory": [
+      "visit"
+    ],
+    "Arm64CiliumCallerLinkedHeaderVectorNullSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedHeaderVectorNullEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "same actual linked header composite lookup, original CompositeDef members and abstract-map array offsets; original source rows/Header/Store/store/range permissions/assignment, pure initialized-prefix/source-chain/observer/frame facts; actual CompCert array/lvalue/null/assignment semantics",
+  "execution": "same linked fixed-header entry composes once with64 permission-derived real null pointer stores/192 internalsteps in actual linked environment; actualarraydecay andpointeraddition resolve eachoriginalslot",
+  "observations": "all64nullslots,twelvefixedheaderpointers,accurateCurrentGPR,helperctx/ABIbase,scalar/stacktag/vector/LR/flag/table/actual-linked-slotresources/ABI-CB/defaults/fulltrace/temporaries/frame/access/frontier on sameheap at original HeaderVectorNullSource.after",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution/outcome/globalenv equality or substituted source; tail16/pointerloop/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

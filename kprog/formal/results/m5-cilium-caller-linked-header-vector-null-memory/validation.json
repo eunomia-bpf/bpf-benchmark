@@ -1,0 +1,37 @@
+{
+  "parent_commit": "095975580502e29561918096d41be45ded1f715c",
+  "source_sha256": "1685d236fa5ffa8107c3b8ffe002d3971b120d2fc975e3b01b46ed8f01e09f3f",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-header-vector-null-memory/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.9783351421356201,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderVectorNullMemory"
+    ],
+    "exit": 0,
+    "seconds": 1.9413697719573975,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1614,
+  "scope": "actual linked caller entry through all64 original vector-array null pointer stores on one source execution",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution/outcome/globalenv equality or substituted source; tail16/pointerloop/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts"
+}
