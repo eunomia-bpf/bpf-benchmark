@@ -1,0 +1,2215 @@
+{
+  "utc": "2026-11-28T21:56:37.801702+00:00",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "source_object": {
+    "path": "/workspaces/repository/vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+    "sha256": "6dc562d4d3e945060eeb4d96164cf29801bafccbaf03b8183eca847f750f902d",
+    "matches_accepted_producer": true
+  },
+  "layout_reader": {
+    "path": "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/collect_closed.py",
+    "sha256": "26d10c35cc2bfa200c7c88ec8f79087c8e178e21fd7e1875041887a2cca35a04"
+  },
+  "layouts": {
+    "PerCPURecord": {
+      "size": 5000,
+      "fields": {
+        "trace": {
+          "offset": 0,
+          "size": 3792,
+          "signed": false
+        },
+        "state": {
+          "offset": 3792,
+          "size": 104,
+          "signed": false
+        },
+        "perlUnwindState": {
+          "offset": 3896,
+          "size": 32,
+          "signed": false
+        },
+        "pythonUnwindState": {
+          "offset": 3928,
+          "size": 8,
+          "signed": false
+        },
+        "phpUnwindState": {
+          "offset": 3936,
+          "size": 8,
+          "signed": false
+        },
+        "rubyUnwindState": {
+          "offset": 3944,
+          "size": 16,
+          "signed": false
+        },
+        "customLabelsState": {
+          "offset": 3960,
+          "size": 8,
+          "signed": false
+        },
+        "unwindersDone": {
+          "offset": 4992,
+          "size": 4,
+          "signed": false
+        },
+        "tailCalls": {
+          "offset": 4996,
+          "size": 1,
+          "signed": false
+        },
+        "ratelimitAction": {
+          "offset": 4997,
+          "size": 1,
+          "signed": false
+        }
+      }
+    },
+    "Trace": {
+      "size": 3792,
+      "fields": {
+        "pid": {
+          "offset": 0,
+          "size": 4,
+          "signed": false
+        },
+        "tid": {
+          "offset": 4,
+          "size": 4,
+          "signed": false
+        },
+        "ktime": {
+          "offset": 8,
+          "size": 8,
+          "signed": false
+        },
+        "comm": {
+          "offset": 16,
+          "size": null,
+          "signed": false
+        },
+        "apm_transaction_id": {
+          "offset": 32,
+          "size": 8,
+          "signed": false
+        },
+        "apm_trace_id": {
+          "offset": 40,
+          "size": 16,
+          "signed": false
+        },
+        "custom_labels": {
+          "offset": 56,
+          "size": 644,
+          "signed": false
+        },
+        "kernel_stack_id": {
+          "offset": 700,
+          "size": 4,
+          "signed": true
+        },
+        "stack_len": {
+          "offset": 704,
+          "size": 4,
+          "signed": false
+        },
+        "origin": {
+          "offset": 708,
+          "size": 4,
+          "signed": false
+        },
+        "context_value": {
+          "offset": 712,
+          "size": 8,
+          "signed": false
+        },
+        "frames": {
+          "offset": 720,
+          "size": null,
+          "signed": false
+        }
+      }
+    },
+    "UnwindState": {
+      "size": 104,
+      "fields": {
+        "pc": {
+          "offset": 0,
+          "size": 8,
+          "signed": false
+        },
+        "sp": {
+          "offset": 8,
+          "size": 8,
+          "signed": false
+        },
+        "fp": {
+          "offset": 16,
+          "size": 8,
+          "signed": false
+        },
+        "rax": {
+          "offset": 24,
+          "size": 8,
+          "signed": false
+        },
+        "r9": {
+          "offset": 32,
+          "size": 8,
+          "signed": false
+        },
+        "r11": {
+          "offset": 40,
+          "size": 8,
+          "signed": false
+        },
+        "r13": {
+          "offset": 48,
+          "size": 8,
+          "signed": false
+        },
+        "r15": {
+          "offset": 56,
+          "size": 8,
+          "signed": false
+        },
+        "text_section_id": {
+          "offset": 64,
+          "size": 8,
+          "signed": false
+        },
+        "text_section_offset": {
+          "offset": 72,
+          "size": 8,
+          "signed": false
+        },
+        "text_section_bias": {
+          "offset": 80,
+          "size": 8,
+          "signed": false
+        },
+        "error_metric": {
+          "offset": 88,
+          "size": 4,
+          "signed": true
+        },
+        "unwind_error": {
+          "offset": 92,
+          "size": 4,
+          "signed": false
+        },
+        "return_address": {
+          "offset": 96,
+          "size": 1,
+          "signed": false
+        }
+      }
+    }
+  },
+  "metric_keys": {
+    "UnwindNativeAttempts": 5,
+    "UnwindNativeFrames": 6
+  },
+  "phases": {
+    "baseline": {
+      "window": [
+        89.181009,
+        101.385898
+      ],
+      "rows": [
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/baseline-work/unwind-maps/snapshot.json",
+          "sha256": "d6c7bbfe3e6d1b6934623fbc5999ae5d96951da284bddfde6f561154719915cb",
+          "uptime": 93.47,
+          "inside_window": true,
+          "metrics": [
+            {
+              "map_id": 57,
+              "values": {
+                "0": 14836685,
+                "1": 0,
+                "2": 0,
+                "3": 3074950,
+                "4": 0,
+                "5": 92929798,
+                "6": 85705598,
+                "7": 6801915,
+                "8": 1,
+                "9": 5,
+                "10": 0,
+                "11": 0,
+                "12": 45324,
+                "13": 295661,
+                "14": 126763,
+                "15": 1374597,
+                "16": 0,
+                "17": 1374603,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 1700489,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 1430115,
+                "35": 2690992,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 20529,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 1514902,
+                "54": 910699,
+                "55": 2022993,
+                "56": 9603230,
+                "57": 0,
+                "58": 2977,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 103,
+                "64": 13,
+                "65": 32,
+                "66": 58,
+                "67": 0,
+                "68": 1340,
+                "69": 16,
+                "70": 0,
+                "71": 1701003,
+                "72": 0,
+                "73": 0,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 265980,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 49,
+              "pid": 1943,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 1,
+              "map_id": 49,
+              "pid": 1938,
+              "stack_len": 8,
+              "unwind_error": 0,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 2,
+              "map_id": 49,
+              "pid": 1919,
+              "stack_len": 7,
+              "unwind_error": 0,
+              "tail_calls": 5
+            },
+            {
+              "cpu": 3,
+              "map_id": 49,
+              "pid": 1846,
+              "stack_len": 9,
+              "unwind_error": 4007,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 4,
+              "map_id": 49,
+              "pid": 1920,
+              "stack_len": 12,
+              "unwind_error": 0,
+              "tail_calls": 4
+            },
+            {
+              "cpu": 5,
+              "map_id": 49,
+              "pid": 1916,
+              "stack_len": 36,
+              "unwind_error": 0,
+              "tail_calls": 10
+            },
+            {
+              "cpu": 6,
+              "map_id": 49,
+              "pid": 1912,
+              "stack_len": 1,
+              "unwind_error": 0,
+              "tail_calls": 2
+            },
+            {
+              "cpu": 7,
+              "map_id": 49,
+              "pid": 1913,
+              "stack_len": 7,
+              "unwind_error": 0,
+              "tail_calls": 4
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 11,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 6,
+                  "program": {
+                    "id": 6,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 3650,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 1,
+                  "id": 7,
+                  "program": {
+                    "id": 7,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 21868,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 2,
+                  "id": 8,
+                  "program": {
+                    "id": 8,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 18424,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 3,
+                  "id": 9,
+                  "program": {
+                    "id": 9,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 18264,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 4,
+                  "id": 11,
+                  "program": {
+                    "id": 11,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 19605,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 5,
+                  "id": 10,
+                  "program": {
+                    "id": 10,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 14983,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 6,
+                  "id": 12,
+                  "program": {
+                    "id": 12,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 17840,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 7,
+                  "id": 13,
+                  "program": {
+                    "id": 13,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 20215,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 8,
+                  "id": 14,
+                  "program": {
+                    "id": 14,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 22797,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 9,
+                  "id": 15,
+                  "program": {
+                    "id": 15,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1572,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/baseline-start/unwind-maps/snapshot.json",
+          "sha256": "d9129d22158ba4ccb48a1a789ad53716e46c51666ce98fa1e25c80fb0e26c258",
+          "uptime": 97.43,
+          "inside_window": true,
+          "metrics": [
+            {
+              "map_id": 57,
+              "values": {
+                "0": 20009128,
+                "1": 0,
+                "2": 0,
+                "3": 4422322,
+                "4": 0,
+                "5": 126600264,
+                "6": 116619333,
+                "7": 9458084,
+                "8": 1,
+                "9": 5,
+                "10": 0,
+                "11": 0,
+                "12": 46049,
+                "13": 361813,
+                "14": 161108,
+                "15": 1833578,
+                "16": 0,
+                "17": 1833618,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 2589378,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 1979268,
+                "35": 3725148,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 21269,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 2025787,
+                "54": 1101683,
+                "55": 2668157,
+                "56": 12558273,
+                "57": 0,
+                "58": 3530,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 105,
+                "64": 15,
+                "65": 39,
+                "66": 69,
+                "67": 0,
+                "68": 2320,
+                "69": 917,
+                "70": 0,
+                "71": 2590590,
+                "72": 0,
+                "73": 0,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 307621,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 49,
+              "pid": 1916,
+              "stack_len": 14,
+              "unwind_error": 0,
+              "tail_calls": 4
+            },
+            {
+              "cpu": 1,
+              "map_id": 49,
+              "pid": 1945,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 2,
+              "map_id": 49,
+              "pid": 1919,
+              "stack_len": 7,
+              "unwind_error": 0,
+              "tail_calls": 5
+            },
+            {
+              "cpu": 3,
+              "map_id": 49,
+              "pid": 1917,
+              "stack_len": 35,
+              "unwind_error": 0,
+              "tail_calls": 10
+            },
+            {
+              "cpu": 4,
+              "map_id": 49,
+              "pid": 1912,
+              "stack_len": 10,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 5,
+              "map_id": 49,
+              "pid": 1918,
+              "stack_len": 1,
+              "unwind_error": 0,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 6,
+              "map_id": 49,
+              "pid": 1913,
+              "stack_len": 4,
+              "unwind_error": 2004,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 7,
+              "map_id": 49,
+              "pid": 1938,
+              "stack_len": 8,
+              "unwind_error": 0,
+              "tail_calls": 3
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 11,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 6,
+                  "program": {
+                    "id": 6,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 3650,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 1,
+                  "id": 7,
+                  "program": {
+                    "id": 7,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 21868,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 2,
+                  "id": 8,
+                  "program": {
+                    "id": 8,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 18424,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 3,
+                  "id": 9,
+                  "program": {
+                    "id": 9,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 18264,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 4,
+                  "id": 11,
+                  "program": {
+                    "id": 11,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 19605,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 5,
+                  "id": 10,
+                  "program": {
+                    "id": 10,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 14983,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 6,
+                  "id": 12,
+                  "program": {
+                    "id": 12,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 17840,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 7,
+                  "id": 13,
+                  "program": {
+                    "id": 13,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 20215,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 8,
+                  "id": 14,
+                  "program": {
+                    "id": 14,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 22797,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 9,
+                  "id": 15,
+                  "program": {
+                    "id": 15,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1572,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/baseline-late/unwind-maps/snapshot.json",
+          "sha256": "0efd0ffc85716c7110c99bbc4834ff95aeed93538ed819023958e1dad553934c",
+          "uptime": 101.41,
+          "inside_window": false,
+          "metrics": [
+            {
+              "map_id": 57,
+              "values": {
+                "0": 25778843,
+                "1": 2,
+                "2": 0,
+                "3": 5267728,
+                "4": 0,
+                "5": 152063293,
+                "6": 140288285,
+                "7": 11143316,
+                "8": 2873,
+                "9": 5,
+                "10": 0,
+                "11": 1,
+                "12": 53525,
+                "13": 428108,
+                "14": 200706,
+                "15": 2041859,
+                "16": 0,
+                "17": 2041859,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 3225869,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 2176264,
+                "35": 4096092,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 22542,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 2460552,
+                "54": 1263226,
+                "55": 3670707,
+                "56": 17290618,
+                "57": 0,
+                "58": 4239,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 110,
+                "64": 26,
+                "65": 54,
+                "66": 99,
+                "67": 0,
+                "68": 3623,
+                "69": 2981,
+                "70": 0,
+                "71": 3225869,
+                "72": 0,
+                "73": 0,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 358911,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 49,
+              "pid": 1826,
+              "stack_len": 16,
+              "unwind_error": 0,
+              "tail_calls": 8
+            },
+            {
+              "cpu": 1,
+              "map_id": 49,
+              "pid": 1846,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 2,
+              "map_id": 49,
+              "pid": 1826,
+              "stack_len": 18,
+              "unwind_error": 0,
+              "tail_calls": 9
+            },
+            {
+              "cpu": 3,
+              "map_id": 49,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 4,
+              "map_id": 49,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 5,
+              "map_id": 49,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 6,
+              "map_id": 49,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 7,
+              "map_id": 49,
+              "pid": 1846,
+              "stack_len": 3,
+              "unwind_error": 4005,
+              "tail_calls": 2
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 11,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 6,
+                  "program": {
+                    "id": 6,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 3650,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 1,
+                  "id": 7,
+                  "program": {
+                    "id": 7,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 21868,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 2,
+                  "id": 8,
+                  "program": {
+                    "id": 8,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 18424,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 3,
+                  "id": 9,
+                  "program": {
+                    "id": 9,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 18264,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 4,
+                  "id": 11,
+                  "program": {
+                    "id": 11,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 19605,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 5,
+                  "id": 10,
+                  "program": {
+                    "id": 10,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 14983,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 6,
+                  "id": 12,
+                  "program": {
+                    "id": 12,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 17840,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 7,
+                  "id": 13,
+                  "program": {
+                    "id": 13,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 20215,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 8,
+                  "id": 14,
+                  "program": {
+                    "id": 14,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 22797,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                },
+                {
+                  "slot": 9,
+                  "id": 15,
+                  "program": {
+                    "id": 15,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1572,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metric_growth": {
+        "UnwindNativeAttempts": [
+          {
+            "map_id": 57,
+            "observations": [
+              {
+                "uptime": 93.47,
+                "value": 92929798
+              },
+              {
+                "uptime": 97.43,
+                "value": 126600264
+              }
+            ],
+            "growth": 33670466
+          }
+        ],
+        "UnwindNativeFrames": [
+          {
+            "map_id": 57,
+            "observations": [
+              {
+                "uptime": 93.47,
+                "value": 85705598
+              },
+              {
+                "uptime": 97.43,
+                "value": 116619333
+              }
+            ],
+            "growth": 30913735
+          }
+        ]
+      },
+      "max_stack_len": 36,
+      "max_tail_calls": 10
+    },
+    "post_rejit": {
+      "window": [
+        122.796262,
+        136.715826
+      ],
+      "rows": [
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/post_rejit-work/unwind-maps/snapshot.json",
+          "sha256": "af6411d8fb3b76989efc09898f8d1effac24f4e67b263010471322f7684fc869",
+          "uptime": 127.0,
+          "inside_window": true,
+          "metrics": [
+            {
+              "map_id": 272,
+              "values": {
+                "0": 19807000,
+                "1": 0,
+                "2": 0,
+                "3": 4209828,
+                "4": 0,
+                "5": 120419039,
+                "6": 110672919,
+                "7": 9248731,
+                "8": 0,
+                "9": 0,
+                "10": 0,
+                "11": 0,
+                "12": 33681,
+                "13": 343303,
+                "14": 154316,
+                "15": 1849953,
+                "16": 0,
+                "17": 1849968,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 2359993,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 1567106,
+                "35": 2949161,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 28215,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 2013157,
+                "54": 1054413,
+                "55": 2731648,
+                "56": 13036336,
+                "57": 0,
+                "58": 2934,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 63,
+                "64": 13,
+                "65": 27,
+                "66": 49,
+                "67": 0,
+                "68": 3850,
+                "69": 9,
+                "70": 0,
+                "71": 2360437,
+                "72": 0,
+                "73": 1,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 261821,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 222,
+              "pid": 2108,
+              "stack_len": 9,
+              "unwind_error": 0,
+              "tail_calls": 5
+            },
+            {
+              "cpu": 1,
+              "map_id": 222,
+              "pid": 2107,
+              "stack_len": 12,
+              "unwind_error": 0,
+              "tail_calls": 6
+            },
+            {
+              "cpu": 2,
+              "map_id": 222,
+              "pid": 2137,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 3,
+              "map_id": 222,
+              "pid": 2110,
+              "stack_len": 34,
+              "unwind_error": 0,
+              "tail_calls": 9
+            },
+            {
+              "cpu": 4,
+              "map_id": 222,
+              "pid": 2114,
+              "stack_len": 15,
+              "unwind_error": 0,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 5,
+              "map_id": 222,
+              "pid": 2112,
+              "stack_len": 6,
+              "unwind_error": 0,
+              "tail_calls": 5
+            },
+            {
+              "cpu": 6,
+              "map_id": 222,
+              "pid": 1978,
+              "stack_len": 6,
+              "unwind_error": 4005,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 7,
+              "map_id": 222,
+              "pid": 2109,
+              "stack_len": 9,
+              "unwind_error": 0,
+              "tail_calls": 5
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 223,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 26,
+                  "program": {
+                    "id": 26,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 2165,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 1,
+                  "id": 28,
+                  "program": {
+                    "id": 28,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 16045,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 2,
+                  "id": 30,
+                  "program": {
+                    "id": 30,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 23968,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 3,
+                  "id": 32,
+                  "program": {
+                    "id": 32,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 12532,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 4,
+                  "id": 36,
+                  "program": {
+                    "id": 36,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 9474,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 5,
+                  "id": 34,
+                  "program": {
+                    "id": 34,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 11927,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 6,
+                  "id": 38,
+                  "program": {
+                    "id": 38,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 16270,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 7,
+                  "id": 40,
+                  "program": {
+                    "id": 40,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 15940,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 8,
+                  "id": 42,
+                  "program": {
+                    "id": 42,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 20889,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 9,
+                  "id": 44,
+                  "program": {
+                    "id": 44,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1014,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/post_rejit-start/unwind-maps/snapshot.json",
+          "sha256": "f2222f460fe603bdc980b9f89aabccb60f696035d3f2870c01af71efdfab3b49",
+          "uptime": 131.34,
+          "inside_window": true,
+          "metrics": [
+            {
+              "map_id": 272,
+              "values": {
+                "0": 25367383,
+                "1": 0,
+                "2": 0,
+                "3": 5775519,
+                "4": 0,
+                "5": 156119574,
+                "6": 143358443,
+                "7": 12080196,
+                "8": 0,
+                "9": 0,
+                "10": 0,
+                "11": 0,
+                "12": 37018,
+                "13": 474118,
+                "14": 206843,
+                "15": 2473112,
+                "16": 0,
+                "17": 2473118,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 3302484,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 2188221,
+                "35": 4118544,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 28983,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 2432318,
+                "54": 1214068,
+                "55": 3420489,
+                "56": 16188498,
+                "57": 0,
+                "58": 3521,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 65,
+                "64": 15,
+                "65": 36,
+                "66": 62,
+                "67": 0,
+                "68": 7605,
+                "69": 9,
+                "70": 0,
+                "71": 3302830,
+                "72": 0,
+                "73": 1,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 305086,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 222,
+              "pid": 2109,
+              "stack_len": 11,
+              "unwind_error": 0,
+              "tail_calls": 5
+            },
+            {
+              "cpu": 1,
+              "map_id": 222,
+              "pid": 2106,
+              "stack_len": 10,
+              "unwind_error": 0,
+              "tail_calls": 6
+            },
+            {
+              "cpu": 2,
+              "map_id": 222,
+              "pid": 2133,
+              "stack_len": 8,
+              "unwind_error": 0,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 3,
+              "map_id": 222,
+              "pid": 1978,
+              "stack_len": 5,
+              "unwind_error": 4005,
+              "tail_calls": 2
+            },
+            {
+              "cpu": 4,
+              "map_id": 222,
+              "pid": 2114,
+              "stack_len": 14,
+              "unwind_error": 0,
+              "tail_calls": 6
+            },
+            {
+              "cpu": 5,
+              "map_id": 222,
+              "pid": 2139,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 6,
+              "map_id": 222,
+              "pid": 2107,
+              "stack_len": 12,
+              "unwind_error": 0,
+              "tail_calls": 6
+            },
+            {
+              "cpu": 7,
+              "map_id": 222,
+              "pid": 2112,
+              "stack_len": 7,
+              "unwind_error": 0,
+              "tail_calls": 4
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 223,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 26,
+                  "program": {
+                    "id": 26,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 2165,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 1,
+                  "id": 28,
+                  "program": {
+                    "id": 28,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 16045,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 2,
+                  "id": 30,
+                  "program": {
+                    "id": 30,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 23968,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 3,
+                  "id": 32,
+                  "program": {
+                    "id": 32,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 12532,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 4,
+                  "id": 36,
+                  "program": {
+                    "id": 36,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 9474,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 5,
+                  "id": 34,
+                  "program": {
+                    "id": 34,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 11927,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 6,
+                  "id": 38,
+                  "program": {
+                    "id": 38,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 16270,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 7,
+                  "id": 40,
+                  "program": {
+                    "id": 40,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 15940,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 8,
+                  "id": 42,
+                  "program": {
+                    "id": 42,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 20889,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 9,
+                  "id": 44,
+                  "program": {
+                    "id": 44,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1014,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "snapshot": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-local-data-usage/observations/x86_kvm_corpus_20261128_215114_813047/post_rejit-late/unwind-maps/snapshot.json",
+          "sha256": "3ab75aab75dba4ca083cf9cd4fb20bf70e55b0671b0a07f418a7570603077f4e",
+          "uptime": 137.2,
+          "inside_window": false,
+          "metrics": [
+            {
+              "map_id": 272,
+              "values": {
+                "0": 32018396,
+                "1": 9,
+                "2": 0,
+                "3": 6303744,
+                "4": 0,
+                "5": 181042779,
+                "6": 166512568,
+                "7": 13657051,
+                "8": 2409,
+                "9": 0,
+                "10": 0,
+                "11": 0,
+                "12": 39078,
+                "13": 605119,
+                "14": 265632,
+                "15": 2690063,
+                "16": 0,
+                "17": 2690063,
+                "18": 0,
+                "19": 0,
+                "20": 0,
+                "21": 3613681,
+                "22": 0,
+                "23": 0,
+                "24": 0,
+                "25": 0,
+                "26": 0,
+                "27": 0,
+                "28": 0,
+                "29": 0,
+                "30": 0,
+                "31": 0,
+                "32": 0,
+                "33": 0,
+                "34": 2371970,
+                "35": 4464832,
+                "36": 0,
+                "37": 0,
+                "38": 0,
+                "39": 0,
+                "40": 30036,
+                "41": 0,
+                "42": 0,
+                "43": 0,
+                "44": 0,
+                "45": 0,
+                "46": 0,
+                "47": 0,
+                "48": 0,
+                "49": 0,
+                "50": 0,
+                "51": 0,
+                "52": 0,
+                "53": 2809407,
+                "54": 1357727,
+                "55": 4728267,
+                "56": 22312717,
+                "57": 0,
+                "58": 4478,
+                "59": 0,
+                "60": 0,
+                "61": 0,
+                "62": 0,
+                "63": 68,
+                "64": 24,
+                "65": 43,
+                "66": 80,
+                "67": 0,
+                "68": 7767,
+                "69": 9,
+                "70": 0,
+                "71": 3613681,
+                "72": 0,
+                "73": 1,
+                "74": 0,
+                "75": 0,
+                "76": 0,
+                "77": 0,
+                "78": 0,
+                "79": 0,
+                "80": 0,
+                "81": 0,
+                "82": 373587,
+                "83": 0,
+                "84": 0,
+                "85": 0,
+                "86": 0,
+                "87": 0,
+                "88": 0,
+                "89": 0,
+                "90": 0,
+                "91": 0,
+                "92": 0,
+                "93": 0,
+                "94": 0,
+                "95": 0,
+                "96": 0,
+                "97": 0,
+                "98": 0
+              }
+            }
+          ],
+          "records": [
+            {
+              "cpu": 0,
+              "map_id": 222,
+              "pid": 1429,
+              "stack_len": 8,
+              "unwind_error": 4007,
+              "tail_calls": 3
+            },
+            {
+              "cpu": 1,
+              "map_id": 222,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 2,
+              "map_id": 222,
+              "pid": 1782,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 3,
+              "map_id": 222,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 4,
+              "map_id": 222,
+              "pid": 1870,
+              "stack_len": 1,
+              "unwind_error": 4009,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 5,
+              "map_id": 222,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 6,
+              "map_id": 222,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            },
+            {
+              "cpu": 7,
+              "map_id": 222,
+              "pid": 0,
+              "stack_len": 0,
+              "unwind_error": 0,
+              "tail_calls": 1
+            }
+          ],
+          "program_arrays": [
+            {
+              "map_id": 223,
+              "targets": [
+                {
+                  "slot": 0,
+                  "id": 26,
+                  "program": {
+                    "id": 26,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "bytes_jited": 2165,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 1,
+                  "id": 28,
+                  "program": {
+                    "id": 28,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "bytes_jited": 16045,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 2,
+                  "id": 30,
+                  "program": {
+                    "id": 30,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "bytes_jited": 23968,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 3,
+                  "id": 32,
+                  "program": {
+                    "id": 32,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "bytes_jited": 12532,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 4,
+                  "id": 36,
+                  "program": {
+                    "id": 36,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "bytes_jited": 9474,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 5,
+                  "id": 34,
+                  "program": {
+                    "id": 34,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "bytes_jited": 11927,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 6,
+                  "id": 38,
+                  "program": {
+                    "id": 38,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "bytes_jited": 16270,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 7,
+                  "id": 40,
+                  "program": {
+                    "id": 40,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "bytes_jited": 15940,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 8,
+                  "id": 42,
+                  "program": {
+                    "id": 42,
+                    "type": 7,
+                    "name": "perf_unwind_dot",
+                    "bytes_jited": 20889,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                },
+                {
+                  "slot": 9,
+                  "id": 44,
+                  "program": {
+                    "id": 44,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "bytes_jited": 1014,
+                    "run_time_ns": 0,
+                    "run_count": 0
+                  },
+                  "recorded_native_id": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metric_growth": {
+        "UnwindNativeAttempts": [
+          {
+            "map_id": 272,
+            "observations": [
+              {
+                "uptime": 127.0,
+                "value": 120419039
+              },
+              {
+                "uptime": 131.34,
+                "value": 156119574
+              }
+            ],
+            "growth": 35700535
+          }
+        ],
+        "UnwindNativeFrames": [
+          {
+            "map_id": 272,
+            "observations": [
+              {
+                "uptime": 127.0,
+                "value": 110672919
+              },
+              {
+                "uptime": 131.34,
+                "value": 143358443
+              }
+            ],
+            "growth": 32685524
+          }
+        ]
+      },
+      "max_stack_len": 34,
+      "max_tail_calls": 9
+    }
+  },
+  "native_id_source": {
+    "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_215114_813047/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+    "sha256": "39f1fad679060e48811c2b93bb90028d1aec5d668a5bc95d1733b89bf2978536",
+    "ids": [
+      22,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50
+    ]
+  },
+  "scope": "Observed useful unwinding in actual work windows. Excludes outside-window snapshots from growth. C enum keys5/6; sparse non-atomic metrics/records and targets do not establish exact dynamic parity, all interpreter paths, emitted-event delivery or performance."
+}
