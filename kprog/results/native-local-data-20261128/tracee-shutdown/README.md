@@ -29,6 +29,13 @@ observed corpus runs, console observations, and parent image/check receipts.
 `tar -df -` compared every archived member to its original and exited 0.
 Original raw files were retained.
 
+At 22:31:31Z the published archive parts and member list were compared byte
+for byte against commit `e278bc76e`, then the archive was compared against every
+original again with `tar -df -` (exit 0). The 6,449 exact duplicate files were
+then retired: 803,359,165 logical bytes and 823,054,336 allocated bytes.
+`duplicate-retirement.json` records the operation. The archive retains all
+original paths and contents; the running retry's output was untouched.
+
 The existing committed `check_x86.py` recipe started a new detached frozen
 six-app check at 22:23:30Z, PID 1746877, on the same image and host CPUs 8–15.
 Its controller is `core-header-route-20261128/x86-check-usage-retry-controller.json`;
