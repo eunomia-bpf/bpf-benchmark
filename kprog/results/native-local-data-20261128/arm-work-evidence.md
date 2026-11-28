@@ -18,3 +18,12 @@ case console. Every archived member was compared directly to its original.
 BCC and the remaining four applications are still in the same default check.
 
 BCC completed at 2026-11-28T23:16:38Z: case exit 0, application status `ok`, 23 native replacements and 0 load failures. All 13 programs with measured post-phase activity have native IDs. Worker configurations match between phases; recorded worker durations are [10.71327248] and [12.73157702399999] seconds. Full counters and outputs are in `arm-bcc-result.json`, with the original case in `arm-bcc-raw.tar.gz`. Cilium and the remaining three applications are pending.
+
+Cilium completed at 23:27:50Z with wrapper exit 0 but application status
+`error`: endpoint creation returned HTTP 500 after its initialization deadline.
+The baseline result is retained; no native workload phase was recorded.
+Thirty-three native replacements completed without a logged load failure.
+The activated binary's endpoint-wait timeout is 330 seconds; regeneration
+completed after that deadline. `arm-cilium-failure/` retains the actual error,
+load timeline, binary disassembly and complete raw case. This is a failed
+functional case; Tetragon, Tracee and Katran continue in the same check.

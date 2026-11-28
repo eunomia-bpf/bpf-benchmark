@@ -1,0 +1,1486 @@
+{
+  "utc": "2026-11-28T23:37:18.355806+00:00",
+  "image": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "controller_pid": 1810514,
+  "case": {
+    "ended_utc": "2026-11-28T23:27:50Z",
+    "app": "cilium/agent",
+    "returncode": 0,
+    "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000013_937389",
+    "app_status": "error",
+    "app_error": "Cilium API PUT /v1/endpoint/0 returned HTTP 500: \"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"; cilium-agent output tail:\ntime=1970-01-01T00:03:35.69890944Z level=info msg=\"Datapath signal listener running\" module=agent.controlplane.signal\ntime=1970-01-01T00:03:35.705908448Z level=info msg=\"BPF host routing requires kube-proxy-replacement. Falling back to legacy host routing (enable-host-legacy-routing=true).\" module=agent.controlplane.kube-proxy-replacement-init\ntime=1970-01-01T00:03:35.706314352Z level=info msg=\"kube-proxy replacement starting with the following config\" module=agent.controlplane.kube-proxy-replacement-init kprConfiguration=\"{KubeProxyReplacement:false EnableSocketLB:false}\"\ntime=1970-01-01T00:03:35.70586976Z level=info msg=\"Starting connection tracking garbage collector\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:35.757851184Z level=info msg=\"Restored node IDs from the BPF map\" module=agent.datapath count=0\ntime=1970-01-01T00:03:35.759352864Z level=info msg=\"Removing stale endpoint interfaces\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.763291424Z level=info msg=\"Reading old endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.769785168Z level=info msg=\"No old endpoints found.\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.7721684Z level=info msg=\"Initializing daemon\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.77271176Z level=info msg=\"Direct routing device detected\" module=agent.controlplane.daemon direct-routing-device=bpfbench0\ntime=1970-01-01T00:03:35.783793984Z level=info msg=\"Initializing node addressing\" module=agent.controlplane.ipam\ntime=1970-01-01T00:03:35.792130176Z level=info msg=\"Initializing IPAM\" module=agent.controlplane.ipam mode=cluster-pool v4Prefix=10.244.0.0/24 v6Prefix=<nil>\ntime=1970-01-01T00:03:35.794316592Z level=info msg=\"Restoring endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.796162048Z level=info msg=\"Endpoints restored\" module=agent.controlplane.endpoint-restore restored=0 failed=0\ntime=1970-01-01T00:03:35.82055584Z level=info msg=\"More than one stale router IP was found on the cilium_host device after restoration, cleaning up old router IPs.\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:35.827996816Z level=info msg=\"Adding local node to cluster\" module=agent.controlplane.nodediscovery node=(none)\ntime=1970-01-01T00:03:35.831502Z level=info msg=\"Node updated\" module=agent.controlplane.node-manager clusterName=default nodeName=(none) spi=0\ntime=1970-01-01T00:03:35.83583032Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1\ntime=1970-01-01T00:03:35.838691152Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:35.840632464Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=fe80::3887:70ff:fe76:695a device=cilium_host\ntime=1970-01-01T00:03:35.84491464Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 count=0 revision=3\ntime=1970-01-01T00:03:35.845332848Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 revision=4\ntime=1970-01-01T00:03:35.870102368Z level=info msg=\"Initializing identity allocator\" module=agent.controlplane.identity.identity\ntime=1970-01-01T00:03:35.87610584Z level=info msg=\"Allocating identities between range\" module=agent.controlplane.identity.identity min=256 max=65535 clusterID=0\ntime=1970-01-01T00:03:35.891332784Z level=info msg=\"Validating configured node address ranges\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892248768Z level=info msg=\"Daemon initialization completed\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892860272Z level=info msg=\"Start hook executed\" function=\"cmd.daemonLegacyInitialization.func1 (cmd/daemon_main.go:1286) (agent.controlplane.daemon)\" duration=120.725248ms\ntime=1970-01-01T00:03:35.894577776Z level=info msg=\"New lease successfully acquired\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" leaseID=1803410175835983374 ttl=15m0s\ntime=1970-01-01T00:03:35.9194336Z level=info msg=\"Serving cilium API at unix:///var/tmp/ciliumrunner_06oxpee1/state/cilium.sock\" module=agent.infra.cilium-api-server\ntime=1970-01-01T00:03:35.949808576Z level=info msg=\"Hubble server is disabled\" module=agent.controlplane.hubble\ntime=1970-01-01T00:03:35.996272912Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"nat-stats (stats.(*Stats).countNat)\" duration=48.336\u00b5s\ntime=1970-01-01T00:03:36.028221568Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"reconcile (reconciler.Register[...].func2 (.../statedb/reconciler/builder.go:84))\" duration=76.112\u00b5s\ntime=1970-01-01T00:03:36.029669664Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"refresh (reconciler.Register[...].func3 (.../statedb/reconciler/builder.go:86))\" duration=201.68\u00b5s\ntime=1970-01-01T00:03:36.049259392Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id\ntime=1970-01-01T00:03:36.065749296Z level=info msg=\"Starting healthz status API server\" module=agent.infra.agent-healthz address=127.0.0.1:9879\ntime=1970-01-01T00:03:36.111426192Z level=info msg=\"Shell listening\" module=agent.infra.shell socket=/var/run/cilium/shell.sock\ntime=1970-01-01T00:03:36.142330704Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id count=0 revision=4\ntime=1970-01-01T00:03:36.143253632Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id revision=5\ntime=1970-01-01T00:03:36.229828016Z level=info msg=\"Regenerating restored endpoints\" module=agent.controlplane.endpoint-restore restored=0\ntime=1970-01-01T00:03:36.236317696Z level=info msg=\"Creating host endpoint\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:36.236393152Z level=info msg=\"Fence waiting\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1\ntime=1970-01-01T00:03:36.25843688Z level=info msg=\"Processing queued deletion requests\" module=agent.controlplane.endpoint-api lenEndpoints=0\ntime=1970-01-01T00:03:36.26703584Z level=info msg=\"Fence done\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1 duration=30.79872ms\ntime=1970-01-01T00:03:36.267658736Z level=info msg=\"Finished regenerating restored endpoints\" module=agent.controlplane.endpoint-restore regenerated=0 failed=0 total=0\ntime=1970-01-01T00:03:36.285787856Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"dns-garbage-collector-job (namemanager.(*manager).doGC)\" duration=556.368\u00b5s\ntime=1970-01-01T00:03:36.288940768Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=true\ntime=1970-01-01T00:03:36.299425008Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_dyn\ntime=1970-01-01T00:03:36.316769872Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_fix\ntime=1970-01-01T00:03:36.317479648Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_lb4_maglev\ntime=1970-01-01T00:03:36.343033856Z level=info msg=\"New endpoint\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint\ntime=1970-01-01T00:03:36.369835168Z level=info msg=\"Resolving identity labels (blocking)\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint identityLabels=reserved:host\ntime=1970-01-01T00:03:36.382013728Z level=info msg=\"initial gc of ct and nat maps completed\" module=agent.datapath.maps.ct-nat-map-gc duration=93.171232ms\ntime=1970-01-01T00:03:36.384848416Z level=info msg=\"Initial scan of connection tracking completed, starting ctmap pressure metrics controller\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:36.4124328Z level=info msg=\"Identity of endpoint changed\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint new-identity=1 old-identity=\"no identity\" identityLabels=\"map[host:{Key:host Value: Source:reserved cidr:<nil>}]\"\ntime=1970-01-01T00:03:36.459302992Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:36.4612496Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=\"10.244.0.97 (primary), fe80::3887:70ff:fe76:695a\" device=cilium_host\ntime=1970-01-01T00:03:36.896734448Z level=info msg=\"Start hook executed\" function=\"datapath.initDatapath.func1 (pkg/datapath/cells.go:175) (agent.datapath)\" duration=889.113776ms\ntime=1970-01-01T00:03:36.958214768Z level=info msg=\"Started hive\" duration=5.067564272s\ntime=1970-01-01T00:03:38.23670704Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.540823232Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.741525008Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:40.037095568Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.192356192Z level=info msg=\"Create endpoint request\" module=agent.controlplane.endpoint-api addressing=\"&{IPv4:10.244.0.185 IPv4ExpirationUUID: IPv4PoolName:default IPv6: IPv6ExpirationUUID: IPv6PoolName:}\" containerID=bpfbench-cepa containerInterface=eth0 datapathConfiguration=\"&{DisableSipVerification:false ExternalIpam:false InstallEndpointRoute:false RequireArpPassthrough:false RequireEgressProg:false RequireRouting:<nil>}\" interface=lxcbench0 k8sPodName=/ k8sUID=\"\" labels=\"[container:app=bpfbench-cilium container:instance=a]\" sync-build=true\ntime=1970-01-01T00:03:41.198052032Z level=info msg=\"New endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:03:41.199005792Z level=info msg=\"Resolving identity labels (blocking)\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint identityLabels=\"container:app=bpfbench-cilium,container:instance=a\"\ntime=1970-01-01T00:03:41.23947624Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.302619808Z level=info msg=\"Identity of endpoint changed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint new-identity=9579 old-identity=\"no identity\" identityLabels=\"map[app:{Key:app Value:bpfbench-cilium Source:container cidr:<nil>} instance:{Key:instance Value:a Source:container cidr:<nil>}]\"\ntime=1970-01-01T00:03:41.31332032Z level=info msg=\"Waiting for endpoint to be generated\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:04:21.500567168Z level=info msg=\"No existing link found for program\" module=agent.datapath.loader link=/var/tmp/ciliumrunner_06oxpee1/bpffs/cilium/devices/bpfbench0/links/cil_xdp_entry progName=cil_xdp_entry\ntime=1970-01-01T00:04:21.519559104Z level=info msg=\"Program attached using bpf_link\" module=agent.datapath.loader progName=cil_xdp_entry\ntime=1970-01-01T00:05:15.7898484Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/5f968f81c0e66564c5cc2b6be3eed51f3a62cbd3af8658dc79c85f024363a19f/bpf_host.o BPFCompilationTime=37.830328896s\ntime=1970-01-01T00:05:16.674452224Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/af235195e328fd442a150973479c008ded5092265da47cbcf52456ab1d9f9587/bpf_lxc.o BPFCompilationTime=38.688923984s\ntime=1970-01-01T00:08:36.38452672Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=false\ntime=1970-01-01T00:08:55.556654288Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_to_host device=cilium_host\ntime=1970-01-01T00:08:55.606245424Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_host device=cilium_host\ntime=1970-01-01T00:10:02.134252256Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_container device=lxcbench0\ntime=1970-01-01T00:10:02.149026144Z level=info msg=\"Reloaded endpoint BPF program\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.228161856Z level=info msg=\"Released last local use of key, invoking global release\" module=agent.controlplane.identity.identity subsys=kvstorebackend key=\"[container:app=bpfbench-cilium container:instance=a]\"\ntime=1970-01-01T00:10:02.264489168Z level=info msg=\"Removed endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.266985168Z level=warn msg=\"Creation of endpoint failed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint-api error=\"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"",
+    "app_json": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000013_937389/details/apps/cilium__agent.json",
+    "native": {
+      "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000013_937389/details/shim-logs/cilium__agent.post_rejit.log",
+      "installed": 33,
+      "failed": 0
+    }
+  },
+  "app_status": "error",
+  "app_error": "Cilium API PUT /v1/endpoint/0 returned HTTP 500: \"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"; cilium-agent output tail:\ntime=1970-01-01T00:03:35.69890944Z level=info msg=\"Datapath signal listener running\" module=agent.controlplane.signal\ntime=1970-01-01T00:03:35.705908448Z level=info msg=\"BPF host routing requires kube-proxy-replacement. Falling back to legacy host routing (enable-host-legacy-routing=true).\" module=agent.controlplane.kube-proxy-replacement-init\ntime=1970-01-01T00:03:35.706314352Z level=info msg=\"kube-proxy replacement starting with the following config\" module=agent.controlplane.kube-proxy-replacement-init kprConfiguration=\"{KubeProxyReplacement:false EnableSocketLB:false}\"\ntime=1970-01-01T00:03:35.70586976Z level=info msg=\"Starting connection tracking garbage collector\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:35.757851184Z level=info msg=\"Restored node IDs from the BPF map\" module=agent.datapath count=0\ntime=1970-01-01T00:03:35.759352864Z level=info msg=\"Removing stale endpoint interfaces\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.763291424Z level=info msg=\"Reading old endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.769785168Z level=info msg=\"No old endpoints found.\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.7721684Z level=info msg=\"Initializing daemon\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.77271176Z level=info msg=\"Direct routing device detected\" module=agent.controlplane.daemon direct-routing-device=bpfbench0\ntime=1970-01-01T00:03:35.783793984Z level=info msg=\"Initializing node addressing\" module=agent.controlplane.ipam\ntime=1970-01-01T00:03:35.792130176Z level=info msg=\"Initializing IPAM\" module=agent.controlplane.ipam mode=cluster-pool v4Prefix=10.244.0.0/24 v6Prefix=<nil>\ntime=1970-01-01T00:03:35.794316592Z level=info msg=\"Restoring endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.796162048Z level=info msg=\"Endpoints restored\" module=agent.controlplane.endpoint-restore restored=0 failed=0\ntime=1970-01-01T00:03:35.82055584Z level=info msg=\"More than one stale router IP was found on the cilium_host device after restoration, cleaning up old router IPs.\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:35.827996816Z level=info msg=\"Adding local node to cluster\" module=agent.controlplane.nodediscovery node=(none)\ntime=1970-01-01T00:03:35.831502Z level=info msg=\"Node updated\" module=agent.controlplane.node-manager clusterName=default nodeName=(none) spi=0\ntime=1970-01-01T00:03:35.83583032Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1\ntime=1970-01-01T00:03:35.838691152Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:35.840632464Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=fe80::3887:70ff:fe76:695a device=cilium_host\ntime=1970-01-01T00:03:35.84491464Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 count=0 revision=3\ntime=1970-01-01T00:03:35.845332848Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 revision=4\ntime=1970-01-01T00:03:35.870102368Z level=info msg=\"Initializing identity allocator\" module=agent.controlplane.identity.identity\ntime=1970-01-01T00:03:35.87610584Z level=info msg=\"Allocating identities between range\" module=agent.controlplane.identity.identity min=256 max=65535 clusterID=0\ntime=1970-01-01T00:03:35.891332784Z level=info msg=\"Validating configured node address ranges\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892248768Z level=info msg=\"Daemon initialization completed\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892860272Z level=info msg=\"Start hook executed\" function=\"cmd.daemonLegacyInitialization.func1 (cmd/daemon_main.go:1286) (agent.controlplane.daemon)\" duration=120.725248ms\ntime=1970-01-01T00:03:35.894577776Z level=info msg=\"New lease successfully acquired\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" leaseID=1803410175835983374 ttl=15m0s\ntime=1970-01-01T00:03:35.9194336Z level=info msg=\"Serving cilium API at unix:///var/tmp/ciliumrunner_06oxpee1/state/cilium.sock\" module=agent.infra.cilium-api-server\ntime=1970-01-01T00:03:35.949808576Z level=info msg=\"Hubble server is disabled\" module=agent.controlplane.hubble\ntime=1970-01-01T00:03:35.996272912Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"nat-stats (stats.(*Stats).countNat)\" duration=48.336\u00b5s\ntime=1970-01-01T00:03:36.028221568Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"reconcile (reconciler.Register[...].func2 (.../statedb/reconciler/builder.go:84))\" duration=76.112\u00b5s\ntime=1970-01-01T00:03:36.029669664Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"refresh (reconciler.Register[...].func3 (.../statedb/reconciler/builder.go:86))\" duration=201.68\u00b5s\ntime=1970-01-01T00:03:36.049259392Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id\ntime=1970-01-01T00:03:36.065749296Z level=info msg=\"Starting healthz status API server\" module=agent.infra.agent-healthz address=127.0.0.1:9879\ntime=1970-01-01T00:03:36.111426192Z level=info msg=\"Shell listening\" module=agent.infra.shell socket=/var/run/cilium/shell.sock\ntime=1970-01-01T00:03:36.142330704Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id count=0 revision=4\ntime=1970-01-01T00:03:36.143253632Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id revision=5\ntime=1970-01-01T00:03:36.229828016Z level=info msg=\"Regenerating restored endpoints\" module=agent.controlplane.endpoint-restore restored=0\ntime=1970-01-01T00:03:36.236317696Z level=info msg=\"Creating host endpoint\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:36.236393152Z level=info msg=\"Fence waiting\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1\ntime=1970-01-01T00:03:36.25843688Z level=info msg=\"Processing queued deletion requests\" module=agent.controlplane.endpoint-api lenEndpoints=0\ntime=1970-01-01T00:03:36.26703584Z level=info msg=\"Fence done\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1 duration=30.79872ms\ntime=1970-01-01T00:03:36.267658736Z level=info msg=\"Finished regenerating restored endpoints\" module=agent.controlplane.endpoint-restore regenerated=0 failed=0 total=0\ntime=1970-01-01T00:03:36.285787856Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"dns-garbage-collector-job (namemanager.(*manager).doGC)\" duration=556.368\u00b5s\ntime=1970-01-01T00:03:36.288940768Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=true\ntime=1970-01-01T00:03:36.299425008Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_dyn\ntime=1970-01-01T00:03:36.316769872Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_fix\ntime=1970-01-01T00:03:36.317479648Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_lb4_maglev\ntime=1970-01-01T00:03:36.343033856Z level=info msg=\"New endpoint\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint\ntime=1970-01-01T00:03:36.369835168Z level=info msg=\"Resolving identity labels (blocking)\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint identityLabels=reserved:host\ntime=1970-01-01T00:03:36.382013728Z level=info msg=\"initial gc of ct and nat maps completed\" module=agent.datapath.maps.ct-nat-map-gc duration=93.171232ms\ntime=1970-01-01T00:03:36.384848416Z level=info msg=\"Initial scan of connection tracking completed, starting ctmap pressure metrics controller\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:36.4124328Z level=info msg=\"Identity of endpoint changed\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint new-identity=1 old-identity=\"no identity\" identityLabels=\"map[host:{Key:host Value: Source:reserved cidr:<nil>}]\"\ntime=1970-01-01T00:03:36.459302992Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:36.4612496Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=\"10.244.0.97 (primary), fe80::3887:70ff:fe76:695a\" device=cilium_host\ntime=1970-01-01T00:03:36.896734448Z level=info msg=\"Start hook executed\" function=\"datapath.initDatapath.func1 (pkg/datapath/cells.go:175) (agent.datapath)\" duration=889.113776ms\ntime=1970-01-01T00:03:36.958214768Z level=info msg=\"Started hive\" duration=5.067564272s\ntime=1970-01-01T00:03:38.23670704Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.540823232Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.741525008Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:40.037095568Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.192356192Z level=info msg=\"Create endpoint request\" module=agent.controlplane.endpoint-api addressing=\"&{IPv4:10.244.0.185 IPv4ExpirationUUID: IPv4PoolName:default IPv6: IPv6ExpirationUUID: IPv6PoolName:}\" containerID=bpfbench-cepa containerInterface=eth0 datapathConfiguration=\"&{DisableSipVerification:false ExternalIpam:false InstallEndpointRoute:false RequireArpPassthrough:false RequireEgressProg:false RequireRouting:<nil>}\" interface=lxcbench0 k8sPodName=/ k8sUID=\"\" labels=\"[container:app=bpfbench-cilium container:instance=a]\" sync-build=true\ntime=1970-01-01T00:03:41.198052032Z level=info msg=\"New endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:03:41.199005792Z level=info msg=\"Resolving identity labels (blocking)\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint identityLabels=\"container:app=bpfbench-cilium,container:instance=a\"\ntime=1970-01-01T00:03:41.23947624Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.302619808Z level=info msg=\"Identity of endpoint changed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint new-identity=9579 old-identity=\"no identity\" identityLabels=\"map[app:{Key:app Value:bpfbench-cilium Source:container cidr:<nil>} instance:{Key:instance Value:a Source:container cidr:<nil>}]\"\ntime=1970-01-01T00:03:41.31332032Z level=info msg=\"Waiting for endpoint to be generated\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:04:21.500567168Z level=info msg=\"No existing link found for program\" module=agent.datapath.loader link=/var/tmp/ciliumrunner_06oxpee1/bpffs/cilium/devices/bpfbench0/links/cil_xdp_entry progName=cil_xdp_entry\ntime=1970-01-01T00:04:21.519559104Z level=info msg=\"Program attached using bpf_link\" module=agent.datapath.loader progName=cil_xdp_entry\ntime=1970-01-01T00:05:15.7898484Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/5f968f81c0e66564c5cc2b6be3eed51f3a62cbd3af8658dc79c85f024363a19f/bpf_host.o BPFCompilationTime=37.830328896s\ntime=1970-01-01T00:05:16.674452224Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/af235195e328fd442a150973479c008ded5092265da47cbcf52456ab1d9f9587/bpf_lxc.o BPFCompilationTime=38.688923984s\ntime=1970-01-01T00:08:36.38452672Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=false\ntime=1970-01-01T00:08:55.556654288Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_to_host device=cilium_host\ntime=1970-01-01T00:08:55.606245424Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_host device=cilium_host\ntime=1970-01-01T00:10:02.134252256Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_container device=lxcbench0\ntime=1970-01-01T00:10:02.149026144Z level=info msg=\"Reloaded endpoint BPF program\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.228161856Z level=info msg=\"Released last local use of key, invoking global release\" module=agent.controlplane.identity.identity subsys=kvstorebackend key=\"[container:app=bpfbench-cilium container:instance=a]\"\ntime=1970-01-01T00:10:02.264489168Z level=info msg=\"Removed endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.266985168Z level=warn msg=\"Creation of endpoint failed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint-api error=\"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"",
+  "phases": {
+    "baseline": {
+      "bpf": {
+        "100": {
+          "bytes_jited": 3216,
+          "bytes_xlated": 4952,
+          "id": 100,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "101": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 101,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "102": {
+          "bytes_jited": 13400,
+          "bytes_xlated": 21584,
+          "id": 102,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "103": {
+          "bytes_jited": 4496,
+          "bytes_xlated": 7040,
+          "id": 103,
+          "name": "cil_from_host",
+          "run_cnt_delta": 1,
+          "run_time_ns_delta": 397536,
+          "type": "sched_cls"
+        },
+        "104": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 104,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "105": {
+          "bytes_jited": 6792,
+          "bytes_xlated": 11024,
+          "id": 105,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "106": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 106,
+          "name": "cil_host_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "107": {
+          "bytes_jited": 984,
+          "bytes_xlated": 1512,
+          "id": 107,
+          "name": "cil_to_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "108": {
+          "bytes_jited": 9376,
+          "bytes_xlated": 14392,
+          "id": 108,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "109": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 109,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "110": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 110,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "111": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 111,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "112": {
+          "bytes_jited": 984,
+          "bytes_xlated": 1512,
+          "id": 112,
+          "name": "cil_to_host",
+          "run_cnt_delta": 1,
+          "run_time_ns_delta": 209808,
+          "type": "sched_cls"
+        },
+        "113": {
+          "bytes_jited": 3216,
+          "bytes_xlated": 4952,
+          "id": 113,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "114": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 114,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "115": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 115,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "116": {
+          "bytes_jited": 4496,
+          "bytes_xlated": 7040,
+          "id": 116,
+          "name": "cil_from_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "117": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 117,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "118": {
+          "bytes_jited": 13424,
+          "bytes_xlated": 21632,
+          "id": 118,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "119": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 119,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "120": {
+          "bytes_jited": 1392,
+          "bytes_xlated": 1720,
+          "id": 120,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 272486,
+          "run_time_ns_delta": 4017815952,
+          "type": "sched_cls"
+        },
+        "121": {
+          "bytes_jited": 9416,
+          "bytes_xlated": 14312,
+          "id": 121,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "122": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 122,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "123": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 123,
+          "name": "cil_host_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "124": {
+          "bytes_jited": 6792,
+          "bytes_xlated": 11024,
+          "id": 124,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "125": {
+          "bytes_jited": 7200,
+          "bytes_xlated": 10984,
+          "id": 125,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "126": {
+          "bytes_jited": 1128,
+          "bytes_xlated": 1616,
+          "id": 126,
+          "name": "tail_handle_arp",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "127": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 127,
+          "name": "cil_lxc_policy_",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "128": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 128,
+          "name": "cil_host_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "129": {
+          "bytes_jited": 472,
+          "bytes_xlated": 696,
+          "id": 129,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "130": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 130,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "132": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 132,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "133": {
+          "bytes_jited": 6424,
+          "bytes_xlated": 9592,
+          "id": 133,
+          "name": "tail_ipv4_ct_eg",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "134": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 134,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "135": {
+          "bytes_jited": 6240,
+          "bytes_xlated": 9224,
+          "id": 135,
+          "name": "tail_ipv4_ct_in",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "136": {
+          "bytes_jited": 6872,
+          "bytes_xlated": 10104,
+          "id": 136,
+          "name": "cil_lxc_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "137": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 137,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "138": {
+          "bytes_jited": 6128,
+          "bytes_xlated": 9904,
+          "id": 138,
+          "name": "tail_ipv4_polic",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "139": {
+          "bytes_jited": 6992,
+          "bytes_xlated": 11104,
+          "id": 139,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "140": {
+          "bytes_jited": 9416,
+          "bytes_xlated": 14312,
+          "id": 140,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "141": {
+          "bytes_jited": 3200,
+          "bytes_xlated": 4920,
+          "id": 141,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "142": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 142,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "143": {
+          "bytes_jited": 4176,
+          "bytes_xlated": 6368,
+          "id": 143,
+          "name": "tail_nodeport_r",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "144": {
+          "bytes_jited": 4496,
+          "bytes_xlated": 7040,
+          "id": 144,
+          "name": "cil_from_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "145": {
+          "bytes_jited": 6472,
+          "bytes_xlated": 10368,
+          "id": 145,
+          "name": "tail_ipv4_to_en",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "146": {
+          "bytes_jited": 13424,
+          "bytes_xlated": 21632,
+          "id": 146,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "37": {
+          "bytes_jited": 640,
+          "bytes_xlated": 880,
+          "id": 37,
+          "name": "cil_xdp_entry",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "xdp"
+        },
+        "38": {
+          "bytes_jited": 6792,
+          "bytes_xlated": 11024,
+          "id": 38,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "40": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 40,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "41": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 41,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "42": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 42,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "43": {
+          "bytes_jited": 9376,
+          "bytes_xlated": 14392,
+          "id": 43,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "45": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 45,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "46": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 46,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "48": {
+          "bytes_jited": 13400,
+          "bytes_xlated": 21584,
+          "id": 48,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "49": {
+          "bytes_jited": 6424,
+          "bytes_xlated": 9592,
+          "id": 49,
+          "name": "tail_ipv4_ct_eg",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "51": {
+          "bytes_jited": 6992,
+          "bytes_xlated": 11104,
+          "id": 51,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "52": {
+          "bytes_jited": 4176,
+          "bytes_xlated": 6368,
+          "id": 52,
+          "name": "tail_nodeport_r",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "53": {
+          "bytes_jited": 3200,
+          "bytes_xlated": 4920,
+          "id": 53,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "54": {
+          "bytes_jited": 6240,
+          "bytes_xlated": 9224,
+          "id": 54,
+          "name": "tail_ipv4_ct_in",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "55": {
+          "bytes_jited": 472,
+          "bytes_xlated": 696,
+          "id": 55,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "57": {
+          "bytes_jited": 13424,
+          "bytes_xlated": 21632,
+          "id": 57,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "58": {
+          "bytes_jited": 6128,
+          "bytes_xlated": 9904,
+          "id": 58,
+          "name": "tail_ipv4_polic",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "60": {
+          "bytes_jited": 1128,
+          "bytes_xlated": 1616,
+          "id": 60,
+          "name": "tail_handle_arp",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "61": {
+          "bytes_jited": 6792,
+          "bytes_xlated": 11024,
+          "id": 61,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "63": {
+          "bytes_jited": 6472,
+          "bytes_xlated": 10368,
+          "id": 63,
+          "name": "tail_ipv4_to_en",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "64": {
+          "bytes_jited": 9416,
+          "bytes_xlated": 14312,
+          "id": 64,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "65": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 65,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "66": {
+          "bytes_jited": 7200,
+          "bytes_xlated": 10984,
+          "id": 66,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "67": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 67,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "69": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 69,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "70": {
+          "bytes_jited": 4496,
+          "bytes_xlated": 7040,
+          "id": 70,
+          "name": "cil_from_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "71": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 71,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "72": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 72,
+          "name": "cil_host_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "73": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 73,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "74": {
+          "bytes_jited": 3216,
+          "bytes_xlated": 4952,
+          "id": 74,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "75": {
+          "bytes_jited": 7200,
+          "bytes_xlated": 10984,
+          "id": 75,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "76": {
+          "bytes_jited": 6240,
+          "bytes_xlated": 9224,
+          "id": 76,
+          "name": "tail_ipv4_ct_in",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "77": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 77,
+          "name": "cil_host_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "78": {
+          "bytes_jited": 4176,
+          "bytes_xlated": 6368,
+          "id": 78,
+          "name": "tail_nodeport_r",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "79": {
+          "bytes_jited": 6128,
+          "bytes_xlated": 9904,
+          "id": 79,
+          "name": "tail_ipv4_polic",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "80": {
+          "bytes_jited": 1128,
+          "bytes_xlated": 1616,
+          "id": 80,
+          "name": "tail_handle_arp",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "81": {
+          "bytes_jited": 9600,
+          "bytes_xlated": 15112,
+          "id": 81,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "83": {
+          "bytes_jited": 5752,
+          "bytes_xlated": 8912,
+          "id": 83,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 1,
+          "run_time_ns_delta": 476512,
+          "type": "sched_cls"
+        },
+        "84": {
+          "bytes_jited": 6472,
+          "bytes_xlated": 10368,
+          "id": 84,
+          "name": "tail_ipv4_to_en",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "85": {
+          "bytes_jited": 6872,
+          "bytes_xlated": 10104,
+          "id": 85,
+          "name": "cil_lxc_policy",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "86": {
+          "bytes_jited": 1392,
+          "bytes_xlated": 1720,
+          "id": 86,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 272371,
+          "run_time_ns_delta": 4030104720,
+          "type": "sched_cls"
+        },
+        "87": {
+          "bytes_jited": 9416,
+          "bytes_xlated": 14312,
+          "id": 87,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "88": {
+          "bytes_jited": 6992,
+          "bytes_xlated": 11104,
+          "id": 88,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "89": {
+          "bytes_jited": 3200,
+          "bytes_xlated": 4920,
+          "id": 89,
+          "name": "tail_no_service",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "90": {
+          "bytes_jited": 64,
+          "bytes_xlated": 16,
+          "id": 90,
+          "name": "cil_lxc_policy_",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "91": {
+          "bytes_jited": 6424,
+          "bytes_xlated": 9592,
+          "id": 91,
+          "name": "tail_ipv4_ct_eg",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "92": {
+          "bytes_jited": 472,
+          "bytes_xlated": 696,
+          "id": 92,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "93": {
+          "bytes_jited": 13424,
+          "bytes_xlated": 21632,
+          "id": 93,
+          "name": "tail_handle_sna",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "94": {
+          "bytes_jited": 504,
+          "bytes_xlated": 752,
+          "id": 94,
+          "name": "tail_drop_notif",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "95": {
+          "bytes_jited": 6792,
+          "bytes_xlated": 11024,
+          "id": 95,
+          "name": "tail_nodeport_n",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "96": {
+          "bytes_jited": 4496,
+          "bytes_xlated": 7040,
+          "id": 96,
+          "name": "cil_from_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "97": {
+          "bytes_jited": 4048,
+          "bytes_xlated": 5936,
+          "id": 97,
+          "name": "cil_from_netdev",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "98": {
+          "bytes_jited": 984,
+          "bytes_xlated": 1512,
+          "id": 98,
+          "name": "cil_to_host",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        },
+        "99": {
+          "bytes_jited": 1544,
+          "bytes_xlated": 2112,
+          "id": 99,
+          "name": "tail_handle_ipv",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "sched_cls"
+        }
+      },
+      "workloads": [
+        {
+          "components": [
+            {
+              "command": [
+                "ip",
+                "netns",
+                "exec",
+                "bpfbench-cepa",
+                "sh",
+                "-c",
+                "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+              ],
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.244.0.237",
+                "dst_port": 18081,
+                "dst_port_range": [
+                  1,
+                  65535
+                ],
+                "flows": 65535,
+                "iface": "eth0",
+                "namespace": "bpfbench-cepa",
+                "pkt_size": 64,
+                "src_ip": "10.244.0.71",
+                "tool": "kernel_pktgen"
+              },
+              "duration_s": 10.390542272000005,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: eth0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.244.0.237  dst_max: 10.244.0.237\n     src_min: 10.244.0.71  src_max: 10.244.0.71\n     src_mac: ae:2d:b3:4e:b8:72 dst_mac: da:51:54:51:49:bf\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 1  udp_dst_max: 65535\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 272355  errors: 0\n     started: 152120324us  stopped: 162166399us idle: 0us\n     seq_num: 272356  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.244.0.71  cur_daddr: 10.244.0.237\n     cur_udp_dst: 10220  cur_udp_src: 10220\n     cur_queue_map: 0\n     flows: 152498\nResult: OK: 10046074(c10046074+d0) usec, 272355 (64byte,-1frags)\n  27110pps 13Mb/sec (13880320bps) errors: 0",
+              "workload_name": "cilium_endpoint_pktgen_forward"
+            },
+            {
+              "command": [
+                "ip",
+                "netns",
+                "exec",
+                "bpfbench-cepb",
+                "sh",
+                "-c",
+                "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+              ],
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.244.0.71",
+                "dst_port": 18081,
+                "dst_port_range": [
+                  1,
+                  65535
+                ],
+                "flows": 65535,
+                "iface": "eth0",
+                "namespace": "bpfbench-cepb",
+                "pkt_size": 64,
+                "src_ip": "10.244.0.237",
+                "tool": "kernel_pktgen"
+              },
+              "duration_s": 10.419433936000019,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: eth0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.244.0.71  dst_max: 10.244.0.71\n     src_min: 10.244.0.237  src_max: 10.244.0.237\n     src_mac: aa:1c:13:6c:9e:e2 dst_mac: 96:03:c2:f8:a8:2d\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 1  udp_dst_max: 65535\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 272469  errors: 0\n     started: 152110475us  stopped: 162171513us idle: 0us\n     seq_num: 272470  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.244.0.237  cur_daddr: 10.244.0.71\n     cur_udp_dst: 10334  cur_udp_src: 10334\n     cur_queue_map: 0\n     flows: 152659\nResult: OK: 10061037(c10061037+d0) usec, 272469 (64byte,-1frags)\n  27081pps 13Mb/sec (13865472bps) errors: 0",
+              "workload_name": "cilium_endpoint_pktgen_reverse"
+            }
+          ],
+          "config": {
+            "path": "bidirectional-endpoint-to-endpoint"
+          },
+          "workload_name": "cilium_endpoint_pktgen"
+        }
+      ]
+    },
+    "post_rejit": null
+  },
+  "native_ids": [
+    185,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218,
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    232,
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    245,
+    247,
+    249,
+    251
+  ],
+  "native_installations": [
+    {
+      "line": 741,
+      "uptime": 261.469253,
+      "pid": 1836,
+      "tid": 1846,
+      "name": "cil_xdp_entry",
+      "load_start": {
+        "line": 540,
+        "uptime": 241.091699,
+        "name": "cil_xdp_entry"
+      },
+      "inclusive_load_seconds": 20.377553999999975
+    },
+    {
+      "line": 917,
+      "uptime": 331.620536,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "tail_nodeport_n",
+      "load_start": {
+        "line": 891,
+        "uptime": 316.286499,
+        "name": "tail_nodeport_n"
+      },
+      "inclusive_load_seconds": 15.334037000000023
+    },
+    {
+      "line": 922,
+      "uptime": 346.459179,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 914,
+        "uptime": 317.24434,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 29.214838999999984
+    },
+    {
+      "line": 927,
+      "uptime": 362.770202,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 919,
+        "uptime": 331.658479,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 31.111722999999984
+    },
+    {
+      "line": 932,
+      "uptime": 363.12099,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "cil_host_policy",
+      "load_start": {
+        "line": 929,
+        "uptime": 362.798433,
+        "name": "cil_host_policy"
+      },
+      "inclusive_load_seconds": 0.3225570000000175
+    },
+    {
+      "line": 937,
+      "uptime": 377.604978,
+      "pid": 1836,
+      "tid": 2823,
+      "name": "tail_ipv4_to_en",
+      "load_start": {
+        "line": 924,
+        "uptime": 346.529924,
+        "name": "tail_ipv4_to_en"
+      },
+      "inclusive_load_seconds": 31.075054000000023
+    },
+    {
+      "line": 942,
+      "uptime": 377.884309,
+      "pid": 1836,
+      "tid": 2823,
+      "name": "cil_lxc_policy_",
+      "load_start": {
+        "line": 939,
+        "uptime": 377.636443,
+        "name": "cil_lxc_policy_"
+      },
+      "inclusive_load_seconds": 0.2478659999999877
+    },
+    {
+      "line": 947,
+      "uptime": 390.76376,
+      "pid": 1836,
+      "tid": 1842,
+      "name": "cil_from_host",
+      "load_start": {
+        "line": 934,
+        "uptime": 363.139275,
+        "name": "cil_from_host"
+      },
+      "inclusive_load_seconds": 27.624484999999993
+    },
+    {
+      "line": 952,
+      "uptime": 398.642698,
+      "pid": 1836,
+      "tid": 2823,
+      "name": "tail_drop_notif",
+      "load_start": {
+        "line": 944,
+        "uptime": 377.892247,
+        "name": "tail_drop_notif"
+      },
+      "inclusive_load_seconds": 20.750450999999998
+    },
+    {
+      "line": 957,
+      "uptime": 407.611369,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "cil_to_netdev",
+      "load_start": {
+        "line": 949,
+        "uptime": 390.807006,
+        "name": "cil_to_netdev"
+      },
+      "inclusive_load_seconds": 16.804363000000023
+    },
+    {
+      "line": 962,
+      "uptime": 417.42303,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "tail_nodeport_r",
+      "load_start": {
+        "line": 954,
+        "uptime": 398.713042,
+        "name": "tail_nodeport_r"
+      },
+      "inclusive_load_seconds": 18.70998800000001
+    },
+    {
+      "line": 967,
+      "uptime": 425.047296,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "cil_to_host",
+      "load_start": {
+        "line": 959,
+        "uptime": 407.641816,
+        "name": "cil_to_host"
+      },
+      "inclusive_load_seconds": 17.40548000000001
+    },
+    {
+      "line": 972,
+      "uptime": 434.119048,
+      "pid": 1836,
+      "tid": 2823,
+      "name": "cil_lxc_policy",
+      "load_start": {
+        "line": 964,
+        "uptime": 417.465396,
+        "name": "cil_lxc_policy"
+      },
+      "inclusive_load_seconds": 16.653652000000022
+    },
+    {
+      "line": 977,
+      "uptime": 441.636162,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "tail_drop_notif",
+      "load_start": {
+        "line": 969,
+        "uptime": 425.077747,
+        "name": "tail_drop_notif"
+      },
+      "inclusive_load_seconds": 16.558415000000025
+    },
+    {
+      "line": 982,
+      "uptime": 455.875463,
+      "pid": 1836,
+      "tid": 1836,
+      "name": "tail_ipv4_polic",
+      "load_start": {
+        "line": 974,
+        "uptime": 434.159998,
+        "name": "tail_ipv4_polic"
+      },
+      "inclusive_load_seconds": 21.71546500000005
+    },
+    {
+      "line": 987,
+      "uptime": 468.934853,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "cil_from_netdev",
+      "load_start": {
+        "line": 979,
+        "uptime": 441.683552,
+        "name": "cil_from_netdev"
+      },
+      "inclusive_load_seconds": 27.251300999999955
+    },
+    {
+      "line": 992,
+      "uptime": 482.629214,
+      "pid": 1836,
+      "tid": 1843,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 984,
+        "uptime": 455.932827,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 26.696387000000016
+    },
+    {
+      "line": 997,
+      "uptime": 492.705649,
+      "pid": 1836,
+      "tid": 1836,
+      "name": "tail_nodeport_n",
+      "load_start": {
+        "line": 989,
+        "uptime": 469.001321,
+        "name": "tail_nodeport_n"
+      },
+      "inclusive_load_seconds": 23.704327999999975
+    },
+    {
+      "line": 1002,
+      "uptime": 501.116305,
+      "pid": 1836,
+      "tid": 1842,
+      "name": "tail_no_service",
+      "load_start": {
+        "line": 994,
+        "uptime": 482.673911,
+        "name": "tail_no_service"
+      },
+      "inclusive_load_seconds": 18.442394000000036
+    },
+    {
+      "line": 1007,
+      "uptime": 513.103771,
+      "pid": 1836,
+      "tid": 1836,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 999,
+        "uptime": 492.739952,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 20.363819000000035
+    },
+    {
+      "line": 1012,
+      "uptime": 521.647,
+      "pid": 1836,
+      "tid": 1842,
+      "name": "cil_to_containe",
+      "load_start": {
+        "line": 1004,
+        "uptime": 501.158511,
+        "name": "cil_to_containe"
+      },
+      "inclusive_load_seconds": 20.488489000000072
+    },
+    {
+      "line": 1017,
+      "uptime": 535.465109,
+      "pid": 1836,
+      "tid": 1836,
+      "name": "tail_handle_sna",
+      "load_start": {
+        "line": 1009,
+        "uptime": 513.145275,
+        "name": "tail_handle_sna"
+      },
+      "inclusive_load_seconds": 22.319834000000014
+    },
+    {
+      "line": 1044,
+      "uptime": 544.142399,
+      "pid": 1836,
+      "tid": 1842,
+      "name": "tail_ipv4_ct_in",
+      "load_start": {
+        "line": 1014,
+        "uptime": 521.707731,
+        "name": "tail_ipv4_ct_in"
+      },
+      "inclusive_load_seconds": 22.434667999999988
+    },
+    {
+      "line": 1049,
+      "uptime": 552.953635,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "cil_to_netdev",
+      "load_start": {
+        "line": 1041,
+        "uptime": 535.892614,
+        "name": "cil_to_netdev"
+      },
+      "inclusive_load_seconds": 17.061020999999982
+    },
+    {
+      "line": 1054,
+      "uptime": 560.228592,
+      "pid": 1836,
+      "tid": 1842,
+      "name": "cil_from_contai",
+      "load_start": {
+        "line": 1046,
+        "uptime": 544.181781,
+        "name": "cil_from_contai"
+      },
+      "inclusive_load_seconds": 16.046811000000048
+    },
+    {
+      "line": 1059,
+      "uptime": 573.805301,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 1051,
+        "uptime": 553.002356,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 20.802945000000022
+    },
+    {
+      "line": 1064,
+      "uptime": 582.089589,
+      "pid": 1836,
+      "tid": 1847,
+      "name": "tail_ipv4_ct_eg",
+      "load_start": {
+        "line": 1056,
+        "uptime": 560.263641,
+        "name": "tail_ipv4_ct_eg"
+      },
+      "inclusive_load_seconds": 21.82594800000004
+    },
+    {
+      "line": 1069,
+      "uptime": 594.498654,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "cil_from_host",
+      "load_start": {
+        "line": 1061,
+        "uptime": 573.877813,
+        "name": "cil_from_host"
+      },
+      "inclusive_load_seconds": 20.62084100000004
+    },
+    {
+      "line": 1074,
+      "uptime": 602.012858,
+      "pid": 1836,
+      "tid": 1900,
+      "name": "tail_handle_arp",
+      "load_start": {
+        "line": 1066,
+        "uptime": 582.123645,
+        "name": "tail_handle_arp"
+      },
+      "inclusive_load_seconds": 19.88921300000004
+    },
+    {
+      "line": 1100,
+      "uptime": 608.554521,
+      "pid": 1836,
+      "tid": 1911,
+      "name": "tail_drop_notif",
+      "load_start": {
+        "line": 1071,
+        "uptime": 594.53808,
+        "name": "tail_drop_notif"
+      },
+      "inclusive_load_seconds": 14.016440999999986
+    },
+    {
+      "line": 1105,
+      "uptime": 626.205847,
+      "pid": 1836,
+      "tid": 1844,
+      "name": "cil_from_netdev",
+      "load_start": {
+        "line": 1102,
+        "uptime": 608.589917,
+        "name": "cil_from_netdev"
+      },
+      "inclusive_load_seconds": 17.615929999999935
+    },
+    {
+      "line": 1110,
+      "uptime": 644.087744,
+      "pid": 1836,
+      "tid": 1900,
+      "name": "tail_handle_ipv",
+      "load_start": {
+        "line": 1107,
+        "uptime": 626.244043,
+        "name": "tail_handle_ipv"
+      },
+      "inclusive_load_seconds": 17.84370100000001
+    },
+    {
+      "line": 1115,
+      "uptime": 658.382457,
+      "pid": 1836,
+      "tid": 1900,
+      "name": "tail_nodeport_n",
+      "load_start": {
+        "line": 1112,
+        "uptime": 644.145668,
+        "name": "tail_nodeport_n"
+      },
+      "inclusive_load_seconds": 14.236789000000044
+    }
+  ],
+  "native_load_failures": 0,
+  "post_phase_recorded": false,
+  "endpoint_deadline": {
+    "source": "vendor/repos/cilium/pkg/endpoint/bpf.go:46",
+    "wait_function": "vendor/repos/cilium/pkg/endpoint/endpoint.go:2733",
+    "binary": ".cache/qemu-arm64-root/usr/local/bin/cilium-agent",
+    "assembly_words": [
+      "MOVD $25600,R2",
+      "MOVK $(54664<<16),R2",
+      "MOVK $(76<<32),R2",
+      "CALL context.WithTimeout"
+    ],
+    "duration_ns": 330000000000,
+    "duration_seconds": 330.0,
+    "endpoint_request_wall_seconds": 221.192356192,
+    "endpoint_wait_started_wall_seconds": 221.31332032,
+    "endpoint_regenerated_wall_seconds": 602.149026144,
+    "recorded_error_wall_seconds": 602.266985168
+  },
+  "scope": "Failed Cilium native startup under the frozen TCG check. Baseline work remains recorded; 33 completed native installations and zero logged native-load failures are partial startup evidence, not a completed native workload. No timeout, workload or program selection changes. Source/binary deadline and event times support a startup-latency explanation without proving each delay is a compiler defect."
+}
