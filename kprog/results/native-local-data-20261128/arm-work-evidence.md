@@ -27,3 +27,19 @@ The activated binary's endpoint-wait timeout is 330 seconds; regeneration
 completed after that deadline. `arm-cilium-failure/` retains the actual error,
 load timeline, binary disassembly and complete raw case. This is a failed
 functional case; Tetragon, Tracee and Katran continue in the same check.
+
+Tetragon completed at 2026-11-28T23:54:48Z: case exit 0, application
+status `ok`, 91 native replacements and
+0 logged load failures. All 13 programs with measured
+post-phase activity have native IDs; unmatched IDs are []. Both phases
+use the same stressor configuration, exercising eventfd, mmap, UDP, socket,
+socket-fd and socket-pair stressors. Socket ports differ: `--sock-port`
+13327 versus 14351 and `--sockfd-port` 13427 versus 14451. All other
+command arguments match. Worker return codes are
+[0] and [0]; actual durations are
+[11.032538431999996] and [11.02106747200014] seconds.
+Full counters and worker outputs are in `arm-tetragon-result.json`;
+`arm-tetragon-raw.tar.gz` retains the seven original case/console records,
+each compared directly to its original. These are functional diagnostics,
+without an exact dynamic-event parity or performance claim. Tracee and Katran
+continue in the same check; the earlier Cilium failure remains recorded.
