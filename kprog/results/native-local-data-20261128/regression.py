@@ -11,7 +11,7 @@ mode = sys.argv[1]
 assert mode in ('before', 'after')
 os.sched_setaffinity(0, {16, 18})
 resource.setrlimit(resource.RLIMIT_AS, (48 * 1024**3, 48 * 1024**3))
-D = OUT / mode
+D = OUT / (sys.argv[2] if len(sys.argv) > 2 else mode)
 D.mkdir(exist_ok=False)
 report = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), mode=mode,
               commands=[], architectures=[])
@@ -40,18 +40,24 @@ def execute(objects):
             flag = ctypes.c_ubyte(0)
             count = ctypes.c_ulong(30)
             plan = D / 'execution-plan.json'
+            addresses = dict(alerted=ctypes.addressof(flag), count=ctypes.addressof(count))
             plan.write_text(json.dumps(dict(version=1, maps=[
-                dict(name='alerted', addr=ctypes.addressof(flag)),
-                dict(name='count', addr=ctypes.addressof(count))])))
+                dict(name=name, addr=value) for name, value in addresses.items()])))
             functions, pages = {}, []
             for entry, obj in objects.items():
                 binary = D / (entry + '.bin')
+                patches = D / (entry + '.map-patches.tsv')
                 p = subprocess.run([str(LINKER), '--input', str(obj), '--symbol', entry,
                     '--mode', 'kernel', '--preserve-entry-abi', '--link-plan', str(plan),
-                    '--output', str(binary)], capture_output=True)
+                    '--output', str(binary), '--output-map-patches', str(patches)], capture_output=True)
                 (D / (entry + '-kernel.stderr')).write_bytes(p.stderr)
                 assert p.returncode == 0, p.stderr
-                code = binary.read_bytes() + b'\xc3'
+                code = bytearray(binary.read_bytes())
+                for line in patches.read_text().splitlines():
+                    name, offset = line.split('\t')
+                    offset = int(offset)
+                    code[offset:offset + 8] = addresses[name].to_bytes(8, 'little')
+                code += b'\xc3'
                 page = mmap.mmap(-1, len(code), prot=mmap.PROT_READ | mmap.PROT_WRITE)
                 page.write(code)
                 address = ctypes.addressof(ctypes.c_char.from_buffer(page))
@@ -103,6 +109,24 @@ try:
             objects[entry] = proof
         if arch == 'x86_64':
             report['execution'] = execute(objects)
+        if mode == 'after':
+            producer_arch = 'x86' if arch == 'x86_64' else 'arm64'
+            actual = ROOT / ('vendor/build/native-bpf/' + producer_arch + '/stage/tracee/tracee.native.o')
+            obj = D / (arch + '-tracee.o')
+            entry = 'tracepoint__sched__sched_process_fork'
+            run([COMPILER, actual, '--symbol', entry, '--prog-type', '17',
+                 '--kernel-btf', KERNEL, '-o', obj], arch + '-tracee-lto')
+            text = run(['llvm-readelf-18', '-s', '-r', obj], arch + '-tracee-elf')
+            assert any('alerted_find_vma_unsupported' in line and
+                       ('GOTPCREL' in line or 'GOT_PAGE' in line or 'GOT_LO12' in line)
+                       for line in text.splitlines()), arch
+            proof = D / (arch + '-tracee.proof.o')
+            run([LINKER, '--input', obj, '--symbol', entry, '--mode', 'proof',
+                 '--output', proof], arch + '-tracee-proof')
+            text = run(['llvm-readelf-18', '-s', proof], arch + '-tracee-proof-elf')
+            assert any('UND' in line and 'alerted_find_vma_unsupported' in line
+                       for line in text.splitlines()), arch
+            row['actual_tracee_global_bound_by_name'] = True
     if mode == 'before':
         assert report['execution']['exitcode'] != 0, report['execution']
     report['status'] = 'pass'
