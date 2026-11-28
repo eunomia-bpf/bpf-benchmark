@@ -1,0 +1,38 @@
+{
+  "parent_commit": "bcc54c868108b7623a518c74a1e0ac04ab8a62e1",
+  "source_sha256": "4ad223372b0814fd29f97a3754256543e3cb488e0e197a9ec688dd279470a584",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-stack-memory/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.512955904006958,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory"
+    ],
+    "exit": 0,
+    "seconds": 2.335155725479126,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1651,
+  "batch": "../m5-cilium-caller-linked-stack-native-entry",
+  "scope": "same actual stack-reader entry derives original native registers and a private-stack byte-region preservation law",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; actual native invocation/adapter byte binding, mapping/alias/text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim"
+}

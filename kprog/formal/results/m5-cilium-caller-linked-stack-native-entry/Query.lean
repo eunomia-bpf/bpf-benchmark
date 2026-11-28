@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory.transport
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory.transport
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory.header_stack
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory.header_stack
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackNativeEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackNativeEntry.entry

@@ -1,0 +1,122 @@
+{
+  "scope": "same actual stack-reader entry derives original native registers and a private-stack byte-region preservation law",
+  "parent_commit": "bcc54c868108b7623a518c74a1e0ac04ab8a62e1",
+  "source_sha256": {
+    "Arm64CiliumCallerNativeStackMemory": "4ad223372b0814fd29f97a3754256543e3cb488e0e197a9ec688dd279470a584",
+    "Arm64CiliumCallerLinkedStackNativeEntry": "2009ce9791f5f584323d0e607fd07dba88d0df582c2ed9f27ceca528b75b2b9b"
+  },
+  "receipts": {
+    "cilium-caller-native-stack-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-stack-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.512955904006958,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-native-stack-memory-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeStackMemory"
+      ],
+      "exit": 0,
+      "seconds": 2.335155725479126,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-native-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-native-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 7.100337028503418,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-native-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackNativeEntry"
+      ],
+      "exit": 0,
+      "seconds": 6.729686975479126,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7199244499206543,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-native-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.266322612762451,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerNativeStackMemory": 379,
+    "Arm64CiliumCallerLinkedStackNativeEntry": 380
+  },
+  "full_jobs": 1651,
+  "root_queries": {
+    "Arm64CiliumCallerNativeStackMemory": [
+      "transport",
+      "header_stack"
+    ],
+    "Arm64CiliumCallerLinkedStackNativeEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted LinkedStackReaderEntry ONCE and existing NativeRegisters.registers; actual storedSecond access and reached stack load equality; actual tail-store stack view/extent/bias readbacks; original byte Region unchanged",
+  "observations": "original native register relation plus same context and tail stack block equality; stack loads/Freeable32bytes/header stack views-size32-bias32; output preserves any supplied-stack Region at origins.stack-32 without adding entry premises; all source resources/readbacks/trace-temporaries/frame-access-frontier",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; actual native invocation/adapter byte binding, mapping/alias/text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
