@@ -1,0 +1,84 @@
+{
+  "scope": "original nine typed defaults compose with linked caller/context/CB prefix to original next statement",
+  "parent_commit": "e374bbbc564ac23d3d8e31a11cba112d2f9e0b92",
+  "source_sha256": "de8b40cece40ceea0b78a351e3752f2cb2763c21a5ba0e39d59bf6c69fdb4a14",
+  "receipts": {
+    "stage1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-defaults/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.007127523422241,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focus1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedDefaults"
+      ],
+      "exit": 0,
+      "seconds": 2.00773286819458,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6085922718048096,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-defaults/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.243586778640747,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 318,
+  "full_jobs": 1585,
+  "root_queries": [
+    "store_row",
+    "run_rows",
+    "execute",
+    "entry"
+  ],
+  "resources": "same original9default Locals/chunks/value declarations and allocation rights derive realstores/readbacks; local-name separation preserves entireABI inclbothpointer and5CB observations, callerframe/access/frontier",
+  "execution": "reuses original defaults row/source/values/after selectors;27linked transitions after actual LinkedCB.entry, same two provider traces and all actual pointer/CB/default stores",
+  "boundary": "linked context-adapter availability/effects remain explicit; downstream table/GPR/flags/vector/header entry and native-global/wholeP/O1O2O4 remain open; no old/newworld equality or providerpurity claim",
+  "old_APIs_changed": false,
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
