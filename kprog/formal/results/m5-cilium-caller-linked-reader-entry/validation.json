@@ -1,0 +1,85 @@
+{
+  "scope": "same actual linked caller entry through original vector pointer loop and derived reader observations",
+  "parent_commit": "5df09991925e6851e93fc6a880d5a52f233a9934",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedReaderEntry": "c597f70061749191bbd4081fc9132fbd0beb0afe571c1615cc6091c1f535f1df"
+  },
+  "receipts": {
+    "cilium-caller-linked-reader-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-reader-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.817392349243164,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-reader-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReaderEntry"
+      ],
+      "exit": 0,
+      "seconds": 5.099588394165039,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6767663955688477,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-reader-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1810429096221924,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 359,
+  "full_jobs": 1626,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedReaderEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original pure Reads predicate and allocation-independent GPR/vector/flag/SP-LR/base memory-readback theorems; accepted SAME actual linked vector-pointer-loop entry",
+  "execution": "same actual linked whole-entry Star used ONCE; observations derived on its reached heap without additional execution or native-state premise",
+  "observations": "SAME actualreachedheap consumer Reads for allGPRword-tags/vectorhalves/flags/SP-LR/defaultbases,plus original64vectorpointers/index32/othertemps/fixed12-tail16/accurateGPR/otherreadbacks/ACTUALlinkedinitializer run-store resources/fulltrace/frame-access-frontier",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution or native-state premise; actual width-store connection/native-whole-state/loadedtext-global/wholeP/O1O2O4 open; capturedexport not asserted equal currentruntime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
