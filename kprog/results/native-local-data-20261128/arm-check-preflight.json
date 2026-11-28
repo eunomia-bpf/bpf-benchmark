@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T23:05:50.919576+00:00",
+  "root_command": [
+    "make",
+    "-n",
+    "-C",
+    "/workspaces/repository",
+    "arm64-qemu-root",
+    "PLATFORM=qemu",
+    "ARCH=arm64",
+    "HOST_KERNEL_BUILD_DIR_ARM64=/workspaces/.agent-state/kprog-ck/build-arm64",
+    "NATIVE_BPF_ARTIFACTS_ARM64=/workspaces/repository/vendor/build/native-bpf/arm64/stage"
+  ],
+  "root_returncode": 0,
+  "root_stdout": "make: Entering directory '/workspaces/repository'\nmake: Nothing to be done for 'arm64-qemu-root'.\nmake: Leaving directory '/workspaces/repository'\n",
+  "script_syntax": "parsed successfully",
+  "functional_command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image-arm64/Makefile",
+    "check",
+    "LOGS=<output>/logs"
+  ],
+  "scope": "Frozen root already current; no image/root/kernel/P rebuild scheduled. Full check retains the entry defaults; this preflight is not a functional outcome."
+}
