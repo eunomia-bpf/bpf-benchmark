@@ -1,0 +1,219 @@
+{
+  "scope": "actual linked caller entry through LR-zero and all64 original vector callbacks on one source execution",
+  "parent_commit": "8a343d8ea2600715c77e82eca13bc1527c6136a2",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedLR": "10c9977006c354af85737d0d124ae29206a99572519c1f4effeeb7c33bd398b8",
+    "Arm64CiliumCallerLinkedVectors": "01bb1d8cc67ff2ef16fc9f40bf253661697ab09d14e891cd9865a1dbf0decc42",
+    "Arm64CiliumCallerLinkedVectorSequence": "bbdc9b8943869c2803a1e314c4943118f1f1a023c759c657c842e74d629a3903",
+    "Arm64CiliumCallerLinkedVectorEntry": "31b3a380760f1c7dca90bba8cc8eb7adcd49c0219d4268d058ca56d0ba2904b3"
+  },
+  "receipts": {
+    "cilium-caller-linked-lr-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-lr/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1326024532318115,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-lr-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLR"
+      ],
+      "exit": 0,
+      "seconds": 2.2470057010650635,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vectors-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vectors/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 76.20722031593323,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vectors-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectors"
+      ],
+      "exit": 0,
+      "seconds": 72.16075110435486,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6245105266571045,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorSequence"
+      ],
+      "exit": 0,
+      "seconds": 2.0274105072021484,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8436048030853271,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.123405933380127,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7302496433258057,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2898292541503906,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 330,
+  "full_jobs": 1597,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedLR": [
+      "execute",
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedVectors": [
+      "layout_data",
+      "layout",
+      "call_ready",
+      "writeback",
+      "input_returns"
+    ],
+    "Arm64CiliumCallerLinkedVectorSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedVectorEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original LR/vector source equalities, vectorTag/Storage/Store/store, pure initialized-prefix/source-chain/temp/frame predicates; original pure observer/frame lemmas; mature generic vector call/return bodies instantiated at actual linked ge/layout/callee",
+  "execution": "real LR-zero allocation-permission-derived store and3 internalsteps; actual linked anonymous vector composite size16/64fieldoffsets checked;64 actual linked kind6 callbacks with explicit reached-heap availability/effects and concrete512byte array lane stores; same linked flag entry composes once",
+  "observations": "all64 vector lanes,LRzero,all4 flags,31 GPR words/tags,both31slot pointer tables,actual linked finalslot resources,fullprovider trace,ABI/CB/default reads,temporaries,callerframe,permissions and allocation frontier on same heap at original VectorSource.after",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution/outcome/layout transport or providerpurity; vectorview/pointerloop/header/native-global/wholeP/O1O2O4 open; captured Clight source not asserted equal to current runtime artifacts",
+  "prior_failed_vector_phases": [
+    {
+      "source_sha256": "547defbc90cf24b97639723290c911fe663865ece43bac94b24ffbd4212805cc",
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-vectors-stage1-source.lean",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-vectors/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 76.75852227210999,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 939,
+      "full_log_sha256": "47ba6a34049a4bdbe7ca90f1134f36ab3199cf370a146b420c7584a5be7599a3",
+      "reason": "default200k timeout abstract nested proof in direct composite .get; downstream freevariable/unknown composite consequences; allproofdata retained; no limit changes"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
