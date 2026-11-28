@@ -1,6 +1,8 @@
 Work evidence for the frozen functional check on image `4ac11a36f634`.
 The current terminal ledger is
-`../core-header-route-20261128/usage-progress-20261128T2204Z.json`.
+`usage-completed-work-20261128T2229Z.json` includes all six completed
+application files. The original controller remains `functional_pass=false`
+because Tracee's shutdown panic interrupted its console result.
 
 | Application | Actual application work |
 |---|---|
@@ -8,6 +10,8 @@ The current terminal ledger is
 | BCC | Both phases run `stress_ng_bcc_hook_hot` with the same configuration and return 0; durations are 11.018922014 and 11.019151391 seconds. All 17 measured active post-phase program IDs are native. |
 | Cilium | Both phases run the forward and reverse endpoint packet workers; each returns 0 with recorded transmit errors 0. All three measured active post-phase program IDs are native; 99 native replacements complete with zero native-load failures. |
 | Tetragon | Both six-stressor workloads return 0 with identical configurations, including eventfd, mmap, udp, sock, sockfd and sockpair. All 24 measured active post-phase IDs are native; 288 native replacements complete with zero native-load failures. |
+| Tracee | Both seven-stressor workloads return 0 with identical configurations; durations are 10.041487955 and 10.035427926 seconds. All 66 measured active post-phase IDs are native; 169 replacements complete with zero native-load failures. |
+| Katran | Both phases use the same four packet workers and 65,535-flow settings. Successful packets exactly match XDP entry counts: 22,358,682 for eBPF and 20,617,969 for native. The VIP and backend counters increase inside both workload windows. |
 
 The OTel reader uses the canonical packaged producer's DWARF layout and C
 metric keys 5 and 6. The producer matches the accepted inventory. Two snapshots
@@ -44,5 +48,17 @@ the captured workload processes and policy-counter visibility; exact policy
 event parity remains a separate question. Both workload outputs and all
 program counters stay in the terminal ledger.
 
-Tracee and Katran are still in the current check. Their
-application and work evidence will be collected as their cases close.
+Tracee's application file reports `ok`. Its recorded work ends at guest uptime
+298.864933; the kernel's null `netfs` retry callback panics at 338.232455 during
+shutdown. The exact stack, disassembly and raw archive are in
+`tracee-shutdown/`. This preserves the failed check outcome alongside the
+completed application evidence; the unchanged-image retry remains in progress.
+
+Katran's within-window VIP counter growth is 15,292,575 packets and 764,628,750
+bytes for eBPF (uptime 96.57–103.37), and 14,452,694 packets and 722,634,700
+bytes for native (128.66–135.63). Both phases also show backend counter growth.
+The source increments these `lb_stats` fields after selecting a destination and
+looking up the VIP and backend statistics maps. These are sparse, non-atomic
+observations of useful load-balancer work. All packet workers return 0; their
+nonzero transmit errors remain in the ledger and raw output. No exact dynamic
+event parity or performance conclusion follows from these functional checks.
