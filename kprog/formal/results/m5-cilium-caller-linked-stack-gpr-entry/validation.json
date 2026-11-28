@@ -1,0 +1,85 @@
+{
+  "scope": "same linked context-CB-default-GPR execution retains actual reached private32byte stack",
+  "parent_commit": "6c76621e27e5b5e1841525c209d04eae47c0ed52",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedStackGPREntry": "ac9fa4984aedd55c5c920f70ca98c7ff59264a688fbc152788bfbe7f83df4e83"
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-gpr-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.973297357559204,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackGPREntry"
+      ],
+      "exit": 0,
+      "seconds": 3.303565502166748,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.708094358444214,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-gpr-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2052392959594727,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 323,
+  "full_jobs": 1635,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedStackGPREntry": [
+      "defaults_stack_frame",
+      "entry"
+    ]
+  },
+  "reuse": "accepted LinkedContextStack.entry ONCE; actual CB and defaults store witnesses, internal-step determinism, original GPR outside-local frames; existing context and GPR outcome contracts unchanged",
+  "observations": "same context witness and complete CB/default/GPR prefix; all31 GPRs, ABI-CB-default reads, exact trace-temporaries, stack loads equal second callback supplied heap, Freeable32bytes, frame-access-frontier",
+  "boundary": "no initial byte or callback purity assertion; remaining table-flag-vector-header stack preservation/native mapping/alias/loaded text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
