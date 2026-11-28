@@ -1,0 +1,338 @@
+{
+  "utc": "2026-11-28T21:09:14.686624+00:00",
+  "mode": "after",
+  "commands": [
+    {
+      "command": [
+        "clang-18",
+        "--target=x86_64-linux-gnu",
+        "-O3",
+        "-fPIC",
+        "-fembed-bitcode=all",
+        "-c",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/input.c",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64.o",
+        "--symbol",
+        "entry",
+        "--prog-type",
+        "0",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-entry.o",
+        "--symbol",
+        "entry",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-entry.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64.o",
+        "--symbol",
+        "other",
+        "--prog-type",
+        "0",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-other.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-other.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-other.o",
+        "--symbol",
+        "other",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-other.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/tracee/tracee.native.o",
+        "--symbol",
+        "tracepoint__sched__sched_process_fork",
+        "--prog-type",
+        "17",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-tracee.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-tracee.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-tracee.o",
+        "--symbol",
+        "tracepoint__sched__sched_process_fork",
+        "--mode",
+        "proof",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-tracee.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/x86_64-tracee.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "clang-18",
+        "--target=aarch64-linux-gnu",
+        "-O3",
+        "-fPIC",
+        "-fembed-bitcode=all",
+        "-c",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/input.c",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64.o",
+        "--symbol",
+        "entry",
+        "--prog-type",
+        "0",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-entry.o",
+        "--symbol",
+        "entry",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-entry.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64.o",
+        "--symbol",
+        "other",
+        "--prog-type",
+        "0",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-other.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-other.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-other.o",
+        "--symbol",
+        "other",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-other.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o",
+        "--symbol",
+        "tracepoint__sched__sched_process_fork",
+        "--prog-type",
+        "17",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-tracee.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-tracee.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-tracee.o",
+        "--symbol",
+        "tracepoint__sched__sched_process_fork",
+        "--mode",
+        "proof",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-tracee.proof.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/after-bound/aarch64-tracee.proof.o"
+      ],
+      "returncode": 0
+    }
+  ],
+  "architectures": [
+    {
+      "architecture": "x86_64",
+      "entries": [
+        {
+          "entry": "entry",
+          "externally_bound": [
+            "alerted",
+            "count"
+          ]
+        },
+        {
+          "entry": "other",
+          "externally_bound": [
+            "alerted",
+            "count"
+          ]
+        }
+      ],
+      "actual_tracee_global_bound_by_name": true
+    },
+    {
+      "architecture": "aarch64",
+      "entries": [
+        {
+          "entry": "entry",
+          "externally_bound": [
+            "alerted",
+            "count"
+          ]
+        },
+        {
+          "entry": "other",
+          "externally_bound": [
+            "alerted",
+            "count"
+          ]
+        }
+      ],
+      "actual_tracee_global_bound_by_name": true
+    }
+  ],
+  "execution": {
+    "exitcode": 0,
+    "result": {
+      "values": [
+        31,
+        32,
+        91,
+        92
+      ],
+      "count": 91,
+      "flag": 1
+    }
+  },
+  "status": "pass"
+}

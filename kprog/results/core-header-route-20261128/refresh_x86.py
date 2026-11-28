@@ -43,9 +43,9 @@ def verify_copy(cid,remote,expected,directory=False):
  assert seen==set(expected),(remote,'missing files',set(expected)-seen)
  return dict(command=command,files=len(seen),bytes=total,all_payload_bytes_equal=True)
 try:
- save();producer=json.loads((OUT/'producer-regeneration-entry-controller.json').read_text())
- assert producer['status']=='complete' and producer['all_architectures_build']
- r['producer']=dict(pid=producer['pid'],ended_utc=producer['ended_utc'])
+ save();producer=json.loads((OUT/'producer-regeneration-entry-review.json').read_text())
+ assert producer['all_architectures_build']
+ r['producer']=dict(pid=producer['controller_pid'],ended_utc=producer['ended_utc'])
  with open(LOCKS/'image','a') as image,open(LOCKS/'build-c','a') as build:
   fcntl.flock(image,fcntl.LOCK_EX);fcntl.flock(build,fcntl.LOCK_EX)
   assert output(['git','branch','--show-current'])=='master'

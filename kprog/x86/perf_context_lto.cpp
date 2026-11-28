@@ -441,9 +441,8 @@ int main(int argc, char **argv) {
   for (auto &G : M->globals()) {
     if (G.hasSection() && G.getSection() == ".maps" && G.hasInitializer())
       G.setInitializer(Constant::getNullValue(G.getValueType()));
-    // Source-local mutable data shares the application's BPF data map across
-    // entries. Preserve its name and use the existing interposable map binding
-    // instead of a PC-relative copy in the executable image's literal pool.
+    // Mutable source globals share the application's BPF data map across
+    // entries through their original names and interposable map binding.
     else if (G.hasLocalLinkage() && !G.isConstant()) {
       G.setLinkage(GlobalValue::ExternalLinkage);
       G.setDSOLocal(false);

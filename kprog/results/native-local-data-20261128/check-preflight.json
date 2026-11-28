@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-28T21:10:45.536400+00:00",
+  "command": [
+    "make",
+    "-n",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "CPUS=8-15",
+    "LOGS=/workspaces/repository/kprog/results/native-local-data-20261128/dryrun-logs",
+    "VNG_FLAGS=--console 65061 --verbose"
+  ],
+  "returncode": 0,
+  "dryrun": "install -d /workspaces/repository/kprog/results/native-local-data-20261128/dryrun-logs\nfor a in otelcol-ebpf-profiler/profiling bcc/set cilium/agent tetragon/observer tracee/monitor katran; do \\\n  log=/workspaces/repository/kprog/results/native-local-data-20261128/dryrun-logs/$(date -u +%Y%m%dT%H%M%SZ)-check-$(echo $a | tr / _).log; \\\n  make -f /workspaces/repository/kprog/perf/one-image/Makefile corpus APPS=$a SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1 > $log 2>&1 && rc=0 || rc=$?; \\\n  echo \"$(date -u +%FT%TZ) check $a rc=$rc run=$(grep -o '\"artifact_run_dir\": \"[^\"]*\"' $log | tail -1 | cut -d'\"' -f4)\" >> /workspaces/repository/kprog/results/native-local-data-20261128/dryrun-logs/check.log; \\\ndone\n",
+  "stderr": "",
+  "regression_status": "pass",
+  "same_frozen_entry": true,
+  "initial_preflight": "First attempt used a missing LOGS directory; shell redirection failed before guest launch. Created the result logs directory and repeated the dry run."
+}

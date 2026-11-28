@@ -19,6 +19,18 @@ reference, which proof extraction rejects. Both mutable globals have zero
 interposable references in that object. Its complete compiler and linker
 diagnostics remain under `before/`.
 After rebuilding the canonical compiler, run the `after` target.
+The corrected compiler passes both ISA relocation/proof checks. The actual
+Tracee sched-process-fork entry keeps `alerted_find_vma_unsupported` as a named
+external proof reference on both ISAs. The x86 executable regression returns
+31/32 and 91/92 across two entries and two externally supplied storage states;
+the shared count ends at 91 and the alert byte at 1. The first execution
+harness omitted the loader's map-patch application; its zero-address fault and
+subsequent correction are retained in `first-after-records.tar.gz`.
+
+`run_check.py` uses the accepted canonical producer receipt to replace the
+single x86 runtime image, verifies its payload with the existing image recipe,
+then launches the frozen default six-app functional check on host CPUs 8–15.
+Application outcomes and work evidence remain the next acceptance step.
 These are component regression checks; application acceptance uses the frozen
 functional-check entry. The verbose six-app run passed five apps; Tracee's
 case returned 2 after its guest exited 255. Its raw evidence is collected by
