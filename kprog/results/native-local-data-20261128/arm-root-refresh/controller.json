@@ -1,0 +1,59 @@
+{
+  "pid": 1804006,
+  "started_utc": "2026-11-28T23:03:26.862672+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository",
+        "arm64-qemu-root",
+        "PLATFORM=qemu",
+        "ARCH=arm64",
+        "HOST_KERNEL_BUILD_DIR_ARM64=/workspaces/.agent-state/kprog-ck/build-arm64",
+        "NATIVE_BPF_ARTIFACTS_ARM64=/workspaces/repository/vendor/build/native-bpf/arm64/stage",
+        "JOBS=2",
+        "-W",
+        "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+        "-o",
+        "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-root-refresh/root-export.log",
+      "returncode": 0
+    }
+  ],
+  "scope": "Existing ARM root replacement from the refreshed image; published old-root records retained. CPU16/18,48GiB,imageEX. No image/kernel/P/guest/benchmark changes.",
+  "source_revision": "fa85c4abe19170a8847e2e51b4dc408c9cbb65d2",
+  "arm_image_before": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "x86_image_before": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "preservation_revision": "db2aeea6489854f453a32ded3105ccc534ca9e99",
+  "phase": "functional-check-pending",
+  "preserved_members_rechecked": 465,
+  "old_root_retired_utc": "2026-11-28T23:03:28.565218+00:00",
+  "payload": [
+    {
+      "path": "/artifacts/user/native-bpf/arm64/kprog-perf-context-lto",
+      "bytes": 994880,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/usr/local/bin/native-link",
+      "bytes": 2689760,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/usr/local/lib/bpfrejit/libnative_loader.so",
+      "bytes": 1057368,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/qemu-init",
+      "bytes": 1205,
+      "all_bytes_equal": true
+    }
+  ],
+  "arm_image_after": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "x86_image_after": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "ended_utc": "2026-11-28T23:03:35.358267+00:00"
+}
