@@ -1,0 +1,79 @@
+{
+  "pid": 1782702,
+  "started_utc": "2026-11-28T22:50:47.531600+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository/vendor/bpf",
+        "ARCH=arm64",
+        "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+        "JOBS=2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-components-refresh/build-0.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--target",
+        "aarch64-unknown-linux-gnu",
+        "--manifest-path",
+        "/workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml",
+        "-j2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-components-refresh/build-1.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "/workspaces/repository/runner/build-arm64-llvmbpf",
+        "--target",
+        "native_loader_shared",
+        "-j2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-components-refresh/build-2.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-strip",
+        "--strip-unneeded",
+        "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-components-refresh/build-3.log",
+      "returncode": 0
+    }
+  ],
+  "scope": "Existing ARM compiler, cross linker and loader only; CPU16/18,48GiB,max2,imageEX. No P/kernel/image/root/guest/framework changes.",
+  "source_revision": "3714e06381eb3036353b07e3ef689e566bc709c1",
+  "x86_image_before": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "phase": "image-refresh-pending",
+  "products": [
+    {
+      "path": "vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+      "bytes": 994880,
+      "elf_machine": 183
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2689760,
+      "elf_machine": 183
+    },
+    {
+      "path": "runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1057368,
+      "elf_machine": 183
+    }
+  ],
+  "x86_image_after": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "ended_utc": "2026-11-28T22:51:13.314085+00:00"
+}
