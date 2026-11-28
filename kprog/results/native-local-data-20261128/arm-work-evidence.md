@@ -4,10 +4,11 @@ replacements complete with zero load failures. Both programs with measured
 post-phase activity have native IDs: scheduler tracepoint 43 (34 calls) and
 profiler entry 45 (578,664 calls).
 
-Both phases use the same ten worker configurations: two each for Python, Ruby,
-Node.js, Perl and PHP. Every worker returns 0 and retains its operation count,
-elapsed time and sink in the original output. Worker commands request ten
-seconds; recorded durations include interpreter startup and reach roughly
+Both phases use the same eleven worker configurations: two each for Python,
+Ruby, Node.js, Perl and PHP, plus one stress-ng CPU worker. All eleven return 0.
+The ten language workers retain their operation counts, elapsed times and
+sinks; stress-ng retains its metrics. Worker commands request ten seconds;
+recorded durations include interpreter startup and reach roughly
 thirty seconds under TCG. These remain functional diagnostics. No performance
 or exact dynamic-unwind parity conclusion follows from these observations.
 
