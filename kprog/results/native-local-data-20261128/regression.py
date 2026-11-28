@@ -29,6 +29,9 @@ source.write_text('''static _Bool alerted;
 static unsigned long count = 3;
 unsigned long entry(void *ctx) { if (!alerted) alerted = 1; return count++ + alerted; }
 unsigned long other(void *ctx) { return count + alerted; }
+extern unsigned long target(void *ctx);
+static unsigned long (*dispatch)(void *) = target;
+unsigned long helper_entry(void *ctx) { return dispatch(ctx); }
 ''')
 
 def execute(objects):
@@ -110,6 +113,15 @@ try:
         if arch == 'x86_64':
             report['execution'] = execute(objects)
         if mode == 'after':
+            helper = D / (arch + '-helper.o')
+            run([COMPILER, native, '--symbol', 'helper_entry', '--prog-type', '0',
+                 '--kernel-btf', KERNEL, '-o', helper], arch + '-helper-lto')
+            text = run(['llvm-readelf-18', '-s', '-r', helper], arch + '-helper-elf')
+            row['unwritten_function_slot_folded'] = not any(
+                'dispatch' in line and ('GOTPCREL' in line or 'GOT_PAGE' in line or 'GOT_LO12' in line)
+                for line in text.splitlines())
+            assert row['unwritten_function_slot_folded'], arch
+            assert any('UND' in line and 'target' in line for line in text.splitlines()), arch
             producer_arch = 'x86' if arch == 'x86_64' else 'arm64'
             actual = ROOT / ('vendor/build/native-bpf/' + producer_arch + '/stage/tracee/tracee.native.o')
             obj = D / (arch + '-tracee.o')
@@ -127,6 +139,16 @@ try:
             assert any('UND' in line and 'alerted_find_vma_unsupported' in line
                        for line in text.splitlines()), arch
             row['actual_tracee_global_bound_by_name'] = True
+            actual = ROOT / ('vendor/build/native-bpf/' + producer_arch + '/stage/tetragon/bpf_execve_event_v61.native.o')
+            obj = D / (arch + '-tetragon.o')
+            run([COMPILER, actual, '--symbol', 'execve_send', '--prog-type', '17',
+                 '--kernel-btf', KERNEL, '-o', obj], arch + '-tetragon-lto')
+            text = run(['llvm-readelf-18', '-s', '-r', obj], arch + '-tetragon-elf')
+            assert not any(line.split()[-1:] == ['probe_read'] for line in text.splitlines()), arch
+            proof = D / (arch + '-tetragon.proof.o')
+            run([LINKER, '--input', obj, '--symbol', 'execve_send', '--mode', 'proof',
+                 '--output', proof], arch + '-tetragon-proof')
+            row['actual_tetragon_helper_slot_folded'] = True
     if mode == 'before':
         assert report['execution']['exitcode'] != 0, report['execution']
     report['status'] = 'pass'
