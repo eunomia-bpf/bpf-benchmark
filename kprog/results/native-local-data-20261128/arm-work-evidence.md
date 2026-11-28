@@ -16,3 +16,5 @@ or exact dynamic-unwind parity conclusion follows from these observations.
 `arm-otel-raw.tar.gz` retains the six original result files and the completed
 case console. Every archived member was compared directly to its original.
 BCC and the remaining four applications are still in the same default check.
+
+BCC completed at 2026-11-28T23:16:38Z: case exit 0, application status `ok`, 23 native replacements and 0 load failures. All 13 programs with measured post-phase activity have native IDs. Worker configurations match between phases; recorded worker durations are [10.71327248] and [12.73157702399999] seconds. Full counters and outputs are in `arm-bcc-result.json`, with the original case in `arm-bcc-raw.tar.gz`. Cilium and the remaining three applications are pending.
