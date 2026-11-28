@@ -1,0 +1,38 @@
+{
+  "parent_commit": "1ea9c1852ad31663d3eaba012f6b30fa2e6a2887",
+  "source_sha256": "6a1bc55fbef8a9492e223696ba5d94dc505a663d544780fc2c3848195b2ec6d0",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-stack-header-entry/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.4317028522491455,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackHeaderEntry"
+    ],
+    "exit": 0,
+    "seconds": 3.814347267150879,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1649,
+  "batch": "../m5-cilium-caller-linked-stack-reader-entry",
+  "scope": "same reached context-stack witness through fixed header12/null64/tail16/vector-pointer-loop and consumer reader derivations",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; native registers/stack byte mapping/alias/text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim"
+}
