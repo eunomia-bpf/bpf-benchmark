@@ -62,3 +62,21 @@ looking up the VIP and backend statistics maps. These are sparse, non-atomic
 observations of useful load-balancer work. All packet workers return 0; their
 nonzero transmit errors remain in the ledger and raw output. No exact dynamic
 event parity or performance conclusion follows from these functional checks.
+
+The unchanged-image retry has now completed OTel, BCC, Cilium and Tetragon.
+OTel's inside-window attempt/frame growth is 37,567,488/34,472,018 for eBPF
+and 40,645,529/37,192,215 for native; captured maximum stack lengths are 35/41
+and maximum tail-call counts 10/12. Both inside-window native snapshots resolve
+all ten program-array targets to recorded native IDs. The packaged layout is
+reused on the same runtime image; exact records are in
+`retry-unwind-work-20261128T2236Z.json`.
+
+Tetragon's retry completes 288 native replacements with zero load failures;
+all 34 programs with measured post-phase activity have native IDs. Both
+six-stressor workloads return 0 (10.099179470 and 10.099561858 seconds).
+Fourteen stress processes appear inside each workload phase. The captured
+policy-POST totals remain at startup values in both phases; these snapshots
+do not demonstrate exact event parity. Workload output and program counters
+are in `retry-tetragon-work-20261128T2238Z.json`, and the source-defined policy
+reader output is `../core-header-route-20261128/retry-policy-work-20261128T2237Z.json`.
+Tracee and Katran remain pending in this retry.
