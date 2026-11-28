@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackTagEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackTagEntry.entry
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedScalarEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedScalarEntry.entry

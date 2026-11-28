@@ -1,0 +1,37 @@
+{
+  "parent_commit": "44fd78bf9e527d2eb3ed3027081e215cc4283250",
+  "source_sha256": "34acf868dfc33710493a666ec542ab55a61c7a75d0da6119ac804468d34d07b0",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-entry-scalars/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.6418585777282715,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars"
+    ],
+    "exit": 0,
+    "seconds": 1.9273416996002197,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1600,
+  "scope": "actual linked caller entry through eight stack-tag zero stores and original SP-zero/is_xdp-one assignments on one source execution",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution or outcome transport/purity; helper/ABI/context/header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to current runtime artifacts"
+}

@@ -1,0 +1,154 @@
+{
+  "scope": "actual linked caller entry through eight stack-tag zero stores and original SP-zero/is_xdp-one assignments on one source execution",
+  "parent_commit": "44fd78bf9e527d2eb3ed3027081e215cc4283250",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedStackTagEntry": "d5290f0d079097c00822c4604bf27c14d120279f7516525bc993c1bd9a3b540f",
+    "Arm64CiliumCallerLinkedEntryScalars": "34acf868dfc33710493a666ec542ab55a61c7a75d0da6119ac804468d34d07b0",
+    "Arm64CiliumCallerLinkedScalarEntry": "0d37e7e1ab7eb09ca56cd6d4a56b84153228ac7311098a57d3d3938716342b42"
+  },
+  "receipts": {
+    "cilium-caller-linked-stack-tag-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-tag-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.106144905090332,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-tag-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackTagEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.319610834121704,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-entry-scalars-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-entry-scalars/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6418585777282715,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-entry-scalars-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntryScalars"
+      ],
+      "exit": 0,
+      "seconds": 1.9273416996002197,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-scalar-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-scalar-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 9.306881427764893,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-scalar-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedScalarEntry"
+      ],
+      "exit": 0,
+      "seconds": 9.854022741317749,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.753175735473633,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-scalar-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3641517162323,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 333,
+  "full_jobs": 1600,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedStackTagEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedEntryScalars": [
+      "store_row",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedScalarEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "public world-parameterized stack_tags_initialized_bound instantiated at actual linked ge; original source declarations/locals/writable/separation and pure observer/frame facts; CompCert actual evaluator/assignment and memory lemmas",
+  "execution": "eight real stack-tag byte stores/24 internalsteps,then two permission-derived real SP/is_xdp stores/6 internalsteps; same linked vector entry composes once; actual linked table initializer run/store witnesses retained through frame extensions",
+  "observations": "SPzero/is_xdpone/eightstacktags/all64vectorlanes/LRzero/all4flags/31GPRwords-tags/bothpointertables/actual-linked-slotresources/ABI-CB/fullprovidertrace/temporaries/callerframe/access/frontier at original EntryScalars.after; default slot6 reads1 from same actual is_xdp block,other defaults retain values",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution or outcome transport/purity; helper/ABI/context/header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to current runtime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
