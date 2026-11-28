@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters.tag_not_code
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters.tag_not_code
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters.registers
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters.registers
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackCodeEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackCodeEntry.entry

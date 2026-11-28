@@ -1,0 +1,122 @@
+{
+  "scope": "same actual stack-native entry derives existing code-register observation for arbitrary labels from original non-CODE9 initial tags",
+  "parent_commit": "0bef50650c01e8839713d2f2b7da7a1eab18b817",
+  "source_sha256": {
+    "Arm64CiliumCallerCodeRegisters": "e9b11b9e384c70d52e1440964d862808e786ba597ac1a9469e1340d0ded1b399",
+    "Arm64CiliumCallerLinkedStackCodeEntry": "3ffcd3d5a5c04b4c1fe4ec8380af384dec86fd5b8c6aaf3847a60ce4a2eba539"
+  },
+  "receipts": {
+    "cilium-caller-code-registers-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-code-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5957813262939453,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-code-registers-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters"
+      ],
+      "exit": 0,
+      "seconds": 1.8362584114074707,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-code-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-code-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 8.09627366065979,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-code-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackCodeEntry"
+      ],
+      "exit": 0,
+      "seconds": 8.546609878540039,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.738996744155884,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-code-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3385846614837646,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerCodeRegisters": 362,
+    "Arm64CiliumCallerLinkedStackCodeEntry": 383
+  },
+  "full_jobs": 1653,
+  "root_queries": {
+    "Arm64CiliumCallerCodeRegisters": [
+      "tag_not_code",
+      "registers"
+    ],
+    "Arm64CiliumCallerLinkedStackCodeEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted LinkedStackNativeEntry ONCE and existing Arm64CodeRegisters.Represents; original initial tags0-1-10, consumer Reads and precise native invocation matches; original stack byte-preservation law retained",
+  "observations": "existing code-register and numeric-register observations plus all same context/stack/header/resources/Reads/conditional byte-region law/traces/temps/frame-access-frontier; arbitrary partial labels, no initialCODE9 or identity-map premise",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; formal adapter interpretation versus native compiler branch, actual native invocation byte binding, mapping/alias/loaded text-globals-PC/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

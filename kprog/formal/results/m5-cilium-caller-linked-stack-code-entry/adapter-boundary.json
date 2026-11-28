@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-28T23:10:03Z",
+  "head": "66d3f3b741778796685782989f63dc84ee694e1d",
+  "sources": {
+    "kprog/formal/c/Platform.h": {
+      "sha256": "7e849c24b4e9850cf54493552c8bba6f62c5c466697575e45c1e291a0ba87201",
+      "bytes": 4918
+    },
+    "kprog/arm64/arm64_sim_local_bpf.h": {
+      "sha256": "0d98819cce788c790b40502d4791dca43333470ee903723ee111e0746a03cce9",
+      "bytes": 176396
+    },
+    "kprog/formal/oracles/test_arm64_context_host.c": {
+      "sha256": "c1691280ffdb43b995b4bbbec548e2d41635a1ea998572b1323a11542ec67c0c",
+      "bytes": 9647
+    }
+  },
+  "command": [
+    "git",
+    "grep",
+    "-n",
+    "kprog_c_context_pointer",
+    "--",
+    "*.h",
+    "*.c",
+    "*.cpp",
+    "*.hpp",
+    "*.py"
+  ],
+  "complete_output": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/context-pointer-tracked-source-search-20261128.log",
+  "complete_output_sha256": "a6c15d596f7c3e43fbb151848f0ad49d463992b8a471b9a0d0a1bf6baf172e25",
+  "finding": "ARM64_SIM_L_ENTRY_XDP_FIELD uses kprog_c_context_pointer only under __COMPCERT__; else reads ((void *)(long)(CTX)->FIELD). Simulator field loads have corresponding compiler-selected adapter branches. Platform.h declares formal external semantics; no production C body is expected for this compiler-only symbol.",
+  "proof_boundary": "formal adapter interpretation must match native verifier-converted pointer exposure and effects; host test adapters alone do not prove this. No runtime missing-symbol or defect claim.",
+  "changes": "read-only inspection; no runtime/header/benchmark change"
+}

@@ -1,0 +1,38 @@
+{
+  "parent_commit": "0bef50650c01e8839713d2f2b7da7a1eab18b817",
+  "source_sha256": "e9b11b9e384c70d52e1440964d862808e786ba597ac1a9469e1340d0ded1b399",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-code-registers/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.5957813262939453,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerCodeRegisters"
+    ],
+    "exit": 0,
+    "seconds": 1.8362584114074707,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1653,
+  "batch": "../m5-cilium-caller-linked-stack-code-entry",
+  "scope": "same actual stack-native entry derives existing code-register observation for arbitrary labels from original non-CODE9 initial tags",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; formal adapter interpretation versus native compiler branch, actual native invocation byte binding, mapping/alias/loaded text-globals-PC/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim"
+}
