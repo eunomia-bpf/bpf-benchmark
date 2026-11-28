@@ -1,0 +1,37 @@
+{
+  "parent_commit": "d1ccb5ec0fba5cc27249bc950574370b08e8b33e",
+  "source_sha256": "b8bb2dcc6c382538dacdd2a03467316d94131cb78a0cc0e3e75fea7d7fdd423f",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-vector-pointer-loop-values/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.6540601253509521,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopValues"
+    ],
+    "exit": 0,
+    "seconds": 2.000633955001831,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1625,
+  "scope": "same actual linked caller entry through original complete vector-pointer loop",
+  "boundary": "actual linked provider contracts explicit; no oldworld evaluation/steps/outcome/globalenv transport; priorNULL64 replaced by actualvectorpointers; reader/native-whole-state/loadedtext-global/wholeP/O1O2O4 open; capturedexport not asserted equal currentruntime artifacts"
+}

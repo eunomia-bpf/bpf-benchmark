@@ -1,0 +1,227 @@
+{
+  "scope": "same actual linked caller entry through original complete vector-pointer loop",
+  "parent_commit": "d1ccb5ec0fba5cc27249bc950574370b08e8b33e",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedVectorPointerLoopValues": "b8bb2dcc6c382538dacdd2a03467316d94131cb78a0cc0e3e75fea7d7fdd423f",
+    "Arm64CiliumCallerLinkedVectorPointerLoopMemory": "d0dbaf75ace78b6510a941fda09eb7dec7f700e91ccaac2134ecf10a4eeccc4f",
+    "Arm64CiliumCallerLinkedVectorPointerLoopIteration": "e85ba2b0165293971242704aad5b5cfc564bbd2abe4057134882ec2960c74539",
+    "Arm64CiliumCallerLinkedVectorPointerLoopSequence": "efaa5cba901af703611d2d4b6cf6eb3370fa6949fe1d8db2a2ec84722075d8d5",
+    "Arm64CiliumCallerLinkedVectorPointerLoopEntry": "35a4856f43745f903d2fba35281084cb280734ffd98895ceca9a8c7b46fd26d5"
+  },
+  "receipts": {
+    "cilium-caller-linked-vector-pointer-loop-values-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-values/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6540601253509521,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-values-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopValues"
+      ],
+      "exit": 0,
+      "seconds": 2.000633955001831,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.4936230182647705,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopMemory"
+      ],
+      "exit": 0,
+      "seconds": 1.796985387802124,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-iteration-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-iteration/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.667757272720337,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-iteration-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopIteration"
+      ],
+      "exit": 0,
+      "seconds": 1.9948523044586182,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.61411714553833,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopSequence"
+      ],
+      "exit": 0,
+      "seconds": 1.895460844039917,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.343695878982544,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-vector-pointer-loop-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorPointerLoopEntry"
+      ],
+      "exit": 0,
+      "seconds": 4.7163801193237305,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.602409839630127,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-vector-pointer-loop-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.261610269546509,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 358,
+  "full_jobs": 1625,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedVectorPointerLoopValues": [
+      "target_locations",
+      "source_values",
+      "condition_values",
+      "increment_values"
+    ],
+    "Arm64CiliumCallerLinkedVectorPointerLoopMemory": [
+      "assign"
+    ],
+    "Arm64CiliumCallerLinkedVectorPointerLoopIteration": [
+      "iteration",
+      "initialized",
+      "exited"
+    ],
+    "Arm64CiliumCallerLinkedVectorPointerLoopSequence": [
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedVectorPointerLoopEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original source AST, pure index arithmetic/casts, memory-only Store/store and Initialized/observer/frame predicates; accepted actual header array/vector composite layouts",
+  "execution": "four setup steps,32 iterations of11steps with64 permission-derived actual header pointer stores,six exit steps;362 internalsteps composed ONCE with SAME actual linked typed-tail entry",
+  "observations": "all64actual vector-pointer readbacks,index temporary32/other temps retained,12fixed+16typedtailreads,accurateCurrentGPR,helpers/scalars/stacktags/vectors/LR/flags/tables/ACTUALlinked initializer run-store resources/ABI-CB/defaults/fulltrace/frame-access-frontier",
+  "boundary": "actual linked provider contracts explicit; no oldworld evaluation/steps/outcome/globalenv transport; priorNULL64 replaced by actualvectorpointers; reader/native-whole-state/loadedtext-global/wholeP/O1O2O4 open; capturedexport not asserted equal currentruntime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
