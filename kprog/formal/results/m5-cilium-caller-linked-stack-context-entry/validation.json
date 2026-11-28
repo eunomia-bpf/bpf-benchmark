@@ -1,0 +1,226 @@
+{
+  "scope": "same reached context-stack witness through8tag stores,2scalar stores,helper-ABI stores and3contextGPR updates",
+  "parent_commit": "08cd2aaaf46fd52a5968c10cf74619f6fbb58349",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedReachedStackTagEntry": "bff57c84cca0857beb9165a0a6774b90d1321451c6f737cb594193df9c83c473",
+    "Arm64CiliumCallerLinkedStackScalarEntry": "ccd3908b19a35169257b19c84fdb041be7d9e535194fe5f90c8e5a4ae3ba6519",
+    "Arm64CiliumCallerLinkedStackHelperEntry": "2735ceebd0551517c8697bcec8c895ada7709eb5dd3bf34a7cbcc147d02bdfbc",
+    "Arm64CiliumCallerLinkedStackABIEntry": "f487122da0ffaa78007c44d606d330f6ed9b94976ff2c8b9c8167b2a550845b2",
+    "Arm64CiliumCallerLinkedStackContextEntry": "ceecc21f0f6dec0374bc56a39ec41fcb1dbcb7c86bdf2f444a43a16fe95a4f4e"
+  },
+  "receipts": {
+    "cilium-caller-linked-reached-stack-tag-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-reached-stack-tag-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.05367112159729,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-reached-stack-tag-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReachedStackTagEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.398136615753174,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-scalar-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-scalar-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 9.292694807052612,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-scalar-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackScalarEntry"
+      ],
+      "exit": 0,
+      "seconds": 9.616767644882202,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-helper-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-helper-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5715134143829346,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-helper-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackHelperEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.9066474437713623,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-abi-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-abi-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.995577573776245,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-abi-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackABIEntry"
+      ],
+      "exit": 0,
+      "seconds": 3.2977099418640137,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-context-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-context-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.364010810852051,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-stack-context-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackContextEntry"
+      ],
+      "exit": 0,
+      "seconds": 3.713991165161133,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.616894006729126,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-context-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2751121520996094,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedReachedStackTagEntry": 337,
+    "Arm64CiliumCallerLinkedStackScalarEntry": 340,
+    "Arm64CiliumCallerLinkedStackHelperEntry": 343,
+    "Arm64CiliumCallerLinkedStackABIEntry": 346,
+    "Arm64CiliumCallerLinkedStackContextEntry": 349
+  },
+  "full_jobs": 1644,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedReachedStackTagEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedStackScalarEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedStackHelperEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedStackABIEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedStackContextEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted world-parametric StackTags at actual linked ge, actual LinkedEntryScalars/LinkedHelperSetup/LinkedABIBase/LinkedContextGPR once each; original bound_frame/allocated block separation and checked stack identifiers; same ContextStack.Reached retained",
+  "observations": "all stack loads equal second context supplied heap; Freeable32byte permission, correctly updated CurrentGPR/scalars/helpers/ABI/default6-7-8, stacktag/LR/flags/vector/table/CB reads, both actual linked last-slot run/store resources, exact trace-temporaries/frame-access-frontier",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; remaining header-null-tail-loop stack preservation/native mapping/alias/text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

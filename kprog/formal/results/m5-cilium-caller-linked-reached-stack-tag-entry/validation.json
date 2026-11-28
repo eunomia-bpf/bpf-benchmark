@@ -1,0 +1,38 @@
+{
+  "parent_commit": "08cd2aaaf46fd52a5968c10cf74619f6fbb58349",
+  "source_sha256": "bff57c84cca0857beb9165a0a6774b90d1321451c6f737cb594193df9c83c473",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-reached-stack-tag-entry/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.05367112159729,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReachedStackTagEntry"
+    ],
+    "exit": 0,
+    "seconds": 2.398136615753174,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1644,
+  "batch": "../m5-cilium-caller-linked-stack-context-entry",
+  "scope": "same reached context-stack witness through8tag stores,2scalar stores,helper-ABI stores and3contextGPR updates",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; remaining header-null-tail-loop stack preservation/native mapping/alias/text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim"
+}
