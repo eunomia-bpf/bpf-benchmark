@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T22:47:37.745176+00:00",
+  "controller": "kprog/results/core-header-route-20261128/x86-check-usage-retry-controller.json",
+  "controller_pid": 1746877,
+  "members": 6469,
+  "logical_bytes": 808498026,
+  "parts": [
+    {
+      "name": "check.tar.zst.part-000",
+      "bytes": 47185920
+    },
+    {
+      "name": "check.tar.zst.part-001",
+      "bytes": 47185920
+    },
+    {
+      "name": "check.tar.zst.part-002",
+      "bytes": 31407026
+    }
+  ],
+  "archive_comparison_command": "cat check.tar.zst.part-* | zstd -dc | tar -df -",
+  "archive_comparison_returncode": 0,
+  "originals_retained": true,
+  "scope": "All closed retry cases, observer outputs, controller and parent log. No hash evidence; tar comparison checks originals directly. Exact duplicate retirement follows publication and Git-byte comparison."
+}
