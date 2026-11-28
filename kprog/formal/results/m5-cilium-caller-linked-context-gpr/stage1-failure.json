@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-context-gpr-stage1-source.lean",
+  "source_sha256": "20e545c07aef1dbf3d03800f998ea6f0caaff00765d54eb78f45f9eba231ed39",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 69.91754579544067,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 1888,
+  "full_log_sha256": "63c47873d1da9c7a4aaf4592702b2a4c9b067f29c540c2ffc3ed2a19d5e52163",
+  "reason": "default recursion512 during concrete linked env reduction in pointer offset/size; permission rewrite mismatched actual allocation sizeof old ge; preserve same allocation and actual linked execution semantics"
+}

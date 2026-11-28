@@ -1,0 +1,169 @@
+{
+  "scope": "actual linked caller entry through original context GPR pointer/tag assignments on one source execution",
+  "parent_commit": "60f9d897a997726bafd291ad588fb64499cd9519",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedContextGPR": "7c23dd117aef3a45d5ce8a5acdb59500ddf7446aa95e5c733310f9b9c48794ea",
+    "Arm64CiliumCallerLinkedContextEntry": "51d40905ce1ec5df47d342c63f188a97e07bf715b45d5ede02c8e722ad4360f0"
+  },
+  "receipts": {
+    "cilium-caller-linked-context-gpr-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 66.45872354507446,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-context-gpr-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR"
+      ],
+      "exit": 0,
+      "seconds": 67.699942111969,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-context-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.1038284301757812,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-context-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextEntry"
+      ],
+      "exit": 0,
+      "seconds": 3.467745065689087,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.77986741065979,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.406402587890625,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 339,
+  "full_jobs": 1606,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedContextGPR": [
+      "pointer_layout",
+      "store_row",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedContextEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "already accepted actual linked GPR composite binding and composite data; original three rows/source/Storage/separation, pure CurrentGPR/wordValue/tagValue and observer/frame facts; actual CompCert evaluator/assignment/memory semantics",
+  "execution": "same linked ABI entry composes once with three permission-derived actual stores/nine internalsteps; retained original context TempEnv supplies R0ptr, R30tag becomes10 and R0tag becomes1",
+  "observations": "accurate CurrentGPR plus actual helperctx/ABIbase pointers,all prior scalar/stacktag/vector/LR/flag/table/actual-linked-slotresources/ABI-CB/defaults/fulltrace/temporaries/frame/access/frontier on sameheap at original ContextGPR.after",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution/outcome or whole-state assumption; header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts",
+  "prior_failed_gpr_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-context-gpr-stage1-source.lean",
+      "source_sha256": "20e545c07aef1dbf3d03800f998ea6f0caaff00765d54eb78f45f9eba231ed39",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 69.91754579544067,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 1888,
+      "full_log_sha256": "63c47873d1da9c7a4aaf4592702b2a4c9b067f29c540c2ffc3ed2a19d5e52163",
+      "reason": "default recursion512 during concrete linked env reduction in pointer offset/size; permission rewrite mismatched actual allocation sizeof old ge; preserve same allocation and actual linked execution semantics"
+    },
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-context-gpr-stage2-source.lean",
+      "source_sha256": "69aff068d6b0af6a00c4f8cb331cc400e4894f788505943d51d3a71b3bffedd4",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 69.23288798332214,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 227,
+      "full_log_sha256": "6a3a6c758a580ad5caa21c02c578708ed513d93d4712929084b3e41718806379",
+      "reason": "only remaining error is recursion512 while rfl expands imported composite getter in abstract-map pointer_offset; allocator-size repair and linked semantic wrappers otherwise checked"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

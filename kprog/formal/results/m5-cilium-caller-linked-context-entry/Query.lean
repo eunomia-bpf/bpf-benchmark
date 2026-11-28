@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.pointer_layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.pointer_layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextEntry.entry

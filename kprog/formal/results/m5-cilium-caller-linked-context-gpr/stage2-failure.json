@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-context-gpr-stage2-source.lean",
+  "source_sha256": "69aff068d6b0af6a00c4f8cb331cc400e4894f788505943d51d3a71b3bffedd4",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 69.23288798332214,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 227,
+  "full_log_sha256": "6a3a6c758a580ad5caa21c02c578708ed513d93d4712929084b3e41718806379",
+  "reason": "only remaining error is recursion512 while rfl expands imported composite getter in abstract-map pointer_offset; allocator-size repair and linked semantic wrappers otherwise checked"
+}

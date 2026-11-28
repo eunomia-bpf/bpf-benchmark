@@ -1,0 +1,37 @@
+{
+  "parent_commit": "60f9d897a997726bafd291ad588fb64499cd9519",
+  "source_sha256": "7c23dd117aef3a45d5ce8a5acdb59500ddf7446aa95e5c733310f9b9c48794ea",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-context-gpr/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 66.45872354507446,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextGPR"
+    ],
+    "exit": 0,
+    "seconds": 67.699942111969,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1606,
+  "scope": "actual linked caller entry through original context GPR pointer/tag assignments on one source execution",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution/outcome or whole-state assumption; header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts"
+}
