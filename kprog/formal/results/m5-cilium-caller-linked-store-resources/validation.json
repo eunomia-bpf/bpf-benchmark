@@ -1,0 +1,80 @@
+{
+  "scope": "original actual reader-entry witnesses derive the same linked width/store continuation input heap/resources; traces retained separately",
+  "parent_commit": "dcf828d7b791412a1dc5376656087011c7d35405",
+  "source_sha256": "7cf92de9bca3d05e6b99accaa5326e43fce2830d08df734001ba0a05d6533d4a",
+  "receipts": {
+    "stage1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-store-resources/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.219383239746094,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focus1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStoreResources"
+      ],
+      "exit": 0,
+      "seconds": 5.514107942581177,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6171810626983643,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-store-resources/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.279021978378296,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 314,
+  "full_jobs": 1581,
+  "root_queries": [
+    "entry"
+  ],
+  "resources": "actual ReaderEntry.entry supplies current795allocation/header-tail storage/header/sources/scalars/tables/cells/defaults/GPR/header-scalar-table loads/access and same before heap/le; actual default5 read derives valid0",
+  "execution": "original CallerLink.ge Callstate-to-before-width trace retained; linked LinkedProgram.ge width/provider/writer/postindex/loop-exit trace on SAME reached heap/le with SAME final-store witnesses and observations",
+  "boundary": "TWO actual-world execution witnesses; no cross-world Star composition or linked wholeentry assertion; supplied provider resource conditions explicit, no purity/existence/whole-P/native-global/universal claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timing shared/defaultprooflimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
