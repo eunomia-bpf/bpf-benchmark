@@ -1,0 +1,66 @@
+{
+  "utc": "2026-11-28T22:41:38.411307+00:00",
+  "scope": "Read-only preparation for todo15:52Z item5. No ARM product/image/root/guest is rebuilt before the current x86 check closes and the coordinator begins rotate.",
+  "sources": [
+    {
+      "path": "kprog/x86/perf_context_lto.cpp",
+      "bytes": 30578,
+      "mtime_utc": "2026-11-28T21:45:23.848956+00:00"
+    },
+    {
+      "path": "kprog/libnativeloader/src/native_loader_lto.hpp",
+      "bytes": 5750,
+      "mtime_utc": "2026-11-21T16:11:14.863194+00:00"
+    },
+    {
+      "path": "kprog/libnativeloader/src/native_loader.cpp",
+      "bytes": 129537,
+      "mtime_utc": "2026-11-26T12:12:18.553127+00:00"
+    }
+  ],
+  "products": [
+    {
+      "path": "vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+      "bytes": 994752,
+      "mtime_utc": "2026-11-28T18:09:05.394605+00:00",
+      "elf_machine": 183
+    },
+    {
+      "path": "runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1191520,
+      "mtime_utc": "2026-11-28T08:41:12.670185+00:00",
+      "elf_machine": 183
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2686192,
+      "mtime_utc": "2026-11-28T08:39:54.365484+00:00",
+      "elf_machine": 183
+    }
+  ],
+  "arm_image": "sha256:b27802500dd86df2f018d443f56b1ad281f81a43c59854b5555959edeb864529",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-n",
+        "-C",
+        "/workspaces/repository/vendor/bpf",
+        "ARCH=arm64",
+        "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+        "JOBS=2"
+      ],
+      "returncode": 0,
+      "stdout": "make: Entering directory '/workspaces/repository/vendor/bpf'\ninstall -d \"/workspaces/repository/vendor/build/native-bpf/arm64/stage/\"\naarch64-linux-gnu-g++ $(llvm-config-18 --cxxflags) -std=c++17 -fexceptions -Wall -Wextra -Wno-unused-parameter \\\n\t-I/workspaces/repository/vendor/libbpf/include/uapi -I/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include \"/workspaces/repository/kprog/x86/perf_context_lto.cpp\" -o \"/workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto\" \\\n\t/workspaces/repository/.cache/qemu-arm64-root/usr/lib/llvm-18/lib/libLLVM.so.1 /workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libbpf.so.1 -Wl,-rpath-link,/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/workspaces/repository/.cache/qemu-arm64-root/lib/aarch64-linux-gnu -lpthread -ldl -lz\nmake: Leaving directory '/workspaces/repository/vendor/bpf'\n",
+      "stderr": ""
+    }
+  ],
+  "next_execution": [
+    "Rebuild the existing ARM context compiler through vendor/bpf target; it predates 9c45af5ce/989b76dd6.",
+    "Rebuild the existing cross native-link and ARM loader through their existing Cargo/CMake recipes.",
+    "Refresh the existing ARM image tag/tar and activate the sole ARM root, keeping all unique raw root outputs first.",
+    "Use make -f kprog/perf/one-image-arm64/Makefile check with defaults; four vCPUs,8G,Cortex-A57 TCG,CPU0-7 excluded.",
+    "Coordinate ARM-only image/root writes in COORD so x86 image and rotate guest remain unchanged; no timing lock for functional guests."
+  ]
+}
