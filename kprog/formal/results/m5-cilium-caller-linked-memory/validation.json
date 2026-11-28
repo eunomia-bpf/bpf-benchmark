@@ -1,0 +1,305 @@
+{
+  "scope": "actual linked Cilium caller and handler global initialization",
+  "parent_commit": "c3469d0f5a6618e267045a085a5ad083e27e4134",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedMemory": "83c25493d4aa3cc0d4eeda11cf15e8cde35ed6e5911603b64bd49e1baf917f3a",
+    "Arm64CiliumCallerLinkedFunctionPermissions": "e52a388d12ef0b5ece8d04e856f0ca49bfd802846005f01b88b5c2584b673d5a"
+  },
+  "receipts": {
+    "cilium-caller-linked-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 169.91616439819336,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedMemory"
+      ],
+      "exit": 0,
+      "seconds": 164.61473035812378,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-function-permissions-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-function-permissions/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 83.6047420501709,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-function-permissions-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFunctionPermissions"
+      ],
+      "exit": 0,
+      "seconds": 83.5152497291565,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.9735400676727295,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-memory/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.358491897583008,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 362,
+  "full_jobs": 1631,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedMemory": [
+      "init_mem",
+      "initial_next",
+      "initial_frame",
+      "license_symbol",
+      "license_bytes",
+      "function_permissions"
+    ]
+  },
+  "reuse": "actual private-symbol-aware linked Program and imported Program.initMem/Genv allocator,not any earlier fixture memory",
+  "execution": "completeactualsource global allocator success and actualfrontier derived bykernelcheckedcalculation;no suppliedsuccess premise",
+  "observations": "actualLICENSEsymbol/fourinitializedGPL-NULbytes;allactualfunctionblocks Cur-Max Nonempty-only permissions;emptyinitialframe",
+  "boundary": "sourceglobalinitialization only;nativephysicalmemory/permissions and ELFglobaladdresses/loadedtext/control-history/wholeP/O1O2O4 remainopen;no currentruntimefidelityclaim",
+  "prior_failed_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage1-source.lean",
+      "source_sha256": "c5fd8993ff36c6d3ac6c28a8a848084480c1d72eba95fddc685a72b74b89a44e",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-memory/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 199.95271754264832,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 1107,
+      "full_log_sha256": "30586c7085b6d534f89e33a2db933876cbd781ec52a09bb0206ecc1bcb96848b",
+      "reason": "only function_permissions finite dependent GlobDef match lacks synthesized Decidable; actual initMem/next/LICENSE computations reported no errors; supply computational match decision procedure without changing theorem/source/contracts/limits"
+    },
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage2-source.lean",
+      "source_sha256": "4f5e9e6fffcf52c277c8ecbced116a4bdc8395ed78040c757a7accef88cca9a0",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-memory/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 201.7236590385437,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 222,
+      "full_log_sha256": "1840e0e39f4581b7a06d0056dbb57b3677bc15ad4c017b5a773d1eaa1ce50d26",
+      "reason": "only default recursion512 elaborating row_decidable concrete program.prog_defs[i].2 at line85; move exact previously checked finite decision instance into abstract helper and instantiate on whole definitions list; same statements/source/premises/limits"
+    },
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage3-source.lean",
+      "source_sha256": "16635128a3ef8a74c71f464c6cd3aaf29ecb8fb672f13ca070067b83eba07c2b",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-memory/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 260.2358958721161,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 222,
+      "full_log_sha256": "f2db197ad53325dd26204a711bb51378bbd5129e5b86757de8ed02d08c37ff2f",
+      "reason": "only final decide+kernel line123 hits recursion512 in elaborator reflection path; supply the same explicit of_decide_eq_true/Bool Eq.refl term kernel-checked, and split unchanged initialization from permission proof to retain completed builds; no statement/premise/limit changes"
+    }
+  ],
+  "match_probe": {
+    "scope": "small computational GlobDef-match and finiteforall Decidable procedures, not actual globalinitialization success",
+    "receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe2.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5366289615631104,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "probe1_receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe1.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.4777817726135254,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe2.lean",
+    "source_sha256": "620092aaf71565ca623ca50c2a4c150c8e809e4a13e65c1fa9c6e3f872e400da",
+    "fragment_sha256": "9c61f95fa343cdd0dd474d793e793f4063e49af840d5343c13c2d973a1e37a76",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "actual_match_probe": {
+    "scope": "actual complete definitions list instantiation of generic finite Decidable helper; no initMem success claimed by probe",
+    "receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe5.lean"
+      ],
+      "exit": 0,
+      "seconds": 33.70911359786987,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe5.lean",
+    "source_sha256": "976c6619d048d10423fb060c54e62689234366967071aeb119ed46fb33459790",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "failed_probe_history": [
+      {
+        "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe3.lean",
+        "receipt": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j1",
+            "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe3.lean"
+          ],
+          "exit": 1,
+          "seconds": 1.826887607574463,
+          "cpu": 17,
+          "workers": 1,
+          "nice": 0,
+          "address_space_bytes": 34359738368,
+          "timing_lock": "shared"
+        },
+        "log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe3.log",
+        "accepted": false
+      },
+      {
+        "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe4.lean",
+        "receipt": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j1",
+            "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe4.lean"
+          ],
+          "exit": 1,
+          "seconds": 33.71470046043396,
+          "cpu": 17,
+          "workers": 1,
+          "nice": 0,
+          "address_space_bytes": 34359738368,
+          "timing_lock": "shared"
+        },
+        "log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe4.log",
+        "accepted": false
+      }
+    ],
+    "note": "probe3 exposed same actual-lookup elaborator recursion without expensive initMem;probe4 had hygienic local identifier error/automatic error placeholder axioms and is unaccepted;probe5 correct local-context lookup and kernel-checked application"
+  },
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

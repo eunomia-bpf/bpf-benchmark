@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage3-source.lean",
+  "source_sha256": "16635128a3ef8a74c71f464c6cd3aaf29ecb8fb672f13ca070067b83eba07c2b",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-memory/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 260.2358958721161,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 222,
+  "full_log_sha256": "f2db197ad53325dd26204a711bb51378bbd5129e5b86757de8ed02d08c37ff2f",
+  "reason": "only final decide+kernel line123 hits recursion512 in elaborator reflection path; supply the same explicit of_decide_eq_true/Bool Eq.refl term kernel-checked, and split unchanged initialization from permission proof to retain completed builds; no statement/premise/limit changes"
+}

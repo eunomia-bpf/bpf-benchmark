@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage2-source.lean",
+  "source_sha256": "4f5e9e6fffcf52c277c8ecbced116a4bdc8395ed78040c757a7accef88cca9a0",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-memory/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 201.7236590385437,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 222,
+  "full_log_sha256": "1840e0e39f4581b7a06d0056dbb57b3677bc15ad4c017b5a773d1eaa1ce50d26",
+  "reason": "only default recursion512 elaborating row_decidable concrete program.prog_defs[i].2 at line85; move exact previously checked finite decision instance into abstract helper and instantiate on whole definitions list; same statements/source/premises/limits"
+}

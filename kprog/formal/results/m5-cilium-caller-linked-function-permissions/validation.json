@@ -1,0 +1,37 @@
+{
+  "parent_commit": "c3469d0f5a6618e267045a085a5ad083e27e4134",
+  "source_sha256": "e52a388d12ef0b5ece8d04e856f0ca49bfd802846005f01b88b5c2584b673d5a",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-function-permissions/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 83.6047420501709,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFunctionPermissions"
+    ],
+    "exit": 0,
+    "seconds": 83.5152497291565,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1631,
+  "scope": "actual linked Cilium caller and handler global initialization",
+  "boundary": "sourceglobalinitialization only;nativephysicalmemory/permissions and ELFglobaladdresses/loadedtext/control-history/wholeP/O1O2O4 remainopen;no currentruntimefidelityclaim"
+}

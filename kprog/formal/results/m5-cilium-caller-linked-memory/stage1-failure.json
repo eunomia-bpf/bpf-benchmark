@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-stage1-source.lean",
+  "source_sha256": "c5fd8993ff36c6d3ac6c28a8a848084480c1d72eba95fddc685a72b74b89a44e",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-memory/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 199.95271754264832,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 1107,
+  "full_log_sha256": "30586c7085b6d534f89e33a2db933876cbd781ec52a09bb0206ecc1bcb96848b",
+  "reason": "only function_permissions finite dependent GlobDef match lacks synthesized Decidable; actual initMem/next/LICENSE computations reported no errors; supply computational match decision procedure without changing theorem/source/contracts/limits"
+}

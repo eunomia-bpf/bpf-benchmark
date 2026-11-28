@@ -1,0 +1,42 @@
+{
+  "scope": "small computational GlobDef-match and finiteforall Decidable procedures, not actual globalinitialization success",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe2.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.5366289615631104,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "probe1_receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe1.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.4777817726135254,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-memory-match-probe2.lean",
+  "source_sha256": "620092aaf71565ca623ca50c2a4c150c8e809e4a13e65c1fa9c6e3f872e400da",
+  "fragment_sha256": "9c61f95fa343cdd0dd474d793e793f4063e49af840d5343c13c2d973a1e37a76",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}
