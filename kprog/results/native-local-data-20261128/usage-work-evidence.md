@@ -89,3 +89,21 @@ The console records the artifact path and exits without the earlier kernel
 panic. `retry-tracee-work-20261128T2242Z.json` preserves the case result, counters
 and workload output. The original shutdown failure remains preserved; no
 compiler, kernel or image change was needed for this retry. Katran is pending.
+
+The retry closed at 22:44:29Z: all six cases return 0, all six application
+files report `ok`, native-load failures are zero, and the controller records
+`functional_pass=true` and `image_unchanged=true` on `4ac11a36f634`.
+`retry-final-20261128T2245Z.json` preserves all application counters and work
+outputs. Native replacements are 14/25/99/288/169/1; all measured active
+post-phase IDs are native (2/17/2/34/66/1 for OTel/BCC/Cilium/Tetragon/Tracee/Katran).
+
+Katran's four workers use the same settings and return 0 in both phases.
+Successful packets total 20,525,967 for eBPF against 20,525,968 XDP entries,
+and 22,587,908 for native against the same number of entries. The one-call
+surplus in the eBPF phase and all transmit errors remain recorded. Within-window
+VIP packets/bytes increase from 22,103,761/1,105,188,050 to
+36,553,200/1,827,660,000 for eBPF, and from 24,812,755/1,240,637,750 to
+40,972,049/2,048,602,450 for native. Both backend counters increase too.
+These complete the recorded functional work observations. The coordinator's
+full x86 rotate remains the timing step; exact dynamic-event parity retains
+the limitations already described above.
