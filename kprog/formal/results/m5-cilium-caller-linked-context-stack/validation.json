@@ -1,0 +1,85 @@
+{
+  "scope": "same actual linked context callbacks retain the reached private32byte stack",
+  "parent_commit": "aedea91e459c246d3148d05208ccca489bf018f9",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedContextStack": "a42e8a56482918b1b52d2cbd6abe907be1bc2249fbc51a07ffea42f43f162761"
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-stack/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.291771650314331,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextStack"
+      ],
+      "exit": 0,
+      "seconds": 2.311856508255005,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6077346801757812,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-context-stack/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2667033672332764,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 317,
+  "full_jobs": 1634,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedContextStack": [
+      "stack_permissions",
+      "entry"
+    ]
+  },
+  "reuse": "original LinkedContextPrefix.execute ONCE, existing allocated Storage and distinct local blocks; original context Inputs unchanged",
+  "observations": "both callback traces/supplied heaps/ABI stores and reads/frame-access-frontier; all stack loads equal second supplied heap, allocated Freeable32byte permission",
+  "boundary": "no initial byte or callback purity assertion; suffix stack preservation/native mapping/alias/loaded text-globals/control-history/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

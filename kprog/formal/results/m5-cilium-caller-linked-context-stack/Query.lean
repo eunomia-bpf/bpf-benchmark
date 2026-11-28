@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextStack.stack_permissions
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextStack.stack_permissions
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextStack.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextStack.entry
