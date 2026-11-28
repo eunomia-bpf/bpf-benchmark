@@ -1,0 +1,84 @@
+{
+  "scope": "original fiveCBstores and linked caller/context prefix reach original default setup in one linked execution",
+  "parent_commit": "bf6d4c4909e68a29a8b93660fc6ffbb213bfe8f9",
+  "source_sha256": "b0209e901ddd214c9ddfdbeaeb4b3138640398524042b980a9b45dcb19d0599f",
+  "receipts": {
+    "stage1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-cb/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 73.24290466308594,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focus1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB"
+      ],
+      "exit": 0,
+      "seconds": 76.74531602859497,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.2604992389678955,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-cb/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4839677810668945,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 317,
+  "full_jobs": 1584,
+  "root_queries": [
+    "store_row",
+    "run_rows",
+    "execute",
+    "entry"
+  ],
+  "resources": "same actualABI40B ownership/access derives each Mint32store at16+4*i; fivefinalCBzero readbacks, low16B data/data_end loads, otherblock/callerframe/access/frontier retained",
+  "execution": "reuses original CB source rows/offsets/following statement; fifteen linked transitions after actual linked ContextPrefix.execute, same two provider traces and real pointer/CB stores",
+  "boundary": "linked context-adapter availability/effects remain explicit; downstream defaults/GPR/flags/vector/header entry and native-global/wholeP/O1O2O4 remain open; no old/newworld equality or providerpurity claim",
+  "old_APIs_changed": false,
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

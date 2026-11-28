@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.run_rows
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.run_rows
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedCB.entry
