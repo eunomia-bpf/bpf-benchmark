@@ -1,0 +1,212 @@
+{
+  "scope": "actual linked caller entry through original helper-context and helper-ABI-base pointer stores on one source execution",
+  "parent_commit": "af90acf0fb70fd2c8c027d07968c4cb9d62df185",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedHelperSetup": "77abd8a79b8bcb8edf3b374c1e68b20e8be40e7421e8b0857a627e4d3ca4154d",
+    "Arm64CiliumCallerLinkedHelperEntry": "434c239b48a98c266229871f2a430418f722bad607fc17a129c369c7932777a8",
+    "Arm64CiliumCallerLinkedABIBase": "54ad3a9ca44abcf4449a2d05d513a4376995bf2cb8aed251e8b861735bffcc2a",
+    "Arm64CiliumCallerLinkedABIEntry": "a6c7e19dc91394a68c6822ba8cde7a16dee6326048309f62dd7511e3c6a35546"
+  },
+  "receipts": {
+    "cilium-caller-linked-helper-setup-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-helper-setup/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5412571430206299,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-helper-setup-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHelperSetup"
+      ],
+      "exit": 0,
+      "seconds": 1.7998907566070557,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-helper-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-helper-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.319106340408325,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-helper-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHelperEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.7219901084899902,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-abi-base-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-abi-base/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 34.234416484832764,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-abi-base-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedABIBase"
+      ],
+      "exit": 0,
+      "seconds": 31.83435559272766,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-abi-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-abi-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6449499130249023,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-abi-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedABIEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.9872283935546875,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.612370729446411,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-abi-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2011630535125732,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 337,
+  "full_jobs": 1604,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedHelperSetup": [
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedHelperEntry": [
+      "entry"
+    ],
+    "Arm64CiliumCallerLinkedABIBase": [
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedABIEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original helper/ABI source and memory-only Storage/storage, pure entryTemps/reached_context, defaultValue and observer/frame facts; actual CompCert cast/address-of/assignment and memory lemmas",
+  "execution": "same linked scalar entry composes once with permission-derived helperctx pointer store/3 internalsteps then actual allocated ABI pointer store/3 internalsteps; exactoriginal ctx TempEnv survives all priorupdates",
+  "observations": "actual helperctx and ABIbase pointers; all prior scalar/stacktag/vector/LR/flag/GPR/table/actual-linked-slotresources/ABI-CB/fulltrace/temporaries/frame/access/frontier; default slots6/7/8 read1/ctxpointer/ABIpointer on sameheap at original ABIBase.after",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution/outcome or pointeroracle; context-GPR/header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts",
+  "prior_failed_entry_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-abi-entry-stage1-source.lean",
+      "source_sha256": "68a8d835c48740d1893fec45926b695d34bfc054a097c82b19c09eaeb94fe4d6",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-abi-entry/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 2.582777738571167,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 460,
+      "full_log_sha256": "899935c7893f32755dd8cec459f6c3e89f2efad3d6d97e439911a344c63e582d",
+      "reason": "missing original pure ABIEntry.Outside import in final observer separation proof; proof limits and premises unchanged"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-abi-entry-stage1-source.lean",
+  "source_sha256": "68a8d835c48740d1893fec45926b695d34bfc054a097c82b19c09eaeb94fe4d6",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-abi-entry/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.582777738571167,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 460,
+  "full_log_sha256": "899935c7893f32755dd8cec459f6c3e89f2efad3d6d97e439911a344c63e582d",
+  "reason": "missing original pure ABIEntry.Outside import in final observer separation proof; proof limits and premises unchanged"
+}

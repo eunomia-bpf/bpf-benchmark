@@ -1,0 +1,37 @@
+{
+  "parent_commit": "af90acf0fb70fd2c8c027d07968c4cb9d62df185",
+  "source_sha256": "77abd8a79b8bcb8edf3b374c1e68b20e8be40e7421e8b0857a627e4d3ca4154d",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-helper-setup/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.5412571430206299,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHelperSetup"
+    ],
+    "exit": 0,
+    "seconds": 1.7998907566070557,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1604,
+  "scope": "actual linked caller entry through original helper-context and helper-ABI-base pointer stores on one source execution",
+  "boundary": "actual linked context/GPR/flag/vector provider contracts explicit; no oldworld execution/outcome or pointeroracle; context-GPR/header/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts"
+}
