@@ -23,3 +23,8 @@ timeline. `raw-records.tar.gz` retains the six original result files, case
 console, activated-binary disassembly and build information. Every member was
 compared directly with its original. The remaining cases continue in the same
 frozen check; this failed case remains part of its outcome.
+
+After publication, the two standalone disassembly/build-information copies
+were retired following Git-byte comparison of the archive and a second direct
+comparison of every member. Their complete contents remain in the archive;
+`diagnostic-retirement.json` records the operation. Case originals were retained.
