@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.tag_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.tag_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.value_rep
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.value_rep
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.registers
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.registers
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedNativeEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedNativeEntry.entry

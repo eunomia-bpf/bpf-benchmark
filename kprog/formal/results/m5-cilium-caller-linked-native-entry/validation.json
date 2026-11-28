@@ -1,0 +1,121 @@
+{
+  "scope": "same actual linked caller entry with derived existing native register relation",
+  "parent_commit": "acc3e880a805ce9ed83eff3e038aa4dabe9de627",
+  "source_sha256": {
+    "Arm64CiliumCallerNativeRegisters": "6852942f352592143830ba80845c80244e28caacd469a80ff7fd88f4f051183e",
+    "Arm64CiliumCallerLinkedNativeEntry": "c117d8501172b7f2c9b6d3066c4bb7752b261757eee96eabf6f104da8bd8b41e"
+  },
+  "receipts": {
+    "cilium-caller-native-registers-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.2883710861206055,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-native-registers-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters"
+      ],
+      "exit": 0,
+      "seconds": 1.808403491973877,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-native-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-native-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.155677080154419,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-native-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedNativeEntry"
+      ],
+      "exit": 0,
+      "seconds": 5.3979172706604,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.615596294403076,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-native-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.199359178543091,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 361,
+  "full_jobs": 1629,
+  "root_queries": {
+    "Arm64CiliumCallerNativeRegisters": [
+      "tag_value",
+      "value_rep",
+      "registers"
+    ],
+    "Arm64CiliumCallerLinkedNativeEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted SAME linked reader-entry once; original pure Reads and existing Arm64Registers.ValueRep/Represents,source wordValue/tagValue and original scalar/vector/flag inputs",
+  "execution": "SAME linked Callstate through vectorpointerloop; actual whole-entry trace/resources retained; no new execution or nativewhole-state premise",
+  "observations": "full GPR materialized bits includingpointerR0withactualblockorigin/tagsR0=1-R30=10;SPorigin/vectorhalves/onebitNZCV from actualreaderresults;all priorresources/reads/traces/temps/frame-access-frontier retained",
+  "boundary": "explicit contextblockorigin and exactnativeinvocation matching; native memory-permissions/control-history/loadedtext-global/wholeP/O1O2O4 stillopen; no nativewhole-state/currentruntimefidelityclaim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,37 @@
+{
+  "parent_commit": "acc3e880a805ce9ed83eff3e038aa4dabe9de627",
+  "source_sha256": "6852942f352592143830ba80845c80244e28caacd469a80ff7fd88f4f051183e",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-registers/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.2883710861206055,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters"
+    ],
+    "exit": 0,
+    "seconds": 1.808403491973877,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1629,
+  "scope": "same actual linked caller entry with derived existing native register relation",
+  "boundary": "explicit contextblockorigin and exactnativeinvocation matching; native memory-permissions/control-history/loadedtext-global/wholeP/O1O2O4 stillopen; no nativewhole-state/currentruntimefidelityclaim"
+}
