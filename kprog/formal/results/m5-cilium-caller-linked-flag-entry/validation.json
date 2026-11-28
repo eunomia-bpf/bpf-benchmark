@@ -1,0 +1,158 @@
+{
+  "scope": "actual linked caller entry through all four original flag callbacks on one source execution",
+  "parent_commit": "6e981fd6f3221782a6fbbb485e03f572371f4fa3",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedFlags": "aed0624e697c55fd4791a526773b338e8b2e5485e55a75e5aaa682bdd95939e5",
+    "Arm64CiliumCallerLinkedFlagSequence": "dad7b562ab8f78a2e9c7026a920a4339d2e964845bae3492d31fa60a7376c1f9",
+    "Arm64CiliumCallerLinkedFlagEntry": "251a1bef3863543c574003975859910e308abfdbee431dee02b869329dee3b64"
+  },
+  "receipts": {
+    "cilium-caller-linked-flags-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-flags/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 28.271642684936523,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-flags-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFlags"
+      ],
+      "exit": 0,
+      "seconds": 28.514713287353516,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-flag-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-flag-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5941901206970215,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-flag-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFlagSequence"
+      ],
+      "exit": 0,
+      "seconds": 1.954888105392456,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-flag-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-flag-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6256053447723389,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-flag-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFlagEntry"
+      ],
+      "exit": 0,
+      "seconds": 2.0000240802764893,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.602776050567627,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-flag-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2175283432006836,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 326,
+  "full_jobs": 1593,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedFlags": [
+      "call_ready",
+      "writeback",
+      "input_returns"
+    ],
+    "Arm64CiliumCallerLinkedFlagSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedFlagEntry": [
+      "table_frame",
+      "entry"
+    ]
+  },
+  "reuse": "original flag declarations/source/continuation, memory-only Store/store, Initialized/Outside/store-frame predicates, source chain and temporary transforms; pure original observer/frame lemmas; mature generic flag call/return bodies instantiated at actual linked ge/callee",
+  "execution": "four actual linked kind6 callbacks with explicit reached-heap availability/effects, exact traces/supplied heaps and actual byte stores; same linked table entry composes once; actual linked finalslot initializer/store witnesses retained through extended frames",
+  "observations": "all four flags,31 GPR words/tags,both31slot pointer tables,actual linked finalslot resources,fullprovider trace,ABI/CB/default reads,temporaries,callerframe,permissions and allocation frontier on same heap at original LR-zero statement",
+  "boundary": "actual linked context/GPR/flag provider contracts explicit; no oldworld execution/outcome transport or providerpurity; LR/vector/header/native-global/wholeP/O1O2O4 open; captured Clight source not asserted equal to current runtime artifacts",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

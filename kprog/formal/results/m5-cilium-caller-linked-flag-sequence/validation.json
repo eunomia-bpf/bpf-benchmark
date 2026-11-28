@@ -1,0 +1,37 @@
+{
+  "parent_commit": "6e981fd6f3221782a6fbbb485e03f572371f4fa3",
+  "source_sha256": "dad7b562ab8f78a2e9c7026a920a4339d2e964845bae3492d31fa60a7376c1f9",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-flag-sequence/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.5941901206970215,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFlagSequence"
+    ],
+    "exit": 0,
+    "seconds": 1.954888105392456,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1593,
+  "scope": "actual linked caller entry through all four original flag callbacks on one source execution",
+  "boundary": "actual linked context/GPR/flag provider contracts explicit; no oldworld execution/outcome transport or providerpurity; LR/vector/header/native-global/wholeP/O1O2O4 open; captured Clight source not asserted equal to current runtime artifacts"
+}
