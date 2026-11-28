@@ -1,0 +1,2095 @@
+{
+  "utc": "2026-11-28T20:22:29.486657+00:00",
+  "followed": "Coordinator2026-11-28T20:17Z supplement to15:52Z",
+  "old_image": "sha256:31f611e1374d1f6cd7660166b97816bbdff2d75013843a7066c6d704dd9db388",
+  "current_image": "sha256:c441ba317cc96a07e7ad8330e9b5114ffba67590eda698e32e59fe40cba40a56",
+  "sources": {
+    "old_review": "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/cases/cilium__agent/review.json",
+    "old_review_sha256": "516496be5bea52b892139266e5c115f2be0224fbb1061cc5967844e0dc38eb29",
+    "current_review": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-final-review.json",
+    "current_review_sha256": "ee2d8b5aa52874eef7e5a9788e637c13834930d9bce37426d7e61d82027abad2",
+    "current_archived_log": "corpus/results/x86_kvm_corpus_20261128_195242_234767/details/shim-logs/cilium__agent.post_rejit.log",
+    "current_log_sha256": "692a68cd9cf0f26dfbb4c7a1552e16c4fa33cbe0eaa38084d093dd2a329b75ac"
+  },
+  "old_install_events": 135,
+  "current_install_events": 99,
+  "old_original_identities": 29,
+  "current_original_identities": 29,
+  "identical_observed_original_identity_sets": true,
+  "identities": [
+    {
+      "name": "cil_from_contai",
+      "type": 3,
+      "original_tag": "5aab4cb104333426",
+      "original_xlated_len": 1720,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1387,
+          "time": 141.764047,
+          "original_id": 428,
+          "native_id": 429
+        },
+        {
+          "line": 1526,
+          "time": 147.004372,
+          "original_id": 470,
+          "native_id": 471
+        }
+      ],
+      "current_events": [
+        {
+          "line": 901,
+          "time": 119.41612,
+          "original_id": 253,
+          "native_id": 256
+        },
+        {
+          "line": 1266,
+          "time": 131.202664,
+          "original_id": 361,
+          "native_id": 363
+        }
+      ]
+    },
+    {
+      "name": "cil_from_host",
+      "type": 3,
+      "original_tag": "9b28ec2d81652ae1",
+      "original_xlated_len": 7040,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 546,
+          "time": 117.391548,
+          "original_id": 210,
+          "native_id": 213
+        },
+        {
+          "line": 638,
+          "time": 120.286813,
+          "original_id": 236,
+          "native_id": 237
+        },
+        {
+          "line": 730,
+          "time": 123.067402,
+          "original_id": 260,
+          "native_id": 261
+        },
+        {
+          "line": 869,
+          "time": 126.317253,
+          "original_id": 302,
+          "native_id": 303
+        },
+        {
+          "line": 944,
+          "time": 126.970038,
+          "original_id": 322,
+          "native_id": 323
+        },
+        {
+          "line": 992,
+          "time": 127.307858,
+          "original_id": 332,
+          "native_id": 333
+        },
+        {
+          "line": 1095,
+          "time": 129.406238,
+          "original_id": 356,
+          "native_id": 357
+        },
+        {
+          "line": 1174,
+          "time": 131.8135,
+          "original_id": 376,
+          "native_id": 377
+        },
+        {
+          "line": 1305,
+          "time": 136.41035,
+          "original_id": 414,
+          "native_id": 415
+        }
+      ],
+      "current_events": [
+        {
+          "line": 906,
+          "time": 119.657829,
+          "original_id": 255,
+          "native_id": 258
+        },
+        {
+          "line": 1008,
+          "time": 123.110426,
+          "original_id": 287,
+          "native_id": 290
+        },
+        {
+          "line": 1194,
+          "time": 128.520073,
+          "original_id": 339,
+          "native_id": 342
+        },
+        {
+          "line": 1316,
+          "time": 153.130445,
+          "original_id": 370,
+          "native_id": 371
+        },
+        {
+          "line": 1433,
+          "time": 157.491263,
+          "original_id": 408,
+          "native_id": 409
+        },
+        {
+          "line": 1520,
+          "time": 161.392443,
+          "original_id": 434,
+          "native_id": 435
+        }
+      ]
+    },
+    {
+      "name": "cil_from_netdev",
+      "type": 3,
+      "original_tag": "f963956d70bc23c4",
+      "original_xlated_len": 5936,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 581,
+          "time": 118.698284,
+          "original_id": 224,
+          "native_id": 225
+        },
+        {
+          "line": 690,
+          "time": 122.32241,
+          "original_id": 254,
+          "native_id": 255
+        },
+        {
+          "line": 758,
+          "time": 123.938189,
+          "original_id": 270,
+          "native_id": 271
+        },
+        {
+          "line": 843,
+          "time": 126.01896,
+          "original_id": 292,
+          "native_id": 293
+        },
+        {
+          "line": 949,
+          "time": 127.03676,
+          "original_id": 324,
+          "native_id": 325
+        },
+        {
+          "line": 987,
+          "time": 127.263329,
+          "original_id": 330,
+          "native_id": 331
+        },
+        {
+          "line": 1146,
+          "time": 131.553545,
+          "original_id": 374,
+          "native_id": 375
+        },
+        {
+          "line": 1202,
+          "time": 133.053196,
+          "original_id": 386,
+          "native_id": 387
+        },
+        {
+          "line": 1282,
+          "time": 135.440243,
+          "original_id": 406,
+          "native_id": 407
+        }
+      ],
+      "current_events": [
+        {
+          "line": 867,
+          "time": 118.560858,
+          "original_id": 248,
+          "native_id": 249
+        },
+        {
+          "line": 973,
+          "time": 121.765442,
+          "original_id": 273,
+          "native_id": 276
+        },
+        {
+          "line": 1174,
+          "time": 127.684321,
+          "original_id": 331,
+          "native_id": 334
+        },
+        {
+          "line": 1336,
+          "time": 153.552726,
+          "original_id": 378,
+          "native_id": 379
+        },
+        {
+          "line": 1383,
+          "time": 154.459466,
+          "original_id": 388,
+          "native_id": 389
+        },
+        {
+          "line": 1510,
+          "time": 160.873148,
+          "original_id": 430,
+          "native_id": 431
+        }
+      ]
+    },
+    {
+      "name": "cil_host_policy",
+      "type": 3,
+      "original_tag": "691ef55febf78432",
+      "original_xlated_len": 16,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 557,
+          "time": 117.630619,
+          "original_id": 216,
+          "native_id": 217
+        },
+        {
+          "line": 673,
+          "time": 121.733108,
+          "original_id": 248,
+          "native_id": 249
+        },
+        {
+          "line": 752,
+          "time": 123.695596,
+          "original_id": 268,
+          "native_id": 269
+        },
+        {
+          "line": 837,
+          "time": 125.944237,
+          "original_id": 290,
+          "native_id": 291
+        },
+        {
+          "line": 912,
+          "time": 126.553551,
+          "original_id": 310,
+          "native_id": 311
+        },
+        {
+          "line": 1033,
+          "time": 127.660032,
+          "original_id": 348,
+          "native_id": 349
+        },
+        {
+          "line": 1140,
+          "time": 131.313424,
+          "original_id": 372,
+          "native_id": 373
+        },
+        {
+          "line": 1219,
+          "time": 133.740144,
+          "original_id": 392,
+          "native_id": 393
+        },
+        {
+          "line": 1299,
+          "time": 136.145741,
+          "original_id": 412,
+          "native_id": 413
+        }
+      ],
+      "current_events": [
+        {
+          "line": 921,
+          "time": 120.231629,
+          "original_id": 263,
+          "native_id": 264
+        },
+        {
+          "line": 1053,
+          "time": 125.201739,
+          "original_id": 307,
+          "native_id": 308
+        },
+        {
+          "line": 1144,
+          "time": 126.393241,
+          "original_id": 321,
+          "native_id": 322
+        },
+        {
+          "line": 1331,
+          "time": 153.504086,
+          "original_id": 376,
+          "native_id": 377
+        },
+        {
+          "line": 1418,
+          "time": 156.577319,
+          "original_id": 402,
+          "native_id": 403
+        },
+        {
+          "line": 1505,
+          "time": 160.56256,
+          "original_id": 428,
+          "native_id": 429
+        }
+      ]
+    },
+    {
+      "name": "cil_lxc_policy",
+      "type": 3,
+      "original_tag": "52497018fcb6fd94",
+      "original_xlated_len": 10104,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1417,
+          "time": 143.161276,
+          "original_id": 440,
+          "native_id": 441
+        },
+        {
+          "line": 1531,
+          "time": 147.23594,
+          "original_id": 472,
+          "native_id": 473
+        }
+      ],
+      "current_events": [
+        {
+          "line": 958,
+          "time": 120.988309,
+          "original_id": 267,
+          "native_id": 270
+        },
+        {
+          "line": 1239,
+          "time": 130.672951,
+          "original_id": 357,
+          "native_id": 360
+        }
+      ]
+    },
+    {
+      "name": "cil_lxc_policy_",
+      "type": 3,
+      "original_tag": "691ef55febf78432",
+      "original_xlated_len": 16,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1402,
+          "time": 142.317511,
+          "original_id": 434,
+          "native_id": 435
+        },
+        {
+          "line": 1481,
+          "time": 144.798134,
+          "original_id": 452,
+          "native_id": 453
+        }
+      ],
+      "current_events": [
+        {
+          "line": 993,
+          "time": 122.363736,
+          "original_id": 283,
+          "native_id": 284
+        },
+        {
+          "line": 1102,
+          "time": 125.582429,
+          "original_id": 313,
+          "native_id": 314
+        }
+      ]
+    },
+    {
+      "name": "cil_to_containe",
+      "type": 3,
+      "original_tag": "eff795f4319fd42b",
+      "original_xlated_len": 3224,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1427,
+          "time": 143.634025,
+          "original_id": 444,
+          "native_id": 445
+        },
+        {
+          "line": 1536,
+          "time": 147.411131,
+          "original_id": 474,
+          "native_id": 475
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1013,
+          "time": 123.257141,
+          "original_id": 289,
+          "native_id": 292
+        },
+        {
+          "line": 1189,
+          "time": 128.278558,
+          "original_id": 337,
+          "native_id": 340
+        }
+      ]
+    },
+    {
+      "name": "cil_to_host",
+      "type": 3,
+      "original_tag": "71e82f0009f3a76b",
+      "original_xlated_len": 1512,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 586,
+          "time": 118.845854,
+          "original_id": 226,
+          "native_id": 227
+        },
+        {
+          "line": 695,
+          "time": 122.478374,
+          "original_id": 256,
+          "native_id": 257
+        },
+        {
+          "line": 741,
+          "time": 123.461663,
+          "original_id": 264,
+          "native_id": 265
+        },
+        {
+          "line": 848,
+          "time": 126.079092,
+          "original_id": 294,
+          "native_id": 295
+        },
+        {
+          "line": 933,
+          "time": 126.827107,
+          "original_id": 318,
+          "native_id": 319
+        },
+        {
+          "line": 1023,
+          "time": 127.611952,
+          "original_id": 344,
+          "native_id": 345
+        },
+        {
+          "line": 1100,
+          "time": 129.575356,
+          "original_id": 358,
+          "native_id": 359
+        },
+        {
+          "line": 1196,
+          "time": 132.79592,
+          "original_id": 384,
+          "native_id": 385
+        },
+        {
+          "line": 1322,
+          "time": 137.287897,
+          "original_id": 420,
+          "native_id": 421
+        }
+      ],
+      "current_events": [
+        {
+          "line": 872,
+          "time": 118.7566,
+          "original_id": 250,
+          "native_id": 251
+        },
+        {
+          "line": 983,
+          "time": 122.2095,
+          "original_id": 277,
+          "native_id": 280
+        },
+        {
+          "line": 1184,
+          "time": 128.12624,
+          "original_id": 335,
+          "native_id": 338
+        },
+        {
+          "line": 1351,
+          "time": 154.092904,
+          "original_id": 384,
+          "native_id": 385
+        },
+        {
+          "line": 1388,
+          "time": 154.670871,
+          "original_id": 390,
+          "native_id": 391
+        },
+        {
+          "line": 1465,
+          "time": 158.00193,
+          "original_id": 412,
+          "native_id": 413
+        }
+      ]
+    },
+    {
+      "name": "cil_to_netdev",
+      "type": 3,
+      "original_tag": "ab17e2c18c1d9042",
+      "original_xlated_len": 8912,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 569,
+          "time": 118.191362,
+          "original_id": 220,
+          "native_id": 221
+        },
+        {
+          "line": 662,
+          "time": 121.505281,
+          "original_id": 244,
+          "native_id": 245
+        },
+        {
+          "line": 747,
+          "time": 123.689959,
+          "original_id": 266,
+          "native_id": 267
+        },
+        {
+          "line": 827,
+          "time": 125.88299,
+          "original_id": 286,
+          "native_id": 287
+        },
+        {
+          "line": 902,
+          "time": 126.485447,
+          "original_id": 306,
+          "native_id": 307
+        },
+        {
+          "line": 1018,
+          "time": 127.568523,
+          "original_id": 342,
+          "native_id": 343
+        },
+        {
+          "line": 1112,
+          "time": 130.092599,
+          "original_id": 362,
+          "native_id": 363
+        },
+        {
+          "line": 1237,
+          "time": 134.500041,
+          "original_id": 398,
+          "native_id": 399
+        },
+        {
+          "line": 1271,
+          "time": 135.002482,
+          "original_id": 402,
+          "native_id": 403
+        }
+      ],
+      "current_events": [
+        {
+          "line": 796,
+          "time": 116.839521,
+          "original_id": 238,
+          "native_id": 241
+        },
+        {
+          "line": 1107,
+          "time": 125.773215,
+          "original_id": 312,
+          "native_id": 316
+        },
+        {
+          "line": 1224,
+          "time": 130.071111,
+          "original_id": 351,
+          "native_id": 354
+        },
+        {
+          "line": 1356,
+          "time": 154.142818,
+          "original_id": 386,
+          "native_id": 387
+        },
+        {
+          "line": 1398,
+          "time": 155.276403,
+          "original_id": 394,
+          "native_id": 395
+        },
+        {
+          "line": 1470,
+          "time": 158.297331,
+          "original_id": 414,
+          "native_id": 415
+        }
+      ]
+    },
+    {
+      "name": "cil_xdp_entry",
+      "type": 6,
+      "original_tag": "b40241fdea6aac68",
+      "original_xlated_len": 880,
+      "old_count": 2,
+      "current_count": 1,
+      "difference": 1,
+      "old_events": [
+        {
+          "line": 409,
+          "time": 115.447268,
+          "original_id": 208,
+          "native_id": 209
+        },
+        {
+          "line": 1072,
+          "time": 128.550549,
+          "original_id": 352,
+          "native_id": 353
+        }
+      ],
+      "current_events": [
+        {
+          "line": 451,
+          "time": 114.287984,
+          "original_id": 236,
+          "native_id": 237
+        }
+      ]
+    },
+    {
+      "name": "tail_drop_notif",
+      "type": 3,
+      "original_tag": "17493b5dfc831c38",
+      "original_xlated_len": 696,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1382,
+          "time": 141.561146,
+          "original_id": 426,
+          "native_id": 427
+        },
+        {
+          "line": 1516,
+          "time": 146.621462,
+          "original_id": 466,
+          "native_id": 467
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1058,
+          "time": 125.326007,
+          "original_id": 305,
+          "native_id": 310
+        },
+        {
+          "line": 1169,
+          "time": 127.448965,
+          "original_id": 329,
+          "native_id": 332
+        }
+      ]
+    },
+    {
+      "name": "tail_drop_notif",
+      "type": 3,
+      "original_tag": "8e7438330e74e062",
+      "original_xlated_len": 752,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 592,
+          "time": 118.992242,
+          "original_id": 228,
+          "native_id": 229
+        },
+        {
+          "line": 678,
+          "time": 121.878187,
+          "original_id": 250,
+          "native_id": 251
+        },
+        {
+          "line": 769,
+          "time": 124.542098,
+          "original_id": 274,
+          "native_id": 275
+        },
+        {
+          "line": 858,
+          "time": 126.186407,
+          "original_id": 298,
+          "native_id": 299
+        },
+        {
+          "line": 917,
+          "time": 126.613327,
+          "original_id": 312,
+          "native_id": 313
+        },
+        {
+          "line": 1013,
+          "time": 127.525926,
+          "original_id": 340,
+          "native_id": 341
+        },
+        {
+          "line": 1117,
+          "time": 130.265883,
+          "original_id": 364,
+          "native_id": 365
+        },
+        {
+          "line": 1179,
+          "time": 131.975405,
+          "original_id": 378,
+          "native_id": 379
+        },
+        {
+          "line": 1276,
+          "time": 135.180133,
+          "original_id": 404,
+          "native_id": 405
+        }
+      ],
+      "current_events": [
+        {
+          "line": 855,
+          "time": 117.877118,
+          "original_id": 244,
+          "native_id": 245
+        },
+        {
+          "line": 1084,
+          "time": 125.45109,
+          "original_id": 309,
+          "native_id": 311
+        },
+        {
+          "line": 1154,
+          "time": 126.747792,
+          "original_id": 323,
+          "native_id": 326
+        },
+        {
+          "line": 1305,
+          "time": 141.984919,
+          "original_id": 364,
+          "native_id": 367
+        },
+        {
+          "line": 1423,
+          "time": 156.780889,
+          "original_id": 404,
+          "native_id": 405
+        },
+        {
+          "line": 1515,
+          "time": 161.078916,
+          "original_id": 432,
+          "native_id": 433
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_arp",
+      "type": 3,
+      "original_tag": "b765989f1c3ad949",
+      "original_xlated_len": 1616,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1397,
+          "time": 142.307773,
+          "original_id": 432,
+          "native_id": 433
+        },
+        {
+          "line": 1491,
+          "time": 145.207947,
+          "original_id": 456,
+          "native_id": 457
+        }
+      ],
+      "current_events": [
+        {
+          "line": 988,
+          "time": 122.351567,
+          "original_id": 279,
+          "native_id": 282
+        },
+        {
+          "line": 1229,
+          "time": 130.205417,
+          "original_id": 353,
+          "native_id": 356
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_ipv",
+      "type": 3,
+      "original_tag": "0481c3c74a1a5681",
+      "original_xlated_len": 10984,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1432,
+          "time": 143.96247,
+          "original_id": 446,
+          "native_id": 447
+        },
+        {
+          "line": 1506,
+          "time": 146.140925,
+          "original_id": 462,
+          "native_id": 463
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1033,
+          "time": 124.31977,
+          "original_id": 297,
+          "native_id": 300
+        },
+        {
+          "line": 1179,
+          "time": 127.99871,
+          "original_id": 333,
+          "native_id": 336
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_ipv",
+      "type": 3,
+      "original_tag": "0c4d509e86c07e4b",
+      "original_xlated_len": 11104,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1392,
+          "time": 142.114494,
+          "original_id": 430,
+          "native_id": 431
+        },
+        {
+          "line": 1501,
+          "time": 145.837935,
+          "original_id": 460,
+          "native_id": 461
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1023,
+          "time": 123.861955,
+          "original_id": 293,
+          "native_id": 296
+        },
+        {
+          "line": 1159,
+          "time": 127.085728,
+          "original_id": 325,
+          "native_id": 328
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_ipv",
+      "type": 3,
+      "original_tag": "1abd822672e38a11",
+      "original_xlated_len": 14392,
+      "old_count": 3,
+      "current_count": 2,
+      "difference": 1,
+      "old_events": [
+        {
+          "line": 563,
+          "time": 117.977872,
+          "original_id": 218,
+          "native_id": 219
+        },
+        {
+          "line": 817,
+          "time": 125.780831,
+          "original_id": 282,
+          "native_id": 283
+        },
+        {
+          "line": 1123,
+          "time": 130.60895,
+          "original_id": 366,
+          "native_id": 367
+        }
+      ],
+      "current_events": [
+        {
+          "line": 916,
+          "time": 120.22085,
+          "original_id": 259,
+          "native_id": 262
+        },
+        {
+          "line": 1341,
+          "time": 153.994798,
+          "original_id": 380,
+          "native_id": 381
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_ipv",
+      "type": 3,
+      "original_tag": "854ce87f335884f1",
+      "original_xlated_len": 2112,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 552,
+          "time": 117.620849,
+          "original_id": 214,
+          "native_id": 215
+        },
+        {
+          "line": 684,
+          "time": 122.092626,
+          "original_id": 252,
+          "native_id": 253
+        },
+        {
+          "line": 781,
+          "time": 125.220627,
+          "original_id": 278,
+          "native_id": 279
+        },
+        {
+          "line": 822,
+          "time": 125.835225,
+          "original_id": 284,
+          "native_id": 285
+        },
+        {
+          "line": 928,
+          "time": 126.734793,
+          "original_id": 316,
+          "native_id": 317
+        },
+        {
+          "line": 982,
+          "time": 127.210972,
+          "original_id": 328,
+          "native_id": 329
+        },
+        {
+          "line": 1089,
+          "time": 129.139712,
+          "original_id": 354,
+          "native_id": 355
+        },
+        {
+          "line": 1231,
+          "time": 134.250393,
+          "original_id": 396,
+          "native_id": 397
+        },
+        {
+          "line": 1265,
+          "time": 134.761254,
+          "original_id": 400,
+          "native_id": 401
+        }
+      ],
+      "current_events": [
+        {
+          "line": 834,
+          "time": 117.683625,
+          "original_id": 242,
+          "native_id": 243
+        },
+        {
+          "line": 1018,
+          "time": 123.467335,
+          "original_id": 291,
+          "native_id": 294
+        },
+        {
+          "line": 1204,
+          "time": 129.054279,
+          "original_id": 343,
+          "native_id": 346
+        },
+        {
+          "line": 1346,
+          "time": 154.042945,
+          "original_id": 382,
+          "native_id": 383
+        },
+        {
+          "line": 1438,
+          "time": 157.77983,
+          "original_id": 410,
+          "native_id": 411
+        },
+        {
+          "line": 1485,
+          "time": 159.414802,
+          "original_id": 420,
+          "native_id": 421
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_ipv",
+      "type": 3,
+      "original_tag": "ff5c3d2ea3cfdd26",
+      "original_xlated_len": 14312,
+      "old_count": 6,
+      "current_count": 4,
+      "difference": 2,
+      "old_events": [
+        {
+          "line": 656,
+          "time": 121.277823,
+          "original_id": 242,
+          "native_id": 243
+        },
+        {
+          "line": 775,
+          "time": 124.89769,
+          "original_id": 276,
+          "native_id": 277
+        },
+        {
+          "line": 922,
+          "time": 126.67759,
+          "original_id": 314,
+          "native_id": 315
+        },
+        {
+          "line": 1039,
+          "time": 127.713177,
+          "original_id": 350,
+          "native_id": 351
+        },
+        {
+          "line": 1208,
+          "time": 133.426372,
+          "original_id": 388,
+          "native_id": 389
+        },
+        {
+          "line": 1311,
+          "time": 136.828952,
+          "original_id": 416,
+          "native_id": 417
+        }
+      ],
+      "current_events": [
+        {
+          "line": 963,
+          "time": 121.339944,
+          "original_id": 269,
+          "native_id": 272
+        },
+        {
+          "line": 1214,
+          "time": 129.62126,
+          "original_id": 347,
+          "native_id": 350
+        },
+        {
+          "line": 1408,
+          "time": 156.258299,
+          "original_id": 398,
+          "native_id": 399
+        },
+        {
+          "line": 1500,
+          "time": 160.559233,
+          "original_id": 426,
+          "native_id": 427
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_sna",
+      "type": 3,
+      "original_tag": "ae490db4c8a04446",
+      "original_xlated_len": 21584,
+      "old_count": 3,
+      "current_count": 2,
+      "difference": 1,
+      "old_events": [
+        {
+          "line": 604,
+          "time": 119.628406,
+          "original_id": 232,
+          "native_id": 233
+        },
+        {
+          "line": 864,
+          "time": 126.252689,
+          "original_id": 300,
+          "native_id": 301
+        },
+        {
+          "line": 1129,
+          "time": 131.012852,
+          "original_id": 368,
+          "native_id": 369
+        }
+      ],
+      "current_events": [
+        {
+          "line": 896,
+          "time": 119.284583,
+          "original_id": 252,
+          "native_id": 254
+        },
+        {
+          "line": 1321,
+          "time": 153.201732,
+          "original_id": 372,
+          "native_id": 373
+        }
+      ]
+    },
+    {
+      "name": "tail_handle_sna",
+      "type": 3,
+      "original_tag": "ae490db4c8a04446",
+      "original_xlated_len": 21632,
+      "old_count": 6,
+      "current_count": 4,
+      "difference": 2,
+      "old_events": [
+        {
+          "line": 644,
+          "time": 120.694796,
+          "original_id": 238,
+          "native_id": 239
+        },
+        {
+          "line": 764,
+          "time": 124.383149,
+          "original_id": 272,
+          "native_id": 273
+        },
+        {
+          "line": 954,
+          "time": 127.093725,
+          "original_id": 326,
+          "native_id": 327
+        },
+        {
+          "line": 997,
+          "time": 127.365106,
+          "original_id": 334,
+          "native_id": 335
+        },
+        {
+          "line": 1191,
+          "time": 132.619618,
+          "original_id": 382,
+          "native_id": 383
+        },
+        {
+          "line": 1294,
+          "time": 136.142445,
+          "original_id": 410,
+          "native_id": 411
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1038,
+          "time": 124.752397,
+          "original_id": 299,
+          "native_id": 302
+        },
+        {
+          "line": 1244,
+          "time": 131.075911,
+          "original_id": 359,
+          "native_id": 362
+        },
+        {
+          "line": 1403,
+          "time": 155.803865,
+          "original_id": 396,
+          "native_id": 397
+        },
+        {
+          "line": 1475,
+          "time": 158.818934,
+          "original_id": 416,
+          "native_id": 417
+        }
+      ]
+    },
+    {
+      "name": "tail_ipv4_ct_eg",
+      "type": 3,
+      "original_tag": "4c9130241f09acf5",
+      "original_xlated_len": 9592,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1422,
+          "time": 143.431005,
+          "original_id": 442,
+          "native_id": 443
+        },
+        {
+          "line": 1486,
+          "time": 145.04449,
+          "original_id": 454,
+          "native_id": 455
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1003,
+          "time": 122.88354,
+          "original_id": 285,
+          "native_id": 288
+        },
+        {
+          "line": 1149,
+          "time": 126.622974,
+          "original_id": 319,
+          "native_id": 324
+        }
+      ]
+    },
+    {
+      "name": "tail_ipv4_ct_in",
+      "type": 3,
+      "original_tag": "efbd688ee1f0f73a",
+      "original_xlated_len": 9224,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1412,
+          "time": 142.907158,
+          "original_id": 438,
+          "native_id": 439
+        },
+        {
+          "line": 1541,
+          "time": 147.635718,
+          "original_id": 476,
+          "native_id": 477
+        }
+      ],
+      "current_events": [
+        {
+          "line": 911,
+          "time": 119.861059,
+          "original_id": 257,
+          "native_id": 260
+        },
+        {
+          "line": 1209,
+          "time": 129.269229,
+          "original_id": 345,
+          "native_id": 348
+        }
+      ]
+    },
+    {
+      "name": "tail_ipv4_polic",
+      "type": 3,
+      "original_tag": "5cc8eaf564b252b1",
+      "original_xlated_len": 9904,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1437,
+          "time": 144.296028,
+          "original_id": 448,
+          "native_id": 449
+        },
+        {
+          "line": 1496,
+          "time": 145.51873,
+          "original_id": 458,
+          "native_id": 459
+        }
+      ],
+      "current_events": [
+        {
+          "line": 978,
+          "time": 122.083321,
+          "original_id": 275,
+          "native_id": 278
+        },
+        {
+          "line": 1199,
+          "time": 128.849218,
+          "original_id": 341,
+          "native_id": 344
+        }
+      ]
+    },
+    {
+      "name": "tail_ipv4_to_en",
+      "type": 3,
+      "original_tag": "27ca8e01b35b0dd7",
+      "original_xlated_len": 10368,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1407,
+          "time": 142.66405,
+          "original_id": 436,
+          "native_id": 437
+        },
+        {
+          "line": 1511,
+          "time": 146.45945,
+          "original_id": 464,
+          "native_id": 465
+        }
+      ],
+      "current_events": [
+        {
+          "line": 926,
+          "time": 120.547335,
+          "original_id": 261,
+          "native_id": 266
+        },
+        {
+          "line": 1134,
+          "time": 126.100373,
+          "original_id": 315,
+          "native_id": 318
+        }
+      ]
+    },
+    {
+      "name": "tail_no_service",
+      "type": 3,
+      "original_tag": "705fe169db33280d",
+      "original_xlated_len": 4952,
+      "old_count": 6,
+      "current_count": 4,
+      "difference": 2,
+      "old_events": [
+        {
+          "line": 668,
+          "time": 121.730769,
+          "original_id": 246,
+          "native_id": 247
+        },
+        {
+          "line": 787,
+          "time": 125.513979,
+          "original_id": 280,
+          "native_id": 281
+        },
+        {
+          "line": 896,
+          "time": 126.425734,
+          "original_id": 304,
+          "native_id": 305
+        },
+        {
+          "line": 1002,
+          "time": 127.409633,
+          "original_id": 336,
+          "native_id": 337
+        },
+        {
+          "line": 1185,
+          "time": 132.217979,
+          "original_id": 380,
+          "native_id": 381
+        },
+        {
+          "line": 1317,
+          "time": 137.096064,
+          "original_id": 418,
+          "native_id": 419
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1048,
+          "time": 125.197877,
+          "original_id": 303,
+          "native_id": 306
+        },
+        {
+          "line": 1164,
+          "time": 127.31332,
+          "original_id": 327,
+          "native_id": 330
+        },
+        {
+          "line": 1413,
+          "time": 156.574193,
+          "original_id": 400,
+          "native_id": 401
+        },
+        {
+          "line": 1490,
+          "time": 159.723188,
+          "original_id": 422,
+          "native_id": 423
+        }
+      ]
+    },
+    {
+      "name": "tail_no_service",
+      "type": 3,
+      "original_tag": "9c2de255a63b2f76",
+      "original_xlated_len": 4920,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1442,
+          "time": 144.569187,
+          "original_id": 450,
+          "native_id": 451
+        },
+        {
+          "line": 1546,
+          "time": 147.876964,
+          "original_id": 478,
+          "native_id": 479
+        }
+      ],
+      "current_events": [
+        {
+          "line": 1043,
+          "time": 124.963764,
+          "original_id": 301,
+          "native_id": 304
+        },
+        {
+          "line": 1219,
+          "time": 129.852732,
+          "original_id": 349,
+          "native_id": 352
+        }
+      ]
+    },
+    {
+      "name": "tail_nodeport_n",
+      "type": 3,
+      "original_tag": "115c9faa5d66d7f4",
+      "original_xlated_len": 15112,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 575,
+          "time": 118.467911,
+          "original_id": 222,
+          "native_id": 223
+        },
+        {
+          "line": 632,
+          "time": 120.001162,
+          "original_id": 234,
+          "native_id": 235
+        },
+        {
+          "line": 724,
+          "time": 122.816658,
+          "original_id": 258,
+          "native_id": 259
+        },
+        {
+          "line": 832,
+          "time": 125.941123,
+          "original_id": 288,
+          "native_id": 289
+        },
+        {
+          "line": 907,
+          "time": 126.551123,
+          "original_id": 308,
+          "native_id": 309
+        },
+        {
+          "line": 1008,
+          "time": 127.462608,
+          "original_id": 338,
+          "native_id": 339
+        },
+        {
+          "line": 1135,
+          "time": 131.310421,
+          "original_id": 370,
+          "native_id": 371
+        },
+        {
+          "line": 1214,
+          "time": 133.737468,
+          "original_id": 390,
+          "native_id": 391
+        },
+        {
+          "line": 1328,
+          "time": 137.627471,
+          "original_id": 422,
+          "native_id": 423
+        }
+      ],
+      "current_events": [
+        {
+          "line": 862,
+          "time": 118.257962,
+          "original_id": 246,
+          "native_id": 247
+        },
+        {
+          "line": 998,
+          "time": 122.651374,
+          "original_id": 281,
+          "native_id": 286
+        },
+        {
+          "line": 1139,
+          "time": 126.390027,
+          "original_id": 317,
+          "native_id": 320
+        },
+        {
+          "line": 1311,
+          "time": 152.781247,
+          "original_id": 368,
+          "native_id": 369
+        },
+        {
+          "line": 1428,
+          "time": 157.170475,
+          "original_id": 406,
+          "native_id": 407
+        },
+        {
+          "line": 1495,
+          "time": 160.107659,
+          "original_id": 424,
+          "native_id": 425
+        }
+      ]
+    },
+    {
+      "name": "tail_nodeport_n",
+      "type": 3,
+      "original_tag": "895bc75433df429c",
+      "original_xlated_len": 11024,
+      "old_count": 9,
+      "current_count": 6,
+      "difference": 3,
+      "old_events": [
+        {
+          "line": 598,
+          "time": 119.21333,
+          "original_id": 230,
+          "native_id": 231
+        },
+        {
+          "line": 650,
+          "time": 120.919666,
+          "original_id": 240,
+          "native_id": 241
+        },
+        {
+          "line": 736,
+          "time": 123.29706,
+          "original_id": 262,
+          "native_id": 263
+        },
+        {
+          "line": 853,
+          "time": 126.132304,
+          "original_id": 296,
+          "native_id": 297
+        },
+        {
+          "line": 938,
+          "time": 126.906748,
+          "original_id": 320,
+          "native_id": 321
+        },
+        {
+          "line": 1028,
+          "time": 127.658284,
+          "original_id": 346,
+          "native_id": 347
+        },
+        {
+          "line": 1106,
+          "time": 129.810598,
+          "original_id": 360,
+          "native_id": 361
+        },
+        {
+          "line": 1225,
+          "time": 134.01024,
+          "original_id": 394,
+          "native_id": 395
+        },
+        {
+          "line": 1288,
+          "time": 135.703214,
+          "original_id": 408,
+          "native_id": 409
+        }
+      ],
+      "current_events": [
+        {
+          "line": 931,
+          "time": 120.764639,
+          "original_id": 265,
+          "native_id": 268
+        },
+        {
+          "line": 1028,
+          "time": 124.019831,
+          "original_id": 295,
+          "native_id": 298
+        },
+        {
+          "line": 1234,
+          "time": 130.429916,
+          "original_id": 355,
+          "native_id": 358
+        },
+        {
+          "line": 1326,
+          "time": 153.502416,
+          "original_id": 374,
+          "native_id": 375
+        },
+        {
+          "line": 1393,
+          "time": 154.976201,
+          "original_id": 392,
+          "native_id": 393
+        },
+        {
+          "line": 1480,
+          "time": 159.128052,
+          "original_id": 418,
+          "native_id": 419
+        }
+      ]
+    },
+    {
+      "name": "tail_nodeport_r",
+      "type": 3,
+      "original_tag": "d6d2e172087596dd",
+      "original_xlated_len": 6368,
+      "old_count": 2,
+      "current_count": 2,
+      "difference": 0,
+      "old_events": [
+        {
+          "line": 1377,
+          "time": 141.373467,
+          "original_id": 424,
+          "native_id": 425
+        },
+        {
+          "line": 1521,
+          "time": 146.834279,
+          "original_id": 468,
+          "native_id": 469
+        }
+      ],
+      "current_events": [
+        {
+          "line": 968,
+          "time": 121.542239,
+          "original_id": 271,
+          "native_id": 274
+        },
+        {
+          "line": 1278,
+          "time": 131.52965,
+          "original_id": 365,
+          "native_id": 366
+        }
+      ]
+    }
+  ],
+  "name_multiplicities": [
+    {
+      "name": "cil_from_contai",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "cil_from_host",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "cil_from_netdev",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "cil_host_policy",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "cil_lxc_policy",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "cil_lxc_policy_",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "cil_to_containe",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "cil_to_host",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "cil_to_netdev",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "cil_xdp_entry",
+      "old": 2,
+      "current": 1,
+      "difference": 1,
+      "current_agent_prog_load_attempts": 1
+    },
+    {
+      "name": "tail_drop_notif",
+      "old": 11,
+      "current": 8,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 8
+    },
+    {
+      "name": "tail_handle_arp",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "tail_handle_ipv",
+      "old": 22,
+      "current": 16,
+      "difference": 6,
+      "current_agent_prog_load_attempts": 16
+    },
+    {
+      "name": "tail_handle_sna",
+      "old": 9,
+      "current": 6,
+      "difference": 3,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "tail_ipv4_ct_eg",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "tail_ipv4_ct_in",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "tail_ipv4_polic",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "tail_ipv4_to_en",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    },
+    {
+      "name": "tail_no_service",
+      "old": 8,
+      "current": 6,
+      "difference": 2,
+      "current_agent_prog_load_attempts": 6
+    },
+    {
+      "name": "tail_nodeport_n",
+      "old": 18,
+      "current": 12,
+      "difference": 6,
+      "current_agent_prog_load_attempts": 12
+    },
+    {
+      "name": "tail_nodeport_r",
+      "old": 2,
+      "current": 2,
+      "difference": 0,
+      "current_agent_prog_load_attempts": 2
+    }
+  ],
+  "all_current_application_name_load_attempts_accounted": true,
+  "other_current_load_attempts": {
+    "": 36,
+    "test": 1,
+    "adjust_mac_room": 1,
+    "probe_fib_looku": 6
+  },
+  "install_timelines": {
+    "old": {
+      "window": [
+        158.30226,
+        168.702058
+      ],
+      "before": 135,
+      "during": 0,
+      "after": 0
+    },
+    "current": {
+      "window": [
+        141.98308,
+        152.363995
+      ],
+      "before": 64,
+      "during": 1,
+      "after": 34
+    }
+  },
+  "measured_active_native_programs": {
+    "old": [
+      {
+        "counter": {
+          "bytes_jited": 3483,
+          "bytes_xlated": 16,
+          "id": 403,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 1,
+          "run_time_ns_delta": 1572,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_to_netdev",
+          3,
+          "ab17e2c18c1d9042",
+          8912
+        ]
+      },
+      {
+        "counter": {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 429,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 7051237,
+          "run_time_ns_delta": 3925791933,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_from_contai",
+          3,
+          "5aab4cb104333426",
+          1720
+        ]
+      },
+      {
+        "counter": {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 471,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 7051291,
+          "run_time_ns_delta": 4037595090,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_from_contai",
+          3,
+          "5aab4cb104333426",
+          1720
+        ]
+      }
+    ],
+    "current": [
+      {
+        "counter": {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 256,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 4565131,
+          "run_time_ns_delta": 3307941010,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_from_contai",
+          3,
+          "5aab4cb104333426",
+          1720
+        ]
+      },
+      {
+        "counter": {
+          "bytes_jited": 3483,
+          "bytes_xlated": 16,
+          "id": 354,
+          "name": "cil_to_netdev",
+          "run_cnt_delta": 1,
+          "run_time_ns_delta": 3160,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_to_netdev",
+          3,
+          "ab17e2c18c1d9042",
+          8912
+        ]
+      },
+      {
+        "counter": {
+          "bytes_jited": 842,
+          "bytes_xlated": 16,
+          "id": 363,
+          "name": "cil_from_contai",
+          "run_cnt_delta": 4565129,
+          "run_time_ns_delta": 3388119213,
+          "type": "sched_cls"
+        },
+        "original_identity": [
+          "cil_from_contai",
+          3,
+          "5aab4cb104333426",
+          1720
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Identities are observed kernel name/type/tag/xlated_len tuples, not a claim of byte-for-byte metadata or semantic equivalence.",
+    "The36event difference is repeated loads of existing identities, not a missing observed original BPF identity or native install rejection. All99 current app-name load attempts have matching original/native terminal events.",
+    "Exact reason the asynchronous agent regenerated fewer host programs is not captured; before/during/after timelines are retained instead of inventing a trigger.",
+    "Other named/unnamed capability-probe attempts are reported separately; this does not assert native coverage of every probe or zero-count/internal program.",
+    "Measured hot native programs are joined to their actual original identities; packet/work evidence is in the terminal review. No performance claim."
+  ],
+  "all_current_identities_present_before_measurement": true,
+  "measured_active_original_identity_multisets_equal": true
+}
