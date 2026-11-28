@@ -1,0 +1,1879 @@
+{
+  "utc": "2026-11-28T19:51:45.377461+00:00",
+  "controller_status": "running",
+  "image": "sha256:c441ba317cc96a07e7ad8330e9b5114ffba67590eda698e32e59fe40cba40a56",
+  "apps": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "case": {
+        "ended_utc": "2026-11-28T19:48:37Z",
+        "returncode": 0,
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194732_817464"
+      },
+      "observer": {
+        "app": "otelcol-ebpf-profiler/profiling",
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194732_817464",
+        "pid": 1629185,
+        "command": [
+          "vng",
+          "--console-client",
+          "65061",
+          "--remote-cmd",
+          "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py otelcol-ebpf-profiler/profiling /workspaces/repository/kprog/results/core-header-route-20261128/x86-check/observations/x86_kvm_corpus_20261128_194732_817464 /workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194732_817464"
+        ],
+        "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check/observations/x86_kvm_corpus_20261128_194732_817464",
+        "started_utc": "2026-11-28T19:47:33.894905+00:00",
+        "returncode": 1,
+        "ended_utc": "2026-11-28T19:47:34.160028+00:00"
+      },
+      "status": "completed",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194732_817464/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 20,
+            "text": "[107.767502 pid=1933 tid=1945] native-loader replaced prog=read_task_struc original_fd=13 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_6b2dc94f90220b82.bpf"
+          },
+          {
+            "line": 184,
+            "text": "[108.058141 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_sto original_fd=56 native_fd=99 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_aab40f4d310e9dc5.bpf"
+          },
+          {
+            "line": 192,
+            "text": "[108.647630 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_nat original_fd=56 native_fd=101 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_243fe35a9d6e24ec.bpf"
+          },
+          {
+            "line": 200,
+            "text": "[109.501708 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_hot original_fd=56 native_fd=103 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_cb82ffa004b63c60.bpf"
+          },
+          {
+            "line": 208,
+            "text": "[109.889528 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_per original_fd=56 native_fd=105 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_471a179419f686c4.bpf"
+          },
+          {
+            "line": 216,
+            "text": "[110.324724 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_php original_fd=56 native_fd=107 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_13865c8f514eb162.bpf"
+          },
+          {
+            "line": 224,
+            "text": "[110.666862 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_pyt original_fd=56 native_fd=109 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_319a1a270850c1d3.bpf"
+          },
+          {
+            "line": 232,
+            "text": "[111.065742 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_rub original_fd=56 native_fd=111 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_43b71136e873750b.bpf"
+          },
+          {
+            "line": 240,
+            "text": "[111.695214 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_v8 original_fd=56 native_fd=113 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_b177c5725a9053c0.bpf"
+          },
+          {
+            "line": 248,
+            "text": "[112.376919 pid=1933 tid=1945] native-loader replaced prog=perf_unwind_dot original_fd=56 native_fd=115 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_f2a2c237a0feee43.bpf"
+          },
+          {
+            "line": 255,
+            "text": "[112.578649 pid=1933 tid=1945] native-loader replaced prog=perf_go_labels original_fd=56 native_fd=116 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_e181220a0604fc6b.bpf"
+          },
+          {
+            "line": 264,
+            "text": "[112.805727 pid=1933 tid=1945] native-loader replaced prog=tracepoint__sch original_fd=56 native_fd=118 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_a0dacb73bdd71b85.bpf"
+          },
+          {
+            "line": 270,
+            "text": "[113.068852 pid=1933 tid=1945] native-loader replaced prog=native_tracer_e original_fd=10 native_fd=121 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_6abb86d00c26a953.bpf"
+          },
+          {
+            "line": 276,
+            "text": "[113.320935 pid=1933 tid=1945] native-loader replaced prog=custom__generic original_fd=56 native_fd=122 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1933_3a52006c3bc27b7e.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 14,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution.",
+        "sha256": "b2c790764aa158b6cd621a935a78027af6e1c7aa321e7938d30818a56763a764",
+        "marker_mentions": 0,
+        "skipped_feature_probes": [
+          "[107.436985 pid=1933 tid=1945] native-loader skipped feature probe program name= insn_cnt=6",
+          "[113.325043 pid=1933 tid=1945] native-loader skipped feature probe program name=probe_bpf_perf_ insn_cnt=2"
+        ],
+        "program_ids": [
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 21,
+            "name": "read_task_struc"
+          },
+          {
+            "role": "native",
+            "fd": 16,
+            "id": 22,
+            "name": "read_task_struc"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 23,
+            "name": "perf_unwind_sto"
+          },
+          {
+            "role": "native",
+            "fd": 99,
+            "id": 26,
+            "name": "perf_unwind_sto"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 27,
+            "name": "perf_unwind_nat"
+          },
+          {
+            "role": "native",
+            "fd": 101,
+            "id": 28,
+            "name": "perf_unwind_nat"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 29,
+            "name": "perf_unwind_hot"
+          },
+          {
+            "role": "native",
+            "fd": 103,
+            "id": 30,
+            "name": "perf_unwind_hot"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 31,
+            "name": "perf_unwind_per"
+          },
+          {
+            "role": "native",
+            "fd": 105,
+            "id": 32,
+            "name": "perf_unwind_per"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 33,
+            "name": "perf_unwind_php"
+          },
+          {
+            "role": "native",
+            "fd": 107,
+            "id": 34,
+            "name": "perf_unwind_php"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 35,
+            "name": "perf_unwind_pyt"
+          },
+          {
+            "role": "native",
+            "fd": 109,
+            "id": 36,
+            "name": "perf_unwind_pyt"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 37,
+            "name": "perf_unwind_rub"
+          },
+          {
+            "role": "native",
+            "fd": 111,
+            "id": 38,
+            "name": "perf_unwind_rub"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 39,
+            "name": "perf_unwind_v8"
+          },
+          {
+            "role": "native",
+            "fd": 113,
+            "id": 40,
+            "name": "perf_unwind_v8"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 41,
+            "name": "perf_unwind_dot"
+          },
+          {
+            "role": "native",
+            "fd": 115,
+            "id": 42,
+            "name": "perf_unwind_dot"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 43,
+            "name": "perf_go_labels"
+          },
+          {
+            "role": "native",
+            "fd": 116,
+            "id": 44,
+            "name": "perf_go_labels"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 45,
+            "name": "tracepoint__sch"
+          },
+          {
+            "role": "native",
+            "fd": 118,
+            "id": 46,
+            "name": "tracepoint__sch"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 47,
+            "name": "native_tracer_e"
+          },
+          {
+            "role": "native",
+            "fd": 121,
+            "id": 48,
+            "name": "native_tracer_e"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 49,
+            "name": "custom__generic"
+          },
+          {
+            "role": "native",
+            "fd": 122,
+            "id": 50,
+            "name": "custom__generic"
+          }
+        ]
+      },
+      "app_result": {
+        "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194732_817464/details/apps/otelcol-ebpf-profiler__profiling.json",
+        "sha256": "3b0d9653b72f8f674b6f16b20430a0b63e77fb95336650572caae359ca213b19",
+        "status": "ok",
+        "error": ""
+      },
+      "phases": {
+        "baseline": {
+          "programs": [
+            {
+              "bytes_jited": 14983,
+              "bytes_xlated": 24736,
+              "id": 10,
+              "name": "perf_unwind_php",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 19605,
+              "bytes_xlated": 33208,
+              "id": 11,
+              "name": "perf_unwind_pyt",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 17840,
+              "bytes_xlated": 30280,
+              "id": 12,
+              "name": "perf_unwind_rub",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 20215,
+              "bytes_xlated": 33448,
+              "id": 13,
+              "name": "perf_unwind_v8",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 22797,
+              "bytes_xlated": 37440,
+              "id": 14,
+              "name": "perf_unwind_dot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 1572,
+              "bytes_xlated": 2504,
+              "id": 15,
+              "name": "perf_go_labels",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 792,
+              "bytes_xlated": 1320,
+              "id": 16,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 31,
+              "run_time_ns_delta": 106690,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 3815,
+              "bytes_xlated": 5904,
+              "id": 17,
+              "name": "native_tracer_e",
+              "run_cnt_delta": 8029862,
+              "run_time_ns_delta": 37768869702,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 3679,
+              "bytes_xlated": 5712,
+              "id": 18,
+              "name": "custom__generic",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 3650,
+              "bytes_xlated": 6144,
+              "id": 6,
+              "name": "perf_unwind_sto",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 21868,
+              "bytes_xlated": 37024,
+              "id": 7,
+              "name": "perf_unwind_nat",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 18424,
+              "bytes_xlated": 28080,
+              "id": 8,
+              "name": "perf_unwind_hot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 18264,
+              "bytes_xlated": 29640,
+              "id": 9,
+              "name": "perf_unwind_per",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "otel_mixed_workload",
+              "components": [
+                {
+                  "workload_name": "otel_python3_int_loop_0",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.178264495999997,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=6743328 elapsed_s=10.000081 worker=0 sink=3877070305"
+                },
+                {
+                  "workload_name": "otel_python3_int_loop_1",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.180007357999997,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=6316526 elapsed_s=10.000082 worker=1 sink=1015573684"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_0",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.398624850999994,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=33749647 elapsed_s=10.000037 worker=0 sink=284073112"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_1",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.48517786699999,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=28000532 elapsed_s=10.000042 worker=1 sink=2047303166"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_0",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.919974642,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=26078414 elapsed_s=10.000490 worker=0 sink=1007638528"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_1",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.612700645999993,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=28650943 elapsed_s=10.000352 worker=1 sink=357683200"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_0",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.61279658299999,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=9036288 elapsed_s=10.005331 worker=0 sink=1782894081"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_1",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.612843040000001,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=13819400 elapsed_s=10.009350 worker=1 sink=539850586"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_0",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.612909934000001,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=61913646 elapsed_s=10.000002 worker=0 sink=602328795"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_1",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.61298283699999,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=62655943 elapsed_s=10.000002 worker=1 sink=1375252805"
+                },
+                {
+                  "workload_name": "otel_stress_ng_cpu",
+                  "config": {
+                    "stressors": [
+                      "cpu"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.61304230399999,
+                  "stdout": "stress-ng: info:  [1902] setting to a 10 secs run per stressor\nstress-ng: info:  [1902] dispatching hogs: 1 cpu\nstress-ng: info:  [1902] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [1902] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1902]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1902] cpu                5383     10.00      6.89      0.00       538.30         780.91\nstress-ng: info:  [1902] skipped: 0\nstress-ng: info:  [1902] passed: 1: cpu (1)\nstress-ng: info:  [1902] failed: 0\nstress-ng: info:  [1902] metrics untrustworthy: 0\nstress-ng: info:  [1902] successful run completed in 10.02 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        },
+        "post_rejit": {
+          "programs": [
+            {
+              "bytes_jited": 2165,
+              "bytes_xlated": 16,
+              "id": 26,
+              "name": "perf_unwind_sto",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 16045,
+              "bytes_xlated": 16,
+              "id": 28,
+              "name": "perf_unwind_nat",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 23968,
+              "bytes_xlated": 16,
+              "id": 30,
+              "name": "perf_unwind_hot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 12532,
+              "bytes_xlated": 16,
+              "id": 32,
+              "name": "perf_unwind_per",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 11927,
+              "bytes_xlated": 16,
+              "id": 34,
+              "name": "perf_unwind_php",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 9474,
+              "bytes_xlated": 16,
+              "id": 36,
+              "name": "perf_unwind_pyt",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 16270,
+              "bytes_xlated": 16,
+              "id": 38,
+              "name": "perf_unwind_rub",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 15940,
+              "bytes_xlated": 16,
+              "id": 40,
+              "name": "perf_unwind_v8",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 20889,
+              "bytes_xlated": 16,
+              "id": 42,
+              "name": "perf_unwind_dot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 1014,
+              "bytes_xlated": 16,
+              "id": 44,
+              "name": "perf_go_labels",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 990,
+              "bytes_xlated": 16,
+              "id": 46,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 39,
+              "run_time_ns_delta": 130447,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 3665,
+              "bytes_xlated": 16,
+              "id": 48,
+              "name": "native_tracer_e",
+              "run_cnt_delta": 8542597,
+              "run_time_ns_delta": 34690991714,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 3150,
+              "bytes_xlated": 16,
+              "id": 50,
+              "name": "custom__generic",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "otel_mixed_workload",
+              "components": [
+                {
+                  "workload_name": "otel_python3_int_loop_0",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.278854689,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=7285892 elapsed_s=10.000068 worker=0 sink=1994912445"
+                },
+                {
+                  "workload_name": "otel_python3_int_loop_1",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.312662330999999,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=10507568 elapsed_s=10.000031 worker=1 sink=126272530"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_0",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.628721585999998,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=28693799 elapsed_s=10.000029 worker=0 sink=508633952"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_1",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.226219089999987,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=40704994 elapsed_s=10.000040 worker=1 sink=1639065840"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_0",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.233797768999992,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=28390983 elapsed_s=10.000340 worker=0 sink=3948561408"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_1",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.236647549000011,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=35983653 elapsed_s=10.000349 worker=1 sink=368746496"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_0",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.240608332999997,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=11105200 elapsed_s=10.000100 worker=0 sink=1934022353"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_1",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.244587691999996,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=13069437 elapsed_s=10.000012 worker=1 sink=2710514679"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_0",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.246588017000008,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=87919996 elapsed_s=10.001160 worker=0 sink=621399813"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_1",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.248017617999992,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=87496746 elapsed_s=10.000008 worker=1 sink=4187344584"
+                },
+                {
+                  "workload_name": "otel_stress_ng_cpu",
+                  "config": {
+                    "stressors": [
+                      "cpu"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 13.248497417999985,
+                  "stdout": "stress-ng: info:  [2083] setting to a 10 secs run per stressor\nstress-ng: info:  [2083] dispatching hogs: 1 cpu\nstress-ng: info:  [2083] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [2083] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [2083]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [2083] cpu                5572     10.00      6.76      0.00       557.19         823.87\nstress-ng: info:  [2083] skipped: 0\nstress-ng: info:  [2083] passed: 1: cpu (1)\nstress-ng: info:  [2083] failed: 0\nstress-ng: info:  [2083] metrics untrustworthy: 0\nstress-ng: info:  [2083] successful run completed in 10.01 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "same_workload_config": true,
+      "same_workload_config_scope": "Same launch configuration only; actual BPF/native work still requires program/map/work evidence."
+    },
+    {
+      "app": "bcc/set",
+      "case": {
+        "ended_utc": "2026-11-28T19:51:25Z",
+        "returncode": 0,
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194953_965721"
+      },
+      "observer": {
+        "app": "bcc/set",
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194953_965721",
+        "pid": 1633741,
+        "command": [
+          "vng",
+          "--console-client",
+          "65061",
+          "--remote-cmd",
+          "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py bcc/set /workspaces/repository/kprog/results/core-header-route-20261128/x86-check/observations/x86_kvm_corpus_20261128_194953_965721 /workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194953_965721"
+        ],
+        "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check/observations/x86_kvm_corpus_20261128_194953_965721",
+        "started_utc": "2026-11-28T19:49:55.202001+00:00",
+        "returncode": 1,
+        "ended_utc": "2026-11-28T19:51:25.315168+00:00"
+      },
+      "status": "completed",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194953_965721/details/shim-logs/bcc__set.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 253,
+            "text": "[122.145729 pid=2029 tid=2029] native-loader replaced prog=fentry_vfs_read original_fd=8 native_fd=12 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2029_ca9822ef332acdf2.bpf"
+          },
+          {
+            "line": 258,
+            "text": "[122.152787 pid=2029 tid=2029] native-loader replaced prog=fentry_vfs_writ original_fd=8 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2029_d0c2d468d90e10ba.bpf"
+          },
+          {
+            "line": 263,
+            "text": "[122.159773 pid=2029 tid=2029] native-loader replaced prog=fentry_vfs_fsyn original_fd=8 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2029_cc6d44cf3357ea62.bpf"
+          },
+          {
+            "line": 268,
+            "text": "[122.167089 pid=2029 tid=2029] native-loader replaced prog=fentry_vfs_open original_fd=8 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2029_c826085eb7cf6f2a.bpf"
+          },
+          {
+            "line": 273,
+            "text": "[122.175276 pid=2029 tid=2029] native-loader replaced prog=fentry_vfs_crea original_fd=8 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2029_8656aae1a3bb4f12.bpf"
+          },
+          {
+            "line": 287,
+            "text": "[122.231486 pid=2023 tid=2023] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2023_870f49dfc7705d8c.bpf"
+          },
+          {
+            "line": 297,
+            "text": "[122.244651 pid=2032 tid=2032] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2032_d1065e8f646a994e.bpf"
+          },
+          {
+            "line": 307,
+            "text": "[122.313588 pid=2035 tid=2035] native-loader replaced prog=sys_enter original_fd=11 native_fd=15 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2035_a88ae21d0f87b8fa.bpf"
+          },
+          {
+            "line": 318,
+            "text": "[122.577491 pid=2038 tid=2038] native-loader replaced prog=tcp_v4_connect original_fd=13 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2038_9b37d763eeafa7fa.bpf"
+          },
+          {
+            "line": 328,
+            "text": "[122.856074 pid=2044 tid=2044] native-loader replaced prog=inet_sock_set_s original_fd=11 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2044_8e43f6c8f4b557f0.bpf"
+          },
+          {
+            "line": 363,
+            "text": "[123.140849 pid=2026 tid=2026] native-loader replaced prog=blk_account_io_ original_fd=13 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2026_e873fdad705e3f0f.bpf"
+          },
+          {
+            "line": 373,
+            "text": "[123.396184 pid=2055 tid=2055] native-loader replaced prog=sched_wakeup original_fd=12 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2055_664da210f6a9400d.bpf"
+          },
+          {
+            "line": 383,
+            "text": "[123.409395 pid=2032 tid=2032] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2032_67e42c98e01a90ee.bpf"
+          },
+          {
+            "line": 388,
+            "text": "[123.478803 pid=2023 tid=2023] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2023_e09b549328e1631b.bpf"
+          },
+          {
+            "line": 392,
+            "text": "[123.547742 pid=2035 tid=2035] native-loader replaced prog=sys_exit original_fd=11 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2035_b73a9e8ecdbe64c4.bpf"
+          },
+          {
+            "line": 442,
+            "text": "[123.622030 pid=2038 tid=2038] native-loader replaced prog=tcp_v4_connect_ original_fd=13 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2038_9928e6ae2f001c9a.bpf"
+          },
+          {
+            "line": 448,
+            "text": "[123.702898 pid=2026 tid=2026] native-loader replaced prog=block_rq_insert original_fd=13 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2026_7a3cc784f2afd7b0.bpf"
+          },
+          {
+            "line": 453,
+            "text": "[123.773005 pid=2055 tid=2055] native-loader replaced prog=sched_wakeup_ne original_fd=12 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2055_664da210f6a9400d.bpf"
+          },
+          {
+            "line": 458,
+            "text": "[123.789225 pid=2032 tid=2032] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2032_3ee7b67cec664f61.bpf"
+          },
+          {
+            "line": 463,
+            "text": "[123.860223 pid=2038 tid=2038] native-loader replaced prog=tcp_v6_connect original_fd=13 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2038_9b37d763eeafa7fa.bpf"
+          },
+          {
+            "line": 469,
+            "text": "[123.936384 pid=2026 tid=2026] native-loader replaced prog=block_rq_issue original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2026_bcc1df550d6af5d3.bpf"
+          },
+          {
+            "line": 474,
+            "text": "[124.028918 pid=2055 tid=2055] native-loader replaced prog=sched_switch original_fd=12 native_fd=21 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2055_b10d44abfbb937d0.bpf"
+          },
+          {
+            "line": 484,
+            "text": "[124.043527 pid=2032 tid=2032] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2032_3ee7b67cec664f61.bpf"
+          },
+          {
+            "line": 530,
+            "text": "[124.117901 pid=2038 tid=2038] native-loader replaced prog=tcp_v6_connect_ original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2038_597c5385273447d9.bpf"
+          },
+          {
+            "line": 575,
+            "text": "[124.186542 pid=2026 tid=2026] native-loader replaced prog=block_rq_comple original_fd=13 native_fd=25 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2026_5979a2ca13e1d758.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 25,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution.",
+        "sha256": "f6a73f2ca783c09f853f9437ce8f95d14e0defbb61dd59feca0b84774209ef06",
+        "marker_mentions": 0,
+        "skipped_feature_probes": [
+          "[121.903923 pid=2023 tid=2023] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.904535 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.904435 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.904797 pid=2023 tid=2023] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.905333 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.905503 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.905502 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.906526 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.907037 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.907028 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.907647 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.907846 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.914403 pid=2029 tid=2029] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.915269 pid=2023 tid=2023] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.915655 pid=2029 tid=2029] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.917883 pid=2032 tid=2032] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.918133 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.918095 pid=2035 tid=2035] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.918716 pid=2026 tid=2026] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.918926 pid=2023 tid=2023] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.919002 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.919472 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=2",
+          "[121.919792 pid=2038 tid=2038] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.920064 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.921028 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.923018 pid=2044 tid=2044] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.923631 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.923826 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.923841 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=6",
+          "[121.924885 pid=2029 tid=2029] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.927571 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=6",
+          "[121.927638 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=6",
+          "[121.927668 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.928228 pid=2055 tid=2055] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2",
+          "[121.929741 pid=2029 tid=2029] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.930585 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=5",
+          "[121.931927 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=6",
+          "[121.932065 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=6",
+          "[121.939460 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=6",
+          "[122.232414 pid=2023 tid=2023] native-loader skipped feature probe program name= insn_cnt=2",
+          "[122.245315 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=2",
+          "[122.314194 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=2",
+          "[122.578202 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=2",
+          "[122.856799 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=2",
+          "[122.857944 pid=2044 tid=2044] native-loader skipped feature probe program name= insn_cnt=2",
+          "[123.141559 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=2",
+          "[123.396850 pid=2055 tid=2055] native-loader skipped feature probe program name= insn_cnt=2",
+          "[123.548895 pid=2035 tid=2035] native-loader skipped feature probe program name= insn_cnt=2",
+          "[123.592060 pid=2023 tid=2023] native-loader skipped feature probe program name= insn_cnt=2",
+          "[124.044775 pid=2032 tid=2032] native-loader skipped feature probe program name= insn_cnt=2",
+          "[124.121635 pid=2038 tid=2038] native-loader skipped feature probe program name= insn_cnt=2",
+          "[124.303550 pid=2026 tid=2026] native-loader skipped feature probe program name= insn_cnt=2"
+        ],
+        "program_ids": [
+          {
+            "role": "original",
+            "fd": 8,
+            "id": 122,
+            "name": "fentry_vfs_read"
+          },
+          {
+            "role": "native",
+            "fd": 12,
+            "id": 128,
+            "name": "fentry_vfs_read"
+          },
+          {
+            "role": "original",
+            "fd": 8,
+            "id": 129,
+            "name": "fentry_vfs_writ"
+          },
+          {
+            "role": "native",
+            "fd": 14,
+            "id": 130,
+            "name": "fentry_vfs_writ"
+          },
+          {
+            "role": "original",
+            "fd": 8,
+            "id": 131,
+            "name": "fentry_vfs_fsyn"
+          },
+          {
+            "role": "native",
+            "fd": 16,
+            "id": 132,
+            "name": "fentry_vfs_fsyn"
+          },
+          {
+            "role": "original",
+            "fd": 8,
+            "id": 133,
+            "name": "fentry_vfs_open"
+          },
+          {
+            "role": "native",
+            "fd": 18,
+            "id": 134,
+            "name": "fentry_vfs_open"
+          },
+          {
+            "role": "original",
+            "fd": 8,
+            "id": 135,
+            "name": "fentry_vfs_crea"
+          },
+          {
+            "role": "native",
+            "fd": 20,
+            "id": 136,
+            "name": "fentry_vfs_crea"
+          },
+          {
+            "role": "original",
+            "fd": 15,
+            "id": 106,
+            "name": "kprobe__cap_cap"
+          },
+          {
+            "role": "native",
+            "fd": 22,
+            "id": 137,
+            "name": "kprobe__cap_cap"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 111,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "native",
+            "fd": 14,
+            "id": 140,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "original",
+            "fd": 11,
+            "id": 117,
+            "name": "sys_enter"
+          },
+          {
+            "role": "native",
+            "fd": 15,
+            "id": 143,
+            "name": "sys_enter"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 118,
+            "name": "tcp_v4_connect"
+          },
+          {
+            "role": "native",
+            "fd": 19,
+            "id": 146,
+            "name": "tcp_v4_connect"
+          },
+          {
+            "role": "original",
+            "fd": 11,
+            "id": 124,
+            "name": "inet_sock_set_s"
+          },
+          {
+            "role": "native",
+            "fd": 16,
+            "id": 149,
+            "name": "inet_sock_set_s"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 125,
+            "name": "blk_account_io_"
+          },
+          {
+            "role": "native",
+            "fd": 18,
+            "id": 152,
+            "name": "blk_account_io_"
+          },
+          {
+            "role": "original",
+            "fd": 12,
+            "id": 127,
+            "name": "sched_wakeup"
+          },
+          {
+            "role": "native",
+            "fd": 17,
+            "id": 155,
+            "name": "sched_wakeup"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 142,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "native",
+            "fd": 16,
+            "id": 158,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "original",
+            "fd": 15,
+            "id": 139,
+            "name": "kprobe__cap_cap"
+          },
+          {
+            "role": "native",
+            "fd": 23,
+            "id": 160,
+            "name": "kprobe__cap_cap"
+          },
+          {
+            "role": "original",
+            "fd": 11,
+            "id": 145,
+            "name": "sys_exit"
+          },
+          {
+            "role": "native",
+            "fd": 17,
+            "id": 161,
+            "name": "sys_exit"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 148,
+            "name": "tcp_v4_connect_"
+          },
+          {
+            "role": "native",
+            "fd": 20,
+            "id": 164,
+            "name": "tcp_v4_connect_"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 154,
+            "name": "block_rq_insert"
+          },
+          {
+            "role": "native",
+            "fd": 22,
+            "id": 166,
+            "name": "block_rq_insert"
+          },
+          {
+            "role": "original",
+            "fd": 12,
+            "id": 157,
+            "name": "sched_wakeup_ne"
+          },
+          {
+            "role": "native",
+            "fd": 19,
+            "id": 168,
+            "name": "sched_wakeup_ne"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 159,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "native",
+            "fd": 18,
+            "id": 170,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 165,
+            "name": "tcp_v6_connect"
+          },
+          {
+            "role": "native",
+            "fd": 23,
+            "id": 172,
+            "name": "tcp_v6_connect"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 167,
+            "name": "block_rq_issue"
+          },
+          {
+            "role": "native",
+            "fd": 24,
+            "id": 174,
+            "name": "block_rq_issue"
+          },
+          {
+            "role": "original",
+            "fd": 12,
+            "id": 169,
+            "name": "sched_switch"
+          },
+          {
+            "role": "native",
+            "fd": 21,
+            "id": 176,
+            "name": "sched_switch"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 171,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "native",
+            "fd": 20,
+            "id": 177,
+            "name": "tracepoint__sys"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 173,
+            "name": "tcp_v6_connect_"
+          },
+          {
+            "role": "native",
+            "fd": 24,
+            "id": 179,
+            "name": "tcp_v6_connect_"
+          },
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 175,
+            "name": "block_rq_comple"
+          },
+          {
+            "role": "native",
+            "fd": 25,
+            "id": 181,
+            "name": "block_rq_comple"
+          }
+        ]
+      },
+      "app_result": {
+        "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_194953_965721/details/apps/bcc__set.json",
+        "sha256": "cd42d161bbed0b427dece9b46223bba433b653ad9403f2aa98c695d395faeac7",
+        "status": "ok",
+        "error": ""
+      },
+      "phases": {
+        "baseline": {
+          "programs": [
+            {
+              "bytes_jited": 143,
+              "bytes_xlated": 232,
+              "id": 20,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 1668703,
+              "run_time_ns_delta": 172327187,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 383,
+              "bytes_xlated": 616,
+              "id": 23,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 1668700,
+              "run_time_ns_delta": 837777856,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 141,
+              "bytes_xlated": 240,
+              "id": 24,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 141,
+              "bytes_xlated": 240,
+              "id": 30,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 1646127,
+              "run_time_ns_delta": 177672212,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 602,
+              "bytes_xlated": 792,
+              "id": 33,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 602,
+              "bytes_xlated": 792,
+              "id": 36,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 1646127,
+              "run_time_ns_delta": 2252357369,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 40,
+              "bytes_xlated": 48,
+              "id": 40,
+              "name": "fentry_vfs_read",
+              "run_cnt_delta": 41695,
+              "run_time_ns_delta": 3313040,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 40,
+              "bytes_xlated": 48,
+              "id": 42,
+              "name": "fentry_vfs_writ",
+              "run_cnt_delta": 35578,
+              "run_time_ns_delta": 2490913,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 40,
+              "bytes_xlated": 48,
+              "id": 43,
+              "name": "fentry_vfs_fsyn",
+              "run_cnt_delta": 15,
+              "run_time_ns_delta": 3206,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 40,
+              "bytes_xlated": 48,
+              "id": 46,
+              "name": "fentry_vfs_open",
+              "run_cnt_delta": 1646331,
+              "run_time_ns_delta": 65244083,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 40,
+              "bytes_xlated": 48,
+              "id": 47,
+              "name": "fentry_vfs_crea",
+              "run_cnt_delta": 14,
+              "run_time_ns_delta": 1285,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 108,
+              "bytes_xlated": 168,
+              "id": 53,
+              "name": "sys_enter",
+              "run_cnt_delta": 45010002,
+              "run_time_ns_delta": 5266009229,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 1501,
+              "bytes_xlated": 2240,
+              "id": 54,
+              "name": "inet_sock_set_s",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 406,
+              "bytes_xlated": 656,
+              "id": 56,
+              "name": "sys_exit",
+              "run_cnt_delta": 45010021,
+              "run_time_ns_delta": 3792125682,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 121,
+              "bytes_xlated": 200,
+              "id": 61,
+              "name": "blk_account_io_",
+              "run_cnt_delta": 49,
+              "run_time_ns_delta": 12283,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 354,
+              "bytes_xlated": 648,
+              "id": 65,
+              "name": "block_rq_insert",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 110,
+              "bytes_xlated": 184,
+              "id": 66,
+              "name": "tcp_v4_connect",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 440,
+              "bytes_xlated": 824,
+              "id": 67,
+              "name": "block_rq_issue",
+              "run_cnt_delta": 147,
+              "run_time_ns_delta": 161597,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 437,
+              "bytes_xlated": 712,
+              "id": 69,
+              "name": "block_rq_comple",
+              "run_cnt_delta": 156,
+              "run_time_ns_delta": 899460,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 493,
+              "bytes_xlated": 752,
+              "id": 70,
+              "name": "tcp_v4_connect_",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 110,
+              "bytes_xlated": 184,
+              "id": 71,
+              "name": "tcp_v6_connect",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 496,
+              "bytes_xlated": 752,
+              "id": 72,
+              "name": "tcp_v6_connect_",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 121,
+              "bytes_xlated": 184,
+              "id": 75,
+              "name": "sched_wakeup",
+              "run_cnt_delta": 1635899,
+              "run_time_ns_delta": 242982028,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 121,
+              "bytes_xlated": 184,
+              "id": 77,
+              "name": "sched_wakeup_ne",
+              "run_cnt_delta": 62,
+              "run_time_ns_delta": 23339,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 935,
+              "bytes_xlated": 1632,
+              "id": 78,
+              "name": "sched_switch",
+              "run_cnt_delta": 3259796,
+              "run_time_ns_delta": 477489544,
+              "type": "tracing"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "stress_ng_bcc_hook_hot",
+              "components": [
+                {
+                  "workload_name": "stress_ng_bcc_hook_hot",
+                  "config": {
+                    "stressors": [
+                      "syscall",
+                      "cap",
+                      "set",
+                      "sockfd"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.108366219000004,
+                  "stdout": "stress-ng: info:  [1949] setting to a 10 secs run per stressor\nstress-ng: info:  [1949] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [1949] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [1950] syscall: using method 'fast75'\nstress-ng: info:  [1950] syscall: 294 system call tests, 220 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [1950] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [1950] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [1950] syscall:                      time       64.0         63\nstress-ng: info:  [1950] syscall:                  pkey_set       84.5         78\nstress-ng: info:  [1950] syscall:              gettimeofday      115.5         86\nstress-ng: info:  [1950] syscall:                  pkey_get      157.5         66\nstress-ng: info:  [1950] syscall:                    getcpu      268.5        267\nstress-ng: info:  [1950] syscall:                 pkey_free      563.5        555\nstress-ng: info:  [1950] syscall:           set_robust_list      614.5        608\nstress-ng: info:  [1950] syscall:              timer_delete      714.0        708\nstress-ng: info:  [1950] syscall:                    getgid      751.5        645\nstress-ng: info:  [1950] syscall:                mq_setattr      760.0        745\nstress-ng: metrc: [1949] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1949]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1949] syscall             514     11.09      0.03      0.00        46.35       14918.01\nstress-ng: metrc: [1949] cap             2094940     10.00      1.59      8.41    209494.02      209556.74\nstress-ng: metrc: [1949] set              150097     10.00      1.15      8.79     15009.66       15099.47\nstress-ng: metrc: [1949] sockfd          1631514     10.00      1.17     14.33    163132.33      105226.27\nstress-ng: info:  [1949] skipped: 0\nstress-ng: info:  [1949] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [1949] failed: 0\nstress-ng: info:  [1949] metrics untrustworthy: 0\nstress-ng: info:  [1949] successful run completed in 11.09 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        },
+        "post_rejit": {
+          "programs": [
+            {
+              "bytes_jited": 34,
+              "bytes_xlated": 16,
+              "id": 128,
+              "name": "fentry_vfs_read",
+              "run_cnt_delta": 41976,
+              "run_time_ns_delta": 3564850,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 35,
+              "bytes_xlated": 16,
+              "id": 130,
+              "name": "fentry_vfs_writ",
+              "run_cnt_delta": 35831,
+              "run_time_ns_delta": 2405984,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 35,
+              "bytes_xlated": 16,
+              "id": 132,
+              "name": "fentry_vfs_fsyn",
+              "run_cnt_delta": 13,
+              "run_time_ns_delta": 1426,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 35,
+              "bytes_xlated": 16,
+              "id": 134,
+              "name": "fentry_vfs_open",
+              "run_cnt_delta": 1657319,
+              "run_time_ns_delta": 64994142,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 35,
+              "bytes_xlated": 16,
+              "id": 136,
+              "name": "fentry_vfs_crea",
+              "run_cnt_delta": 15,
+              "run_time_ns_delta": 1305,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 99,
+              "bytes_xlated": 16,
+              "id": 137,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 1629838,
+              "run_time_ns_delta": 165522727,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 94,
+              "bytes_xlated": 16,
+              "id": 140,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 74,
+              "bytes_xlated": 16,
+              "id": 143,
+              "name": "sys_enter",
+              "run_cnt_delta": 43537718,
+              "run_time_ns_delta": 5670257224,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 78,
+              "bytes_xlated": 16,
+              "id": 146,
+              "name": "tcp_v4_connect",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 1062,
+              "bytes_xlated": 16,
+              "id": 149,
+              "name": "inet_sock_set_s",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 110,
+              "bytes_xlated": 16,
+              "id": 152,
+              "name": "blk_account_io_",
+              "run_cnt_delta": 83,
+              "run_time_ns_delta": 16043,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 82,
+              "bytes_xlated": 16,
+              "id": 155,
+              "name": "sched_wakeup",
+              "run_cnt_delta": 1668390,
+              "run_time_ns_delta": 248121548,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 94,
+              "bytes_xlated": 16,
+              "id": 158,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 1657187,
+              "run_time_ns_delta": 168738038,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 281,
+              "bytes_xlated": 16,
+              "id": 160,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 1629834,
+              "run_time_ns_delta": 822490736,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 272,
+              "bytes_xlated": 16,
+              "id": 161,
+              "name": "sys_exit",
+              "run_cnt_delta": 43537736,
+              "run_time_ns_delta": 3349830942,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 362,
+              "bytes_xlated": 16,
+              "id": 164,
+              "name": "tcp_v4_connect_",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 424,
+              "bytes_xlated": 16,
+              "id": 166,
+              "name": "block_rq_insert",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 82,
+              "bytes_xlated": 16,
+              "id": 168,
+              "name": "sched_wakeup_ne",
+              "run_cnt_delta": 60,
+              "run_time_ns_delta": 24888,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 283,
+              "bytes_xlated": 16,
+              "id": 170,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 78,
+              "bytes_xlated": 16,
+              "id": 172,
+              "name": "tcp_v6_connect",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 337,
+              "bytes_xlated": 16,
+              "id": 174,
+              "name": "block_rq_issue",
+              "run_cnt_delta": 150,
+              "run_time_ns_delta": 161063,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 996,
+              "bytes_xlated": 16,
+              "id": 176,
+              "name": "sched_switch",
+              "run_cnt_delta": 3312754,
+              "run_time_ns_delta": 393858943,
+              "type": "tracing"
+            },
+            {
+              "bytes_jited": 283,
+              "bytes_xlated": 16,
+              "id": 177,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 1657187,
+              "run_time_ns_delta": 2281000383,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 456,
+              "bytes_xlated": 16,
+              "id": 179,
+              "name": "tcp_v6_connect_",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 365,
+              "bytes_xlated": 16,
+              "id": 181,
+              "name": "block_rq_comple",
+              "run_cnt_delta": 158,
+              "run_time_ns_delta": 749390,
+              "type": "tracing"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "stress_ng_bcc_hook_hot",
+              "components": [
+                {
+                  "workload_name": "stress_ng_bcc_hook_hot",
+                  "config": {
+                    "stressors": [
+                      "syscall",
+                      "cap",
+                      "set",
+                      "sockfd"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.019164060999998,
+                  "stdout": "stress-ng: info:  [2216] setting to a 10 secs run per stressor\nstress-ng: info:  [2216] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [2216] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [2217] syscall: using method 'fast75'\nstress-ng: info:  [2217] syscall: 294 system call tests, 220 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [2217] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [2217] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [2217] syscall:                  pkey_set       91.0         85\nstress-ng: info:  [2217] syscall:              gettimeofday       95.0         86\nstress-ng: info:  [2217] syscall:                      time      180.5         64\nstress-ng: info:  [2217] syscall:                  pkey_get      194.0         73\nstress-ng: info:  [2217] syscall:                    getcpu      283.5        222\nstress-ng: info:  [2217] syscall:                 pkey_free      564.0        563\nstress-ng: info:  [2217] syscall:           set_robust_list      644.5        629\nstress-ng: info:  [2217] syscall:                    getgid      705.5        651\nstress-ng: info:  [2217] syscall:                epoll_wait      711.5        705\nstress-ng: info:  [2217] syscall:              timer_delete      717.0        708\nstress-ng: metrc: [2216] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [2216]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [2216] syscall             514     11.00      0.01      0.04        46.72       10220.72\nstress-ng: metrc: [2216] cap             1938337     10.00      1.39      8.61    193833.67      193927.79\nstress-ng: metrc: [2216] set              146583     10.00      1.17      8.76     14658.27       14752.66\nstress-ng: metrc: [2216] sockfd          1643198     10.00      1.16     14.22    164305.69      106826.88\nstress-ng: info:  [2216] skipped: 0\nstress-ng: info:  [2216] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [2216] failed: 0\nstress-ng: info:  [2216] metrics untrustworthy: 0\nstress-ng: info:  [2216] successful run completed in 11.00 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "same_workload_config": true,
+      "same_workload_config_scope": "Same launch configuration only; actual BPF/native work still requires program/map/work evidence."
+    },
+    {
+      "app": "cilium/agent",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "tetragon/observer",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "tracee/monitor",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "katran",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    }
+  ],
+  "scope": "Partial actual native-install ledger. Pending apps are unknown; zero failures is not equal-work or full native-coverage acceptance.",
+  "completed_apps": 2
+}
