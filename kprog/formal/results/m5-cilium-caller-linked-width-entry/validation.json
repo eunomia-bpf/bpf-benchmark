@@ -1,0 +1,226 @@
+{
+  "scope": "actual linked width call, operand/SP guards and provider/writer/postindex/loop exits to original following statement",
+  "parent_commit": "fc8cd06234dbbf2e7bd487bbedf8a9b797c10cb7",
+  "source_manifest": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean": {
+      "snapshot": "cilium-caller-linked-width-entry-source0.lean",
+      "sha256": "ac5824bfa3f17f082328975e5151bac5ae6f80d559ba30f9f2351398d5358a1e",
+      "bytes": 8417
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerOperandGuard.lean": {
+      "snapshot": "cilium-caller-linked-width-entry-source1.lean",
+      "sha256": "abd39ce13e9c05bd5883e74b036c940cd57cc1c13129bf42f34a4adc90e97e50",
+      "bytes": 6231
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean": {
+      "snapshot": "cilium-caller-linked-width-entry-source2.lean",
+      "sha256": "4523767af3fc7c21dcc148ba4df3f6e47b107f20b5fc2abf197be3140d1df2d7",
+      "bytes": 7584
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean": {
+      "snapshot": "cilium-caller-linked-width-entry-source3.lean",
+      "sha256": "f68d0f2e9a6af276781a840289c695f3a3962023450a56f776da706ff7c0ae11",
+      "bytes": 6726
+    },
+    "kprog/formal/results/m5-cilium-caller-linked-width-entry/Proof.lean": {
+      "snapshot": "cilium-caller-linked-width-entry-source4-stage2.lean",
+      "sha256": "2f3aadc8ef16e2d218d51b7f7f684a5b65311557d6ddb68aeeae47fde78f3fbf",
+      "bytes": 7871
+    }
+  },
+  "receipts": {
+    "stage2": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-width-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 41.35437226295471,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "focus1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedWidthEntry"
+      ],
+      "exit": 0,
+      "seconds": 38.1740939617157,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 15.063843250274658,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public3": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-width-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4115371704101562,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "successor-focus2": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerStoreSuccessor"
+      ],
+      "exit": 0,
+      "seconds": 1276.4668290615082,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "generic1": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix"
+      ],
+      "exit": 0,
+      "seconds": 67.49889707565308,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 313,
+  "full_jobs": 1580,
+  "root_queries": 17,
+  "original_public_interfaces_typechecked": 9,
+  "prior_failed_phases": [
+    {
+      "utc": "2026-11-28T19:15:14Z",
+      "phase": "stage1",
+      "source_sha256": "45986a1e1a03ceaad6a56fc8ffe302a0c20251cc00ae54f23caa735409c4ecbb",
+      "source_lines": 118,
+      "log_sha256": "5a2540af326e88bf51ff499f73a9474bbcb637bc765a23b3a37d3ae9897db4b2",
+      "log_bytes": 1451,
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-width-entry/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 37.463868856430054,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "error": "explicit memory argument missing at WidthPrefix.execute_in application; no semantic premise or budget change"
+    },
+    {
+      "utc": "2026-11-28T19:19:36Z",
+      "phase": "public1",
+      "query_sha256": "0ecf2279bfe44eb6948aa34222818888ee46e102969b963dfc9d548bd1fa4289",
+      "log_sha256": "d20e402e93e9afd2bb1b4a2a648bb625f8ca440fc4c567d48f066cc39c6eda06",
+      "log_bytes": 35610,
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-width-entry/Query.lean"
+        ],
+        "exit": 1,
+        "seconds": 3.49310302734375,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "reason": "compatibility applications copied from original namespaces omitted original open directives; all17 fullyqualified public axiom queries emitted before these errors"
+    },
+    {
+      "utc": "2026-11-28T19:20:55Z",
+      "phase": "public2",
+      "query_sha256": "dc516c2ad4c348ce4ed711ec1d4995fe14a2d742430dc0b0d32ab8de770c0ddc",
+      "log_sha256": "86f9e68d3de8a2e32b87c2cf6ac5c349120a244cd0e25fb4470cedabb9d3bdf4",
+      "log_bytes": 24692,
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-width-entry/Query.lean"
+        ],
+        "exit": 1,
+        "seconds": 2.4448227882385254,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "reason": "first compatibility expected type was truncated at named argument (m := m) by declaration extraction; source theorem unchanged"
+    }
+  ],
+  "prior_interrupted_focus": {
+    "utc": "2026-11-28T18:50:10Z",
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerStoreSuccessor"
+    ],
+    "completion_receipt_present": false,
+    "recorded_exit_code": null,
+    "pid": 1603433,
+    "process_present": false,
+    "status": "interrupted-before-completion-receipt",
+    "log_bytes": 277797,
+    "log_sha256": "4a4b5c5486e160e7f78b0b4914f455d09ce468c2d30c56458596a37c6d8fded4",
+    "last_completed_module": "Arm64CiliumCallerSPWriterCall (150s)",
+    "source_manifest": "cilium-caller-linked-width-entry-sources-20261128.json",
+    "resume": "new successor-focus2 name; same source and existing Lake build outputs; no completed output removed"
+  },
+  "execution": "actual16 width helper +15 operand +15 alignment transitions derive width8 in linked ge; same original SP/R30/provider/writer path; actual11postindex+5enclosingloop exits reach original next statement",
+  "witnesses": "same SP/cache/data/payload/tag concrete stores, complete provider trace and final same-heap data/base,payload0,tag lowbyte10,SP-32 observations",
+  "boundary": "postprovider access/SP/ABI/slot/tag/currenttagword explicit; initial795resources explicit; no provider existence/purity, native-global/wholeprogram/universal-refinement claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timing shared/default proof limits/full root exclusive nonblocking formal-full-check",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

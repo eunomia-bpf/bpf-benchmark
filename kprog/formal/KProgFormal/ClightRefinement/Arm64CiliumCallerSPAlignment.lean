@@ -45,10 +45,10 @@ theorem alignment_source : alignment = .Sloop
     .Sbreak := rfl
 
 /-- The retained actual SP local binding and readback supply the original source read. -/
-theorem sp_value {m memory : CC.Mem} (scalars : Locals m)
+theorem sp_value_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
     (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
     (le : CC.TempEnv) :
-    CC.doEvalExpr ge (allocation m).1 le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) := by
+    CC.doEvalExpr world (allocation m).1 le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) := by
   have bound : (allocation m).1.get ___a64_sp = some (scalars.block 0,CC.tlong) := scalars.binding 0
   have read : CC.Mem.load .Mint64 memory (scalars.block 0) 0 = some (.Vlong (0#64)) := reads 0
   simp only [CC.doEvalExpr,CC.lvalOfVar,bound,ite_true]
@@ -58,8 +58,8 @@ theorem sp_value {m memory : CC.Mem} (scalars : Locals m)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'13901 (.Vlong (0#64))).set _t'136 (.Vint (0#32))
 
-private theorem compare_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e le memory
+private theorem compare_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr world e le memory
       (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint)
         (.Econst_int (32#32) CC.tuint) CC.tint) = some (.Vint (1#32)) := rfl
 private theorem compare_type :
@@ -67,26 +67,26 @@ private theorem compare_type :
       (.Econst_int (32#32) CC.tuint) CC.tint) = CC.tint := rfl
 private theorem temp_type (id : CC.Ident) (ty : CC.Ty) :
     CC.typeof (.Etempvar id ty) = ty := rfl
-private theorem temp_eval (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+private theorem temp_eval (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (id : CC.Ident) (ty : CC.Ty) :
-    CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
+    CC.doEvalExpr world e le memory (.Etempvar id ty) = le.get id := rfl
 private theorem bool_one (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := rfl
 private theorem bool_zero (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
-private theorem mask_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+private theorem mask_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (read : le.get _t'13901 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory mask = some (.Vint (0#32)) := by
+    CC.doEvalExpr world e le memory mask = some (.Vint (0#32)) := by
   simp only [mask,CC.doEvalExpr,read,Option.bind_some]
   rfl
 
 /-- Actual zero-SP load and mask bypass the preserved unsupported branch. -/
-theorem alignment_execute {m memory : CC.Mem} (scalars : Locals m)
+theorem alignment_execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
     (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 11 (.State procedure alignment k (allocation m).1 le memory)
+    InternalRun world 11 (.State procedure alignment k (allocation m).1 le memory)
       (.State procedure .Sskip k (allocation m).1 (resultEnv le) memory) := by
-  have currentSP := sp_value scalars reads le
+  have currentSP := sp_value_in world scalars reads le
   apply internalRun_of_steps
   all_goals
     simp only [alignment_source,steps,InternalPath,InternalState,CC.doStep,
@@ -95,21 +95,47 @@ theorem alignment_execute {m memory : CC.Mem} (scalars : Locals m)
       ite_true,ite_false,Bool.false_eq_true,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
 
 /-- Enter the original SP group, execute its alignment guard, and reach its real tail. -/
+theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
+    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 15
+      (.State procedure Arm64CiliumCallerOperandGuard.after k (allocation m).1 le memory)
+      (.State procedure tail (.Kloop1 body .Sbreak (.Kseq afterGroup k))
+        (allocation m).1 (resultEnv le) memory) := by
+  let rest := CC.Cont.Kloop1 body .Sbreak (.Kseq afterGroup k)
+  have leave : InternalRun world 1
+      (.State procedure .Sskip (.Kseq tail rest) (allocation m).1 (resultEnv le) memory)
+      (.State procedure tail rest (allocation m).1 (resultEnv le) memory) :=
+    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+  have run := (alignment_execute_in world scalars reads le (.Kseq tail rest)).trans leave
+  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
+    (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+      (.step trivial (CC.doStep_sound _ _ _ _ rfl) run))
+
+
+/-- Preserve the original exported-world SP observation. -/
+theorem sp_value {m memory : CC.Mem} (scalars : Locals m)
+    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+    (le : CC.TempEnv) :
+    CC.doEvalExpr ge (allocation m).1 le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) :=
+  sp_value_in ge scalars reads le
+
+/-- Preserve the original alignment-guard interface. -/
+theorem alignment_execute {m memory : CC.Mem} (scalars : Locals m)
+    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 11 (.State procedure alignment k (allocation m).1 le memory)
+      (.State procedure .Sskip k (allocation m).1 (resultEnv le) memory) :=
+  alignment_execute_in ge scalars reads le k
+
+/-- Preserve the original SP-group entry interface. -/
 theorem execute {m memory : CC.Mem} (scalars : Locals m)
     (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
     (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 15
       (.State procedure Arm64CiliumCallerOperandGuard.after k (allocation m).1 le memory)
       (.State procedure tail (.Kloop1 body .Sbreak (.Kseq afterGroup k))
-        (allocation m).1 (resultEnv le) memory) := by
-  let rest := CC.Cont.Kloop1 body .Sbreak (.Kseq afterGroup k)
-  have leave : InternalRun ge 1
-      (.State procedure .Sskip (.Kseq tail rest) (allocation m).1 (resultEnv le) memory)
-      (.State procedure tail rest (allocation m).1 (resultEnv le) memory) :=
-    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  have run := (alignment_execute scalars reads le (.Kseq tail rest)).trans leave
-  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-    (.step trivial (CC.doStep_sound _ _ _ _ rfl)
-      (.step trivial (CC.doStep_sound _ _ _ _ rfl) run))
+        (allocation m).1 (resultEnv le) memory) :=
+  execute_in ge scalars reads le k
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerSPAlignment

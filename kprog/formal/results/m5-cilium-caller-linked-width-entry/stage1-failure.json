@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T19:15:14Z",
+  "phase": "stage1",
+  "source_sha256": "45986a1e1a03ceaad6a56fc8ffe302a0c20251cc00ae54f23caa735409c4ecbb",
+  "source_lines": 118,
+  "log_sha256": "5a2540af326e88bf51ff499f73a9474bbcb637bc765a23b3a37d3ae9897db4b2",
+  "log_bytes": 1451,
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-width-entry/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 37.463868856430054,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "error": "explicit memory argument missing at WidthPrefix.execute_in application; no semantic premise or budget change"
+}

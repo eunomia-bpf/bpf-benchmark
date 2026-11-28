@@ -59,11 +59,13 @@ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'133 (.Vint (8#32))).set ___a64_l_width (.Vint (8#32))
 
 /-- Actual symbol lookup and the original label/loop prefix reach the real internal helper. -/
-theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 6
+theorem call_ready_in (world : CC.CGenv)
+    (lookup : ∃ b, CC.Genv.findSymbol world.genv_genv _arm64_width_effective = some b ∧
+      CC.Genv.findFunctPtr world.genv_genv b = some (.Internal f_arm64_width_effective)) {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 6
       (.State procedure Arm64CiliumCallerVectorPointerLoopSource.after k (allocation m).1 le memory)
       (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (callContinuation (m := m) le k) memory) := by
-  obtain ⟨block,symbol,function⟩ := callee_lookup
+  obtain ⟨block,symbol,function⟩ := lookup
   apply internalRun_of_steps
   all_goals
     simp [source,loop,body,call_source,steps,InternalPath,InternalState,CC.doStep,
@@ -75,9 +77,16 @@ theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
       CC.Integers.MI.eq,CC.Integers.MI.zero,
       CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
 
-/-- The actual caller export has different temporary identifiers; execute that body directly. -/
-theorem helper (memory : CC.Mem) (k : CC.Cont) :
+/-- Keep the original exported-world call interface as an instance. -/
+theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 6
+      (.State procedure Arm64CiliumCallerVectorPointerLoopSource.after k (allocation m).1 le memory)
+      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (callContinuation (m := m) le k) memory) :=
+  call_ready_in ge callee_lookup le k
+
+/-- The actual caller export has different temporary identifiers; execute that body directly. -/
+theorem helper_in (world : CC.CGenv) (memory : CC.Mem) (k : CC.Cont) :
+    InternalRun world 6
       (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] k memory)
       (.Returnstate (.Vint (8#32)) (CC.callCont k) memory) := by
   have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
@@ -97,8 +106,15 @@ theorem helper (memory : CC.Mem) (k : CC.Cont) :
       CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,
       CC.Eapp,CC.E0,CC.Val.Vtrue,CC.Val.Vfalse,CC.blocksOfEnv,CC.emptyEnv,CC.Mem.freeList]
 
-private theorem leave {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 4
+/-- Keep the original helper interface as the same computation. -/
+theorem helper (memory : CC.Mem) (k : CC.Cont) :
+    InternalRun ge 6
+      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] k memory)
+      (.Returnstate (.Vint (8#32)) (CC.callCont k) memory) :=
+  helper_in ge memory k
+
+private theorem leave_in (world : CC.CGenv) {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 4
       (.Returnstate (.Vint (8#32)) (callContinuation (m := m) le k) memory)
       (.State procedure next (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 (resultEnv le) memory) := by
   apply internalRun_of_steps
@@ -109,12 +125,22 @@ private theorem leave {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
       CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
 
 /-- Six prefix steps, six actual helper steps and four return/set steps preserve the whole heap. -/
+theorem execute_in (world : CC.CGenv)
+    (lookup : ∃ b, CC.Genv.findSymbol world.genv_genv _arm64_width_effective = some b ∧
+      CC.Genv.findFunctPtr world.genv_genv b = some (.Internal f_arm64_width_effective)) {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 16
+      (.State procedure Arm64CiliumCallerVectorPointerLoopSource.after k (allocation m).1 le memory)
+      (.State procedure next (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 (resultEnv le) memory) := by
+  have run := (call_ready_in world lookup (m := m) le k).trans
+    ((helper_in world memory (callContinuation (m := m) le k)).trans (leave_in world (m := m) le k))
+  simpa only [CC.callCont] using run
+
+
+/-- Preserve the complete original exported-world API. -/
 theorem execute {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 16
       (.State procedure Arm64CiliumCallerVectorPointerLoopSource.after k (allocation m).1 le memory)
-      (.State procedure next (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 (resultEnv le) memory) := by
-  have run := (call_ready (m := m) le k).trans
-    ((helper memory (callContinuation (m := m) le k)).trans (leave (m := m) le k))
-  simpa only [CC.callCont] using run
+      (.State procedure next (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 (resultEnv le) memory) :=
+  execute_in ge callee_lookup le k
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix
