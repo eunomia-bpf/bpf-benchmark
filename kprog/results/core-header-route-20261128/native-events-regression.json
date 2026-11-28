@@ -1,0 +1,23 @@
+{
+  "log": "kprog/results/core-header-route-20261128/native-events-regression.log",
+  "installed_events": [
+    {
+      "line": 1,
+      "text": "[1.0 pid=2 tid=3] native-loader replaced prog=good original_fd=4 native_fd=5"
+    }
+  ],
+  "failed_events": [
+    {
+      "line": 2,
+      "program": "bad",
+      "source": "/p",
+      "text": "[2.0 pid=2 tid=3] native-loader failed prog=bad manifest=/m source=/p error=native-link failed\nError: unsupported external call to __kprog_core_poisoned",
+      "original_kernel_load_succeeded": true,
+      "poison_marker": true
+    }
+  ],
+  "installed_count": 1,
+  "failed_count": 1,
+  "poison_failure_count": 1,
+  "scope": "Synthetic parser regression only; these records are not application measurements."
+}

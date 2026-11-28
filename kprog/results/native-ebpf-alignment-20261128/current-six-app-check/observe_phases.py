@@ -1,7 +1,8 @@
 """Read-only alignment evidence at1/8s of each actual shim phase; code/cache once per phase."""
 from pathlib import Path
 import json,os,re,shutil,subprocess,sys,time,traceback
-ROOT=Path('/workspaces/repository');HERE=Path(__file__).resolve().parent;APP=sys.argv[1];OUT=Path(sys.argv[2]);OUT.mkdir();CORPUS=ROOT/'corpus/results';previous={p.name for p in CORPUS.iterdir()};key=APP.replace('/','__');state=dict(app=APP,started_monotonic=time.monotonic(),scope='Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.',phases={});offsets={};buffers={};run=None
+ROOT=Path('/workspaces/repository');HERE=Path(__file__).resolve().parent;APP=sys.argv[1];OUT=Path(sys.argv[2]);OUT.mkdir();CORPUS=ROOT/'corpus/results';previous={p.name for p in CORPUS.iterdir()};key=APP.replace('/','__');state=dict(app=APP,started_monotonic=time.monotonic(),scope='Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.',phases={});offsets={};buffers={};run=Path(sys.argv[3]) if len(sys.argv)>3 else None
+if run is not None:state['run']=str(run)
 
 def save():
  p=OUT/'observer.json.tmp';p.write_text(json.dumps(state,indent=2)+'\n');os.replace(p,OUT/'observer.json')

@@ -1,0 +1,63 @@
+{
+  "official_check_argv": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "CPUS=8-15",
+    "LOGS=/workspaces/repository/kprog/results/core-header-route-20261128/x86-check/logs",
+    "VNG_FLAGS=--console 65061"
+  ],
+  "six_dry_run_guest_commands": [
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192337Z-check-tetragon_observer.log",
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192338Z-check-katran.log",
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192337Z-check-otelcol-ebpf-profiler_profiling.log",
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192338Z-check-tracee_monitor.log",
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192337Z-check-bcc_set.log",
+    "kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs/20261128T192337Z-check-cilium_agent.log"
+  ],
+  "settings_from_frozen_check": true,
+  "host_cpus": "8-15",
+  "guest_cpus": 8,
+  "guest_memory": "64G",
+  "timing_cpus_untouched": "0-7",
+  "observer_run_binding": "Existing readonly observer now accepts the actual new corpus run path; prior callers unchanged.",
+  "locks": "Image shared/batch exclusive held until official Make and owned observer clients finish, including monitor exceptions.",
+  "live_console_validated": false,
+  "image_build_started": false,
+  "guest_check_started": false,
+  "coordinator_order": "2026-11-28T19:17Z supplements15:52Z: every kernel-loaded program must get native; count every actual poison-marker native-link stop and fix common path.",
+  "native_event_regression": {
+    "log": "kprog/results/core-header-route-20261128/native-events-regression.log",
+    "installed_events": [
+      {
+        "line": 1,
+        "text": "[1.0 pid=2 tid=3] native-loader replaced prog=good original_fd=4 native_fd=5"
+      }
+    ],
+    "failed_events": [
+      {
+        "line": 2,
+        "program": "bad",
+        "source": "/p",
+        "text": "[2.0 pid=2 tid=3] native-loader failed prog=bad manifest=/m source=/p error=native-link failed\nError: unsupported external call to __kprog_core_poisoned",
+        "original_kernel_load_succeeded": true,
+        "poison_marker": true
+      }
+    ],
+    "installed_count": 1,
+    "failed_count": 1,
+    "poison_failure_count": 1,
+    "scope": "Synthetic parser fixture only, including continuation-line marker; not runtime counts."
+  },
+  "static_x86_census": {
+    "path": "/workspaces/repository/kprog/results/core-header-route-20261128/marker-census-x86-initial.json",
+    "producer_objects": 127,
+    "objects_with_markers": 1,
+    "marker_relocations": 2,
+    "manifest_entries": 349,
+    "selected_objects": 57,
+    "manifest_object_marker_candidates": 0,
+    "actual_kernel_link_failures": null
+  }
+}

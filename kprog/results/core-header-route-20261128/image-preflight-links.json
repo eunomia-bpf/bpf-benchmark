@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only current-image real payload protocol preflight; unstarted container only, no image build/VM/benchmark/product mutation.",
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "cp",
+        "d8aac54f6819a2daeedcc9ccc220c12522936491da6f7af0eb8d084e31c03b6b:/artifacts/kernel/bzImage",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 15200768,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "d8aac54f6819a2daeedcc9ccc220c12522936491da6f7af0eb8d084e31c03b6b:/artifacts/kinsn",
+        "-"
+      ],
+      "files": 21,
+      "bytes": 11833656,
+      "all_payload_bytes_equal": true
+    }
+  ],
+  "inspection_container": "d8aac54f6819a2daeedcc9ccc220c12522936491da6f7af0eb8d084e31c03b6b",
+  "passed": true,
+  "container_removal": {
+    "returncode": 0,
+    "stdout": "d8aac54f6819a2daeedcc9ccc220c12522936491da6f7af0eb8d084e31c03b6b\n",
+    "stderr": ""
+  }
+}

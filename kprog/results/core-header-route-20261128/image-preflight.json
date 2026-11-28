@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only current-image payload protocol preflight via unstarted container; no image build, VM, benchmark or canonical-product mutation.",
+  "source": "/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py",
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "cp",
+        "5d050b5f597b9463f77cb1a7d354968c4485147ff0414cbd2636357edb247e2a:/artifacts/kernel/bzImage",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 15200768,
+      "all_payload_bytes_equal": true
+    }
+  ],
+  "inspection_container": "5d050b5f597b9463f77cb1a7d354968c4485147ff0414cbd2636357edb247e2a",
+  "passed": false,
+  "exception": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py\", line 27, in verify_copy\n    if not member.isfile():raise RuntimeError(('unexpected payload entry',member.name))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: ('unexpected payload entry', 'kinsn/source')\n",
+  "container_removal": {
+    "returncode": 0,
+    "stdout": "5d050b5f597b9463f77cb1a7d354968c4485147ff0414cbd2636357edb247e2a\n",
+    "stderr": ""
+  }
+}

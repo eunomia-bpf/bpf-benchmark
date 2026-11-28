@@ -1,0 +1,24 @@
+{
+  "scope": "Make -n graphs only. Existing recursive check shell needs precreated output directory even for dry-run; both actual workload and VMs remain unexecuted. Frozen check itself supplies1x10s/stats1; host8-15 mapping and readonly VNG console only.",
+  "image_graph": {
+    "returncode": 0,
+    "stdout": "/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun/image.stdout",
+    "stderr": "/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun/image.stderr"
+  },
+  "check_graph": {
+    "command": [
+      "make",
+      "-n",
+      "-f",
+      "/workspaces/repository/kprog/perf/one-image/Makefile",
+      "check",
+      "CPUS=8-15",
+      "LOGS=/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs",
+      "VNG_FLAGS=--console 65061"
+    ],
+    "returncode": 0,
+    "stdout": "/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun-ready/check.stdout",
+    "stderr": "/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun-ready/check.stderr",
+    "logs": "/workspaces/repository/kprog/results/core-header-route-20261128/launch-dryrun-ready/check-logs"
+  }
+}
