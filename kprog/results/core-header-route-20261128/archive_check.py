@@ -4,7 +4,13 @@ import datetime, hashlib, json, os, subprocess, sys, tarfile, threading
 
 ROOT = Path('/workspaces/repository')
 OUT = Path(__file__).resolve().parent
-MANIFEST = OUT / 'x86-check-archive.json'
+arguments = sys.argv[1:]
+CHAIN = 'x86-check'
+if arguments[:1] == ['--chain']:
+    assert len(arguments) >= 2
+    CHAIN = arguments[1]
+    arguments = arguments[2:]
+MANIFEST = OUT / (CHAIN + '-archive.json')
 os.sched_setaffinity(0, {16, 18})
 now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -37,9 +43,9 @@ def verify(record):
     decoder.stdout.close()
     assert decoder.wait() == 0 and cat.wait() == 0 and seen == set(rows)
 
-if len(sys.argv) > 1:
-    assert len(sys.argv) == 3 and sys.argv[1] == '--cleanup'
-    commit = sys.argv[2]
+if arguments:
+    assert len(arguments) == 2 and arguments[0] == '--cleanup'
+    commit = arguments[1]
     record = json.loads(MANIFEST.read_text())
     for p in [MANIFEST, *[OUT / x['name'] for x in record['parts']]]:
         blob = subprocess.run(['git', 'cat-file', 'blob', commit + ':' + str(p.relative_to(ROOT))], cwd=ROOT, stdout=subprocess.PIPE, check=True).stdout
@@ -52,17 +58,17 @@ if len(sys.argv) > 1:
     for row in removed:
         (ROOT / row['path']).unlink()
     receipt = dict(utc=now(), archive_commit=commit, every_archive_member_and_original_verified=True, deleted_count=len(removed), logical_bytes=sum(x['bytes'] for x in removed), allocated_file_bytes=sum(x['allocated_bytes'] for x in removed), members=removed)
-    (OUT / 'x86-check-cleanup.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    (OUT / (CHAIN + '-cleanup.json')).write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps({k: v for k, v in receipt.items() if k != 'members'}), flush=True)
     raise SystemExit
 
-assert not MANIFEST.exists() and not list(OUT.glob('x86-check-records.tar.zst.part-*'))
-controller = json.loads((OUT / 'x86-check-controller.json').read_text())
+assert not MANIFEST.exists() and not list(OUT.glob(CHAIN + '-records.tar.zst.part-*'))
+controller = json.loads((OUT / (CHAIN + '-controller.json')).read_text())
 assert controller['status'] in ('complete', 'failed'), controller['status']
 pid = controller['pid']
 status = Path('/proc') / str(pid) / 'stat'
 assert not status.exists() or status.read_text().split(') ', 1)[1].startswith('Z '), 'Check writer is still active'
-paths = [OUT / 'x86-check-controller.json', OUT / 'x86-check-job.log', *list((OUT / 'x86-check').rglob('*'))]
+paths = [OUT / (CHAIN + '-controller.json'), OUT / (CHAIN + '-job.log'), *list((OUT / CHAIN).rglob('*'))]
 run_names = {case['run'] for case in controller['checks'] if case['run']}
 run_names.update(observer['run'] for observer in controller['observers'])
 for name in run_names:
@@ -71,7 +77,7 @@ for name in run_names:
     paths.extend(run.rglob('*'))
 paths = sorted(set(p for p in paths if p.is_file() or p.is_symlink()))
 assert all(p.is_relative_to(ROOT) for p in paths)
-record = dict(utc=now(), controller_pid=pid, image=controller['image'], parts=[], members=[])
+record = dict(utc=now(), chain=CHAIN, controller_pid=pid, image=controller['image'], parts=[], members=[])
 for p in paths:
     if p.is_symlink():
         target = os.readlink(p)
@@ -97,7 +103,7 @@ while True:
     first = encoder.stdout.read(1024 * 1024)
     if not first:
         break
-    part = OUT / ('x86-check-records.tar.zst.part-%03d' % index)
+    part = OUT / (CHAIN + '-records.tar.zst.part-%03d' % index)
     with part.open('xb') as stream:
         stream.write(first)
         remaining = 45 * 1024 * 1024 - len(first)

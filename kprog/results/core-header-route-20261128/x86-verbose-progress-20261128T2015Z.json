@@ -1,0 +1,1018 @@
+{
+  "utc": "2026-11-28T20:14:47.074927+00:00",
+  "controller_status": "running",
+  "image": "sha256:c441ba317cc96a07e7ad8330e9b5114ffba67590eda698e32e59fe40cba40a56",
+  "apps": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "case": {
+        "ended_utc": "2026-11-28T20:13:20Z",
+        "returncode": 0,
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201217_261980"
+      },
+      "observer": {
+        "app": "otelcol-ebpf-profiler/profiling",
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201217_261980",
+        "pid": 1656175,
+        "command": [
+          "vng",
+          "--console-client",
+          "65061",
+          "--remote-cmd",
+          "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py otelcol-ebpf-profiler/profiling /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980 /workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201217_261980"
+        ],
+        "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980",
+        "started_utc": "2026-11-28T20:12:17.747098+00:00",
+        "returncode": 1,
+        "ended_utc": "2026-11-28T20:13:20.329213+00:00"
+      },
+      "status": "completed",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201217_261980/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 20,
+            "text": "[106.919781 pid=1981 tid=1989] native-loader replaced prog=read_task_struc original_fd=13 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_6b2dc94f90220b82.bpf"
+          },
+          {
+            "line": 184,
+            "text": "[107.206040 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_sto original_fd=56 native_fd=99 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_f34a56d8727f72e7.bpf"
+          },
+          {
+            "line": 192,
+            "text": "[107.786744 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_nat original_fd=56 native_fd=101 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_51f539595a7147f0.bpf"
+          },
+          {
+            "line": 200,
+            "text": "[108.594591 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_hot original_fd=56 native_fd=103 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_64cff97eded945ff.bpf"
+          },
+          {
+            "line": 208,
+            "text": "[108.974672 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_per original_fd=56 native_fd=105 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_b1d1319326808e7f.bpf"
+          },
+          {
+            "line": 216,
+            "text": "[109.401729 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_php original_fd=56 native_fd=107 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_070ea10c4838e748.bpf"
+          },
+          {
+            "line": 224,
+            "text": "[109.726946 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_pyt original_fd=56 native_fd=109 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_6b38ac624a3f569b.bpf"
+          },
+          {
+            "line": 232,
+            "text": "[110.114329 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_rub original_fd=56 native_fd=111 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_50062d36529e3632.bpf"
+          },
+          {
+            "line": 240,
+            "text": "[110.716968 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_v8 original_fd=56 native_fd=113 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_904d1f9ec2c97c96.bpf"
+          },
+          {
+            "line": 248,
+            "text": "[111.355323 pid=1981 tid=1989] native-loader replaced prog=perf_unwind_dot original_fd=56 native_fd=115 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_3e973c13d7a45e7d.bpf"
+          },
+          {
+            "line": 255,
+            "text": "[111.548340 pid=1981 tid=1989] native-loader replaced prog=perf_go_labels original_fd=56 native_fd=116 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_07387116ecde8a0c.bpf"
+          },
+          {
+            "line": 263,
+            "text": "[111.737198 pid=1981 tid=1989] native-loader replaced prog=tracepoint__sch original_fd=56 native_fd=118 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_29b7c3588a82b566.bpf"
+          },
+          {
+            "line": 269,
+            "text": "[111.992050 pid=1981 tid=1989] native-loader replaced prog=native_tracer_e original_fd=10 native_fd=121 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_3e8693b73c162e81.bpf"
+          },
+          {
+            "line": 275,
+            "text": "[112.230211 pid=1981 tid=1989] native-loader replaced prog=custom__generic original_fd=56 native_fd=122 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1981_348162866c61fd81.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 14,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution.",
+        "sha256": "a51ad46ed99881e51714ffda1d6b363808fa465c5a71676c6dab09c7c7f2064e",
+        "marker_mentions": 0,
+        "skipped_feature_probes": [
+          "[106.592531 pid=1981 tid=1989] native-loader skipped feature probe program name= insn_cnt=6",
+          "[112.233279 pid=1981 tid=1989] native-loader skipped feature probe program name=probe_bpf_perf_ insn_cnt=2"
+        ],
+        "program_ids": [
+          {
+            "role": "original",
+            "fd": 13,
+            "id": 21,
+            "name": "read_task_struc"
+          },
+          {
+            "role": "native",
+            "fd": 16,
+            "id": 22,
+            "name": "read_task_struc"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 23,
+            "name": "perf_unwind_sto"
+          },
+          {
+            "role": "native",
+            "fd": 99,
+            "id": 26,
+            "name": "perf_unwind_sto"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 27,
+            "name": "perf_unwind_nat"
+          },
+          {
+            "role": "native",
+            "fd": 101,
+            "id": 28,
+            "name": "perf_unwind_nat"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 29,
+            "name": "perf_unwind_hot"
+          },
+          {
+            "role": "native",
+            "fd": 103,
+            "id": 30,
+            "name": "perf_unwind_hot"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 31,
+            "name": "perf_unwind_per"
+          },
+          {
+            "role": "native",
+            "fd": 105,
+            "id": 32,
+            "name": "perf_unwind_per"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 33,
+            "name": "perf_unwind_php"
+          },
+          {
+            "role": "native",
+            "fd": 107,
+            "id": 34,
+            "name": "perf_unwind_php"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 35,
+            "name": "perf_unwind_pyt"
+          },
+          {
+            "role": "native",
+            "fd": 109,
+            "id": 36,
+            "name": "perf_unwind_pyt"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 37,
+            "name": "perf_unwind_rub"
+          },
+          {
+            "role": "native",
+            "fd": 111,
+            "id": 38,
+            "name": "perf_unwind_rub"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 39,
+            "name": "perf_unwind_v8"
+          },
+          {
+            "role": "native",
+            "fd": 113,
+            "id": 40,
+            "name": "perf_unwind_v8"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 41,
+            "name": "perf_unwind_dot"
+          },
+          {
+            "role": "native",
+            "fd": 115,
+            "id": 42,
+            "name": "perf_unwind_dot"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 43,
+            "name": "perf_go_labels"
+          },
+          {
+            "role": "native",
+            "fd": 116,
+            "id": 44,
+            "name": "perf_go_labels"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 45,
+            "name": "tracepoint__sch"
+          },
+          {
+            "role": "native",
+            "fd": 118,
+            "id": 46,
+            "name": "tracepoint__sch"
+          },
+          {
+            "role": "original",
+            "fd": 10,
+            "id": 47,
+            "name": "native_tracer_e"
+          },
+          {
+            "role": "native",
+            "fd": 121,
+            "id": 48,
+            "name": "native_tracer_e"
+          },
+          {
+            "role": "original",
+            "fd": 56,
+            "id": 49,
+            "name": "custom__generic"
+          },
+          {
+            "role": "native",
+            "fd": 122,
+            "id": 50,
+            "name": "custom__generic"
+          }
+        ]
+      },
+      "app_result": {
+        "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201217_261980/details/apps/otelcol-ebpf-profiler__profiling.json",
+        "sha256": "55213117087434462a6cdbee6e2a1d9247e7d4cb7dbf05feb4bb0f205549677d",
+        "status": "ok",
+        "error": ""
+      },
+      "phases": {
+        "baseline": {
+          "programs": [
+            {
+              "bytes_jited": 14983,
+              "bytes_xlated": 24736,
+              "id": 10,
+              "name": "perf_unwind_php",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 19605,
+              "bytes_xlated": 33208,
+              "id": 11,
+              "name": "perf_unwind_pyt",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 17840,
+              "bytes_xlated": 30280,
+              "id": 12,
+              "name": "perf_unwind_rub",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 20215,
+              "bytes_xlated": 33448,
+              "id": 13,
+              "name": "perf_unwind_v8",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 22797,
+              "bytes_xlated": 37440,
+              "id": 14,
+              "name": "perf_unwind_dot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 1572,
+              "bytes_xlated": 2504,
+              "id": 15,
+              "name": "perf_go_labels",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 792,
+              "bytes_xlated": 1320,
+              "id": 16,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 66,
+              "run_time_ns_delta": 253388,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 3815,
+              "bytes_xlated": 5904,
+              "id": 17,
+              "name": "native_tracer_e",
+              "run_cnt_delta": 8025240,
+              "run_time_ns_delta": 37524924777,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 3679,
+              "bytes_xlated": 5712,
+              "id": 18,
+              "name": "custom__generic",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 3650,
+              "bytes_xlated": 6144,
+              "id": 6,
+              "name": "perf_unwind_sto",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 21868,
+              "bytes_xlated": 37024,
+              "id": 7,
+              "name": "perf_unwind_nat",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 18424,
+              "bytes_xlated": 28080,
+              "id": 8,
+              "name": "perf_unwind_hot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 18264,
+              "bytes_xlated": 29640,
+              "id": 9,
+              "name": "perf_unwind_per",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "otel_mixed_workload",
+              "components": [
+                {
+                  "workload_name": "otel_python3_int_loop_0",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.035306508999994,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=5422069 elapsed_s=10.006690 worker=0 sink=1152411010"
+                },
+                {
+                  "workload_name": "otel_python3_int_loop_1",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.052304065000001,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=5126389 elapsed_s=10.000446 worker=1 sink=3789551487"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_0",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.148453296,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=29294546 elapsed_s=10.000031 worker=0 sink=3755705879"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_1",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.161295949999996,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=28564473 elapsed_s=10.000028 worker=1 sink=2530961819"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_0",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.428379293999996,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=22273162 elapsed_s=10.000374 worker=0 sink=2161902592"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_1",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.149884326000006,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=20053604 elapsed_s=10.000430 worker=1 sink=2249266688"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_0",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.149973080999999,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=11068671 elapsed_s=10.000008 worker=0 sink=4217458920"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_1",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.150021398000007,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=10405036 elapsed_s=10.000001 worker=1 sink=370188294"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_0",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.150089457999997,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=66888383 elapsed_s=10.000002 worker=0 sink=4149794344"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_1",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.150156547999998,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=56628435 elapsed_s=10.000001 worker=1 sink=843752441"
+                },
+                {
+                  "workload_name": "otel_stress_ng_cpu",
+                  "config": {
+                    "stressors": [
+                      "cpu"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.150219171000003,
+                  "stdout": "stress-ng: info:  [1934] setting to a 10 secs run per stressor\nstress-ng: info:  [1934] dispatching hogs: 1 cpu\nstress-ng: info:  [1934] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [1934] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1934]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1934] cpu                4970     10.00      6.62      0.00       496.83         750.25\nstress-ng: info:  [1934] skipped: 0\nstress-ng: info:  [1934] passed: 1: cpu (1)\nstress-ng: info:  [1934] failed: 0\nstress-ng: info:  [1934] metrics untrustworthy: 0\nstress-ng: info:  [1934] successful run completed in 10.01 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        },
+        "post_rejit": {
+          "programs": [
+            {
+              "bytes_jited": 2165,
+              "bytes_xlated": 16,
+              "id": 26,
+              "name": "perf_unwind_sto",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 16045,
+              "bytes_xlated": 16,
+              "id": 28,
+              "name": "perf_unwind_nat",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 23968,
+              "bytes_xlated": 16,
+              "id": 30,
+              "name": "perf_unwind_hot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 12532,
+              "bytes_xlated": 16,
+              "id": 32,
+              "name": "perf_unwind_per",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 11927,
+              "bytes_xlated": 16,
+              "id": 34,
+              "name": "perf_unwind_php",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 9474,
+              "bytes_xlated": 16,
+              "id": 36,
+              "name": "perf_unwind_pyt",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 16270,
+              "bytes_xlated": 16,
+              "id": 38,
+              "name": "perf_unwind_rub",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 15940,
+              "bytes_xlated": 16,
+              "id": 40,
+              "name": "perf_unwind_v8",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 20889,
+              "bytes_xlated": 16,
+              "id": 42,
+              "name": "perf_unwind_dot",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 1014,
+              "bytes_xlated": 16,
+              "id": 44,
+              "name": "perf_go_labels",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 990,
+              "bytes_xlated": 16,
+              "id": 46,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 54,
+              "run_time_ns_delta": 245673,
+              "type": "tracepoint"
+            },
+            {
+              "bytes_jited": 3665,
+              "bytes_xlated": 16,
+              "id": 48,
+              "name": "native_tracer_e",
+              "run_cnt_delta": 8516518,
+              "run_time_ns_delta": 33806685549,
+              "type": "perf_event"
+            },
+            {
+              "bytes_jited": 3150,
+              "bytes_xlated": 16,
+              "id": 50,
+              "name": "custom__generic",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            }
+          ],
+          "workloads": [
+            {
+              "name": "otel_mixed_workload",
+              "components": [
+                {
+                  "workload_name": "otel_python3_int_loop_0",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.199710965000008,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=7769339 elapsed_s=10.000047 worker=0 sink=4140243196"
+                },
+                {
+                  "workload_name": "otel_python3_int_loop_1",
+                  "config": {
+                    "language": "python3",
+                    "loop": "integer_lcg",
+                    "tool": "python3",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.203174219000005,
+                  "stdout": "",
+                  "stderr": "python3 int_loop ops=7078718 elapsed_s=10.000069 worker=1 sink=3170549412"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_0",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.495545838999988,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=32552769 elapsed_s=10.000037 worker=0 sink=2041028198"
+                },
+                {
+                  "workload_name": "otel_ruby_int_loop_1",
+                  "config": {
+                    "language": "ruby",
+                    "loop": "integer_lcg",
+                    "tool": "ruby",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 10.49564467899998,
+                  "stdout": "",
+                  "stderr": "ruby int_loop ops=31813102 elapsed_s=10.000038 worker=1 sink=2361233588"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_0",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 11.662691843999994,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=25306887 elapsed_s=10.000366 worker=0 sink=1298632704"
+                },
+                {
+                  "workload_name": "otel_nodejs_int_loop_1",
+                  "config": {
+                    "language": "nodejs",
+                    "loop": "integer_lcg",
+                    "tool": "nodejs",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.758660141000007,
+                  "stdout": "",
+                  "stderr": "nodejs int_loop ops=29221117 elapsed_s=10.000311 worker=1 sink=3927184384"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_0",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.76029355,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=13507794 elapsed_s=10.000079 worker=0 sink=1019582743"
+                },
+                {
+                  "workload_name": "otel_perl_int_loop_1",
+                  "config": {
+                    "language": "perl",
+                    "loop": "integer_lcg",
+                    "tool": "perl",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.761910736999994,
+                  "stdout": "",
+                  "stderr": "perl int_loop ops=10596540 elapsed_s=10.000008 worker=1 sink=3047963318"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_0",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 0,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.762332272999998,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=67208544 elapsed_s=10.000006 worker=0 sink=444775329"
+                },
+                {
+                  "workload_name": "otel_php_int_loop_1",
+                  "config": {
+                    "language": "php",
+                    "loop": "integer_lcg",
+                    "tool": "php",
+                    "worker_index": 1,
+                    "workers_per_language": 2
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.762691367000002,
+                  "stdout": "",
+                  "stderr": "php int_loop ops=71087855 elapsed_s=10.003542 worker=1 sink=2533778397"
+                },
+                {
+                  "workload_name": "otel_stress_ng_cpu",
+                  "config": {
+                    "stressors": [
+                      "cpu"
+                    ],
+                    "tool": "stress-ng"
+                  },
+                  "returncode": 0,
+                  "duration_s": 12.763803252000002,
+                  "stdout": "stress-ng: info:  [2129] setting to a 10 secs run per stressor\nstress-ng: info:  [2129] dispatching hogs: 1 cpu\nstress-ng: info:  [2129] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [2129] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [2129]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [2129] cpu                4521     10.00      5.68      0.02       452.10         792.67\nstress-ng: info:  [2129] skipped: 0\nstress-ng: info:  [2129] passed: 1: cpu (1)\nstress-ng: info:  [2129] failed: 0\nstress-ng: info:  [2129] metrics untrustworthy: 0\nstress-ng: info:  [2129] successful run completed in 10.01 secs",
+                  "stderr": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "same_workload_config": true,
+      "same_workload_config_scope": "Same launch configuration only; actual BPF/native work still requires program/map/work evidence.",
+      "measured_native_coverage": {
+        "active_programs": 2,
+        "active_native_programs": 2,
+        "active_without_native_id": [],
+        "scope": "Recorded app post-phase counters only. Does not cover zero-count programs, feature probes or internal programs omitted from app counters."
+      },
+      "snapshots": {
+        "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/observer.json",
+        "sha256": "f0e8608283702daa44f88af3db7a8ddda3549d3d763422bac222caa55c5ff801",
+        "observer_exception": null,
+        "phases": {
+          "baseline": {
+            "window": [
+              91.587466,
+              103.739179
+            ],
+            "observations": [
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/baseline-work",
+                "started": 91.937748198,
+                "ended": 96.448282288,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "731362a1684839e646db2e608a4beb5212754aef5aa3c956c3774fca608f6e79",
+                "map_uptime": 94.52,
+                "map_inside_phase": true,
+                "map_count": 138,
+                "program_count": 14
+              },
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/baseline-start",
+                "started": 96.775710132,
+                "ended": 102.101602831,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "cd17e8a1f8909af92016365d6733b112b96522f0ea699b2af01b720ee0eba074",
+                "map_uptime": 99.17,
+                "map_inside_phase": true,
+                "map_count": 138,
+                "program_count": 14
+              },
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/baseline-late",
+                "started": 102.176402034,
+                "ended": 103.90584094,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "dd4e67fe0d0f20e536bfe133518e3d8ca1582a9acd3ea4ca1296076fe9cad822",
+                "map_uptime": 103.53,
+                "map_inside_phase": true,
+                "map_count": 122,
+                "program_count": 14
+              }
+            ]
+          },
+          "post_rejit": {
+            "window": [
+              125.07561,
+              137.858394
+            ],
+            "observations": [
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/post_rejit-work",
+                "started": 125.584817915,
+                "ended": 129.186552332,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "554db8b8ce267eb6dbf847364458973502388e7b8af38850e87fe294e9b6bce4",
+                "map_uptime": 127.54,
+                "map_inside_phase": true,
+                "map_count": 153,
+                "program_count": 28
+              },
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/post_rejit-start",
+                "started": 129.565481153,
+                "ended": 138.338069184,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "6bc6a7e43348a0d4f6c68b3779ed295074a12e437136d9c5a7c14943434c236a",
+                "map_uptime": 131.68,
+                "map_inside_phase": true,
+                "map_count": 153,
+                "program_count": 28
+              },
+              {
+                "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201217_261980/post_rejit-late",
+                "started": 138.353826331,
+                "ended": 138.920534769,
+                "exception": null,
+                "command_returncodes": [
+                  0,
+                  0
+                ],
+                "map_snapshot_sha256": "efdcfef25b2151cca188929b529be9ce7e347666cff1ecab8e7937ddee2f2f04",
+                "map_uptime": 138.78,
+                "map_inside_phase": false,
+                "map_count": 0,
+                "program_count": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "app": "bcc/set",
+      "case": null,
+      "observer": {
+        "app": "bcc/set",
+        "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201434_902080",
+        "pid": 1656943,
+        "command": [
+          "vng",
+          "--console-client",
+          "65061",
+          "--remote-cmd",
+          "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py bcc/set /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201434_902080 /workspaces/repository/corpus/results/x86_kvm_corpus_20261128_201434_902080"
+        ],
+        "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201434_902080",
+        "started_utc": "2026-11-28T20:14:36.344548+00:00"
+      },
+      "status": "in_flight",
+      "snapshots": {
+        "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-verbose/observations/x86_kvm_corpus_20261128_201434_902080/observer.json",
+        "sha256": "4bf65c9dc4a517843fe436d62c0963c8416a6cafb318563edd7ea6fed18d6431",
+        "observer_exception": null,
+        "phases": {}
+      }
+    },
+    {
+      "app": "cilium/agent",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "tetragon/observer",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "tracee/monitor",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    },
+    {
+      "app": "katran",
+      "case": null,
+      "observer": null,
+      "status": "not_started"
+    }
+  ],
+  "scope": "Partial actual native-install ledger. Pending apps are unknown; zero failures is not equal-work or full native-coverage acceptance.",
+  "completed_apps": 1
+}
