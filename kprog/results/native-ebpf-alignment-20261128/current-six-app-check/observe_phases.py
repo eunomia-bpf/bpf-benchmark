@@ -1,4 +1,4 @@
-"""Read-only alignment evidence at1/8s of each actual shim phase; code/cache once per phase."""
+"""Read-only phase evidence at1/8s and the first observed stress-work interval."""
 from pathlib import Path
 import json,os,re,shutil,subprocess,sys,time,traceback
 ROOT=Path('/workspaces/repository');HERE=Path(__file__).resolve().parent;APP=sys.argv[1];OUT=Path(sys.argv[2]);OUT.mkdir();CORPUS=ROOT/'corpus/results';previous={p.name for p in CORPUS.iterdir()};key=APP.replace('/','__');state=dict(app=APP,started_monotonic=time.monotonic(),scope='Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.',phases={});offsets={};buffers={};run=Path(sys.argv[3]) if len(sys.argv)>3 else None
@@ -9,11 +9,21 @@ def save():
 def command(cmd,path):
  with path.open('wb') as f:r=subprocess.run(cmd,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
  return dict(command=cmd,returncode=r.returncode,log=str(path.relative_to(OUT)))
+def stress_present():
+ for p in Path('/proc').iterdir():
+  if not p.name.isdigit():continue
+  try:name=(p/'comm').read_text().strip()
+  except (FileNotFoundError,ProcessLookupError):continue
+  if name.startswith('stress-ng'):return True
+ return False
 def snapshot(phase,label,rec):
  p=OUT/(phase+'-'+label);p.mkdir();r=dict(started_monotonic=time.monotonic(),path=p.name,commands=[],linkcache=[]);rec.setdefault('snapshots',[]).append(r);save()
  try:
   (p/'cpu-stat.txt').write_text(Path('/proc/stat').read_text());(p/'kallsyms.txt').write_text(Path('/proc/kallsyms').read_text());(p/'clock.txt').write_text(str(time.time())+' '+str(time.monotonic())+'\n')
   r['commands'].append(command(['python3',str(ROOT/'kprog/results/x86-otel-perf-20261127/observe_otel_maps.py'),str(p/'maps'),'all-maps'],p/'maps.log'))
+  if r['commands'][-1]['returncode']==0:
+   maps=json.loads((p/'maps/snapshot.json').read_text());r['stress_pids']=maps['stress_pids']
+   if maps['stress_pids']:rec['work_snapshot_captured']=True
   if APP=='otelcol-ebpf-profiler/profiling':r['commands'].append(command(['python3',str(ROOT/'kprog/results/x86-otel-perf-20261127/observe_otel_maps.py'),str(p/'unwind-maps')],p/'unwind-maps.log'))
   if label=='start':
    r['commands'].append(command(['python3',str(HERE/'dump_all.py'),'',str(p/'progs')],p/'progs.log'))
@@ -49,5 +59,7 @@ while True:
      if time.monotonic()<min(rec['start_times'])+delay:continue
      decision=dict(label=label,monotonic=time.monotonic(),already_finished=bool(rec['finish_times']));rec.setdefault('decisions',[]).append(decision);save()
      if not rec['finish_times']:snapshot(phase,label,rec)
+    if not rec['finish_times'] and not rec.get('work_snapshot_captured') and not rec.get('work_snapshot_attempted') and stress_present():
+     rec['work_snapshot_attempted']=time.monotonic();save();snapshot(phase,'work',rec)
   time.sleep(0.25)
  except Exception:state['exception']=traceback.format_exc();save();time.sleep(0.5)

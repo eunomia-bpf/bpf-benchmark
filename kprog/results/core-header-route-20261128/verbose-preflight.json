@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-28T20:07:05.404151+00:00",
+  "command": [
+    "make",
+    "-n",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "CPUS=8-15",
+    "LOGS=/workspaces/repository/kprog/results/core-header-route-20261128/verbose-preflight/logs",
+    "VNG_FLAGS=--console 65061 --verbose"
+  ],
+  "returncode": 0,
+  "stdout": "install -d /workspaces/repository/kprog/results/core-header-route-20261128/verbose-preflight/logs\nfor a in otelcol-ebpf-profiler/profiling bcc/set cilium/agent tetragon/observer tracee/monitor katran; do \\\n  log=/workspaces/repository/kprog/results/core-header-route-20261128/verbose-preflight/logs/$(date -u +%Y%m%dT%H%M%SZ)-check-$(echo $a | tr / _).log; \\\n  make -f /workspaces/repository/kprog/perf/one-image/Makefile corpus APPS=$a SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1 > $log 2>&1 && rc=0 || rc=$?; \\\n  echo \"$(date -u +%FT%TZ) check $a rc=$rc run=$(grep -o '\"artifact_run_dir\": \"[^\"]*\"' $log | tail -1 | cut -d'\"' -f4)\" >> /workspaces/repository/kprog/results/core-header-route-20261128/verbose-preflight/logs/check.log; \\\ndone\n",
+  "stderr": "",
+  "scope": "DRY RUN ONLY; Make-recursion dryrun logs are not app results. No guest, native load or benchmark started.",
+  "source_files": {
+    "kprog/results/core-header-route-20261128/check_x86.py": "f41686f90daa0be39a5e6651c882697fa1e5dff20e10c4792c6824c5ab7715ed",
+    "kprog/results/core-header-route-20261128/review_check.py": "27bc39a2b7d3315fcaa8f9f82b6f2a80572cab2d4b1be823339c53f1e5a94f45",
+    "kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py": "19868749bc87e7a9a1a8f6775d796434ad256a80e692f24a193ad0e62f25f67f"
+  }
+}

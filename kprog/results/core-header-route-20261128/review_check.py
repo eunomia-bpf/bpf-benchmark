@@ -5,15 +5,16 @@ import ast, datetime, hashlib, json, re, sys
 ROOT = Path('/workspaces/repository')
 OUT = Path(__file__).resolve().parent
 label = sys.argv[1]
+chain = sys.argv[2] if len(sys.argv)>2 else 'x86-check'
 destination = OUT / (label + '.json')
 assert not destination.exists(), destination
 source = ast.parse((OUT / 'check_x86.py').read_text())
 function = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == 'native_events')
 namespace = {'re': re}
 exec(compile(ast.Module(body=[function], type_ignores=[]), 'check_x86.py:native_events', 'exec'), namespace)
-controller = json.loads((OUT / 'x86-check-controller.json').read_text())
+controller = json.loads((OUT / (chain+'-controller.json')).read_text())
 finished = {}
-case_log = OUT / 'x86-check/logs/check.log'
+case_log = OUT / chain / 'logs/check.log'
 if case_log.exists():
     for line in case_log.read_text().splitlines():
         match = re.fullmatch(r'(\S+) check (\S+) rc=(-?\d+) run=(.*)', line)
