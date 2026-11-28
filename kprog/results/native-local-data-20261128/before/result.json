@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-28T21:04:59.991443+00:00",
+  "mode": "before",
+  "commands": [
+    {
+      "command": [
+        "clang-18",
+        "--target=x86_64-linux-gnu",
+        "-O3",
+        "-fPIC",
+        "-fembed-bitcode=all",
+        "-c",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/input.c",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64.o",
+        "--symbol",
+        "entry",
+        "--prog-type",
+        "0",
+        "--kernel-btf",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "-o",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "llvm-readelf-18",
+        "-s",
+        "-r",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64-entry.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+        "--input",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64-entry.o",
+        "--symbol",
+        "entry",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/before/x86_64-entry.proof.o"
+      ],
+      "returncode": 1
+    }
+  ],
+  "architectures": [
+    {
+      "architecture": "x86_64",
+      "entries": [
+        {
+          "entry": "entry",
+          "externally_bound": []
+        }
+      ]
+    }
+  ]
+}

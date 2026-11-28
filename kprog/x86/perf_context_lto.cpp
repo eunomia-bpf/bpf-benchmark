@@ -438,9 +438,17 @@ int main(int argc, char **argv) {
   // A .maps definition is the descriptor the user loader reads from the BPF object; native-link binds the
   // symbol to the live map. Its initializer (a program array's function pointers) only keeps every
   // program of P alive.
-  for (auto &G : M->globals())
+  for (auto &G : M->globals()) {
     if (G.hasSection() && G.getSection() == ".maps" && G.hasInitializer())
       G.setInitializer(Constant::getNullValue(G.getValueType()));
+    // Source-local mutable data shares the application's BPF data map across
+    // entries. Preserve its name and use the existing interposable map binding
+    // instead of a PC-relative copy in the executable image's literal pool.
+    else if (G.hasLocalLinkage() && !G.isConstant()) {
+      G.setLinkage(GlobalValue::ExternalLinkage);
+      G.setDSOLocal(false);
+    }
+  }
   InitializeNativeTarget(); InitializeNativeTargetAsmPrinter(); InitializeNativeTargetAsmParser();
   LLVMInitializeAArch64TargetInfo(); LLVMInitializeAArch64Target();
   LLVMInitializeAArch64TargetMC(); LLVMInitializeAArch64AsmPrinter(); LLVMInitializeAArch64AsmParser();
