@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T20:03:08Z",
+  "phase": "gpr-stage1",
+  "source_sha256": "46ef8c2c2c27958fbcf3d7a58c21e44fbbaca1314d0e5ee2d8597b4b2b7dd56d",
+  "source_lines": 142,
+  "log_sha256": "7d8c5d4cdaec21c42e06f8438e698f9923519034d8131d44d6004d43b671ac82",
+  "log_bytes": 821,
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-gpr/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 70.70911693572998,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "error": "missing qualification for pure GPRSource.branches and GPRSource.source in call_ready wrapper",
+  "repair": "fully qualify the same two existing source certificates; no premise or limit change"
+}

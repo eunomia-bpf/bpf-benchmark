@@ -1,0 +1,190 @@
+{
+  "scope": "actual linked entry/context/CB/defaults plus all31 original GPR initialization stages on one source execution",
+  "parent_commit": "ed301d37828b89636b2cdf77199ecf418604b6c1",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedGPR": "ca493a9e86ddd151d958fd1dbeb6346bd1cceeca19e233661968b5ffaf817859",
+    "Arm64CiliumCallerLinkedGPRSequence": "ee1ebfc86ea442b2151f5f212cbd4681611509132bb235e610192da2777977fe",
+    "Arm64CiliumCallerLinkedGPREntry": "412300fdd19b0379a2ef05c3c1ccc871d3434dbf24569e2b487eb2a635627c71"
+  },
+  "receipts": {
+    "cilium-caller-linked-gpr-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-gpr/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 66.53538060188293,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-gpr-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedGPR"
+      ],
+      "exit": 0,
+      "seconds": 66.17008590698242,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-gpr-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-gpr-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6322388648986816,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-gpr-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedGPRSequence"
+      ],
+      "exit": 0,
+      "seconds": 1.888676643371582,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-gpr-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-gpr-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5020158290863037,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-gpr-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedGPREntry"
+      ],
+      "exit": 0,
+      "seconds": 1.7911040782928467,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6186158657073975,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-gpr-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.207620620727539,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 321,
+  "full_jobs": 1588,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedGPR": [
+      "layout",
+      "callee_lookup",
+      "call_ready",
+      "writeback",
+      "memory_literal_zero",
+      "memory_input_returns",
+      "input_returns",
+      "literal_zero"
+    ],
+    "Arm64CiliumCallerLinkedGPRSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedGPREntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original source declarations/positions/temporary transforms/Outside and Initialized/local frame predicates; existing memory-only Stores/stores/readback/frame facts; generic mature declaration call/return/literal-zero semantics instantiated with actual linked ge/layout",
+  "execution": "30 actual kind6 callbacks with explicit reached-heap linkedSenv availability/effects plus R30 literal zero; same concrete word/tag stores extend each real prefix and compose with same linked caller initial prefix",
+  "observations": "all31 initial GPR words/tags, fullprovider trace, data/data_end/CB/default reads, sourceEnv/TempEnv/callerframe/access/frontier on same reachedheap at original Initializers.start",
+  "boundary": "actual linked context and kind6 contracts remain explicit; local-read frames do not imply arbitrary rawbyte purity; later table/flag/vector/header entry/native-global/wholeP/O1O2O4 open; no oldworld trace/providertransport or changedoldAPI",
+  "prior_failed_gpr_phases": [
+    {
+      "utc": "2026-11-28T20:03:08Z",
+      "phase": "gpr-stage1",
+      "source_sha256": "46ef8c2c2c27958fbcf3d7a58c21e44fbbaca1314d0e5ee2d8597b4b2b7dd56d",
+      "source_lines": 142,
+      "log_sha256": "7d8c5d4cdaec21c42e06f8438e698f9923519034d8131d44d6004d43b671ac82",
+      "log_bytes": 821,
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-gpr/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 70.70911693572998,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "error": "missing qualification for pure GPRSource.branches and GPRSource.source in call_ready wrapper",
+      "repair": "fully qualify the same two existing source certificates; no premise or limit change"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

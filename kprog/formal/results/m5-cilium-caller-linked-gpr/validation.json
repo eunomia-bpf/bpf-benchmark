@@ -1,0 +1,37 @@
+{
+  "parent_commit": "ed301d37828b89636b2cdf77199ecf418604b6c1",
+  "source_sha256": "ca493a9e86ddd151d958fd1dbeb6346bd1cceeca19e233661968b5ffaf817859",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-gpr/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 66.53538060188293,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedGPR"
+    ],
+    "exit": 0,
+    "seconds": 66.17008590698242,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1588,
+  "scope": "actual linked entry/context/CB/defaults plus all31 original GPR initialization stages on one source execution",
+  "boundary": "actual linked context and kind6 contracts remain explicit; local-read frames do not imply arbitrary rawbyte purity; later table/flag/vector/header entry/native-global/wholeP/O1O2O4 open; no oldworld trace/providertransport or changedoldAPI"
+}
