@@ -1,0 +1,37 @@
+{
+  "parent_commit": "cc793d6b4fb28d769ee2def6dded2695c3a9a752",
+  "source_sha256": "3721c775c05cba05fece9ca2096cfebb4c34c5afb6513ae42ffa63b0a7e83475",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-header-tail-values/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 75.40059399604797,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailValues"
+    ],
+    "exit": 0,
+    "seconds": 75.58515071868896,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_jobs": 1620,
+  "scope": "actual linked caller entry through all sixteen original mixed-width header tail stores on one source execution",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution/outcome/globalenv equality; pointerloop/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts"
+}

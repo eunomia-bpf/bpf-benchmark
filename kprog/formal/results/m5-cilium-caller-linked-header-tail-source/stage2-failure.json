@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-source-stage2-source.lean",
+  "source_sha256": "00085c7b2b3de646771b93ab9deddcba8479091810d0cc18e486b2072e017929",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-header-tail-source/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 68.92412853240967,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 1498,
+  "full_log_sha256": "5f5bc2984c3c6d0d1a1bd75cee6fc38150bc0ecb3bae811b1b6ee132899563a0",
+  "reason": "simp still hits default recursion512 in nested16fieldlayout reduction; replacing pure offset proof with memberwise map-independence plus closed numeric certificate; no premise/source/limit change"
+}

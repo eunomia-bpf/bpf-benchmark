@@ -1,0 +1,360 @@
+{
+  "scope": "actual linked caller entry through all sixteen original mixed-width header tail stores on one source execution",
+  "parent_commit": "cc793d6b4fb28d769ee2def6dded2695c3a9a752",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedHeaderTailSymbols": "df35bfd56ee2d5314721aebaf56c84327d5cd087a9bb0472aaccd81df52946a1",
+    "Arm64CiliumCallerLinkedHeaderTailSource": "976a0eafce539b0ef4f6115510f686adf226feb12f38bcade7d6d6d823f0d8db",
+    "Arm64CiliumCallerLinkedHeaderTailValues": "3721c775c05cba05fece9ca2096cfebb4c34c5afb6513ae42ffa63b0a7e83475",
+    "Arm64CiliumCallerLinkedHeaderTailMemory": "8310b2235bd93dfbc565a378cb522a63efebae3f18fe68e77d4e13dd4c39c8ab",
+    "Arm64CiliumCallerLinkedHeaderTailSequence": "0cb9acebb1000169a2741b6c09b53d9bd69afc4cbbad7ea4945522b99a123816",
+    "Arm64CiliumCallerLinkedHeaderTailEntry": "bda73b7425fc32c684a455e5b0e12893f0b9a9f91025c5619a2bc34bdaf74f91"
+  },
+  "receipts": {
+    "cilium-caller-linked-header-tail-symbols-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-symbols/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 51.57138919830322,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-symbols-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailSymbols"
+      ],
+      "exit": 0,
+      "seconds": 42.892550468444824,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-source-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 80.58615279197693,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-source-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailSource"
+      ],
+      "exit": 0,
+      "seconds": 72.0228099822998,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-values-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-values/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 75.40059399604797,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-values-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailValues"
+      ],
+      "exit": 0,
+      "seconds": 75.58515071868896,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.4905858039855957,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailMemory"
+      ],
+      "exit": 0,
+      "seconds": 1.8057355880737305,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5898938179016113,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailSequence"
+      ],
+      "exit": 0,
+      "seconds": 1.909712791442871,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.8682682514190674,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-tail-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderTailEntry"
+      ],
+      "exit": 0,
+      "seconds": 4.206787824630737,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.61728835105896,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-tail-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2778139114379883,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 353,
+  "full_jobs": 1620,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedHeaderTailSymbols": [
+      "symbols"
+    ],
+    "Arm64CiliumCallerLinkedHeaderTailSource": [
+      "layout",
+      "target_locations"
+    ],
+    "Arm64CiliumCallerLinkedHeaderTailValues": [
+      "union_layout",
+      "source_values"
+    ],
+    "Arm64CiliumCallerLinkedHeaderTailMemory": [
+      "visit"
+    ],
+    "Arm64CiliumCallerLinkedHeaderTailSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedHeaderTailEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "actual linked payload function symbol addresses proved equal to original blocks before old prevalue/value/casts/Store/store/prefix facts are reused; original header/stack CompositeDef members, source sites/local bindings/range permissions and pure observer/frame facts",
+  "execution": "same linked NULL-entry composes once with16 permission-derived real typed stores/48 internalsteps; actual linked header offsets/stackunion/local-global addresses/sizeof/casts/RHS/lvalue/assignments checked directly",
+  "observations": "all16typedtailreads,76earlierheaderpointerfields,accurateCurrentGPR,allhelpers-scalars-stacktags-vectors-LR-flags-tables/actual-linked-slotresources/ABI-CB/defaults/fulltrace/temporaries/frame/access/frontier at original HeaderTailSource.after",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution/outcome/globalenv equality; pointerloop/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts",
+  "prior_failed_values_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-values-stage1-source.lean",
+      "source_sha256": "b2fa3f0bd61a8af0416c903019b88b85115618b36ec5d9ceb7261564785328bc",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-header-tail-values/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 38.58562779426575,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 705,
+      "full_log_sha256": "b90c69d9a66ab2902afd8a9fc95d87226164bc958b827262302b61a61f3750f3",
+      "reason": "missing globalName in explicit original Values open-list; eval_environment downstream unknown consequence; add only this alias, unchanged source/premises/defaultlimits"
+    }
+  ],
+  "prior_failed_source_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-source-stage1-source.lean",
+      "source_sha256": "f53d035e801cc196de3d5c2e13dcc836ac1f49e3cc34a13a68c6643a3908b1a7",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-header-tail-source/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 69.01899814605713,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 234,
+      "full_log_sha256": "aa6f58ab33fac92c20354376fb19fa7093c7076eb2297bbfeb8e13603c541ca5",
+      "reason": "default recursion512 at one-shot rfl reducing16 abstract-map tail field offsets; symbol/address proofs and firstfocusedmodule retained; same source/layout statement/premises/limits"
+    },
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-source-stage2-source.lean",
+      "source_sha256": "00085c7b2b3de646771b93ab9deddcba8479091810d0cc18e486b2072e017929",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-header-tail-source/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 68.92412853240967,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 1498,
+      "full_log_sha256": "5f5bc2984c3c6d0d1a1bd75cee6fc38150bc0ecb3bae811b1b6ee132899563a0",
+      "reason": "simp still hits default recursion512 in nested16fieldlayout reduction; replacing pure offset proof with memberwise map-independence plus closed numeric certificate; no premise/source/limit change"
+    }
+  ],
+  "offset_probe": {
+    "purpose": "isolate pure sixteen-field offset/map-independence proof under defaults before repeating actual linked binding check",
+    "receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-offset-stage3-probe2.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.233248710632324,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-offset-stage3-probe2.lean",
+    "source_sha256": "e2dc2581d934c4f8cc3f085e587661934f8eb1157968631ad882c30ac1cfb994",
+    "proof_fragment_sha256": "b29d4f9378ea0bac9ee1ef77d2f43136559656f5c242e0647b6429667770f3a9",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "failed_probe_in_raw_only": "cilium-caller-linked-header-tail-offset-stage3-probe1 (implicit List.mem_cons_self API correction; exit1 not accepted)"
+  },
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

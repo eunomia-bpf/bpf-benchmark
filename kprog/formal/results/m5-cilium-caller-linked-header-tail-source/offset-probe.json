@@ -1,0 +1,28 @@
+{
+  "purpose": "isolate pure sixteen-field offset/map-independence proof under defaults before repeating actual linked binding check",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-offset-stage3-probe2.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.233248710632324,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-tail-offset-stage3-probe2.lean",
+  "source_sha256": "e2dc2581d934c4f8cc3f085e587661934f8eb1157968631ad882c30ac1cfb994",
+  "proof_fragment_sha256": "b29d4f9378ea0bac9ee1ef77d2f43136559656f5c242e0647b6429667770f3a9",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "failed_probe_in_raw_only": "cilium-caller-linked-header-tail-offset-stage3-probe1 (implicit List.mem_cons_self API correction; exit1 not accepted)"
+}
