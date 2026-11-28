@@ -1,0 +1,20 @@
+{
+  "pid": 1746877,
+  "started_utc": "2026-11-28T22:23:30.480980+00:00",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "CPUS=8-15",
+    "LOGS=/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-usage-retry/logs",
+    "VNG_FLAGS=--console 65061 --verbose"
+  ],
+  "source_revision": "fd542e27d924dbdf98ddd2a90cfbba076b4e209f",
+  "scope": "15:52Z item3 frozen make check/default six apps/1x10s/stats on/8vCPU/64G. Only host placement8-15 and existing VNG diagnostic console differ; no workload/sample/pass/app/guest-command changes. No full timing or same-work acceptance from exit status alone.",
+  "controller": "kprog/results/core-header-route-20261128/x86-check-usage-retry-controller.json",
+  "parent_log": "/workspaces/kprog-raw/perf/usage-retry-job-20261128.log",
+  "collected_utc": "2026-11-28T22:25:23.178070+00:00",
+  "status_at_collection": "running"
+}
