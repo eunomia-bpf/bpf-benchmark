@@ -1,0 +1,239 @@
+{
+  "scope": "actual linked caller entry through all twelve original fixed header pointer stores on one source execution",
+  "parent_commit": "4be15e6a99c052dc8d34ca0d70a208b58dc5a80f",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedHeaderSource": "fdd9fb463522f7c16d5266e344528e663a4ce764224cb47e312e7986ee15808a",
+    "Arm64CiliumCallerLinkedHeaderMemory": "fd3bfa9ca5016e9bd0237ebeab5a26942855eaa9bd94f6a3537aef297c9edb03",
+    "Arm64CiliumCallerLinkedHeaderSequence": "c82dc3111c3c8692b72dfa2c9c6eb5fefae254d43a34b5c9f8350cac2a021b19",
+    "Arm64CiliumCallerLinkedHeaderEntry": "570d8631e83e79cf66d77f1f1b4be771e24206a74ab8b0c29663ef6c474afe80"
+  },
+  "receipts": {
+    "cilium-caller-linked-header-source-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 107.80704355239868,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-source-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderSource"
+      ],
+      "exit": 0,
+      "seconds": 108.5113091468811,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-memory-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5215322971343994,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-memory-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderMemory"
+      ],
+      "exit": 0,
+      "seconds": 1.8370754718780518,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-sequence-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.565568447113037,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-sequence-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderSequence"
+      ],
+      "exit": 0,
+      "seconds": 1.906390905380249,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.988895893096924,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-header-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHeaderEntry"
+      ],
+      "exit": 0,
+      "seconds": 3.2948296070098877,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.721907138824463,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-header-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.188385248184204,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 343,
+  "full_jobs": 1610,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedHeaderSource": [
+      "layout",
+      "source_values",
+      "target_locations"
+    ],
+    "Arm64CiliumCallerLinkedHeaderMemory": [
+      "visit"
+    ],
+    "Arm64CiliumCallerLinkedHeaderSequence": [
+      "visit",
+      "run_from",
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedHeaderEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "original source rows/header declarations/CompositeDef members, memory-only Header/Sources/Store/store/modes, pure initialized-prefix/source-chain/observer/frame facts; actual linked composite lookup, abstract-map field offsets and CompCert source/lvalue/assignment semantics",
+  "execution": "same linked context entry composes once with twelve permission-derived real pointer stores/thirtysix internalsteps; original array decay/address-of and actual linked field addresses resolve the same real allocated bindings",
+  "observations": "all12headerpointers,accurateCurrentGPR,helperctx/ABIbase,scalar/stacktag/vector/LR/flag/table/actual-linked-slotresources/ABI-CB/defaults/fulltrace/temporaries/frame/access/frontier on sameheap at original HeaderSource.after",
+  "boundary": "actual linked provider contracts explicit; no oldworld execution/outcome/globalenv equality or substituted source; vector-null/tail/pointerloop/native-global/wholeP/O1O2O4 open; captured export not asserted equal to currentruntime artifacts",
+  "prior_failed_source_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-source-stage1-source.lean",
+      "source_sha256": "ca900ca0599ab6a44e244a6329b7ba34b4969cc50440a3ce17c1ae99502ec79a",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-header-source/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 127.86322164535522,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 4297,
+      "full_log_sha256": "11551de15bd972a4c19a96a7a1ac846a7a16c375b8081e1c3b343ef1cd08eb9b",
+      "reason": "array indexing syntax parsed as a new bracket term after newline; field schema failed to elaborate, subsequent fields/finite-offset goals consequences; actual source/premises/limits unchanged"
+    },
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-header-source-stage2-source.lean",
+      "source_sha256": "838dcfce67eb361db3e0409b410c5d1f4ef05a83cde3ef80d8eb1e8d82055224",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-header-source/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 112.6353862285614,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 226,
+      "full_log_sha256": "9d4f23560bd5ab62ea3b141703d8e90666d66dc69e6435c97856b5d0129a38c2",
+      "reason": "only missing noncomputable annotation on finite field schema using noncomputable captured-export identifiers; no proof-statement/premise/limit change"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/defaultlimits/fullroot formal-full-checkEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
