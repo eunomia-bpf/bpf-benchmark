@@ -1,0 +1,23 @@
+{
+  "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-whole-store-entry-stage1-source.lean",
+  "source_sha256": "ec7f2a182bfd02ca02562c3fc1ee3e76cd8661c3f0e164eba1c88a42ce43b7ed",
+  "receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-whole-store-entry/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 5.289241552352905,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "full_log_bytes": 18360,
+  "full_log_sha256": "8b96b1fda402b13df5d23992ee7d3f50b1ea303e6d466dc028ef4273217baca2",
+  "reason": "first outer existential used exact with a pending ?_ continuation; use refine so the following intro/proof discharges that goal; no theorem/premise/source/limit changes"
+}

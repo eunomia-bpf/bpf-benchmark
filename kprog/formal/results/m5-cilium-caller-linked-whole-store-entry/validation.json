@@ -1,0 +1,110 @@
+{
+  "scope": "same actual linked caller entry and original width/store continuation in a single source execution",
+  "parent_commit": "22246b448f7b5b2887d4badc9960a16ed55bbf13",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedWholeStoreEntry": "5a54749768794fe453808924a45fdef1514e83e837cc027f4c8f2801f3fbed8f"
+  },
+  "receipts": {
+    "cilium-caller-linked-whole-store-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-whole-store-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 10.286700248718262,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "cilium-caller-linked-whole-store-entry-focus": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedWholeStoreEntry"
+      ],
+      "exit": 0,
+      "seconds": 5.690133810043335,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "root1": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.8944098949432373,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    },
+    "public1": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-whole-store-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4020707607269287,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "shared"
+    }
+  },
+  "focused_jobs": 360,
+  "full_jobs": 1627,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedWholeStoreEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "accepted SAME actual linked reader entry and actual linked width/guard/SP/provider/cache/word-payload-tag/postindex continuation; original memory-only store witnesses/readbacks",
+  "execution": "SAME initial linked Callstate to original WidthPrefix.rest in ONE Star; entry provider traces followed by exact width-store provider trace; reached reader heap/temporary environment feed continuation without substitution",
+  "observations": "intermediate actual reader observations/frame,explicit genuine preindex-SP/cache/word/payload/tag Store witnesses,final data/payload/tag/SP reads and exact final temporary environment",
+  "boundary": "all actuallinked initial-provider contracts,continuation-provider effects/access and five required supplied-heap loads explicit; finite first storeprefix only,no nativewhole-state/loadedtext-global/wholeP/O1O2O4/currentruntimefidelity claim",
+  "prior_failed_phases": [
+    {
+      "source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-linked-whole-store-entry-stage1-source.lean",
+      "source_sha256": "ec7f2a182bfd02ca02562c3fc1ee3e76cd8661c3f0e164eba1c88a42ce43b7ed",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-linked-whole-store-entry/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 5.289241552352905,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "shared"
+      },
+      "full_log_bytes": 18360,
+      "full_log_sha256": "8b96b1fda402b13df5d23992ee7d3f50b1ea303e6d466dc028ef4273217baca2",
+      "reason": "first outer existential used exact with a pending ?_ continuation; use refine so the following intro/proof discharges that goal; no theorem/premise/source/limit changes"
+    }
+  ],
+  "resource_assignment": "CPU17/j1/nice0/32GiB/timingSH/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
