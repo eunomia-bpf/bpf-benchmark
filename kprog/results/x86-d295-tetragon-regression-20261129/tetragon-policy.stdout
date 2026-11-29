@@ -1,0 +1,79 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+python3 ../core-header-route-20261128/review_policy_work.py x86-check-tail-bounds-branches-20261129 x86-tail-bounds-branches-policy-20261129
+{
+  "baseline": {
+    "window": [
+      101.283886,
+      111.347101
+    ],
+    "snapshots": [
+      {
+        "uptime": 106.39,
+        "inside_window": true,
+        "stress_pids": [
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          1880,
+          1881,
+          1882,
+          1883,
+          1884,
+          1885,
+          1886
+        ],
+        "policy_maps": 6,
+        "post": 2103
+      }
+    ]
+  },
+  "post_rejit": {
+    "window": [
+      165.52452,
+      336.294232
+    ],
+    "snapshots": [
+      {
+        "uptime": 167.02,
+        "inside_window": true,
+        "stress_pids": [],
+        "policy_maps": 4,
+        "post": 1778
+      },
+      {
+        "uptime": 174.06,
+        "inside_window": true,
+        "stress_pids": [],
+        "policy_maps": 5,
+        "post": 1778
+      },
+      {
+        "uptime": 328.96,
+        "inside_window": true,
+        "stress_pids": [
+          2218,
+          2219,
+          2220,
+          2221,
+          2222,
+          2223,
+          2224,
+          2225,
+          2226,
+          2227,
+          2228,
+          2229,
+          2230,
+          2231
+        ],
+        "policy_maps": 15,
+        "post": 1778
+      }
+    ]
+  }
+}
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
