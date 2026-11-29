@@ -150,12 +150,37 @@ def case(token, app, symbol):
         final_request_finish_wall_time=last['finished'],
         request_finish_after_corpus_final_seconds=(clock(last['finished'])-
                                                    clock(status['last_updated_at'])).total_seconds(),
-        corpus_metadata_host_mtime=status_mtime,
-        linked_blob_host_mtimes=[m for m in result['request_inventory'] if m['member'].endswith('.blob.bin')],
-        native_error_host_mtime=files['load-direct.stderr']['mtime'],
+        corpus_metadata_archived_mtime=status_mtime,
+        linked_blob_archived_mtimes=[m for m in result['request_inventory'] if m['member'].endswith('.blob.bin')],
+        native_error_archived_mtime=files['load-direct.stderr']['mtime'],
         native_error_after_corpus_metadata_mtime_seconds=files['load-direct.stderr']['mtime']-status_mtime,
         linked_blob_after_corpus_metadata_mtime_seconds=[m['mtime']-status_mtime
             for m in result['request_inventory'] if m['member'].endswith('.blob.bin')])
+    sections = [
+        ('kinsn/module/include/native_lab_trusted.h', 'static struct native_lab_trusted_capsule *native_lab_active_capsule'),
+        ('kinsn/module/include/native_lab_trusted.h', 'static int native_lab_trusted_release'),
+        ('kinsn/module/include/native_lab_trusted.h', 'static int native_lab_trusted_complete'),
+        ('kinsn/module/arm64/bpf_arm64_native_lab.c', 'static int native_lab_store_chunk'),
+        ('kprog/libnativeloader/src/native_loader_trusted.cpp', 'void bind_native_map_relocations'),
+        ('kprog/libnativeloader/src/native_loader_trusted.cpp', 'std::vector<uint32_t> collect_relocated_map_ids')]
+    result['source_sections'] = []
+    for path, marker in sections:
+        historical = subprocess.check_output(['git', 'show', result['guest_start_revision']+':'+path],
+                                             cwd=ROOT, text=True)
+        current = (ROOT / path).read_text()
+        def body(text):
+            start = text.index(marker)
+            return text[start:text.index('\n}\n', start)+3]
+        result['source_sections'].append(dict(path=path, marker=marker,
+            guest_start_line=historical[:historical.index(marker)].count('\n')+1,
+            current_equals_guest_start_section=body(current)==body(historical)))
+    result['inference'] = (
+        'Submitted-client abandonment during application teardown is the source-backed explanation. '
+        'Every reconstructed map reference names a submitted resource; the loader reopens and pins '
+        'these identities through CHUNK. The serial service retains its active request through the '
+        'loader attempt. Closing the submitting file marks that request abandoned, and active_capsule '
+        'then returns ENOENT before relocation processing. A direct kernel branch trace remains absent; '
+        'the recorded upload failure/status and B refusal remain visible.')
     return result
 
 
