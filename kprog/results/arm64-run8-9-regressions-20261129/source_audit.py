@@ -19,6 +19,7 @@ def main():
                ('tracee', 'tracee', 'sys_exit_submit'),
                ('bcc', 'syscount', 'sys_exit'),
                ('bcc', 'runqlat', 'sched_switch'),
+               ('bcc', 'runqlat', 'handle_switch'),
                ('cilium', 'bpf_lxc', 'cil_from_container')]
     for app, module, name in targets:
         source = ROOT / f'vendor/build/native-bpf/arm64/stage/{app}/{module}.native.o'
@@ -36,9 +37,18 @@ def main():
                     continue
                 for r in section.iter_relocations():
                     if start <= r['r_offset'] < end:
+                        target = syms.get_symbol(r['r_info_sym'])
+                        target_section = target['st_shndx']
+                        candidates = []
+                        if r['r_info_type'] == 283 and isinstance(target_section, int):
+                            address = target['st_value'] + r['r_addend']
+                            candidates = [s.name for s in syms.iter_symbols()
+                                if s['st_info']['type'] == 'STT_FUNC'
+                                and s['st_shndx'] == target_section and s['st_value'] == address]
                         refs.append(dict(offset=r['r_offset']-start, type=r['r_info_type'],
-                                         symbol=syms.get_symbol(r['r_info_sym']).name,
-                                         addend=r['r_addend']))
+                                         symbol=target.name, target_section=target_section,
+                                         target_value=target['st_value'],
+                                         direct_callee_candidates=candidates, addend=r['r_addend']))
         command = ['llvm-objdump', '-dr', '--no-show-raw-insn',
                    '--disassemble-symbols='+name, str(source)]
         result = subprocess.run(command, text=True, capture_output=True)
