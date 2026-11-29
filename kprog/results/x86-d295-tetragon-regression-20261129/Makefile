@@ -98,7 +98,11 @@ cache-publication-arm-refresh:
 
 .PHONY: arm-final
 arm-final:
-	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_final.py
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_final.py kprog/results/native-local-data-20261128/arm-map-ops-check-20261129 arm-map-ops map-ops-arm-final-ledger.json arm-map-ops-final
+
+.PHONY: cache-publication-arm-final
+cache-publication-arm-final:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_final.py kprog/results/native-local-data-20261128/arm-cache-publication-20261129-check arm64-cache-publication-20261129 cache-publication-arm-final-ledger.json arm-cache-publication-final
 
 .PHONY: cache-publication-policy
 cache-publication-policy:

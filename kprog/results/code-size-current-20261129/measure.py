@@ -1,5 +1,6 @@
 """Account current-image receipts and installed bytes without building or loading."""
 from pathlib import Path
+import argparse
 import hashlib
 import importlib.util
 import io
@@ -151,7 +152,11 @@ def partition(pair, capture, output):
 
 def main():
     os.sched_setaffinity(0, {16, 18})
-    stage, = sys.argv[1:]
+    parser = argparse.ArgumentParser()
+    parser.add_argument('stage')
+    parser.add_argument('--census-only', action='store_true')
+    args = parser.parse_args()
+    stage = args.stage
     output = HERE / stage
     output.mkdir(exist_ok=False)
     size = module(HERE.parent / 'code-size-20261129/measure.py')
@@ -175,7 +180,7 @@ def main():
             row['hot_counter'] = hot
             pairs = {p['native']['id']: p for p in row['pairs']}
             row['hot_pair'] = pairs.get(hot['id']) if hot else None
-            if arch == 'x86':
+            if arch == 'x86' and not args.census_only:
                 capture = check / 'observations' / run.name
                 available = [p for p in row['pairs'] if all(list((capture / 'post_rejit-start/progs').glob(
                     'prog-' + str(p[side]['id']) + '-*.jited.bin')) for side in ('original', 'native'))]
@@ -196,12 +201,12 @@ def main():
                             if count > jit:
                                 rank.append(dict(app=app, selection=selection, native_id=pair['native']['id'],
                                     category=category, native_bytes=count, jit_bytes=jit, excess_bytes=count-jit))
-            else:
+            elif arch == 'arm64':
                 row['instruction_limit'] = 'This ARM check retains receipts/counters, not installed instruction dumps.'
             rows.append(row)
     rank.sort(key=lambda r: r['excess_bytes'], reverse=True)
     report = dict(order='Coordinator2026-11-29T22:29Z under todo0 2026-11-28T15:52Z',
-        rows=rows, ranked_positive_part_differences=rank,
+        rows=rows, ranked_positive_part_differences=rank, census_only=args.census_only,
         arm_closed_cases=len(arm['checks']), arm_batch_status=arm['status'],
         method='Same paired-load totals and disjoint parts as code-size-20261129 and code-size-parts-20261129; hot=max post BPF time. Supplementary largest captured body explicitly separate when hot capture is absent/different.',
         limits=['Positive part differences are physical byte excess, not proof of redundant or dead work.',
