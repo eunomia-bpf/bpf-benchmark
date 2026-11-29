@@ -2876,6 +2876,57 @@ fn disasm_arm64_words(blob: &[u8]) {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn arm64_inner_map_identity_survives_only_agreeing_join_paths() {
+        // Detect needless generic dispatch after agreeing paths preserve an
+        // inner-map pointer, and unsafe preservation across either-width writes.
+        for overwrite in [0xd503201fu32, 0xaa1303f9, 0x2a1303f9] {
+            let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
+            let text = object.section_id(StandardSection::Text);
+            let words = [0x90000000u32, 0xf9400000, 0x94000000, // load outer; lookup
+                         0xaa0003f9, 0xb4000060, 0xd503201f, 0x14000002,
+                         overwrite, 0xb4000079, 0xaa1903e0, 0x94000000, 0xd65f03c0];
+            for word in words { object.append_section_data(text, &word.to_le_bytes(), 4); }
+            let mut symbol = |name: &str, size, kind, section| object.add_symbol(WriteSymbol {
+                name: name.as_bytes().to_vec(), value: 0, size, kind,
+                scope: SymbolScope::Linkage, weak: false, section, flags: SymbolFlags::None,
+            });
+            symbol("entry", 48, SymbolKind::Text, WriteSymbolSection::Section(text));
+            let map = symbol("joined_outer", 0, SymbolKind::Data, WriteSymbolSection::Undefined);
+            let lookup = symbol("bpf_map_lookup_elem", 0, SymbolKind::Text, WriteSymbolSection::Undefined);
+            for (offset, symbol, r_type) in [(0, map, R_AARCH64_ADR_GOT_PAGE),
+                (4, map, R_AARCH64_LD64_GOT_LO12_NC), (8, lookup, R_AARCH64_CALL26),
+                (40, lookup, R_AARCH64_CALL26)] {
+                object.add_relocation(text, WriteRelocation { offset, symbol, addend: 0,
+                    flags: RelocationFlags::Elf { r_type } }).unwrap();
+            }
+            let bytes = object.write().unwrap();
+            let elf = object::File::parse(bytes.as_slice()).unwrap();
+            let entry = find_symbol_by_name(&elf, "entry").unwrap();
+            let included = discover_reachable_arm64(&elf, &entry).unwrap();
+            let outer = LookupSiteSpec { kind: LookupKind::Call, target_addr: 0x4444,
+                key_offset: 0, max_entries: 1, elem_size: 8, index_mask: 0,
+                value_offset: 0, percpu_base_addr: 0, map_name: Some("joined_outer".into()) };
+            let mut inner = outer.clone();
+            inner.kind = LookupKind::Hash;
+            inner.target_addr = 0x2222;
+            inner.map_name = Some("joined_outer#inner".into());
+            let linked = rewrite_arm64(&elf, &entry, &included,
+                &HashMap::from([("bpf_map_lookup_elem".into(), 0x1111)]),
+                &HashMap::from([("joined_outer".into(), 0x3333)]), &HashMap::new(),
+                &[outer], &HashMap::from([("joined_outer#inner".into(), inner)]),
+                false, true, false).unwrap();
+            let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
+                .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+            let typed = sequence(0x2222);
+            let generic = sequence(0x1111);
+            let agrees = overwrite == 0xd503201f;
+            assert_eq!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed), agrees,
+                "inner-map identity must survive exactly when every incoming path agrees");
+            assert_eq!(linked.blob.windows(generic.len()).any(|bytes| bytes == generic), !agrees);
+        }
+    }
+
+    #[test]
     fn arm64_named_lookup_in_local_function_uses_map_target() {
         // Detect generic dispatch replacing a known map lookup merely because
         // the compiler outlined the source body into a local function.
