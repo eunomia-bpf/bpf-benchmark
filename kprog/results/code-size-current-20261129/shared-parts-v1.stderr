@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/code-size-current-20261129/shared_parts.py", line 63, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/code-size-current-20261129/shared_parts.py", line 44, in main
+    code = measure.parts.decode(path, folder, label)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/results/code-size-parts-20261129/parts_x86.py", line 70, in decode
+    return dict(path=str(path.relative_to(ROOT)), instructions=rows)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/tmp/kprog-tmp/perf/code-size-lpm-test/linked.bin' is not in the subpath of '/workspaces/repository'
+make: *** [Makefile:18: shared-parts] Error 1

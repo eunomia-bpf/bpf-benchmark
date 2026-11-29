@@ -4,6 +4,7 @@ import json
 import os
 import struct
 import subprocess
+import sys
 import measure
 from compare_selects import CAPTURE, KEY, ROOT, SYMBOL
 
@@ -13,6 +14,7 @@ WORK = Path('/var/tmp/kprog-tmp/perf/code-size-lpm-test')
 
 def main():
     os.sched_setaffinity(0, {16, 18})
+    stage, = sys.argv[1:]
     test = json.loads((HERE / 'lpm-test-v2-code.json').read_text())
     expected = bytes.fromhex(test['kernel_body_hex'])
     plan_path, = CAPTURE.glob(KEY + '.*link-plan.json')
@@ -26,12 +28,12 @@ def main():
         '--link-plan', str(plan_path), '--output', str(output), '--output-relocs', str(relocs),
         '--output-map-patches', str(patches), '--output-abi', str(abi)]
     run = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    (HERE / 'shared-parts-v1-link.stdout').write_bytes(run.stdout)
-    (HERE / 'shared-parts-v1-link.stderr').write_bytes(run.stderr)
+    (HERE / (stage + '-link.stdout')).write_bytes(run.stdout)
+    (HERE / (stage + '-link.stderr')).write_bytes(run.stderr)
     run.check_returncode()
     if output.read_bytes() != expected:
         raise ValueError('CLI kernel bytes differ from the passed captured-program regression')
-    folder = HERE / 'shared-parts-v1'
+    folder = HERE / stage
     folder.mkdir(exist_ok=False)
     result = dict(command=command, returncode=run.returncode,
         test_source='lpm-test-v2-code.json', cli_bytes_equal_test=True,
@@ -56,7 +58,7 @@ def main():
         'These are complete linked kernel bodies, excluding the installed kernel entry/exit wrapper on both sides.',
         'The shared last-function region includes its own ABI and map-address materialization.',
         'Raw bytes match the passing test. No program is loaded; current installed sizes and workload results stay unchanged.']
-    (HERE / 'shared-parts-v1.json').write_text(json.dumps(result, indent=2) + '\n')
+    (HERE / (stage + '.json')).write_text(json.dumps(result, indent=2) + '\n')
 
 
 if __name__ == '__main__':

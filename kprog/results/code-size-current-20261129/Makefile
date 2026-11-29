@@ -15,7 +15,7 @@ lpm-regression:
 	python3 run_lpm_test.py $(STAGE)
 
 shared-parts:
-	taskset -c 16,18 prlimit --as=51539607552 -- python3 shared_parts.py
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 shared_parts.py $(STAGE)
 
 LPM_TEST_COMPILER := /var/tmp/kprog-tmp/perf/code-size-lpm-test/kprog-perf-context-lto-test
 $(LPM_TEST_COMPILER): /workspaces/repository/kprog/x86/perf_context_lto.cpp \

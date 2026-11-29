@@ -67,7 +67,8 @@ def decode(path, folder, name):
             raw = bytes.fromhex(match[2])
             rows.append(dict(offset=int(match[1], 16), bytes=len(raw), hex=raw.hex(), text=match[3].strip()))
     assert sum(row['bytes'] for row in rows) == path.stat().st_size
-    return dict(path=str(path.relative_to(ROOT)), instructions=rows)
+    return dict(path=str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+                instructions=rows)
 
 
 def helper_ranges(code, plan, native):
