@@ -1,0 +1,161 @@
+{
+  "scope": "actual current original STP GPR20 arbitrary-word reader",
+  "parent_commit": "9b971775d946f82c32ca2666e89d589d53ad67bb",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWord20": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean",
+      "sha256": "7ebbc3abd9f53d199727cdf5da4905163cae83d6fe9eb9b17dfeacbdacf994f8"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-word20/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-word20/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 159.43817019462585,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWord20"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWord20"
+      ],
+      "exit": 0,
+      "seconds": 158.4428322315216,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 6.460829019546509,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-word20/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-word20/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.062258720397949,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1774,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWord20": [
+      "source",
+      "reader_source",
+      "pointer_value",
+      "word_value",
+      "execute",
+      "temp_frame",
+      "advance"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "a4edb900d2610f0acbdd8b440e043d3b121d3246f0c51547ba6d181317e66514",
+      "failure": "Execute cast of actual arbitrary word remains unsimplified: generic conditional cast_value has value only in its premise/RHS. Specialize actual value explicitly in execute simp. Other source/reader lemmas checked.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Fresh CURRENTge proof of original GPR20 slot160 pointer/union-x read with arbitrary actual word, actualcurrentlayout/bindings and two selectedreachedloads. Original SP/other alternatives retained;21readersteps/25groupentry composition preserve SAMEwholeheap/exactcontinuation/fivetempframe. No nativezero assumption/callbackpurity/oldworldexecution/sourceRunoracle.",
+  "axiom_scope": "actual7queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original GPR20tag/materialization/sourcefirstslot16 writer then GPR19slot24; selectedsameStorewrites/frames/nativeSTPbothgranularities/fullregisters/32byteRegion. ActualreachedFFI/native-sourceheaplink/ADRP_GOTlabel8/MOVlabelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
