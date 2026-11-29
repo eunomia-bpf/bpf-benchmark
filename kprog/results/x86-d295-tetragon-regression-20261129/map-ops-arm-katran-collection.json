@@ -1,0 +1,621 @@
+{
+  "order": "todo0 2026-11-28T15:52Z item5; coordinator2026-11-29T17:17Z",
+  "parent_make_pid": 2805220,
+  "check_pid": 2806047,
+  "image": "sha256:b70e74ac8b35ef02b49dffa05fc27b94b61fcc116a6d381a469c31d867caac76",
+  "case": {
+    "ended_utc": "2026-11-29T21:14:16Z",
+    "app": "katran",
+    "returncode": 0,
+    "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_896453",
+    "app_status": "ok",
+    "app_error": "",
+    "app_json": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/apps/katran.json",
+    "native": {
+      "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/shim-logs/katran.post_rejit.log",
+      "installed": 1,
+      "failed": 0
+    }
+  },
+  "console": "kprog/results/native-local-data-20261128/arm-map-ops-check-20261129/logs/20261129T211056Z-check-katran.log",
+  "raw_files": [
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/apps/katran.json",
+      "bytes": 17127,
+      "sha256": "678a57c4f2228f3ddab52ca844f6f5ef213ea6d8747179a88aeb3c8c6a8cb2ad"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/progress.json",
+      "bytes": 103,
+      "sha256": "2009477ffa9c7c66964f0a5e2e0185c533f52f76742ffc96095f4698603f32f0"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/result.json",
+      "bytes": 1892,
+      "sha256": "01e6f38287a2a68fe395a0f5c84ddfd1e9740e236c1c437ba6b98ccc925144cd"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/shim-logs/katran.baseline.log",
+      "bytes": 6490,
+      "sha256": "9bb801c01b8b05f848f72b14bf57a2ae95a8db3a14f07d9ff1848aa1724ce924"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/shim-logs/katran.post_rejit.log",
+      "bytes": 7590,
+      "sha256": "cd9f666039917d1deed49a4265a04572ec2fa0b56ebc5957f138d43e66e562f1"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000014_896453/metadata.json",
+      "bytes": 973,
+      "sha256": "65b24af60672ba4ff6f29db4890e237d43b565f3fe5d15da77d7934d03dc8808"
+    }
+  ],
+  "raw_bytes": 34175,
+  "scope": "Closed case of the same frozen TCG functional check; raw status, counters and workers retained.",
+  "limits": [
+    "Native installation receipts and app status are distinct observations.",
+    "This case supplies functional diagnostics; equal policy events and timing causality remain separate."
+  ],
+  "installed_programs": 1,
+  "load_errors": [],
+  "unfinished_loads": [],
+  "active_rows_without_native_receipt": [],
+  "workers": {
+    "baseline": [
+      {
+        "command": [
+          "/usr/sbin/ip",
+          "netns",
+          "exec",
+          "katran-router",
+          "sh",
+          "-c",
+          "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+        ],
+        "components": [
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@0",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 0,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.389148304000003,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 98342  errors: 315636\n     started: 82150369us  stopped: 95307852us idle: 0us\n     seq_num: 98343  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 20775\n     cur_queue_map: 0\n     flows: 223388\nResult: OK: 13157482(c13157482+d0) usec, 98342 (64byte,-1frags)\n  7474pps 3Mb/sec (3826688bps) errors: 315636",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@1",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 1,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.389148304000003,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 386303  errors: 1581772\n     started: 82140249us  stopped: 95309098us idle: 0us\n     seq_num: 386304  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 2056\n     cur_queue_map: 0\n     flows: 1000462\nResult: OK: 13168849(c13168849+d0) usec, 386303 (64byte,-1frags)\n  29334pps 15Mb/sec (15019008bps) errors: 1581772",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@2",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 2,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.389148304000003,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 748743  errors: 2634039\n     started: 82190373us  stopped: 95320320us idle: 0us\n     seq_num: 748744  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 40549\n     cur_queue_map: 0\n     flows: 1707834\nResult: OK: 13129946(c13129946+d0) usec, 748743 (64byte,-1frags)\n  57025pps 29Mb/sec (29196800bps) errors: 2634039",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@3",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 3,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.389148304000003,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 831615  errors: 2821650\n     started: 82190378us  stopped: 95309857us idle: 0us\n     seq_num: 831616  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 48896\n     cur_queue_map: 0\n     flows: 1843082\nResult: OK: 13119479(c13119479+d0) usec, 831615 (64byte,-1frags)\n  63387pps 32Mb/sec (32454144bps) errors: 2821650",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          }
+        ],
+        "config": {
+          "clone_skb": 0,
+          "dst_ip": "10.100.1.1",
+          "dst_port": 8080,
+          "iface": "rtlb0",
+          "namespace": "katran-router",
+          "pkt_size": 64,
+          "proto": 17,
+          "shared_skb": false,
+          "src_ip": "10.0.0.2",
+          "threads": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tool": "kernel_pktgen",
+          "xmit_mode": "start_xmit"
+        },
+        "duration_s": 13.389148304000003,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "",
+        "workload_name": "katran_kernel_pktgen_l2_udp"
+      }
+    ],
+    "post_rejit": [
+      {
+        "command": [
+          "/usr/sbin/ip",
+          "netns",
+          "exec",
+          "katran-router",
+          "sh",
+          "-c",
+          "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+        ],
+        "components": [
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@0",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 0,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.45488430399999,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 47678  errors: 196313\n     started: 178410263us  stopped: 191690357us idle: 0us\n     seq_num: 47679  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 47390\n     cur_queue_map: 0\n     flows: 138309\nResult: OK: 13280094(c13280094+d0) usec, 47678 (64byte,-1frags)\n  3590pps 1Mb/sec (1838080bps) errors: 196313",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@1",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 1,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.45488430399999,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 982998  errors: 2756009\n     started: 178430352us  stopped: 191673218us idle: 0us\n     seq_num: 982999  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 3570\n     cur_queue_map: 0\n     flows: 1885806\nResult: OK: 13242866(c13242866+d0) usec, 982998 (64byte,-1frags)\n  74228pps 38Mb/sec (38004736bps) errors: 2756009",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@2",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 2,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.45488430399999,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 918283  errors: 2623284\n     started: 178490371us  stopped: 191674790us idle: 0us\n     seq_num: 918284  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 2732\n     cur_queue_map: 0\n     flows: 1787140\nResult: OK: 13184418(c13184418+d0) usec, 918283 (64byte,-1frags)\n  69649pps 35Mb/sec (35660288bps) errors: 2623284",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          },
+          {
+            "command": [
+              "/usr/sbin/ip",
+              "netns",
+              "exec",
+              "katran-router",
+              "sh",
+              "-c",
+              "printf '%s\\n' start > /proc/net/pktgen/pgctrl"
+            ],
+            "config": {
+              "clone_skb": 0,
+              "dst_ip": "10.100.1.1",
+              "dst_port": 8080,
+              "iface": "rtlb0@3",
+              "namespace": "katran-router",
+              "pkt_size": 64,
+              "proto": 17,
+              "shared_skb": false,
+              "src_ip": "10.0.0.2",
+              "thread_id": 3,
+              "tool": "kernel_pktgen",
+              "xmit_mode": "start_xmit"
+            },
+            "duration_s": 13.45488430399999,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 472814  errors: 1538842\n     started: 178513077us  stopped: 191674602us idle: 0us\n     seq_num: 472815  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 45637\n     cur_queue_map: 0\n     flows: 1022177\nResult: OK: 13161524(c13161524+d0) usec, 472814 (64byte,-1frags)\n  35923pps 18Mb/sec (18392576bps) errors: 1538842",
+            "workload_name": "katran_kernel_pktgen_l2_udp_thread"
+          }
+        ],
+        "config": {
+          "clone_skb": 0,
+          "dst_ip": "10.100.1.1",
+          "dst_port": 8080,
+          "iface": "rtlb0",
+          "namespace": "katran-router",
+          "pkt_size": 64,
+          "proto": 17,
+          "shared_skb": false,
+          "src_ip": "10.0.0.2",
+          "threads": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tool": "kernel_pktgen",
+          "xmit_mode": "start_xmit"
+        },
+        "duration_s": 13.45488430399999,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "",
+        "workload_name": "katran_kernel_pktgen_l2_udp"
+      }
+    ]
+  },
+  "parsed_case": {
+    "date": "arm-map-ops-functional",
+    "source": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/apps/katran.json",
+    "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_896453/details/shim-logs/katran.post_rejit.log",
+    "summary_row": {
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_896453",
+      "provenance": "explicit recorded case"
+    },
+    "status": "ok",
+    "error": "",
+    "phases": {
+      "baseline": {
+        "rows": [
+          {
+            "bytes_jited": 14448,
+            "bytes_xlated": 23808,
+            "id": 9,
+            "name": "balancer_ingres",
+            "run_cnt_delta": 2065004,
+            "run_time_ns_delta": 6210713088,
+            "type": "xdp"
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "xdp",
+              "balancer_ingres"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 14448,
+                "bytes_xlated": 23808,
+                "id": 9,
+                "name": "balancer_ingres",
+                "run_cnt_delta": 2065004,
+                "run_time_ns_delta": 6210713088,
+                "type": "xdp"
+              }
+            ],
+            "calls": 2065004,
+            "time_ns": 6210713088,
+            "ns_per_call": 3007.6034177173506,
+            "call_fraction": 1.0,
+            "aggregate_contribution_ns": 3007.6034177173506
+          }
+        ],
+        "tagged_groups": [],
+        "calls": 2065004,
+        "time_ns": 6210713088,
+        "ns_per_call": 3007.6034177173506
+      },
+      "post_rejit": {
+        "rows": [
+          {
+            "bytes_jited": 9952,
+            "bytes_xlated": 16,
+            "id": 16,
+            "name": "balancer_ingres",
+            "run_cnt_delta": 2421774,
+            "run_time_ns_delta": 5940970800,
+            "type": "xdp",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 19,
+                "id": 15,
+                "type": 6,
+                "name": "balancer_ingres",
+                "tag": "90e1a12c30a4bce5",
+                "jited_bytes": 14456,
+                "xlated_bytes": 23808,
+                "line": 60,
+                "seconds": 127.863281
+              },
+              "native": {
+                "kind": "native",
+                "fd": 50,
+                "id": 16,
+                "type": 6,
+                "name": "balancer_ingres",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 9952,
+                "xlated_bytes": 16,
+                "line": 61,
+                "seconds": 127.864356
+              },
+              "load_start_line": 58,
+              "pid": 1182
+            }
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "xdp",
+              "balancer_ingres"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 9952,
+                "bytes_xlated": 16,
+                "id": 16,
+                "name": "balancer_ingres",
+                "run_cnt_delta": 2421774,
+                "run_time_ns_delta": 5940970800,
+                "type": "xdp",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 19,
+                    "id": 15,
+                    "type": 6,
+                    "name": "balancer_ingres",
+                    "tag": "90e1a12c30a4bce5",
+                    "jited_bytes": 14456,
+                    "xlated_bytes": 23808,
+                    "line": 60,
+                    "seconds": 127.863281
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 50,
+                    "id": 16,
+                    "type": 6,
+                    "name": "balancer_ingres",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 9952,
+                    "xlated_bytes": 16,
+                    "line": 61,
+                    "seconds": 127.864356
+                  },
+                  "load_start_line": 58,
+                  "pid": 1182
+                }
+              }
+            ],
+            "calls": 2421774,
+            "time_ns": 5940970800,
+            "ns_per_call": 2453.148311939925,
+            "call_fraction": 1.0,
+            "aggregate_contribution_ns": 2453.148311939925
+          }
+        ],
+        "tagged_groups": [
+          {
+            "key": [
+              6,
+              "balancer_ingres",
+              "90e1a12c30a4bce5",
+              23808
+            ],
+            "rows": [
+              {
+                "bytes_jited": 9952,
+                "bytes_xlated": 16,
+                "id": 16,
+                "name": "balancer_ingres",
+                "run_cnt_delta": 2421774,
+                "run_time_ns_delta": 5940970800,
+                "type": "xdp",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 19,
+                    "id": 15,
+                    "type": 6,
+                    "name": "balancer_ingres",
+                    "tag": "90e1a12c30a4bce5",
+                    "jited_bytes": 14456,
+                    "xlated_bytes": 23808,
+                    "line": 60,
+                    "seconds": 127.863281
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 50,
+                    "id": 16,
+                    "type": 6,
+                    "name": "balancer_ingres",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 9952,
+                    "xlated_bytes": 16,
+                    "line": 61,
+                    "seconds": 127.864356
+                  },
+                  "load_start_line": 58,
+                  "pid": 1182
+                }
+              }
+            ],
+            "calls": 2421774,
+            "time_ns": 5940970800,
+            "ns_per_call": 2453.148311939925,
+            "call_fraction": 1.0,
+            "aggregate_contribution_ns": 2453.148311939925
+          }
+        ],
+        "calls": 2421774,
+        "time_ns": 5940970800,
+        "ns_per_call": 2453.148311939925
+      }
+    },
+    "replacements": 1,
+    "installs": [
+      {
+        "original": {
+          "kind": "original",
+          "fd": 19,
+          "id": 15,
+          "type": 6,
+          "name": "balancer_ingres",
+          "tag": "90e1a12c30a4bce5",
+          "jited_bytes": 14456,
+          "xlated_bytes": 23808,
+          "line": 60,
+          "seconds": 127.863281
+        },
+        "native": {
+          "kind": "native",
+          "fd": 50,
+          "id": 16,
+          "type": 6,
+          "name": "balancer_ingres",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 9952,
+          "xlated_bytes": 16,
+          "line": 61,
+          "seconds": 127.864356
+        },
+        "load_start_line": 58,
+        "pid": 1182
+      }
+    ],
+    "load_errors": [],
+    "unfinished_loads": [],
+    "native_rows_without_install_receipt": []
+  }
+}
