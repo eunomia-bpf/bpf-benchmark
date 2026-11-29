@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment.temp_frame
