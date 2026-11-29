@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T04:22:57Z",
+  "pid": 1954659,
+  "argv": [
+    "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+    "-j1",
+    "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean",
+    "-o",
+    "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.olean",
+    "-i",
+    "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.ilean",
+    "-c",
+    "/workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.c",
+    "--setup",
+    "/workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.setup.json",
+    "--json"
+  ],
+  "status": "Name:\tlean\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1954659\nNgid:\t0\nPid:\t1954659\nPPid:\t1954599\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t1954659\nNSpid:\t1954659\nNSpgid:\t1954598\nNSsid:\t1954598\nKthread:\t0\nVmPeak:\t28494868 kB\nVmSize:\t28494868 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t23906112 kB\nVmRSS:\t20992812 kB\nRssAnon:\t19310872 kB\nRssFile:\t 1681940 kB\nRssShmem:\t       0 kB\nVmData:\t28127852 kB\nVmStk:\t     136 kB\nVmExe:\t       4 kB\nVmLib:\t  103248 kB\nVmPTE:\t   88476 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t6\nSigQ:\t5/476275\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000200001005\nSigCgt:\t0000000100000440\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffffffff\nCapEff:\t000001ffffffffff\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t020000\nCpus_allowed_list:\t17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t3\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+  "source_sha256": "c5f0e1778d6d060fd172c898209265bf140a4d7ee82460f3752e6edfc24cd110",
+  "classification": "interrupted attempt, not a completed failure or acceptance",
+  "reason": "split overly expanding concrete memory/profile projection proof; stop own CPU17 attempt retaining all partial output; previous known-error-only cancellation note was lane-authored, not operator restriction",
+  "signal": "SIGTERM"
+}

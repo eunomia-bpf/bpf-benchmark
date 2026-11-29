@@ -333,4 +333,36 @@ theorem observations (s : Reference.AArch64.State) (profile : MemoryProfile) :
     after_flags s profile,(after_metadata s profile).1,(after_metadata s profile).2.1,
     (after_metadata s profile).2.2.1,(after_metadata s profile).2.2.2⟩
 
+
+private theorem written_memory (s : Reference.AArch64.State) (profile : MemoryProfile) :
+    (written s profile).mem =
+      (write_mem_bytes 8 (address s) (Reference.AArch64.gpr s 30) s.machine).mem := by
+  rw [written_equation]
+  rfl
+private theorem after_memory (s : Reference.AArch64.State) (profile : MemoryProfile) :
+    (after s profile).machine.mem = (written s profile).mem := by
+  unfold after
+  rw [write_pc,ArmState.mem_w_eq_mem,write_gpr,ArmState.mem_w_eq_mem]
+private theorem profile_w (field : StateField) (v : state_value field) (machine : ArmState) :
+    read_memory_profile (w field v machine) = read_memory_profile machine := by
+  cases field <;> unfold w write_base_gpr write_base_sfp write_base_pc write_base_flag write_base_error <;> rfl
+private theorem written_profile (s : Reference.AArch64.State) (profile : MemoryProfile) :
+    read_memory_profile (written s profile) = some (afterProfile s profile) := by
+  rw [written_equation]
+  rfl
+
+/-- The actual STR's memory projection is exactly the imported eight-byte
+write; profile, history, SP and PC updates do not alter its contents. -/
+theorem memory (s : Reference.AArch64.State) (profile : MemoryProfile) :
+    (after s profile).machine.mem =
+      (write_mem_bytes 8 (address s) (Reference.AArch64.gpr s 30) s.machine).mem :=
+  (after_memory s profile).trans (written_memory s profile)
+
+/-- The checked store initializes precisely its eight wrapping byte addresses,
+while retaining the input read/write permissions. -/
+theorem memory_profile (s : Reference.AArch64.State) (profile : MemoryProfile) :
+    read_memory_profile (after s profile).machine = some (afterProfile s profile) := by
+  unfold after
+  rw [write_pc,profile_w,write_gpr,profile_w,written_profile]
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR

@@ -1,0 +1,118 @@
+{
+  "scope": "actual source Mint64 byte encoding/readback/permission/tail frame and native first STR memory/profile projections",
+  "parent_commit": "39d6829b7e646bd35d194fc9f86ba4527ea124c7",
+  "sources": {
+    "Arm64CiliumCallerWordBytes": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerWordBytes.lean",
+      "snapshot": "cilium-caller-word-bytes-stage4-source.lean",
+      "sha256": "c037f3442d901d1ca3728250e43c87cc4c0efc52d05fe78edc8961218329f13d"
+    },
+    "Arm64CiliumCallerNativeFirstSTR": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean",
+      "snapshot": "cilium-caller-native-first-str-memory-stage3-source.lean",
+      "sha256": "7d783d0bea59d381ad4732efb2ca853e0ef7d4642588ac5954444162d1bae87d"
+    }
+  },
+  "receipts": {
+    "word-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-word-bytes/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8231556415557861,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "native-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.951148509979248,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes"
+      ],
+      "exit": 0,
+      "seconds": 4.597444295883179,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 7.426093578338623,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-word-byte-bridge/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.6149961948394775,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1676,
+  "root_queries": {
+    "Arm64CiliumCallerNativeFirstSTR": [
+      "memory",
+      "memory_profile"
+    ],
+    "Arm64CiliumCallerWordBytes": [
+      "encoded",
+      "encoded_byte",
+      "load",
+      "tail"
+    ]
+  },
+  "observations": "eight source byte loads derived from actual store and current permissions; little endian encoding equals native bit extraction;24 exact remaining source byte observations; actual native after memory is imported write_mem_bytes8 and checked updated profile initializes precisely eight wrapping addresses",
+  "boundary": "full32 source/native stack Region composition remains in unaccepted draft; current supplied heap/base=nativeR30, whole memory/all-register/helperGOT/controlhistory/wholeP/O1O2O4/recount remain open; no coverage increment",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

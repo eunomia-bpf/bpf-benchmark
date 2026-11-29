@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.memory
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.memory
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.memory_profile
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.memory_profile
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.encoded
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.encoded
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.encoded_byte
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.encoded_byte
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.load
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.load
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.tail
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWordBytes.tail
