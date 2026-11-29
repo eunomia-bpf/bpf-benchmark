@@ -1,0 +1,12 @@
+{
+  "command": [
+    "make",
+    "-n",
+    "-f",
+    "kprog/perf/one-image-arm64/Makefile",
+    "check",
+    "LOGS=/workspaces/repository/kprog/results/arm64-tetragon-panic-20261129/check-dry-run/logs"
+  ],
+  "returncode": 0,
+  "scope": "Make -n only; recursive check loop emits dry-run bookkeeping, not app executions or results. Separate logs are not the forthcoming actual check."
+}
