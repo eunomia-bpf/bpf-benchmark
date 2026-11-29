@@ -1,0 +1,173 @@
+{
+  "scope": "actual original second STP scalar tagbyte3 RMW and earlier-data preservation",
+  "parent_commit": "915b5f67610b97e6599ea3d40de85641de2f6002",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWriterTag19": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag19.lean",
+      "sha256": "95b1b407678408fb34525546d3a98c34d6bc902eaf2f4d116a4c213c0f4050b9"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-tag19/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-tag19/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 53.87157654762268,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterTag19"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterTag19"
+      ],
+      "exit": 0,
+      "seconds": 52.16815137863159,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.607020616531372,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-writer-tag19/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-writer-tag19/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3313236236572266,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1803,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWriterTag19": [
+      "source",
+      "pointer_source",
+      "load_source",
+      "copy_source",
+      "store_source",
+      "updated_eq",
+      "previous_byte2",
+      "pointer_step",
+      "load_builtin",
+      "store_arguments",
+      "write",
+      "bound_frame",
+      "store_builtin",
+      "copy_step",
+      "advance",
+      "current_read",
+      "word_values",
+      "word16_value",
+      "from_index"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "7d813e1baeb40ae510c83d1e90e2c3ac71f07729ae4f757371f0c444c46f13ba",
+      "failure": "Actual word_values load24 target framed tagStore at stale offset16, causing exact Eq.trans mismatch with actual Word19.Store.read at24. Change ONLY that bound_frame offset16 to24; keep separate word16_value frame16, allsourceAST/control/Stores/defaultlimits unchanged.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Actual original S503/S504 pointer/volatileload/copy/volatilestore at currenttagblock2offset0; ti__14=3/ts__12=24/mwg_tag__1=0 clearsbyte3 in sameactualtagword. Fresh tagStore derived ONLYselectedWritable/currenttagread; exactsameStore consumed by actualbuiltin rules/current3unitnonvolatile theorem. Original10 transitions plusindex7 andloopexit2; previous_byte2 algebra retains priorbyte2 bits, sameword24/tagStore frames preserveword24/firstword16/priorSTRword0. No scalarpayloadStore/right/purity/sourceRun/nativeagreement/finalRep premise.",
+  "axiom_scope": "19 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original writer tail signedSP+24<SPfalse/threeexits/exactcontinuation; composeactual secondwriter and both stores/nativeSTPbothgranularities/fullregisters/32byteRegion; realFFI/reachedscalar0/native-sourceheapworld/ADRP_GOTlabel8/MOVlabelc/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
