@@ -59,3 +59,7 @@ map-ops-final:
 .PHONY: map-ops-arm-preserve
 map-ops-arm-preserve:
 	python3 ../loader-phase-diagnostics-20261129/preserve_arm_root.py arm-root-before-map-ops
+
+.PHONY: map-ops-arm-refresh
+map-ops-arm-refresh:
+	python3 arm_map_ops_refresh.py
