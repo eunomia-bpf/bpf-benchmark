@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.decodable
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.decodable
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.source_token
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.source_token
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.unresolved_link
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.unresolved_link
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.continuation
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode.continuation
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInlineLink.begin_link
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInlineLink.begin_link
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInlineLink.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInlineLink.paired

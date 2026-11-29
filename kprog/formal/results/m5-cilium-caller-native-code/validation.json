@@ -1,0 +1,38 @@
+{
+  "parent_commit": "55bd1f96bf09067564fa0d66c7ae8cb96a880141",
+  "source_sha256": "3cfe17c27d2f6eef7d73edfe1689e99cd4b47738795f679f420b3dfc6fede45c",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-code/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.5556936264038086,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode"
+    ],
+    "exit": 0,
+    "seconds": 1.9663801193237305,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1655,
+  "batch": "../m5-cilium-caller-linked-inline-link",
+  "scope": "actual retained Cilium native object prefix and actual linked inline LINK LR-store/native BL continuation observation",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; actual invocation loaded-code/physicalorigin/helper-GOT relocation binding remains; raw BL0 is unresolved, no raw loaded-target claim; entry-to0x54 reachability/fullLINK word-tag writer/formal adapter/nativebytes/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim"
+}

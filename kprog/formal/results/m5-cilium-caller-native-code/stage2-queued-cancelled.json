@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-29T00:19:45Z",
+  "authorization": "COORDINATOR 2026-11-29T00:17Z: Lean on CPUs8-23 onecore without timing lock; relaunch queued check1820937 minusflock; CPUs0-7 free",
+  "old_driver_pid": 1820937,
+  "old_queued_flock_pid": 1820939,
+  "old_command": [
+    "flock",
+    "-s",
+    "/workspaces/.agent-state/kprog-lanes/locks/timing",
+    "taskset",
+    "-c",
+    "17",
+    "nice",
+    "-n",
+    "0",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "results/m5-cilium-caller-native-code/Proof.lean"
+  ],
+  "old_wait_channel": "locks_lock_inode_wait",
+  "old_compiler_children": "",
+  "old_source_sha256": "3cfe17c27d2f6eef7d73edfe1689e99cd4b47738795f679f420b3dfc6fede45c",
+  "new_runner": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run-cpu17-no-timing.py",
+  "new_runner_sha256": "7f5a767af437e2bc571b8755ebdd74b8a3c28fe99814876b108513425734c36d",
+  "action": "SIGTERM only the verified queued flock; original run.py collects cancellation receipt; preserve all old source/log/launch files",
+  "original_receipt": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-code/Proof.lean"
+    ],
+    "exit": -15,
+    "seconds": 3671.2625753879547,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "shared"
+  },
+  "original_log_bytes": 0,
+  "original_launch": {
+    "utc": "2026-11-28T23:18:34Z",
+    "pid": 1820937,
+    "command": [
+      "/opt/virtme-ng/bin/python3",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run.py",
+      "cilium-caller-native-code-stage2",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-code/Proof.lean"
+    ],
+    "source_sha256": "3cfe17c27d2f6eef7d73edfe1689e99cd4b47738795f679f420b3dfc6fede45c",
+    "first_failure_log_bytes": 457
+  },
+  "relaunch": {
+    "utc": "2026-11-29T00:20:00Z",
+    "pid": 1832903,
+    "command": [
+      "/opt/virtme-ng/bin/python3",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run-cpu17-no-timing.py",
+      "cilium-caller-native-code-stage2-cpu17",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-native-code/Proof.lean"
+    ],
+    "source_sha256": "3cfe17c27d2f6eef7d73edfe1689e99cd4b47738795f679f420b3dfc6fede45c",
+    "runner_sha256": "7f5a767af437e2bc571b8755ebdd74b8a3c28fe99814876b108513425734c36d",
+    "previous_exit": -15,
+    "scope": "authorized relaunch of queued-only check, same source/defaults/CPU17/onecore/32GiB, no timing flock"
+  }
+}

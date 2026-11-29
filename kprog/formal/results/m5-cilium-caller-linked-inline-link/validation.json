@@ -1,0 +1,125 @@
+{
+  "scope": "actual retained Cilium native object prefix and actual linked inline LINK LR-store/native BL continuation observation",
+  "parent_commit": "55bd1f96bf09067564fa0d66c7ae8cb96a880141",
+  "source_sha256": {
+    "Arm64CiliumCallerNativeCode": "3cfe17c27d2f6eef7d73edfe1689e99cd4b47738795f679f420b3dfc6fede45c",
+    "Arm64CiliumCallerLinkedInlineLink": "c4febb7f5fcd6c07e87ad5f187b301e7625bc22a3e29c17c0b5e4c3c973b7226"
+  },
+  "receipts": {
+    "cilium-caller-native-code-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-code/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5556936264038086,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-native-code-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode"
+      ],
+      "exit": 0,
+      "seconds": 1.9663801193237305,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-inline-link-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-inline-link/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7506029605865479,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-inline-link-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedInlineLink"
+      ],
+      "exit": 0,
+      "seconds": 2.0242507457733154,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7388553619384766,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-inline-link/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.255573272705078,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerNativeCode": 186,
+    "Arm64CiliumCallerLinkedInlineLink": 571
+  },
+  "full_jobs": 1655,
+  "root_queries": {
+    "Arm64CiliumCallerNativeCode": [
+      "decodable",
+      "source_token",
+      "unresolved_link",
+      "continuation"
+    ],
+    "Arm64CiliumCallerLinkedInlineLink": [
+      "begin_link",
+      "paired"
+    ]
+  },
+  "reuse": "actual ELF words and relocation ledger; original source site_source AST; new Step.assign in actual linked ge; only native-only BL lemmas from existing library, no old fixture execution transport",
+  "observations": "all24 real words decode; five relocated prefix words excluded from raw fetch certificate; source LRtoken88 stored in4real steps; native BL writes physicalorigin+88 and preserves actual return CodeAt from unrelocated offset88; source caller-frame/access/frontier",
+  "boundary": "context and kind6 outcome contracts unchanged; no initial stack bytes or provider purity assumed; actual invocation loaded-code/physicalorigin/helper-GOT relocation binding remains; raw BL0 is unresolved, no raw loaded-target claim; entry-to0x54 reachability/fullLINK word-tag writer/formal adapter/nativebytes/whole-state/wholeP/O1O2O4 remain; no runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/NO-timing-lock-per-coordinator20261129T0017Z/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
