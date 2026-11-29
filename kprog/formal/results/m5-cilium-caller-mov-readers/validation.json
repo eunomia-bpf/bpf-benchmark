@@ -1,0 +1,107 @@
+{
+  "scope": "original MOV width-selector plus actual current R0 pointer/tag readers through original R19 pointer-writer Callstate",
+  "parent_commit": "65a34259e18fbadc168101913ee45f7cb6e1d00d",
+  "sources": {
+    "Arm64CiliumCallerMOVReaders": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean",
+      "sha256": "f7eedd2eca9c3dd4a2339450b241490bf13e402afb23a9a4ce305123b5a87313"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-mov-readers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 110.48933219909668,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReaders"
+      ],
+      "exit": 0,
+      "seconds": 108.99104356765747,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.8943371772766113,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-readers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4809257984161377,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1696,
+  "root_queries": {
+    "Arm64CiliumCallerMOVReaders": [
+      "layout",
+      "observation",
+      "helpers",
+      "invoke"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "classification": "complete failure; no signal/interruption",
+      "source_sha256": "5a4173cd3df2bcd845d5a9aac341953bf5d6396980e059cf9af2d6b4221bc692",
+      "diagnostic": "structure field names shadow block parameters; final Option bind needs reduction before kind rewrite; broad writer saved-temp simplification reaches default512 recursion; actual new-world layout and final composition produce no reported error"
+    },
+    {
+      "stage": 2,
+      "classification": "complete failure; no signal/interruption",
+      "source_sha256": "40730d6a0dee6b4e2e19d377f5198ebef53e9c2aa6461308e797e6a44cedd778",
+      "diagnostic": "only remaining reported error is unresolved dotted Vptr constructor in final Option pair; previous structure/Option binding/saved-temp evaluator and composed110 goals have no reported errors"
+    }
+  ],
+  "observations": "actual three-unit reader header/cell layout checked; six successful current raw R0 loads derive borrowed gpr and live-block bounds; mature original pointer/tag functions execute28steps each with actual entry/free and same heap; original saved temporaries/casts/callee visibility from same795-local FunctionEntry2; compose original48prefix with real returns and writer call for110transitions, deriving pointer block/full offset and tag1",
+  "axiom_scope": "existing base3/importedCompCert5 whitelist only, actualpublicqueries retained; no new/native-evaluation axioms",
+  "boundary": "ends at original pointer-writer Callstate for R19. Writer body/stores, completeMOV/native/caller correspondence, prior and subsequent instruction history, actual FFI/native physical-memory effects, guest/alias/GOT, wholeP/O1O2O4/recount remain open. Current raw loads/header/env/ValueRep are explicit inputs; no completed reader or final-register oracle, no old-world execution transport",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
