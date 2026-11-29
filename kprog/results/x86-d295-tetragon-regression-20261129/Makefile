@@ -31,3 +31,7 @@ map-op-symbols:
 	install -d /var/tmp/kprog-tmp/perf
 	$(CXX) $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) map_op_symbols_test.cpp /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=fopen -lelf -lz -lpthread -o /var/tmp/kprog-tmp/perf/map-op-symbols-test
 	/var/tmp/kprog-tmp/perf/map-op-symbols-test late-d295-hot/capture/kallsyms.txt
+
+.PHONY: map-ops-relink
+map-ops-relink:
+	python3 map_ops_relink.py

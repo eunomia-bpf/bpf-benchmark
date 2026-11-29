@@ -40,4 +40,32 @@ int main(int argc, char **argv)
             return 1;
         }
     }
+    // Shapes retained in the capture: HASH retprobe_map and LRU_PERCPU_HASH metrics.
+    CompanionLoad load{};
+    MapMeta retprobe{}, metrics{};
+    retprobe.name = "retprobe_map";
+    retprobe.type = BPF_MAP_TYPE_HASH;
+    retprobe.key_size = 16; retprobe.value_size = 24; retprobe.max_entries = 1024;
+    metrics.name = "tg_errmetrics_m";
+    metrics.type = BPF_MAP_TYPE_LRU_PERCPU_HASH;
+    metrics.key_size = 12; metrics.value_size = 4; metrics.max_entries = 1024;
+    load.maps = {retprobe, metrics};
+    load.native_map_symbols = {{retprobe.name, retprobe.name}, {metrics.name, metrics.name},
+                              {"tg_errmetrics_map", metrics.name}};
+    const auto args = build_native_link_args(
+        "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link", {}, load);
+    for (const auto &[map, loaded] : load.native_map_symbols) {
+        const bool hash = loaded == retprobe.name;
+        for (const bool update : {true, false}) {
+            const std::string alias = std::string(update ? "bpf_map_update_elem@" : "bpf_map_delete_elem@") + map;
+            const char *target = update
+                ? (hash ? "htab_map_update_elem" : "htab_lru_percpu_map_update_elem")
+                : (hash ? "htab_map_delete_elem" : "htab_lru_map_delete_elem");
+            const auto found = std::find_if(args.helpers.begin(), args.helpers.end(),
+                [&](const auto &item) { return item.name == alias; });
+            if (found == args.helpers.end() || found->addr != expected.at(target))
+                fail("map-specific binding missing or incorrect: " + alias);
+            std::cout << alias << '\t' << std::hex << found->addr << '\n';
+        }
+    }
 }
