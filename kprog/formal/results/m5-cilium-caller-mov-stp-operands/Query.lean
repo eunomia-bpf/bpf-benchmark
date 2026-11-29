@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPOperands.scalar_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPOperands.scalar_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPOperands.operands
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPOperands.operands
