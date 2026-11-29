@@ -124,6 +124,81 @@ pub(super) fn specialize(
 mod tests {
     use super::*;
 
+    // Detect the repeated LPM search copies in the captured unrolled OTel
+    // body, including loss of its probe reads, map binding or local CALLs.
+    #[test]
+    fn captured_lpm_reemission_shares_one_search_body() -> Result<()> {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../..");
+        let capture = root.join("kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211610_198824/post_rejit-start/linkcache/96527143b54c");
+        let key = "293c8178008f054d";
+        let plan = capture.join(format!("{key}.tmp.1961.1967.link-plan.json"));
+        let document: serde_json::Value = serde_json::from_slice(&fs::read(&plan)?)?;
+        let dir = PathBuf::from("/var/tmp/kprog-tmp/perf/code-size-lpm-test");
+        fs::create_dir_all(&dir)?;
+        let facts = dir.join("immutable.json");
+        let values: serde_json::Map<_, _> = document["const_values"].as_array().unwrap().iter()
+            .map(|v| (v["name"].as_str().unwrap().to_owned(), v["hex"].clone())).collect();
+        fs::write(&facts, serde_json::to_vec(&values)?)?;
+        let types = dir.join("map-types.json");
+        let maps: serde_json::Map<_, _> = document["lookup_maps"].as_array().unwrap().iter()
+            .filter(|v| v["kind"] == "lpm_trie")
+            .map(|v| (v["name"].as_str().unwrap().to_owned(),
+                      serde_json::json!({"type": 11, "inner_type": 0}))).collect();
+        fs::write(&types, serde_json::to_vec(&maps)?)?;
+        let native = dir.join("native.o");
+        let proof = dir.join("native.proof.o");
+        let compiler = dir.join("kprog-perf-context-lto-test");
+        let output = Command::new(&compiler).arg(capture.join(format!("{key}.proof.o")))
+            .args(["--symbol", "perf_unwind_hotspot", "--prog-type", "7",
+                   "--x86-cmov-converter-force-all", "--kernel-btf"])
+            .arg(root.join("../.agent-state/kprog-ck/build-x86/vmlinux"))
+            .arg("--immutable-globals").arg(&facts).arg("--map-types").arg(&types)
+            .arg("-o").arg(&native).output()?;
+        fs::write(dir.join("compiler.stderr"), &output.stderr)?;
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        let linker = root.join("kprog/x86/native_lab/native_link/target/release/native-link");
+        let output = Command::new(linker).arg("--input").arg(&native)
+            .args(["--symbol", "perf_unwind_hotspot", "--mode", "proof", "--output"])
+            .arg(&proof).arg("--link-plan").arg(&plan).output()?;
+        fs::write(dir.join("proof.stderr"), &output.stderr)?;
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        let bytes = fs::read(&proof)?;
+        let elf = object::File::parse(&*bytes)?;
+        let shared: Vec<_> = elf.symbols().filter(|s| s.is_definition()
+            && s.kind() == SymbolKind::Text
+            && s.name().unwrap().starts_with("__native_link_typed_lpm_lookup_")).collect();
+        assert_eq!(shared.len(), 1);
+        let helper = shared[0].name()?;
+        let relocation_count = |name: &str| elf.sections().flat_map(|s| s.relocations())
+            .filter(|(_, r)| match r.target() {
+                RelocationTarget::Symbol(i) => elf.symbol_by_index(i).unwrap().name().unwrap() == name,
+                _ => false,
+            }).count();
+        let calls = relocation_count(helper);
+        assert_eq!(calls, 28);
+        assert_eq!(relocation_count("bpf_probe_read_user"), 77);
+        assert!(relocation_count("pid_page_to_mapping_info") > 0);
+        let args = Args { input: proof, symbol: "perf_unwind_hotspot".into(), output: dir.join("out.bin"),
+            output_relocs: None, output_map_patches: None, output_abi: None,
+            link_plan: Some(plan), show: false, preserve_entry_abi: false, mode: LinkMode::Kernel };
+        let side = load_link_side_inputs(&args)?;
+        let entry = find_symbol_by_name(&elf, &args.symbol)?;
+        let included = x86::discover_reachable(&elf, &entry)?;
+        let linked = x86::rewrite_x86(&elf, &entry, &included, &side.helper_addrs,
+            &side.map_addrs, &side.const_values, &side.lookup_sites, &side.lookup_maps, false, false, false)?;
+        let target = linked.proof_symbols.iter().find(|s| s.name == helper).unwrap();
+        let decoded: Vec<_> = iced_x86::Decoder::with_ip(64, &linked.blob, 0,
+            iced_x86::DecoderOptions::NONE).into_iter().collect();
+        assert_eq!(decoded.iter().filter(|i| i.flow_control() == iced_x86::FlowControl::Call
+            && i.near_branch_target() == target.offset).count(), calls);
+        let old = fs::read(capture.join(format!("{key}.blob.bin")))?;
+        assert!(linked.blob.len() < old.len());
+        fs::write(dir.join("linked.bin"), &linked.blob)?;
+        println!("captured LPM body {} -> {} bytes; {calls} calls share {} bytes",
+                 old.len(), linked.blob.len(), target.size);
+        Ok(())
+    }
+
     // Detect loss of the frontend IR at proof extraction and frozen values
     // arriving too late to eliminate conditional external calls. Mutable
     // globals must keep their own executable reference in either case.
