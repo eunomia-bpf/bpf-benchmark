@@ -1,0 +1,158 @@
+{
+  "scope": "actual current original STP unsupported and load-fault guards",
+  "parent_commit": "a492f6c2b742baef4b0f8bc824ca12dd2fe454c4",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPGuards": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPGuards.lean",
+      "sha256": "5ac5767b32dbfdb77c9d8a6a9e52bd831a445cc53c10c06ff60dae6a6a992211"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-guards/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-guards/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.479665994644165,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPGuards"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPGuards"
+      ],
+      "exit": 0,
+      "seconds": 2.9181466102600098,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7040212154388428,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-guards/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-guards/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.572847604751587,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1770,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPGuards": [
+      "source",
+      "execute",
+      "from_first_str",
+      "temp_frame"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "27191426a2c11106a1fee80164f88c674f4fdc7313f28501b711a430793770ac",
+      "failure": "Only final temp_frame simp did not apply conditional gso; original38step/exact81stepcomposition checked. Repair explicit gso rewrites using given inequalities.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Original store-mode loadfalse and encoded no-pre/post flags derive five zero guard temps, bypass original unsupported/load-fault branches in38internal steps on SAMEheap and exact continuation, preserving all cold branches. Compose current STPPrefix43 for81steps from actual following-firstSTR statement; temp frame retains dispatch/currentcaller inputs. No callback/purity/sourceRuninput/oldworldexecution.",
+  "axiom_scope": "actual4queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original SP alignment/preindex guards using actual bound SP=-32, then actual SP+16/two source slot readers/stores and nativeSTP/register/Region. RealFFI/native-source heap-world link, ADRP_GOT label8/MOV labelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
