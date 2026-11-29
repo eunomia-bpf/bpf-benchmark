@@ -21,10 +21,11 @@ x86	*	x86-rotate-20261128			镜像 30e401e37 → 6b88c0ba4c22（417a72442）：�
 x86	Tetragon	x86-rotate-20261128			2d006f5d8 修好跳过 tail call 的链接器缺陷：原生现在做之前跳过的工作，比值从缺陷的 2.33x 回到真实的 1.26x（eBPF 732.2 / 原生 580.0 ns）。	aaba957ee；2d006f5d8；timing-history-20261127 更正
 x86	*	x86-rotate-20261129			镜像 6b88c0ba4c22 → 4ac11a36f634：Tetragon 汇合处保留一致的 map 身份（f4c989f4c）、CO-RE 头文件路线、被写的全局量进数据 map（9c45af5ce）、只有初始值的全局量折叠（989b76dd6）；各应用的逐项归因待写。	x86-rotate-20261129/README.md；173e56b24
 x86	*	x86-rotate-20261129-d295			镜像 4ac11a36f634 → d29537538491：按完整身份和 manifest 形状绑定 map（efda1c107，修截断到 15 字节的名字碰撞）；各应用的逐项归因待写。	efda1c107；COORDINATION 2026-11-29T10:26Z
-x86	Tetragon	x86-rotate-20261129-d295			原生 641.0 → 997.8 ns，eBPF 一侧持平：回退，原因待查。perf 逐程序对比（15:40Z）：热的 tracepoint 程序 d960 原生 778.1 → 1429.6 ns（两个镜像都是 13643 字节），过滤 kprobe 93c5 712.3 → 875.2 ns（都是 1419 字节）；四对 kprobe 换回 per-CPU 符号后字节相同，查找都直调；热 tracepoint 的装载计划在补取。	x86-d295-tetragon-regression-20261129（804b89c1c、62b2b6c75、006a225ae）
+x86	Tetragon	x86-rotate-20261129-d295			运行间的波动：同一镜像 16:17Z 重跑一段得 1.299x（768.6 / 591.6 ns），这一段的 0.738x 来自两次运行之间的差。热 tracepoint d960 的原生代码和 4ac11a36f634 那一代逐字节相同，164 个调用目标一致（perf）。波动集中在原生一侧：同一份代码三次 641.0、997.8、591.6 ns，eBPF 一侧 736.7–794.8 ns；这一项交给 perf 查。	x86-tetragon-repeat-20261129；x86-d295-tetragon-regression-20261129
 arm64	Tracee	run8			run 8 的原生按错误的 task_struct 偏移读（缺陷）；1.645x 里有少做的工作。	arm64-spark-run9-20261129
 arm64	*	run9			镜像 7a11cb60285a → 43f4b317480f：CO-RE 头文件路线和到 989b76dd6 的共同修复；这一次起 eBPF 一侧的绝对时间也一起上升（OTel 253.6 → 291.3 ns），属于 Spark 主机条件的变化，具体待核对。	arm64-spark-run9-20261129
 arm64	Tracee	run9			CO-RE 头文件路线给出正确的 task_struct 偏移，原生做完整的工作；run 8 的 1.645x 是读错偏移的缺陷数。	arm64-spark-run9-20261129
 arm64	*	run10			镜像 43f4b317480f → f4324f7fb6b4：本地被调函数里的查找按名字绑定（976e15e94），之前走通用 helper；Cilium 0.822 → 0.970x 来自这一项。Tetragon 这一次内核崩溃（截断名字碰撞）。	arm64-spark-run10-20261129；976e15e94
 arm64	*	run11			镜像 f4324f7fb6b4 → 83f826c39859（efda1c107）：Tetragon 两段跑通；OTel、BCC、Tracee raw_exit 的原生上升，安装的原生长度两次相同，原因待查（perf 逐程序对比）。	arm64-spark-run11-20261129；arm64-run10-11-regressions-20261129
 arm64	Tetragon	run11			efda1c107 修好截断名字碰撞造成的内核崩溃，Tetragon 两段跑通；和 run 9 比 1.444 → 1.389x，原生 294.3 → 299.3 ns。	efda1c107；arm64-spark-run11-20261129
+x86	Tetragon	x86-tetragon-repeat-20261129			同一镜像 d29537538491 的重跑（协调者 16:17Z，冻结入口 ORDER=tetragon/observer STATS=1）：1.299x，和 4ac11a36f634 的 1.240x、11-28 的 1.262x 同一带；对 rotate 那一段 0.738x 的上升是运行间的波动。	x86-tetragon-repeat-20261129
