@@ -1,6 +1,7 @@
 """Inspect retained native cache blobs from earlier/later functional captures."""
 from pathlib import Path
 from elftools.elf.elffile import ELFFile
+from elftools.common.exceptions import ELFError
 import datetime
 import io
 import json
@@ -15,7 +16,7 @@ ENTRIES = {'native_tracer_entry', 'generic_tracepoint_event', 'generic_kprobe_ev
 
 
 def archive(label, parts, predicate):
-    cache, selected, origins = {}, {}, []
+    cache, selected, origins, errors = {}, {}, [], []
     cat = subprocess.Popen(['cat', *map(str, parts)], stdout=subprocess.PIPE)
     with (HERE / (label+'-archive.stderr')).open('wb') as error:
         decode = subprocess.Popen(['zstd', '-dc'], stdin=cat.stdout, stdout=subprocess.PIPE, stderr=error)
@@ -32,11 +33,15 @@ def archive(label, parts, predicate):
                 identity = str(path.parent), key
                 raw = stream.extractfile(member).read()
                 if kind == 'proof.o':
-                    elf = ELFFile(io.BytesIO(raw))
-                    symbols = elf.get_section_by_name('.symtab')
-                    entries = [s for s in symbols.iter_symbols() if s.name in ENTRIES
-                        and s['st_info']['type'] == 'STT_FUNC' and s['st_value'] == 0
-                        and s['st_info']['bind'] in ('STB_GLOBAL', 'STB_WEAK')]
+                    try:
+                        elf = ELFFile(io.BytesIO(raw))
+                        symbols = elf.get_section_by_name('.symtab')
+                        entries = [s for s in symbols.iter_symbols() if s.name in ENTRIES
+                            and s['st_info']['type'] == 'STT_FUNC' and s['st_value'] == 0
+                            and s['st_info']['bind'] in ('STB_GLOBAL', 'STB_WEAK')]
+                    except ELFError as error:
+                        errors.append(dict(member=member.name, bytes=len(raw), error=str(error)))
+                        continue
                     if entries:
                         selected[identity] = dict(entry=entries[0].name, proof_member=member.name,
                                                   proof_entry_bytes=entries[0]['st_size'])
@@ -71,7 +76,8 @@ def archive(label, parts, predicate):
             item['plan_member'] = captured['plan'][0]
             item['plan'] = json.loads(captured['plan'][1])
         origins.append(item)
-    return dict(label=label, archive_parts=list(map(str, parts)), selected=origins)
+    return dict(label=label, archive_parts=list(map(str, parts)), selected=origins,
+                proof_capture_parse_errors=errors)
 
 
 def main():

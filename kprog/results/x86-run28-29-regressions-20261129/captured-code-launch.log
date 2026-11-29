@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/captured_code.py", line 107, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/captured_code.py", line 85, in main
+    earlier.append(archive(label, parts, lambda name: '/linkcache/' in name and
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/captured_code.py", line 36, in archive
+    symbols = elf.get_section_by_name('.symtab')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 151, in get_section_by_name
+    self._make_section_name_map()
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 679, in _make_section_name_map
+    for i, sec in enumerate(self.iter_sections()):
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 174, in iter_sections
+    section = self.get_section(i)
+              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 141, in get_section
+    return self._make_section(section_header)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 637, in _make_section
+    name = self._get_section_name(section_header)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/elftools/elf/elffile.py", line 629, in _get_section_name
+    raise ELFParseError("String Table not found")
+elftools.common.exceptions.ELFParseError: String Table not found
