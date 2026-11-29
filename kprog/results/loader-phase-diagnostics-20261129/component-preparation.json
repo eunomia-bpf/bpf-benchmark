@@ -1,0 +1,119 @@
+{
+  "utc": "2026-11-29T05:10:02.287974+00:00",
+  "revision": "ff86ce9a3ff67ed3961ac97ada6785dde512a15f",
+  "scope": "Existing component Make targets with -n; runtime loaders distinguished from verified-loader alias. Image/build execution remains pending coordinator release.",
+  "commands": [
+    {
+      "label": "x86-runtime-loader",
+      "dry_run": [
+        "make",
+        "-C",
+        "/workspaces/repository/runner/build-llvmbpf/native_loader",
+        "native_loader_shared/fast",
+        "-j1",
+        "-n"
+      ],
+      "build_command": [
+        "make",
+        "-C",
+        "/workspaces/repository/runner/build-llvmbpf/native_loader",
+        "native_loader_shared/fast",
+        "-j1"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "arm64-runtime-loader",
+      "dry_run": [
+        "make",
+        "-C",
+        "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader",
+        "native_loader_shared/fast",
+        "-j1",
+        "-n"
+      ],
+      "build_command": [
+        "make",
+        "-C",
+        "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader",
+        "native_loader_shared/fast",
+        "-j1"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "host-native-link",
+      "dry_run": [
+        "make",
+        "-C",
+        "/workspaces/repository/kprog/results/arm64-common-flags-20261126",
+        "native-link-build",
+        "-n"
+      ],
+      "build_command": [
+        "make",
+        "-C",
+        "/workspaces/repository/kprog/results/arm64-common-flags-20261126",
+        "native-link-build"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "arm64-native-link",
+      "dry_run": [
+        "make",
+        "-C",
+        "/workspaces/repository/kprog/results/arm64-common-flags-20261126",
+        "native-link-arm-build",
+        "-n"
+      ],
+      "build_command": [
+        "make",
+        "-C",
+        "/workspaces/repository/kprog/results/arm64-common-flags-20261126",
+        "native-link-arm-build"
+      ],
+      "returncode": 0
+    }
+  ],
+  "products": [
+    {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "resolved_path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "bytes": 2791768,
+      "byte_equal_after": true
+    },
+    {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "resolved_path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2689760,
+      "byte_equal_after": true
+    },
+    {
+      "path": "/workspaces/repository/runner/build-llvmbpf/native_loader/libnative_loader.so",
+      "resolved_path": "/workspaces/repository/runner/build-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1253944,
+      "byte_equal_after": true
+    },
+    {
+      "path": "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "resolved_path": "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1057368,
+      "byte_equal_after": true
+    },
+    {
+      "path": "/workspaces/repository/kprog/libnativeloader/build/libnative_loader.so",
+      "resolved_path": "/workspaces/.agent-state/kprog-ck/verified-loader/libnative_loader.so",
+      "bytes": 4446048,
+      "byte_equal_after": true
+    }
+  ],
+  "arm_build_environment_source": "kprog/results/native-local-data-20261128/rebuild_arm_components.py: explicit existing cross-linker/sysroot flags",
+  "next_image_recipes": [
+    "kprog/results/core-header-route-20261128/refresh_x86.py",
+    "kprog/results/native-local-data-20261128/rebuild_arm_components.py",
+    "kprog/results/native-local-data-20261128/refresh_arm_image.py",
+    "kprog/results/native-local-data-20261128/activate_arm_root.py"
+  ],
+  "capture_scope": "Existing loader timing ENV must reach the real application process. ARM qemu-init inherits init environment but the frozen entry hardcodes its command line; capture wiring belongs to C and the coordinator."
+}

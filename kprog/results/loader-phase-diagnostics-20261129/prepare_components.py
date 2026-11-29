@@ -19,6 +19,17 @@ def main():
         'runner/build-arm64-llvmbpf/native_loader/libnative_loader.so',
         'kprog/libnativeloader/build/libnative_loader.so')]
     original = {p: p.read_bytes() for p in products}
+    release = products[1].parent
+    matching = []
+    for path in (release / '.fingerprint').glob('native-link-*/bin-native-link.json'):
+        suffix = path.parent.name.removeprefix('native-link-')
+        binary = release / 'deps' / ('native_link-'+suffix)
+        if binary.is_file() and binary.read_bytes() == original[products[1]]:
+            matching.append(dict(metadata=str(path), rustflags=json.loads(path.read_text())['rustflags']))
+    if len(matching) != 1:
+        raise ValueError(('Canonical ARM binary metadata matches', matching))
+    arm_environment = dict(CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER='aarch64-linux-gnu-gcc',
+        CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS=' '.join(matching[0]['rustflags']))
     recipes = []
     for arch, build in [('x86', 'runner/build-llvmbpf'), ('arm64', 'runner/build-arm64-llvmbpf')]:
         command = ['make', '-C', str(ROOT / build / Path('native_loader')),
@@ -30,14 +41,16 @@ def main():
     report = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
         revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         scope='Existing component Make targets with -n; runtime loaders distinguished from verified-loader alias. Image/build execution remains pending coordinator release.',
-        commands=[])
+        commands=[], arm_binary_metadata_match=matching[0])
     with open('/workspaces/.agent-state/kprog-lanes/locks/image', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
         for label, command in recipes:
-            with (HERE / f'prepare-{label}.stdout').open('w') as out, (HERE / f'prepare-{label}.stderr').open('w') as err:
-                result = subprocess.run([*command, '-n'], cwd=ROOT, stdout=out, stderr=err)
+            environment = arm_environment if label == 'arm64-native-link' else {}
+            with (HERE / f'prepare-v2-{label}.stdout').open('w') as out, (HERE / f'prepare-v2-{label}.stderr').open('w') as err:
+                result = subprocess.run([*command, '-n'], cwd=ROOT, stdout=out, stderr=err,
+                                        env=dict(os.environ, **environment))
             report['commands'].append(dict(label=label, dry_run=[*command, '-n'],
-                                           build_command=command, returncode=result.returncode))
+                build_command=command, build_environment=environment, returncode=result.returncode))
             result.check_returncode()
     report['products'] = [dict(path=str(p), resolved_path=str(p.resolve()), bytes=len(before),
         byte_equal_after=p.read_bytes() == before) for p, before in original.items()]
@@ -48,7 +61,7 @@ def main():
         'kprog/results/native-local-data-20261128/refresh_arm_image.py',
         'kprog/results/native-local-data-20261128/activate_arm_root.py']
     report['capture_scope'] = 'Existing loader timing ENV must reach the real application process. ARM qemu-init inherits init environment but the frozen entry hardcodes its command line; capture wiring belongs to C and the coordinator.'
-    (HERE / 'component-preparation.json').write_text(json.dumps(report, indent=2)+'\n')
+    (HERE / 'component-preparation-v2.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2))
 
 
