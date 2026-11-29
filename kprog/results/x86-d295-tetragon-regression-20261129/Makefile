@@ -16,3 +16,7 @@ tail-updates:
 
 load-activity:
 	python3 compare_load_activity.py
+
+.PHONY: tail-code
+tail-code:
+	python3 tail_code.py
