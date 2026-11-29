@@ -1,0 +1,151 @@
+{
+  "scope": "current-world original62pointertable stores on same actual31GPRchain output",
+  "parent_commit": "3f7bab150e65dda376355b771067c6ae9f1be895",
+  "sources": {
+    "Arm64CiliumCallerMOVInitializers": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVInitializers.lean",
+      "sha256": "6acd0042413158fe224bd258e21d28943b28e944d5cc342f99ee196854069466"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-initializers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-initializers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6120972633361816,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVInitializers"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVInitializers"
+      ],
+      "exit": 0,
+      "seconds": 2.5143537521362305,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.823817491531372,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-initializers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-initializers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5052545070648193,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1720,
+  "root_queries": {
+    "Arm64CiliumCallerMOVInitializers": [
+      "store_row",
+      "initializer_store",
+      "run_rows",
+      "initialize_group",
+      "execute_framed",
+      "from_chain"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "All original word0..30/tag0..30 assignments derive pointer stores from actual current local Mint64 table-slot permissions. Remaining rights transported through actual stores, not initial allocator access identity.31rows93steps per table,62rows186internalsteps total, with exact pointers/readbacks/otherblock frames/access/frontier. Initialized records retain genuine current-world final-row source steps and frame, never old-world execution. Same current31GPRchain heap/temps/full trace composes to original afterTables.",
+  "axiom_scope": "actual6queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Current table/cell bindings and actual local permissions explicit. No provider existence/purity/precall frame/native agreement or dense/native table alias asserted. Frames relative to actual GPR output heap. Remaining flag/vector/header/ABI/helper/source paths/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
