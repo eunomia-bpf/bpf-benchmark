@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-29T02:44:23.266366+00:00",
+  "revision": "b698920e198e4a2fadf40ef661cf184b83dc768d",
+  "scope": "Component syntax check; existing Make recipe, syntax-only compiler and /dev/null target. Canonical image/base products stay in place.",
+  "commands": [
+    {
+      "name": "dry-run",
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository/bpfopt/shim",
+        "-B",
+        "/dev/null",
+        "SHIM_SO=/dev/null",
+        "CC=gcc -fsyntax-only",
+        "-n"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository/bpfopt/shim",
+        "-B",
+        "/dev/null",
+        "SHIM_SO=/dev/null",
+        "CC=gcc -fsyntax-only"
+      ],
+      "returncode": 0
+    }
+  ],
+  "canonical_shim_present": true,
+  "canonical_shim_byte_equal": true,
+  "canonical_shim_bytes": 470752,
+  "status": 0,
+  "functional_validation": "Tetragon policy capture on the refreshed image remains next after coordinator rotate; syntax evidence establishes compilation only."
+}
