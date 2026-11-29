@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T18:03:15.743544+00:00",
+  "controller": "kprog/results/native-variation-profile-20261129/tetragon-once/controller.json",
+  "original_diagnostic_complete": true,
+  "actual_capture_status": "failed",
+  "corrected_diagnostic_complete": false,
+  "capture_exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-variation-profile-20261129/observe_work.py\", line 95, in <module>\n    text = log.read_text()\n           ^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\nOSError: [Errno 61] No data available\n",
+  "captured_phase_names": [],
+  "make_returncode": 0,
+  "perf_returncode": -2,
+  "observer_console_returncode": 0,
+  "app_status": "ok",
+  "app_error": "",
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_175424_994625",
+  "native_installation_events": 288,
+  "native_failures": 0,
+  "pmu": {
+    "path": "/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-once/host-perf.data",
+    "bytes": 108175276,
+    "sha256": "cd673b9b65b81121783658c9e93e36f312cfd4ee067d07db094bbb507bafc7ec"
+  },
+  "scope": "Original complete workload/PMU data preserved; missing code/map snapshots make the diagnostic incomplete despite console0/old derived success. fc019a1a4 fixes status propagation; only that incomplete diagnostic repeated as2751088 with separate output. No source regression, official speed or artifact discard."
+}
