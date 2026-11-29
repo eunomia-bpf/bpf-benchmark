@@ -69,3 +69,7 @@ symbol-cache-publication:
 	install -d /var/tmp/kprog-tmp/perf
 	$(CXX) $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) symbol_cache_publication_test.cpp /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=fopen -Wl,--wrap=fgets -lelf -lz -lpthread -o /var/tmp/kprog-tmp/perf/symbol-cache-publication-test
 	/var/tmp/kprog-tmp/perf/symbol-cache-publication-test late-d295-hot/capture/kallsyms.txt
+
+.PHONY: aggregate-composition
+aggregate-composition:
+	python3 aggregate_composition.py
