@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-29T18:23:53.614802+00:00",
+  "analysis": {
+    "command": [
+      "make",
+      "-C",
+      "kprog/results/native-variation-profile-20261129",
+      "analyse"
+    ],
+    "returncode": 0,
+    "published_source": "bc99cbb15d877e20108549f8db55f475de655345",
+    "output": "pmu-analysis.json",
+    "sha256": "ba09778a8afd5f86d702f921c2ee276a4ab3d727c589f84cf1f963f8214a959a"
+  },
+  "archive": {
+    "command": [
+      "make",
+      "-C",
+      "kprog/results/native-variation-profile-20261129",
+      "archive"
+    ],
+    "returncode": 0,
+    "published_source": "2f4133f4f57a1eacc19fe1509cbdf90fa2afe6cc",
+    "verification": "evidence/verification.json"
+  },
+  "chain_v1": {
+    "command": [
+      "make",
+      "-C",
+      "kprog/results/native-variation-profile-20261129",
+      "chains"
+    ],
+    "returncode": 0,
+    "published_source": "d26ef5cf20ac21b5991bd13a5030ca8cabddbef9",
+    "scope": "Original report retained; FP-chain label parsing corrected in v2 before final caller assessment."
+  },
+  "late_readonly_attempt": {
+    "returncode": 1,
+    "log": "tetragon-work-fixed/late-progs-console.log",
+    "reason": "Guest had already exited; no new guest was started."
+  },
+  "scope": "Closed diagnostic evidence. Warmup code coverage and inferred measured worker windows are distinct; no native source cause or official timing claim."
+}

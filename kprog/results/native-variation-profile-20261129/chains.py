@@ -51,7 +51,7 @@ def main():
 
     raw = Path(report['controller']['raw']) / 'host-perf.data'
     command = [analysis.PERF, 'report', '-D', '-i', str(raw)]
-    with (HERE / 'chains.stderr').open('x') as error:
+    with (HERE / 'chains-v2.stderr').open('x') as error:
         proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=error, text=True)
         for line in proc.stdout:
             if 'PERF_RECORD_SAMPLE(' in line:
