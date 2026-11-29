@@ -1,0 +1,164 @@
+{
+  "scope": "actual current original STP first-slot exit and second-slot offset inputs",
+  "parent_commit": "3dccc61c721eda4cdc38df9580d9c87b1466331b",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPSecondOffset": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "sha256": "953ec8abc5b1bc425b99005fd5145cc8cf219af01fe336df3e07a3f3e39f0fef"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-second-offset/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-second-offset/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.298426866531372,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPSecondOffset"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPSecondOffset"
+      ],
+      "exit": 0,
+      "seconds": 2.9108693599700928,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.440025568008423,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-second-offset/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-second-offset/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2758288383483887,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1789,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPSecondOffset": [
+      "source",
+      "temp_frame",
+      "values",
+      "execute",
+      "entry_source",
+      "continuation_source",
+      "first_break_source",
+      "second_break_source",
+      "ready",
+      "from_first"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "32fd96db4c71b4922e58f7b8263478b71c8a869e569d6f657e87061c0a90edc8",
+      "failure": "Actual original second context is pm_slots>1 conditional containing Sloop578579, not bare Sloop. Complete entry/continuation rfl rejected. Retain actual conditional and false alternative; ready must derive true from reached slots2,5steps not4; total30 with25 inputs. Only actual reported context/control repaired; defaultlimits/offset AST unchanged.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Actual complete STP store choice/first469-470 loop/actual slots>1 conditional/second578-579 loop/finalpostindex source independently extracted. Five original steps (including actual slots>1 conditional from reached slots2) from first-loop Sskip continuation to actual second S578 body preserve SAMEheap/TempEnv/exactfinalpostindex continuation. Actual distinct __9 flag/source/immediate/index AST retains complete indexed branch;25 input steps derive hasindex0/isrc1/imm16/index0. Polymorphic execute proved directly over this original source; ready/from_first instantiate currentge,30 combined internal steps. No oldworld execution/globaladdress transport or native/sourceRun oracle.",
+  "axiom_scope": "10 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual second __9 encodedprepost0 numericimm16 then original pm_hi8 addition=>effective24; original GPR19 currentword/tag/materialization/secondwriter store24 and spill/word16 frames/nativeSTPbothgranularities/fullregisters/32byteRegion; realFFI/reachedscalar0/native-sourceheapworld/ADRP_GOTlabel8/MOVlabelc/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
