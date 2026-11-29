@@ -317,6 +317,12 @@ private theorem after_flags (s : Reference.AArch64.State) (p : MemoryProfile) :
   change r (.FLAG f) (after s p).machine = r (.FLAG f) s.machine
   exact after_fields s p (.FLAG f) (by intro h;cases h) (by intro h;cases h)
 
+/-- Individual NZCV bits, as observed by the actual borrowed C flag readers. -/
+theorem flag_bits (s : Reference.AArch64.State) (profile : MemoryProfile) (flag : PFlag) :
+    read_flag flag (after s profile).machine = read_flag flag s.machine := by
+  change r (.FLAG flag) (after s profile).machine = r (.FLAG flag) s.machine
+  exact after_fields s profile (.FLAG flag) (by intro h;cases h) (by intro h;cases h)
+
 /-- The write changes memory and SP, leaving all31 GPRs, vectors, NZCV and
 non-memory architectural metadata intact. -/
 theorem observations (s : Reference.AArch64.State) (profile : MemoryProfile) :

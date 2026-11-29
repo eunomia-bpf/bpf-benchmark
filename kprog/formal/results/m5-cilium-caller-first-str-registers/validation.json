@@ -1,0 +1,233 @@
+{
+  "scope": "actual current supplied register-reader paths through the same return-cache and first STR source stores, deriving complete existing CodeRegisters and32-byte stack Region",
+  "parent_commit": "27e35ca56bf535f8f140fc36350b7203aa3e8fab",
+  "sources": {
+    "Arm64CiliumCallerNativeFirstSTR": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean",
+      "snapshot": "cilium-caller-native-first-str-flag-bits-stage1-source.lean",
+      "sha256": "986eeaf94c47fb8c84ae96ac678a3712b4434ca48a8aaffd9272d6a88a7403ba",
+      "lines": 374
+    },
+    "Arm64CiliumCallerStoreFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreFrames.lean",
+      "snapshot": "cilium-caller-store-frames-stage3-source.lean",
+      "sha256": "c77d7e077b8098b8cb1bd8fcff187b8f8977bc149dea4cd4bc71bddd6c9ae48a",
+      "lines": 97
+    },
+    "Arm64CiliumCallerStoreReaders": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreReaders.lean",
+      "snapshot": "cilium-caller-store-readers-stage3-source.lean",
+      "sha256": "9ad0bd4805a5fdd12700b7128f27ede105929c30d5a052b66b5e5a4847a987a9",
+      "lines": 112
+    },
+    "Arm64CiliumCallerFirstSTRRegisters": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerFirstSTRRegisters.lean",
+      "snapshot": "cilium-caller-first-str-registers-stage1-source.lean",
+      "sha256": "6d25af837e53705231eecda71f87ca4b21d5c981a2b1df7edf7b460b2124621d",
+      "lines": 115
+    }
+  },
+  "receipts": {
+    "native-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9368782043457031,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "native-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes"
+      ],
+      "exit": 0,
+      "seconds": 7.040400981903076,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "frame-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-store-frames/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.243147850036621,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "frame-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerStoreFrames"
+      ],
+      "exit": 0,
+      "seconds": 4.819159030914307,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "reader-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-store-readers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.870419979095459,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "reader-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerStoreReaders"
+      ],
+      "exit": 0,
+      "seconds": 2.372694253921509,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "register-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-first-str-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6697261333465576,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source-names-export": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-store-frames/SourceNames.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6390066146850586,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "register-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.356828451156616,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.040832757949829,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-first-str-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5888679027557373,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1681,
+  "root_queries": {
+    "Arm64CiliumCallerNativeFirstSTR": [
+      "flag_bits"
+    ],
+    "Arm64CiliumCallerStoreFrames": [
+      "bound_frame",
+      "checked_bound",
+      "header",
+      "table_slots",
+      "source_names"
+    ],
+    "Arm64CiliumCallerStoreReaders": [
+      "gpr",
+      "vectors",
+      "borrowed",
+      "sp",
+      "flags"
+    ],
+    "Arm64CiliumCallerFirstSTRRegisters": [
+      "represents",
+      "paired"
+    ]
+  },
+  "observations": "actual allocator-separated header/tables/all31 raw and tag cells/vector cells/SP/LR/NZCV; unchanged current frontier and access; current successful pointer paths locate actual allocated readers, preserving failed/undef/pointer data loads; header pointerfields all12 preserved; pointees3and7 are written return-cache value/validity and excluded from borrowed frame; complete31GPR/SP/32vectors/NZCV CodeRegisters from sourceCURRENT observations against nativeBEFORE plus actualsourceSPpreindexdelta; actualnativeafter andsame32-byteRegion with explicit base=nativeR30/profile/fetch/alignment/error",
+  "boundary": "CURRENT supplied header/table/vector pointer and GPR/vector/flag/SP resources required; arbitrary provider heap never framed from old entry; no final-register or final-reader oracle/provider purity/identity labels; full initial heap/alias/helperGOT/controlhistory/wholeP/O1O2O4/recount still open",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,1 @@
+CURRENT supplied header/table/vector pointer reads identify the actual allocated31 GPR/tag pairs,32 vector halves and scalar cells. The SAME five stores preserve all31 GPR,32 vector,SP and NZCV reader results including failures/undef/pointers; borrowed return-cache pointees3and7 are correctly excluded. Acceptance: ../m5-cilium-caller-first-str-registers/validation.json.
