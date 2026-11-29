@@ -1,0 +1,11 @@
+{
+  "source_revision": "e1bf29df692b8e157cd0505fb3c5446d5df0c966",
+  "command": ["prlimit", "--as=51539607552", "--", "taskset", "-c", "16,18", "make", "-C", "kprog/results/x86-d295-tetragon-regression-20261129", "aggregate-composition"],
+  "returncode": 0,
+  "stdout": "aggregate-composition.stdout",
+  "stderr": "aggregate-composition.stderr",
+  "stderr_bytes": 0,
+  "report": "aggregate-composition.json",
+  "validation": "Exact rational within + mix + appearance/disappearance identity passed for all three pairs. All287 original rows from each run retained, including rows outside the existing parser threshold.",
+  "scope": "Existing-record analysis only; no guest, image, production code or benchmark change."
+}

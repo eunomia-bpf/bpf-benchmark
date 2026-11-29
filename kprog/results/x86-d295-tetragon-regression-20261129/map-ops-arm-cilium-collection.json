@@ -1,0 +1,25 @@
+{
+  "order": "todo section0 2026-11-28T15:52Z item5; coordinator2026-11-29T17:17Z",
+  "parent_make_pid": 2805220,
+  "check_pid": 2806047,
+  "image": "sha256:b70e74ac8b35ef02b49dffa05fc27b94b61fcc116a6d381a469c31d867caac76",
+  "case": {
+    "ended_utc": "2026-11-29T20:29:56Z",
+    "app": "cilium/agent",
+    "returncode": 0,
+    "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_904285",
+    "app_status": "error",
+    "full_app_error_source": "corpus/results/arm64_qemu_corpus_19700101_000014_904285/details/apps/cilium__agent.json",
+    "error_kind": "Cilium API PUT /v1/endpoint/0 returned HTTP500: timeout while waiting for initial endpoint generation to complete: context deadline exceeded",
+    "native": {
+      "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_904285/details/shim-logs/cilium__agent.post_rejit.log",
+      "installed": 34,
+      "failed": 0
+    }
+  },
+  "post_rejit_result": null,
+  "raw_files": 6,
+  "raw_bytes": 301583,
+  "console": "kprog/results/native-local-data-20261128/arm-map-ops-check-20261129/logs/20261129T201859Z-check-cilium_agent.log",
+  "scope": "Actual failed third case of SAME frozen TCG check; native installation success is separate from app startup/workload completion. Full error and output tail retained in original app JSON. No retry, timeout/settings change, six-app pass or hardware/performance conclusion."
+}

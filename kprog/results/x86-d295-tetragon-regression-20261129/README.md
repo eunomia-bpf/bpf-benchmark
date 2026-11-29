@@ -176,3 +176,15 @@ The next common-path defect is partial symbol-cache publication. `kallsyms_table
 The fix constructs the same symbol table privately and publishes it through C++ thread-safe function-local static initialization. Parsing, retained names and binding policy are unchanged; all concurrent loads share the complete immutable table. It introduces no global load-serialization policy, production timeout, parser, compile flag or kernel/benchmark change. The regression's200ms wait arranges test contention only. Current x86/ARM images remain2f22/b70; this source defect is separate from proving its incidence in earlier timed runs or claiming a measured gain.
 
 With source fix0b73fa47f, the same concurrency regression returns Make0: the second lookup waits for initialization and both calls return the captured`ffffffff9d4c92f0`. The existing map-operation regression also returns Make0, retaining all ten captured operation addresses and six production-schema bindings. Both stderr files are empty;`symbol-cache-after.json` and the original stdout/stderr retain the results. The precise source exception is closed. Packaging and guest confirmation follow the current image/check sequence rather than replacing an image during a running check.
+
+The aggregate-composition reader (e1bf29df6, actual Make0) retains all287native rows from each of the three timed runs, using the existing May29 per-program100-call convention. Exact rational arithmetic separates changes in matched-group means from changes in invocation weights; appearance/disappearance is separate, with absent means left null. Each decomposition reproduces the complete aggregate change exactly.
+
+| Timed native comparison | Aggregate change, ns/call | Within-group change | Invocation-mix change | Appearance/disappearance |
+|---|---:|---:|---:|---:|
+| 4ac rotate → d295 rotate | +356.850563 | +357.056826 | −0.206264 | 0 |
+| d295 rotate → same-image repeat | −406.222213 | −407.057299 | +0.835086 | 0 |
+| 4ac rotate → d295 repeat | −49.371650 | −49.672723 | +0.301073 | 0 |
+
+Invocation mix therefore does not explain the large movement. The hot d960 tracepoint group has one nonzero program in each run, at778.079/1429.574/679.255ns per call, so its movement is also not a mixture of multiple instances within that group. Kprobe groups contain multiple instances; their per-program rows remain visible without guessing attachment matches. Map state, placement and machine-level timing causality remain open; these calculations neither identify the cause nor justify a production change.
+
+Cilium, the third case of the same ARM check, ended20:29:56Z with frozen Make rc0 and app`error`: endpoint creation returned HTTP500 because initial generation reached its context deadline. The native log records34installations and0loader failures, but the post-rejit workload result is null. The six raw case files (301583B), complete error/output tail and closed console are retained with`map-ops-arm-cilium-collection.json`. This preserves the known TCG startup limitation as measured. Tetragon/Tracee/Katran continue in the same batch without a retry or settings change.
