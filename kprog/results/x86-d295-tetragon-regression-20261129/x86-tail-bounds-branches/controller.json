@@ -1,0 +1,41 @@
+{
+  "pid": 2726828,
+  "started_utc": "2026-11-29T16:58:37.094914+00:00",
+  "status": "failed",
+  "phases": [
+    {
+      "name": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py",
+        "image-x86-tail-bounds-branches-20261129"
+      ],
+      "controller": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-tail-bounds-branches-20261129-controller.json",
+      "started_utc": "2026-11-29T16:58:37.096507+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-tail-bounds-branches/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T17:22:36.201451+00:00"
+    },
+    {
+      "name": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py",
+        "x86-check-tail-bounds-branches-20261129",
+        "--verbose",
+        "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-tail-bounds-branches/image-review.json"
+      ],
+      "controller": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129-controller.json",
+      "started_utc": "2026-11-29T17:22:36.201965+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-tail-bounds-branches/check.log",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T17:45:27.505741+00:00"
+    }
+  ],
+  "source_revision": "d336b2e0da7c9021d7c84a689cbf9905bec22c19",
+  "authorization": "Coordinator16:17Z x86 bounds/branch refresh after explicit16:44Z same-image repeat end.",
+  "scope": "Existing canonical x86 refresh then frozen sixapp check, after imageEX is available. Resource ordering only; the ARM app result is reported separately. Image child CPU16/18/48GiB/jobs2; check CPU16-19/8vCPU/64G/1x10s defaults. No new kernel/P/compiler flag or benchmark setting.",
+  "phase": "check",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86_refresh.py\", line 49, in main\n    run('check',['python3',str(RECIPES/'check_x86.py'),check_name,'--verbose',str(review_path)],\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86_refresh.py\", line 37, in run\n    row.update(returncode=result.returncode,ended_utc=now());save();result.check_returncode()\n                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py', 'x86-check-tail-bounds-branches-20261129', '--verbose', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-tail-bounds-branches/image-review.json']' returned non-zero exit status 1.\n",
+  "ended_utc": "2026-11-29T17:45:27.510848+00:00"
+}
