@@ -1,0 +1,151 @@
+{
+  "scope": "current linked actual64 vector outcome/store chain and same LR-prefix composition",
+  "parent_commit": "1a3250c1969d33ca80cf2dd7789fce3002920f78",
+  "sources": {
+    "Arm64CiliumCallerMOVVectorSequence": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorSequence.lean",
+      "sha256": "a7037afe9554f5f75de4859318bc886af28dd1a3a6f35dd99a850618361fc80e"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-sequence/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8592946529388428,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorSequence"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorSequence"
+      ],
+      "exit": 0,
+      "seconds": 2.1020376682281494,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6955745220184326,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-vector-sequence/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-vector-sequence/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4760241508483887,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1724,
+  "root_queries": {
+    "Arm64CiliumCallerMOVVectorSequence": [
+      "input_visit",
+      "visit_run",
+      "chain_run",
+      "chain_initialized",
+      "whole",
+      "from_lr"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Finite Visit holds actual input6 externalCall trace/value/suppliedheap and genuine Store equations; source execution is derived from currentcallee/layout and mature stored bodies, never an input oracle. Chain induction retains exact original64source indices/temporary updates/heaps/fulltrace, without provider preservation or Initialized premise. Initialization follows actual supplied observations only; nil observation isTrue. SAME actual flag/LR output feeds whole64chain to original vector successor.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "No provider forallavailability/purity/precall frame/wholeheap initial access identity/native agreement. Source vectorStart is callback0 directly; no _i initialization/nativeLR0. Header/ABI/helper/sourcepaths/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
