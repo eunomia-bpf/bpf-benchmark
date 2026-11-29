@@ -7,16 +7,20 @@ import os
 import resource
 import struct
 import subprocess
+import sys
 import tarfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
+if len(sys.argv)!=2:
+    raise SystemExit('usage: historical_policy.py OUTPUT_PREFIX')
+PREFIX=sys.argv[1]
 
 
 def inspect(label,image,parts,predicate):
     cat=subprocess.Popen(['cat',*map(str,parts)],stdout=subprocess.PIPE)
     snapshots=[];members=[]
-    with (HERE/('historical-policy-'+label+'.stderr')).open('wb') as error:
+    with (HERE/(PREFIX+'-'+label+'.stderr')).open('wb') as error:
         decode=subprocess.Popen(['zstd','-dc'],stdin=cat.stdout,stdout=subprocess.PIPE,stderr=error);cat.stdout.close()
         with tarfile.open(fileobj=decode.stdout,mode='r|') as archive:
             for member in archive:
@@ -49,7 +53,7 @@ def main():
     run=next(Path(n).parts[2] for n in (later_folder/'archive-files.txt').read_text().splitlines() if n.endswith('/details/apps/tetragon__observer.json'))
     later=inspect('4ac','4ac11a36f634',sorted(later_folder.glob('check.tar.zst.part-*')),lambda n:'/'+run+'/' in n and n.endswith('/maps/snapshot.json'))
     report=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),captures=[earlier,later],limits=['Historical functional observations are separate executions from the measured rotates.','Policy field offset100/size4 follows canonical event_config layout, retained in the control review.','These readers report exactly what map observers retained; hash contents, seeds, bucket chains and query keys require their own capture.','Static policy-id branch implications are separate from directly measured helper-call counts or lookup latency.'])
-    (HERE/'historical-policy-review.json').write_text(json.dumps(report,indent=2)+'\n')
+    (HERE/(PREFIX+'-review.json')).write_text(json.dumps(report,indent=2)+'\n')
     for capture in report['captures']:
         values=collections.Counter()
         for snapshot in capture['snapshots']:
