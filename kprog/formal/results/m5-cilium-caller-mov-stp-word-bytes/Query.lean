@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.load
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.load
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.bytes
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.bytes
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.outside
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.outside
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.access
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWordBytes.access
