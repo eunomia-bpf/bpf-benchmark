@@ -1,0 +1,786 @@
+{
+  "pid": 2628804,
+  "started_utc": "2026-11-29T15:50:19.523324+00:00",
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "ORDER=tetragon/observer",
+    "CPUS=16-19",
+    "LOGS=/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295/logs",
+    "VNG_FLAGS=--console 65062 --verbose"
+  ],
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "revision": "006a225aee98c046fb96b5d88cdbdc6206c15a64",
+  "scope": "Frozen make check defaults, Tetragon subset, CPUs16-19/imageSH. Late read-only capture after hot tracepoint installation; diagnostic counters only, no image rebuild or timing run.",
+  "status": "complete",
+  "make_pid": 2628814,
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_155140_665650",
+  "trigger": "[190.358296 pid=1974 tid=1986] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1078 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_1974_49fb354602f687da.bpf",
+  "capture_command": [
+    "vng",
+    "--console-client",
+    "65062",
+    "--remote-cmd",
+    "python3 /workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/capture_d295.py --guest"
+  ],
+  "capture_pid": 2631143,
+  "make_returncode": 0,
+  "capture_returncode": 0,
+  "check_log": "2026-11-29T15:56:20Z check tetragon/observer rc=0 run=/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_155140_665650\n",
+  "guest": {
+    "started_utc": "2026-11-29T15:53:29.847195+00:00",
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+          "",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295/capture/progs"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "python3",
+          "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295/capture/maps",
+          "all-maps"
+        ],
+        "returncode": 0
+      }
+    ],
+    "caches": [
+      {
+        "container": "713a1e996e16",
+        "pid": 1801,
+        "files": [
+          {
+            "name": "06553742b98d13d9.abi.tsv",
+            "bytes": 840
+          },
+          {
+            "name": "06553742b98d13d9.blob.bin",
+            "bytes": 1197
+          },
+          {
+            "name": "06553742b98d13d9.map-patches.tsv",
+            "bytes": 150
+          },
+          {
+            "name": "06553742b98d13d9.proof.o",
+            "bytes": 1369000
+          },
+          {
+            "name": "06553742b98d13d9.relocs.bin",
+            "bytes": 96
+          },
+          {
+            "name": "06553742b98d13d9.tmp.1974.1987.link-plan.json",
+            "bytes": 33910
+          },
+          {
+            "name": "11e6d25e8e159895.abi.tsv",
+            "bytes": 17901
+          },
+          {
+            "name": "11e6d25e8e159895.blob.bin",
+            "bytes": 22363
+          },
+          {
+            "name": "11e6d25e8e159895.map-patches.tsv",
+            "bytes": 526
+          },
+          {
+            "name": "11e6d25e8e159895.proof.o",
+            "bytes": 2059448
+          },
+          {
+            "name": "11e6d25e8e159895.relocs.bin",
+            "bytes": 2768
+          },
+          {
+            "name": "11e6d25e8e159895.tmp.1974.1987.link-plan.json",
+            "bytes": 36539
+          },
+          {
+            "name": "14a6a9ff4f108c7a.abi.tsv",
+            "bytes": 2402
+          },
+          {
+            "name": "14a6a9ff4f108c7a.blob.bin",
+            "bytes": 3550
+          },
+          {
+            "name": "14a6a9ff4f108c7a.map-patches.tsv",
+            "bytes": 634
+          },
+          {
+            "name": "14a6a9ff4f108c7a.proof.o",
+            "bytes": 1298328
+          },
+          {
+            "name": "14a6a9ff4f108c7a.relocs.bin",
+            "bytes": 464
+          },
+          {
+            "name": "14a6a9ff4f108c7a.tmp.1974.1987.link-plan.json",
+            "bytes": 37008
+          },
+          {
+            "name": "151d300b11add198.abi.tsv",
+            "bytes": 6981
+          },
+          {
+            "name": "151d300b11add198.blob.bin",
+            "bytes": 9577
+          },
+          {
+            "name": "151d300b11add198.map-patches.tsv",
+            "bytes": 824
+          },
+          {
+            "name": "151d300b11add198.proof.o",
+            "bytes": 1720768
+          },
+          {
+            "name": "151d300b11add198.relocs.bin",
+            "bytes": 1056
+          },
+          {
+            "name": "151d300b11add198.tmp.1974.1986.link-plan.json",
+            "bytes": 41155
+          },
+          {
+            "name": "1bb055e3425e33fa.abi.tsv",
+            "bytes": 137
+          },
+          {
+            "name": "1bb055e3425e33fa.blob.bin",
+            "bytes": 178
+          },
+          {
+            "name": "1bb055e3425e33fa.map-patches.tsv",
+            "bytes": 40
+          },
+          {
+            "name": "1bb055e3425e33fa.proof.o",
+            "bytes": 40160
+          },
+          {
+            "name": "1bb055e3425e33fa.relocs.bin",
+            "bytes": 16
+          },
+          {
+            "name": "1bb055e3425e33fa.tmp.1974.1987.link-plan.json",
+            "bytes": 22321
+          },
+          {
+            "name": "1d565f4ff9b330db.abi.tsv",
+            "bytes": 14277
+          },
+          {
+            "name": "1d565f4ff9b330db.blob.bin",
+            "bytes": 19207
+          },
+          {
+            "name": "1d565f4ff9b330db.map-patches.tsv",
+            "bytes": 361
+          },
+          {
+            "name": "1d565f4ff9b330db.proof.o",
+            "bytes": 1824704
+          },
+          {
+            "name": "1d565f4ff9b330db.relocs.bin",
+            "bytes": 2528
+          },
+          {
+            "name": "1d565f4ff9b330db.tmp.1974.1987.link-plan.json",
+            "bytes": 35621
+          },
+          {
+            "name": "28d6b3716342f897.abi.tsv",
+            "bytes": 679
+          },
+          {
+            "name": "28d6b3716342f897.blob.bin",
+            "bytes": 812
+          },
+          {
+            "name": "28d6b3716342f897.map-patches.tsv",
+            "bytes": 95
+          },
+          {
+            "name": "28d6b3716342f897.proof.o",
+            "bytes": 918768
+          },
+          {
+            "name": "28d6b3716342f897.relocs.bin",
+            "bytes": 48
+          },
+          {
+            "name": "28d6b3716342f897.tmp.1974.1987.link-plan.json",
+            "bytes": 19357
+          },
+          {
+            "name": "2fd158005aa2b3ee.abi.tsv",
+            "bytes": 425
+          },
+          {
+            "name": "2fd158005aa2b3ee.blob.bin",
+            "bytes": 872
+          },
+          {
+            "name": "2fd158005aa2b3ee.map-patches.tsv",
+            "bytes": 190
+          },
+          {
+            "name": "2fd158005aa2b3ee.proof.o",
+            "bytes": 918928
+          },
+          {
+            "name": "2fd158005aa2b3ee.relocs.bin",
+            "bytes": 128
+          },
+          {
+            "name": "2fd158005aa2b3ee.tmp.1974.1985.link-plan.json",
+            "bytes": 25494
+          },
+          {
+            "name": "42d62e8ef3fe633e.abi.tsv",
+            "bytes": 2613
+          },
+          {
+            "name": "42d62e8ef3fe633e.blob.bin",
+            "bytes": 4344
+          },
+          {
+            "name": "42d62e8ef3fe633e.map-patches.tsv",
+            "bytes": 952
+          },
+          {
+            "name": "42d62e8ef3fe633e.proof.o",
+            "bytes": 1459456
+          },
+          {
+            "name": "42d62e8ef3fe633e.relocs.bin",
+            "bytes": 704
+          },
+          {
+            "name": "42d62e8ef3fe633e.tmp.1974.1987.link-plan.json",
+            "bytes": 39050
+          },
+          {
+            "name": "453c8f35be01c958.abi.tsv",
+            "bytes": 8084
+          },
+          {
+            "name": "453c8f35be01c958.blob.bin",
+            "bytes": 10492
+          },
+          {
+            "name": "453c8f35be01c958.map-patches.tsv",
+            "bytes": 677
+          },
+          {
+            "name": "453c8f35be01c958.proof.o",
+            "bytes": 1704912
+          },
+          {
+            "name": "453c8f35be01c958.relocs.bin",
+            "bytes": 304
+          },
+          {
+            "name": "453c8f35be01c958.tmp.1974.1987.link-plan.json",
+            "bytes": 37070
+          },
+          {
+            "name": "47f616820632113b.abi.tsv",
+            "bytes": 624
+          },
+          {
+            "name": "47f616820632113b.blob.bin",
+            "bytes": 758
+          },
+          {
+            "name": "47f616820632113b.map-patches.tsv",
+            "bytes": 167
+          },
+          {
+            "name": "47f616820632113b.proof.o",
+            "bytes": 1353200
+          },
+          {
+            "name": "47f616820632113b.relocs.bin",
+            "bytes": 96
+          },
+          {
+            "name": "47f616820632113b.tmp.1974.1985.link-plan.json",
+            "bytes": 33617
+          },
+          {
+            "name": "4a1a49d690ec7d8d.abi.tsv",
+            "bytes": 501
+          },
+          {
+            "name": "4a1a49d690ec7d8d.blob.bin",
+            "bytes": 896
+          },
+          {
+            "name": "4a1a49d690ec7d8d.map-patches.tsv",
+            "bytes": 190
+          },
+          {
+            "name": "4a1a49d690ec7d8d.proof.o",
+            "bytes": 920600
+          },
+          {
+            "name": "4a1a49d690ec7d8d.relocs.bin",
+            "bytes": 128
+          },
+          {
+            "name": "4a1a49d690ec7d8d.tmp.1974.1985.link-plan.json",
+            "bytes": 25494
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.abi.tsv",
+            "bytes": 8084
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.blob.bin",
+            "bytes": 10492
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.map-patches.tsv",
+            "bytes": 677
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.proof.o",
+            "bytes": 1704912
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.relocs.bin",
+            "bytes": 304
+          },
+          {
+            "name": "4cc6f1155f9f6cd1.tmp.1974.1985.link-plan.json",
+            "bytes": 36831
+          },
+          {
+            "name": "50b202df44565d5e.abi.tsv",
+            "bytes": 748
+          },
+          {
+            "name": "50b202df44565d5e.blob.bin",
+            "bytes": 1157
+          },
+          {
+            "name": "50b202df44565d5e.map-patches.tsv",
+            "bytes": 212
+          },
+          {
+            "name": "50b202df44565d5e.proof.o",
+            "bytes": 1074344
+          },
+          {
+            "name": "50b202df44565d5e.relocs.bin",
+            "bytes": 80
+          },
+          {
+            "name": "50b202df44565d5e.tmp.1974.1987.link-plan.json",
+            "bytes": 26394
+          },
+          {
+            "name": "55e951ba93f78123.abi.tsv",
+            "bytes": 260
+          },
+          {
+            "name": "55e951ba93f78123.blob.bin",
+            "bytes": 629
+          },
+          {
+            "name": "55e951ba93f78123.map-patches.tsv",
+            "bytes": 120
+          },
+          {
+            "name": "55e951ba93f78123.proof.o",
+            "bytes": 1213576
+          },
+          {
+            "name": "55e951ba93f78123.relocs.bin",
+            "bytes": 32
+          },
+          {
+            "name": "55e951ba93f78123.tmp.1974.1985.link-plan.json",
+            "bytes": 33323
+          },
+          {
+            "name": "6d99bb5ebda15f87.abi.tsv",
+            "bytes": 260
+          },
+          {
+            "name": "6d99bb5ebda15f87.blob.bin",
+            "bytes": 629
+          },
+          {
+            "name": "6d99bb5ebda15f87.map-patches.tsv",
+            "bytes": 120
+          },
+          {
+            "name": "6d99bb5ebda15f87.proof.o",
+            "bytes": 1213576
+          },
+          {
+            "name": "6d99bb5ebda15f87.relocs.bin",
+            "bytes": 32
+          },
+          {
+            "name": "6d99bb5ebda15f87.tmp.1974.1987.link-plan.json",
+            "bytes": 33562
+          },
+          {
+            "name": "72d7d0cb199b354b.abi.tsv",
+            "bytes": 2594
+          },
+          {
+            "name": "72d7d0cb199b354b.blob.bin",
+            "bytes": 4140
+          },
+          {
+            "name": "72d7d0cb199b354b.map-patches.tsv",
+            "bytes": 862
+          },
+          {
+            "name": "72d7d0cb199b354b.proof.o",
+            "bytes": 1453952
+          },
+          {
+            "name": "72d7d0cb199b354b.relocs.bin",
+            "bytes": 624
+          },
+          {
+            "name": "72d7d0cb199b354b.tmp.1974.1986.link-plan.json",
+            "bytes": 38164
+          },
+          {
+            "name": "88454b16feca8986.abi.tsv",
+            "bytes": 840
+          },
+          {
+            "name": "88454b16feca8986.blob.bin",
+            "bytes": 1197
+          },
+          {
+            "name": "88454b16feca8986.map-patches.tsv",
+            "bytes": 150
+          },
+          {
+            "name": "88454b16feca8986.proof.o",
+            "bytes": 1368960
+          },
+          {
+            "name": "88454b16feca8986.relocs.bin",
+            "bytes": 96
+          },
+          {
+            "name": "88454b16feca8986.tmp.1974.1986.link-plan.json",
+            "bytes": 33639
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.abi.tsv",
+            "bytes": 624
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.blob.bin",
+            "bytes": 758
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.map-patches.tsv",
+            "bytes": 167
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.proof.o",
+            "bytes": 1353200
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.relocs.bin",
+            "bytes": 96
+          },
+          {
+            "name": "8d8b768ab7dc4f1e.tmp.1974.1987.link-plan.json",
+            "bytes": 33856
+          },
+          {
+            "name": "922d5c7bc2ce44a0.abi.tsv",
+            "bytes": 6981
+          },
+          {
+            "name": "922d5c7bc2ce44a0.blob.bin",
+            "bytes": 9574
+          },
+          {
+            "name": "922d5c7bc2ce44a0.map-patches.tsv",
+            "bytes": 832
+          },
+          {
+            "name": "922d5c7bc2ce44a0.proof.o",
+            "bytes": 1720736
+          },
+          {
+            "name": "922d5c7bc2ce44a0.relocs.bin",
+            "bytes": 1056
+          },
+          {
+            "name": "922d5c7bc2ce44a0.tmp.1974.1985.link-plan.json",
+            "bytes": 41417
+          },
+          {
+            "name": "9506432c6e31cc8f.abi.tsv",
+            "bytes": 6981
+          },
+          {
+            "name": "9506432c6e31cc8f.blob.bin",
+            "bytes": 9574
+          },
+          {
+            "name": "9506432c6e31cc8f.map-patches.tsv",
+            "bytes": 832
+          },
+          {
+            "name": "9506432c6e31cc8f.proof.o",
+            "bytes": 1720736
+          },
+          {
+            "name": "9506432c6e31cc8f.relocs.bin",
+            "bytes": 1056
+          },
+          {
+            "name": "9506432c6e31cc8f.tmp.1974.1987.link-plan.json",
+            "bytes": 41656
+          },
+          {
+            "name": "9cedef8e30c64484.abi.tsv",
+            "bytes": 6730
+          },
+          {
+            "name": "9cedef8e30c64484.blob.bin",
+            "bytes": 10402
+          },
+          {
+            "name": "9cedef8e30c64484.map-patches.tsv",
+            "bytes": 737
+          },
+          {
+            "name": "9cedef8e30c64484.proof.o",
+            "bytes": 1443560
+          },
+          {
+            "name": "9cedef8e30c64484.relocs.bin",
+            "bytes": 1168
+          },
+          {
+            "name": "9cedef8e30c64484.tmp.1974.1987.link-plan.json",
+            "bytes": 31263
+          },
+          {
+            "name": "a99441b338c07e0f.abi.tsv",
+            "bytes": 2496
+          },
+          {
+            "name": "a99441b338c07e0f.blob.bin",
+            "bytes": 4828
+          },
+          {
+            "name": "a99441b338c07e0f.map-patches.tsv",
+            "bytes": 458
+          },
+          {
+            "name": "a99441b338c07e0f.proof.o",
+            "bytes": 1244416
+          },
+          {
+            "name": "a99441b338c07e0f.relocs.bin",
+            "bytes": 736
+          },
+          {
+            "name": "a99441b338c07e0f.tmp.1974.1987.link-plan.json",
+            "bytes": 29516
+          },
+          {
+            "name": "af18cc7ebbe35385.abi.tsv",
+            "bytes": 1188
+          },
+          {
+            "name": "af18cc7ebbe35385.blob.bin",
+            "bytes": 1373
+          },
+          {
+            "name": "af18cc7ebbe35385.map-patches.tsv",
+            "bytes": 137
+          },
+          {
+            "name": "af18cc7ebbe35385.proof.o",
+            "bytes": 1370520
+          },
+          {
+            "name": "af18cc7ebbe35385.relocs.bin",
+            "bytes": 112
+          },
+          {
+            "name": "af18cc7ebbe35385.tmp.1974.1985.link-plan.json",
+            "bytes": 33968
+          },
+          {
+            "name": "d3e908242cad5ab4.abi.tsv",
+            "bytes": 16544
+          },
+          {
+            "name": "d3e908242cad5ab4.blob.bin",
+            "bytes": 20084
+          },
+          {
+            "name": "d3e908242cad5ab4.map-patches.tsv",
+            "bytes": 429
+          },
+          {
+            "name": "d3e908242cad5ab4.proof.o",
+            "bytes": 1979240
+          },
+          {
+            "name": "d3e908242cad5ab4.relocs.bin",
+            "bytes": 2640
+          },
+          {
+            "name": "d3e908242cad5ab4.tmp.1974.1986.link-plan.json",
+            "bytes": 35828
+          },
+          {
+            "name": "dd0148e30f9dec21.abi.tsv",
+            "bytes": 5295
+          },
+          {
+            "name": "dd0148e30f9dec21.blob.bin",
+            "bytes": 13597
+          },
+          {
+            "name": "dd0148e30f9dec21.map-patches.tsv",
+            "bytes": 2009
+          },
+          {
+            "name": "dd0148e30f9dec21.proof.o",
+            "bytes": 1705696
+          },
+          {
+            "name": "dd0148e30f9dec21.relocs.bin",
+            "bytes": 2624
+          },
+          {
+            "name": "dd0148e30f9dec21.tmp.1974.1986.link-plan.json",
+            "bytes": 51525
+          },
+          {
+            "name": "efdb822b82db63a2.abi.tsv",
+            "bytes": 7945
+          },
+          {
+            "name": "efdb822b82db63a2.blob.bin",
+            "bytes": 10400
+          },
+          {
+            "name": "efdb822b82db63a2.map-patches.tsv",
+            "bytes": 685
+          },
+          {
+            "name": "efdb822b82db63a2.proof.o",
+            "bytes": 1561544
+          },
+          {
+            "name": "efdb822b82db63a2.relocs.bin",
+            "bytes": 304
+          },
+          {
+            "name": "efdb822b82db63a2.tmp.1974.1987.link-plan.json",
+            "bytes": 36840
+          },
+          {
+            "name": "f0251ff4539c2ed4.abi.tsv",
+            "bytes": 1936
+          },
+          {
+            "name": "f0251ff4539c2ed4.blob.bin",
+            "bytes": 3301
+          },
+          {
+            "name": "f0251ff4539c2ed4.map-patches.tsv",
+            "bytes": 449
+          },
+          {
+            "name": "f0251ff4539c2ed4.proof.o",
+            "bytes": 1038712
+          },
+          {
+            "name": "f0251ff4539c2ed4.relocs.bin",
+            "bytes": 336
+          },
+          {
+            "name": "f0251ff4539c2ed4.tmp.1974.1985.link-plan.json",
+            "bytes": 27903
+          },
+          {
+            "name": "f7963e7a8244802c.abi.tsv",
+            "bytes": 1188
+          },
+          {
+            "name": "f7963e7a8244802c.blob.bin",
+            "bytes": 1373
+          },
+          {
+            "name": "f7963e7a8244802c.map-patches.tsv",
+            "bytes": 137
+          },
+          {
+            "name": "f7963e7a8244802c.proof.o",
+            "bytes": 1370520
+          },
+          {
+            "name": "f7963e7a8244802c.relocs.bin",
+            "bytes": 112
+          },
+          {
+            "name": "f7963e7a8244802c.tmp.1974.1987.link-plan.json",
+            "bytes": 34207
+          },
+          {
+            "name": "f9bbce7606bdcbf2.abi.tsv",
+            "bytes": 840
+          },
+          {
+            "name": "f9bbce7606bdcbf2.blob.bin",
+            "bytes": 1197
+          },
+          {
+            "name": "f9bbce7606bdcbf2.map-patches.tsv",
+            "bytes": 150
+          },
+          {
+            "name": "f9bbce7606bdcbf2.proof.o",
+            "bytes": 1369000
+          },
+          {
+            "name": "f9bbce7606bdcbf2.relocs.bin",
+            "bytes": 96
+          },
+          {
+            "name": "f9bbce7606bdcbf2.tmp.1974.1985.link-plan.json",
+            "bytes": 33671
+          }
+        ]
+      }
+    ],
+    "status": "complete",
+    "ended_utc": "2026-11-29T15:53:34.776296+00:00"
+  },
+  "ended_utc": "2026-11-29T15:56:20.211567+00:00"
+}

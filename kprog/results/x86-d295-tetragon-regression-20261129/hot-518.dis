@@ -1,0 +1,3093 @@
+
+/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/live-tracepoint-518/cache/831d2695ac92/7a88a1c55248ad2d/7a88a1c55248ad2d.blob.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+       0:	55                   	push   %rbp
+       1:	41 54                	push   %r12
+       3:	48 83 ec 28          	sub    $0x28,%rsp
+       7:	48 89 fb             	mov    %rdi,%rbx
+       a:	c7 44 24 24 00 00 00 	movl   $0x0,0x24(%rsp)
+      11:	00 
+      12:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+      19:	00 00 00 
+      1c:	48 8d 74 24 24       	lea    0x24(%rsp),%rsi
+      21:	8b 06                	mov    (%rsi),%eax
+      23:	83 f8 01             	cmp    $0x1,%eax
+      26:	73 16                	jae    0x3e
+      28:	48 8d 84 c7 30 01 00 	lea    0x130(%rdi,%rax,8),%rax
+      2f:	00 
+      30:	48 8b 00             	mov    (%rax),%rax
+      33:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+      3a:	2b b7 
+      3c:	eb 02                	jmp    0x40
+      3e:	31 c0                	xor    %eax,%eax
+      40:	48 85 c0             	test   %rax,%rax
+      43:	0f 84 8b 30 00 00    	je     0x30d4
+      49:	49 89 c6             	mov    %rax,%r14
+      4c:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+      53:	00 00 00 
+      56:	48 8d 74 24 24       	lea    0x24(%rsp),%rsi
+      5b:	8b 06                	mov    (%rsi),%eax
+      5d:	83 f8 01             	cmp    $0x1,%eax
+      60:	73 12                	jae    0x74
+      62:	48 69 c0 e0 02 00 00 	imul   $0x2e0,%rax,%rax
+      69:	48 01 f8             	add    %rdi,%rax
+      6c:	48 05 30 01 00 00    	add    $0x130,%rax
+      72:	eb 02                	jmp    0x76
+      74:	31 c0                	xor    %eax,%eax
+      76:	48 85 c0             	test   %rax,%rax
+      79:	0f 84 55 30 00 00    	je     0x30d4
+      7f:	49 89 c7             	mov    %rax,%r15
+      82:	8b 40 64             	mov    0x64(%rax),%eax
+      85:	89 44 24 20          	mov    %eax,0x20(%rsp)
+      89:	85 c0                	test   %eax,%eax
+      8b:	0f 84 94 01 00 00    	je     0x225
+      91:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+      98:	00 00 00 
+      9b:	48 8d 74 24 20       	lea    0x20(%rsp),%rsi
+      a0:	e8 00 00 00 00       	call   0xa5
+      a5:	48 85 c0             	test   %rax,%rax
+      a8:	74 07                	je     0xb1
+      aa:	48 83 c0 38          	add    $0x38,%rax
+      ae:	48 8b 00             	mov    (%rax),%rax
+      b1:	48 85 c0             	test   %rax,%rax
+      b4:	0f 84 1a 30 00 00    	je     0x30d4
+      ba:	49 89 c4             	mov    %rax,%r12
+      bd:	c7 04 24 00 00 00 00 	movl   $0x0,(%rsp)
+      c4:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+      cb:	00 00 00 
+      ce:	48 89 e6             	mov    %rsp,%rsi
+      d1:	8b 06                	mov    (%rsi),%eax
+      d3:	83 f8 01             	cmp    $0x1,%eax
+      d6:	73 12                	jae    0xea
+      d8:	48 69 c0 30 00 00 00 	imul   $0x30,%rax,%rax
+      df:	48 01 f8             	add    %rdi,%rax
+      e2:	48 05 30 01 00 00    	add    $0x130,%rax
+      e8:	eb 02                	jmp    0xec
+      ea:	31 c0                	xor    %eax,%eax
+      ec:	48 85 c0             	test   %rax,%rax
+      ef:	74 60                	je     0x151
+      f1:	48 81 78 20 70 72 67 	cmpq   $0x63677270,0x20(%rax)
+      f8:	63 
+      f9:	75 5a                	jne    0x155
+      fb:	e8 00 00 00 00       	call   0x100
+     100:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     105:	48 85 c0             	test   %rax,%rax
+     108:	0f 84 c6 2f 00 00    	je     0x30d4
+     10e:	48 89 04 24          	mov    %rax,(%rsp)
+     112:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     119:	00 00 00 
+     11c:	48 89 e6             	mov    %rsp,%rsi
+     11f:	e8 00 00 00 00       	call   0x124
+     124:	48 85 c0             	test   %rax,%rax
+     127:	74 04                	je     0x12d
+     129:	48 83 c0 38          	add    $0x38,%rax
+     12d:	48 85 c0             	test   %rax,%rax
+     130:	0f 84 c7 00 00 00    	je     0x1fd
+     136:	48 8b 00             	mov    (%rax),%rax
+     139:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+     13e:	48 85 c0             	test   %rax,%rax
+     141:	0f 84 bf 00 00 00    	je     0x206
+     147:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     14c:	e9 b5 00 00 00       	jmp    0x206
+     151:	31 ed                	xor    %ebp,%ebp
+     153:	eb 03                	jmp    0x158
+     155:	8b 68 10             	mov    0x10(%rax),%ebp
+     158:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+     15f:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+     166:	2b b7 
+     168:	48 8b 00             	mov    (%rax),%rax
+     16b:	48 05 88 0f 00 00    	add    $0xf88,%rax
+     171:	48 85 c0             	test   %rax,%rax
+     174:	0f 89 5a 2f 00 00    	jns    0x30d4
+     17a:	48 8b 00             	mov    (%rax),%rax
+     17d:	48 85 c0             	test   %rax,%rax
+     180:	0f 84 4e 2f 00 00    	je     0x30d4
+     186:	83 fd 0b             	cmp    $0xb,%ebp
+     189:	0f 87 45 2f 00 00    	ja     0x30d4
+     18f:	89 e9                	mov    %ebp,%ecx
+     191:	48 8d 04 c8          	lea    (%rax,%rcx,8),%rax
+     195:	48 85 c0             	test   %rax,%rax
+     198:	0f 89 36 2f 00 00    	jns    0x30d4
+     19e:	48 8b 00             	mov    (%rax),%rax
+     1a1:	48 85 c0             	test   %rax,%rax
+     1a4:	0f 84 2a 2f 00 00    	je     0x30d4
+     1aa:	48 85 c0             	test   %rax,%rax
+     1ad:	0f 89 21 2f 00 00    	jns    0x30d4
+     1b3:	48 8b 00             	mov    (%rax),%rax
+     1b6:	48 85 c0             	test   %rax,%rax
+     1b9:	0f 84 15 2f 00 00    	je     0x30d4
+     1bf:	48 05 00 01 00 00    	add    $0x100,%rax
+     1c5:	48 85 c0             	test   %rax,%rax
+     1c8:	0f 89 06 2f 00 00    	jns    0x30d4
+     1ce:	48 8b 00             	mov    (%rax),%rax
+     1d1:	48 85 c0             	test   %rax,%rax
+     1d4:	0f 84 fa 2e 00 00    	je     0x30d4
+     1da:	48 83 c0 60          	add    $0x60,%rax
+     1de:	48 85 c0             	test   %rax,%rax
+     1e1:	0f 89 ed 2e 00 00    	jns    0x30d4
+     1e7:	48 8b 00             	mov    (%rax),%rax
+     1ea:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     1ef:	48 85 c0             	test   %rax,%rax
+     1f2:	0f 85 16 ff ff ff    	jne    0x10e
+     1f8:	e9 d7 2e 00 00       	jmp    0x30d4
+     1fd:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+     204:	00 00 
+     206:	48 8d 74 24 18       	lea    0x18(%rsp),%rsi
+     20b:	4c 89 e7             	mov    %r12,%rdi
+     20e:	e8 00 00 00 00       	call   0x213
+     213:	48 85 c0             	test   %rax,%rax
+     216:	74 04                	je     0x21c
+     218:	48 83 c0 38          	add    $0x38,%rax
+     21c:	48 85 c0             	test   %rax,%rax
+     21f:	0f 84 09 02 00 00    	je     0x42e
+     225:	4d 89 f4             	mov    %r14,%r12
+     228:	41 c7 86 f8 5e 00 00 	movl   $0x0,0x5ef8(%r14)
+     22f:	00 00 00 00 
+     233:	41 8b 07             	mov    (%r15),%eax
+     236:	49 89 46 60          	mov    %rax,0x60(%r14)
+     23a:	49 c7 46 68 00 00 00 	movq   $0x0,0x68(%r14)
+     241:	00 
+     242:	41 0f b7 57 2c       	movzwl 0x2c(%r15),%edx
+     247:	41 8b 6f 04          	mov    0x4(%r15),%ebp
+     24b:	48 01 da             	add    %rbx,%rdx
+     24e:	45 31 ed             	xor    %r13d,%r13d
+     251:	83 fd 0b             	cmp    $0xb,%ebp
+     254:	7f 2a                	jg     0x280
+     256:	83 fd 03             	cmp    $0x3,%ebp
+     259:	7e 76                	jle    0x2d1
+     25b:	83 fd 06             	cmp    $0x6,%ebp
+     25e:	0f 8f eb 00 00 00    	jg     0x34f
+     264:	83 fd 04             	cmp    $0x4,%ebp
+     267:	0f 84 e2 03 00 00    	je     0x64f
+     26d:	83 fd 05             	cmp    $0x5,%ebp
+     270:	0f 84 77 03 00 00    	je     0x5ed
+     276:	83 fd 06             	cmp    $0x6,%ebp
+     279:	74 70                	je     0x2eb
+     27b:	e9 37 08 00 00       	jmp    0xab7
+     280:	83 fd 1d             	cmp    $0x1d,%ebp
+     283:	0f 8e 81 00 00 00    	jle    0x30a
+     289:	83 fd 25             	cmp    $0x25,%ebp
+     28c:	0f 8f e4 00 00 00    	jg     0x376
+     292:	83 fd 1e             	cmp    $0x1e,%ebp
+     295:	0f 84 d3 03 00 00    	je     0x66e
+     29b:	83 fd 1f             	cmp    $0x1f,%ebp
+     29e:	0f 84 68 03 00 00    	je     0x60c
+     2a4:	83 fd 20             	cmp    $0x20,%ebp
+     2a7:	0f 85 0a 08 00 00    	jne    0xab7
+     2ad:	48 85 d2             	test   %rdx,%rdx
+     2b0:	0f 89 39 05 00 00    	jns    0x7ef
+     2b6:	48 85 d2             	test   %rdx,%rdx
+     2b9:	0f 89 12 07 00 00    	jns    0x9d1
+     2bf:	0f b6 02             	movzbl (%rdx),%eax
+     2c2:	88 44 24 10          	mov    %al,0x10(%rsp)
+     2c6:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+     2cc:	e9 e6 07 00 00       	jmp    0xab7
+     2d1:	83 fd f4             	cmp    $0xfffffff4,%ebp
+     2d4:	0f 8e f3 00 00 00    	jle    0x3cd
+     2da:	8d 45 0b             	lea    0xb(%rbp),%eax
+     2dd:	83 f8 02             	cmp    $0x2,%eax
+     2e0:	72 79                	jb     0x35b
+     2e2:	83 fd 02             	cmp    $0x2,%ebp
+     2e5:	0f 85 cc 07 00 00    	jne    0xab7
+     2eb:	48 85 d2             	test   %rdx,%rdx
+     2ee:	0f 89 dc 02 00 00    	jns    0x5d0
+     2f4:	48 85 d2             	test   %rdx,%rdx
+     2f7:	0f 89 52 04 00 00    	jns    0x74f
+     2fd:	48 8b 02             	mov    (%rdx),%rax
+     300:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     305:	e9 a8 07 00 00       	jmp    0xab2
+     30a:	83 fd 11             	cmp    $0x11,%ebp
+     30d:	0f 8e c9 00 00 00    	jle    0x3dc
+     313:	83 fd 12             	cmp    $0x12,%ebp
+     316:	0f 84 72 02 00 00    	je     0x58e
+     31c:	83 fd 1c             	cmp    $0x1c,%ebp
+     31f:	74 3a                	je     0x35b
+     321:	83 fd 1d             	cmp    $0x1d,%ebp
+     324:	0f 85 8d 07 00 00    	jne    0xab7
+     32a:	48 85 d2             	test   %rdx,%rdx
+     32d:	0f 89 82 03 00 00    	jns    0x6b5
+     333:	48 85 d2             	test   %rdx,%rdx
+     336:	0f 89 6f 05 00 00    	jns    0x8ab
+     33c:	0f b7 02             	movzwl (%rdx),%eax
+     33f:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+     344:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+     34a:	e9 68 07 00 00       	jmp    0xab7
+     34f:	8d 45 f6             	lea    -0xa(%rbp),%eax
+     352:	83 f8 02             	cmp    $0x2,%eax
+     355:	0f 83 97 01 00 00    	jae    0x4f2
+     35b:	48 85 d2             	test   %rdx,%rdx
+     35e:	79 50                	jns    0x3b0
+     360:	48 85 d2             	test   %rdx,%rdx
+     363:	0f 89 42 01 00 00    	jns    0x4ab
+     369:	48 8b 02             	mov    (%rdx),%rax
+     36c:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     371:	e9 c5 01 00 00       	jmp    0x53b
+     376:	83 fd 26             	cmp    $0x26,%ebp
+     379:	0f 84 14 03 00 00    	je     0x693
+     37f:	83 fd 28             	cmp    $0x28,%ebp
+     382:	0f 84 a8 02 00 00    	je     0x630
+     388:	83 fd 29             	cmp    $0x29,%ebp
+     38b:	0f 85 26 07 00 00    	jne    0xab7
+     391:	48 85 d2             	test   %rdx,%rdx
+     394:	0f 89 72 04 00 00    	jns    0x80c
+     39a:	48 85 d2             	test   %rdx,%rdx
+     39d:	0f 89 7e 06 00 00    	jns    0xa21
+     3a3:	48 8b 02             	mov    (%rdx),%rax
+     3a6:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     3ab:	e9 02 07 00 00       	jmp    0xab2
+     3b0:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     3b5:	be 08 00 00 00       	mov    $0x8,%esi
+     3ba:	e8 00 00 00 00       	call   0x3bf
+     3bf:	48 85 c0             	test   %rax,%rax
+     3c2:	0f 85 f3 00 00 00    	jne    0x4bb
+     3c8:	e9 6e 01 00 00       	jmp    0x53b
+     3cd:	83 fd f3             	cmp    $0xfffffff3,%ebp
+     3d0:	74 3a                	je     0x40c
+     3d2:	83 fd f4             	cmp    $0xfffffff4,%ebp
+     3d5:	74 13                	je     0x3ea
+     3d7:	e9 db 06 00 00       	jmp    0xab7
+     3dc:	83 fd 0c             	cmp    $0xc,%ebp
+     3df:	74 2b                	je     0x40c
+     3e1:	83 fd 0d             	cmp    $0xd,%ebp
+     3e4:	0f 85 cd 06 00 00    	jne    0xab7
+     3ea:	48 85 d2             	test   %rdx,%rdx
+     3ed:	0f 89 c0 01 00 00    	jns    0x5b3
+     3f3:	48 85 d2             	test   %rdx,%rdx
+     3f6:	0f 89 28 03 00 00    	jns    0x724
+     3fc:	8b 02                	mov    (%rdx),%eax
+     3fe:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     402:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+     407:	e9 ab 06 00 00       	jmp    0xab7
+     40c:	48 85 d2             	test   %rdx,%rdx
+     40f:	0f 89 81 01 00 00    	jns    0x596
+     415:	48 85 d2             	test   %rdx,%rdx
+     418:	0f 89 b4 02 00 00    	jns    0x6d2
+     41e:	8b 02                	mov    (%rdx),%eax
+     420:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     424:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+     429:	e9 89 06 00 00       	jmp    0xab7
+     42e:	48 c7 44 24 10 ff ff 	movq   $0xffffffffffffffff,0x10(%rsp)
+     435:	ff ff 
+     437:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+     43c:	4c 89 e7             	mov    %r12,%rdi
+     43f:	e8 00 00 00 00       	call   0x444
+     444:	48 85 c0             	test   %rax,%rax
+     447:	74 04                	je     0x44d
+     449:	48 83 c0 38          	add    $0x38,%rax
+     44d:	48 85 c0             	test   %rax,%rax
+     450:	0f 84 7e 2c 00 00    	je     0x30d4
+     456:	c7 44 24 20 01 00 00 	movl   $0x1,0x20(%rsp)
+     45d:	00 
+     45e:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     465:	00 00 00 
+     468:	48 8d 74 24 20       	lea    0x20(%rsp),%rsi
+     46d:	e8 00 00 00 00       	call   0x472
+     472:	48 85 c0             	test   %rax,%rax
+     475:	74 07                	je     0x47e
+     477:	48 83 c0 38          	add    $0x38,%rax
+     47b:	48 8b 00             	mov    (%rax),%rax
+     47e:	48 85 c0             	test   %rax,%rax
+     481:	0f 84 4d 2c 00 00    	je     0x30d4
+     487:	48 8d 74 24 18       	lea    0x18(%rsp),%rsi
+     48c:	48 89 c7             	mov    %rax,%rdi
+     48f:	e8 00 00 00 00       	call   0x494
+     494:	48 85 c0             	test   %rax,%rax
+     497:	74 04                	je     0x49d
+     499:	48 83 c0 38          	add    $0x38,%rax
+     49d:	48 85 c0             	test   %rax,%rax
+     4a0:	0f 85 2e 2c 00 00    	jne    0x30d4
+     4a6:	e9 7a fd ff ff       	jmp    0x225
+     4ab:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     4b2:	00 00 
+     4b4:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     4bb:	f7 d8                	neg    %eax
+     4bd:	66 89 04 24          	mov    %ax,(%rsp)
+     4c1:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     4c8:	48 b8 45 00 00 00 04 	movabs $0x400000045,%rax
+     4cf:	00 00 00 
+     4d2:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     4d7:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     4de:	00 00 00 
+     4e1:	48 89 e6             	mov    %rsp,%rsi
+     4e4:	e8 00 00 00 00       	call   0x4e9
+     4e9:	48 85 c0             	test   %rax,%rax
+     4ec:	74 2c                	je     0x51a
+     4ee:	ff 00                	incl   (%rax)
+     4f0:	eb 49                	jmp    0x53b
+     4f2:	83 fd 07             	cmp    $0x7,%ebp
+     4f5:	0f 85 bc 05 00 00    	jne    0xab7
+     4fb:	48 85 d2             	test   %rdx,%rdx
+     4fe:	0f 89 77 02 00 00    	jns    0x77b
+     504:	48 85 d2             	test   %rdx,%rdx
+     507:	0f 89 f0 03 00 00    	jns    0x8fd
+     50d:	48 8b 02             	mov    (%rdx),%rax
+     510:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     515:	e9 98 05 00 00       	jmp    0xab2
+     51a:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+     521:	00 
+     522:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     529:	00 00 00 
+     52c:	48 89 e6             	mov    %rsp,%rsi
+     52f:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+     534:	31 c9                	xor    %ecx,%ecx
+     536:	e8 00 00 00 00       	call   0x53b
+     53b:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+     540:	83 fd 1c             	cmp    $0x1c,%ebp
+     543:	0f 85 6e 05 00 00    	jne    0xab7
+     549:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+     550:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+     557:	2b b7 
+     559:	48 8b 00             	mov    (%rax),%rax
+     55c:	48 83 c0 10          	add    $0x10,%rax
+     560:	79 0b                	jns    0x56d
+     562:	31 c9                	xor    %ecx,%ecx
+     564:	48 85 c0             	test   %rax,%rax
+     567:	79 17                	jns    0x580
+     569:	8b 08                	mov    (%rax),%ecx
+     56b:	eb 13                	jmp    0x580
+     56d:	48 89 e7             	mov    %rsp,%rdi
+     570:	be 04 00 00 00       	mov    $0x4,%esi
+     575:	48 89 c2             	mov    %rax,%rdx
+     578:	e8 00 00 00 00       	call   0x57d
+     57d:	8b 0c 24             	mov    (%rsp),%ecx
+     580:	83 e1 fe             	and    $0xfffffffe,%ecx
+     583:	c1 e1 1e             	shl    $0x1e,%ecx
+     586:	49 09 cd             	or     %rcx,%r13
+     589:	e9 29 05 00 00       	jmp    0xab7
+     58e:	49 89 d5             	mov    %rdx,%r13
+     591:	e9 21 05 00 00       	jmp    0xab7
+     596:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     59b:	be 04 00 00 00       	mov    $0x4,%esi
+     5a0:	e8 00 00 00 00       	call   0x5a5
+     5a5:	48 85 c0             	test   %rax,%rax
+     5a8:	0f 85 33 01 00 00    	jne    0x6e1
+     5ae:	e9 ee 02 00 00       	jmp    0x8a1
+     5b3:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     5b8:	be 04 00 00 00       	mov    $0x4,%esi
+     5bd:	e8 00 00 00 00       	call   0x5c2
+     5c2:	48 85 c0             	test   %rax,%rax
+     5c5:	0f 85 68 01 00 00    	jne    0x733
+     5cb:	e9 3a 0d 00 00       	jmp    0x130a
+     5d0:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     5d5:	be 08 00 00 00       	mov    $0x8,%esi
+     5da:	e8 00 00 00 00       	call   0x5df
+     5df:	48 85 c0             	test   %rax,%rax
+     5e2:	0f 85 77 01 00 00    	jne    0x75f
+     5e8:	e9 c5 04 00 00       	jmp    0xab2
+     5ed:	48 85 d2             	test   %rdx,%rdx
+     5f0:	0f 89 a2 01 00 00    	jns    0x798
+     5f6:	48 85 d2             	test   %rdx,%rdx
+     5f9:	0f 89 2a 03 00 00    	jns    0x929
+     5ff:	48 8b 02             	mov    (%rdx),%rax
+     602:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     607:	e9 a6 04 00 00       	jmp    0xab2
+     60c:	48 85 d2             	test   %rdx,%rdx
+     60f:	0f 89 a0 01 00 00    	jns    0x7b5
+     615:	48 85 d2             	test   %rdx,%rdx
+     618:	0f 89 37 03 00 00    	jns    0x955
+     61e:	0f b6 02             	movzbl (%rdx),%eax
+     621:	88 44 24 10          	mov    %al,0x10(%rsp)
+     625:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+     62b:	e9 87 04 00 00       	jmp    0xab7
+     630:	48 85 d2             	test   %rdx,%rdx
+     633:	0f 89 99 01 00 00    	jns    0x7d2
+     639:	48 85 d2             	test   %rdx,%rdx
+     63c:	0f 89 63 03 00 00    	jns    0x9a5
+     642:	48 8b 02             	mov    (%rdx),%rax
+     645:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     64a:	e9 63 04 00 00       	jmp    0xab2
+     64f:	48 85 d2             	test   %rdx,%rdx
+     652:	0f 89 d1 01 00 00    	jns    0x829
+     658:	48 85 d2             	test   %rdx,%rdx
+     65b:	0f 89 e9 03 00 00    	jns    0xa4a
+     661:	48 8b 02             	mov    (%rdx),%rax
+     664:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     669:	e9 44 04 00 00       	jmp    0xab2
+     66e:	48 85 d2             	test   %rdx,%rdx
+     671:	0f 89 cf 01 00 00    	jns    0x846
+     677:	48 85 d2             	test   %rdx,%rdx
+     67a:	0f 89 c9 0b 00 00    	jns    0x1249
+     680:	0f b7 02             	movzwl (%rdx),%eax
+     683:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+     688:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+     68e:	e9 24 04 00 00       	jmp    0xab7
+     693:	48 85 d2             	test   %rdx,%rdx
+     696:	0f 89 c7 01 00 00    	jns    0x863
+     69c:	48 85 d2             	test   %rdx,%rdx
+     69f:	0f 89 f6 0b 00 00    	jns    0x129b
+     6a5:	8b 02                	mov    (%rdx),%eax
+     6a7:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     6ab:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+     6b0:	e9 02 04 00 00       	jmp    0xab7
+     6b5:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     6ba:	be 02 00 00 00       	mov    $0x2,%esi
+     6bf:	e8 00 00 00 00       	call   0x6c4
+     6c4:	48 85 c0             	test   %rax,%rax
+     6c7:	0f 85 ec 01 00 00    	jne    0x8b9
+     6cd:	e9 fc 2a 00 00       	jmp    0x31ce
+     6d2:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+     6d9:	00 
+     6da:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     6e1:	f7 d8                	neg    %eax
+     6e3:	66 89 04 24          	mov    %ax,(%rsp)
+     6e7:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     6ee:	48 b8 56 00 00 00 04 	movabs $0x400000056,%rax
+     6f5:	00 00 00 
+     6f8:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     6fd:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     704:	00 00 00 
+     707:	48 89 e6             	mov    %rsp,%rsi
+     70a:	e8 00 00 00 00       	call   0x70f
+     70f:	48 85 c0             	test   %rax,%rax
+     712:	0f 84 68 01 00 00    	je     0x880
+     718:	ff 00                	incl   (%rax)
+     71a:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+     71f:	e9 93 03 00 00       	jmp    0xab7
+     724:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+     72b:	00 
+     72c:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     733:	f7 d8                	neg    %eax
+     735:	66 89 04 24          	mov    %ax,(%rsp)
+     739:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     740:	48 b8 5e 00 00 00 04 	movabs $0x40000005e,%rax
+     747:	00 00 00 
+     74a:	e9 72 0b 00 00       	jmp    0x12c1
+     74f:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     756:	00 00 
+     758:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     75f:	f7 d8                	neg    %eax
+     761:	66 89 04 24          	mov    %ax,(%rsp)
+     765:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     76c:	48 b8 81 00 00 00 04 	movabs $0x400000081,%rax
+     773:	00 00 00 
+     776:	e9 f6 02 00 00       	jmp    0xa71
+     77b:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     780:	be 08 00 00 00       	mov    $0x8,%esi
+     785:	e8 00 00 00 00       	call   0x78a
+     78a:	48 85 c0             	test   %rax,%rax
+     78d:	0f 85 7a 01 00 00    	jne    0x90d
+     793:	e9 1a 03 00 00       	jmp    0xab2
+     798:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     79d:	be 08 00 00 00       	mov    $0x8,%esi
+     7a2:	e8 00 00 00 00       	call   0x7a7
+     7a7:	48 85 c0             	test   %rax,%rax
+     7aa:	0f 85 89 01 00 00    	jne    0x939
+     7b0:	e9 fd 02 00 00       	jmp    0xab2
+     7b5:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     7ba:	be 01 00 00 00       	mov    $0x1,%esi
+     7bf:	e8 00 00 00 00       	call   0x7c4
+     7c4:	48 85 c0             	test   %rax,%rax
+     7c7:	0f 85 94 01 00 00    	jne    0x961
+     7cd:	e9 d8 2a 00 00       	jmp    0x32aa
+     7d2:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     7d7:	be 08 00 00 00       	mov    $0x8,%esi
+     7dc:	e8 00 00 00 00       	call   0x7e1
+     7e1:	48 85 c0             	test   %rax,%rax
+     7e4:	0f 85 cb 01 00 00    	jne    0x9b5
+     7ea:	e9 c3 02 00 00       	jmp    0xab2
+     7ef:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     7f4:	be 01 00 00 00       	mov    $0x1,%esi
+     7f9:	e8 00 00 00 00       	call   0x7fe
+     7fe:	48 85 c0             	test   %rax,%rax
+     801:	0f 85 d6 01 00 00    	jne    0x9dd
+     807:	e9 7a 2b 00 00       	jmp    0x3386
+     80c:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     811:	be 08 00 00 00       	mov    $0x8,%esi
+     816:	e8 00 00 00 00       	call   0x81b
+     81b:	48 85 c0             	test   %rax,%rax
+     81e:	0f 85 0d 02 00 00    	jne    0xa31
+     824:	e9 89 02 00 00       	jmp    0xab2
+     829:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     82e:	be 08 00 00 00       	mov    $0x8,%esi
+     833:	e8 00 00 00 00       	call   0x838
+     838:	48 85 c0             	test   %rax,%rax
+     83b:	0f 85 19 02 00 00    	jne    0xa5a
+     841:	e9 6c 02 00 00       	jmp    0xab2
+     846:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     84b:	be 02 00 00 00       	mov    $0x2,%esi
+     850:	e8 00 00 00 00       	call   0x855
+     855:	48 85 c0             	test   %rax,%rax
+     858:	0f 85 f9 09 00 00    	jne    0x1257
+     85e:	e9 ff 2b 00 00       	jmp    0x3462
+     863:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     868:	be 04 00 00 00       	mov    $0x4,%esi
+     86d:	e8 00 00 00 00       	call   0x872
+     872:	48 85 c0             	test   %rax,%rax
+     875:	0f 85 2f 0a 00 00    	jne    0x12aa
+     87b:	e9 8a 0a 00 00       	jmp    0x130a
+     880:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+     887:	00 
+     888:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     88f:	00 00 00 
+     892:	48 89 e6             	mov    %rsp,%rsi
+     895:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+     89a:	31 c9                	xor    %ecx,%ecx
+     89c:	e8 00 00 00 00       	call   0x8a1
+     8a1:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+     8a6:	e9 0c 02 00 00       	jmp    0xab7
+     8ab:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+     8b2:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     8b9:	f7 d8                	neg    %eax
+     8bb:	66 89 04 24          	mov    %ax,(%rsp)
+     8bf:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     8c6:	48 b8 6c 00 00 00 04 	movabs $0x40000006c,%rax
+     8cd:	00 00 00 
+     8d0:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     8d5:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     8dc:	00 00 00 
+     8df:	48 89 e6             	mov    %rsp,%rsi
+     8e2:	e8 00 00 00 00       	call   0x8e7
+     8e7:	48 85 c0             	test   %rax,%rax
+     8ea:	0f 84 bd 28 00 00    	je     0x31ad
+     8f0:	ff 00                	incl   (%rax)
+     8f2:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+     8f8:	e9 ba 01 00 00       	jmp    0xab7
+     8fd:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     904:	00 00 
+     906:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     90d:	f7 d8                	neg    %eax
+     90f:	66 89 04 24          	mov    %ax,(%rsp)
+     913:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     91a:	48 b8 9a 00 00 00 04 	movabs $0x40000009a,%rax
+     921:	00 00 00 
+     924:	e9 48 01 00 00       	jmp    0xa71
+     929:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     930:	00 00 
+     932:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     939:	f7 d8                	neg    %eax
+     93b:	66 89 04 24          	mov    %ax,(%rsp)
+     93f:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     946:	48 b8 93 00 00 00 04 	movabs $0x400000093,%rax
+     94d:	00 00 00 
+     950:	e9 1c 01 00 00       	jmp    0xa71
+     955:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+     95a:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     961:	f7 d8                	neg    %eax
+     963:	66 89 04 24          	mov    %ax,(%rsp)
+     967:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     96e:	48 b8 7a 00 00 00 04 	movabs $0x40000007a,%rax
+     975:	00 00 00 
+     978:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     97d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     984:	00 00 00 
+     987:	48 89 e6             	mov    %rsp,%rsi
+     98a:	e8 00 00 00 00       	call   0x98f
+     98f:	48 85 c0             	test   %rax,%rax
+     992:	0f 84 f1 28 00 00    	je     0x3289
+     998:	ff 00                	incl   (%rax)
+     99a:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+     9a0:	e9 12 01 00 00       	jmp    0xab7
+     9a5:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     9ac:	00 00 
+     9ae:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     9b5:	f7 d8                	neg    %eax
+     9b7:	66 89 04 24          	mov    %ax,(%rsp)
+     9bb:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     9c2:	48 b8 a1 00 00 00 04 	movabs $0x4000000a1,%rax
+     9c9:	00 00 00 
+     9cc:	e9 a0 00 00 00       	jmp    0xa71
+     9d1:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+     9d6:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     9dd:	f7 d8                	neg    %eax
+     9df:	66 89 04 24          	mov    %ax,(%rsp)
+     9e3:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     9ea:	48 b8 73 00 00 00 04 	movabs $0x400000073,%rax
+     9f1:	00 00 00 
+     9f4:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     9f9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     a00:	00 00 00 
+     a03:	48 89 e6             	mov    %rsp,%rsi
+     a06:	e8 00 00 00 00       	call   0xa0b
+     a0b:	48 85 c0             	test   %rax,%rax
+     a0e:	0f 84 51 29 00 00    	je     0x3365
+     a14:	ff 00                	incl   (%rax)
+     a16:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+     a1c:	e9 96 00 00 00       	jmp    0xab7
+     a21:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     a28:	00 00 
+     a2a:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     a31:	f7 d8                	neg    %eax
+     a33:	66 89 04 24          	mov    %ax,(%rsp)
+     a37:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     a3e:	48 b8 a8 00 00 00 04 	movabs $0x4000000a8,%rax
+     a45:	00 00 00 
+     a48:	eb 27                	jmp    0xa71
+     a4a:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     a51:	00 00 
+     a53:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     a5a:	f7 d8                	neg    %eax
+     a5c:	66 89 04 24          	mov    %ax,(%rsp)
+     a60:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     a67:	48 b8 4e 00 00 00 04 	movabs $0x40000004e,%rax
+     a6e:	00 00 00 
+     a71:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     a76:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     a7d:	00 00 00 
+     a80:	48 89 e6             	mov    %rsp,%rsi
+     a83:	e8 00 00 00 00       	call   0xa88
+     a88:	48 85 c0             	test   %rax,%rax
+     a8b:	74 04                	je     0xa91
+     a8d:	ff 00                	incl   (%rax)
+     a8f:	eb 21                	jmp    0xab2
+     a91:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+     a98:	00 
+     a99:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     aa0:	00 00 00 
+     aa3:	48 89 e6             	mov    %rsp,%rsi
+     aa6:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+     aab:	31 c9                	xor    %ecx,%ecx
+     aad:	e8 00 00 00 00       	call   0xab2
+     ab2:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+     ab7:	4d 89 ac 24 50 5e 00 	mov    %r13,0x5e50(%r12)
+     abe:	00 
+     abf:	41 0f b7 57 30       	movzwl 0x30(%r15),%edx
+     ac4:	41 8b 6f 08          	mov    0x8(%r15),%ebp
+     ac8:	48 01 da             	add    %rbx,%rdx
+     acb:	45 31 ed             	xor    %r13d,%r13d
+     ace:	83 fd 0b             	cmp    $0xb,%ebp
+     ad1:	7f 2a                	jg     0xafd
+     ad3:	83 fd 03             	cmp    $0x3,%ebp
+     ad6:	7e 76                	jle    0xb4e
+     ad8:	83 fd 06             	cmp    $0x6,%ebp
+     adb:	0f 8f eb 00 00 00    	jg     0xbcc
+     ae1:	83 fd 04             	cmp    $0x4,%ebp
+     ae4:	0f 84 61 03 00 00    	je     0xe4b
+     aea:	83 fd 05             	cmp    $0x5,%ebp
+     aed:	0f 84 f6 02 00 00    	je     0xde9
+     af3:	83 fd 06             	cmp    $0x6,%ebp
+     af6:	74 70                	je     0xb68
+     af8:	e9 84 08 00 00       	jmp    0x1381
+     afd:	83 fd 1d             	cmp    $0x1d,%ebp
+     b00:	0f 8e 81 00 00 00    	jle    0xb87
+     b06:	83 fd 25             	cmp    $0x25,%ebp
+     b09:	0f 8f e4 00 00 00    	jg     0xbf3
+     b0f:	83 fd 1e             	cmp    $0x1e,%ebp
+     b12:	0f 84 52 03 00 00    	je     0xe6a
+     b18:	83 fd 1f             	cmp    $0x1f,%ebp
+     b1b:	0f 84 e7 02 00 00    	je     0xe08
+     b21:	83 fd 20             	cmp    $0x20,%ebp
+     b24:	0f 85 57 08 00 00    	jne    0x1381
+     b2a:	48 85 d2             	test   %rdx,%rdx
+     b2d:	0f 89 b8 04 00 00    	jns    0xfeb
+     b33:	48 85 d2             	test   %rdx,%rdx
+     b36:	0f 89 91 06 00 00    	jns    0x11cd
+     b3c:	0f b6 02             	movzbl (%rdx),%eax
+     b3f:	88 44 24 10          	mov    %al,0x10(%rsp)
+     b43:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+     b49:	e9 33 08 00 00       	jmp    0x1381
+     b4e:	83 fd f4             	cmp    $0xfffffff4,%ebp
+     b51:	0f 8e ef 00 00 00    	jle    0xc46
+     b57:	8d 45 0b             	lea    0xb(%rbp),%eax
+     b5a:	83 f8 02             	cmp    $0x2,%eax
+     b5d:	72 79                	jb     0xbd8
+     b5f:	83 fd 02             	cmp    $0x2,%ebp
+     b62:	0f 85 19 08 00 00    	jne    0x1381
+     b68:	48 85 d2             	test   %rdx,%rdx
+     b6b:	0f 89 5b 02 00 00    	jns    0xdcc
+     b71:	48 85 d2             	test   %rdx,%rdx
+     b74:	0f 89 d1 03 00 00    	jns    0xf4b
+     b7a:	48 8b 02             	mov    (%rdx),%rax
+     b7d:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     b82:	e9 f5 07 00 00       	jmp    0x137c
+     b87:	83 fd 11             	cmp    $0x11,%ebp
+     b8a:	0f 8e c5 00 00 00    	jle    0xc55
+     b90:	83 fd 12             	cmp    $0x12,%ebp
+     b93:	0f 84 f1 01 00 00    	je     0xd8a
+     b99:	83 fd 1c             	cmp    $0x1c,%ebp
+     b9c:	74 3a                	je     0xbd8
+     b9e:	83 fd 1d             	cmp    $0x1d,%ebp
+     ba1:	0f 85 da 07 00 00    	jne    0x1381
+     ba7:	48 85 d2             	test   %rdx,%rdx
+     baa:	0f 89 01 03 00 00    	jns    0xeb1
+     bb0:	48 85 d2             	test   %rdx,%rdx
+     bb3:	0f 89 ee 04 00 00    	jns    0x10a7
+     bb9:	0f b7 02             	movzwl (%rdx),%eax
+     bbc:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+     bc1:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+     bc7:	e9 b5 07 00 00       	jmp    0x1381
+     bcc:	8d 45 f6             	lea    -0xa(%rbp),%eax
+     bcf:	83 f8 02             	cmp    $0x2,%eax
+     bd2:	0f 83 16 01 00 00    	jae    0xcee
+     bd8:	48 85 d2             	test   %rdx,%rdx
+     bdb:	79 50                	jns    0xc2d
+     bdd:	48 85 d2             	test   %rdx,%rdx
+     be0:	0f 89 c1 00 00 00    	jns    0xca7
+     be6:	48 8b 02             	mov    (%rdx),%rax
+     be9:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     bee:	e9 44 01 00 00       	jmp    0xd37
+     bf3:	83 fd 26             	cmp    $0x26,%ebp
+     bf6:	0f 84 93 02 00 00    	je     0xe8f
+     bfc:	83 fd 28             	cmp    $0x28,%ebp
+     bff:	0f 84 27 02 00 00    	je     0xe2c
+     c05:	83 fd 29             	cmp    $0x29,%ebp
+     c08:	0f 85 73 07 00 00    	jne    0x1381
+     c0e:	48 85 d2             	test   %rdx,%rdx
+     c11:	0f 89 f1 03 00 00    	jns    0x1008
+     c17:	48 85 d2             	test   %rdx,%rdx
+     c1a:	0f 89 fd 05 00 00    	jns    0x121d
+     c20:	48 8b 02             	mov    (%rdx),%rax
+     c23:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     c28:	e9 4f 07 00 00       	jmp    0x137c
+     c2d:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     c32:	be 08 00 00 00       	mov    $0x8,%esi
+     c37:	e8 00 00 00 00       	call   0xc3c
+     c3c:	48 85 c0             	test   %rax,%rax
+     c3f:	75 76                	jne    0xcb7
+     c41:	e9 f1 00 00 00       	jmp    0xd37
+     c46:	83 fd f3             	cmp    $0xfffffff3,%ebp
+     c49:	74 3a                	je     0xc85
+     c4b:	83 fd f4             	cmp    $0xfffffff4,%ebp
+     c4e:	74 13                	je     0xc63
+     c50:	e9 2c 07 00 00       	jmp    0x1381
+     c55:	83 fd 0c             	cmp    $0xc,%ebp
+     c58:	74 2b                	je     0xc85
+     c5a:	83 fd 0d             	cmp    $0xd,%ebp
+     c5d:	0f 85 1e 07 00 00    	jne    0x1381
+     c63:	48 85 d2             	test   %rdx,%rdx
+     c66:	0f 89 43 01 00 00    	jns    0xdaf
+     c6c:	48 85 d2             	test   %rdx,%rdx
+     c6f:	0f 89 ab 02 00 00    	jns    0xf20
+     c75:	8b 02                	mov    (%rdx),%eax
+     c77:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     c7b:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+     c80:	e9 fc 06 00 00       	jmp    0x1381
+     c85:	48 85 d2             	test   %rdx,%rdx
+     c88:	0f 89 04 01 00 00    	jns    0xd92
+     c8e:	48 85 d2             	test   %rdx,%rdx
+     c91:	0f 89 37 02 00 00    	jns    0xece
+     c97:	8b 02                	mov    (%rdx),%eax
+     c99:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     c9d:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+     ca2:	e9 da 06 00 00       	jmp    0x1381
+     ca7:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     cae:	00 00 
+     cb0:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     cb7:	f7 d8                	neg    %eax
+     cb9:	66 89 04 24          	mov    %ax,(%rsp)
+     cbd:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     cc4:	48 b8 45 00 00 00 04 	movabs $0x400000045,%rax
+     ccb:	00 00 00 
+     cce:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     cd3:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     cda:	00 00 00 
+     cdd:	48 89 e6             	mov    %rsp,%rsi
+     ce0:	e8 00 00 00 00       	call   0xce5
+     ce5:	48 85 c0             	test   %rax,%rax
+     ce8:	74 2c                	je     0xd16
+     cea:	ff 00                	incl   (%rax)
+     cec:	eb 49                	jmp    0xd37
+     cee:	83 fd 07             	cmp    $0x7,%ebp
+     cf1:	0f 85 8a 06 00 00    	jne    0x1381
+     cf7:	48 85 d2             	test   %rdx,%rdx
+     cfa:	0f 89 77 02 00 00    	jns    0xf77
+     d00:	48 85 d2             	test   %rdx,%rdx
+     d03:	0f 89 f0 03 00 00    	jns    0x10f9
+     d09:	48 8b 02             	mov    (%rdx),%rax
+     d0c:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     d11:	e9 66 06 00 00       	jmp    0x137c
+     d16:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+     d1d:	00 
+     d1e:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     d25:	00 00 00 
+     d28:	48 89 e6             	mov    %rsp,%rsi
+     d2b:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+     d30:	31 c9                	xor    %ecx,%ecx
+     d32:	e8 00 00 00 00       	call   0xd37
+     d37:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+     d3c:	83 fd 1c             	cmp    $0x1c,%ebp
+     d3f:	0f 85 3c 06 00 00    	jne    0x1381
+     d45:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+     d4c:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+     d53:	2b b7 
+     d55:	48 8b 00             	mov    (%rax),%rax
+     d58:	48 83 c0 10          	add    $0x10,%rax
+     d5c:	79 0b                	jns    0xd69
+     d5e:	31 c9                	xor    %ecx,%ecx
+     d60:	48 85 c0             	test   %rax,%rax
+     d63:	79 17                	jns    0xd7c
+     d65:	8b 08                	mov    (%rax),%ecx
+     d67:	eb 13                	jmp    0xd7c
+     d69:	48 89 e7             	mov    %rsp,%rdi
+     d6c:	be 04 00 00 00       	mov    $0x4,%esi
+     d71:	48 89 c2             	mov    %rax,%rdx
+     d74:	e8 00 00 00 00       	call   0xd79
+     d79:	8b 0c 24             	mov    (%rsp),%ecx
+     d7c:	83 e1 fe             	and    $0xfffffffe,%ecx
+     d7f:	c1 e1 1e             	shl    $0x1e,%ecx
+     d82:	49 09 cd             	or     %rcx,%r13
+     d85:	e9 f7 05 00 00       	jmp    0x1381
+     d8a:	49 89 d5             	mov    %rdx,%r13
+     d8d:	e9 ef 05 00 00       	jmp    0x1381
+     d92:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     d97:	be 04 00 00 00       	mov    $0x4,%esi
+     d9c:	e8 00 00 00 00       	call   0xda1
+     da1:	48 85 c0             	test   %rax,%rax
+     da4:	0f 85 33 01 00 00    	jne    0xedd
+     daa:	e9 ee 02 00 00       	jmp    0x109d
+     daf:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     db4:	be 04 00 00 00       	mov    $0x4,%esi
+     db9:	e8 00 00 00 00       	call   0xdbe
+     dbe:	48 85 c0             	test   %rax,%rax
+     dc1:	0f 85 68 01 00 00    	jne    0xf2f
+     dc7:	e9 08 0e 00 00       	jmp    0x1bd4
+     dcc:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     dd1:	be 08 00 00 00       	mov    $0x8,%esi
+     dd6:	e8 00 00 00 00       	call   0xddb
+     ddb:	48 85 c0             	test   %rax,%rax
+     dde:	0f 85 77 01 00 00    	jne    0xf5b
+     de4:	e9 93 05 00 00       	jmp    0x137c
+     de9:	48 85 d2             	test   %rdx,%rdx
+     dec:	0f 89 a2 01 00 00    	jns    0xf94
+     df2:	48 85 d2             	test   %rdx,%rdx
+     df5:	0f 89 2a 03 00 00    	jns    0x1125
+     dfb:	48 8b 02             	mov    (%rdx),%rax
+     dfe:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     e03:	e9 74 05 00 00       	jmp    0x137c
+     e08:	48 85 d2             	test   %rdx,%rdx
+     e0b:	0f 89 a0 01 00 00    	jns    0xfb1
+     e11:	48 85 d2             	test   %rdx,%rdx
+     e14:	0f 89 37 03 00 00    	jns    0x1151
+     e1a:	0f b6 02             	movzbl (%rdx),%eax
+     e1d:	88 44 24 10          	mov    %al,0x10(%rsp)
+     e21:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+     e27:	e9 55 05 00 00       	jmp    0x1381
+     e2c:	48 85 d2             	test   %rdx,%rdx
+     e2f:	0f 89 99 01 00 00    	jns    0xfce
+     e35:	48 85 d2             	test   %rdx,%rdx
+     e38:	0f 89 63 03 00 00    	jns    0x11a1
+     e3e:	48 8b 02             	mov    (%rdx),%rax
+     e41:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     e46:	e9 31 05 00 00       	jmp    0x137c
+     e4b:	48 85 d2             	test   %rdx,%rdx
+     e4e:	0f 89 d1 01 00 00    	jns    0x1025
+     e54:	48 85 d2             	test   %rdx,%rdx
+     e57:	0f 89 b7 04 00 00    	jns    0x1314
+     e5d:	48 8b 02             	mov    (%rdx),%rax
+     e60:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+     e65:	e9 12 05 00 00       	jmp    0x137c
+     e6a:	48 85 d2             	test   %rdx,%rdx
+     e6d:	0f 89 cf 01 00 00    	jns    0x1042
+     e73:	48 85 d2             	test   %rdx,%rdx
+     e76:	0f 89 97 0c 00 00    	jns    0x1b13
+     e7c:	0f b7 02             	movzwl (%rdx),%eax
+     e7f:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+     e84:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+     e8a:	e9 f2 04 00 00       	jmp    0x1381
+     e8f:	48 85 d2             	test   %rdx,%rdx
+     e92:	0f 89 c7 01 00 00    	jns    0x105f
+     e98:	48 85 d2             	test   %rdx,%rdx
+     e9b:	0f 89 c4 0c 00 00    	jns    0x1b65
+     ea1:	8b 02                	mov    (%rdx),%eax
+     ea3:	89 44 24 10          	mov    %eax,0x10(%rsp)
+     ea7:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+     eac:	e9 d0 04 00 00       	jmp    0x1381
+     eb1:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     eb6:	be 02 00 00 00       	mov    $0x2,%esi
+     ebb:	e8 00 00 00 00       	call   0xec0
+     ec0:	48 85 c0             	test   %rax,%rax
+     ec3:	0f 85 ec 01 00 00    	jne    0x10b5
+     ec9:	e9 2c 23 00 00       	jmp    0x31fa
+     ece:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+     ed5:	00 
+     ed6:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     edd:	f7 d8                	neg    %eax
+     edf:	66 89 04 24          	mov    %ax,(%rsp)
+     ee3:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     eea:	48 b8 56 00 00 00 04 	movabs $0x400000056,%rax
+     ef1:	00 00 00 
+     ef4:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+     ef9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+     f00:	00 00 00 
+     f03:	48 89 e6             	mov    %rsp,%rsi
+     f06:	e8 00 00 00 00       	call   0xf0b
+     f0b:	48 85 c0             	test   %rax,%rax
+     f0e:	0f 84 68 01 00 00    	je     0x107c
+     f14:	ff 00                	incl   (%rax)
+     f16:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+     f1b:	e9 61 04 00 00       	jmp    0x1381
+     f20:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+     f27:	00 
+     f28:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     f2f:	f7 d8                	neg    %eax
+     f31:	66 89 04 24          	mov    %ax,(%rsp)
+     f35:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     f3c:	48 b8 5e 00 00 00 04 	movabs $0x40000005e,%rax
+     f43:	00 00 00 
+     f46:	e9 40 0c 00 00       	jmp    0x1b8b
+     f4b:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+     f52:	00 00 
+     f54:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+     f5b:	f7 d8                	neg    %eax
+     f5d:	66 89 04 24          	mov    %ax,(%rsp)
+     f61:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+     f68:	48 b8 81 00 00 00 04 	movabs $0x400000081,%rax
+     f6f:	00 00 00 
+     f72:	e9 c4 03 00 00       	jmp    0x133b
+     f77:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     f7c:	be 08 00 00 00       	mov    $0x8,%esi
+     f81:	e8 00 00 00 00       	call   0xf86
+     f86:	48 85 c0             	test   %rax,%rax
+     f89:	0f 85 7a 01 00 00    	jne    0x1109
+     f8f:	e9 e8 03 00 00       	jmp    0x137c
+     f94:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     f99:	be 08 00 00 00       	mov    $0x8,%esi
+     f9e:	e8 00 00 00 00       	call   0xfa3
+     fa3:	48 85 c0             	test   %rax,%rax
+     fa6:	0f 85 89 01 00 00    	jne    0x1135
+     fac:	e9 cb 03 00 00       	jmp    0x137c
+     fb1:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     fb6:	be 01 00 00 00       	mov    $0x1,%esi
+     fbb:	e8 00 00 00 00       	call   0xfc0
+     fc0:	48 85 c0             	test   %rax,%rax
+     fc3:	0f 85 94 01 00 00    	jne    0x115d
+     fc9:	e9 08 23 00 00       	jmp    0x32d6
+     fce:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+     fd3:	be 08 00 00 00       	mov    $0x8,%esi
+     fd8:	e8 00 00 00 00       	call   0xfdd
+     fdd:	48 85 c0             	test   %rax,%rax
+     fe0:	0f 85 cb 01 00 00    	jne    0x11b1
+     fe6:	e9 91 03 00 00       	jmp    0x137c
+     feb:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+     ff0:	be 01 00 00 00       	mov    $0x1,%esi
+     ff5:	e8 00 00 00 00       	call   0xffa
+     ffa:	48 85 c0             	test   %rax,%rax
+     ffd:	0f 85 d6 01 00 00    	jne    0x11d9
+    1003:	e9 aa 23 00 00       	jmp    0x33b2
+    1008:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    100d:	be 08 00 00 00       	mov    $0x8,%esi
+    1012:	e8 00 00 00 00       	call   0x1017
+    1017:	48 85 c0             	test   %rax,%rax
+    101a:	0f 85 0d 02 00 00    	jne    0x122d
+    1020:	e9 57 03 00 00       	jmp    0x137c
+    1025:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    102a:	be 08 00 00 00       	mov    $0x8,%esi
+    102f:	e8 00 00 00 00       	call   0x1034
+    1034:	48 85 c0             	test   %rax,%rax
+    1037:	0f 85 e7 02 00 00    	jne    0x1324
+    103d:	e9 3a 03 00 00       	jmp    0x137c
+    1042:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1047:	be 02 00 00 00       	mov    $0x2,%esi
+    104c:	e8 00 00 00 00       	call   0x1051
+    1051:	48 85 c0             	test   %rax,%rax
+    1054:	0f 85 c7 0a 00 00    	jne    0x1b21
+    105a:	e9 2f 24 00 00       	jmp    0x348e
+    105f:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1064:	be 04 00 00 00       	mov    $0x4,%esi
+    1069:	e8 00 00 00 00       	call   0x106e
+    106e:	48 85 c0             	test   %rax,%rax
+    1071:	0f 85 fd 0a 00 00    	jne    0x1b74
+    1077:	e9 58 0b 00 00       	jmp    0x1bd4
+    107c:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    1083:	00 
+    1084:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    108b:	00 00 00 
+    108e:	48 89 e6             	mov    %rsp,%rsi
+    1091:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    1096:	31 c9                	xor    %ecx,%ecx
+    1098:	e8 00 00 00 00       	call   0x109d
+    109d:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    10a2:	e9 da 02 00 00       	jmp    0x1381
+    10a7:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    10ae:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    10b5:	f7 d8                	neg    %eax
+    10b7:	66 89 04 24          	mov    %ax,(%rsp)
+    10bb:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    10c2:	48 b8 6c 00 00 00 04 	movabs $0x40000006c,%rax
+    10c9:	00 00 00 
+    10cc:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    10d1:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    10d8:	00 00 00 
+    10db:	48 89 e6             	mov    %rsp,%rsi
+    10de:	e8 00 00 00 00       	call   0x10e3
+    10e3:	48 85 c0             	test   %rax,%rax
+    10e6:	0f 84 ed 20 00 00    	je     0x31d9
+    10ec:	ff 00                	incl   (%rax)
+    10ee:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    10f4:	e9 88 02 00 00       	jmp    0x1381
+    10f9:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1100:	00 00 
+    1102:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1109:	f7 d8                	neg    %eax
+    110b:	66 89 04 24          	mov    %ax,(%rsp)
+    110f:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1116:	48 b8 9a 00 00 00 04 	movabs $0x40000009a,%rax
+    111d:	00 00 00 
+    1120:	e9 16 02 00 00       	jmp    0x133b
+    1125:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    112c:	00 00 
+    112e:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1135:	f7 d8                	neg    %eax
+    1137:	66 89 04 24          	mov    %ax,(%rsp)
+    113b:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1142:	48 b8 93 00 00 00 04 	movabs $0x400000093,%rax
+    1149:	00 00 00 
+    114c:	e9 ea 01 00 00       	jmp    0x133b
+    1151:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    1156:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    115d:	f7 d8                	neg    %eax
+    115f:	66 89 04 24          	mov    %ax,(%rsp)
+    1163:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    116a:	48 b8 7a 00 00 00 04 	movabs $0x40000007a,%rax
+    1171:	00 00 00 
+    1174:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1179:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1180:	00 00 00 
+    1183:	48 89 e6             	mov    %rsp,%rsi
+    1186:	e8 00 00 00 00       	call   0x118b
+    118b:	48 85 c0             	test   %rax,%rax
+    118e:	0f 84 21 21 00 00    	je     0x32b5
+    1194:	ff 00                	incl   (%rax)
+    1196:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    119c:	e9 e0 01 00 00       	jmp    0x1381
+    11a1:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    11a8:	00 00 
+    11aa:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    11b1:	f7 d8                	neg    %eax
+    11b3:	66 89 04 24          	mov    %ax,(%rsp)
+    11b7:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    11be:	48 b8 a1 00 00 00 04 	movabs $0x4000000a1,%rax
+    11c5:	00 00 00 
+    11c8:	e9 6e 01 00 00       	jmp    0x133b
+    11cd:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    11d2:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    11d9:	f7 d8                	neg    %eax
+    11db:	66 89 04 24          	mov    %ax,(%rsp)
+    11df:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    11e6:	48 b8 73 00 00 00 04 	movabs $0x400000073,%rax
+    11ed:	00 00 00 
+    11f0:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    11f5:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    11fc:	00 00 00 
+    11ff:	48 89 e6             	mov    %rsp,%rsi
+    1202:	e8 00 00 00 00       	call   0x1207
+    1207:	48 85 c0             	test   %rax,%rax
+    120a:	0f 84 81 21 00 00    	je     0x3391
+    1210:	ff 00                	incl   (%rax)
+    1212:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    1218:	e9 64 01 00 00       	jmp    0x1381
+    121d:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1224:	00 00 
+    1226:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    122d:	f7 d8                	neg    %eax
+    122f:	66 89 04 24          	mov    %ax,(%rsp)
+    1233:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    123a:	48 b8 a8 00 00 00 04 	movabs $0x4000000a8,%rax
+    1241:	00 00 00 
+    1244:	e9 f2 00 00 00       	jmp    0x133b
+    1249:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    1250:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1257:	f7 d8                	neg    %eax
+    1259:	66 89 04 24          	mov    %ax,(%rsp)
+    125d:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1264:	48 b8 65 00 00 00 04 	movabs $0x400000065,%rax
+    126b:	00 00 00 
+    126e:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1273:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    127a:	00 00 00 
+    127d:	48 89 e6             	mov    %rsp,%rsi
+    1280:	e8 00 00 00 00       	call   0x1285
+    1285:	48 85 c0             	test   %rax,%rax
+    1288:	0f 84 b3 21 00 00    	je     0x3441
+    128e:	ff 00                	incl   (%rax)
+    1290:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    1296:	e9 1c f8 ff ff       	jmp    0xab7
+    129b:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    12a2:	00 
+    12a3:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    12aa:	f7 d8                	neg    %eax
+    12ac:	66 89 04 24          	mov    %ax,(%rsp)
+    12b0:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    12b7:	48 b8 88 00 00 00 04 	movabs $0x400000088,%rax
+    12be:	00 00 00 
+    12c1:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    12c6:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    12cd:	00 00 00 
+    12d0:	48 89 e6             	mov    %rsp,%rsi
+    12d3:	e8 00 00 00 00       	call   0x12d8
+    12d8:	48 85 c0             	test   %rax,%rax
+    12db:	74 0c                	je     0x12e9
+    12dd:	ff 00                	incl   (%rax)
+    12df:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    12e4:	e9 ce f7 ff ff       	jmp    0xab7
+    12e9:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    12f0:	00 
+    12f1:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    12f8:	00 00 00 
+    12fb:	48 89 e6             	mov    %rsp,%rsi
+    12fe:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    1303:	31 c9                	xor    %ecx,%ecx
+    1305:	e8 00 00 00 00       	call   0x130a
+    130a:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    130f:	e9 a3 f7 ff ff       	jmp    0xab7
+    1314:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    131b:	00 00 
+    131d:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1324:	f7 d8                	neg    %eax
+    1326:	66 89 04 24          	mov    %ax,(%rsp)
+    132a:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1331:	48 b8 4e 00 00 00 04 	movabs $0x40000004e,%rax
+    1338:	00 00 00 
+    133b:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1340:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1347:	00 00 00 
+    134a:	48 89 e6             	mov    %rsp,%rsi
+    134d:	e8 00 00 00 00       	call   0x1352
+    1352:	48 85 c0             	test   %rax,%rax
+    1355:	74 04                	je     0x135b
+    1357:	ff 00                	incl   (%rax)
+    1359:	eb 21                	jmp    0x137c
+    135b:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    1362:	00 
+    1363:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    136a:	00 00 00 
+    136d:	48 89 e6             	mov    %rsp,%rsi
+    1370:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    1375:	31 c9                	xor    %ecx,%ecx
+    1377:	e8 00 00 00 00       	call   0x137c
+    137c:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+    1381:	4d 89 ac 24 58 5e 00 	mov    %r13,0x5e58(%r12)
+    1388:	00 
+    1389:	41 0f b7 57 34       	movzwl 0x34(%r15),%edx
+    138e:	41 8b 6f 0c          	mov    0xc(%r15),%ebp
+    1392:	48 01 da             	add    %rbx,%rdx
+    1395:	45 31 ed             	xor    %r13d,%r13d
+    1398:	83 fd 0b             	cmp    $0xb,%ebp
+    139b:	7f 2a                	jg     0x13c7
+    139d:	83 fd 03             	cmp    $0x3,%ebp
+    13a0:	7e 76                	jle    0x1418
+    13a2:	83 fd 06             	cmp    $0x6,%ebp
+    13a5:	0f 8f eb 00 00 00    	jg     0x1496
+    13ab:	83 fd 04             	cmp    $0x4,%ebp
+    13ae:	0f 84 61 03 00 00    	je     0x1715
+    13b4:	83 fd 05             	cmp    $0x5,%ebp
+    13b7:	0f 84 f6 02 00 00    	je     0x16b3
+    13bd:	83 fd 06             	cmp    $0x6,%ebp
+    13c0:	74 70                	je     0x1432
+    13c2:	e9 84 08 00 00       	jmp    0x1c4b
+    13c7:	83 fd 1d             	cmp    $0x1d,%ebp
+    13ca:	0f 8e 81 00 00 00    	jle    0x1451
+    13d0:	83 fd 25             	cmp    $0x25,%ebp
+    13d3:	0f 8f e4 00 00 00    	jg     0x14bd
+    13d9:	83 fd 1e             	cmp    $0x1e,%ebp
+    13dc:	0f 84 52 03 00 00    	je     0x1734
+    13e2:	83 fd 1f             	cmp    $0x1f,%ebp
+    13e5:	0f 84 e7 02 00 00    	je     0x16d2
+    13eb:	83 fd 20             	cmp    $0x20,%ebp
+    13ee:	0f 85 57 08 00 00    	jne    0x1c4b
+    13f4:	48 85 d2             	test   %rdx,%rdx
+    13f7:	0f 89 b8 04 00 00    	jns    0x18b5
+    13fd:	48 85 d2             	test   %rdx,%rdx
+    1400:	0f 89 91 06 00 00    	jns    0x1a97
+    1406:	0f b6 02             	movzbl (%rdx),%eax
+    1409:	88 44 24 10          	mov    %al,0x10(%rsp)
+    140d:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    1413:	e9 33 08 00 00       	jmp    0x1c4b
+    1418:	83 fd f4             	cmp    $0xfffffff4,%ebp
+    141b:	0f 8e ef 00 00 00    	jle    0x1510
+    1421:	8d 45 0b             	lea    0xb(%rbp),%eax
+    1424:	83 f8 02             	cmp    $0x2,%eax
+    1427:	72 79                	jb     0x14a2
+    1429:	83 fd 02             	cmp    $0x2,%ebp
+    142c:	0f 85 19 08 00 00    	jne    0x1c4b
+    1432:	48 85 d2             	test   %rdx,%rdx
+    1435:	0f 89 5b 02 00 00    	jns    0x1696
+    143b:	48 85 d2             	test   %rdx,%rdx
+    143e:	0f 89 d1 03 00 00    	jns    0x1815
+    1444:	48 8b 02             	mov    (%rdx),%rax
+    1447:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    144c:	e9 f5 07 00 00       	jmp    0x1c46
+    1451:	83 fd 11             	cmp    $0x11,%ebp
+    1454:	0f 8e c5 00 00 00    	jle    0x151f
+    145a:	83 fd 12             	cmp    $0x12,%ebp
+    145d:	0f 84 f1 01 00 00    	je     0x1654
+    1463:	83 fd 1c             	cmp    $0x1c,%ebp
+    1466:	74 3a                	je     0x14a2
+    1468:	83 fd 1d             	cmp    $0x1d,%ebp
+    146b:	0f 85 da 07 00 00    	jne    0x1c4b
+    1471:	48 85 d2             	test   %rdx,%rdx
+    1474:	0f 89 01 03 00 00    	jns    0x177b
+    147a:	48 85 d2             	test   %rdx,%rdx
+    147d:	0f 89 ee 04 00 00    	jns    0x1971
+    1483:	0f b7 02             	movzwl (%rdx),%eax
+    1486:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    148b:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    1491:	e9 b5 07 00 00       	jmp    0x1c4b
+    1496:	8d 45 f6             	lea    -0xa(%rbp),%eax
+    1499:	83 f8 02             	cmp    $0x2,%eax
+    149c:	0f 83 16 01 00 00    	jae    0x15b8
+    14a2:	48 85 d2             	test   %rdx,%rdx
+    14a5:	79 50                	jns    0x14f7
+    14a7:	48 85 d2             	test   %rdx,%rdx
+    14aa:	0f 89 c1 00 00 00    	jns    0x1571
+    14b0:	48 8b 02             	mov    (%rdx),%rax
+    14b3:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    14b8:	e9 44 01 00 00       	jmp    0x1601
+    14bd:	83 fd 26             	cmp    $0x26,%ebp
+    14c0:	0f 84 93 02 00 00    	je     0x1759
+    14c6:	83 fd 28             	cmp    $0x28,%ebp
+    14c9:	0f 84 27 02 00 00    	je     0x16f6
+    14cf:	83 fd 29             	cmp    $0x29,%ebp
+    14d2:	0f 85 73 07 00 00    	jne    0x1c4b
+    14d8:	48 85 d2             	test   %rdx,%rdx
+    14db:	0f 89 f1 03 00 00    	jns    0x18d2
+    14e1:	48 85 d2             	test   %rdx,%rdx
+    14e4:	0f 89 fd 05 00 00    	jns    0x1ae7
+    14ea:	48 8b 02             	mov    (%rdx),%rax
+    14ed:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    14f2:	e9 4f 07 00 00       	jmp    0x1c46
+    14f7:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    14fc:	be 08 00 00 00       	mov    $0x8,%esi
+    1501:	e8 00 00 00 00       	call   0x1506
+    1506:	48 85 c0             	test   %rax,%rax
+    1509:	75 76                	jne    0x1581
+    150b:	e9 f1 00 00 00       	jmp    0x1601
+    1510:	83 fd f3             	cmp    $0xfffffff3,%ebp
+    1513:	74 3a                	je     0x154f
+    1515:	83 fd f4             	cmp    $0xfffffff4,%ebp
+    1518:	74 13                	je     0x152d
+    151a:	e9 2c 07 00 00       	jmp    0x1c4b
+    151f:	83 fd 0c             	cmp    $0xc,%ebp
+    1522:	74 2b                	je     0x154f
+    1524:	83 fd 0d             	cmp    $0xd,%ebp
+    1527:	0f 85 1e 07 00 00    	jne    0x1c4b
+    152d:	48 85 d2             	test   %rdx,%rdx
+    1530:	0f 89 43 01 00 00    	jns    0x1679
+    1536:	48 85 d2             	test   %rdx,%rdx
+    1539:	0f 89 ab 02 00 00    	jns    0x17ea
+    153f:	8b 02                	mov    (%rdx),%eax
+    1541:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    1545:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    154a:	e9 fc 06 00 00       	jmp    0x1c4b
+    154f:	48 85 d2             	test   %rdx,%rdx
+    1552:	0f 89 04 01 00 00    	jns    0x165c
+    1558:	48 85 d2             	test   %rdx,%rdx
+    155b:	0f 89 37 02 00 00    	jns    0x1798
+    1561:	8b 02                	mov    (%rdx),%eax
+    1563:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    1567:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    156c:	e9 da 06 00 00       	jmp    0x1c4b
+    1571:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1578:	00 00 
+    157a:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1581:	f7 d8                	neg    %eax
+    1583:	66 89 04 24          	mov    %ax,(%rsp)
+    1587:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    158e:	48 b8 45 00 00 00 04 	movabs $0x400000045,%rax
+    1595:	00 00 00 
+    1598:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    159d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    15a4:	00 00 00 
+    15a7:	48 89 e6             	mov    %rsp,%rsi
+    15aa:	e8 00 00 00 00       	call   0x15af
+    15af:	48 85 c0             	test   %rax,%rax
+    15b2:	74 2c                	je     0x15e0
+    15b4:	ff 00                	incl   (%rax)
+    15b6:	eb 49                	jmp    0x1601
+    15b8:	83 fd 07             	cmp    $0x7,%ebp
+    15bb:	0f 85 8a 06 00 00    	jne    0x1c4b
+    15c1:	48 85 d2             	test   %rdx,%rdx
+    15c4:	0f 89 77 02 00 00    	jns    0x1841
+    15ca:	48 85 d2             	test   %rdx,%rdx
+    15cd:	0f 89 f0 03 00 00    	jns    0x19c3
+    15d3:	48 8b 02             	mov    (%rdx),%rax
+    15d6:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    15db:	e9 66 06 00 00       	jmp    0x1c46
+    15e0:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    15e7:	00 
+    15e8:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    15ef:	00 00 00 
+    15f2:	48 89 e6             	mov    %rsp,%rsi
+    15f5:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    15fa:	31 c9                	xor    %ecx,%ecx
+    15fc:	e8 00 00 00 00       	call   0x1601
+    1601:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+    1606:	83 fd 1c             	cmp    $0x1c,%ebp
+    1609:	0f 85 3c 06 00 00    	jne    0x1c4b
+    160f:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+    1616:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+    161d:	2b b7 
+    161f:	48 8b 00             	mov    (%rax),%rax
+    1622:	48 83 c0 10          	add    $0x10,%rax
+    1626:	79 0b                	jns    0x1633
+    1628:	31 c9                	xor    %ecx,%ecx
+    162a:	48 85 c0             	test   %rax,%rax
+    162d:	79 17                	jns    0x1646
+    162f:	8b 08                	mov    (%rax),%ecx
+    1631:	eb 13                	jmp    0x1646
+    1633:	48 89 e7             	mov    %rsp,%rdi
+    1636:	be 04 00 00 00       	mov    $0x4,%esi
+    163b:	48 89 c2             	mov    %rax,%rdx
+    163e:	e8 00 00 00 00       	call   0x1643
+    1643:	8b 0c 24             	mov    (%rsp),%ecx
+    1646:	83 e1 fe             	and    $0xfffffffe,%ecx
+    1649:	c1 e1 1e             	shl    $0x1e,%ecx
+    164c:	49 09 cd             	or     %rcx,%r13
+    164f:	e9 f7 05 00 00       	jmp    0x1c4b
+    1654:	49 89 d5             	mov    %rdx,%r13
+    1657:	e9 ef 05 00 00       	jmp    0x1c4b
+    165c:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1661:	be 04 00 00 00       	mov    $0x4,%esi
+    1666:	e8 00 00 00 00       	call   0x166b
+    166b:	48 85 c0             	test   %rax,%rax
+    166e:	0f 85 33 01 00 00    	jne    0x17a7
+    1674:	e9 ee 02 00 00       	jmp    0x1967
+    1679:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    167e:	be 04 00 00 00       	mov    $0x4,%esi
+    1683:	e8 00 00 00 00       	call   0x1688
+    1688:	48 85 c0             	test   %rax,%rax
+    168b:	0f 85 68 01 00 00    	jne    0x17f9
+    1691:	e9 08 0e 00 00       	jmp    0x249e
+    1696:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    169b:	be 08 00 00 00       	mov    $0x8,%esi
+    16a0:	e8 00 00 00 00       	call   0x16a5
+    16a5:	48 85 c0             	test   %rax,%rax
+    16a8:	0f 85 77 01 00 00    	jne    0x1825
+    16ae:	e9 93 05 00 00       	jmp    0x1c46
+    16b3:	48 85 d2             	test   %rdx,%rdx
+    16b6:	0f 89 a2 01 00 00    	jns    0x185e
+    16bc:	48 85 d2             	test   %rdx,%rdx
+    16bf:	0f 89 2a 03 00 00    	jns    0x19ef
+    16c5:	48 8b 02             	mov    (%rdx),%rax
+    16c8:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    16cd:	e9 74 05 00 00       	jmp    0x1c46
+    16d2:	48 85 d2             	test   %rdx,%rdx
+    16d5:	0f 89 a0 01 00 00    	jns    0x187b
+    16db:	48 85 d2             	test   %rdx,%rdx
+    16de:	0f 89 37 03 00 00    	jns    0x1a1b
+    16e4:	0f b6 02             	movzbl (%rdx),%eax
+    16e7:	88 44 24 10          	mov    %al,0x10(%rsp)
+    16eb:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    16f1:	e9 55 05 00 00       	jmp    0x1c4b
+    16f6:	48 85 d2             	test   %rdx,%rdx
+    16f9:	0f 89 99 01 00 00    	jns    0x1898
+    16ff:	48 85 d2             	test   %rdx,%rdx
+    1702:	0f 89 63 03 00 00    	jns    0x1a6b
+    1708:	48 8b 02             	mov    (%rdx),%rax
+    170b:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1710:	e9 31 05 00 00       	jmp    0x1c46
+    1715:	48 85 d2             	test   %rdx,%rdx
+    1718:	0f 89 d1 01 00 00    	jns    0x18ef
+    171e:	48 85 d2             	test   %rdx,%rdx
+    1721:	0f 89 b7 04 00 00    	jns    0x1bde
+    1727:	48 8b 02             	mov    (%rdx),%rax
+    172a:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    172f:	e9 12 05 00 00       	jmp    0x1c46
+    1734:	48 85 d2             	test   %rdx,%rdx
+    1737:	0f 89 cf 01 00 00    	jns    0x190c
+    173d:	48 85 d2             	test   %rdx,%rdx
+    1740:	0f 89 97 0c 00 00    	jns    0x23dd
+    1746:	0f b7 02             	movzwl (%rdx),%eax
+    1749:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    174e:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    1754:	e9 f2 04 00 00       	jmp    0x1c4b
+    1759:	48 85 d2             	test   %rdx,%rdx
+    175c:	0f 89 c7 01 00 00    	jns    0x1929
+    1762:	48 85 d2             	test   %rdx,%rdx
+    1765:	0f 89 c4 0c 00 00    	jns    0x242f
+    176b:	8b 02                	mov    (%rdx),%eax
+    176d:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    1771:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    1776:	e9 d0 04 00 00       	jmp    0x1c4b
+    177b:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1780:	be 02 00 00 00       	mov    $0x2,%esi
+    1785:	e8 00 00 00 00       	call   0x178a
+    178a:	48 85 c0             	test   %rax,%rax
+    178d:	0f 85 ec 01 00 00    	jne    0x197f
+    1793:	e9 8e 1a 00 00       	jmp    0x3226
+    1798:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    179f:	00 
+    17a0:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    17a7:	f7 d8                	neg    %eax
+    17a9:	66 89 04 24          	mov    %ax,(%rsp)
+    17ad:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    17b4:	48 b8 56 00 00 00 04 	movabs $0x400000056,%rax
+    17bb:	00 00 00 
+    17be:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    17c3:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    17ca:	00 00 00 
+    17cd:	48 89 e6             	mov    %rsp,%rsi
+    17d0:	e8 00 00 00 00       	call   0x17d5
+    17d5:	48 85 c0             	test   %rax,%rax
+    17d8:	0f 84 68 01 00 00    	je     0x1946
+    17de:	ff 00                	incl   (%rax)
+    17e0:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    17e5:	e9 61 04 00 00       	jmp    0x1c4b
+    17ea:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    17f1:	00 
+    17f2:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    17f9:	f7 d8                	neg    %eax
+    17fb:	66 89 04 24          	mov    %ax,(%rsp)
+    17ff:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1806:	48 b8 5e 00 00 00 04 	movabs $0x40000005e,%rax
+    180d:	00 00 00 
+    1810:	e9 40 0c 00 00       	jmp    0x2455
+    1815:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    181c:	00 00 
+    181e:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1825:	f7 d8                	neg    %eax
+    1827:	66 89 04 24          	mov    %ax,(%rsp)
+    182b:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1832:	48 b8 81 00 00 00 04 	movabs $0x400000081,%rax
+    1839:	00 00 00 
+    183c:	e9 c4 03 00 00       	jmp    0x1c05
+    1841:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    1846:	be 08 00 00 00       	mov    $0x8,%esi
+    184b:	e8 00 00 00 00       	call   0x1850
+    1850:	48 85 c0             	test   %rax,%rax
+    1853:	0f 85 7a 01 00 00    	jne    0x19d3
+    1859:	e9 e8 03 00 00       	jmp    0x1c46
+    185e:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    1863:	be 08 00 00 00       	mov    $0x8,%esi
+    1868:	e8 00 00 00 00       	call   0x186d
+    186d:	48 85 c0             	test   %rax,%rax
+    1870:	0f 85 89 01 00 00    	jne    0x19ff
+    1876:	e9 cb 03 00 00       	jmp    0x1c46
+    187b:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1880:	be 01 00 00 00       	mov    $0x1,%esi
+    1885:	e8 00 00 00 00       	call   0x188a
+    188a:	48 85 c0             	test   %rax,%rax
+    188d:	0f 85 94 01 00 00    	jne    0x1a27
+    1893:	e9 6a 1a 00 00       	jmp    0x3302
+    1898:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    189d:	be 08 00 00 00       	mov    $0x8,%esi
+    18a2:	e8 00 00 00 00       	call   0x18a7
+    18a7:	48 85 c0             	test   %rax,%rax
+    18aa:	0f 85 cb 01 00 00    	jne    0x1a7b
+    18b0:	e9 91 03 00 00       	jmp    0x1c46
+    18b5:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    18ba:	be 01 00 00 00       	mov    $0x1,%esi
+    18bf:	e8 00 00 00 00       	call   0x18c4
+    18c4:	48 85 c0             	test   %rax,%rax
+    18c7:	0f 85 d6 01 00 00    	jne    0x1aa3
+    18cd:	e9 0c 1b 00 00       	jmp    0x33de
+    18d2:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    18d7:	be 08 00 00 00       	mov    $0x8,%esi
+    18dc:	e8 00 00 00 00       	call   0x18e1
+    18e1:	48 85 c0             	test   %rax,%rax
+    18e4:	0f 85 0d 02 00 00    	jne    0x1af7
+    18ea:	e9 57 03 00 00       	jmp    0x1c46
+    18ef:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    18f4:	be 08 00 00 00       	mov    $0x8,%esi
+    18f9:	e8 00 00 00 00       	call   0x18fe
+    18fe:	48 85 c0             	test   %rax,%rax
+    1901:	0f 85 e7 02 00 00    	jne    0x1bee
+    1907:	e9 3a 03 00 00       	jmp    0x1c46
+    190c:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1911:	be 02 00 00 00       	mov    $0x2,%esi
+    1916:	e8 00 00 00 00       	call   0x191b
+    191b:	48 85 c0             	test   %rax,%rax
+    191e:	0f 85 c7 0a 00 00    	jne    0x23eb
+    1924:	e9 91 1b 00 00       	jmp    0x34ba
+    1929:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    192e:	be 04 00 00 00       	mov    $0x4,%esi
+    1933:	e8 00 00 00 00       	call   0x1938
+    1938:	48 85 c0             	test   %rax,%rax
+    193b:	0f 85 fd 0a 00 00    	jne    0x243e
+    1941:	e9 58 0b 00 00       	jmp    0x249e
+    1946:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    194d:	00 
+    194e:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1955:	00 00 00 
+    1958:	48 89 e6             	mov    %rsp,%rsi
+    195b:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    1960:	31 c9                	xor    %ecx,%ecx
+    1962:	e8 00 00 00 00       	call   0x1967
+    1967:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    196c:	e9 da 02 00 00       	jmp    0x1c4b
+    1971:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    1978:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    197f:	f7 d8                	neg    %eax
+    1981:	66 89 04 24          	mov    %ax,(%rsp)
+    1985:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    198c:	48 b8 6c 00 00 00 04 	movabs $0x40000006c,%rax
+    1993:	00 00 00 
+    1996:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    199b:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    19a2:	00 00 00 
+    19a5:	48 89 e6             	mov    %rsp,%rsi
+    19a8:	e8 00 00 00 00       	call   0x19ad
+    19ad:	48 85 c0             	test   %rax,%rax
+    19b0:	0f 84 4f 18 00 00    	je     0x3205
+    19b6:	ff 00                	incl   (%rax)
+    19b8:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    19be:	e9 88 02 00 00       	jmp    0x1c4b
+    19c3:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    19ca:	00 00 
+    19cc:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    19d3:	f7 d8                	neg    %eax
+    19d5:	66 89 04 24          	mov    %ax,(%rsp)
+    19d9:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    19e0:	48 b8 9a 00 00 00 04 	movabs $0x40000009a,%rax
+    19e7:	00 00 00 
+    19ea:	e9 16 02 00 00       	jmp    0x1c05
+    19ef:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    19f6:	00 00 
+    19f8:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    19ff:	f7 d8                	neg    %eax
+    1a01:	66 89 04 24          	mov    %ax,(%rsp)
+    1a05:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1a0c:	48 b8 93 00 00 00 04 	movabs $0x400000093,%rax
+    1a13:	00 00 00 
+    1a16:	e9 ea 01 00 00       	jmp    0x1c05
+    1a1b:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    1a20:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1a27:	f7 d8                	neg    %eax
+    1a29:	66 89 04 24          	mov    %ax,(%rsp)
+    1a2d:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1a34:	48 b8 7a 00 00 00 04 	movabs $0x40000007a,%rax
+    1a3b:	00 00 00 
+    1a3e:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1a43:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1a4a:	00 00 00 
+    1a4d:	48 89 e6             	mov    %rsp,%rsi
+    1a50:	e8 00 00 00 00       	call   0x1a55
+    1a55:	48 85 c0             	test   %rax,%rax
+    1a58:	0f 84 83 18 00 00    	je     0x32e1
+    1a5e:	ff 00                	incl   (%rax)
+    1a60:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    1a66:	e9 e0 01 00 00       	jmp    0x1c4b
+    1a6b:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1a72:	00 00 
+    1a74:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1a7b:	f7 d8                	neg    %eax
+    1a7d:	66 89 04 24          	mov    %ax,(%rsp)
+    1a81:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1a88:	48 b8 a1 00 00 00 04 	movabs $0x4000000a1,%rax
+    1a8f:	00 00 00 
+    1a92:	e9 6e 01 00 00       	jmp    0x1c05
+    1a97:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    1a9c:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1aa3:	f7 d8                	neg    %eax
+    1aa5:	66 89 04 24          	mov    %ax,(%rsp)
+    1aa9:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1ab0:	48 b8 73 00 00 00 04 	movabs $0x400000073,%rax
+    1ab7:	00 00 00 
+    1aba:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1abf:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1ac6:	00 00 00 
+    1ac9:	48 89 e6             	mov    %rsp,%rsi
+    1acc:	e8 00 00 00 00       	call   0x1ad1
+    1ad1:	48 85 c0             	test   %rax,%rax
+    1ad4:	0f 84 e3 18 00 00    	je     0x33bd
+    1ada:	ff 00                	incl   (%rax)
+    1adc:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    1ae2:	e9 64 01 00 00       	jmp    0x1c4b
+    1ae7:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1aee:	00 00 
+    1af0:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1af7:	f7 d8                	neg    %eax
+    1af9:	66 89 04 24          	mov    %ax,(%rsp)
+    1afd:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1b04:	48 b8 a8 00 00 00 04 	movabs $0x4000000a8,%rax
+    1b0b:	00 00 00 
+    1b0e:	e9 f2 00 00 00       	jmp    0x1c05
+    1b13:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    1b1a:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1b21:	f7 d8                	neg    %eax
+    1b23:	66 89 04 24          	mov    %ax,(%rsp)
+    1b27:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1b2e:	48 b8 65 00 00 00 04 	movabs $0x400000065,%rax
+    1b35:	00 00 00 
+    1b38:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1b3d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1b44:	00 00 00 
+    1b47:	48 89 e6             	mov    %rsp,%rsi
+    1b4a:	e8 00 00 00 00       	call   0x1b4f
+    1b4f:	48 85 c0             	test   %rax,%rax
+    1b52:	0f 84 15 19 00 00    	je     0x346d
+    1b58:	ff 00                	incl   (%rax)
+    1b5a:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    1b60:	e9 1c f8 ff ff       	jmp    0x1381
+    1b65:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    1b6c:	00 
+    1b6d:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1b74:	f7 d8                	neg    %eax
+    1b76:	66 89 04 24          	mov    %ax,(%rsp)
+    1b7a:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1b81:	48 b8 88 00 00 00 04 	movabs $0x400000088,%rax
+    1b88:	00 00 00 
+    1b8b:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1b90:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1b97:	00 00 00 
+    1b9a:	48 89 e6             	mov    %rsp,%rsi
+    1b9d:	e8 00 00 00 00       	call   0x1ba2
+    1ba2:	48 85 c0             	test   %rax,%rax
+    1ba5:	74 0c                	je     0x1bb3
+    1ba7:	ff 00                	incl   (%rax)
+    1ba9:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    1bae:	e9 ce f7 ff ff       	jmp    0x1381
+    1bb3:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    1bba:	00 
+    1bbb:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1bc2:	00 00 00 
+    1bc5:	48 89 e6             	mov    %rsp,%rsi
+    1bc8:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    1bcd:	31 c9                	xor    %ecx,%ecx
+    1bcf:	e8 00 00 00 00       	call   0x1bd4
+    1bd4:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    1bd9:	e9 a3 f7 ff ff       	jmp    0x1381
+    1bde:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1be5:	00 00 
+    1be7:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1bee:	f7 d8                	neg    %eax
+    1bf0:	66 89 04 24          	mov    %ax,(%rsp)
+    1bf4:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1bfb:	48 b8 4e 00 00 00 04 	movabs $0x40000004e,%rax
+    1c02:	00 00 00 
+    1c05:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1c0a:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1c11:	00 00 00 
+    1c14:	48 89 e6             	mov    %rsp,%rsi
+    1c17:	e8 00 00 00 00       	call   0x1c1c
+    1c1c:	48 85 c0             	test   %rax,%rax
+    1c1f:	74 04                	je     0x1c25
+    1c21:	ff 00                	incl   (%rax)
+    1c23:	eb 21                	jmp    0x1c46
+    1c25:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    1c2c:	00 
+    1c2d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1c34:	00 00 00 
+    1c37:	48 89 e6             	mov    %rsp,%rsi
+    1c3a:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    1c3f:	31 c9                	xor    %ecx,%ecx
+    1c41:	e8 00 00 00 00       	call   0x1c46
+    1c46:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+    1c4b:	4d 89 ac 24 60 5e 00 	mov    %r13,0x5e60(%r12)
+    1c52:	00 
+    1c53:	41 0f b7 57 38       	movzwl 0x38(%r15),%edx
+    1c58:	41 8b 6f 10          	mov    0x10(%r15),%ebp
+    1c5c:	48 01 da             	add    %rbx,%rdx
+    1c5f:	45 31 ed             	xor    %r13d,%r13d
+    1c62:	83 fd 0b             	cmp    $0xb,%ebp
+    1c65:	7f 2a                	jg     0x1c91
+    1c67:	83 fd 03             	cmp    $0x3,%ebp
+    1c6a:	7e 76                	jle    0x1ce2
+    1c6c:	83 fd 06             	cmp    $0x6,%ebp
+    1c6f:	0f 8f eb 00 00 00    	jg     0x1d60
+    1c75:	83 fd 04             	cmp    $0x4,%ebp
+    1c78:	0f 84 61 03 00 00    	je     0x1fdf
+    1c7e:	83 fd 05             	cmp    $0x5,%ebp
+    1c81:	0f 84 f6 02 00 00    	je     0x1f7d
+    1c87:	83 fd 06             	cmp    $0x6,%ebp
+    1c8a:	74 70                	je     0x1cfc
+    1c8c:	e9 84 08 00 00       	jmp    0x2515
+    1c91:	83 fd 1d             	cmp    $0x1d,%ebp
+    1c94:	0f 8e 81 00 00 00    	jle    0x1d1b
+    1c9a:	83 fd 25             	cmp    $0x25,%ebp
+    1c9d:	0f 8f e4 00 00 00    	jg     0x1d87
+    1ca3:	83 fd 1e             	cmp    $0x1e,%ebp
+    1ca6:	0f 84 52 03 00 00    	je     0x1ffe
+    1cac:	83 fd 1f             	cmp    $0x1f,%ebp
+    1caf:	0f 84 e7 02 00 00    	je     0x1f9c
+    1cb5:	83 fd 20             	cmp    $0x20,%ebp
+    1cb8:	0f 85 57 08 00 00    	jne    0x2515
+    1cbe:	48 85 d2             	test   %rdx,%rdx
+    1cc1:	0f 89 b8 04 00 00    	jns    0x217f
+    1cc7:	48 85 d2             	test   %rdx,%rdx
+    1cca:	0f 89 91 06 00 00    	jns    0x2361
+    1cd0:	0f b6 02             	movzbl (%rdx),%eax
+    1cd3:	88 44 24 10          	mov    %al,0x10(%rsp)
+    1cd7:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    1cdd:	e9 33 08 00 00       	jmp    0x2515
+    1ce2:	83 fd f4             	cmp    $0xfffffff4,%ebp
+    1ce5:	0f 8e ef 00 00 00    	jle    0x1dda
+    1ceb:	8d 45 0b             	lea    0xb(%rbp),%eax
+    1cee:	83 f8 02             	cmp    $0x2,%eax
+    1cf1:	72 79                	jb     0x1d6c
+    1cf3:	83 fd 02             	cmp    $0x2,%ebp
+    1cf6:	0f 85 19 08 00 00    	jne    0x2515
+    1cfc:	48 85 d2             	test   %rdx,%rdx
+    1cff:	0f 89 5b 02 00 00    	jns    0x1f60
+    1d05:	48 85 d2             	test   %rdx,%rdx
+    1d08:	0f 89 d1 03 00 00    	jns    0x20df
+    1d0e:	48 8b 02             	mov    (%rdx),%rax
+    1d11:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1d16:	e9 f5 07 00 00       	jmp    0x2510
+    1d1b:	83 fd 11             	cmp    $0x11,%ebp
+    1d1e:	0f 8e c5 00 00 00    	jle    0x1de9
+    1d24:	83 fd 12             	cmp    $0x12,%ebp
+    1d27:	0f 84 f1 01 00 00    	je     0x1f1e
+    1d2d:	83 fd 1c             	cmp    $0x1c,%ebp
+    1d30:	74 3a                	je     0x1d6c
+    1d32:	83 fd 1d             	cmp    $0x1d,%ebp
+    1d35:	0f 85 da 07 00 00    	jne    0x2515
+    1d3b:	48 85 d2             	test   %rdx,%rdx
+    1d3e:	0f 89 01 03 00 00    	jns    0x2045
+    1d44:	48 85 d2             	test   %rdx,%rdx
+    1d47:	0f 89 ee 04 00 00    	jns    0x223b
+    1d4d:	0f b7 02             	movzwl (%rdx),%eax
+    1d50:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    1d55:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    1d5b:	e9 b5 07 00 00       	jmp    0x2515
+    1d60:	8d 45 f6             	lea    -0xa(%rbp),%eax
+    1d63:	83 f8 02             	cmp    $0x2,%eax
+    1d66:	0f 83 16 01 00 00    	jae    0x1e82
+    1d6c:	48 85 d2             	test   %rdx,%rdx
+    1d6f:	79 50                	jns    0x1dc1
+    1d71:	48 85 d2             	test   %rdx,%rdx
+    1d74:	0f 89 c1 00 00 00    	jns    0x1e3b
+    1d7a:	48 8b 02             	mov    (%rdx),%rax
+    1d7d:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1d82:	e9 44 01 00 00       	jmp    0x1ecb
+    1d87:	83 fd 26             	cmp    $0x26,%ebp
+    1d8a:	0f 84 93 02 00 00    	je     0x2023
+    1d90:	83 fd 28             	cmp    $0x28,%ebp
+    1d93:	0f 84 27 02 00 00    	je     0x1fc0
+    1d99:	83 fd 29             	cmp    $0x29,%ebp
+    1d9c:	0f 85 73 07 00 00    	jne    0x2515
+    1da2:	48 85 d2             	test   %rdx,%rdx
+    1da5:	0f 89 f1 03 00 00    	jns    0x219c
+    1dab:	48 85 d2             	test   %rdx,%rdx
+    1dae:	0f 89 fd 05 00 00    	jns    0x23b1
+    1db4:	48 8b 02             	mov    (%rdx),%rax
+    1db7:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1dbc:	e9 4f 07 00 00       	jmp    0x2510
+    1dc1:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    1dc6:	be 08 00 00 00       	mov    $0x8,%esi
+    1dcb:	e8 00 00 00 00       	call   0x1dd0
+    1dd0:	48 85 c0             	test   %rax,%rax
+    1dd3:	75 76                	jne    0x1e4b
+    1dd5:	e9 f1 00 00 00       	jmp    0x1ecb
+    1dda:	83 fd f3             	cmp    $0xfffffff3,%ebp
+    1ddd:	74 3a                	je     0x1e19
+    1ddf:	83 fd f4             	cmp    $0xfffffff4,%ebp
+    1de2:	74 13                	je     0x1df7
+    1de4:	e9 2c 07 00 00       	jmp    0x2515
+    1de9:	83 fd 0c             	cmp    $0xc,%ebp
+    1dec:	74 2b                	je     0x1e19
+    1dee:	83 fd 0d             	cmp    $0xd,%ebp
+    1df1:	0f 85 1e 07 00 00    	jne    0x2515
+    1df7:	48 85 d2             	test   %rdx,%rdx
+    1dfa:	0f 89 43 01 00 00    	jns    0x1f43
+    1e00:	48 85 d2             	test   %rdx,%rdx
+    1e03:	0f 89 ab 02 00 00    	jns    0x20b4
+    1e09:	8b 02                	mov    (%rdx),%eax
+    1e0b:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    1e0f:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    1e14:	e9 fc 06 00 00       	jmp    0x2515
+    1e19:	48 85 d2             	test   %rdx,%rdx
+    1e1c:	0f 89 04 01 00 00    	jns    0x1f26
+    1e22:	48 85 d2             	test   %rdx,%rdx
+    1e25:	0f 89 37 02 00 00    	jns    0x2062
+    1e2b:	8b 02                	mov    (%rdx),%eax
+    1e2d:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    1e31:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    1e36:	e9 da 06 00 00       	jmp    0x2515
+    1e3b:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    1e42:	00 00 
+    1e44:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    1e4b:	f7 d8                	neg    %eax
+    1e4d:	66 89 04 24          	mov    %ax,(%rsp)
+    1e51:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    1e58:	48 b8 45 00 00 00 04 	movabs $0x400000045,%rax
+    1e5f:	00 00 00 
+    1e62:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    1e67:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1e6e:	00 00 00 
+    1e71:	48 89 e6             	mov    %rsp,%rsi
+    1e74:	e8 00 00 00 00       	call   0x1e79
+    1e79:	48 85 c0             	test   %rax,%rax
+    1e7c:	74 2c                	je     0x1eaa
+    1e7e:	ff 00                	incl   (%rax)
+    1e80:	eb 49                	jmp    0x1ecb
+    1e82:	83 fd 07             	cmp    $0x7,%ebp
+    1e85:	0f 85 8a 06 00 00    	jne    0x2515
+    1e8b:	48 85 d2             	test   %rdx,%rdx
+    1e8e:	0f 89 77 02 00 00    	jns    0x210b
+    1e94:	48 85 d2             	test   %rdx,%rdx
+    1e97:	0f 89 f0 03 00 00    	jns    0x228d
+    1e9d:	48 8b 02             	mov    (%rdx),%rax
+    1ea0:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1ea5:	e9 66 06 00 00       	jmp    0x2510
+    1eaa:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    1eb1:	00 
+    1eb2:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    1eb9:	00 00 00 
+    1ebc:	48 89 e6             	mov    %rsp,%rsi
+    1ebf:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    1ec4:	31 c9                	xor    %ecx,%ecx
+    1ec6:	e8 00 00 00 00       	call   0x1ecb
+    1ecb:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+    1ed0:	83 fd 1c             	cmp    $0x1c,%ebp
+    1ed3:	0f 85 3c 06 00 00    	jne    0x2515
+    1ed9:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+    1ee0:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+    1ee7:	2b b7 
+    1ee9:	48 8b 00             	mov    (%rax),%rax
+    1eec:	48 83 c0 10          	add    $0x10,%rax
+    1ef0:	79 0b                	jns    0x1efd
+    1ef2:	31 c9                	xor    %ecx,%ecx
+    1ef4:	48 85 c0             	test   %rax,%rax
+    1ef7:	79 17                	jns    0x1f10
+    1ef9:	8b 08                	mov    (%rax),%ecx
+    1efb:	eb 13                	jmp    0x1f10
+    1efd:	48 89 e7             	mov    %rsp,%rdi
+    1f00:	be 04 00 00 00       	mov    $0x4,%esi
+    1f05:	48 89 c2             	mov    %rax,%rdx
+    1f08:	e8 00 00 00 00       	call   0x1f0d
+    1f0d:	8b 0c 24             	mov    (%rsp),%ecx
+    1f10:	83 e1 fe             	and    $0xfffffffe,%ecx
+    1f13:	c1 e1 1e             	shl    $0x1e,%ecx
+    1f16:	49 09 cd             	or     %rcx,%r13
+    1f19:	e9 f7 05 00 00       	jmp    0x2515
+    1f1e:	49 89 d5             	mov    %rdx,%r13
+    1f21:	e9 ef 05 00 00       	jmp    0x2515
+    1f26:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1f2b:	be 04 00 00 00       	mov    $0x4,%esi
+    1f30:	e8 00 00 00 00       	call   0x1f35
+    1f35:	48 85 c0             	test   %rax,%rax
+    1f38:	0f 85 33 01 00 00    	jne    0x2071
+    1f3e:	e9 ee 02 00 00       	jmp    0x2231
+    1f43:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    1f48:	be 04 00 00 00       	mov    $0x4,%esi
+    1f4d:	e8 00 00 00 00       	call   0x1f52
+    1f52:	48 85 c0             	test   %rax,%rax
+    1f55:	0f 85 68 01 00 00    	jne    0x20c3
+    1f5b:	e9 30 0e 00 00       	jmp    0x2d90
+    1f60:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    1f65:	be 08 00 00 00       	mov    $0x8,%esi
+    1f6a:	e8 00 00 00 00       	call   0x1f6f
+    1f6f:	48 85 c0             	test   %rax,%rax
+    1f72:	0f 85 77 01 00 00    	jne    0x20ef
+    1f78:	e9 93 05 00 00       	jmp    0x2510
+    1f7d:	48 85 d2             	test   %rdx,%rdx
+    1f80:	0f 89 a2 01 00 00    	jns    0x2128
+    1f86:	48 85 d2             	test   %rdx,%rdx
+    1f89:	0f 89 2a 03 00 00    	jns    0x22b9
+    1f8f:	48 8b 02             	mov    (%rdx),%rax
+    1f92:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1f97:	e9 74 05 00 00       	jmp    0x2510
+    1f9c:	48 85 d2             	test   %rdx,%rdx
+    1f9f:	0f 89 a0 01 00 00    	jns    0x2145
+    1fa5:	48 85 d2             	test   %rdx,%rdx
+    1fa8:	0f 89 37 03 00 00    	jns    0x22e5
+    1fae:	0f b6 02             	movzbl (%rdx),%eax
+    1fb1:	88 44 24 10          	mov    %al,0x10(%rsp)
+    1fb5:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    1fbb:	e9 55 05 00 00       	jmp    0x2515
+    1fc0:	48 85 d2             	test   %rdx,%rdx
+    1fc3:	0f 89 99 01 00 00    	jns    0x2162
+    1fc9:	48 85 d2             	test   %rdx,%rdx
+    1fcc:	0f 89 63 03 00 00    	jns    0x2335
+    1fd2:	48 8b 02             	mov    (%rdx),%rax
+    1fd5:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1fda:	e9 31 05 00 00       	jmp    0x2510
+    1fdf:	48 85 d2             	test   %rdx,%rdx
+    1fe2:	0f 89 d1 01 00 00    	jns    0x21b9
+    1fe8:	48 85 d2             	test   %rdx,%rdx
+    1feb:	0f 89 b7 04 00 00    	jns    0x24a8
+    1ff1:	48 8b 02             	mov    (%rdx),%rax
+    1ff4:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    1ff9:	e9 12 05 00 00       	jmp    0x2510
+    1ffe:	48 85 d2             	test   %rdx,%rdx
+    2001:	0f 89 cf 01 00 00    	jns    0x21d6
+    2007:	48 85 d2             	test   %rdx,%rdx
+    200a:	0f 89 bf 0c 00 00    	jns    0x2ccf
+    2010:	0f b7 02             	movzwl (%rdx),%eax
+    2013:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    2018:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    201e:	e9 f2 04 00 00       	jmp    0x2515
+    2023:	48 85 d2             	test   %rdx,%rdx
+    2026:	0f 89 c7 01 00 00    	jns    0x21f3
+    202c:	48 85 d2             	test   %rdx,%rdx
+    202f:	0f 89 ec 0c 00 00    	jns    0x2d21
+    2035:	8b 02                	mov    (%rdx),%eax
+    2037:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    203b:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    2040:	e9 d0 04 00 00       	jmp    0x2515
+    2045:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    204a:	be 02 00 00 00       	mov    $0x2,%esi
+    204f:	e8 00 00 00 00       	call   0x2054
+    2054:	48 85 c0             	test   %rax,%rax
+    2057:	0f 85 ec 01 00 00    	jne    0x2249
+    205d:	e9 f0 11 00 00       	jmp    0x3252
+    2062:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    2069:	00 
+    206a:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2071:	f7 d8                	neg    %eax
+    2073:	66 89 04 24          	mov    %ax,(%rsp)
+    2077:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    207e:	48 b8 56 00 00 00 04 	movabs $0x400000056,%rax
+    2085:	00 00 00 
+    2088:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    208d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2094:	00 00 00 
+    2097:	48 89 e6             	mov    %rsp,%rsi
+    209a:	e8 00 00 00 00       	call   0x209f
+    209f:	48 85 c0             	test   %rax,%rax
+    20a2:	0f 84 68 01 00 00    	je     0x2210
+    20a8:	ff 00                	incl   (%rax)
+    20aa:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    20af:	e9 61 04 00 00       	jmp    0x2515
+    20b4:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    20bb:	00 
+    20bc:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    20c3:	f7 d8                	neg    %eax
+    20c5:	66 89 04 24          	mov    %ax,(%rsp)
+    20c9:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    20d0:	48 b8 5e 00 00 00 04 	movabs $0x40000005e,%rax
+    20d7:	00 00 00 
+    20da:	e9 68 0c 00 00       	jmp    0x2d47
+    20df:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    20e6:	00 00 
+    20e8:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    20ef:	f7 d8                	neg    %eax
+    20f1:	66 89 04 24          	mov    %ax,(%rsp)
+    20f5:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    20fc:	48 b8 81 00 00 00 04 	movabs $0x400000081,%rax
+    2103:	00 00 00 
+    2106:	e9 c4 03 00 00       	jmp    0x24cf
+    210b:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2110:	be 08 00 00 00       	mov    $0x8,%esi
+    2115:	e8 00 00 00 00       	call   0x211a
+    211a:	48 85 c0             	test   %rax,%rax
+    211d:	0f 85 7a 01 00 00    	jne    0x229d
+    2123:	e9 e8 03 00 00       	jmp    0x2510
+    2128:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    212d:	be 08 00 00 00       	mov    $0x8,%esi
+    2132:	e8 00 00 00 00       	call   0x2137
+    2137:	48 85 c0             	test   %rax,%rax
+    213a:	0f 85 89 01 00 00    	jne    0x22c9
+    2140:	e9 cb 03 00 00       	jmp    0x2510
+    2145:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    214a:	be 01 00 00 00       	mov    $0x1,%esi
+    214f:	e8 00 00 00 00       	call   0x2154
+    2154:	48 85 c0             	test   %rax,%rax
+    2157:	0f 85 94 01 00 00    	jne    0x22f1
+    215d:	e9 cc 11 00 00       	jmp    0x332e
+    2162:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2167:	be 08 00 00 00       	mov    $0x8,%esi
+    216c:	e8 00 00 00 00       	call   0x2171
+    2171:	48 85 c0             	test   %rax,%rax
+    2174:	0f 85 cb 01 00 00    	jne    0x2345
+    217a:	e9 91 03 00 00       	jmp    0x2510
+    217f:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    2184:	be 01 00 00 00       	mov    $0x1,%esi
+    2189:	e8 00 00 00 00       	call   0x218e
+    218e:	48 85 c0             	test   %rax,%rax
+    2191:	0f 85 d6 01 00 00    	jne    0x236d
+    2197:	e9 6e 12 00 00       	jmp    0x340a
+    219c:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    21a1:	be 08 00 00 00       	mov    $0x8,%esi
+    21a6:	e8 00 00 00 00       	call   0x21ab
+    21ab:	48 85 c0             	test   %rax,%rax
+    21ae:	0f 85 0d 02 00 00    	jne    0x23c1
+    21b4:	e9 57 03 00 00       	jmp    0x2510
+    21b9:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    21be:	be 08 00 00 00       	mov    $0x8,%esi
+    21c3:	e8 00 00 00 00       	call   0x21c8
+    21c8:	48 85 c0             	test   %rax,%rax
+    21cb:	0f 85 e7 02 00 00    	jne    0x24b8
+    21d1:	e9 3a 03 00 00       	jmp    0x2510
+    21d6:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    21db:	be 02 00 00 00       	mov    $0x2,%esi
+    21e0:	e8 00 00 00 00       	call   0x21e5
+    21e5:	48 85 c0             	test   %rax,%rax
+    21e8:	0f 85 ef 0a 00 00    	jne    0x2cdd
+    21ee:	e9 f3 12 00 00       	jmp    0x34e6
+    21f3:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    21f8:	be 04 00 00 00       	mov    $0x4,%esi
+    21fd:	e8 00 00 00 00       	call   0x2202
+    2202:	48 85 c0             	test   %rax,%rax
+    2205:	0f 85 25 0b 00 00    	jne    0x2d30
+    220b:	e9 80 0b 00 00       	jmp    0x2d90
+    2210:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    2217:	00 
+    2218:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    221f:	00 00 00 
+    2222:	48 89 e6             	mov    %rsp,%rsi
+    2225:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    222a:	31 c9                	xor    %ecx,%ecx
+    222c:	e8 00 00 00 00       	call   0x2231
+    2231:	4c 63 6c 24 10       	movslq 0x10(%rsp),%r13
+    2236:	e9 da 02 00 00       	jmp    0x2515
+    223b:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    2242:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2249:	f7 d8                	neg    %eax
+    224b:	66 89 04 24          	mov    %ax,(%rsp)
+    224f:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2256:	48 b8 6c 00 00 00 04 	movabs $0x40000006c,%rax
+    225d:	00 00 00 
+    2260:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2265:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    226c:	00 00 00 
+    226f:	48 89 e6             	mov    %rsp,%rsi
+    2272:	e8 00 00 00 00       	call   0x2277
+    2277:	48 85 c0             	test   %rax,%rax
+    227a:	0f 84 b1 0f 00 00    	je     0x3231
+    2280:	ff 00                	incl   (%rax)
+    2282:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    2288:	e9 88 02 00 00       	jmp    0x2515
+    228d:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2294:	00 00 
+    2296:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    229d:	f7 d8                	neg    %eax
+    229f:	66 89 04 24          	mov    %ax,(%rsp)
+    22a3:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    22aa:	48 b8 9a 00 00 00 04 	movabs $0x40000009a,%rax
+    22b1:	00 00 00 
+    22b4:	e9 16 02 00 00       	jmp    0x24cf
+    22b9:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    22c0:	00 00 
+    22c2:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    22c9:	f7 d8                	neg    %eax
+    22cb:	66 89 04 24          	mov    %ax,(%rsp)
+    22cf:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    22d6:	48 b8 93 00 00 00 04 	movabs $0x400000093,%rax
+    22dd:	00 00 00 
+    22e0:	e9 ea 01 00 00       	jmp    0x24cf
+    22e5:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    22ea:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    22f1:	f7 d8                	neg    %eax
+    22f3:	66 89 04 24          	mov    %ax,(%rsp)
+    22f7:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    22fe:	48 b8 7a 00 00 00 04 	movabs $0x40000007a,%rax
+    2305:	00 00 00 
+    2308:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    230d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2314:	00 00 00 
+    2317:	48 89 e6             	mov    %rsp,%rsi
+    231a:	e8 00 00 00 00       	call   0x231f
+    231f:	48 85 c0             	test   %rax,%rax
+    2322:	0f 84 e5 0f 00 00    	je     0x330d
+    2328:	ff 00                	incl   (%rax)
+    232a:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    2330:	e9 e0 01 00 00       	jmp    0x2515
+    2335:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    233c:	00 00 
+    233e:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2345:	f7 d8                	neg    %eax
+    2347:	66 89 04 24          	mov    %ax,(%rsp)
+    234b:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2352:	48 b8 a1 00 00 00 04 	movabs $0x4000000a1,%rax
+    2359:	00 00 00 
+    235c:	e9 6e 01 00 00       	jmp    0x24cf
+    2361:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    2366:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    236d:	f7 d8                	neg    %eax
+    236f:	66 89 04 24          	mov    %ax,(%rsp)
+    2373:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    237a:	48 b8 73 00 00 00 04 	movabs $0x400000073,%rax
+    2381:	00 00 00 
+    2384:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2389:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2390:	00 00 00 
+    2393:	48 89 e6             	mov    %rsp,%rsi
+    2396:	e8 00 00 00 00       	call   0x239b
+    239b:	48 85 c0             	test   %rax,%rax
+    239e:	0f 84 45 10 00 00    	je     0x33e9
+    23a4:	ff 00                	incl   (%rax)
+    23a6:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    23ac:	e9 64 01 00 00       	jmp    0x2515
+    23b1:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    23b8:	00 00 
+    23ba:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    23c1:	f7 d8                	neg    %eax
+    23c3:	66 89 04 24          	mov    %ax,(%rsp)
+    23c7:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    23ce:	48 b8 a8 00 00 00 04 	movabs $0x4000000a8,%rax
+    23d5:	00 00 00 
+    23d8:	e9 f2 00 00 00       	jmp    0x24cf
+    23dd:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    23e4:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    23eb:	f7 d8                	neg    %eax
+    23ed:	66 89 04 24          	mov    %ax,(%rsp)
+    23f1:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    23f8:	48 b8 65 00 00 00 04 	movabs $0x400000065,%rax
+    23ff:	00 00 00 
+    2402:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2407:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    240e:	00 00 00 
+    2411:	48 89 e6             	mov    %rsp,%rsi
+    2414:	e8 00 00 00 00       	call   0x2419
+    2419:	48 85 c0             	test   %rax,%rax
+    241c:	0f 84 77 10 00 00    	je     0x3499
+    2422:	ff 00                	incl   (%rax)
+    2424:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    242a:	e9 1c f8 ff ff       	jmp    0x1c4b
+    242f:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    2436:	00 
+    2437:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    243e:	f7 d8                	neg    %eax
+    2440:	66 89 04 24          	mov    %ax,(%rsp)
+    2444:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    244b:	48 b8 88 00 00 00 04 	movabs $0x400000088,%rax
+    2452:	00 00 00 
+    2455:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    245a:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2461:	00 00 00 
+    2464:	48 89 e6             	mov    %rsp,%rsi
+    2467:	e8 00 00 00 00       	call   0x246c
+    246c:	48 85 c0             	test   %rax,%rax
+    246f:	74 0c                	je     0x247d
+    2471:	ff 00                	incl   (%rax)
+    2473:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    2478:	e9 ce f7 ff ff       	jmp    0x1c4b
+    247d:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    2484:	00 
+    2485:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    248c:	00 00 00 
+    248f:	48 89 e6             	mov    %rsp,%rsi
+    2492:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    2497:	31 c9                	xor    %ecx,%ecx
+    2499:	e8 00 00 00 00       	call   0x249e
+    249e:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    24a3:	e9 a3 f7 ff ff       	jmp    0x1c4b
+    24a8:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    24af:	00 00 
+    24b1:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    24b8:	f7 d8                	neg    %eax
+    24ba:	66 89 04 24          	mov    %ax,(%rsp)
+    24be:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    24c5:	48 b8 4e 00 00 00 04 	movabs $0x40000004e,%rax
+    24cc:	00 00 00 
+    24cf:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    24d4:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    24db:	00 00 00 
+    24de:	48 89 e6             	mov    %rsp,%rsi
+    24e1:	e8 00 00 00 00       	call   0x24e6
+    24e6:	48 85 c0             	test   %rax,%rax
+    24e9:	74 04                	je     0x24ef
+    24eb:	ff 00                	incl   (%rax)
+    24ed:	eb 21                	jmp    0x2510
+    24ef:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    24f6:	00 
+    24f7:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    24fe:	00 00 00 
+    2501:	48 89 e6             	mov    %rsp,%rsi
+    2504:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    2509:	31 c9                	xor    %ecx,%ecx
+    250b:	e8 00 00 00 00       	call   0x2510
+    2510:	4c 8b 6c 24 18       	mov    0x18(%rsp),%r13
+    2515:	4d 89 ac 24 68 5e 00 	mov    %r13,0x5e68(%r12)
+    251c:	00 
+    251d:	41 0f b7 57 3c       	movzwl 0x3c(%r15),%edx
+    2522:	45 8b 6f 14          	mov    0x14(%r15),%r13d
+    2526:	48 01 da             	add    %rbx,%rdx
+    2529:	45 31 ff             	xor    %r15d,%r15d
+    252c:	41 83 fd 0b          	cmp    $0xb,%r13d
+    2530:	7f 37                	jg     0x2569
+    2532:	41 83 fd 03          	cmp    $0x3,%r13d
+    2536:	0f 8e 83 00 00 00    	jle    0x25bf
+    253c:	41 83 fd 06          	cmp    $0x6,%r13d
+    2540:	0f 8f 02 01 00 00    	jg     0x2648
+    2546:	41 83 fd 04          	cmp    $0x4,%r13d
+    254a:	0f 84 81 03 00 00    	je     0x28d1
+    2550:	41 83 fd 05          	cmp    $0x5,%r13d
+    2554:	0f 84 15 03 00 00    	je     0x286f
+    255a:	41 83 fd 06          	cmp    $0x6,%r13d
+    255e:	0f 84 7c 00 00 00    	je     0x25e0
+    2564:	e9 9e 08 00 00       	jmp    0x2e07
+    2569:	41 83 fd 1d          	cmp    $0x1d,%r13d
+    256d:	0f 8e 8c 00 00 00    	jle    0x25ff
+    2573:	41 83 fd 25          	cmp    $0x25,%r13d
+    2577:	0f 8f f3 00 00 00    	jg     0x2670
+    257d:	41 83 fd 1e          	cmp    $0x1e,%r13d
+    2581:	0f 84 69 03 00 00    	je     0x28f0
+    2587:	41 83 fd 1f          	cmp    $0x1f,%r13d
+    258b:	0f 84 fd 02 00 00    	je     0x288e
+    2591:	41 83 fd 20          	cmp    $0x20,%r13d
+    2595:	0f 85 6c 08 00 00    	jne    0x2e07
+    259b:	48 85 d2             	test   %rdx,%rdx
+    259e:	0f 89 cd 04 00 00    	jns    0x2a71
+    25a4:	48 85 d2             	test   %rdx,%rdx
+    25a7:	0f 89 a6 06 00 00    	jns    0x2c53
+    25ad:	0f b6 02             	movzbl (%rdx),%eax
+    25b0:	88 44 24 10          	mov    %al,0x10(%rsp)
+    25b4:	44 0f b6 7c 24 10    	movzbl 0x10(%rsp),%r15d
+    25ba:	e9 48 08 00 00       	jmp    0x2e07
+    25bf:	41 83 fd f4          	cmp    $0xfffffff4,%r13d
+    25c3:	0f 8e fd 00 00 00    	jle    0x26c6
+    25c9:	41 8d 45 0b          	lea    0xb(%r13),%eax
+    25cd:	83 f8 02             	cmp    $0x2,%eax
+    25d0:	0f 82 7f 00 00 00    	jb     0x2655
+    25d6:	41 83 fd 02          	cmp    $0x2,%r13d
+    25da:	0f 85 27 08 00 00    	jne    0x2e07
+    25e0:	48 85 d2             	test   %rdx,%rdx
+    25e3:	0f 89 69 02 00 00    	jns    0x2852
+    25e9:	48 85 d2             	test   %rdx,%rdx
+    25ec:	0f 89 df 03 00 00    	jns    0x29d1
+    25f2:	48 8b 02             	mov    (%rdx),%rax
+    25f5:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    25fa:	e9 03 08 00 00       	jmp    0x2e02
+    25ff:	41 83 fd 11          	cmp    $0x11,%r13d
+    2603:	0f 8e ce 00 00 00    	jle    0x26d7
+    2609:	41 83 fd 12          	cmp    $0x12,%r13d
+    260d:	0f 84 fd 01 00 00    	je     0x2810
+    2613:	41 83 fd 1c          	cmp    $0x1c,%r13d
+    2617:	74 3c                	je     0x2655
+    2619:	41 83 fd 1d          	cmp    $0x1d,%r13d
+    261d:	0f 85 e4 07 00 00    	jne    0x2e07
+    2623:	48 85 d2             	test   %rdx,%rdx
+    2626:	0f 89 0b 03 00 00    	jns    0x2937
+    262c:	48 85 d2             	test   %rdx,%rdx
+    262f:	0f 89 f8 04 00 00    	jns    0x2b2d
+    2635:	0f b7 02             	movzwl (%rdx),%eax
+    2638:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    263d:	4c 0f bf 7c 24 10    	movswq 0x10(%rsp),%r15
+    2643:	e9 bf 07 00 00       	jmp    0x2e07
+    2648:	41 8d 45 f6          	lea    -0xa(%r13),%eax
+    264c:	83 f8 02             	cmp    $0x2,%eax
+    264f:	0f 83 1d 01 00 00    	jae    0x2772
+    2655:	48 85 d2             	test   %rdx,%rdx
+    2658:	79 53                	jns    0x26ad
+    265a:	48 85 d2             	test   %rdx,%rdx
+    265d:	0f 89 c8 00 00 00    	jns    0x272b
+    2663:	48 8b 02             	mov    (%rdx),%rax
+    2666:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    266b:	e9 4c 01 00 00       	jmp    0x27bc
+    2670:	41 83 fd 26          	cmp    $0x26,%r13d
+    2674:	0f 84 9b 02 00 00    	je     0x2915
+    267a:	41 83 fd 28          	cmp    $0x28,%r13d
+    267e:	0f 84 2e 02 00 00    	je     0x28b2
+    2684:	41 83 fd 29          	cmp    $0x29,%r13d
+    2688:	0f 85 79 07 00 00    	jne    0x2e07
+    268e:	48 85 d2             	test   %rdx,%rdx
+    2691:	0f 89 f7 03 00 00    	jns    0x2a8e
+    2697:	48 85 d2             	test   %rdx,%rdx
+    269a:	0f 89 03 06 00 00    	jns    0x2ca3
+    26a0:	48 8b 02             	mov    (%rdx),%rax
+    26a3:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    26a8:	e9 55 07 00 00       	jmp    0x2e02
+    26ad:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    26b2:	be 08 00 00 00       	mov    $0x8,%esi
+    26b7:	e8 00 00 00 00       	call   0x26bc
+    26bc:	48 85 c0             	test   %rax,%rax
+    26bf:	75 7a                	jne    0x273b
+    26c1:	e9 f6 00 00 00       	jmp    0x27bc
+    26c6:	41 83 fd f3          	cmp    $0xfffffff3,%r13d
+    26ca:	74 3d                	je     0x2709
+    26cc:	41 83 fd f4          	cmp    $0xfffffff4,%r13d
+    26d0:	74 15                	je     0x26e7
+    26d2:	e9 30 07 00 00       	jmp    0x2e07
+    26d7:	41 83 fd 0c          	cmp    $0xc,%r13d
+    26db:	74 2c                	je     0x2709
+    26dd:	41 83 fd 0d          	cmp    $0xd,%r13d
+    26e1:	0f 85 20 07 00 00    	jne    0x2e07
+    26e7:	48 85 d2             	test   %rdx,%rdx
+    26ea:	0f 89 45 01 00 00    	jns    0x2835
+    26f0:	48 85 d2             	test   %rdx,%rdx
+    26f3:	0f 89 ad 02 00 00    	jns    0x29a6
+    26f9:	8b 02                	mov    (%rdx),%eax
+    26fb:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    26ff:	44 8b 7c 24 10       	mov    0x10(%rsp),%r15d
+    2704:	e9 fe 06 00 00       	jmp    0x2e07
+    2709:	48 85 d2             	test   %rdx,%rdx
+    270c:	0f 89 06 01 00 00    	jns    0x2818
+    2712:	48 85 d2             	test   %rdx,%rdx
+    2715:	0f 89 39 02 00 00    	jns    0x2954
+    271b:	8b 02                	mov    (%rdx),%eax
+    271d:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    2721:	4c 63 7c 24 10       	movslq 0x10(%rsp),%r15
+    2726:	e9 dc 06 00 00       	jmp    0x2e07
+    272b:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2732:	00 00 
+    2734:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    273b:	f7 d8                	neg    %eax
+    273d:	66 89 04 24          	mov    %ax,(%rsp)
+    2741:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2748:	48 b8 45 00 00 00 04 	movabs $0x400000045,%rax
+    274f:	00 00 00 
+    2752:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2757:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    275e:	00 00 00 
+    2761:	48 89 e6             	mov    %rsp,%rsi
+    2764:	e8 00 00 00 00       	call   0x2769
+    2769:	48 85 c0             	test   %rax,%rax
+    276c:	74 2d                	je     0x279b
+    276e:	ff 00                	incl   (%rax)
+    2770:	eb 4a                	jmp    0x27bc
+    2772:	41 83 fd 07          	cmp    $0x7,%r13d
+    2776:	0f 85 8b 06 00 00    	jne    0x2e07
+    277c:	48 85 d2             	test   %rdx,%rdx
+    277f:	0f 89 78 02 00 00    	jns    0x29fd
+    2785:	48 85 d2             	test   %rdx,%rdx
+    2788:	0f 89 f1 03 00 00    	jns    0x2b7f
+    278e:	48 8b 02             	mov    (%rdx),%rax
+    2791:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    2796:	e9 67 06 00 00       	jmp    0x2e02
+    279b:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    27a2:	00 
+    27a3:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    27aa:	00 00 00 
+    27ad:	48 89 e6             	mov    %rsp,%rsi
+    27b0:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    27b5:	31 c9                	xor    %ecx,%ecx
+    27b7:	e8 00 00 00 00       	call   0x27bc
+    27bc:	4c 8b 7c 24 18       	mov    0x18(%rsp),%r15
+    27c1:	41 83 fd 1c          	cmp    $0x1c,%r13d
+    27c5:	0f 85 3c 06 00 00    	jne    0x2e07
+    27cb:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+    27d2:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+    27d9:	2b b7 
+    27db:	48 8b 00             	mov    (%rax),%rax
+    27de:	48 83 c0 10          	add    $0x10,%rax
+    27e2:	79 0b                	jns    0x27ef
+    27e4:	31 c9                	xor    %ecx,%ecx
+    27e6:	48 85 c0             	test   %rax,%rax
+    27e9:	79 17                	jns    0x2802
+    27eb:	8b 08                	mov    (%rax),%ecx
+    27ed:	eb 13                	jmp    0x2802
+    27ef:	48 89 e7             	mov    %rsp,%rdi
+    27f2:	be 04 00 00 00       	mov    $0x4,%esi
+    27f7:	48 89 c2             	mov    %rax,%rdx
+    27fa:	e8 00 00 00 00       	call   0x27ff
+    27ff:	8b 0c 24             	mov    (%rsp),%ecx
+    2802:	83 e1 fe             	and    $0xfffffffe,%ecx
+    2805:	c1 e1 1e             	shl    $0x1e,%ecx
+    2808:	49 09 cf             	or     %rcx,%r15
+    280b:	e9 f7 05 00 00       	jmp    0x2e07
+    2810:	49 89 d7             	mov    %rdx,%r15
+    2813:	e9 ef 05 00 00       	jmp    0x2e07
+    2818:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    281d:	be 04 00 00 00       	mov    $0x4,%esi
+    2822:	e8 00 00 00 00       	call   0x2827
+    2827:	48 85 c0             	test   %rax,%rax
+    282a:	0f 85 33 01 00 00    	jne    0x2963
+    2830:	e9 ee 02 00 00       	jmp    0x2b23
+    2835:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    283a:	be 04 00 00 00       	mov    $0x4,%esi
+    283f:	e8 00 00 00 00       	call   0x2844
+    2844:	48 85 c0             	test   %rax,%rax
+    2847:	0f 85 68 01 00 00    	jne    0x29b5
+    284d:	e9 51 09 00 00       	jmp    0x31a3
+    2852:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2857:	be 08 00 00 00       	mov    $0x8,%esi
+    285c:	e8 00 00 00 00       	call   0x2861
+    2861:	48 85 c0             	test   %rax,%rax
+    2864:	0f 85 77 01 00 00    	jne    0x29e1
+    286a:	e9 93 05 00 00       	jmp    0x2e02
+    286f:	48 85 d2             	test   %rdx,%rdx
+    2872:	0f 89 a2 01 00 00    	jns    0x2a1a
+    2878:	48 85 d2             	test   %rdx,%rdx
+    287b:	0f 89 2a 03 00 00    	jns    0x2bab
+    2881:	48 8b 02             	mov    (%rdx),%rax
+    2884:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    2889:	e9 74 05 00 00       	jmp    0x2e02
+    288e:	48 85 d2             	test   %rdx,%rdx
+    2891:	0f 89 a0 01 00 00    	jns    0x2a37
+    2897:	48 85 d2             	test   %rdx,%rdx
+    289a:	0f 89 37 03 00 00    	jns    0x2bd7
+    28a0:	0f b6 02             	movzbl (%rdx),%eax
+    28a3:	88 44 24 10          	mov    %al,0x10(%rsp)
+    28a7:	4c 0f be 7c 24 10    	movsbq 0x10(%rsp),%r15
+    28ad:	e9 55 05 00 00       	jmp    0x2e07
+    28b2:	48 85 d2             	test   %rdx,%rdx
+    28b5:	0f 89 99 01 00 00    	jns    0x2a54
+    28bb:	48 85 d2             	test   %rdx,%rdx
+    28be:	0f 89 63 03 00 00    	jns    0x2c27
+    28c4:	48 8b 02             	mov    (%rdx),%rax
+    28c7:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    28cc:	e9 31 05 00 00       	jmp    0x2e02
+    28d1:	48 85 d2             	test   %rdx,%rdx
+    28d4:	0f 89 d1 01 00 00    	jns    0x2aab
+    28da:	48 85 d2             	test   %rdx,%rdx
+    28dd:	0f 89 b7 04 00 00    	jns    0x2d9a
+    28e3:	48 8b 02             	mov    (%rdx),%rax
+    28e6:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    28eb:	e9 12 05 00 00       	jmp    0x2e02
+    28f0:	48 85 d2             	test   %rdx,%rdx
+    28f3:	0f 89 cf 01 00 00    	jns    0x2ac8
+    28f9:	48 85 d2             	test   %rdx,%rdx
+    28fc:	0f 89 e0 07 00 00    	jns    0x30e2
+    2902:	0f b7 02             	movzwl (%rdx),%eax
+    2905:	66 89 44 24 10       	mov    %ax,0x10(%rsp)
+    290a:	44 0f b7 7c 24 10    	movzwl 0x10(%rsp),%r15d
+    2910:	e9 f2 04 00 00       	jmp    0x2e07
+    2915:	48 85 d2             	test   %rdx,%rdx
+    2918:	0f 89 c7 01 00 00    	jns    0x2ae5
+    291e:	48 85 d2             	test   %rdx,%rdx
+    2921:	0f 89 0d 08 00 00    	jns    0x3134
+    2927:	8b 02                	mov    (%rdx),%eax
+    2929:	89 44 24 10          	mov    %eax,0x10(%rsp)
+    292d:	44 8b 7c 24 10       	mov    0x10(%rsp),%r15d
+    2932:	e9 d0 04 00 00       	jmp    0x2e07
+    2937:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    293c:	be 02 00 00 00       	mov    $0x2,%esi
+    2941:	e8 00 00 00 00       	call   0x2946
+    2946:	48 85 c0             	test   %rax,%rax
+    2949:	0f 85 ec 01 00 00    	jne    0x2b3b
+    294f:	e9 2a 09 00 00       	jmp    0x327e
+    2954:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    295b:	00 
+    295c:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2963:	f7 d8                	neg    %eax
+    2965:	66 89 04 24          	mov    %ax,(%rsp)
+    2969:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2970:	48 b8 56 00 00 00 04 	movabs $0x400000056,%rax
+    2977:	00 00 00 
+    297a:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    297f:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2986:	00 00 00 
+    2989:	48 89 e6             	mov    %rsp,%rsi
+    298c:	e8 00 00 00 00       	call   0x2991
+    2991:	48 85 c0             	test   %rax,%rax
+    2994:	0f 84 68 01 00 00    	je     0x2b02
+    299a:	ff 00                	incl   (%rax)
+    299c:	4c 63 7c 24 10       	movslq 0x10(%rsp),%r15
+    29a1:	e9 61 04 00 00       	jmp    0x2e07
+    29a6:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    29ad:	00 
+    29ae:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    29b5:	f7 d8                	neg    %eax
+    29b7:	66 89 04 24          	mov    %ax,(%rsp)
+    29bb:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    29c2:	48 b8 5e 00 00 00 04 	movabs $0x40000005e,%rax
+    29c9:	00 00 00 
+    29cc:	e9 89 07 00 00       	jmp    0x315a
+    29d1:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    29d8:	00 00 
+    29da:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    29e1:	f7 d8                	neg    %eax
+    29e3:	66 89 04 24          	mov    %ax,(%rsp)
+    29e7:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    29ee:	48 b8 81 00 00 00 04 	movabs $0x400000081,%rax
+    29f5:	00 00 00 
+    29f8:	e9 c4 03 00 00       	jmp    0x2dc1
+    29fd:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2a02:	be 08 00 00 00       	mov    $0x8,%esi
+    2a07:	e8 00 00 00 00       	call   0x2a0c
+    2a0c:	48 85 c0             	test   %rax,%rax
+    2a0f:	0f 85 7a 01 00 00    	jne    0x2b8f
+    2a15:	e9 e8 03 00 00       	jmp    0x2e02
+    2a1a:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2a1f:	be 08 00 00 00       	mov    $0x8,%esi
+    2a24:	e8 00 00 00 00       	call   0x2a29
+    2a29:	48 85 c0             	test   %rax,%rax
+    2a2c:	0f 85 89 01 00 00    	jne    0x2bbb
+    2a32:	e9 cb 03 00 00       	jmp    0x2e02
+    2a37:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    2a3c:	be 01 00 00 00       	mov    $0x1,%esi
+    2a41:	e8 00 00 00 00       	call   0x2a46
+    2a46:	48 85 c0             	test   %rax,%rax
+    2a49:	0f 85 94 01 00 00    	jne    0x2be3
+    2a4f:	e9 06 09 00 00       	jmp    0x335a
+    2a54:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2a59:	be 08 00 00 00       	mov    $0x8,%esi
+    2a5e:	e8 00 00 00 00       	call   0x2a63
+    2a63:	48 85 c0             	test   %rax,%rax
+    2a66:	0f 85 cb 01 00 00    	jne    0x2c37
+    2a6c:	e9 91 03 00 00       	jmp    0x2e02
+    2a71:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    2a76:	be 01 00 00 00       	mov    $0x1,%esi
+    2a7b:	e8 00 00 00 00       	call   0x2a80
+    2a80:	48 85 c0             	test   %rax,%rax
+    2a83:	0f 85 d6 01 00 00    	jne    0x2c5f
+    2a89:	e9 a8 09 00 00       	jmp    0x3436
+    2a8e:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2a93:	be 08 00 00 00       	mov    $0x8,%esi
+    2a98:	e8 00 00 00 00       	call   0x2a9d
+    2a9d:	48 85 c0             	test   %rax,%rax
+    2aa0:	0f 85 0d 02 00 00    	jne    0x2cb3
+    2aa6:	e9 57 03 00 00       	jmp    0x2e02
+    2aab:	48 8d 7c 24 18       	lea    0x18(%rsp),%rdi
+    2ab0:	be 08 00 00 00       	mov    $0x8,%esi
+    2ab5:	e8 00 00 00 00       	call   0x2aba
+    2aba:	48 85 c0             	test   %rax,%rax
+    2abd:	0f 85 e7 02 00 00    	jne    0x2daa
+    2ac3:	e9 3a 03 00 00       	jmp    0x2e02
+    2ac8:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    2acd:	be 02 00 00 00       	mov    $0x2,%esi
+    2ad2:	e8 00 00 00 00       	call   0x2ad7
+    2ad7:	48 85 c0             	test   %rax,%rax
+    2ada:	0f 85 10 06 00 00    	jne    0x30f0
+    2ae0:	e9 2d 0a 00 00       	jmp    0x3512
+    2ae5:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+    2aea:	be 04 00 00 00       	mov    $0x4,%esi
+    2aef:	e8 00 00 00 00       	call   0x2af4
+    2af4:	48 85 c0             	test   %rax,%rax
+    2af7:	0f 85 46 06 00 00    	jne    0x3143
+    2afd:	e9 a1 06 00 00       	jmp    0x31a3
+    2b02:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    2b09:	00 
+    2b0a:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2b11:	00 00 00 
+    2b14:	48 89 e6             	mov    %rsp,%rsi
+    2b17:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    2b1c:	31 c9                	xor    %ecx,%ecx
+    2b1e:	e8 00 00 00 00       	call   0x2b23
+    2b23:	4c 63 7c 24 10       	movslq 0x10(%rsp),%r15
+    2b28:	e9 da 02 00 00       	jmp    0x2e07
+    2b2d:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    2b34:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2b3b:	f7 d8                	neg    %eax
+    2b3d:	66 89 04 24          	mov    %ax,(%rsp)
+    2b41:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2b48:	48 b8 6c 00 00 00 04 	movabs $0x40000006c,%rax
+    2b4f:	00 00 00 
+    2b52:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2b57:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2b5e:	00 00 00 
+    2b61:	48 89 e6             	mov    %rsp,%rsi
+    2b64:	e8 00 00 00 00       	call   0x2b69
+    2b69:	48 85 c0             	test   %rax,%rax
+    2b6c:	0f 84 eb 06 00 00    	je     0x325d
+    2b72:	ff 00                	incl   (%rax)
+    2b74:	4c 0f bf 7c 24 10    	movswq 0x10(%rsp),%r15
+    2b7a:	e9 88 02 00 00       	jmp    0x2e07
+    2b7f:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2b86:	00 00 
+    2b88:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2b8f:	f7 d8                	neg    %eax
+    2b91:	66 89 04 24          	mov    %ax,(%rsp)
+    2b95:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2b9c:	48 b8 9a 00 00 00 04 	movabs $0x40000009a,%rax
+    2ba3:	00 00 00 
+    2ba6:	e9 16 02 00 00       	jmp    0x2dc1
+    2bab:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2bb2:	00 00 
+    2bb4:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2bbb:	f7 d8                	neg    %eax
+    2bbd:	66 89 04 24          	mov    %ax,(%rsp)
+    2bc1:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2bc8:	48 b8 93 00 00 00 04 	movabs $0x400000093,%rax
+    2bcf:	00 00 00 
+    2bd2:	e9 ea 01 00 00       	jmp    0x2dc1
+    2bd7:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    2bdc:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2be3:	f7 d8                	neg    %eax
+    2be5:	66 89 04 24          	mov    %ax,(%rsp)
+    2be9:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2bf0:	48 b8 7a 00 00 00 04 	movabs $0x40000007a,%rax
+    2bf7:	00 00 00 
+    2bfa:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2bff:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2c06:	00 00 00 
+    2c09:	48 89 e6             	mov    %rsp,%rsi
+    2c0c:	e8 00 00 00 00       	call   0x2c11
+    2c11:	48 85 c0             	test   %rax,%rax
+    2c14:	0f 84 1f 07 00 00    	je     0x3339
+    2c1a:	ff 00                	incl   (%rax)
+    2c1c:	4c 0f be 7c 24 10    	movsbq 0x10(%rsp),%r15
+    2c22:	e9 e0 01 00 00       	jmp    0x2e07
+    2c27:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2c2e:	00 00 
+    2c30:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2c37:	f7 d8                	neg    %eax
+    2c39:	66 89 04 24          	mov    %ax,(%rsp)
+    2c3d:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2c44:	48 b8 a1 00 00 00 04 	movabs $0x4000000a1,%rax
+    2c4b:	00 00 00 
+    2c4e:	e9 6e 01 00 00       	jmp    0x2dc1
+    2c53:	c6 44 24 10 00       	movb   $0x0,0x10(%rsp)
+    2c58:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2c5f:	f7 d8                	neg    %eax
+    2c61:	66 89 04 24          	mov    %ax,(%rsp)
+    2c65:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2c6c:	48 b8 73 00 00 00 04 	movabs $0x400000073,%rax
+    2c73:	00 00 00 
+    2c76:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2c7b:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2c82:	00 00 00 
+    2c85:	48 89 e6             	mov    %rsp,%rsi
+    2c88:	e8 00 00 00 00       	call   0x2c8d
+    2c8d:	48 85 c0             	test   %rax,%rax
+    2c90:	0f 84 7f 07 00 00    	je     0x3415
+    2c96:	ff 00                	incl   (%rax)
+    2c98:	44 0f b6 7c 24 10    	movzbl 0x10(%rsp),%r15d
+    2c9e:	e9 64 01 00 00       	jmp    0x2e07
+    2ca3:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2caa:	00 00 
+    2cac:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2cb3:	f7 d8                	neg    %eax
+    2cb5:	66 89 04 24          	mov    %ax,(%rsp)
+    2cb9:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2cc0:	48 b8 a8 00 00 00 04 	movabs $0x4000000a8,%rax
+    2cc7:	00 00 00 
+    2cca:	e9 f2 00 00 00       	jmp    0x2dc1
+    2ccf:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    2cd6:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2cdd:	f7 d8                	neg    %eax
+    2cdf:	66 89 04 24          	mov    %ax,(%rsp)
+    2ce3:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2cea:	48 b8 65 00 00 00 04 	movabs $0x400000065,%rax
+    2cf1:	00 00 00 
+    2cf4:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2cf9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2d00:	00 00 00 
+    2d03:	48 89 e6             	mov    %rsp,%rsi
+    2d06:	e8 00 00 00 00       	call   0x2d0b
+    2d0b:	48 85 c0             	test   %rax,%rax
+    2d0e:	0f 84 b1 07 00 00    	je     0x34c5
+    2d14:	ff 00                	incl   (%rax)
+    2d16:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    2d1c:	e9 f4 f7 ff ff       	jmp    0x2515
+    2d21:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    2d28:	00 
+    2d29:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2d30:	f7 d8                	neg    %eax
+    2d32:	66 89 04 24          	mov    %ax,(%rsp)
+    2d36:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2d3d:	48 b8 88 00 00 00 04 	movabs $0x400000088,%rax
+    2d44:	00 00 00 
+    2d47:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2d4c:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2d53:	00 00 00 
+    2d56:	48 89 e6             	mov    %rsp,%rsi
+    2d59:	e8 00 00 00 00       	call   0x2d5e
+    2d5e:	48 85 c0             	test   %rax,%rax
+    2d61:	74 0c                	je     0x2d6f
+    2d63:	ff 00                	incl   (%rax)
+    2d65:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    2d6a:	e9 a6 f7 ff ff       	jmp    0x2515
+    2d6f:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    2d76:	00 
+    2d77:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2d7e:	00 00 00 
+    2d81:	48 89 e6             	mov    %rsp,%rsi
+    2d84:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    2d89:	31 c9                	xor    %ecx,%ecx
+    2d8b:	e8 00 00 00 00       	call   0x2d90
+    2d90:	44 8b 6c 24 10       	mov    0x10(%rsp),%r13d
+    2d95:	e9 7b f7 ff ff       	jmp    0x2515
+    2d9a:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2da1:	00 00 
+    2da3:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    2daa:	f7 d8                	neg    %eax
+    2dac:	66 89 04 24          	mov    %ax,(%rsp)
+    2db0:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    2db7:	48 b8 4e 00 00 00 04 	movabs $0x40000004e,%rax
+    2dbe:	00 00 00 
+    2dc1:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    2dc6:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2dcd:	00 00 00 
+    2dd0:	48 89 e6             	mov    %rsp,%rsi
+    2dd3:	e8 00 00 00 00       	call   0x2dd8
+    2dd8:	48 85 c0             	test   %rax,%rax
+    2ddb:	74 04                	je     0x2de1
+    2ddd:	ff 00                	incl   (%rax)
+    2ddf:	eb 21                	jmp    0x2e02
+    2de1:	c7 44 24 10 01 00 00 	movl   $0x1,0x10(%rsp)
+    2de8:	00 
+    2de9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    2df0:	00 00 00 
+    2df3:	48 89 e6             	mov    %rsp,%rsi
+    2df6:	48 8d 54 24 10       	lea    0x10(%rsp),%rdx
+    2dfb:	31 c9                	xor    %ecx,%ecx
+    2dfd:	e8 00 00 00 00       	call   0x2e02
+    2e02:	4c 8b 7c 24 18       	mov    0x18(%rsp),%r15
+    2e07:	4d 89 bc 24 70 5e 00 	mov    %r15,0x5e70(%r12)
+    2e0e:	00 
+    2e0f:	41 c6 04 24 0e       	movb   $0xe,(%r12)
+    2e14:	66 41 c7 44 24 02 00 	movw   $0x0,0x2(%r12)
+    2e1b:	00 
+    2e1c:	41 c7 44 24 04 00 00 	movl   $0x0,0x4(%r12)
+    2e23:	00 00 
+    2e25:	e8 00 00 00 00       	call   0x2e2a
+    2e2a:	49 89 44 24 08       	mov    %rax,0x8(%r12)
+    2e2f:	49 c7 44 24 70 00 00 	movq   $0x0,0x70(%r12)
+    2e36:	00 00 
+    2e38:	41 c7 44 24 14 00 00 	movl   $0x0,0x14(%r12)
+    2e3f:	00 00 
+    2e41:	e8 00 00 00 00       	call   0x2e46
+    2e46:	41 89 44 24 7c       	mov    %eax,0x7c(%r12)
+    2e4b:	41 c6 04 24 0e       	movb   $0xe,(%r12)
+    2e50:	49 c7 84 24 fc 5e 00 	movq   $0x0,0x5efc(%r12)
+    2e57:	00 00 00 00 00 
+    2e5c:	49 c7 84 24 b8 5e 00 	movq   $0x0,0x5eb8(%r12)
+    2e63:	00 00 00 00 00 
+    2e68:	49 c7 84 24 c0 5e 00 	movq   $0x0,0x5ec0(%r12)
+    2e6f:	00 00 00 00 00 
+    2e74:	49 c7 84 24 c8 5e 00 	movq   $0x0,0x5ec8(%r12)
+    2e7b:	00 00 00 00 00 
+    2e80:	49 c7 84 24 d0 5e 00 	movq   $0x0,0x5ed0(%r12)
+    2e87:	00 00 00 00 00 
+    2e8c:	49 c7 84 24 d8 5e 00 	movq   $0x0,0x5ed8(%r12)
+    2e93:	00 00 00 00 00 
+    2e98:	41 c6 84 24 e0 5e 00 	movb   $0x0,0x5ee0(%r12)
+    2e9f:	00 00 
+    2ea1:	48 c7 c0 18 00 2b b7 	mov    $0xffffffffb72b0018,%rax
+    2ea8:	65 48 03 04 25 28 00 	add    %gs:0xffffffffb72b0028,%rax
+    2eaf:	2b b7 
+    2eb1:	48 8b 00             	mov    (%rax),%rax
+    2eb4:	49 83 c6 20          	add    $0x20,%r14
+    2eb8:	48 85 c0             	test   %rax,%rax
+    2ebb:	74 1c                	je     0x2ed9
+    2ebd:	48 8b 90 70 0d 00 00 	mov    0xd70(%rax),%rdx
+    2ec4:	48 8b 88 78 0a 00 00 	mov    0xa78(%rax),%rcx
+    2ecb:	48 85 c9             	test   %rcx,%rcx
+    2ece:	74 35                	je     0x2f05
+    2ed0:	48 8b 89 a0 05 00 00 	mov    0x5a0(%rcx),%rcx
+    2ed7:	eb 2e                	jmp    0x2f07
+    2ed9:	49 c7 46 20 00 00 00 	movq   $0x0,0x20(%r14)
+    2ee0:	00 
+    2ee1:	49 c7 46 18 00 00 00 	movq   $0x0,0x18(%r14)
+    2ee8:	00 
+    2ee9:	49 c7 46 10 00 00 00 	movq   $0x0,0x10(%r14)
+    2ef0:	00 
+    2ef1:	49 c7 46 08 00 00 00 	movq   $0x0,0x8(%r14)
+    2ef8:	00 
+    2ef9:	49 c7 06 00 00 00 00 	movq   $0x0,(%r14)
+    2f00:	e9 2d 01 00 00       	jmp    0x3032
+    2f05:	31 c9                	xor    %ecx,%ecx
+    2f07:	48 8b b0 58 0b 00 00 	mov    0xb58(%rax),%rsi
+    2f0e:	49 c7 46 20 00 00 00 	movq   $0x0,0x20(%r14)
+    2f15:	00 
+    2f16:	49 c7 46 18 00 00 00 	movq   $0x0,0x18(%r14)
+    2f1d:	00 
+    2f1e:	49 c7 46 10 00 00 00 	movq   $0x0,0x10(%r14)
+    2f25:	00 
+    2f26:	49 c7 46 08 00 00 00 	movq   $0x0,0x8(%r14)
+    2f2d:	00 
+    2f2e:	49 c7 06 00 00 00 00 	movq   $0x0,(%r14)
+    2f35:	48 85 d2             	test   %rdx,%rdx
+    2f38:	0f 84 d0 00 00 00    	je     0x300e
+    2f3e:	48 8b 7a 08          	mov    0x8(%rdx),%rdi
+    2f42:	48 85 ff             	test   %rdi,%rdi
+    2f45:	74 09                	je     0x2f50
+    2f47:	8b bf 18 02 00 00    	mov    0x218(%rdi),%edi
+    2f4d:	41 89 3e             	mov    %edi,(%r14)
+    2f50:	48 8b 7a 10          	mov    0x10(%rdx),%rdi
+    2f54:	48 85 ff             	test   %rdi,%rdi
+    2f57:	74 0b                	je     0x2f64
+    2f59:	8b bf d8 04 00 00    	mov    0x4d8(%rdi),%edi
+    2f5f:	41 89 7c 24 24       	mov    %edi,0x24(%r12)
+    2f64:	48 8b 7a 18          	mov    0x18(%rdx),%rdi
+    2f68:	48 85 ff             	test   %rdi,%rdi
+    2f6b:	74 08                	je     0x2f75
+    2f6d:	8b 7f 58             	mov    0x58(%rdi),%edi
+    2f70:	41 89 7c 24 28       	mov    %edi,0x28(%r12)
+    2f75:	48 85 f6             	test   %rsi,%rsi
+    2f78:	74 23                	je     0x2f9d
+    2f7a:	8b 7e 04             	mov    0x4(%rsi),%edi
+    2f7d:	85 ff                	test   %edi,%edi
+    2f7f:	78 1c                	js     0x2f9d
+    2f81:	48 c1 e7 04          	shl    $0x4,%rdi
+    2f85:	48 8b b4 3e 88 00 00 	mov    0x88(%rsi,%rdi,1),%rsi
+    2f8c:	00 
+    2f8d:	48 85 f6             	test   %rsi,%rsi
+    2f90:	74 0b                	je     0x2f9d
+    2f92:	8b b6 58 01 00 00    	mov    0x158(%rsi),%esi
+    2f98:	41 89 74 24 2c       	mov    %esi,0x2c(%r12)
+    2f9d:	48 8b 72 20          	mov    0x20(%rdx),%rsi
+    2fa1:	48 85 f6             	test   %rsi,%rsi
+    2fa4:	74 0b                	je     0x2fb1
+    2fa6:	8b b6 58 01 00 00    	mov    0x158(%rsi),%esi
+    2fac:	41 89 74 24 30       	mov    %esi,0x30(%r12)
+    2fb1:	48 8b 72 28          	mov    0x28(%rdx),%rsi
+    2fb5:	48 85 f6             	test   %rsi,%rsi
+    2fb8:	74 0b                	je     0x2fc5
+    2fba:	8b b6 18 01 00 00    	mov    0x118(%rsi),%esi
+    2fc0:	41 89 74 24 34       	mov    %esi,0x34(%r12)
+    2fc5:	48 8b 72 30          	mov    0x30(%rdx),%rsi
+    2fc9:	48 85 f6             	test   %rsi,%rsi
+    2fcc:	74 0b                	je     0x2fd9
+    2fce:	8b b6 98 00 00 00    	mov    0x98(%rsi),%esi
+    2fd4:	41 89 74 24 38       	mov    %esi,0x38(%r12)
+    2fd9:	48 8b 72 38          	mov    0x38(%rdx),%rsi
+    2fdd:	48 85 f6             	test   %rsi,%rsi
+    2fe0:	74 0b                	je     0x2fed
+    2fe2:	8b b6 98 00 00 00    	mov    0x98(%rsi),%esi
+    2fe8:	41 89 74 24 3c       	mov    %esi,0x3c(%r12)
+    2fed:	48 8b 52 40          	mov    0x40(%rdx),%rdx
+    2ff1:	48 85 d2             	test   %rdx,%rdx
+    2ff4:	74 08                	je     0x2ffe
+    2ff6:	8b 52 58             	mov    0x58(%rdx),%edx
+    2ff9:	41 89 54 24 40       	mov    %edx,0x40(%r12)
+    2ffe:	48 85 c9             	test   %rcx,%rcx
+    3001:	74 0b                	je     0x300e
+    3003:	8b 89 58 01 00 00    	mov    0x158(%rcx),%ecx
+    3009:	41 89 4c 24 44       	mov    %ecx,0x44(%r12)
+    300e:	48 8b 80 00 0d 00 00 	mov    0xd00(%rax),%rax
+    3015:	48 85 c0             	test   %rax,%rax
+    3018:	74 18                	je     0x3032
+    301a:	48 8b 48 40          	mov    0x40(%rax),%rcx
+    301e:	49 89 4c 24 50       	mov    %rcx,0x50(%r12)
+    3023:	48 8b 48 30          	mov    0x30(%rax),%rcx
+    3027:	49 89 4c 24 58       	mov    %rcx,0x58(%r12)
+    302c:	48 8b 40 38          	mov    0x38(%rax),%rax
+    3030:	eb 14                	jmp    0x3046
+    3032:	49 c7 44 24 58 00 00 	movq   $0x0,0x58(%r12)
+    3039:	00 00 
+    303b:	49 c7 44 24 50 00 00 	movq   $0x0,0x50(%r12)
+    3042:	00 00 
+    3044:	31 c0                	xor    %eax,%eax
+    3046:	49 89 44 24 48       	mov    %rax,0x48(%r12)
+    304b:	41 c6 44 24 01 00    	movb   $0x0,0x1(%r12)
+    3051:	49 c7 84 24 e8 5e 00 	movq   $0x0,0x5ee8(%r12)
+    3058:	00 00 00 00 00 
+    305d:	49 c7 84 24 f0 5e 00 	movq   $0x0,0x5ef0(%r12)
+    3064:	00 00 00 00 00 
+    3069:	48 be 00 00 00 00 00 	movabs $0x0,%rsi
+    3070:	00 00 00 
+    3073:	48 89 df             	mov    %rbx,%rdi
+    3076:	ba 02 00 00 00       	mov    $0x2,%edx
+    307b:	89 d2                	mov    %edx,%edx
+    307d:	39 96 44 00 00 00    	cmp    %edx,0x44(%rsi)
+    3083:	0f 86 4b 00 00 00    	jbe    0x30d4
+    3089:	48 8b 84 24 30 00 00 	mov    0x30(%rsp),%rax
+    3090:	00 
+    3091:	48 8b 80 f0 ff ff ff 	mov    -0x10(%rax),%rax
+    3098:	48 83 38 21          	cmpq   $0x21,(%rax)
+    309c:	0f 83 32 00 00 00    	jae    0x30d4
+    30a2:	48 8b 8c d6 30 01 00 	mov    0x130(%rsi,%rdx,8),%rcx
+    30a9:	00 
+    30aa:	48 85 c9             	test   %rcx,%rcx
+    30ad:	0f 84 21 00 00 00    	je     0x30d4
+    30b3:	48 83 00 01          	addq   $0x1,(%rax)
+    30b7:	48 83 c4 28          	add    $0x28,%rsp
+    30bb:	41 5c                	pop    %r12
+    30bd:	5d                   	pop    %rbp
+    30be:	41 5f                	pop    %r15
+    30c0:	41 5e                	pop    %r14
+    30c2:	41 5d                	pop    %r13
+    30c4:	5b                   	pop    %rbx
+    30c5:	58                   	pop    %rax
+    30c6:	58                   	pop    %rax
+    30c7:	48 8b 89 48 00 00 00 	mov    0x48(%rcx),%rcx
+    30ce:	48 83 c1 0c          	add    $0xc,%rcx
+    30d2:	ff e1                	jmp    *%rcx
+    30d4:	31 c0                	xor    %eax,%eax
+    30d6:	48 83 c4 28          	add    $0x28,%rsp
+    30da:	41 5c                	pop    %r12
+    30dc:	5d                   	pop    %rbp
+    30dd:	e9 3b 04 00 00       	jmp    0x351d
+    30e2:	66 c7 44 24 10 00 00 	movw   $0x0,0x10(%rsp)
+    30e9:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    30f0:	f7 d8                	neg    %eax
+    30f2:	66 89 04 24          	mov    %ax,(%rsp)
+    30f6:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    30fd:	48 b8 65 00 00 00 04 	movabs $0x400000065,%rax
+    3104:	00 00 00 
+    3107:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    310c:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3113:	00 00 00 
+    3116:	48 89 e6             	mov    %rsp,%rsi
+    3119:	e8 00 00 00 00       	call   0x311e
+    311e:	48 85 c0             	test   %rax,%rax
+    3121:	0f 84 ca 03 00 00    	je     0x34f1
+    3127:	ff 00                	incl   (%rax)
+    3129:	44 0f b7 7c 24 10    	movzwl 0x10(%rsp),%r15d
+    312f:	e9 d3 fc ff ff       	jmp    0x2e07
+    3134:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%rsp)
+    313b:	00 
+    313c:	48 c7 c0 de ff ff ff 	mov    $0xffffffffffffffde,%rax
+    3143:	f7 d8                	neg    %eax
+    3145:	66 89 04 24          	mov    %ax,(%rsp)
+    3149:	66 c7 44 24 02 07 00 	movw   $0x7,0x2(%rsp)
+    3150:	48 b8 88 00 00 00 04 	movabs $0x400000088,%rax
+    3157:	00 00 00 
+    315a:	48 89 44 24 04       	mov    %rax,0x4(%rsp)
+    315f:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3166:	00 00 00 
+    3169:	48 89 e6             	mov    %rsp,%rsi
+    316c:	e8 00 00 00 00       	call   0x3171
+    3171:	48 85 c0             	test   %rax,%rax
+    3174:	74 0c                	je     0x3182
+    3176:	ff 00                	incl   (%rax)
+    3178:	44 8b 7c 24 10       	mov    0x10(%rsp),%r15d
+    317d:	e9 85 fc ff ff       	jmp    0x2e07
+    3182:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3189:	00 
+    318a:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3191:	00 00 00 
+    3194:	48 89 e6             	mov    %rsp,%rsi
+    3197:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    319c:	31 c9                	xor    %ecx,%ecx
+    319e:	e8 00 00 00 00       	call   0x31a3
+    31a3:	44 8b 7c 24 10       	mov    0x10(%rsp),%r15d
+    31a8:	e9 5a fc ff ff       	jmp    0x2e07
+    31ad:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    31b4:	00 
+    31b5:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    31bc:	00 00 00 
+    31bf:	48 89 e6             	mov    %rsp,%rsi
+    31c2:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    31c7:	31 c9                	xor    %ecx,%ecx
+    31c9:	e8 00 00 00 00       	call   0x31ce
+    31ce:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    31d4:	e9 de d8 ff ff       	jmp    0xab7
+    31d9:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    31e0:	00 
+    31e1:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    31e8:	00 00 00 
+    31eb:	48 89 e6             	mov    %rsp,%rsi
+    31ee:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    31f3:	31 c9                	xor    %ecx,%ecx
+    31f5:	e8 00 00 00 00       	call   0x31fa
+    31fa:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    3200:	e9 7c e1 ff ff       	jmp    0x1381
+    3205:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    320c:	00 
+    320d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3214:	00 00 00 
+    3217:	48 89 e6             	mov    %rsp,%rsi
+    321a:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    321f:	31 c9                	xor    %ecx,%ecx
+    3221:	e8 00 00 00 00       	call   0x3226
+    3226:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    322c:	e9 1a ea ff ff       	jmp    0x1c4b
+    3231:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3238:	00 
+    3239:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3240:	00 00 00 
+    3243:	48 89 e6             	mov    %rsp,%rsi
+    3246:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    324b:	31 c9                	xor    %ecx,%ecx
+    324d:	e8 00 00 00 00       	call   0x3252
+    3252:	4c 0f bf 6c 24 10    	movswq 0x10(%rsp),%r13
+    3258:	e9 b8 f2 ff ff       	jmp    0x2515
+    325d:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3264:	00 
+    3265:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    326c:	00 00 00 
+    326f:	48 89 e6             	mov    %rsp,%rsi
+    3272:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    3277:	31 c9                	xor    %ecx,%ecx
+    3279:	e8 00 00 00 00       	call   0x327e
+    327e:	4c 0f bf 7c 24 10    	movswq 0x10(%rsp),%r15
+    3284:	e9 7e fb ff ff       	jmp    0x2e07
+    3289:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3290:	00 
+    3291:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3298:	00 00 00 
+    329b:	48 89 e6             	mov    %rsp,%rsi
+    329e:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    32a3:	31 c9                	xor    %ecx,%ecx
+    32a5:	e8 00 00 00 00       	call   0x32aa
+    32aa:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    32b0:	e9 02 d8 ff ff       	jmp    0xab7
+    32b5:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    32bc:	00 
+    32bd:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    32c4:	00 00 00 
+    32c7:	48 89 e6             	mov    %rsp,%rsi
+    32ca:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    32cf:	31 c9                	xor    %ecx,%ecx
+    32d1:	e8 00 00 00 00       	call   0x32d6
+    32d6:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    32dc:	e9 a0 e0 ff ff       	jmp    0x1381
+    32e1:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    32e8:	00 
+    32e9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    32f0:	00 00 00 
+    32f3:	48 89 e6             	mov    %rsp,%rsi
+    32f6:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    32fb:	31 c9                	xor    %ecx,%ecx
+    32fd:	e8 00 00 00 00       	call   0x3302
+    3302:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    3308:	e9 3e e9 ff ff       	jmp    0x1c4b
+    330d:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3314:	00 
+    3315:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    331c:	00 00 00 
+    331f:	48 89 e6             	mov    %rsp,%rsi
+    3322:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    3327:	31 c9                	xor    %ecx,%ecx
+    3329:	e8 00 00 00 00       	call   0x332e
+    332e:	4c 0f be 6c 24 10    	movsbq 0x10(%rsp),%r13
+    3334:	e9 dc f1 ff ff       	jmp    0x2515
+    3339:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3340:	00 
+    3341:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3348:	00 00 00 
+    334b:	48 89 e6             	mov    %rsp,%rsi
+    334e:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    3353:	31 c9                	xor    %ecx,%ecx
+    3355:	e8 00 00 00 00       	call   0x335a
+    335a:	4c 0f be 7c 24 10    	movsbq 0x10(%rsp),%r15
+    3360:	e9 a2 fa ff ff       	jmp    0x2e07
+    3365:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    336c:	00 
+    336d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3374:	00 00 00 
+    3377:	48 89 e6             	mov    %rsp,%rsi
+    337a:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    337f:	31 c9                	xor    %ecx,%ecx
+    3381:	e8 00 00 00 00       	call   0x3386
+    3386:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    338c:	e9 26 d7 ff ff       	jmp    0xab7
+    3391:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3398:	00 
+    3399:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    33a0:	00 00 00 
+    33a3:	48 89 e6             	mov    %rsp,%rsi
+    33a6:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    33ab:	31 c9                	xor    %ecx,%ecx
+    33ad:	e8 00 00 00 00       	call   0x33b2
+    33b2:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    33b8:	e9 c4 df ff ff       	jmp    0x1381
+    33bd:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    33c4:	00 
+    33c5:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    33cc:	00 00 00 
+    33cf:	48 89 e6             	mov    %rsp,%rsi
+    33d2:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    33d7:	31 c9                	xor    %ecx,%ecx
+    33d9:	e8 00 00 00 00       	call   0x33de
+    33de:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    33e4:	e9 62 e8 ff ff       	jmp    0x1c4b
+    33e9:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    33f0:	00 
+    33f1:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    33f8:	00 00 00 
+    33fb:	48 89 e6             	mov    %rsp,%rsi
+    33fe:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    3403:	31 c9                	xor    %ecx,%ecx
+    3405:	e8 00 00 00 00       	call   0x340a
+    340a:	44 0f b6 6c 24 10    	movzbl 0x10(%rsp),%r13d
+    3410:	e9 00 f1 ff ff       	jmp    0x2515
+    3415:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    341c:	00 
+    341d:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3424:	00 00 00 
+    3427:	48 89 e6             	mov    %rsp,%rsi
+    342a:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    342f:	31 c9                	xor    %ecx,%ecx
+    3431:	e8 00 00 00 00       	call   0x3436
+    3436:	44 0f b6 7c 24 10    	movzbl 0x10(%rsp),%r15d
+    343c:	e9 c6 f9 ff ff       	jmp    0x2e07
+    3441:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3448:	00 
+    3449:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3450:	00 00 00 
+    3453:	48 89 e6             	mov    %rsp,%rsi
+    3456:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    345b:	31 c9                	xor    %ecx,%ecx
+    345d:	e8 00 00 00 00       	call   0x3462
+    3462:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    3468:	e9 4a d6 ff ff       	jmp    0xab7
+    346d:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    3474:	00 
+    3475:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    347c:	00 00 00 
+    347f:	48 89 e6             	mov    %rsp,%rsi
+    3482:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    3487:	31 c9                	xor    %ecx,%ecx
+    3489:	e8 00 00 00 00       	call   0x348e
+    348e:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    3494:	e9 e8 de ff ff       	jmp    0x1381
+    3499:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    34a0:	00 
+    34a1:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    34a8:	00 00 00 
+    34ab:	48 89 e6             	mov    %rsp,%rsi
+    34ae:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    34b3:	31 c9                	xor    %ecx,%ecx
+    34b5:	e8 00 00 00 00       	call   0x34ba
+    34ba:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    34c0:	e9 86 e7 ff ff       	jmp    0x1c4b
+    34c5:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    34cc:	00 
+    34cd:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    34d4:	00 00 00 
+    34d7:	48 89 e6             	mov    %rsp,%rsi
+    34da:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    34df:	31 c9                	xor    %ecx,%ecx
+    34e1:	e8 00 00 00 00       	call   0x34e6
+    34e6:	44 0f b7 6c 24 10    	movzwl 0x10(%rsp),%r13d
+    34ec:	e9 24 f0 ff ff       	jmp    0x2515
+    34f1:	c7 44 24 18 01 00 00 	movl   $0x1,0x18(%rsp)
+    34f8:	00 
+    34f9:	48 bf 00 00 00 00 00 	movabs $0x0,%rdi
+    3500:	00 00 00 
+    3503:	48 89 e6             	mov    %rsp,%rsi
+    3506:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+    350b:	31 c9                	xor    %ecx,%ecx
+    350d:	e8 00 00 00 00       	call   0x3512
+    3512:	44 0f b7 7c 24 10    	movzwl 0x10(%rsp),%r15d
+    3518:	e9 ea f8 ff ff       	jmp    0x2e07
