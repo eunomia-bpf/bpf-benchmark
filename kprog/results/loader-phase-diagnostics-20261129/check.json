@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-29T02:51:43.011635+00:00",
+  "revision": "ce804e2e2fdc034a57b8f9a0187a5d8ca7694863",
+  "scope": "C++ syntax-only with existing CMake flags; Rust metadata-only to /dev/null with existing release dependencies. Images and canonical products retained.",
+  "commands": [
+    {
+      "name": "cxx-dry-run",
+      "command": [
+        "make",
+        "-f",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/Makefile",
+        "cxx-syntax",
+        "-n"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "cxx",
+      "command": [
+        "make",
+        "-f",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/Makefile",
+        "cxx-syntax"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "rust",
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "--crate-name",
+        "native_link",
+        "--crate-type",
+        "bin",
+        "--emit=metadata",
+        "-o",
+        "/dev/null",
+        "-L",
+        "dependency=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps",
+        "--extern",
+        "anyhow=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libanyhow-6259131690f23133.rlib",
+        "--extern",
+        "clap=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libclap-8a22628b5d1602a9.rlib",
+        "--extern",
+        "iced_x86=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libiced_x86-33847630a97a3902.rlib",
+        "--extern",
+        "object=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libobject-dfea7fe4bae12012.rlib",
+        "--extern",
+        "serde=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libserde-b44c066aa104cf8e.rlib",
+        "--extern",
+        "serde_json=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/libserde_json-eb87065a04f21940.rlib",
+        "/workspaces/repository/kprog/x86/native_lab/native_link/src/main.rs"
+      ],
+      "returncode": 0
+    }
+  ],
+  "products": [
+    {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "bytes": 2791768,
+      "byte_equal": true
+    },
+    {
+      "path": "/workspaces/repository/kprog/libnativeloader/build/libnative_loader.so",
+      "bytes": 4446048,
+      "byte_equal": true
+    }
+  ],
+  "status": 0,
+  "runtime_validation": "Compiler/linker stage records and ordinary C-entry output require the post-rotate component/image rebuild and ARM Cilium diagnostic capture."
+}
