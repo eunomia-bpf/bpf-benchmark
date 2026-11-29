@@ -1,0 +1,152 @@
+{
+  "scope": "current linked dynamic vector-pointer addresses/control and original setup-exit source steps",
+  "parent_commit": "ee226a80adc10a57f2d07c8afbd52eac5b53fed0",
+  "sources": {
+    "Arm64CiliumCallerMOVVectorPointerLoopValues": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoopValues.lean",
+      "sha256": "f5a77fad3912638de744dec032106e87cc6cb148ec737b2c7475be76fc21aedd"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-pointer-values/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-pointer-values/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7755863666534424,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorPointerLoopValues"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorPointerLoopValues"
+      ],
+      "exit": 0,
+      "seconds": 2.1232523918151855,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5464038848876953,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-vector-pointer-values/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-vector-pointer-values/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.303295612335205,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1734,
+  "root_queries": {
+    "Arm64CiliumCallerMOVVectorPointerLoopValues": [
+      "target_locations",
+      "source_values",
+      "condition_values",
+      "increment_values",
+      "assignment",
+      "initialized",
+      "exited"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual_i TempEnvgetter/currentheader binding/currentMOVHeaderVectorNull.array_values derive original dynamic header lvalues. Actualcurrentvector binding/currentMOVVector.layout (__5189/16Bstride/lo-hi0or8) derive original address-of vectorfullpointers without pointee loads. Currentge unsigned condition0..32/increment0..31/casts are derived. Four original_i0setup steps and six actualindex32failedguard-break-exit steps rebuilt undercurrentge, exactheap/temps; no oldge/execution/providerpurity/initialwholeaccess/nativeagreement.",
+  "axiom_scope": "actual7queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Dynamiceval/setup/exit foundation only; actuallow-highstores/11stepiterations/32iteration362stepcomposition remain next. ActualNULLpointer slots are deliberatelyoverwritten; preservecurrenttailvalues viaactualframes. NativeFFI-guestmemory/wholeP/O1O2O4/recount remain open.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
