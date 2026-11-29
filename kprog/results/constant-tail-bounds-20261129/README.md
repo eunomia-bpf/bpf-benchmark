@@ -9,3 +9,13 @@ Regressions use the retained Cilium installed program (keys7/6/1, source CILIUM_
 `check.py bounds` runs the existing native-link suite and loader schema syntax checks through this directory's Makefile on CPUs16/18 under imageSH/48GiB. It does not replace the production linker or image. Raw output and receipts are kept per stage; the eventual fixed-image functional check remains separate.
 
 The first job2502574 ended14:41:14Z with Make rc2: Rust rejected four test expressions because `Decoder` requires `into_iter()` before iterator adapters. No test or loader syntax check completed; this is not a fold validation result. The canonical2,802,976B production linker stayed byte-equal. `bounds.json/stdout/stderr` retain the entire failure. The test-only correction uses `into_iter()` and labels its follow-up `bounds2`; the Tetragon emitter check also explicitly uses its captured key2.
+
+The same corrected job2504106 ended14:47:59Z, Make rc0/30.948s. All26 linker tests and both ordinary/checked loader syntax checks passed. The canonical production linker stayed byte-equal at2,802,976B. `bounds2.json/stdout/stderr` retain all outcomes, emitted byte counts and the two existing compiler warnings. The checked schema source exception is closed after this source validation; fixed-image functional validation is still pending.
+
+| Region | Before | Bounds fold | x86 JIT counterpart |
+|---|---:|---:|---:|
+| Cilium two native tail bodies, merged6/7 and key1 |156B|132B|123B across three sites|
+| Tetragon captured key2 tail including cleanup |89B|77B|43B|
+| ARM common emitted tail sequence (userspace test) |88B|76B|not measured here|
+
+The two captured Cilium bodies have identical78B encodings; both use the same validated66B folded emitter and the captured keys are in range. The x86 before-byte comparisons include the Tetragon frame cleanup. Slot loads/null checks/counter checks remain present and their branches reach the new fallthrough end. Cilium's shared native6/7 path and three JIT sites differ in static site count. These region totals are not whole-program size reductions, equal-path proofs or runtime gains. The remaining live direct-poke difference stays a kernel-interface item; no kernel change is made.

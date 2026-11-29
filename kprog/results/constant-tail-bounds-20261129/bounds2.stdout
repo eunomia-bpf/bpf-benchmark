@@ -1,0 +1,39 @@
+make: Entering directory '/workspaces/repository/kprog/results/constant-tail-bounds-20261129'
+cargo test --manifest-path /workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml --release -j 1 -- --nocapture
+
+running 26 tests
+test frozen_ir::tests::frozen_scalar_reemission_keeps_live_globals_and_actual_proof_abi ... ok
+test frozen_ir::tests::typed_lpm_reemission_needs_no_frozen_scalar_and_keeps_map_binding ... ok
+test tests::arm64_atomic_status_and_result_writes_destroy_pointer_identity ... ok
+test tests::arm64_call_clears_lr_and_preserves_callee_map_facts ... ok
+test tests::arm64_call_has_a_continuation_instead_of_a_branch_successor ... ok
+test tests::arm64_captured_tracee_exit_keeps_both_pid_inner_lookups_typed ... ok
+test tests::arm64_constant_tail_bounds_keep_join_uncertainty_and_live_checks ... arm64 tail bytes 88 -> 76
+ok
+test tests::arm64_entry_abi_strip_allows_multiple_epilogues ... ok
+test tests::arm64_inner_map_identity_survives_only_agreeing_join_paths ... ok
+test tests::arm64_map_join_revisits_backedge_and_ignores_unreachable_load ... ok
+test tests::arm64_named_lookup_in_local_function_uses_map_target ... ok
+test tests::arm64_sections_keep_overlapping_addresses_distinct ... ok
+test tests::arm64_unknown_jump_and_zero_register_do_not_authorize_map_identity ... ok
+test tests::tbz_tbnz_decode_and_retarget ... ok
+test x86::effects::tests::effect_masks_preserve_partial_and_conditional_writes_and_flag_dependencies ... ok
+test x86::readonly_relocs::tests::relative_tables_use_rewritten_target_offsets_and_preserve_slot_bias ... ok
+test x86::readonly_relocs::tests::table_shape_does_not_authorize_unbound_code_or_another_jump_register ... ok
+test x86::tests::captured_constant_tail_keys_fold_only_bounds_and_keep_live_slots ... captured tail bytes 78 -> 66
+captured tail bytes 89 -> 77
+ok
+test x86::tests::expanded_call_preserves_direct_branch_entry ... ok
+test x86::tests::full_map_descriptor_wins_over_truncated_callsite ... ok
+test x86::tests::helper_call_reloc_slot_encodes_only_call_rel32 ... ok
+test x86::tests::map_join_intersects_loop_backedge_and_ignores_unreachable_load ... ok
+test x86::tests::map_join_preserves_inner_identity_only_when_every_path_agrees ... ok
+test x86::tests::proof_entry_abi_preserves_native_saves_only_when_requested ... ok
+test x86::tests::tail_call_frame_keeps_imm8_stack_adjust ... ok
+test x86::tests::tail_cleanup_keeps_stack_restore_before_return_value ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 -fsyntax-only /workspaces/repository/kprog/libnativeloader/src/native_loader.cpp
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 -fsyntax-only /workspaces/repository/kprog/libnativeloader/src/native_loader_trusted.cpp
+make: Leaving directory '/workspaces/repository/kprog/results/constant-tail-bounds-20261129'
