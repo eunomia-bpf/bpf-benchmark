@@ -1,0 +1,18 @@
+cilium__agent {"baseline": [1081.260834371504, 1044.037803515621], "post_rejit": [1314.70656033711, 1076.2038019649835]}
+{"key": [3, "cil_from_contai", "5aab4cb104333426", 1720], "before": 1314.7065284835041, "after": 1076.2037726351382, "contribution_change_ns": -238.50275272638373}
+{"key": [3, "cil_from_host", "9b28ec2d81652ae1", 7040], "before": 7968.0, "after": 5120.0, "contribution_change_ns": -7.222827066983796e-06}
+{"key": [6, "cil_xdp_entry", "b40241fdea6aac68", 880], "before": 2400.0, "after": 3152.0, "contribution_change_ns": 3.5426013245823105e-06}
+{"key": [3, "cil_to_host", "71e82f0009f3a76b", 1512], "before": 3320.0, "after": 2960.0, "contribution_change_ns": -1.965516955297904e-06}
+{"key": [3, "cil_from_netdev", "f963956d70bc23c4", 5936], "before": null, "after": null, "contribution_change_ns": 0.0}
+bcc__set {"baseline": [95.1553460038245, 95.38488688311035], "post_rejit": [105.16492864558728, 99.42241987759148]}
+{"key": [5, "sys_exit", "0704c0b615b10245", 656], "before": 98.13458194117936, "after": 84.88912739921118, "contribution_change_ns": -5.467554618108885}
+{"key": [5, "sys_enter", "b384d88950b7bbb9", 168], "before": 103.32234978206453, "after": 104.06110785654262, "contribution_change_ns": 0.7039596425381092}
+{"key": [5, "tracepoint__sys", "ae739a47b4daed15", 792], "before": 282.4489619452024, "after": 269.8420954551203, "contribution_change_ns": -0.4751607632373922}
+{"key": [26, "sched_wakeup", "ee6ac51a86a93ae8", 184], "before": 120.23614251377414, "after": 120.39567997773155, "contribution_change_ns": -0.16312096827809386}
+{"key": [26, "sched_switch", "045c6cb182381f25", 1632], "before": 141.02834896050152, "after": 146.75752687737986, "contribution_change_ns": -0.14314109686868948}
+tracee__monitor {"baseline": [399.74556348510066, 421.67938918044496], "post_rejit": [315.5872225694546, 266.5506518251227]}
+{"key": [17, "tracepoint__raw", "63696dbb67b3069f", 304], "before": 580.3929129997846, "after": 316.5788182743052, "contribution_change_ns": -55.865837914623825}
+{"key": [17, "trace_sys_exit", "69b76d052177f5ff", 13744], "before": 282.14225252218455, "after": 364.9489903974262, "contribution_change_ns": 17.476767688986882}
+{"key": [17, "trace_sys_enter", "05d409944483a869", 13688], "before": 334.56612692459026, "after": 294.1196313522806, "contribution_change_ns": -8.59898997025494}
+{"key": [2, "trace_ret_vfs_w", "cac0074d4b63feae", 31440], "before": 616.2914915406769, "after": 346.3985971717919, "contribution_change_ns": -1.0806882433434692}
+{"key": [17, "tracepoint__sch", "6adf12726ae8f38c", 14928], "before": 300.5050972223641, "after": 281.1217754686899, "contribution_change_ns": -0.45218852482227945}

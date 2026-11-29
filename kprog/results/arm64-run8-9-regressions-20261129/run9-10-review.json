@@ -1,0 +1,210 @@
+{
+  "utc": "2026-11-29T10:52:45.089164+00:00",
+  "source_fix": "976e15e948d9908dd094ebf5509f6e88c8141350",
+  "source_effect": "The ARM rewriter removes the is_entry condition for named bpf_map_lookup_elem and inner-map selection inside reachable local functions. Helper call sequences can keep the same length while changing targets.",
+  "groups": {
+    "cilium__agent": {
+      "key": [
+        3,
+        "cil_from_contai",
+        "5aab4cb104333426",
+        1720
+      ],
+      "native": {
+        "before": {
+          "ns_per_call": 1314.7065284835041,
+          "calls": 402920387,
+          "installed_lengths": [
+            952
+          ]
+        },
+        "after": {
+          "ns_per_call": 1076.2037726351382,
+          "calls": 407877397,
+          "installed_lengths": [
+            952
+          ]
+        }
+      },
+      "baseline_shape_control": {
+        "before": {
+          "rows": [
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 158,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 209688506,
+              "run_time_ns_delta": 230208690192,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 170,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 209361124,
+              "run_time_ns_delta": 222893243424,
+              "type": "sched_cls"
+            }
+          ],
+          "calls": 419049630,
+          "time_ns": 453101933616,
+          "ns_per_call": 1081.2607891241903,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        },
+        "after": {
+          "rows": [
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 143,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 214712402,
+              "run_time_ns_delta": 194155458576,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 175,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 225213337,
+              "run_time_ns_delta": 265143623056,
+              "type": "sched_cls"
+            }
+          ],
+          "calls": 439925739,
+          "time_ns": 459299081632,
+          "ns_per_call": 1044.0377566360125,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        }
+      },
+      "native_contribution_change_ns": -238.50275272638373
+    },
+    "bcc__set": {
+      "key": [
+        5,
+        "sys_exit",
+        "0704c0b615b10245",
+        656
+      ],
+      "native": {
+        "before": {
+          "ns_per_call": 98.13458194117936,
+          "calls": 1410653958,
+          "installed_lengths": [
+            504
+          ]
+        },
+        "after": {
+          "ns_per_call": 84.88912739921118,
+          "calls": 1617862427,
+          "installed_lengths": [
+            504
+          ]
+        }
+      },
+      "baseline_shape_control": {
+        "before": {
+          "rows": [
+            {
+              "bytes_jited": 544,
+              "bytes_xlated": 656,
+              "id": 65,
+              "name": "sys_exit",
+              "run_cnt_delta": 1756804377,
+              "run_time_ns_delta": 134900243168,
+              "type": "tracepoint"
+            }
+          ],
+          "calls": 1756804377,
+          "time_ns": 134900243168,
+          "ns_per_call": 76.78728772201823,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        },
+        "after": {
+          "rows": [
+            {
+              "bytes_jited": 544,
+              "bytes_xlated": 656,
+              "id": 73,
+              "name": "sys_exit",
+              "run_cnt_delta": 1713239766,
+              "run_time_ns_delta": 131370384112,
+              "type": "tracepoint"
+            }
+          ],
+          "calls": 1713239766,
+          "time_ns": 131370384112,
+          "ns_per_call": 76.6795090325962,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        }
+      },
+      "native_contribution_change_ns": -5.467554618108885
+    },
+    "tracee__monitor": {
+      "key": [
+        17,
+        "tracepoint__raw",
+        "63696dbb67b3069f",
+        304
+      ],
+      "native": {
+        "before": {
+          "ns_per_call": 580.3929129997846,
+          "calls": 596222248,
+          "installed_lengths": [
+            368
+          ]
+        },
+        "after": {
+          "ns_per_call": 316.5788182743052,
+          "calls": 534257707,
+          "installed_lengths": [
+            368
+          ]
+        }
+      },
+      "baseline_shape_control": {
+        "before": {
+          "rows": [
+            {
+              "bytes_jited": 352,
+              "bytes_xlated": 304,
+              "id": 21,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 523634286,
+              "run_time_ns_delta": 247654058000,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "calls": 523634286,
+          "time_ns": 247654058000,
+          "ns_per_call": 472.95233452303006,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        },
+        "after": {
+          "rows": [
+            {
+              "bytes_jited": 352,
+              "bytes_xlated": 304,
+              "id": 21,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 490088086,
+              "run_time_ns_delta": 239474281856,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "calls": 490088086,
+          "time_ns": 239474281856,
+          "ns_per_call": 488.6351835453515,
+          "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+        }
+      },
+      "native_contribution_change_ns": -55.865837914623825
+    }
+  },
+  "scope": "Retained run9/run10 stats-on counters. All rows/zero counts are preserved in full reports. Baseline controls match type/name/xlated size, not verified tags or attachments. Run10 also includes ARM global-binding corrections, so this is not an isolated single-commit experiment. Native decrease and baseline movement are separate observations. Tetragon run10 panicked in both arms and is not made successful by these other-app results. No code identity or complete executed-path attribution is inferred from unchanged lengths. No benchmark rerun or image/source change.",
+  "raw_manifest": "kprog/results/arm64-run8-9-regressions-20261129/run9-10-raw-manifest.json"
+}
