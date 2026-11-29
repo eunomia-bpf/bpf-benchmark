@@ -1,0 +1,121 @@
+{
+  "scope": "same complete actual linked StackCodeEntry through original label0/SP-alignment/preindex105 with real SP scalar store and retained private-stack resources",
+  "parent_commit": "84da3fa92d65a18625cdd259780a774127715f1a",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedEntrySPPrefix": "a8ece3e199db41881539dd35b666967eb648ab3e6e2cec7671a1cf9aace19394",
+    "Arm64CiliumCallerLinkedStackSPEntry": "7dc977d3e706e4b9ad0deb246b9d6352f27b1c32b0d93c691fb02a0642948968"
+  },
+  "receipts": {
+    "cilium-caller-linked-entry-sp-prefix-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-entry-sp-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5547218322753906,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-entry-sp-prefix-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedEntrySPPrefix"
+      ],
+      "exit": 0,
+      "seconds": 2.2550971508026123,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-stack-sp-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-sp-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 10.711328506469727,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-stack-sp-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackSPEntry"
+      ],
+      "exit": 0,
+      "seconds": 9.116302967071533,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.440255880355835,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-sp-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6439173221588135,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedEntrySPPrefix": 314,
+    "Arm64CiliumCallerLinkedStackSPEntry": 385
+  },
+  "full_jobs": 1667,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedEntrySPPrefix": [
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedStackSPEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "actual LinkedWidthEntry.execute46 (real linked helper lookup and environment-parametric primitive guards) and actual LinkedSPPreindex.execute59; same StackCodeEntry.entry ONCE; actual scalar Store/allocator separation/NativeStackMemory.transport",
+  "observations": "whole entry Callstate reaches original Sskip after105 local source steps, exact source continuations andtemps; complete original entry packet/readers/registers/CodeRegisters/stack certificates explicitly retained at beforeInstruction; post SP=-32 actualstored/read witness; post private32B stack loads/freeablepermissions, two header views-size32-bias32 and conditional Region retained; post caller/access/frontier derived",
+  "boundary": "source prefix of firstSTR macro, NOT completed STR memory-store body or nativeSTR step; before register relation is not asserted unchanged after SPstore; no new initialnativebyte equality, providerpurity, nativephysicalorigin/helperGOT binding, entry-to54reachability, wholememory/wholeP/O1O2O4/recount/runtimefidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
