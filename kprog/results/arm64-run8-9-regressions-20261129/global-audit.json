@@ -1,0 +1,3501 @@
+{
+  "utc": "2026-11-29T05:02:22.504352+00:00",
+  "revision": "a300ec8a7f5cce0a82400cbc77ac1317a3ad4cbe",
+  "modules": [
+    {
+      "app": "tracee",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o",
+      "embedded_ir_bytes": 900980,
+      "command": [
+        "llvm-dis-18",
+        "-o",
+        "-",
+        "-"
+      ],
+      "returncode": 0,
+      "defined_functions": 514,
+      "mutable_global_definitions": {
+        "LICENSE": {
+          "line": 283,
+          "definition": "@LICENSE = global [4 x i8] c\"GPL\\00\", section \"license\", align 1, !dbg !1482",
+          "local": false,
+          "map_descriptor": false
+        },
+        "sys_32_to_64_map": {
+          "line": 284,
+          "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_enter_init_tail": {
+          "line": 285,
+          "definition": "@sys_enter_init_tail = global %struct.sys_enter_init_tail zeroinitializer, section \".maps\", align 8, !dbg !1903",
+          "local": false,
+          "map_descriptor": true
+        },
+        "task_info_map": {
+          "line": 286,
+          "definition": "@task_info_map = global %struct.task_info_map zeroinitializer, section \".maps\", align 8, !dbg !1603",
+          "local": false,
+          "map_descriptor": true
+        },
+        "config_map": {
+          "line": 287,
+          "definition": "@config_map = global %struct.config_map zeroinitializer, section \".maps\", align 8, !dbg !1665",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_enter_submit_tail": {
+          "line": 288,
+          "definition": "@sys_enter_submit_tail = global %struct.sys_enter_submit_tail zeroinitializer, section \".maps\", align 8, !dbg !1887",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_enter_tails": {
+          "line": 289,
+          "definition": "@sys_enter_tails = global %struct.sys_enter_tails zeroinitializer, section \".maps\", align 8, !dbg !1851",
+          "local": false,
+          "map_descriptor": true
+        },
+        "fd_arg_path_map": {
+          "line": 290,
+          "definition": "@fd_arg_path_map = global %struct.fd_arg_path_map zeroinitializer, section \".maps\", align 8, !dbg !1953",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_exit_init_tail": {
+          "line": 291,
+          "definition": "@sys_exit_init_tail = global %struct.sys_exit_init_tail zeroinitializer, section \".maps\", align 8, !dbg !1911",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_exit_submit_tail": {
+          "line": 292,
+          "definition": "@sys_exit_submit_tail = global %struct.sys_exit_submit_tail zeroinitializer, section \".maps\", align 8, !dbg !1895",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sys_exit_tails": {
+          "line": 293,
+          "definition": "@sys_exit_tails = global %struct.sys_exit_tails zeroinitializer, section \".maps\", align 8, !dbg !1863",
+          "local": false,
+          "map_descriptor": true
+        },
+        "generic_sys_enter_tails": {
+          "line": 294,
+          "definition": "@generic_sys_enter_tails = global %struct.generic_sys_enter_tails zeroinitializer, section \".maps\", align 8, !dbg !1871",
+          "local": false,
+          "map_descriptor": true
+        },
+        "generic_sys_exit_tails": {
+          "line": 295,
+          "definition": "@generic_sys_exit_tails = global %struct.generic_sys_exit_tails zeroinitializer, section \".maps\", align 8, !dbg !1879",
+          "local": false,
+          "map_descriptor": true
+        },
+        "proc_info_map": {
+          "line": 297,
+          "definition": "@proc_info_map = global %struct.proc_info_map zeroinitializer, section \".maps\", align 8, !dbg !1555",
+          "local": false,
+          "map_descriptor": true
+        },
+        "process_tree_map": {
+          "line": 298,
+          "definition": "@process_tree_map = global %struct.process_tree_map zeroinitializer, section \".maps\", align 8, !dbg !2415",
+          "local": false,
+          "map_descriptor": true
+        },
+        "process_tree_map_version": {
+          "line": 299,
+          "definition": "@process_tree_map_version = global %struct.process_tree_map_version zeroinitializer, section \".maps\", align 8, !dbg !2423",
+          "local": false,
+          "map_descriptor": true
+        },
+        "start_scan_time_init_shown_mods": {
+          "line": 300,
+          "definition": "@start_scan_time_init_shown_mods = global i64 0, align 8, !dbg !1488",
+          "local": false,
+          "map_descriptor": false
+        },
+        "last_module_insert_time": {
+          "line": 301,
+          "definition": "@last_module_insert_time = global i64 0, align 8, !dbg !1490",
+          "local": false,
+          "map_descriptor": false
+        },
+        "hidden_old_mod_scan_done": {
+          "line": 302,
+          "definition": "@hidden_old_mod_scan_done = global i8 0, align 1, !dbg !1492",
+          "local": false,
+          "map_descriptor": false
+        },
+        "module_context_map": {
+          "line": 303,
+          "definition": "@module_context_map = global %struct.module_context_map zeroinitializer, section \".maps\", align 8, !dbg !2664",
+          "local": false,
+          "map_descriptor": true
+        },
+        "walk_mod_tree_queue": {
+          "line": 304,
+          "definition": "@walk_mod_tree_queue = global %struct.walk_mod_tree_queue zeroinitializer, section \".maps\", align 8, !dbg !2694",
+          "local": false,
+          "map_descriptor": true
+        },
+        "prog_array": {
+          "line": 305,
+          "definition": "@prog_array = global %struct.prog_array zeroinitializer, section \".maps\", align 8, !dbg !1831",
+          "local": false,
+          "map_descriptor": true
+        },
+        "containers_map": {
+          "line": 306,
+          "definition": "@containers_map = global %struct.containers_map zeroinitializer, section \".maps\", align 8, !dbg !1518",
+          "local": false,
+          "map_descriptor": true
+        },
+        "prog_array_tp": {
+          "line": 307,
+          "definition": "@prog_array_tp = global %struct.prog_array_tp zeroinitializer, section \".maps\", align 8, !dbg !1843",
+          "local": false,
+          "map_descriptor": true
+        },
+        "new_module_map": {
+          "line": 308,
+          "definition": "@new_module_map = global %struct.new_module_map zeroinitializer, section \".maps\", align 8, !dbg !2646",
+          "local": false,
+          "map_descriptor": true
+        },
+        "recent_deleted_module_map": {
+          "line": 309,
+          "definition": "@recent_deleted_module_map = global %struct.recent_deleted_module_map zeroinitializer, section \".maps\", align 8, !dbg !2679",
+          "local": false,
+          "map_descriptor": true
+        },
+        "use_security_bprm_creds_for_exec": {
+          "line": 310,
+          "definition": "@use_security_bprm_creds_for_exec = global i8 0, align 1, !dbg !1496",
+          "local": false,
+          "map_descriptor": false
+        },
+        "cgrpctxmap_in": {
+          "line": 311,
+          "definition": "@cgrpctxmap_in = global %struct.cgrpctxmap_t zeroinitializer, section \".maps\", align 8, !dbg !2532",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cgrpctxmap_eg": {
+          "line": 312,
+          "definition": "@cgrpctxmap_eg = global %struct.cgrpctxmap_t zeroinitializer, section \".maps\", align 8, !dbg !2570",
+          "local": false,
+          "map_descriptor": true
+        },
+        "features_test_arena": {
+          "line": 314,
+          "definition": "@features_test_arena = global %struct.features_test_arena zeroinitializer, section \".maps\", align 8, !dbg !2488",
+          "local": false,
+          "map_descriptor": true
+        },
+        "kconfig_map": {
+          "line": 315,
+          "definition": "@kconfig_map = global %struct.kconfig_map zeroinitializer, section \".maps\", align 8, !dbg !1503",
+          "local": false,
+          "map_descriptor": true
+        },
+        "args_map": {
+          "line": 316,
+          "definition": "@args_map = global %struct.args_map zeroinitializer, section \".maps\", align 8, !dbg !1527",
+          "local": false,
+          "map_descriptor": true
+        },
+        "ksymbols_map": {
+          "line": 317,
+          "definition": "@ksymbols_map = global %struct.ksymbols_map zeroinitializer, section \".maps\", align 8, !dbg !1652",
+          "local": false,
+          "map_descriptor": true
+        },
+        "file_write_path_filter": {
+          "line": 318,
+          "definition": "@file_write_path_filter = global %struct.file_write_path_filter zeroinitializer, section \".maps\", align 8, !dbg !1720",
+          "local": false,
+          "map_descriptor": true
+        },
+        "file_read_path_filter": {
+          "line": 319,
+          "definition": "@file_read_path_filter = global %struct.file_read_path_filter zeroinitializer, section \".maps\", align 8, !dbg !1737",
+          "local": false,
+          "map_descriptor": true
+        },
+        "file_type_filter": {
+          "line": 320,
+          "definition": "@file_type_filter = global %struct.file_type_filter zeroinitializer, section \".maps\", align 8, !dbg !1745",
+          "local": false,
+          "map_descriptor": true
+        },
+        "netconfig_map": {
+          "line": 321,
+          "definition": "@netconfig_map = global %struct.netconfig_map zeroinitializer, section \".maps\", align 8, !dbg !1755",
+          "local": false,
+          "map_descriptor": true
+        },
+        "expected_sys_call_table": {
+          "line": 322,
+          "definition": "@expected_sys_call_table = global %struct.expected_sys_call_table zeroinitializer, section \".maps\", align 8, !dbg !1769",
+          "local": false,
+          "map_descriptor": true
+        },
+        "bufs": {
+          "line": 323,
+          "definition": "@bufs = global %struct.bufs zeroinitializer, section \".maps\", align 8, !dbg !1786",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_bufs": {
+          "line": 324,
+          "definition": "@data_filter_bufs = global %struct.data_filter_bufs zeroinitializer, section \".maps\", align 8, !dbg !1804",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_lpm_bufs": {
+          "line": 325,
+          "definition": "@data_filter_lpm_bufs = global %struct.data_filter_lpm_bufs zeroinitializer, section \".maps\", align 8, !dbg !1817",
+          "local": false,
+          "map_descriptor": true
+        },
+        "syscall_source_map": {
+          "line": 326,
+          "definition": "@syscall_source_map = global %struct.anon.2 zeroinitializer, section \".maps\", align 8, !dbg !1919",
+          "local": false,
+          "map_descriptor": true
+        },
+        "stack_addresses": {
+          "line": 327,
+          "definition": "@stack_addresses = global %struct.stack_addresses zeroinitializer, section \".maps\", align 8, !dbg !1938",
+          "local": false,
+          "map_descriptor": true
+        },
+        "bpf_attach_map": {
+          "line": 328,
+          "definition": "@bpf_attach_map = global %struct.bpf_attach_map zeroinitializer, section \".maps\", align 8, !dbg !1966",
+          "local": false,
+          "map_descriptor": true
+        },
+        "bpf_attach_tmp_map": {
+          "line": 329,
+          "definition": "@bpf_attach_tmp_map = global %struct.bpf_attach_tmp_map zeroinitializer, section \".maps\", align 8, !dbg !1980",
+          "local": false,
+          "map_descriptor": true
+        },
+        "bpf_prog_load_map": {
+          "line": 330,
+          "definition": "@bpf_prog_load_map = global %struct.bpf_prog_load_map zeroinitializer, section \".maps\", align 8, !dbg !1988",
+          "local": false,
+          "map_descriptor": true
+        },
+        "event_data_map": {
+          "line": 331,
+          "definition": "@event_data_map = global %struct.event_data_map zeroinitializer, section \".maps\", align 8, !dbg !1996",
+          "local": false,
+          "map_descriptor": true
+        },
+        "signal_data_map": {
+          "line": 332,
+          "definition": "@signal_data_map = global %struct.signal_data_map zeroinitializer, section \".maps\", align 8, !dbg !2054",
+          "local": false,
+          "map_descriptor": true
+        },
+        "logs_count": {
+          "line": 333,
+          "definition": "@logs_count = global %struct.logs_count zeroinitializer, section \".maps\", align 8, !dbg !2068",
+          "local": false,
+          "map_descriptor": true
+        },
+        "scratch_map": {
+          "line": 334,
+          "definition": "@scratch_map = global %struct.scratch_map zeroinitializer, section \".maps\", align 8, !dbg !2093",
+          "local": false,
+          "map_descriptor": true
+        },
+        "file_modification_map": {
+          "line": 335,
+          "definition": "@file_modification_map = global %struct.file_modification_map zeroinitializer, section \".maps\", align 8, !dbg !2116",
+          "local": false,
+          "map_descriptor": true
+        },
+        "io_file_path_cache_map": {
+          "line": 336,
+          "definition": "@io_file_path_cache_map = global %struct.io_file_path_cache_map zeroinitializer, section \".maps\", align 8, !dbg !2131",
+          "local": false,
+          "map_descriptor": true
+        },
+        "elf_files_map": {
+          "line": 337,
+          "definition": "@elf_files_map = global %struct.elf_files_map zeroinitializer, section \".maps\", align 8, !dbg !2144",
+          "local": false,
+          "map_descriptor": true
+        },
+        "policies_config_map": {
+          "line": 338,
+          "definition": "@policies_config_map = global %struct.policies_config_map zeroinitializer, section \".maps\", align 8, !dbg !2154",
+          "local": false,
+          "map_descriptor": true
+        },
+        "policies_config_version": {
+          "line": 339,
+          "definition": "@policies_config_version = global %struct.policies_config_version zeroinitializer, section \".maps\", align 8, !dbg !2163",
+          "local": false,
+          "map_descriptor": true
+        },
+        "uid_filter": {
+          "line": 340,
+          "definition": "@uid_filter = global %struct.uid_filter zeroinitializer, section \".maps\", align 8, !dbg !2178",
+          "local": false,
+          "map_descriptor": true
+        },
+        "uid_filter_version": {
+          "line": 341,
+          "definition": "@uid_filter_version = global %struct.uid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2194",
+          "local": false,
+          "map_descriptor": true
+        },
+        "pid_filter": {
+          "line": 342,
+          "definition": "@pid_filter = global %struct.pid_filter zeroinitializer, section \".maps\", align 8, !dbg !2205",
+          "local": false,
+          "map_descriptor": true
+        },
+        "pid_filter_version": {
+          "line": 343,
+          "definition": "@pid_filter_version = global %struct.pid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2213",
+          "local": false,
+          "map_descriptor": true
+        },
+        "mnt_ns_filter": {
+          "line": 344,
+          "definition": "@mnt_ns_filter = global %struct.mnt_ns_filter zeroinitializer, section \".maps\", align 8, !dbg !2224",
+          "local": false,
+          "map_descriptor": true
+        },
+        "mnt_ns_filter_version": {
+          "line": 345,
+          "definition": "@mnt_ns_filter_version = global %struct.mnt_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2232",
+          "local": false,
+          "map_descriptor": true
+        },
+        "pid_ns_filter": {
+          "line": 346,
+          "definition": "@pid_ns_filter = global %struct.pid_ns_filter zeroinitializer, section \".maps\", align 8, !dbg !2243",
+          "local": false,
+          "map_descriptor": true
+        },
+        "pid_ns_filter_version": {
+          "line": 347,
+          "definition": "@pid_ns_filter_version = global %struct.pid_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2251",
+          "local": false,
+          "map_descriptor": true
+        },
+        "uts_ns_filter": {
+          "line": 348,
+          "definition": "@uts_ns_filter = global %struct.uts_ns_filter zeroinitializer, section \".maps\", align 8, !dbg !2262",
+          "local": false,
+          "map_descriptor": true
+        },
+        "uts_ns_filter_version": {
+          "line": 349,
+          "definition": "@uts_ns_filter_version = global %struct.uts_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2275",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_exact": {
+          "line": 350,
+          "definition": "@data_filter_exact = global %struct.data_filter_exact zeroinitializer, section \".maps\", align 8, !dbg !2286",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_exact_version": {
+          "line": 351,
+          "definition": "@data_filter_exact_version = global %struct.data_filter_exact_version zeroinitializer, section \".maps\", align 8, !dbg !2294",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_suffix": {
+          "line": 352,
+          "definition": "@data_filter_suffix = global %struct.data_filter_suffix zeroinitializer, section \".maps\", align 8, !dbg !2312",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_suffix_version": {
+          "line": 353,
+          "definition": "@data_filter_suffix_version = global %struct.data_filter_suffix_version zeroinitializer, section \".maps\", align 8, !dbg !2325",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_prefix": {
+          "line": 354,
+          "definition": "@data_filter_prefix = global %struct.data_filter_prefix zeroinitializer, section \".maps\", align 8, !dbg !2336",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data_filter_prefix_version": {
+          "line": 355,
+          "definition": "@data_filter_prefix_version = global %struct.data_filter_prefix_version zeroinitializer, section \".maps\", align 8, !dbg !2345",
+          "local": false,
+          "map_descriptor": true
+        },
+        "comm_filter": {
+          "line": 356,
+          "definition": "@comm_filter = global %struct.comm_filter zeroinitializer, section \".maps\", align 8, !dbg !2356",
+          "local": false,
+          "map_descriptor": true
+        },
+        "comm_filter_version": {
+          "line": 357,
+          "definition": "@comm_filter_version = global %struct.comm_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2364",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cgroup_id_filter": {
+          "line": 358,
+          "definition": "@cgroup_id_filter = global %struct.cgroup_id_filter zeroinitializer, section \".maps\", align 8, !dbg !2375",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cgroup_id_filter_version": {
+          "line": 359,
+          "definition": "@cgroup_id_filter_version = global %struct.cgroup_id_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2383",
+          "local": false,
+          "map_descriptor": true
+        },
+        "binary_filter": {
+          "line": 360,
+          "definition": "@binary_filter = global %struct.binary_filter zeroinitializer, section \".maps\", align 8, !dbg !2394",
+          "local": false,
+          "map_descriptor": true
+        },
+        "binary_filter_version": {
+          "line": 361,
+          "definition": "@binary_filter_version = global %struct.binary_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2404",
+          "local": false,
+          "map_descriptor": true
+        },
+        "events_map": {
+          "line": 362,
+          "definition": "@events_map = global %struct.events_map zeroinitializer, section \".maps\", align 8, !dbg !2434",
+          "local": false,
+          "map_descriptor": true
+        },
+        "events_map_version": {
+          "line": 363,
+          "definition": "@events_map_version = global %struct.events_map_version zeroinitializer, section \".maps\", align 8, !dbg !2443",
+          "local": false,
+          "map_descriptor": true
+        },
+        "logs": {
+          "line": 364,
+          "definition": "@logs = global %struct.logs zeroinitializer, section \".maps\", align 8, !dbg !2454",
+          "local": false,
+          "map_descriptor": true
+        },
+        "events": {
+          "line": 365,
+          "definition": "@events = global %struct.events zeroinitializer, section \".maps\", align 8, !dbg !2464",
+          "local": false,
+          "map_descriptor": true
+        },
+        "file_writes": {
+          "line": 366,
+          "definition": "@file_writes = global %struct.file_writes zeroinitializer, section \".maps\", align 8, !dbg !2472",
+          "local": false,
+          "map_descriptor": true
+        },
+        "signals": {
+          "line": 367,
+          "definition": "@signals = global %struct.signals zeroinitializer, section \".maps\", align 8, !dbg !2480",
+          "local": false,
+          "map_descriptor": true
+        },
+        "netflowmap": {
+          "line": 368,
+          "definition": "@netflowmap = global %struct.anon.3 zeroinitializer, section \".maps\", align 8, !dbg !2499",
+          "local": false,
+          "map_descriptor": true
+        },
+        "inodemap": {
+          "line": 369,
+          "definition": "@inodemap = global %struct.anon.4 zeroinitializer, section \".maps\", align 8, !dbg !2572",
+          "local": false,
+          "map_descriptor": true
+        },
+        "sockmap": {
+          "line": 370,
+          "definition": "@sockmap = global %struct.anon.5 zeroinitializer, section \".maps\", align 8, !dbg !2589",
+          "local": false,
+          "map_descriptor": true
+        },
+        "entrymap": {
+          "line": 371,
+          "definition": "@entrymap = global %struct.anon.6 zeroinitializer, section \".maps\", align 8, !dbg !2597",
+          "local": false,
+          "map_descriptor": true
+        },
+        "net_cap_events": {
+          "line": 372,
+          "definition": "@net_cap_events = global %struct.anon.7 zeroinitializer, section \".maps\", align 8, !dbg !2613",
+          "local": false,
+          "map_descriptor": true
+        },
+        "net_heap_event": {
+          "line": 373,
+          "definition": "@net_heap_event = global %struct.anon.8 zeroinitializer, section \".maps\", align 8, !dbg !2621",
+          "local": false,
+          "map_descriptor": true
+        },
+        "modules_map": {
+          "line": 374,
+          "definition": "@modules_map = global %struct.modules_map zeroinitializer, section \".maps\", align 8, !dbg !2629",
+          "local": false,
+          "map_descriptor": true
+        },
+        "suspicious_syscall_source_syscalls": {
+          "line": 375,
+          "definition": "@suspicious_syscall_source_syscalls = global %struct.anon.9 zeroinitializer, section \".maps\", align 8, !dbg !2710",
+          "local": false,
+          "map_descriptor": true
+        },
+        "stack_pivot_syscalls": {
+          "line": 376,
+          "definition": "@stack_pivot_syscalls = global %struct.anon.10 zeroinitializer, section \".maps\", align 8, !dbg !2718",
+          "local": false,
+          "map_descriptor": true
+        },
+        "type_size_table": {
+          "line": 378,
+          "definition": "@type_size_table = internal global [16 x i32] [i32 0, i32 4, i32 4, i32 8, i32 8, i32 2, i32 1, i32 8, i32 0, i32 8, i32 0, i32 0, i32 0, i32 2, i32 88, i32 0], align 4, !dbg !2730",
+          "local": true,
+          "map_descriptor": false
+        },
+        "alerted_find_vma_unsupported": {
+          "line": 380,
+          "definition": "@alerted_find_vma_unsupported = internal global i8 0, align 1, !dbg !2739",
+          "local": true,
+          "map_descriptor": false
+        }
+      },
+      "entries": [
+        {
+          "entry": "tracepoint__raw_syscalls__sys_exit",
+          "direct_function_closure": [
+            "__native_read_kernel",
+            "get_syscall_id_from_regs",
+            "is_arm64_compat",
+            "is_compat",
+            "tracepoint__raw_syscalls__sys_exit"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "sys_32_to_64_map",
+              "line": 284,
+              "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "tracepoint__raw_syscalls__sys_exit",
+                  "line": 2887,
+                  "instruction": "  %21 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %5), !dbg !4266",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_exit_init_tail",
+              "line": 291,
+              "definition": "@sys_exit_init_tail = global %struct.sys_exit_init_tail zeroinitializer, section \".maps\", align 8, !dbg !1911",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "tracepoint__raw_syscalls__sys_exit",
+                  "line": 2918,
+                  "instruction": "  %34 = call i64 @bpf_tail_call(ptr noundef %32, ptr noundef @sys_exit_init_tail, i32 noundef %33), !dbg !4277",
+                  "names": [
+                    "bpf_tail_call",
+                    "sys_exit_init_tail"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            "bpf_get_current_task",
+            "bpf_map_lookup_elem",
+            "bpf_tail_call",
+            "llvm.dbg.declare",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memset.p0.i64"
+          ]
+        },
+        {
+          "entry": "sys_exit_init",
+          "direct_function_closure": [
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "get_leader_task",
+            "get_mnt_ns_id",
+            "get_parent_task",
+            "get_syscall_id_from_regs",
+            "get_task_mnt_ns_id",
+            "get_task_ns_pid",
+            "get_task_ns_tgid",
+            "get_task_pid",
+            "get_task_pid_ns",
+            "get_task_pid_ns_id",
+            "get_task_pid_vnr",
+            "get_task_start_time",
+            "get_task_uts_name",
+            "init_task_context",
+            "init_task_info",
+            "init_task_info_scratch",
+            "is_arm64_compat",
+            "is_compat",
+            "sys_exit_init"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "config_map",
+              "line": 287,
+              "definition": "@config_map = global %struct.config_map zeroinitializer, section \".maps\", align 8, !dbg !1665",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit_init",
+                  "line": 3028,
+                  "instruction": "  %39 = call ptr @bpf_map_lookup_elem(ptr noundef @config_map, ptr noundef %9), !dbg !4341",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "config_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "scratch_map",
+              "line": 334,
+              "definition": "@scratch_map = global %struct.scratch_map zeroinitializer, section \".maps\", align 8, !dbg !2093",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_task_info",
+                  "line": 1095,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !3222",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_32_to_64_map",
+              "line": 284,
+              "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit_init",
+                  "line": 3113,
+                  "instruction": "  %83 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %14), !dbg !4384",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_exit_submit_tail",
+              "line": 292,
+              "definition": "@sys_exit_submit_tail = global %struct.sys_exit_submit_tail zeroinitializer, section \".maps\", align 8, !dbg !1895",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit_init",
+                  "line": 3161,
+                  "instruction": "  %106 = call i64 @bpf_tail_call(ptr noundef %104, ptr noundef @sys_exit_submit_tail, i32 noundef %105), !dbg !4407",
+                  "names": [
+                    "bpf_tail_call",
+                    "sys_exit_submit_tail"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_exit_tails",
+              "line": 293,
+              "definition": "@sys_exit_tails = global %struct.sys_exit_tails zeroinitializer, section \".maps\", align 8, !dbg !1863",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit_init",
+                  "line": 3164,
+                  "instruction": "  %109 = call i64 @bpf_tail_call(ptr noundef %107, ptr noundef @sys_exit_tails, i32 noundef %108), !dbg !4408",
+                  "names": [
+                    "bpf_tail_call",
+                    "sys_exit_tails"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "task_info_map",
+              "line": 286,
+              "definition": "@task_info_map = global %struct.task_info_map zeroinitializer, section \".maps\", align 8, !dbg !1603",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_task_info",
+                  "line": 1114,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %4), !dbg !3230",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info_scratch",
+                  "line": 30749,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @task_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !18267",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "sys_exit_init",
+                  "line": 2995,
+                  "instruction": "  %21 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %6), !dbg !4327",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            "bpf_get_current_comm",
+            "bpf_get_current_pid_tgid",
+            "bpf_get_current_task",
+            "bpf_get_current_uid_gid",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "bpf_tail_call",
+            "llvm.dbg.declare",
+            "llvm.expect.i64",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memset.p0.i64"
+          ]
+        },
+        {
+          "entry": "sys_exit_submit",
+          "direct_function_closure": [
+            "__native_probe_read",
+            "__native_probe_read_str",
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "binary_filter_matches",
+            "bool_filter_matches",
+            "equality_filter_matches",
+            "evaluate_scope_filters",
+            "events_perf_submit",
+            "get_cgroup_id",
+            "get_cgroup_v1_subsys0_id",
+            "get_current_task_pt_regs",
+            "get_current_task_syscall_id",
+            "get_current_time_in_ns",
+            "get_event_config",
+            "get_filter_map",
+            "get_leader_task",
+            "get_mnt_ns_id",
+            "get_num_fields",
+            "get_parent_task",
+            "get_syscall_id_from_regs",
+            "get_task_flags",
+            "get_task_mnt_ns_id",
+            "get_task_ns_pid",
+            "get_task_ns_tgid",
+            "get_task_pid",
+            "get_task_pid_ns",
+            "get_task_pid_ns_id",
+            "get_task_pid_vnr",
+            "get_task_start_time",
+            "get_task_uts_name",
+            "init_proc_info",
+            "init_proc_info_scratch",
+            "init_program_data",
+            "init_task_context",
+            "init_task_info",
+            "init_task_info_scratch",
+            "is_arm64_compat",
+            "is_compat",
+            "match_scope_filters",
+            "reset_event",
+            "reset_event_args_buf",
+            "save_args_to_submit_buf",
+            "save_str_to_buf",
+            "save_to_submit_buf",
+            "sys_exit_submit",
+            "uint_filter_range_matches",
+            "update_event_stats"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "binary_filter_version",
+              "line": 361,
+              "definition": "@binary_filter_version = global %struct.binary_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2404",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31891,
+                  "instruction": "  %470 = call ptr @get_filter_map(ptr noundef @binary_filter_version, i16 noundef %469), !dbg !18991",
+                  "names": [
+                    "get_filter_map",
+                    "binary_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cgroup_id_filter_version",
+              "line": 359,
+              "definition": "@cgroup_id_filter_version = global %struct.cgroup_id_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2383",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31816,
+                  "instruction": "  %424 = call ptr @get_filter_map(ptr noundef @cgroup_id_filter_version, i16 noundef %423), !dbg !18940",
+                  "names": [
+                    "get_filter_map",
+                    "cgroup_id_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "comm_filter_version",
+              "line": 357,
+              "definition": "@comm_filter_version = global %struct.comm_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2364",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31771,
+                  "instruction": "  %396 = call ptr @get_filter_map(ptr noundef @comm_filter_version, i16 noundef %395), !dbg !18908",
+                  "names": [
+                    "get_filter_map",
+                    "comm_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "config_map",
+              "line": 287,
+              "definition": "@config_map = global %struct.config_map zeroinitializer, section \".maps\", align 8, !dbg !1665",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1515,
+                  "instruction": "  %39 = call ptr @bpf_map_lookup_elem(ptr noundef @config_map, ptr noundef %8), !dbg !3518",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "config_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "containers_map",
+              "line": 306,
+              "definition": "@containers_map = global %struct.containers_map zeroinitializer, section \".maps\", align 8, !dbg !1518",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1786,
+                  "instruction": "  %247 = call ptr @bpf_map_lookup_elem(ptr noundef @containers_map, ptr noundef %13), !dbg !3709",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "containers_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "event_data_map",
+              "line": 331,
+              "definition": "@event_data_map = global %struct.event_data_map zeroinitializer, section \".maps\", align 8, !dbg !1996",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1492,
+                  "instruction": "  %25 = call ptr @bpf_map_lookup_elem(ptr noundef @event_data_map, ptr noundef %8), !dbg !3508",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "event_data_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events",
+              "line": 365,
+              "definition": "@events = global %struct.events zeroinitializer, section \".maps\", align 8, !dbg !2464",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2831,
+                  "instruction": "  %78 = call i64 @bpf_perf_event_output(ptr noundef %72, ptr noundef @events, i64 noundef 4294967295, ptr noundef %75, i64 noundef %77), !dbg !4228",
+                  "names": [
+                    "bpf_perf_event_output",
+                    "events"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events_map_version",
+              "line": 363,
+              "definition": "@events_map_version = global %struct.events_map_version zeroinitializer, section \".maps\", align 8, !dbg !2443",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_event_config",
+                  "line": 31135,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @events_map_version, ptr noundef %5), !dbg !18453",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "events_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "mnt_ns_filter_version",
+              "line": 345,
+              "definition": "@mnt_ns_filter_version = global %struct.mnt_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2232",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31623,
+                  "instruction": "  %299 = call ptr @get_filter_map(ptr noundef @mnt_ns_filter_version, i16 noundef %298), !dbg !18809",
+                  "names": [
+                    "get_filter_map",
+                    "mnt_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_filter_version",
+              "line": 343,
+              "definition": "@pid_filter_version = global %struct.pid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2213",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31499,
+                  "instruction": "  %215 = call ptr @get_filter_map(ptr noundef @pid_filter_version, i16 noundef %214), !dbg !18721",
+                  "names": [
+                    "get_filter_map",
+                    "pid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_ns_filter_version",
+              "line": 347,
+              "definition": "@pid_ns_filter_version = global %struct.pid_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2251",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31670,
+                  "instruction": "  %331 = call ptr @get_filter_map(ptr noundef @pid_ns_filter_version, i16 noundef %330), !dbg !18843",
+                  "names": [
+                    "get_filter_map",
+                    "pid_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "proc_info_map",
+              "line": 297,
+              "definition": "@proc_info_map = global %struct.proc_info_map zeroinitializer, section \".maps\", align 8, !dbg !1555",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29804,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %4), !dbg !17756",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_proc_info_scratch",
+                  "line": 44686,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @proc_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !25692",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_program_data",
+                  "line": 1614,
+                  "instruction": "  %116 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %11), !dbg !3603",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "process_tree_map_version",
+              "line": 299,
+              "definition": "@process_tree_map_version = global %struct.process_tree_map_version zeroinitializer, section \".maps\", align 8, !dbg !2423",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31853,
+                  "instruction": "  %446 = call ptr @get_filter_map(ptr noundef @process_tree_map_version, i16 noundef %445), !dbg !18964",
+                  "names": [
+                    "get_filter_map",
+                    "process_tree_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "scratch_map",
+              "line": 334,
+              "definition": "@scratch_map = global %struct.scratch_map zeroinitializer, section \".maps\", align 8, !dbg !2093",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29785,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !17748",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1095,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !3222",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "stack_addresses",
+              "line": 327,
+              "definition": "@stack_addresses = global %struct.stack_addresses zeroinitializer, section \".maps\", align 8, !dbg !1938",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2777,
+                  "instruction": "  %43 = call i64 @bpf_get_stackid(ptr noundef %42, ptr noundef @stack_addresses, i64 noundef 256), !dbg !4195",
+                  "names": [
+                    "bpf_get_stackid",
+                    "stack_addresses"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_32_to_64_map",
+              "line": 284,
+              "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_current_task_syscall_id",
+                  "line": 31016,
+                  "instruction": "  %21 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %5), !dbg !18406",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_exit_tails",
+              "line": 293,
+              "definition": "@sys_exit_tails = global %struct.sys_exit_tails zeroinitializer, section \".maps\", align 8, !dbg !1863",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit_submit",
+                  "line": 3296,
+                  "instruction": "  %72 = call i64 @bpf_tail_call(ptr noundef %68, ptr noundef @sys_exit_tails, i32 noundef %71), !dbg !4477",
+                  "names": [
+                    "bpf_tail_call",
+                    "sys_exit_tails"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "task_info_map",
+              "line": 286,
+              "definition": "@task_info_map = global %struct.task_info_map zeroinitializer, section \".maps\", align 8, !dbg !1603",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1666,
+                  "instruction": "  %153 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %12), !dbg !3632",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1114,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %4), !dbg !3230",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info_scratch",
+                  "line": 30749,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @task_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !18267",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "task_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "type_size_table",
+              "line": 378,
+              "definition": "@type_size_table = internal global [16 x i32] [i32 0, i32 4, i32 4, i32 8, i32 8, i32 2, i32 1, i32 8, i32 0, i32 8, i32 0, i32 0, i32 0, i32 2, i32 88, i32 0], align 4, !dbg !2730",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "save_args_to_submit_buf",
+                  "line": 3402,
+                  "instruction": "  %53 = getelementptr inbounds [16 x i32], ptr @type_size_table, i64 0, i64 %52, !dbg !4533",
+                  "names": [
+                    "type_size_table"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uid_filter_version",
+              "line": 341,
+              "definition": "@uid_filter_version = global %struct.uid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2194",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31570,
+                  "instruction": "  %263 = call ptr @get_filter_map(ptr noundef @uid_filter_version, i16 noundef %262), !dbg !18773",
+                  "names": [
+                    "get_filter_map",
+                    "uid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uts_ns_filter_version",
+              "line": 349,
+              "definition": "@uts_ns_filter_version = global %struct.uts_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2275",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31729,
+                  "instruction": "  %369 = call ptr @get_filter_map(ptr noundef @uts_ns_filter_version, i16 noundef %368), !dbg !18880",
+                  "names": [
+                    "get_filter_map",
+                    "uts_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [
+            {
+              "name": "type_size_table",
+              "line": 378,
+              "definition": "@type_size_table = internal global [16 x i32] [i32 0, i32 4, i32 4, i32 8, i32 8, i32 2, i32 1, i32 8, i32 0, i32 8, i32 0, i32 0, i32 0, i32 2, i32 88, i32 0], align 4, !dbg !2730",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "save_args_to_submit_buf",
+                  "line": 3402,
+                  "instruction": "  %53 = getelementptr inbounds [16 x i32], ptr @type_size_table, i64 0, i64 %52, !dbg !4533",
+                  "names": [
+                    "type_size_table"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "external_call_names": [
+            "bpf_get_current_cgroup_id",
+            "bpf_get_current_comm",
+            "bpf_get_current_pid_tgid",
+            "bpf_get_current_task",
+            "bpf_get_current_task_btf",
+            "bpf_get_current_uid_gid",
+            "bpf_get_smp_processor_id",
+            "bpf_get_stackid",
+            "bpf_ktime_get_boot_ns",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "bpf_perf_event_output",
+            "bpf_probe_read_user",
+            "bpf_probe_read_user_str",
+            "bpf_tail_call",
+            "bpf_task_pt_regs",
+            "llvm.dbg.declare",
+            "llvm.dbg.label",
+            "llvm.expect.i64",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memcpy.p0.p0.i64",
+            "llvm.memset.p0.i64"
+          ]
+        },
+        {
+          "entry": "trace_sys_enter",
+          "direct_function_closure": [
+            "__native_probe_read",
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "binary_filter_matches",
+            "bool_filter_matches",
+            "equality_filter_matches",
+            "evaluate_scope_filters",
+            "events_perf_submit",
+            "get_cgroup_id",
+            "get_cgroup_v1_subsys0_id",
+            "get_current_task_pt_regs",
+            "get_current_task_syscall_id",
+            "get_current_time_in_ns",
+            "get_event_config",
+            "get_filter_map",
+            "get_leader_task",
+            "get_mnt_ns_id",
+            "get_parent_task",
+            "get_syscall_id_from_regs",
+            "get_task_flags",
+            "get_task_mnt_ns_id",
+            "get_task_ns_pid",
+            "get_task_ns_tgid",
+            "get_task_pid",
+            "get_task_pid_ns",
+            "get_task_pid_ns_id",
+            "get_task_pid_vnr",
+            "get_task_start_time",
+            "get_task_uts_name",
+            "init_proc_info",
+            "init_proc_info_scratch",
+            "init_program_data",
+            "init_task_context",
+            "init_task_info",
+            "init_task_info_scratch",
+            "is_arm64_compat",
+            "is_compat",
+            "match_scope_filters",
+            "reset_event_args_buf",
+            "save_to_submit_buf",
+            "trace_sys_enter",
+            "uint_filter_range_matches",
+            "update_event_stats"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "binary_filter_version",
+              "line": 361,
+              "definition": "@binary_filter_version = global %struct.binary_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2404",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31891,
+                  "instruction": "  %470 = call ptr @get_filter_map(ptr noundef @binary_filter_version, i16 noundef %469), !dbg !18991",
+                  "names": [
+                    "get_filter_map",
+                    "binary_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cgroup_id_filter_version",
+              "line": 359,
+              "definition": "@cgroup_id_filter_version = global %struct.cgroup_id_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2383",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31816,
+                  "instruction": "  %424 = call ptr @get_filter_map(ptr noundef @cgroup_id_filter_version, i16 noundef %423), !dbg !18940",
+                  "names": [
+                    "get_filter_map",
+                    "cgroup_id_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "comm_filter_version",
+              "line": 357,
+              "definition": "@comm_filter_version = global %struct.comm_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2364",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31771,
+                  "instruction": "  %396 = call ptr @get_filter_map(ptr noundef @comm_filter_version, i16 noundef %395), !dbg !18908",
+                  "names": [
+                    "get_filter_map",
+                    "comm_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "config_map",
+              "line": 287,
+              "definition": "@config_map = global %struct.config_map zeroinitializer, section \".maps\", align 8, !dbg !1665",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1515,
+                  "instruction": "  %39 = call ptr @bpf_map_lookup_elem(ptr noundef @config_map, ptr noundef %8), !dbg !3518",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "config_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "containers_map",
+              "line": 306,
+              "definition": "@containers_map = global %struct.containers_map zeroinitializer, section \".maps\", align 8, !dbg !1518",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1786,
+                  "instruction": "  %247 = call ptr @bpf_map_lookup_elem(ptr noundef @containers_map, ptr noundef %13), !dbg !3709",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "containers_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "event_data_map",
+              "line": 331,
+              "definition": "@event_data_map = global %struct.event_data_map zeroinitializer, section \".maps\", align 8, !dbg !1996",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1492,
+                  "instruction": "  %25 = call ptr @bpf_map_lookup_elem(ptr noundef @event_data_map, ptr noundef %8), !dbg !3508",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "event_data_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events",
+              "line": 365,
+              "definition": "@events = global %struct.events zeroinitializer, section \".maps\", align 8, !dbg !2464",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2831,
+                  "instruction": "  %78 = call i64 @bpf_perf_event_output(ptr noundef %72, ptr noundef @events, i64 noundef 4294967295, ptr noundef %75, i64 noundef %77), !dbg !4228",
+                  "names": [
+                    "bpf_perf_event_output",
+                    "events"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events_map_version",
+              "line": 363,
+              "definition": "@events_map_version = global %struct.events_map_version zeroinitializer, section \".maps\", align 8, !dbg !2443",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_event_config",
+                  "line": 31135,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @events_map_version, ptr noundef %5), !dbg !18453",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "events_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "mnt_ns_filter_version",
+              "line": 345,
+              "definition": "@mnt_ns_filter_version = global %struct.mnt_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2232",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31623,
+                  "instruction": "  %299 = call ptr @get_filter_map(ptr noundef @mnt_ns_filter_version, i16 noundef %298), !dbg !18809",
+                  "names": [
+                    "get_filter_map",
+                    "mnt_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_filter_version",
+              "line": 343,
+              "definition": "@pid_filter_version = global %struct.pid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2213",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31499,
+                  "instruction": "  %215 = call ptr @get_filter_map(ptr noundef @pid_filter_version, i16 noundef %214), !dbg !18721",
+                  "names": [
+                    "get_filter_map",
+                    "pid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_ns_filter_version",
+              "line": 347,
+              "definition": "@pid_ns_filter_version = global %struct.pid_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2251",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31670,
+                  "instruction": "  %331 = call ptr @get_filter_map(ptr noundef @pid_ns_filter_version, i16 noundef %330), !dbg !18843",
+                  "names": [
+                    "get_filter_map",
+                    "pid_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "proc_info_map",
+              "line": 297,
+              "definition": "@proc_info_map = global %struct.proc_info_map zeroinitializer, section \".maps\", align 8, !dbg !1555",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29804,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %4), !dbg !17756",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_proc_info_scratch",
+                  "line": 44686,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @proc_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !25692",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_program_data",
+                  "line": 1614,
+                  "instruction": "  %116 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %11), !dbg !3603",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "process_tree_map_version",
+              "line": 299,
+              "definition": "@process_tree_map_version = global %struct.process_tree_map_version zeroinitializer, section \".maps\", align 8, !dbg !2423",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31853,
+                  "instruction": "  %446 = call ptr @get_filter_map(ptr noundef @process_tree_map_version, i16 noundef %445), !dbg !18964",
+                  "names": [
+                    "get_filter_map",
+                    "process_tree_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "scratch_map",
+              "line": 334,
+              "definition": "@scratch_map = global %struct.scratch_map zeroinitializer, section \".maps\", align 8, !dbg !2093",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29785,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !17748",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1095,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !3222",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "stack_addresses",
+              "line": 327,
+              "definition": "@stack_addresses = global %struct.stack_addresses zeroinitializer, section \".maps\", align 8, !dbg !1938",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2777,
+                  "instruction": "  %43 = call i64 @bpf_get_stackid(ptr noundef %42, ptr noundef @stack_addresses, i64 noundef 256), !dbg !4195",
+                  "names": [
+                    "bpf_get_stackid",
+                    "stack_addresses"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_32_to_64_map",
+              "line": 284,
+              "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_current_task_syscall_id",
+                  "line": 31016,
+                  "instruction": "  %21 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %5), !dbg !18406",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                },
+                {
+                  "function": "trace_sys_enter",
+                  "line": 3685,
+                  "instruction": "  %27 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %6), !dbg !4694",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "task_info_map",
+              "line": 286,
+              "definition": "@task_info_map = global %struct.task_info_map zeroinitializer, section \".maps\", align 8, !dbg !1603",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1666,
+                  "instruction": "  %153 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %12), !dbg !3632",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1114,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %4), !dbg !3230",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info_scratch",
+                  "line": 30749,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @task_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !18267",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "task_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uid_filter_version",
+              "line": 341,
+              "definition": "@uid_filter_version = global %struct.uid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2194",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31570,
+                  "instruction": "  %263 = call ptr @get_filter_map(ptr noundef @uid_filter_version, i16 noundef %262), !dbg !18773",
+                  "names": [
+                    "get_filter_map",
+                    "uid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uts_ns_filter_version",
+              "line": 349,
+              "definition": "@uts_ns_filter_version = global %struct.uts_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2275",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31729,
+                  "instruction": "  %369 = call ptr @get_filter_map(ptr noundef @uts_ns_filter_version, i16 noundef %368), !dbg !18880",
+                  "names": [
+                    "get_filter_map",
+                    "uts_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            "bpf_get_current_cgroup_id",
+            "bpf_get_current_comm",
+            "bpf_get_current_pid_tgid",
+            "bpf_get_current_task",
+            "bpf_get_current_task_btf",
+            "bpf_get_current_uid_gid",
+            "bpf_get_smp_processor_id",
+            "bpf_get_stackid",
+            "bpf_ktime_get_boot_ns",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "bpf_perf_event_output",
+            "bpf_probe_read_user",
+            "bpf_task_pt_regs",
+            "llvm.dbg.declare",
+            "llvm.expect.i64",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memcpy.p0.p0.i64",
+            "llvm.memset.p0.i64"
+          ]
+        },
+        {
+          "entry": "trace_sys_exit",
+          "direct_function_closure": [
+            "__native_probe_read",
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "binary_filter_matches",
+            "bool_filter_matches",
+            "equality_filter_matches",
+            "evaluate_scope_filters",
+            "events_perf_submit",
+            "get_cgroup_id",
+            "get_cgroup_v1_subsys0_id",
+            "get_current_task_pt_regs",
+            "get_current_task_syscall_id",
+            "get_current_time_in_ns",
+            "get_event_config",
+            "get_filter_map",
+            "get_leader_task",
+            "get_mnt_ns_id",
+            "get_parent_task",
+            "get_syscall_id_from_regs",
+            "get_task_flags",
+            "get_task_mnt_ns_id",
+            "get_task_ns_pid",
+            "get_task_ns_tgid",
+            "get_task_pid",
+            "get_task_pid_ns",
+            "get_task_pid_ns_id",
+            "get_task_pid_vnr",
+            "get_task_start_time",
+            "get_task_uts_name",
+            "init_proc_info",
+            "init_proc_info_scratch",
+            "init_program_data",
+            "init_task_context",
+            "init_task_info",
+            "init_task_info_scratch",
+            "is_arm64_compat",
+            "is_compat",
+            "match_scope_filters",
+            "reset_event_args_buf",
+            "save_to_submit_buf",
+            "trace_sys_exit",
+            "uint_filter_range_matches",
+            "update_event_stats"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "binary_filter_version",
+              "line": 361,
+              "definition": "@binary_filter_version = global %struct.binary_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2404",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31891,
+                  "instruction": "  %470 = call ptr @get_filter_map(ptr noundef @binary_filter_version, i16 noundef %469), !dbg !18991",
+                  "names": [
+                    "get_filter_map",
+                    "binary_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cgroup_id_filter_version",
+              "line": 359,
+              "definition": "@cgroup_id_filter_version = global %struct.cgroup_id_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2383",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31816,
+                  "instruction": "  %424 = call ptr @get_filter_map(ptr noundef @cgroup_id_filter_version, i16 noundef %423), !dbg !18940",
+                  "names": [
+                    "get_filter_map",
+                    "cgroup_id_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "comm_filter_version",
+              "line": 357,
+              "definition": "@comm_filter_version = global %struct.comm_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2364",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31771,
+                  "instruction": "  %396 = call ptr @get_filter_map(ptr noundef @comm_filter_version, i16 noundef %395), !dbg !18908",
+                  "names": [
+                    "get_filter_map",
+                    "comm_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "config_map",
+              "line": 287,
+              "definition": "@config_map = global %struct.config_map zeroinitializer, section \".maps\", align 8, !dbg !1665",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1515,
+                  "instruction": "  %39 = call ptr @bpf_map_lookup_elem(ptr noundef @config_map, ptr noundef %8), !dbg !3518",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "config_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "containers_map",
+              "line": 306,
+              "definition": "@containers_map = global %struct.containers_map zeroinitializer, section \".maps\", align 8, !dbg !1518",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1786,
+                  "instruction": "  %247 = call ptr @bpf_map_lookup_elem(ptr noundef @containers_map, ptr noundef %13), !dbg !3709",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "containers_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "event_data_map",
+              "line": 331,
+              "definition": "@event_data_map = global %struct.event_data_map zeroinitializer, section \".maps\", align 8, !dbg !1996",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1492,
+                  "instruction": "  %25 = call ptr @bpf_map_lookup_elem(ptr noundef @event_data_map, ptr noundef %8), !dbg !3508",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "event_data_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events",
+              "line": 365,
+              "definition": "@events = global %struct.events zeroinitializer, section \".maps\", align 8, !dbg !2464",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2831,
+                  "instruction": "  %78 = call i64 @bpf_perf_event_output(ptr noundef %72, ptr noundef @events, i64 noundef 4294967295, ptr noundef %75, i64 noundef %77), !dbg !4228",
+                  "names": [
+                    "bpf_perf_event_output",
+                    "events"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "events_map_version",
+              "line": 363,
+              "definition": "@events_map_version = global %struct.events_map_version zeroinitializer, section \".maps\", align 8, !dbg !2443",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_event_config",
+                  "line": 31135,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @events_map_version, ptr noundef %5), !dbg !18453",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "events_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "mnt_ns_filter_version",
+              "line": 345,
+              "definition": "@mnt_ns_filter_version = global %struct.mnt_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2232",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31623,
+                  "instruction": "  %299 = call ptr @get_filter_map(ptr noundef @mnt_ns_filter_version, i16 noundef %298), !dbg !18809",
+                  "names": [
+                    "get_filter_map",
+                    "mnt_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_filter_version",
+              "line": 343,
+              "definition": "@pid_filter_version = global %struct.pid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2213",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31499,
+                  "instruction": "  %215 = call ptr @get_filter_map(ptr noundef @pid_filter_version, i16 noundef %214), !dbg !18721",
+                  "names": [
+                    "get_filter_map",
+                    "pid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "pid_ns_filter_version",
+              "line": 347,
+              "definition": "@pid_ns_filter_version = global %struct.pid_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2251",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31670,
+                  "instruction": "  %331 = call ptr @get_filter_map(ptr noundef @pid_ns_filter_version, i16 noundef %330), !dbg !18843",
+                  "names": [
+                    "get_filter_map",
+                    "pid_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "proc_info_map",
+              "line": 297,
+              "definition": "@proc_info_map = global %struct.proc_info_map zeroinitializer, section \".maps\", align 8, !dbg !1555",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29804,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %4), !dbg !17756",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_proc_info_scratch",
+                  "line": 44686,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @proc_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !25692",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "proc_info_map"
+                  ]
+                },
+                {
+                  "function": "init_program_data",
+                  "line": 1614,
+                  "instruction": "  %116 = call ptr @bpf_map_lookup_elem(ptr noundef @proc_info_map, ptr noundef %11), !dbg !3603",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "proc_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "process_tree_map_version",
+              "line": 299,
+              "definition": "@process_tree_map_version = global %struct.process_tree_map_version zeroinitializer, section \".maps\", align 8, !dbg !2423",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31853,
+                  "instruction": "  %446 = call ptr @get_filter_map(ptr noundef @process_tree_map_version, i16 noundef %445), !dbg !18964",
+                  "names": [
+                    "get_filter_map",
+                    "process_tree_map_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "scratch_map",
+              "line": 334,
+              "definition": "@scratch_map = global %struct.scratch_map zeroinitializer, section \".maps\", align 8, !dbg !2093",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_proc_info",
+                  "line": 29785,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !17748",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1095,
+                  "instruction": "  %8 = call ptr @bpf_map_lookup_elem(ptr noundef @scratch_map, ptr noundef %5), !dbg !3222",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "scratch_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "stack_addresses",
+              "line": 327,
+              "definition": "@stack_addresses = global %struct.stack_addresses zeroinitializer, section \".maps\", align 8, !dbg !1938",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "events_perf_submit",
+                  "line": 2777,
+                  "instruction": "  %43 = call i64 @bpf_get_stackid(ptr noundef %42, ptr noundef @stack_addresses, i64 noundef 256), !dbg !4195",
+                  "names": [
+                    "bpf_get_stackid",
+                    "stack_addresses"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "sys_32_to_64_map",
+              "line": 284,
+              "definition": "@sys_32_to_64_map = global %struct.sys_32_to_64_map zeroinitializer, section \".maps\", align 8, !dbg !1543",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "get_current_task_syscall_id",
+                  "line": 31016,
+                  "instruction": "  %21 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %5), !dbg !18406",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                },
+                {
+                  "function": "trace_sys_exit",
+                  "line": 3794,
+                  "instruction": "  %30 = call ptr @bpf_map_lookup_elem(ptr noundef @sys_32_to_64_map, ptr noundef %7), !dbg !4751",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "sys_32_to_64_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "task_info_map",
+              "line": 286,
+              "definition": "@task_info_map = global %struct.task_info_map zeroinitializer, section \".maps\", align 8, !dbg !1603",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "init_program_data",
+                  "line": 1666,
+                  "instruction": "  %153 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %12), !dbg !3632",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info",
+                  "line": 1114,
+                  "instruction": "  %19 = call ptr @bpf_map_lookup_elem(ptr noundef @task_info_map, ptr noundef %4), !dbg !3230",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "task_info_map"
+                  ]
+                },
+                {
+                  "function": "init_task_info_scratch",
+                  "line": 30749,
+                  "instruction": "  %7 = call i64 @bpf_map_update_elem(ptr noundef @task_info_map, ptr noundef %3, ptr noundef %6, i64 noundef 1), !dbg !18267",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "task_info_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uid_filter_version",
+              "line": 341,
+              "definition": "@uid_filter_version = global %struct.uid_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2194",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31570,
+                  "instruction": "  %263 = call ptr @get_filter_map(ptr noundef @uid_filter_version, i16 noundef %262), !dbg !18773",
+                  "names": [
+                    "get_filter_map",
+                    "uid_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "uts_ns_filter_version",
+              "line": 349,
+              "definition": "@uts_ns_filter_version = global %struct.uts_ns_filter_version zeroinitializer, section \".maps\", align 8, !dbg !2275",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "match_scope_filters",
+                  "line": 31729,
+                  "instruction": "  %369 = call ptr @get_filter_map(ptr noundef @uts_ns_filter_version, i16 noundef %368), !dbg !18880",
+                  "names": [
+                    "get_filter_map",
+                    "uts_ns_filter_version"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            "bpf_get_current_cgroup_id",
+            "bpf_get_current_comm",
+            "bpf_get_current_pid_tgid",
+            "bpf_get_current_task",
+            "bpf_get_current_task_btf",
+            "bpf_get_current_uid_gid",
+            "bpf_get_smp_processor_id",
+            "bpf_get_stackid",
+            "bpf_ktime_get_boot_ns",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "bpf_perf_event_output",
+            "bpf_probe_read_user",
+            "bpf_task_pt_regs",
+            "llvm.dbg.declare",
+            "llvm.expect.i64",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memcpy.p0.p0.i64",
+            "llvm.memset.p0.i64"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "bcc",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/runqlat.native.o",
+      "embedded_ir_bytes": 876880,
+      "command": [
+        "llvm-dis-18",
+        "-o",
+        "-",
+        "-"
+      ],
+      "returncode": 0,
+      "defined_functions": 21,
+      "mutable_global_definitions": {
+        "LICENSE": {
+          "line": 115,
+          "definition": "@LICENSE = global [4 x i8] c\"GPL\\00\", section \"license\", align 1, !dbg !30543",
+          "local": false,
+          "map_descriptor": false
+        },
+        "cgroup_map": {
+          "line": 116,
+          "definition": "@cgroup_map = global %struct.anon zeroinitializer, section \".maps\", align 8, !dbg !30546",
+          "local": false,
+          "map_descriptor": true
+        },
+        "start": {
+          "line": 117,
+          "definition": "@start = global %struct.anon.0 zeroinitializer, section \".maps\", align 8, !dbg !30558",
+          "local": false,
+          "map_descriptor": true
+        },
+        "hists": {
+          "line": 118,
+          "definition": "@hists = global %struct.anon.1 zeroinitializer, section \".maps\", align 8, !dbg !30570",
+          "local": false,
+          "map_descriptor": true
+        },
+        "zero": {
+          "line": 119,
+          "definition": "@zero = internal global %struct.hist zeroinitializer, align 4, !dbg !30587",
+          "local": true,
+          "map_descriptor": false
+        }
+      },
+      "entries": [
+        {
+          "entry": "sched_switch",
+          "direct_function_closure": [
+            "____sched_switch",
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "bpf_map_lookup_or_try_init",
+            "get_task_state",
+            "handle_switch",
+            "log2",
+            "log2l",
+            "pid_namespace",
+            "sched_switch",
+            "trace_enqueue"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "cgroup_map",
+              "line": 116,
+              "definition": "@cgroup_map = global %struct.anon zeroinitializer, section \".maps\", align 8, !dbg !30546",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 585,
+                  "instruction": "  %27 = call i64 @bpf_current_task_under_cgroup(ptr noundef @cgroup_map, i32 noundef 0), !dbg !30887",
+                  "names": [
+                    "bpf_current_task_under_cgroup",
+                    "cgroup_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "hists",
+              "line": 118,
+              "definition": "@hists = global %struct.anon.1 zeroinitializer, section \".maps\", align 8, !dbg !30570",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "start",
+              "line": 117,
+              "definition": "@start = global %struct.anon.0 zeroinitializer, section \".maps\", align 8, !dbg !30558",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 648,
+                  "instruction": "  %67 = call ptr @bpf_map_lookup_elem(ptr noundef @start, ptr noundef %11), !dbg !30902",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "start"
+                  ]
+                },
+                {
+                  "function": "handle_switch",
+                  "line": 792,
+                  "instruction": "  %147 = call i64 @bpf_map_delete_elem(ptr noundef @start, ptr noundef %11), !dbg !30970",
+                  "names": [
+                    "bpf_map_delete_elem",
+                    "start"
+                  ]
+                },
+                {
+                  "function": "trace_enqueue",
+                  "line": 519,
+                  "instruction": "  %21 = call i64 @bpf_map_update_elem(ptr noundef @start, ptr noundef %5, ptr noundef %6, i64 noundef 0), !dbg !30838",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "start"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "zero",
+              "line": 119,
+              "definition": "@zero = internal global %struct.hist zeroinitializer, align 4, !dbg !30587",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [
+            {
+              "name": "zero",
+              "line": 119,
+              "definition": "@zero = internal global %struct.hist zeroinitializer, align 4, !dbg !30587",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "external_call_names": [
+            "bpf_current_task_under_cgroup",
+            "bpf_ktime_get_ns",
+            "bpf_map_delete_elem",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "llvm.dbg.declare",
+            "llvm.dbg.label",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memset.p0.i64"
+          ]
+        },
+        {
+          "entry": "handle_switch",
+          "direct_function_closure": [
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "bpf_map_lookup_or_try_init",
+            "get_task_state",
+            "handle_switch",
+            "log2",
+            "log2l",
+            "pid_namespace",
+            "trace_enqueue"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "cgroup_map",
+              "line": 116,
+              "definition": "@cgroup_map = global %struct.anon zeroinitializer, section \".maps\", align 8, !dbg !30546",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 585,
+                  "instruction": "  %27 = call i64 @bpf_current_task_under_cgroup(ptr noundef @cgroup_map, i32 noundef 0), !dbg !30887",
+                  "names": [
+                    "bpf_current_task_under_cgroup",
+                    "cgroup_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "hists",
+              "line": 118,
+              "definition": "@hists = global %struct.anon.1 zeroinitializer, section \".maps\", align 8, !dbg !30570",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "start",
+              "line": 117,
+              "definition": "@start = global %struct.anon.0 zeroinitializer, section \".maps\", align 8, !dbg !30558",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 648,
+                  "instruction": "  %67 = call ptr @bpf_map_lookup_elem(ptr noundef @start, ptr noundef %11), !dbg !30902",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "start"
+                  ]
+                },
+                {
+                  "function": "handle_switch",
+                  "line": 792,
+                  "instruction": "  %147 = call i64 @bpf_map_delete_elem(ptr noundef @start, ptr noundef %11), !dbg !30970",
+                  "names": [
+                    "bpf_map_delete_elem",
+                    "start"
+                  ]
+                },
+                {
+                  "function": "trace_enqueue",
+                  "line": 519,
+                  "instruction": "  %21 = call i64 @bpf_map_update_elem(ptr noundef @start, ptr noundef %5, ptr noundef %6, i64 noundef 0), !dbg !30838",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "start"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "zero",
+              "line": 119,
+              "definition": "@zero = internal global %struct.hist zeroinitializer, align 4, !dbg !30587",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [
+            {
+              "name": "zero",
+              "line": 119,
+              "definition": "@zero = internal global %struct.hist zeroinitializer, align 4, !dbg !30587",
+              "local": true,
+              "map_descriptor": false,
+              "references": [
+                {
+                  "function": "handle_switch",
+                  "line": 727,
+                  "instruction": "  %108 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @hists, ptr noundef %12, ptr noundef @zero), !dbg !30938",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "hists",
+                    "zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "external_call_names": [
+            "bpf_current_task_under_cgroup",
+            "bpf_ktime_get_ns",
+            "bpf_map_delete_elem",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "llvm.dbg.declare",
+            "llvm.dbg.label",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memset.p0.i64"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "cilium",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o",
+      "embedded_ir_bytes": 703832,
+      "command": [
+        "llvm-dis-18",
+        "-o",
+        "-",
+        "-"
+      ],
+      "returncode": 0,
+      "defined_functions": 287,
+      "mutable_global_definitions": {
+        "cilium_events": {
+          "line": 181,
+          "definition": "@cilium_events = global %struct.anon.5 zeroinitializer, section \".maps\", align 8, !dbg !1124",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_tail_call_buffer4": {
+          "line": 191,
+          "definition": "@cilium_tail_call_buffer4 = global %struct.anon.14 zeroinitializer, section \".maps\", align 8, !dbg !2315",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ipcache_v2": {
+          "line": 196,
+          "definition": "@cilium_ipcache_v2 = global %struct.anon.16 zeroinitializer, section \".maps\", align 8, !dbg !935",
+          "local": false,
+          "map_descriptor": true
+        },
+        "____license": {
+          "line": 197,
+          "definition": "@____license = global [13 x i8] c\"Dual BSD/GPL\\00\", section \"license\", align 1, !dbg !596",
+          "local": false,
+          "map_descriptor": false
+        },
+        "cilium_runtime_config": {
+          "line": 229,
+          "definition": "@cilium_runtime_config = global %struct.anon.17 zeroinitializer, section \".maps\", align 8, !dbg !791",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_signals": {
+          "line": 230,
+          "definition": "@cilium_signals = global %struct.anon.18 zeroinitializer, section \".maps\", align 8, !dbg !813",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_metrics": {
+          "line": 231,
+          "definition": "@cilium_metrics = global %struct.anon.19 zeroinitializer, section \".maps\", align 8, !dbg !823",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ipv6_frag_datagrams": {
+          "line": 232,
+          "definition": "@cilium_ipv6_frag_datagrams = global %struct.anon.20 zeroinitializer, section \".maps\", align 8, !dbg !854",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lxc": {
+          "line": 234,
+          "definition": "@cilium_lxc = global %struct.anon.21 zeroinitializer, section \".maps\", align 8, !dbg !894",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_node_map_v2": {
+          "line": 235,
+          "definition": "@cilium_node_map_v2 = global %struct.anon.22 zeroinitializer, section \".maps\", align 8, !dbg !984",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_auth_map": {
+          "line": 236,
+          "definition": "@cilium_auth_map = global %struct.anon.23 zeroinitializer, section \".maps\", align 8, !dbg !1016",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_calls": {
+          "line": 237,
+          "definition": "@cilium_calls = global %struct.anon.24 zeroinitializer, section \".maps\", align 8, !dbg !1043",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_throttle": {
+          "line": 238,
+          "definition": "@cilium_throttle = global %struct.anon.25 zeroinitializer, section \".maps\", align 8, !dbg !1067",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ipv4_frag_datagrams": {
+          "line": 239,
+          "definition": "@cilium_ipv4_frag_datagrams = global %struct.anon.26 zeroinitializer, section \".maps\", align 8, !dbg !1102",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ratelimit": {
+          "line": 241,
+          "definition": "@cilium_ratelimit = global %struct.anon.27 zeroinitializer, section \".maps\", align 8, !dbg !1133",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ratelimit_metrics": {
+          "line": 242,
+          "definition": "@cilium_ratelimit_metrics = global %struct.anon.28 zeroinitializer, section \".maps\", align 8, !dbg !1164",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_percpu_trace_id": {
+          "line": 243,
+          "definition": "@cilium_percpu_trace_id = global %struct.anon.29 zeroinitializer, section \".maps\", align 8, !dbg !1186",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_egresscall_policy": {
+          "line": 245,
+          "definition": "@cilium_egresscall_policy = global %struct.anon.30 zeroinitializer, section \".maps\", align 8, !dbg !1203",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_call_policy": {
+          "line": 246,
+          "definition": "@cilium_call_policy = global %struct.anon.31 zeroinitializer, section \".maps\", align 8, !dbg !1212",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_skip_lb6": {
+          "line": 249,
+          "definition": "@cilium_skip_lb6 = global %struct.anon.32 zeroinitializer, section \".maps\", align 8, !dbg !1230",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_skip_lb4": {
+          "line": 250,
+          "definition": "@cilium_skip_lb4 = global %struct.anon.33 zeroinitializer, section \".maps\", align 8, !dbg !1253",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_policystats": {
+          "line": 255,
+          "definition": "@cilium_policystats = global %struct.anon.34 zeroinitializer, section \".maps\", align 8, !dbg !1286",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_policy_v2": {
+          "line": 256,
+          "definition": "@cilium_policy_v2 = global %struct.anon.35 zeroinitializer, section \".maps\", align 8, !dbg !1318",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_mcast_group_outer_v4_map": {
+          "line": 257,
+          "definition": "@cilium_mcast_group_outer_v4_map = global %struct.anon.36 zeroinitializer, section \".maps\", align 8, !dbg !1348",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_reverse_nat": {
+          "line": 258,
+          "definition": "@cilium_lb6_reverse_nat = global %struct.anon.37 zeroinitializer, section \".maps\", align 8, !dbg !1377",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_services_v2": {
+          "line": 259,
+          "definition": "@cilium_lb6_services_v2 = global %struct.anon.38 zeroinitializer, section \".maps\", align 8, !dbg !1392",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_backends_v3": {
+          "line": 260,
+          "definition": "@cilium_lb6_backends_v3 = global %struct.anon.39 zeroinitializer, section \".maps\", align 8, !dbg !1426",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_affinity": {
+          "line": 261,
+          "definition": "@cilium_lb6_affinity = global %struct.anon.40 zeroinitializer, section \".maps\", align 8, !dbg !1446",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_source_range": {
+          "line": 262,
+          "definition": "@cilium_lb6_source_range = global %struct.anon.41 zeroinitializer, section \".maps\", align 8, !dbg !1476",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_health": {
+          "line": 263,
+          "definition": "@cilium_lb6_health = global %struct.anon.42 zeroinitializer, section \".maps\", align 8, !dbg !1497",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb6_maglev": {
+          "line": 264,
+          "definition": "@cilium_lb6_maglev = global %struct.anon.43 zeroinitializer, section \".maps\", align 8, !dbg !1513",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_reverse_nat": {
+          "line": 265,
+          "definition": "@cilium_lb4_reverse_nat = global %struct.anon.44 zeroinitializer, section \".maps\", align 8, !dbg !1536",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_services_v2": {
+          "line": 266,
+          "definition": "@cilium_lb4_services_v2 = global %struct.anon.45 zeroinitializer, section \".maps\", align 8, !dbg !1551",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_backends_v3": {
+          "line": 267,
+          "definition": "@cilium_lb4_backends_v3 = global %struct.anon.46 zeroinitializer, section \".maps\", align 8, !dbg !1584",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_affinity": {
+          "line": 268,
+          "definition": "@cilium_lb4_affinity = global %struct.anon.47 zeroinitializer, section \".maps\", align 8, !dbg !1604",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_source_range": {
+          "line": 269,
+          "definition": "@cilium_lb4_source_range = global %struct.anon.48 zeroinitializer, section \".maps\", align 8, !dbg !1627",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_health": {
+          "line": 270,
+          "definition": "@cilium_lb4_health = global %struct.anon.49 zeroinitializer, section \".maps\", align 8, !dbg !1644",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb4_maglev": {
+          "line": 271,
+          "definition": "@cilium_lb4_maglev = global %struct.anon.50 zeroinitializer, section \".maps\", align 8, !dbg !1658",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb_affinity_match": {
+          "line": 272,
+          "definition": "@cilium_lb_affinity_match = global %struct.anon.51 zeroinitializer, section \".maps\", align 8, !dbg !1677",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_lb_act": {
+          "line": 273,
+          "definition": "@cilium_lb_act = global %struct.anon.52 zeroinitializer, section \".maps\", align 8, !dbg !1693",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_srv6_vrf_v6": {
+          "line": 274,
+          "definition": "@cilium_srv6_vrf_v6 = global %struct.anon.53 zeroinitializer, section \".maps\", align 8, !dbg !1715",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_srv6_policy_v6": {
+          "line": 275,
+          "definition": "@cilium_srv6_policy_v6 = global %struct.anon.54 zeroinitializer, section \".maps\", align 8, !dbg !1732",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_srv6_sid": {
+          "line": 276,
+          "definition": "@cilium_srv6_sid = global %struct.anon.55 zeroinitializer, section \".maps\", align 8, !dbg !1749",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_srv6_vrf_v4": {
+          "line": 277,
+          "definition": "@cilium_srv6_vrf_v4 = global %struct.anon.56 zeroinitializer, section \".maps\", align 8, !dbg !1759",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_srv6_policy_v4": {
+          "line": 278,
+          "definition": "@cilium_srv6_policy_v4 = global %struct.anon.57 zeroinitializer, section \".maps\", align 8, !dbg !1775",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ct6_global": {
+          "line": 281,
+          "definition": "@cilium_ct6_global = global %struct.anon.58 zeroinitializer, section \".maps\", align 8, !dbg !1796",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ct_any6_global": {
+          "line": 282,
+          "definition": "@cilium_ct_any6_global = global %struct.anon.61 zeroinitializer, section \".maps\", align 8, !dbg !1854",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_ct_tcp6": {
+          "line": 283,
+          "definition": "@cilium_per_cluster_ct_tcp6 = global %struct.anon.62 zeroinitializer, section \".maps\", align 8, !dbg !1864",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_ct_any6": {
+          "line": 284,
+          "definition": "@cilium_per_cluster_ct_any6 = global %struct.anon.63 zeroinitializer, section \".maps\", align 8, !dbg !1883",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ct4_global": {
+          "line": 285,
+          "definition": "@cilium_ct4_global = global %struct.anon.64 zeroinitializer, section \".maps\", align 8, !dbg !1902",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ct_any4_global": {
+          "line": 286,
+          "definition": "@cilium_ct_any4_global = global %struct.anon.65 zeroinitializer, section \".maps\", align 8, !dbg !1912",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_ct_tcp4": {
+          "line": 287,
+          "definition": "@cilium_per_cluster_ct_tcp4 = global %struct.anon.66 zeroinitializer, section \".maps\", align 8, !dbg !1922",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_ct_any4": {
+          "line": 288,
+          "definition": "@cilium_per_cluster_ct_any4 = global %struct.anon.67 zeroinitializer, section \".maps\", align 8, !dbg !1941",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_devices": {
+          "line": 289,
+          "definition": "@cilium_devices = global %struct.anon.68 zeroinitializer, section \".maps\", align 8, !dbg !1951",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_nodeport_neigh6": {
+          "line": 290,
+          "definition": "@cilium_nodeport_neigh6 = global %struct.anon.69 zeroinitializer, section \".maps\", align 8, !dbg !1975",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_nodeport_neigh4": {
+          "line": 291,
+          "definition": "@cilium_nodeport_neigh4 = global %struct.anon.70 zeroinitializer, section \".maps\", align 8, !dbg !1986",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_egress_gw_policy_v4": {
+          "line": 292,
+          "definition": "@cilium_egress_gw_policy_v4 = global %struct.anon.71 zeroinitializer, section \".maps\", align 8, !dbg !1997",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_egress_gw_policy_v6": {
+          "line": 293,
+          "definition": "@cilium_egress_gw_policy_v6 = global %struct.anon.72 zeroinitializer, section \".maps\", align 8, !dbg !2019",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_snat_v4_external": {
+          "line": 298,
+          "definition": "@cilium_snat_v4_external = global %struct.anon.73 zeroinitializer, section \".maps\", align 8, !dbg !2060",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_snat_v4_alloc_retries": {
+          "line": 299,
+          "definition": "@cilium_snat_v4_alloc_retries = global %struct.anon.74 zeroinitializer, section \".maps\", align 8, !dbg !2094",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_snat_v4_external": {
+          "line": 300,
+          "definition": "@cilium_per_cluster_snat_v4_external = global %struct.anon.75 zeroinitializer, section \".maps\", align 8, !dbg !2107",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ipmasq_v4": {
+          "line": 301,
+          "definition": "@cilium_ipmasq_v4 = global %struct.anon.76 zeroinitializer, section \".maps\", align 8, !dbg !2126",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_snat_v6_external": {
+          "line": 302,
+          "definition": "@cilium_snat_v6_external = global %struct.anon.77 zeroinitializer, section \".maps\", align 8, !dbg !2145",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_snat_v6_alloc_retries": {
+          "line": 303,
+          "definition": "@cilium_snat_v6_alloc_retries = global %struct.anon.78 zeroinitializer, section \".maps\", align 8, !dbg !2173",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_per_cluster_snat_v6_external": {
+          "line": 304,
+          "definition": "@cilium_per_cluster_snat_v6_external = global %struct.anon.79 zeroinitializer, section \".maps\", align 8, !dbg !2181",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_ipmasq_v6": {
+          "line": 305,
+          "definition": "@cilium_ipmasq_v6 = global %struct.anon.80 zeroinitializer, section \".maps\", align 8, !dbg !2200",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_vtep_map": {
+          "line": 308,
+          "definition": "@cilium_vtep_map = global %struct.anon.81 zeroinitializer, section \".maps\", align 8, !dbg !2224",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_subnet_map": {
+          "line": 311,
+          "definition": "@cilium_subnet_map = global %struct.anon.82 zeroinitializer, section \".maps\", align 8, !dbg !2255",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_nodeport_nat_buffer": {
+          "line": 312,
+          "definition": "@cilium_nodeport_nat_buffer = global %struct.anon.83 zeroinitializer, section \".maps\", align 8, !dbg !2281",
+          "local": false,
+          "map_descriptor": true
+        },
+        "cilium_tail_call_buffer6": {
+          "line": 313,
+          "definition": "@cilium_tail_call_buffer6 = global %struct.anon.84 zeroinitializer, section \".maps\", align 8, !dbg !2294",
+          "local": false,
+          "map_descriptor": true
+        },
+        "device_mac.__zero_mac": {
+          "line": 333,
+          "definition": "@device_mac.__zero_mac = internal global { [6 x i8], [2 x i8] } { [6 x i8] zeroinitializer, [2 x i8] undef }, align 8, !dbg !2380",
+          "local": true,
+          "map_descriptor": false
+        }
+      },
+      "entries": [
+        {
+          "entry": "cil_from_container",
+          "direct_function_closure": [
+            "__bpf_memset_builtin",
+            "__bpf_memzero",
+            "__id_for_file",
+            "__revalidate_data_pull",
+            "_send_drop_notify",
+            "_send_trace_notify",
+            "_update_metrics",
+            "_update_trace_metrics",
+            "bpf_barrier",
+            "bpf_clear_meta",
+            "bpf_trace_id_get",
+            "bpf_trace_id_set",
+            "can_observe_overlay_hdr",
+            "can_observe_overlay_mark",
+            "check_and_store_ip_trace_id",
+            "cil_from_container",
+            "cls_flag_tunnel",
+            "compute_capture_len",
+            "ctx_classify",
+            "ctx_data",
+            "ctx_data_end",
+            "ctx_full_len",
+            "ctx_get_protocol",
+            "ctx_is_encrypted_by_point",
+            "ctx_is_overlay",
+            "ctx_is_overlay_hdr",
+            "ctx_store_meta",
+            "edt_set_aggregate",
+            "emit_trace_notify",
+            "eth_is_supported_ethertype",
+            "load_ip_trace_id",
+            "memset",
+            "pull_l3_hdr",
+            "ratelimit_check_and_take",
+            "tail_call_internal",
+            "trace_id_from_ctx",
+            "trace_id_from_ip4",
+            "validate_ethertype"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "cilium_calls",
+              "line": 237,
+              "definition": "@cilium_calls = global %struct.anon.24 zeroinitializer, section \".maps\", align 8, !dbg !1043",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "tail_call_internal",
+                  "line": 3847,
+                  "instruction": "  call void @bpf_tail_call(ptr noundef %11, ptr noundef @cilium_calls, i32 noundef %12), !dbg !4534",
+                  "names": [
+                    "bpf_tail_call",
+                    "cilium_calls"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cilium_events",
+              "line": 181,
+              "definition": "@cilium_events = global %struct.anon.5 zeroinitializer, section \".maps\", align 8, !dbg !1124",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "_send_trace_notify",
+                  "line": 7393,
+                  "instruction": "  %108 = call i64 @bpf_perf_event_output(ptr noundef %104, ptr noundef @cilium_events, i64 noundef %107, ptr noundef %28, i64 noundef 56), !dbg !6352",
+                  "names": [
+                    "bpf_perf_event_output",
+                    "cilium_events"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cilium_metrics",
+              "line": 231,
+              "definition": "@cilium_metrics = global %struct.anon.19 zeroinitializer, section \".maps\", align 8, !dbg !823",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "_update_metrics",
+                  "line": 9091,
+                  "instruction": "  %26 = call ptr @bpf_map_lookup_elem(ptr noundef @cilium_metrics, ptr noundef %13), !dbg !7109",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "cilium_metrics"
+                  ]
+                },
+                {
+                  "function": "_update_metrics",
+                  "line": 9117,
+                  "instruction": "  %43 = call i32 @bpf_map_update_elem(ptr noundef @cilium_metrics, ptr noundef %13, ptr noundef %12, i32 noundef 0), !dbg !7132",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "cilium_metrics"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cilium_percpu_trace_id",
+              "line": 243,
+              "definition": "@cilium_percpu_trace_id = global %struct.anon.29 zeroinitializer, section \".maps\", align 8, !dbg !1186",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "bpf_trace_id_get",
+                  "line": 10206,
+                  "instruction": "  %5 = call ptr @bpf_map_lookup_elem(ptr noundef @cilium_percpu_trace_id, ptr noundef %2), !dbg !7495",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "cilium_percpu_trace_id"
+                  ]
+                },
+                {
+                  "function": "bpf_trace_id_set",
+                  "line": 42156,
+                  "instruction": "  %5 = call ptr @bpf_map_lookup_elem(ptr noundef @cilium_percpu_trace_id, ptr noundef %3), !dbg !17928",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "cilium_percpu_trace_id"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cilium_ratelimit",
+              "line": 241,
+              "definition": "@cilium_ratelimit = global %struct.anon.27 zeroinitializer, section \".maps\", align 8, !dbg !1133",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "ratelimit_check_and_take",
+                  "line": 712,
+                  "instruction": "  %51 = call ptr @bpf_map_lookup_elem(ptr noundef @cilium_ratelimit, ptr noundef %50), !dbg !2753",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "cilium_ratelimit"
+                  ]
+                },
+                {
+                  "function": "ratelimit_check_and_take",
+                  "line": 729,
+                  "instruction": "  %63 = call i32 @bpf_map_update_elem(ptr noundef @cilium_ratelimit, ptr noundef %62, ptr noundef %7, i32 noundef 0), !dbg !2771",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "cilium_ratelimit"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "cilium_ratelimit_metrics",
+              "line": 242,
+              "definition": "@cilium_ratelimit_metrics = global %struct.anon.28 zeroinitializer, section \".maps\", align 8, !dbg !1164",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "ratelimit_check_and_take",
+                  "line": 669,
+                  "instruction": "  %26 = call ptr @bpf_map_lookup_elem(ptr noundef @cilium_ratelimit_metrics, ptr noundef %8), !dbg !2733",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "cilium_ratelimit_metrics"
+                  ]
+                },
+                {
+                  "function": "ratelimit_check_and_take",
+                  "line": 680,
+                  "instruction": "  %32 = call i32 @bpf_map_update_elem(ptr noundef @cilium_ratelimit_metrics, ptr noundef %8, ptr noundef %31, i32 noundef 0), !dbg !2745",
+                  "names": [
+                    "bpf_map_update_elem",
+                    "cilium_ratelimit_metrics"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            ".str",
+            ".str.1",
+            ".str.10",
+            ".str.11",
+            ".str.12",
+            ".str.13",
+            ".str.14",
+            ".str.15",
+            ".str.16",
+            ".str.17",
+            ".str.18",
+            ".str.19",
+            ".str.2",
+            ".str.20",
+            ".str.3",
+            ".str.4",
+            ".str.5",
+            ".str.6",
+            ".str.7",
+            ".str.8",
+            ".str.9",
+            "__const._send_trace_notify.rkey",
+            "__const._send_trace_notify.settings",
+            "bpf_ktime_get_ns",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "bpf_perf_event_output",
+            "bpf_skb_load_bytes",
+            "bpf_skb_pull_data",
+            "bpf_tail_call",
+            "llvm.bswap.i16",
+            "llvm.bswap.i32",
+            "llvm.bswap.i64",
+            "llvm.dbg.declare",
+            "llvm.dbg.label",
+            "llvm.expect.i64",
+            "llvm.is.constant.i16",
+            "llvm.is.constant.i32",
+            "llvm.is.constant.i64",
+            "llvm.is.constant.i8",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memcpy.p0.p0.i64",
+            "llvm.memset.p0.i64",
+            "llvm.trap",
+            "strcmp"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "bcc",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/syscount.native.o",
+      "embedded_ir_bytes": 860312,
+      "command": [
+        "llvm-dis-18",
+        "-o",
+        "-",
+        "-"
+      ],
+      "returncode": 0,
+      "defined_functions": 6,
+      "mutable_global_definitions": {
+        "cgroup_map": {
+          "line": 99,
+          "definition": "@cgroup_map = global %struct.anon zeroinitializer, section \".maps\", align 8, !dbg !30576",
+          "local": false,
+          "map_descriptor": true
+        },
+        "start": {
+          "line": 100,
+          "definition": "@start = global %struct.anon.0 zeroinitializer, section \".maps\", align 8, !dbg !30588",
+          "local": false,
+          "map_descriptor": true
+        },
+        "data": {
+          "line": 102,
+          "definition": "@data = global %struct.anon.1 zeroinitializer, section \".maps\", align 8, !dbg !30600",
+          "local": false,
+          "map_descriptor": true
+        },
+        "LICENSE": {
+          "line": 103,
+          "definition": "@LICENSE = global [4 x i8] c\"GPL\\00\", section \"license\", align 1, !dbg !30573",
+          "local": false,
+          "map_descriptor": false
+        }
+      },
+      "entries": [
+        {
+          "entry": "sys_exit",
+          "direct_function_closure": [
+            "__native_read_kernel",
+            "__native_read_kernel_str",
+            "bpf_map_lookup_or_try_init",
+            "save_proc_name",
+            "sys_exit"
+          ],
+          "referenced_mutable_globals": [
+            {
+              "name": "cgroup_map",
+              "line": 99,
+              "definition": "@cgroup_map = global %struct.anon zeroinitializer, section \".maps\", align 8, !dbg !30576",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit",
+                  "line": 216,
+                  "instruction": "  %15 = call i64 @bpf_current_task_under_cgroup(ptr noundef @cgroup_map, i32 noundef 0), !dbg !30686",
+                  "names": [
+                    "bpf_current_task_under_cgroup",
+                    "cgroup_map"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "data",
+              "line": 102,
+              "definition": "@data = global %struct.anon.1 zeroinitializer, section \".maps\", align 8, !dbg !30600",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit",
+                  "line": 358,
+                  "instruction": "  %85 = call ptr @bpf_map_lookup_or_try_init(ptr noundef @data, ptr noundef %10, ptr noundef @sys_exit.zero), !dbg !30766",
+                  "names": [
+                    "bpf_map_lookup_or_try_init",
+                    "data",
+                    "sys_exit.zero"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            },
+            {
+              "name": "start",
+              "line": 100,
+              "definition": "@start = global %struct.anon.0 zeroinitializer, section \".maps\", align 8, !dbg !30588",
+              "local": false,
+              "map_descriptor": true,
+              "references": [
+                {
+                  "function": "sys_exit",
+                  "line": 319,
+                  "instruction": "  %63 = call ptr @bpf_map_lookup_elem(ptr noundef @start, ptr noundef %9), !dbg !30747",
+                  "names": [
+                    "bpf_map_lookup_elem",
+                    "start"
+                  ]
+                }
+              ],
+              "direct_store_candidates": []
+            }
+          ],
+          "local_data_candidates": [],
+          "external_call_names": [
+            "bpf_current_task_under_cgroup",
+            "bpf_get_current_pid_tgid",
+            "bpf_get_current_task",
+            "bpf_ktime_get_ns",
+            "bpf_map_lookup_elem",
+            "bpf_map_update_elem",
+            "llvm.dbg.declare",
+            "llvm.lifetime.end.p0",
+            "llvm.lifetime.start.p0",
+            "llvm.memset.p0.i64",
+            "sys_exit.zero"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Current embedded frontend IR precedes load-time specialization; run8/run9 installed code and live plans remain separate.",
+    "Direct function-call closure includes explicit named calls. Indirect function-pointer targets and tail-call map targets require runtime binding evidence.",
+    "Global reference/store rows are textual evidence; pointer aliases, escapes and write effects require compiler GlobalStatus and source review.",
+    "Map descriptors and initializer-only helper slots remain separately identified; a mutable IR declaration alone establishes neither a runtime store nor shared-map access.",
+    "Each source object is read in place; llvm-dis performs IR decoding, with production artifacts retained."
+  ]
+}

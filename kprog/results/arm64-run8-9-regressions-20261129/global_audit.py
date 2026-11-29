@@ -24,7 +24,7 @@ def module(app, obj, entries):
         bitcode = ELFFile(stream).get_section_by_name('.llvmbc').data()
     command = ['llvm-dis-18', '-o', '-', '-']
     result = subprocess.run(command, input=bitcode, capture_output=True)
-    (HERE / f'global-audit-{app}.stderr').write_bytes(result.stderr)
+    (HERE / f'global-audit-v2-{app}-{obj}.stderr').write_bytes(result.stderr)
     result.check_returncode()
     globals_, functions = {}, {}
     current = None
@@ -72,9 +72,18 @@ def module(app, obj, entries):
             local_data_candidates=[r for r in records if r['local'] and not r['map_descriptor']],
             external_call_names=sorted({c for f in reached for c in functions[f]['calls']
                                         if c not in functions and c not in globals_})))
+    local_uses = []
+    for name, definition in globals_.items():
+        if not definition['local'] or definition['map_descriptor']:
+            continue
+        refs = [dict(function=function, **r) for function, body in functions.items()
+                for r in body['references'] if name in r['names']]
+        local_uses.append(dict(name=name, **definition, references=refs,
+            direct_store_candidates=[r for r in refs
+                if re.search(r'\b(store|atomicrmw|cmpxchg)\b', r['instruction'])]))
     return dict(app=app, source=str(source), embedded_ir_bytes=len(bitcode), command=command,
         returncode=result.returncode, defined_functions=len(functions),
-        mutable_global_definitions=globals_, entries=reports)
+        mutable_global_definitions=globals_, module_local_data_uses=local_uses, entries=reports)
 
 
 def main():
@@ -83,10 +92,7 @@ def main():
         'sys_exit_init', 'sys_exit_submit', 'trace_sys_enter', 'trace_sys_exit']),
         module('bcc', 'runqlat', ['sched_switch', 'handle_switch']),
         module('cilium', 'bpf_lxc', ['cil_from_container'])]
-    # syscount gets a distinct stderr receipt while retaining the app identity.
-    (HERE / 'global-audit-bcc.stderr').rename(HERE / 'global-audit-bcc-runqlat.stderr')
     modules.append(module('bcc', 'syscount', ['sys_exit']))
-    (HERE / 'global-audit-bcc.stderr').rename(HERE / 'global-audit-bcc-syscount.stderr')
     report = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
         revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         modules=modules, limits=[
@@ -95,7 +101,7 @@ def main():
             'Global reference/store rows are textual evidence; pointer aliases, escapes and write effects require compiler GlobalStatus and source review.',
             'Map descriptors and initializer-only helper slots remain separately identified; a mutable IR declaration alone establishes neither a runtime store nor shared-map access.',
             'Each source object is read in place; llvm-dis performs IR decoding, with production artifacts retained.'])
-    (HERE / 'global-audit.json').write_text(json.dumps(report, indent=2)+'\n')
+    (HERE / 'global-audit-v2.json').write_text(json.dumps(report, indent=2)+'\n')
     for m in modules:
         for entry in m['entries']:
             candidates = entry['local_data_candidates']
