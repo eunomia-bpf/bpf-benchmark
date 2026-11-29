@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T10:00:44Z",
+  "source_revision": "663c3b3fc4f349d15fcfc39a7c1bb9a26bb749fb",
+  "script": "kprog/results/core-header-route-20261128/refresh_x86.py",
+  "script_published_bytes_equal": true,
+  "make_dry_run_returncode": 0,
+  "make_dry_run_stdout": "kprog/results/arm64-tetragon-panic-20261129/x86-image-dry-run/stdout.log",
+  "make_dry_run_stderr": "kprog/results/arm64-tetragon-panic-20261129/x86-image-dry-run/stderr.log",
+  "next_command": [
+    "/opt/virtme-ng/bin/python3",
+    "kprog/results/core-header-route-20261128/refresh_x86.py",
+    "image-x86-map-identity-20261129"
+  ],
+  "scope": "After completed ARM batch2143851, existing refresh script rebuilds common x86 linker/loader/context and replaces the sole x86 image under imageEX/build-c. Existing canonical P/kernel/benchmark settings unchanged; image dry-run output is not a build or app result. Host16/18,48GiB limit,JOBS2 as existing script."
+}
