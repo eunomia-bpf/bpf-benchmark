@@ -10,7 +10,7 @@ verbose=len(sys.argv)>=3
 image_review=Path(sys.argv[3]) if len(sys.argv)==4 else OUT/'image-refresh-review.json'
 os.sched_setaffinity(0,{19});now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
 def current():return subprocess.check_output(['docker','image','inspect','--format','{{.Id}}','bpf-benchmark/kprog:current'],text=True).strip()
-r=dict(pid=os.getpid(),started_utc=now(),status='running',checks=[],observers=[],parent_address_space_limit=list(resource.getrlimit(resource.RLIMIT_AS)),scope='15:52Z item3 frozen make check/default six apps/1x10s/stats on/8vCPU/64G. Only host placement8-15 and existing VNG diagnostic console differ; no workload/sample/pass/app/guest-command changes. No full timing or same-work acceptance from exit status alone.')
+r=dict(pid=os.getpid(),started_utc=now(),status='running',checks=[],observers=[],parent_address_space_limit=list(resource.getrlimit(resource.RLIMIT_AS)),scope='15:52Z item3 frozen make check/default six apps/1x10s/stats on/8vCPU/64G. Host placement16-19 follows the functional-test CPU allocation; existing VNG diagnostic console retained. No workload/sample/pass/app/guest-command changes. No full timing or same-work acceptance from exit status alone.')
 r['diagnostic_verbose']=verbose
 def save():(OUT/(NAME+'-controller.json')).write_text(json.dumps(r,indent=2)+'\n')
 def native_events(path):
@@ -36,7 +36,7 @@ try:
  image_lock,batch=lock_files
  fcntl.flock(image_lock,fcntl.LOCK_SH);fcntl.flock(batch,fcntl.LOCK_EX)
  assert current()==r['image'];previous={p.name for p in CORPUS.iterdir()};started=set();heartbeat=time.monotonic()
- cmd=['make','-f',str(ENTRY),'check','CPUS=8-15','LOGS='+str(D/'logs'),'VNG_FLAGS=--console '+PORT+(' --verbose' if verbose else '')]
+ cmd=['make','-f',str(ENTRY),'check','CPUS=16-19','LOGS='+str(D/'logs'),'VNG_FLAGS=--console '+PORT+(' --verbose' if verbose else '')]
  r.update(command=cmd,source_revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip());save()
  with (D/'check.log').open('wb') as log:
   job=subprocess.Popen(cmd,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
