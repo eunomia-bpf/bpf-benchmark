@@ -7,6 +7,7 @@ import os
 import re
 import struct
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -92,8 +93,32 @@ def function_list(path):
     return rows
 
 
+def jit_small_inlines(rows, plan):
+    raw = b''.join(bytes.fromhex(row['hex']) for row in rows)
+    boundaries = {row['offset'] for row in rows} | {len(raw)}
+    helpers = {h['name']: h['addr'] for h in plan['helpers']}
+    cpu = helpers['__native_x86_this_cpu_off']
+    output = []
+    for key, ending in [('__native_x86_current_task', b'\x48\x8b\x40\x00'),
+                        ('__native_x86_cpu_number', b'\x8b\x40\x00')]:
+        template = (b'\x48\xc7\xc0' + struct.pack('<I', helpers[key] & 0xffffffff) +
+                    b'\x65\x48\x03\x04\x25' + struct.pack('<I', cpu & 0xffffffff) + ending)
+        for start in sorted(boundaries):
+            end = start + len(template)
+            if end in boundaries and raw.startswith(template, start):
+                output.append(dict(start=start, end=end, bytes=len(template), name=key))
+    return output
+
+
+def branch_bytes(rows, region):
+    branches = [row for row in rows if region['start'] <= row['offset'] < region['end']
+                and row['text'].split()[0].startswith('j') and row['text'].split()[0] != 'jmp']
+    return dict(conditional_instructions=branches, conditional_bytes=sum(row['bytes'] for row in branches))
+
+
 def main():
     os.sched_setaffinity(0, {16, 18})
+    stage = sys.argv[1]
     parts = json.loads((HERE / 'parts-v1.json').read_text())
     inventory = json.loads((HERE / 'inventory.json').read_text())
     decoded = json.loads((HERE / 'decoded.json').read_text())
@@ -120,16 +145,21 @@ def main():
             if 'indirect tail call (including cleanup)' in r['names']]
         record['native_small_inlines'] = [r for r in program['native']['inline_regions']
             if any(n.startswith('__native_x86_') for n in r['names'])]
+        record['jit_small_inlines'] = jit_small_inlines(program['jit']['labelled_instructions'], plan)
+        record['jit_indirect_tail_regions'] = [dict(r, **branch_bytes(program['jit']['labelled_instructions'], r))
+            for r in program['jit']['inline_regions'] if 'kernel indirect tail call (including cleanup)' in r['names']]
+        record['native_indirect_tail_regions'] = [dict(r, **branch_bytes(program['native']['labelled_instructions'], r))
+            for r in record['native_indirect_tail_regions']]
         revised = collections.Counter()
         for row in program['jit']['labelled_instructions']:
             category = row['category']
             if category != 'local_subprograms' and any(
                     r['start'] <= row['offset'] and row['offset'] + row['bytes'] <= r['end']
-                    for r in record['jit_direct_tail_regions']):
+                    for r in record['jit_direct_tail_regions'] + record['jit_small_inlines']):
                 category = 'identified_inline_helpers'
             revised[category] += row['bytes']
         assert sum(revised.values()) == program['jit']['total']
-        record['jit_revised_parts_with_direct_tail'] = dict(revised)
+        record['jit_revised_parts_with_direct_tail_and_small_inlines'] = dict(revised)
         records.append(record)
     report = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
         revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -139,20 +169,21 @@ def main():
                 'JIT function VMAs are applied separately to concatenated subprograms.',
                 'Direct tail calls use live kernel poke slots; native indirect bodies retain live bounds/slot/null checks.',
                 'Region sizes include cleanup and may differ in shared call-site layout; no per-call performance saving is inferred.',
-                'Original parts-v1 evidence remains unchanged; revised JIT labels add identified direct tail regions only.',
+                'Original parts-v1 evidence remains unchanged; revised JIT labels add identified direct tail and current-task/CPU regions.',
                 'Measurement only: no production, runtime, image, flags or benchmark change.'])
-    with (HERE / 'helper-calls.json').open('x') as stream:
+    with (HERE / (stage + '.json')).open('x') as stream:
         stream.write(json.dumps(report, indent=2) + '\n')
     lines = ['# Captured x86 helper and tail-call counterparts', '',
         'Static sites and physical region bytes only; unresolved targets stay in the JSON.', '',
-        '| App / image | JIT direct tail sites / B | Native indirect tail sites / B | Native current-task/CPU inline sites / B |',
-        '|---|---:|---:|---:|']
+        '| App / image | JIT direct tail sites / B | Native indirect tail sites / B | JIT current-task/CPU sites / B | Native current-task/CPU sites / B |',
+        '|---|---:|---:|---:|---:|']
     for r in records:
-        direct, indirect, small = r['jit_direct_tail_regions'], r['native_indirect_tail_regions'], r['native_small_inlines']
+        direct, indirect, small, jit_small = r['jit_direct_tail_regions'], r['native_indirect_tail_regions'], r['native_small_inlines'], r['jit_small_inlines']
         lines.append(f'| {r["app"]} / {r["image"]} | {len(direct)} / {sum(x["bytes"] for x in direct)} | '
                      f'{len(indirect)} / {sum(x["end"]-x["start"] for x in indirect)} | '
+                     f'{len(jit_small)} / {sum(x["bytes"] for x in jit_small)} | '
                      f'{len(small)} / {sum(x["end"]-x["start"] for x in small)} |')
-    with (HERE / 'helper-calls.md').open('x') as stream:
+    with (HERE / (stage + '.md')).open('x') as stream:
         stream.write('\n'.join(lines) + '\n')
     print(json.dumps([dict(app=r['app'], direct_tail_keys=[x['immediate_key'] for x in r['jit_direct_tail_regions']],
         resolved_calls=sum(bool(c['names']) for c in r['jit_calls']), unresolved_calls=sum(not c['names'] and c['kind'].startswith('unresolved') for c in r['jit_calls'])) for r in records]), flush=True)
