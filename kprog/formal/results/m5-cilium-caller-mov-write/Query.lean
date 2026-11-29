@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.write
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.write
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite.execute

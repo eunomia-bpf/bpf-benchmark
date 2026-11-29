@@ -1,0 +1,148 @@
+{
+  "scope": "original MOV0xc loop with actual R0 readers, original R19 writer and original loop exit166steps",
+  "parent_commit": "621723672fc814db4c87de0a9070e4d85f500c4a",
+  "sources": {
+    "Arm64CiliumCallerMOVWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWrite.lean",
+      "sha256": "8755e7a19046179f7f79157ef2584b76a1d19a08e83e3cd483097550d57ef8ea"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-mov-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 86.14383506774902,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite"
+      ],
+      "exit": 0,
+      "seconds": 86.81183195114136,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4064509868621826,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2837345600128174,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1697,
+  "root_queries": {
+    "Arm64CiliumCallerMOVWrite": [
+      "layout",
+      "write",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "actual three-unit writer layout; SAME795-local FunctionEntry2 gives allocation ranges, write rights, separation and caller frontier; current raw entry/SP/R19 table-cell loads plus current access supply actual stores, not assumed outcomes. Real53 writer plus accepted110reader prefix plus original3step return/loop exit compose166source transitions. Derive R19fullpointer/tag1/currentother-local loads/caller frame/access/frontier",
+  "axiom_scope": "actual3queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "scoped original MOV source execution with explicit current resources/access and same recorded allocation. Prior caller entry/native history, full native register/memory relation and FFI/guest/alias/GOT/wholeP/O1O2O4/recount remain open. No old producer allocation injected, no completed writer or final register oracle",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
