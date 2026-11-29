@@ -1,0 +1,165 @@
+{
+  "scope": "actual STP four-store bound-local checked-load and resource frames",
+  "parent_commit": "f522facc5a907abedd899181acce963fe8f16fd0",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPStoreFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStoreFrames.lean",
+      "sha256": "f8a834ef3d95424dd48212eacb3165fbf817bedb767d11dbec0e6cb3df807925"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-store-frames/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-store-frames/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.5836920738220215,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPStoreFrames"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPStoreFrames"
+      ],
+      "exit": 0,
+      "seconds": 3.9535133838653564,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.543745517730713,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-store-frames/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-store-frames/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.37107515335083,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1817,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPStoreFrames": [
+      "frontier",
+      "access",
+      "caller",
+      "bound_frame",
+      "checked_bound",
+      "header_frame",
+      "header",
+      "table_frame",
+      "table_slots",
+      "cell_names",
+      "source_names"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "8acb7b003418f2070bd4fb0c58121523799f78edbd8431541f3edcfd050726d7",
+      "failure": "Actual five side-goals failed Decidable synthesis because semireducible def Unwritten hid conjunction from instance search. Change ONLY def Unwritten to abbrev Unwritten, exposing same two name inequalities; no proposition/frame/Store/control/defaultlimit changes.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Packages exactlyactualsourceWord16-Tag2-Word24-Tag3Store results. Fouractualfrontier/access/callerframes, bound_frame throughactualallocatorinjectivity/excludeONLYstack+stack_tag, checkedloads preservefailures/undef/pointers atsamefrontier. ActualheaderInitialized12/all31word-tagtablepointerreads andactualcell/source-name separation retained, includingALL12headersourcepointees(nofirstSTRreturncacheexceptionsneeded). No finalRep/Run/purity/nativeagreement orwholeinitialaccess premise.",
+  "axiom_scope": "11 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actualborrowedGPR/SP/vector/NZCVreaderframes withSAMEfourStores andcurrentheader/table/cell/vectorresources, thencompleteafterCodeRegisters/nativeSTPactualstep/Region/ADRP_GOT/realFFI/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
