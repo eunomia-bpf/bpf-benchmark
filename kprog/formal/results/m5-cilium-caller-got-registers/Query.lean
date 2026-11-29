@@ -1,0 +1,3 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTRegisters.represents
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTRegisters.represents

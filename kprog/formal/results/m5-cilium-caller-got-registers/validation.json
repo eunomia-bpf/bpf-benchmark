@@ -1,0 +1,146 @@
+{
+  "scope": "SAMEactualGOTtwoStores +beforePending/currentheader-table-vectorwalks andactualNativeConfigGOT.frame/readable8/profile deriveCOMPLETE31GPR/SP/32vectors/NZCV/CODE9 CodeRegisters endpoint. X8sourcecurrentglobalpointer/tag6 ValueRep frombeforePending.symbol andactualGOTslotwordconfigaddress",
+  "parent_commit": "39d116ee20ca16d7190a5e4d80975b082c2f663d",
+  "sources": {
+    "Arm64CiliumCallerGOTRegisters": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTRegisters.lean",
+      "sha256": "41311404ec132930563640fb87824bb11c9505e7b7a5c55d4ab90dda71a7af58"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-registers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8525266647338867,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTRegisters"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.1113178730010986,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6904962062835693,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-registers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3178822994232178,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1831,
+  "root_queries": {
+    "Arm64CiliumCallerGOTRegisters": [
+      "represents"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "SAMEactualGOTtwoStores +beforePending/currentheader-table-vectorwalks andactualNativeConfigGOT.frame/readable8/profile deriveCOMPLETE31GPR/SP/32vectors/NZCV/CODE9 CodeRegisters endpoint. X8sourcecurrentglobalpointer/tag6 ValueRep frombeforePending.symbol andactualGOTslotwordconfigaddress; no sourceptr=GOTpage/finalRep/nativeagreement/purityoracle. Currentruntimefetch/page-slot-word/symboladdressbindingsstillinvocationresources untilactualheapworld/wholeP.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
