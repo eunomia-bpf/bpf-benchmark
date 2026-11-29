@@ -41,3 +41,9 @@ without the missing baseline observations.
 records, including the failed initial observer. Every archived member was
 compared directly to its original. The corrected full baseline/native
 capture is running separately as PID 1874547; this report leaves item b open.
+
+The closed original files were retired only after published archives and
+every member were compared directly to the originals. Complete raw data
+remain in the two capture archives; `closed-capture-retirement.json` maps
+every retired path to its archive member. Live controller paths are now
+archived; the review and diagnosis JSON files remain current.

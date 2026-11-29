@@ -67,3 +67,9 @@ retains the complete case and20 observer snapshots, every member compared
 directly to its original. Item b now has a concrete source-backed parity
 failure; equal-work success remains unachieved. Next ordered investigation
 is item c, ARM Cilium loading phases, while the image remains frozen.
+
+The closed original files were retired only after published archives and
+every member were compared directly to the originals. Complete raw data
+remain in the two capture archives; `closed-capture-retirement.json` maps
+every retired path to its archive member. Live controller paths are now
+archived; the review and diagnosis JSON files remain current.
