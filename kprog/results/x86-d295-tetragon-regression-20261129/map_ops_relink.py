@@ -6,6 +6,7 @@ import json
 import os
 import struct
 import subprocess
+from elftools.elf.elffile import ELFFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -15,7 +16,7 @@ CACHE = CAPTURE / 'cache/713a1e996e16'
 
 def main():
     os.sched_setaffinity(0, {16, 18})
-    output = HERE / 'map-ops-relink'
+    output = HERE / 'map-ops-relink-machine'
     output.mkdir(exist_ok=False)
     bindings = {}
     for line in (HERE / 'map-op-schema.stdout').read_text().splitlines():
@@ -32,6 +33,18 @@ def main():
         ('arg', 'b65a50cc17fe42df', 'generic_tracepoint_arg', 'bpf_map_delete_elem', 'htab_map_delete_elem', 1),
     ]:
         original_plan, = CACHE.glob(key + '.*link-plan.json')
+        source = CACHE / (key + '.proof.o')
+        machine = output / (label + '.machine.proof.o')
+        fixture_command = ['llvm-objcopy-18', '--remove-section=.llvmbc', str(source), str(machine)]
+        proc = subprocess.run(fixture_command, capture_output=True)
+        (output / (label + '.objcopy.stdout')).write_bytes(proc.stdout)
+        (output / (label + '.objcopy.stderr')).write_bytes(proc.stderr)
+        proc.check_returncode()
+        def allocated(path):
+            with path.open('rb') as stream:
+                return {s.name: s.data() for s in ELFFile(stream).iter_sections()
+                        if s['sh_flags'] & 2}
+        assert allocated(source) == allocated(machine)
         original = json.loads(original_plan.read_text())
         changed = dict(original)
         helpers = {h['name']: h['addr'] for h in original['helpers']}
@@ -44,7 +57,7 @@ def main():
             plan_path = base.with_suffix('.plan.json')
             plan_path.write_text(json.dumps(plan, indent=2) + '\n')
             command = [str(ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'),
-                '--input', str(CACHE / (key + '.proof.o')), '--symbol', entry, '--mode', 'kernel',
+                '--input', str(machine), '--symbol', entry, '--mode', 'kernel',
                 '--link-plan', str(plan_path), '--output', str(base.with_suffix('.blob.bin')),
                 '--output-relocs', str(base.with_suffix('.relocs.bin')),
                 '--output-map-patches', str(base.with_suffix('.map-patches.tsv'))]
@@ -62,13 +75,16 @@ def main():
         assert after['call_sites'].get(generic, 0) == 0
         assert after['call_sites'].get(direct, 0) == count
         rows.append(dict(label=label, entry=entry, key=key, records=records,
+            machine_fixture=dict(command=fixture_command, returncode=0,
+                                 source=str(source), allocated_sections_equal=True),
             blob_bytes_equal=(output / f'{label}-before.blob.bin').read_bytes() == (output / f'{label}-after.blob.bin').read_bytes()))
     report = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), cases=rows,
         source_bindings='map-op-schema.stdout: actual loader cache and build_native_link_args',
-        scope='Same canonical linker, captured P proof objects and original plans; only existing map-op helpers added.',
+        scope='Same canonical linker, machine-only captured P proof fixtures and original plans; only map-op helpers differ between paired relinks.',
         limits=['No guest, image rebuild, timing result or claim of dynamic call counts.',
+                'Only non-allocated .llvmbc removed; every allocated section compared equal. This isolates linker dispatch, not runtime frozen-IR compilation.',
                 'Both relinks use the current linker; before is not claimed byte-identical to the older installed image.'])
-    with (HERE / 'map-ops-relink.json').open('x') as out:
+    with (HERE / 'map-ops-relink-machine.json').open('x') as out:
         out.write(json.dumps(report, indent=2) + '\n')
     for row in rows:
         print(row['label'], row['blob_bytes_equal'], [(r['phase'], r['blob_bytes'], r['call_sites']) for r in row['records']])

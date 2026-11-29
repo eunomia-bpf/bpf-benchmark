@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_relink.py", line 78, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_relink.py", line 54, in main
+    proc.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link', '--input', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295-hot/capture/cache/713a1e996e16/dd0148e30f9dec21.proof.o', '--symbol', 'generic_tracepoint_event', '--mode', 'kernel', '--link-plan', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink/root-before.plan.json', '--output', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink/root-before.blob.bin', '--output-relocs', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink/root-before.relocs.bin', '--output-map-patches', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink/root-before.map-patches.tsv']' returned non-zero exit status 1.
+make: *** [Makefile:37: map-ops-relink] Error 1
