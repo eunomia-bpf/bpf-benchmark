@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-29T12:03:35.597963+00:00",
+  "source_revision": "2f270166a180c6026af27b1f53af2b4122bc5bde",
+  "commands": [
+    {
+      "label": "phase-reader-tests",
+      "command": [
+        "taskset",
+        "-c",
+        "16,18",
+        "python3",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/check_phase_review.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "phase-reader-writer-schema",
+      "command": [
+        "taskset",
+        "-c",
+        "16,18",
+        "python3",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/review_phases.py",
+        "/workspaces/kprog-raw/verified/20261113-manifest-timings/functional/phases-1207787.jsonl",
+        "--output",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/historical-writer-schema-review.json"
+      ],
+      "returncode": 0
+    }
+  ],
+  "scope": "Results reader tests and historical synthetic writer-schema compatibility ONLY; not current ARM/Cilium load-time measurements. No runtime/image/build change.",
+  "historical_writer_rows": 80,
+  "child_log_provided": false,
+  "parent_child_join": null
+}
