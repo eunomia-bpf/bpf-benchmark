@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-29T18:41:57Z",
+  "failure": "Finisher parent-job-count assertion was686 due textual ==17 query-count substitution hitting1786; actualparent1786/ownroot1787. Failure BEFOREcanonicalrename/focus/root/import/publication.",
+  "old_script_sha256": "7ae1d555b5c052e7b15c7273410ad03d95a97c120d79aa1dd433831c44a1c11a",
+  "repaired_script_sha256": "2d94e2fd6f4591dcb03b566adb73e108ec634678a95a947d074f020bacf5ed9f",
+  "repair": "ONLYactual2countassertions; samepassedDirect1/source reused; firstunrunphasecanonical/focus; no compilernegative or check replay",
+  "direct": {
+    "requested_command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "--profile",
+      "results/m5-cilium-caller-mov-stp-writer-tail20/Proof.lean"
+    ],
+    "command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "--profile",
+      "results/m5-cilium-caller-mov-stp-writer-tail20/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 50.70228099822998,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  }
+}
