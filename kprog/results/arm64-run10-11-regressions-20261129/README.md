@@ -25,3 +25,17 @@ The existing native-link regressions now also cover a full-name HASH descriptor 
 The same background job2386930 completed at13:34:21Z: Make rc0, all24 tests passed, 26.901s including compilation. Both full-descriptor cases and the existing per-CPU collision, captured Tracee, join, tail-frame and cleanup cases passed. The canonical production linker remains byte-equal at2,802,976B. `descriptor-check.json/stdout/stderr` retain the receipt, test list and compiler warnings. This confirms direct descriptor selection in the exercised cases; it does not supply the missing run10/11 installed plans or identify the cause of their timing changes. No rerun, guest, production rebuild or image replacement was needed.
 
 Coordinator2026-11-29T14:22Z closes this work item as recorded: all five hot programs retain equal installed lengths, efda1c107 selects aliases only, full-descriptor regressions pass, and Tracee's two hot programs move in opposite directions on both sides. The cause remains open. The coordinator repeats the same per-program comparison on run12 of the next image; no further run10/11 diagnosis or test replay is queued here.
+
+
+PERF retained-counter composition, 2026-11-29T20:54Z (`composition.py`, `make composition`): all eight exact rational identities and all sixteen original May29 aggregate cross-checks passed (Make rc0, stderr empty, 0.149s). The archived function is compiled unchanged from its AST; the report includes source/log hashes and every raw program row, with the existing >=100-call analysis convention recorded per row. Source a3b97ed13 was published before execution. This is an additional analysis under the coordinator17:17Z variation order.
+
+| App | Native run10→11 ns/call | Within original-program groups (ns) | Invocation mix (ns) | Baseline aggregate change (ns) |
+|---|---:|---:|---:|---:|
+| OTel | 277.933700→290.482236 | +12.548536 | 0 | -0.724723 |
+| BCC | 99.422420→103.100682 | +3.494843 | +0.183420 | -0.837911 |
+| Tracee | 266.550459→296.272425 | +29.912882 | -0.190916 | -11.494007 |
+| Cilium | 1076.203773→1082.055695 | +5.851923 | 0 | -7.244141 |
+
+Appearance/disappearance contributes zero to all four native changes. OTel has one counted native instance in both runs. BCC sys_exit contributes +3.761657ns through its within-group change, offset partly by other groups. Tracee raw_exit contributes +51.861062ns within-group while trace_sys_exit contributes -21.457784ns; invocation mix lowers the total by 0.190916ns. Cilium combines two counted from-container instances per run, so instance mix remains part of its within-group term. The report keeps instance rows for every group.
+
+These measured increases primarily occur within original-program groups. Native groups use original BPF type/name/tag/translated length; baseline controls use type/name/translated length. Map contents, attachment identities, runtime state, installed bytes and machine conditions still require evidence for causal attribution. The run10/11 installed plans remain an evidence gap. `composition.json`, `composition.stdout`, `composition.stderr` and `composition-execution.json` retain this analysis; original run data and images remain as recorded.
