@@ -1,0 +1,713 @@
+[131.697670 pid=1258 tid=1258] shim_init pid=1258 exe=/artifacts/tracee/bin/tracee
+[131.715269 pid=1258 tid=1262] socket: listening on /var/run/bpfrejit/shim-1258.sock
+[135.144007 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[135.654559 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[136.165099 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[136.677162 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[137.185915 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[137.695402 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[138.204945 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[138.272379 pid=1258 tid=1269] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.274782 pid=1258 tid=1269] native-loader skipped feature probe program name= insn_cnt=2
+[138.276347 pid=1258 tid=1269]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=186
+[138.277553 pid=1258 tid=1269] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=
+[138.298107 pid=1258 tid=1269]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=244
+[138.301214 pid=1258 tid=1269] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=2 hash=c922f2517112e7eb license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.306204 pid=1258 tid=1269] native-loader skipped feature probe program name= insn_cnt=2
+[138.309341 pid=1258 tid=1269]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=187
+[138.343983 pid=1258 tid=1269] BPF_PROG_LOAD type=29 (lsm) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=26 attach_btf_id=1 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.345219 pid=1258 tid=1269]   PROG_LOAD -> fd=-1 errno=22 kernel_prog_id=0
+[138.353593 pid=1258 tid=1264] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.357680 pid=1258 tid=1264] native-loader skipped feature probe program name= insn_cnt=2
+[138.358282 pid=1258 tid=1264]   PROG_LOAD -> fd=114 errno=0 kernel_prog_id=188
+[138.360151 pid=1258 tid=1264] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.361282 pid=1258 tid=1264] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[138.361875 pid=1258 tid=1264]   PROG_LOAD -> fd=114 errno=0 kernel_prog_id=189
+[138.362523 pid=1258 tid=1264] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[138.363177 pid=1258 tid=1264]   MAP_CREATE -> fd=114 errno=0 kernel_map_id=245
+[138.369091 pid=1258 tid=1264] BPF_PROG_LOAD type=2 (kprobe) name=det_arg_ctx insn_cnt=4 hash=3ae725ddb7d69e19 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.370932 pid=1258 tid=1264] native-loader skipped feature probe program name=det_arg_ctx insn_cnt=4
+[138.371843 pid=1258 tid=1264]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=190
+[138.375495 pid=1258 tid=1264] BPF_MAP_CREATE type=2 key_size=4 value_size=1 max_entries=1 name=check_result_ma
+[138.376169 pid=1258 tid=1264]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=246
+[138.377131 pid=1258 tid=1264] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[138.377692 pid=1258 tid=1264]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=247
+[138.378635 pid=1258 tid=1264] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=5779f8b386f4a078 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.380183 pid=1258 tid=1264] native-loader skipped feature probe program name= insn_cnt=5
+[138.401006 pid=1258 tid=1264]   PROG_LOAD -> fd=116 errno=0 kernel_prog_id=191
+[138.401727 pid=1258 tid=1264] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=.rodata
+[138.402373 pid=1258 tid=1264]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=248
+[138.405660 pid=1258 tid=1264] BPF_PROG_LOAD type=2 (kprobe) name=security_bpf_kp insn_cnt=14 hash=bfbc513b5b520e69 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.713863 pid=1258 tid=1262] socket: cmd=has_programs len=24
+[138.717311 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[144.465231 pid=1258 tid=1264] native-loader jit-info original fd=115 id=192 type=2 name=security_bpf_kp tag=948e419733b77969 jited_len=136 xlated_len=112 nr_jited_ksyms=1 ksym0=0xffff8000835bdb90 ksym1=0x0
+[144.466122 pid=1258 tid=1264] native-loader jit-info native fd=119 id=193 type=2 name=security_bpf_kp tag=59f4a931744dcdc6 jited_len=184 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bd88c ksym1=0x0
+[144.466794 pid=1258 tid=1264] native-loader replaced prog=security_bpf_kp original_fd=115 native_fd=119 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_bfbc513b5b520e69.bpf
+[144.485490 pid=1258 tid=1264]   PROG_LOAD -> fd=119 errno=0 kernel_prog_id=193
+[144.486231 pid=1258 tid=1264] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[144.487048 pid=1258 tid=1264]   MAP_CREATE -> fd=117 errno=0 kernel_map_id=249
+[144.505427 pid=1258 tid=1264] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[144.507088 pid=1258 tid=1264] native-loader skipped feature probe program name= insn_cnt=2
+[144.507806 pid=1258 tid=1264]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=194
+[144.537516 pid=1258 tid=1264] perf_event_open type=8 config=0 config1=281472295278512 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bpf kprobe_addr=0 -> fd=115 errno=0
+[144.538521 pid=1258 tid=1264] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[144.539771 pid=1258 tid=1264] native-loader skipped feature probe program name= insn_cnt=2
+[144.540628 pid=1258 tid=1264]   PROG_LOAD -> fd=117 errno=0 kernel_prog_id=195
+[144.541700 pid=1258 tid=1264] BPF_LINK_CREATE prog_fd=117 target_fd=4294967295 attach_type=41 flags=0
+[144.542207 pid=1258 tid=1264]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[144.542937 pid=1258 tid=1264] BPF_LINK_CREATE prog_fd=119 target_fd=115 attach_type=41 flags=0
+[144.544230 pid=1258 tid=1264] BPF_TASK_FD_QUERY target_fd=115 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=193 probe_offset=0 probe_addr=18446603338377051040 symbol=security_bpf
+[144.544634 pid=1258 tid=1264]   LINK_CREATE -> fd=117 errno=0 kernel_link_id=141
+[144.545051 pid=1258 tid=1264] PERF_EVENT_IOC_ENABLE event_fd=115
+[144.548200 pid=1258 tid=1264] PERF_EVENT_IOC_DISABLE event_fd=115
+[144.721338 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[144.783244 pid=1258 tid=1269] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[144.785090 pid=1258 tid=1269] native-loader skipped feature probe program name= insn_cnt=2
+[144.785796 pid=1258 tid=1269]   PROG_LOAD -> fd=114 errno=0 kernel_prog_id=196
+[144.946479 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[145.077688 pid=1258 tid=1269] BPF_MAP_CREATE type=2 key_size=4 value_size=1 max_entries=1 name=check_result_ma
+[145.078994 pid=1258 tid=1269]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=250
+[145.079956 pid=1258 tid=1269] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=.rodata
+[145.080954 pid=1258 tid=1269]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=251
+[145.090060 pid=1258 tid=1269] BPF_PROG_LOAD type=29 (lsm) name=lsm_bpf_check insn_cnt=14 hash=bfbc513b5b520e69 license=GPL expected_attach=27 attach_btf_id=69861 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[145.169651 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[148.987284 pid=1258 tid=1269] native-loader jit-info original fd=115 id=197 type=29 name=lsm_bpf_check tag=948e419733b77969 jited_len=136 xlated_len=112 nr_jited_ksyms=1 ksym0=0xffff8000835bd890 ksym1=0x0
+[148.988159 pid=1258 tid=1269] native-loader jit-info native fd=121 id=198 type=29 name=lsm_bpf_check tag=59f4a931744dcdc6 jited_len=184 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bd954 ksym1=0x0
+[148.988725 pid=1258 tid=1269] native-loader replaced prog=lsm_bpf_check original_fd=115 native_fd=121 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_bfbc513b5b520e69.bpf
+[149.006549 pid=1258 tid=1269]   PROG_LOAD -> fd=121 errno=0 kernel_prog_id=198
+[149.015324 pid=1258 tid=1269] BPF_LINK_CREATE prog_fd=121 target_fd=0 attach_type=27 flags=0
+[149.032600 pid=1258 tid=1269]   LINK_CREATE -> fd=118 errno=0 kernel_link_id=142
+[149.232392 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[149.463239 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[149.689512 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[149.913761 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[150.142445 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[150.271934 pid=1258 tid=1269] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=2 hash=bf7505f91f32cdb8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[150.274075 pid=1258 tid=1269] native-loader skipped feature probe program name= insn_cnt=2
+[150.274730 pid=1258 tid=1269]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=199
+[150.368804 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[150.605534 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[150.725686 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.726720 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=252
+[150.728287 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.728989 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=253
+[150.729594 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.730332 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=254
+[150.730809 pid=1258 tid=1268] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.731309 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=255
+[150.731737 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.732214 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=256
+[150.732727 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.733218 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=257
+[150.733787 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.735077 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=258
+[150.735577 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.736106 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=259
+[150.736635 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.737164 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=260
+[150.737866 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.738443 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=261
+[150.739130 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.739729 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=262
+[150.740463 pid=1258 tid=1268] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.740994 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=263
+[150.741765 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.742332 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=264
+[150.742854 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.743421 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=265
+[150.744034 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.744634 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=266
+[150.744993 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.746463 pid=1258 tid=1268]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=267
+[150.748745 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.749456 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=268
+[150.750193 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.750790 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=269
+[150.751308 pid=1258 tid=1280] BPF_MAP_CREATE type=22 key_size=0 value_size=4 max_entries=1 name=
+[150.751902 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=270
+[150.752372 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.753073 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=271
+[150.753660 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.754440 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=272
+[150.755114 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[150.755737 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=273
+[150.756339 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.756930 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=274
+[150.757450 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.758041 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=275
+[150.758532 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.759094 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=276
+[150.759569 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.760279 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=277
+[150.760778 pid=1258 tid=1280] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=
+[150.781432 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=278
+[150.782041 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.785169 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=279
+[150.786995 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.787671 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=280
+[150.788239 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.788987 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=281
+[150.789614 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.790248 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=282
+[150.792018 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.793873 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=283
+[150.794512 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.795205 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=284
+[150.800909 pid=1258 tid=1268] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.801651 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=285
+[150.802353 pid=1258 tid=1268] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.803014 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=286
+[150.803524 pid=1258 tid=1268] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.804233 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=287
+[150.804947 pid=1258 tid=1268] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.805700 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=288
+[150.806327 pid=1258 tid=1268] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.806917 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=289
+[150.807425 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.808048 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=290
+[150.808580 pid=1258 tid=1268] BPF_MAP_CREATE type=7 key_size=4 value_size=8 max_entries=1 name=
+[150.809214 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=291
+[150.809873 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.810645 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=292
+[150.811138 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.811685 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=293
+[150.812129 pid=1258 tid=1268] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.812667 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=294
+[150.813102 pid=1258 tid=1268] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.813606 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=295
+[150.814029 pid=1258 tid=1268] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.814537 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=296
+[150.815166 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.815768 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=297
+[150.816254 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.816797 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=298
+[150.817235 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.817746 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=299
+[150.818176 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.818693 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=300
+[150.819115 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.819644 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=301
+[150.820073 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.820835 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=302
+[150.821334 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.821874 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=303
+[150.822191 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.823190 pid=1258 tid=1280]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=304
+[150.823779 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.824310 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=305
+[150.824769 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.825283 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=306
+[150.825728 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.826240 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=307
+[150.826551 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.827378 pid=1258 tid=1280]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=308
+[150.827919 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.828479 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=309
+[150.828956 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.829503 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=310
+[150.830027 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.831041 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=311
+[150.831489 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[150.831917 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.832860 pid=1258 tid=1280]   MAP_CREATE -> fd=114 errno=0 kernel_map_id=312
+[150.833790 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.835063 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=313
+[150.835742 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.836508 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=314
+[150.837088 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.837835 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=315
+[150.839487 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.840680 pid=1258 tid=1268]   MAP_CREATE -> fd=114 errno=0 kernel_map_id=316
+[150.841642 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.842335 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=317
+[150.843034 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.843929 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=318
+[150.844561 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.845872 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=319
+[150.848748 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.851417 pid=1258 tid=1268]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=320
+[150.852083 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.852699 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=321
+[150.854779 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.855361 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=322
+[150.855818 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.856356 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=323
+[150.856673 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.857478 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=324
+[150.858067 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.858590 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=325
+[150.859049 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.859585 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=326
+[150.860158 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.860710 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=327
+[150.861026 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.861824 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=328
+[150.862351 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.862879 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=329
+[150.863327 pid=1258 tid=1268] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[150.863856 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=330
+[150.864283 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.864787 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=331
+[150.865084 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.865894 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=332
+[150.866420 pid=1258 tid=1268] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[150.866951 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=333
+[150.867373 pid=1258 tid=1268] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[150.867879 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=334
+[150.868295 pid=1258 tid=1268] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.868806 pid=1258 tid=1268]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=335
+[150.869125 pid=1258 tid=1268] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.869956 pid=1258 tid=1268]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=336
+[150.871150 pid=1258 tid=1280] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[150.872038 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=337
+[150.872751 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.873302 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=338
+[150.873775 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.874360 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=339
+[150.874727 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.875653 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=340
+[150.876232 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.876818 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=341
+[150.877298 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.877898 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=342
+[150.878374 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.878961 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=343
+[150.879326 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.880547 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=344
+[150.881152 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.881732 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=345
+[150.882189 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.882730 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=346
+[150.883184 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.883728 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=347
+[150.884047 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.884845 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=348
+[150.885377 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.885893 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=349
+[150.886329 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.886852 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=350
+[150.887282 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.887828 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=351
+[150.888158 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[150.888957 pid=1258 tid=1280]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=352
+[150.889504 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.890038 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=353
+[150.890628 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[150.891128 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=354
+[150.891567 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[150.892057 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=355
+[150.892470 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[150.892982 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=356
+[150.893504 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[150.894027 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=357
+[150.894533 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.895097 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=358
+[150.895613 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.896164 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=359
+[150.896673 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.897223 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=360
+[150.897729 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[150.898270 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=361
+[150.898784 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[150.899300 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=362
+[150.899825 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[150.900681 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=363
+[150.901216 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.901786 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=364
+[150.902298 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.902850 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=365
+[150.903367 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[150.903924 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=366
+[150.904428 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.904956 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=367
+[150.911465 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.912059 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=368
+[150.912564 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[150.913144 pid=1258 tid=1280]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=369
+[150.914410 pid=1258 tid=1280] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[150.917365 pid=1258 tid=1280] native-loader skipped feature probe program name= insn_cnt=2
+[150.918074 pid=1258 tid=1280]   PROG_LOAD -> fd=5 errno=0 kernel_prog_id=200
+[151.058880 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[151.285470 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[151.509794 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[151.734106 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[151.958678 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[152.184162 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[152.410210 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[152.641219 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[152.865286 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[153.092201 pid=1258 tid=1262] socket: cmd=list_progs len=22
+[157.204393 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1024 name=sys_32_to_64_ma
+[157.205989 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=370
+[157.207197 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_init_
+[157.208130 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=371
+[157.208974 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=200 max_entries=10240 name=task_info_map
+[157.211841 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=372
+[157.212567 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=272 max_entries=1 name=config_map
+[157.213295 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=373
+[157.213952 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_submi
+[157.214530 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=374
+[157.215117 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_tails
+[157.215676 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=375
+[157.216301 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=8 value_size=64 max_entries=1024 name=fd_arg_path_map
+[157.217087 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=376
+[157.217700 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_init_t
+[157.218268 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=377
+[157.218856 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_submit
+[157.219534 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=378
+[157.220587 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_tails
+[157.221188 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=379
+[157.221794 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=generic_sys_ent
+[157.222375 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=380
+[157.223070 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=generic_sys_exi
+[157.223679 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=381
+[157.224393 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=368 max_entries=30720 name=proc_info_map
+[157.233398 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=382
+[157.234213 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=process_tree_ma
+[157.235487 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=383
+[157.236209 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=process_tree_ma
+[157.237478 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=384
+[157.238088 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=process_tree_ma
+[157.239269 pid=1258 tid=1280]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=385
+[157.240038 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=1 name=module_context_
+[157.240848 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=386
+[157.241518 pid=1258 tid=1280] BPF_MAP_CREATE type=22 key_size=0 value_size=8 max_entries=330 name=walk_mod_tree_q
+[157.242192 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=387
+[157.242755 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=15 name=prog_array
+[157.243347 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=388
+[157.243977 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=1 max_entries=10240 name=containers_map
+[157.245331 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=389
+[157.245976 pid=1258 tid=1280] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=15 name=prog_array_tp
+[157.246584 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=390
+[157.247182 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=8 value_size=16 max_entries=330 name=new_module_map
+[157.247855 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=391
+[157.248466 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=8 value_size=8 max_entries=50 name=recent_deleted_
+[157.249101 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=392
+[157.249682 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=48 value_size=198 max_entries=4096 name=cgrpctxmap_in
+[157.251212 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=393
+[157.251841 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=48 value_size=198 max_entries=4096 name=cgrpctxmap_eg
+[157.253256 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=394
+[157.253983 pid=1258 tid=1280] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=features_test_a
+[157.274734 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=395
+[157.276851 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=10240 name=kconfig_map
+[157.278266 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=396
+[157.278984 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=8 value_size=48 max_entries=10240 name=args_map
+[157.280677 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=397
+[157.281315 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=64 value_size=8 max_entries=1024 name=ksymbols_map
+[157.282086 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=398
+[157.284527 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=64 max_entries=3 name=file_write_path
+[157.285250 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=399
+[157.285834 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=64 max_entries=3 name=file_read_path_
+[157.286455 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=400
+[157.286993 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2 name=file_type_filte
+[157.287584 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=401
+[157.288109 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=netconfig_map
+[157.288708 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=402
+[157.289259 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=500 name=expected_sys_ca
+[157.289903 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=403
+[157.290618 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=32768 max_entries=2 name=bufs
+[157.291435 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=404
+[157.292012 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=256 max_entries=1 name=data_filter_buf
+[157.292639 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=405
+[157.293176 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=260 max_entries=1 name=data_filter_lpm
+[157.293768 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=406
+[157.294306 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=24 value_size=1 max_entries=4096 name=syscall_source_
+[157.295315 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=407
+[157.295853 pid=1258 tid=1280] BPF_MAP_CREATE type=7 key_size=4 value_size=160 max_entries=1024 name=stack_addresses
+[157.296592 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=408
+[157.297132 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=32 max_entries=1024 name=bpf_attach_map
+[157.297863 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=409
+[157.298371 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=32 max_entries=1024 name=bpf_attach_tmp_
+[157.299074 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=410
+[157.299597 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=8 max_entries=1024 name=bpf_prog_load_m
+[157.300403 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=411
+[157.300937 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=32536 max_entries=1 name=event_data_map
+[157.301551 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=412
+[157.302051 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=32072 max_entries=1 name=signal_data_map
+[157.302900 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=413
+[157.303425 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=88 value_size=16 max_entries=4096 name=logs_count
+[157.304578 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=414
+[157.305213 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=368 max_entries=2 name=scratch_map
+[157.306111 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=415
+[157.306758 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=16 value_size=4 max_entries=10240 name=file_modificati
+[157.308426 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=416
+[157.309069 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=24 value_size=4096 max_entries=5 name=io_file_path_ca
+[157.309868 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=417
+[157.310639 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=24 value_size=1 max_entries=64 name=elf_files_map
+[157.311363 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=418
+[157.311974 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=256 max_entries=1 name=policies_config
+[157.312748 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=419
+[157.313367 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=256 max_entries=1 name=policies_config
+[157.314120 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=420
+[157.314742 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=policies_config
+[157.316219 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=421
+[157.316899 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=uid_filter
+[157.317541 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=422
+[157.318148 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=uid_filter_vers
+[157.318797 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=423
+[157.319295 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=uid_filter_vers
+[157.320382 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=424
+[157.321057 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_filter
+[157.321709 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=425
+[157.322495 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_filter_vers
+[157.323143 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=426
+[157.323641 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=pid_filter_vers
+[157.324619 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=427
+[157.325264 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=mnt_ns_filter
+[157.325903 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=428
+[157.326506 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=mnt_ns_filter_v
+[157.327166 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=429
+[157.327676 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=mnt_ns_filter_v
+[157.328634 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=430
+[157.329294 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_ns_filter
+[157.329951 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=431
+[157.330742 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_ns_filter_v
+[157.331384 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=432
+[157.331889 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=pid_ns_filter_v
+[157.332820 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=433
+[157.333471 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=uts_ns_filter
+[157.334108 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=434
+[157.334742 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=uts_ns_filter_v
+[157.335610 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=435
+[157.336119 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=uts_ns_filter_v
+[157.337137 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=436
+[157.337841 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=256 value_size=16 max_entries=1024 name=data_filter_exa
+[157.338879 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=437
+[157.339554 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=256 value_size=16 max_entries=1024 name=data_filter_exa
+[157.340782 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=438
+[157.341328 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_exa
+[157.342333 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=439
+[157.343033 pid=1258 tid=1280] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_suf
+[157.343825 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=440
+[157.344405 pid=1258 tid=1280] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_suf
+[157.345279 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=441
+[157.345831 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_suf
+[157.346787 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=442
+[157.347465 pid=1258 tid=1280] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_pre
+[157.348227 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=443
+[157.348882 pid=1258 tid=1280] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_pre
+[157.349524 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=444
+[157.350213 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_pre
+[157.351206 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=445
+[157.351874 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=comm_filter
+[157.352519 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=446
+[157.353140 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=comm_filter_ver
+[157.353801 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=447
+[157.354289 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=comm_filter_ver
+[157.355208 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=448
+[157.355862 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=cgroup_id_filte
+[157.356510 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=449
+[157.357124 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=cgroup_id_filte
+[157.357785 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=450
+[157.358280 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=cgroup_id_filte
+[157.359202 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=451
+[157.359874 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=260 value_size=16 max_entries=256 name=binary_filter
+[157.360858 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=452
+[157.361462 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=260 value_size=16 max_entries=256 name=binary_filter_v
+[157.362170 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=453
+[157.362683 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=binary_filter_v
+[157.363616 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=454
+[157.364328 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=64 max_entries=794 name=events_map
+[157.365063 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=455
+[157.365681 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=64 max_entries=794 name=events_map_vers
+[157.366419 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=456
+[157.366925 pid=1258 tid=1280] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=events_map_vers
+[157.367856 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=457
+[157.368539 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=logs
+[157.369198 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=458
+[157.369781 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=events
+[157.370541 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=459
+[157.371165 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=file_writes
+[157.371790 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=460
+[157.372425 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=signals
+[157.374728 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=461
+[157.375707 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=41 value_size=9 max_entries=65535 name=netflowmap
+[157.383080 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=462
+[157.383792 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=8 value_size=128 max_entries=65535 name=inodemap
+[157.394556 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=463
+[157.395398 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=8 value_size=8 max_entries=65535 name=sockmap
+[157.401422 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=464
+[157.402205 pid=1258 tid=1280] BPF_MAP_CREATE type=9 key_size=4 value_size=48 max_entries=2048 name=entrymap
+[157.403486 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=465
+[157.404190 pid=1258 tid=1280] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=10240 name=net_cap_events
+[157.405028 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=466
+[157.405724 pid=1258 tid=1280] BPF_MAP_CREATE type=6 key_size=4 value_size=32536 max_entries=1 name=net_heap_event
+[157.406583 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=467
+[157.407282 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=8 value_size=1 max_entries=660 name=modules_map
+[157.408168 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=468
+[157.408872 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=794 name=suspicious_sysc
+[157.409740 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=469
+[157.410548 pid=1258 tid=1280] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=794 name=stack_pivot_sys
+[157.411786 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=470
+[157.412515 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=72 max_entries=1 name=.rodata
+[157.413355 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=471
+[157.414878 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=246 max_entries=1 name=.rodata.str1.1
+[157.415644 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=472
+[157.416920 pid=1258 tid=1280] BPF_MAP_CREATE type=2 key_size=4 value_size=19 max_entries=1 name=.bss
+[157.417727 pid=1258 tid=1280]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=473
+[157.420224 pid=1258 tid=1280] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[157.421885 pid=1258 tid=1280] native-loader skipped feature probe program name= insn_cnt=6
+[157.422836 pid=1258 tid=1280]   PROG_LOAD -> fd=23 errno=0 kernel_prog_id=201
+[157.435464 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__raw insn_cnt=29 hash=0d694aea33f2416a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[169.224012 pid=1258 tid=1262] socket: cmd=measure_start len=25
+[178.962524 pid=1258 tid=1280] native-loader jit-info original fd=23 id=202 type=17 name=tracepoint__raw tag=0de68a30ef7f7a4c jited_len=320 xlated_len=248 nr_jited_ksyms=1 ksym0=0xffff8000835bda08 ksym1=0x0
+[178.963372 pid=1258 tid=1280] native-loader jit-info native fd=182 id=203 type=17 name=tracepoint__raw tag=acce632fa2867084 jited_len=336 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bdc54 ksym1=0x0
+[178.963991 pid=1258 tid=1280] native-loader replaced prog=tracepoint__raw original_fd=23 native_fd=182 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_0d694aea33f2416a.bpf
+[178.969889 pid=1258 tid=1280]   PROG_LOAD -> fd=182 errno=0 kernel_prog_id=203
+[178.993407 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_enter_init insn_cnt=528 hash=d3a20020ffb3610b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[189.537569 pid=1258 tid=1262] socket: cmd=measure_finish len=26
+[201.221203 pid=1258 tid=1280] native-loader jit-info original fd=23 id=204 type=17 name=sys_enter_init tag=8817aacb3a7ca98d jited_len=2624 xlated_len=4128 nr_jited_ksyms=1 ksym0=0xffff8000835be588 ksym1=0x0
+[201.222096 pid=1258 tid=1280] native-loader jit-info native fd=185 id=205 type=17 name=sys_enter_init tag=acce632fa2867084 jited_len=2032 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bf264 ksym1=0x0
+[201.222632 pid=1258 tid=1280] native-loader replaced prog=sys_enter_init original_fd=23 native_fd=185 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_d3a20020ffb3610b.bpf
+[201.238213 pid=1258 tid=1280]   PROG_LOAD -> fd=185 errno=0 kernel_prog_id=205
+[201.241199 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_enter_submi insn_cnt=3717 hash=e2671a51ce93dd21 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[221.241921 pid=1258 tid=1280] native-loader jit-info original fd=23 id=206 type=17 name=sys_enter_submi tag=8931ccc54fb4edb8 jited_len=17616 xlated_len=29888 nr_jited_ksyms=1 ksym0=0xffff8000835bffd8 ksym1=0x0
+[221.245764 pid=1258 tid=1280] native-loader jit-info native fd=189 id=207 type=17 name=sys_enter_submi tag=acce632fa2867084 jited_len=14200 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835c5218 ksym1=0x0
+[221.246873 pid=1258 tid=1280] native-loader replaced prog=sys_enter_submi original_fd=23 native_fd=189 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_e2671a51ce93dd21.bpf
+[221.274795 pid=1258 tid=1280]   PROG_LOAD -> fd=189 errno=0 kernel_prog_id=207
+[221.278965 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__raw insn_cnt=36 hash=d40eced0d029c6be license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[235.229144 pid=1258 tid=1280] native-loader jit-info original fd=23 id=208 type=17 name=tracepoint__raw tag=63696dbb67b3069f jited_len=352 xlated_len=304 nr_jited_ksyms=1 ksym0=0xffff8000835ca460 ksym1=0x0
+[235.229859 pid=1258 tid=1280] native-loader jit-info native fd=187 id=209 type=17 name=tracepoint__raw tag=acce632fa2867084 jited_len=368 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835ca62c ksym1=0x0
+[235.230578 pid=1258 tid=1280] native-loader replaced prog=tracepoint__raw original_fd=23 native_fd=187 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_d40eced0d029c6be.bpf
+[235.236756 pid=1258 tid=1280]   PROG_LOAD -> fd=187 errno=0 kernel_prog_id=209
+[235.237813 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_exit_init insn_cnt=479 hash=e366751a445b0527 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[249.947433 pid=1258 tid=1280] native-loader jit-info original fd=23 id=210 type=17 name=sys_exit_init tag=33a565d1e5c0b67b jited_len=2424 xlated_len=3760 nr_jited_ksyms=1 ksym0=0xffff8000835ca910 ksym1=0x0
+[249.948235 pid=1258 tid=1280] native-loader jit-info native fd=191 id=211 type=17 name=sys_exit_init tag=acce632fa2867084 jited_len=1976 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835cb4e0 ksym1=0x0
+[249.948736 pid=1258 tid=1280] native-loader replaced prog=sys_exit_init original_fd=23 native_fd=191 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_e366751a445b0527.bpf
+[249.962885 pid=1258 tid=1280]   PROG_LOAD -> fd=191 errno=0 kernel_prog_id=211
+[249.964880 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_exit_submit insn_cnt=2548 hash=6c510b24c99e7efe license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[268.091125 pid=1258 tid=1280] native-loader jit-info original fd=23 id=212 type=17 name=sys_exit_submit tag=332127ac508172d8 jited_len=12584 xlated_len=20472 nr_jited_ksyms=1 ksym0=0xffff8000835cc1d0 ksym1=0x0
+[268.091890 pid=1258 tid=1280] native-loader jit-info native fd=194 id=213 type=17 name=sys_exit_submit tag=acce632fa2867084 jited_len=12152 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835cfa18 ksym1=0x0
+[268.102504 pid=1258 tid=1280] native-loader replaced prog=sys_exit_submit original_fd=23 native_fd=194 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_6c510b24c99e7efe.bpf
+[268.125028 pid=1258 tid=1280]   PROG_LOAD -> fd=194 errno=0 kernel_prog_id=213
+[268.126686 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=trace_sys_enter insn_cnt=1698 hash=cbbfa780e0b81a9b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[284.938902 pid=1258 tid=1280] native-loader jit-info original fd=23 id=214 type=17 name=trace_sys_enter tag=05d409944483a869 jited_len=8208 xlated_len=13688 nr_jited_ksyms=1 ksym0=0xffff8000835d4188 ksym1=0x0
+[284.939593 pid=1258 tid=1280] native-loader jit-info native fd=196 id=215 type=17 name=trace_sys_enter tag=59f4a931744dcdc6 jited_len=7392 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d6824 ksym1=0x0
+[284.940218 pid=1258 tid=1280] native-loader replaced prog=trace_sys_enter original_fd=23 native_fd=196 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_cbbfa780e0b81a9b.bpf
+[284.960533 pid=1258 tid=1280]   PROG_LOAD -> fd=196 errno=0 kernel_prog_id=215
+[284.962296 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=trace_sys_exit insn_cnt=1705 hash=8373d883dc90424d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[301.531549 pid=1258 tid=1280] native-loader jit-info original fd=23 id=216 type=17 name=trace_sys_exit tag=69b76d052177f5ff jited_len=8240 xlated_len=13744 nr_jited_ksyms=1 ksym0=0xffff8000835d96c8 ksym1=0x0
+[301.532320 pid=1258 tid=1280] native-loader jit-info native fd=198 id=217 type=17 name=trace_sys_exit tag=59f4a931744dcdc6 jited_len=7424 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dbda4 ksym1=0x0
+[301.532760 pid=1258 tid=1280] native-loader replaced prog=trace_sys_exit original_fd=23 native_fd=198 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_8373d883dc90424d.bpf
+[301.554244 pid=1258 tid=1280]   PROG_LOAD -> fd=198 errno=0 kernel_prog_id=217
+[301.555702 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ptrace insn_cnt=506 hash=d6aa0fd08b71432f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[316.936208 pid=1258 tid=1280] native-loader jit-info original fd=23 id=218 type=2 name=trace_ptrace tag=8614363db25e5ddd jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835deca0 ksym1=0x0
+[316.937266 pid=1258 tid=1280] native-loader jit-info native fd=199 id=219 type=2 name=trace_ptrace tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835df894 ksym1=0x0
+[316.937754 pid=1258 tid=1280] native-loader replaced prog=trace_ptrace original_fd=23 native_fd=199 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_d6aa0fd08b71432f.bpf
+[316.952207 pid=1258 tid=1280]   PROG_LOAD -> fd=199 errno=0 kernel_prog_id=219
+[316.953705 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_ptrac insn_cnt=2482 hash=5e9d1e06829ca371 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[335.612925 pid=1258 tid=1280] native-loader jit-info original fd=23 id=220 type=2 name=trace_ret_ptrac tag=8969e88bb1fd0674 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835e04d0 ksym1=0x0
+[335.616496 pid=1258 tid=1280] native-loader jit-info native fd=202 id=221 type=2 name=trace_ret_ptrac tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835e3bc8 ksym1=0x0
+[335.617613 pid=1258 tid=1280] native-loader replaced prog=trace_ret_ptrac original_fd=23 native_fd=202 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_5e9d1e06829ca371.bpf
+[335.645518 pid=1258 tid=1280]   PROG_LOAD -> fd=202 errno=0 kernel_prog_id=221
+[335.649051 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_process_v insn_cnt=506 hash=9a32b5b507fa4fc3 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[350.768911 pid=1258 tid=1280] native-loader jit-info original fd=23 id=222 type=2 name=trace_process_v tag=4d54f339ad872b57 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835e83a0 ksym1=0x0
+[350.769617 pid=1258 tid=1280] native-loader jit-info native fd=203 id=223 type=2 name=trace_process_v tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835e8f8c ksym1=0x0
+[350.770346 pid=1258 tid=1280] native-loader replaced prog=trace_process_v original_fd=23 native_fd=203 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_9a32b5b507fa4fc3.bpf
+[350.784787 pid=1258 tid=1280]   PROG_LOAD -> fd=203 errno=0 kernel_prog_id=223
+[350.786515 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_proce insn_cnt=2482 hash=caa4040c6a198698 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[368.949033 pid=1258 tid=1280] native-loader jit-info original fd=23 id=224 type=2 name=trace_ret_proce tag=6229e78eea503fa0 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835e9bd0 ksym1=0x0
+[368.949807 pid=1258 tid=1280] native-loader jit-info native fd=206 id=225 type=2 name=trace_ret_proce tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835ed2c8 ksym1=0x0
+[368.950446 pid=1258 tid=1280] native-loader replaced prog=trace_ret_proce original_fd=23 native_fd=206 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_caa4040c6a198698.bpf
+[368.976095 pid=1258 tid=1280]   PROG_LOAD -> fd=206 errno=0 kernel_prog_id=225
+[368.977846 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_arch_prct insn_cnt=506 hash=1dc55b068da0988f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[384.804096 pid=1258 tid=1280] native-loader jit-info original fd=23 id=226 type=2 name=trace_arch_prct tag=8b050060eba86897 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835f1a98 ksym1=0x0
+[384.804861 pid=1258 tid=1280] native-loader jit-info native fd=207 id=227 type=2 name=trace_arch_prct tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835f2698 ksym1=0x0
+[384.815754 pid=1258 tid=1280] native-loader replaced prog=trace_arch_prct original_fd=23 native_fd=207 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_1dc55b068da0988f.bpf
+[384.830739 pid=1258 tid=1280]   PROG_LOAD -> fd=207 errno=0 kernel_prog_id=227
+[384.832468 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_arch_ insn_cnt=2482 hash=fd0b4efbe4192d29 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[403.581945 pid=1258 tid=1280] native-loader jit-info original fd=23 id=228 type=2 name=trace_ret_arch_ tag=7ad574cea71f7a85 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835f32d0 ksym1=0x0
+[403.582892 pid=1258 tid=1280] native-loader jit-info native fd=210 id=229 type=2 name=trace_ret_arch_ tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835f69d4 ksym1=0x0
+[403.583541 pid=1258 tid=1280] native-loader replaced prog=trace_ret_arch_ original_fd=23 native_fd=210 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_fd0b4efbe4192d29.bpf
+[403.606782 pid=1258 tid=1280]   PROG_LOAD -> fd=210 errno=0 kernel_prog_id=229
+[403.608125 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup insn_cnt=506 hash=b03a4ff7c54f9167 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[419.925434 pid=1258 tid=1280] native-loader jit-info original fd=23 id=230 type=2 name=trace_dup tag=87581e79fe222938 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835fb1b8 ksym1=0x0
+[419.926442 pid=1258 tid=1280] native-loader jit-info native fd=211 id=231 type=2 name=trace_dup tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835fbdb0 ksym1=0x0
+[419.927097 pid=1258 tid=1280] native-loader replaced prog=trace_dup original_fd=23 native_fd=211 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_b03a4ff7c54f9167.bpf
+[419.941918 pid=1258 tid=1280]   PROG_LOAD -> fd=211 errno=0 kernel_prog_id=231
+[419.943647 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup insn_cnt=2482 hash=81563b0424a1060b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[438.694724 pid=1258 tid=1280] native-loader jit-info original fd=23 id=232 type=2 name=trace_ret_dup tag=41f67cf100302c44 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835fc9d0 ksym1=0x0
+[438.695532 pid=1258 tid=1280] native-loader jit-info native fd=214 id=233 type=2 name=trace_ret_dup tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836000cc ksym1=0x0
+[438.695996 pid=1258 tid=1280] native-loader replaced prog=trace_ret_dup original_fd=23 native_fd=214 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_81563b0424a1060b.bpf
+[438.720869 pid=1258 tid=1280]   PROG_LOAD -> fd=214 errno=0 kernel_prog_id=233
+[438.721952 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup2 insn_cnt=506 hash=1dc55b068da0988f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[455.159896 pid=1258 tid=1280] native-loader jit-info original fd=23 id=234 type=2 name=trace_dup2 tag=8b050060eba86897 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff800083604890 ksym1=0x0
+[455.163236 pid=1258 tid=1280] native-loader jit-info native fd=215 id=235 type=2 name=trace_dup2 tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836054a4 ksym1=0x0
+[455.164064 pid=1258 tid=1280] native-loader replaced prog=trace_dup2 original_fd=23 native_fd=215 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_1dc55b068da0988f.bpf
+[455.182994 pid=1258 tid=1280]   PROG_LOAD -> fd=215 errno=0 kernel_prog_id=235
+[455.186567 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup2 insn_cnt=2482 hash=fd0b4efbe4192d29 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[473.238018 pid=1258 tid=1280] native-loader jit-info original fd=23 id=236 type=2 name=trace_ret_dup2 tag=7ad574cea71f7a85 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000836060e8 ksym1=0x0
+[473.238919 pid=1258 tid=1280] native-loader jit-info native fd=218 id=237 type=2 name=trace_ret_dup2 tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836097d8 ksym1=0x0
+[473.239356 pid=1258 tid=1280] native-loader replaced prog=trace_ret_dup2 original_fd=23 native_fd=218 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_fd0b4efbe4192d29.bpf
+[473.266948 pid=1258 tid=1280]   PROG_LOAD -> fd=218 errno=0 kernel_prog_id=237
+[473.268259 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup3 insn_cnt=506 hash=5bb27a4729be247b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[489.736655 pid=1258 tid=1280] native-loader jit-info original fd=23 id=238 type=2 name=trace_dup3 tag=271d539811c4d620 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff80008360dfa8 ksym1=0x0
+[489.737778 pid=1258 tid=1280] native-loader jit-info native fd=219 id=239 type=2 name=trace_dup3 tag=acce632fa2867084 jited_len=1880 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008360eba8 ksym1=0x0
+[489.738386 pid=1258 tid=1280] native-loader replaced prog=trace_dup3 original_fd=23 native_fd=219 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_5bb27a4729be247b.bpf
+[489.755476 pid=1258 tid=1280]   PROG_LOAD -> fd=219 errno=0 kernel_prog_id=239
+[489.757112 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup3 insn_cnt=2482 hash=5f3a81765657d7b0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[508.472664 pid=1258 tid=1280] native-loader jit-info original fd=23 id=240 type=2 name=trace_ret_dup3 tag=768bd92517ec63e0 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff80008360f7e0 ksym1=0x0
+[508.473501 pid=1258 tid=1280] native-loader jit-info native fd=222 id=241 type=2 name=trace_ret_dup3 tag=acce632fa2867084 jited_len=12144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083612ecc ksym1=0x0
+[508.473939 pid=1258 tid=1280] native-loader replaced prog=trace_ret_dup3 original_fd=23 native_fd=222 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_5f3a81765657d7b0.bpf
+[508.497787 pid=1258 tid=1280]   PROG_LOAD -> fd=222 errno=0 kernel_prog_id=241
+[508.499537 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4165 hash=b1fff3840cc9095a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[531.887190 pid=1258 tid=1280] native-loader jit-info original fd=23 id=242 type=17 name=syscall__execve tag=90ed06b17acc9f5e jited_len=21312 xlated_len=33600 nr_jited_ksyms=1 ksym0=0xffff8000836176b0 ksym1=0x0
+[531.888258 pid=1258 tid=1280] native-loader jit-info native fd=224 id=243 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30232 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008361d8a0 ksym1=0x0
+[531.889038 pid=1258 tid=1280] native-loader replaced prog=syscall__execve original_fd=23 native_fd=224 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_b1fff3840cc9095a.bpf
+[531.911158 pid=1258 tid=1280]   PROG_LOAD -> fd=224 errno=0 kernel_prog_id=243
+[531.913860 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4191 hash=558e60c17bd4eb39 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[556.937959 pid=1258 tid=1280] native-loader jit-info original fd=23 id=244 type=17 name=syscall__execve tag=123f7f3c3c28e84e jited_len=21440 xlated_len=33792 nr_jited_ksyms=1 ksym0=0xffff8000836277c8 ksym1=0x0
+[556.938978 pid=1258 tid=1280] native-loader jit-info native fd=226 id=245 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30680 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008362da68 ksym1=0x0
+[556.939457 pid=1258 tid=1280] native-loader replaced prog=syscall__execve original_fd=23 native_fd=226 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_558e60c17bd4eb39.bpf
+[556.964743 pid=1258 tid=1280]   PROG_LOAD -> fd=226 errno=0 kernel_prog_id=245
+[556.968194 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4219 hash=73e048cfb3085471 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[581.412687 pid=1258 tid=1280] native-loader jit-info original fd=23 id=246 type=17 name=syscall__execve tag=8e5aa497a7d091b2 jited_len=21568 xlated_len=34000 nr_jited_ksyms=1 ksym0=0xffff800083637ba8 ksym1=0x0
+[581.413823 pid=1258 tid=1280] native-loader jit-info native fd=228 id=247 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=31448 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008363de98 ksym1=0x0
+[581.414577 pid=1258 tid=1280] native-loader replaced prog=syscall__execve original_fd=23 native_fd=228 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_73e048cfb3085471.bpf
+[581.436248 pid=1258 tid=1280]   PROG_LOAD -> fd=228 errno=0 kernel_prog_id=247
+[581.438132 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4245 hash=6e2cb98307aa4fa0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[606.230305 pid=1258 tid=1280] native-loader jit-info original fd=23 id=248 type=17 name=syscall__execve tag=cd3b905d8ab09ea8 jited_len=21696 xlated_len=34192 nr_jited_ksyms=1 ksym0=0xffff800083649458 ksym1=0x0
+[606.233906 pid=1258 tid=1280] native-loader jit-info native fd=230 id=249 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30968 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008364f7f4 ksym1=0x0
+[606.244460 pid=1258 tid=1280] native-loader replaced prog=syscall__execve original_fd=23 native_fd=230 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_6e2cb98307aa4fa0.bpf
+[606.270619 pid=1258 tid=1280]   PROG_LOAD -> fd=230 errno=0 kernel_prog_id=249
+[606.274750 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=sys_dup_exit_ta insn_cnt=2353 hash=ae2f191869b2ced5 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[625.441276 pid=1258 tid=1280] native-loader jit-info original fd=23 id=250 type=2 name=sys_dup_exit_ta tag=5bf010f9201dfac2 jited_len=11184 xlated_len=18640 nr_jited_ksyms=2 ksym0=0xffff800083659ad0 ksym1=0xffff8000835bd958
+[625.442073 pid=1258 tid=1280] native-loader jit-info native fd=232 id=251 type=2 name=sys_dup_exit_ta tag=59f4a931744dcdc6 jited_len=9160 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008365cee0 ksym1=0x0
+[625.442533 pid=1258 tid=1280] native-loader replaced prog=sys_dup_exit_ta original_fd=23 native_fd=232 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_ae2f191869b2ced5.bpf
+[625.464285 pid=1258 tid=1280]   PROG_LOAD -> fd=232 errno=0 kernel_prog_id=251
+[625.466692 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=4263 hash=4c35b9f88b4e6b81 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[645.902136 pid=1258 tid=1280] native-loader jit-info original fd=23 id=252 type=17 name=tracepoint__sch tag=f1e0589340a1d219 jited_len=20168 xlated_len=33552 nr_jited_ksyms=1 ksym0=0xffff8000836607e0 ksym1=0x0
+[645.903207 pid=1258 tid=1280] native-loader jit-info native fd=234 id=253 type=17 name=tracepoint__sch tag=59f4a931744dcdc6 jited_len=17320 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008366638c ksym1=0x0
+[645.903721 pid=1258 tid=1280] native-loader replaced prog=tracepoint__sch original_fd=23 native_fd=234 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_4c35b9f88b4e6b81.bpf
+[645.929535 pid=1258 tid=1280]   PROG_LOAD -> fd=234 errno=0 kernel_prog_id=253
+[645.931345 pid=1258 tid=1280] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sched_process_f insn_cnt=1036 hash=3c1c3304dafae05e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[663.510540 pid=1258 tid=1280] native-loader jit-info original fd=23 id=254 type=17 name=sched_process_f tag=52c0950110840922 jited_len=4752 xlated_len=7584 nr_jited_ksyms=1 ksym0=0xffff80008366cbb8 ksym1=0x0
+[663.511360 pid=1258 tid=1280] native-loader jit-info native fd=231 id=255 type=17 name=sched_process_f tag=59f4a931744dcdc6 jited_len=4544 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008366e1b4 ksym1=0x0
+[663.511939 pid=1258 tid=1280] native-loader replaced prog=sched_process_f original_fd=23 native_fd=231 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_3c1c3304dafae05e.bpf
+[663.533716 pid=1258 tid=1280]   PROG_LOAD -> fd=231 errno=0 kernel_prog_id=255
+[663.536489 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_modt insn_cnt=13815 hash=23dc0f59981bec4a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[698.451405 pid=1258 tid=1280] native-loader jit-info original fd=23 id=256 type=2 name=lkm_seeker_modt tag=4c75597a94bbc6be jited_len=60168 xlated_len=103984 nr_jited_ksyms=1 ksym0=0xffff80008366fa20 ksym1=0x0
+[698.452435 pid=1258 tid=1280] native-loader jit-info native fd=237 id=257 type=2 name=lkm_seeker_modt tag=acce632fa2867084 jited_len=51312 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083681a94 ksym1=0x0
+[698.453112 pid=1258 tid=1280] native-loader replaced prog=lkm_seeker_modt original_fd=23 native_fd=237 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_23dc0f59981bec4a.bpf
+[698.481377 pid=1258 tid=1280]   PROG_LOAD -> fd=237 errno=0 kernel_prog_id=257
+[698.482749 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=heartbeat_captu insn_cnt=27 hash=49fe59e5a11a5c3b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[714.621710 pid=1258 tid=1280] native-loader jit-info original fd=23 id=258 type=2 name=heartbeat_captu tag=4e4ceb9beede1026 jited_len=224 xlated_len=248 nr_jited_ksyms=1 ksym0=0xffff8000835bdf08 ksym1=0x0
+[714.622452 pid=1258 tid=1280] native-loader jit-info native fd=236 id=259 type=2 name=heartbeat_captu tag=59f4a931744dcdc6 jited_len=280 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083694588 ksym1=0x0
+[714.622878 pid=1258 tid=1280] native-loader replaced prog=heartbeat_captu original_fd=23 native_fd=236 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_49fe59e5a11a5c3b.bpf
+[714.644815 pid=1258 tid=1280]   PROG_LOAD -> fd=236 errno=0 kernel_prog_id=259
+[714.646272 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_lkm_seek insn_cnt=1413 hash=0839b507c3d7371e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[732.629986 pid=1258 tid=1280] native-loader jit-info original fd=23 id=260 type=2 name=uprobe_lkm_seek tag=bce58f37a4137d08 jited_len=5968 xlated_len=10112 nr_jited_ksyms=1 ksym0=0xffff8000836947b8 ksym1=0x0
+[732.631019 pid=1258 tid=1280] native-loader jit-info native fd=238 id=261 type=2 name=uprobe_lkm_seek tag=59f4a931744dcdc6 jited_len=5688 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083696408 ksym1=0x0
+[732.631556 pid=1258 tid=1280] native-loader replaced prog=uprobe_lkm_seek original_fd=23 native_fd=238 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_0839b507c3d7371e.bpf
+[732.657235 pid=1258 tid=1280]   PROG_LOAD -> fd=238 errno=0 kernel_prog_id=261
+[732.659315 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_lkm_seek insn_cnt=1050 hash=54150b83882b05d1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.076068 pid=1258 tid=1280] native-loader jit-info original fd=23 id=262 type=2 name=uprobe_lkm_seek tag=4f4fb64e097321ba jited_len=4672 xlated_len=7704 nr_jited_ksyms=1 ksym0=0xffff8000836986e8 ksym1=0x0
+[750.079627 pid=1258 tid=1280] native-loader jit-info native fd=243 id=263 type=2 name=uprobe_lkm_seek tag=acce632fa2867084 jited_len=4192 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083699c90 ksym1=0x0
+[750.080771 pid=1258 tid=1280] native-loader replaced prog=uprobe_lkm_seek original_fd=23 native_fd=243 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_54150b83882b05d1.bpf
+[750.109243 pid=1258 tid=1280]   PROG_LOAD -> fd=243 errno=0 kernel_prog_id=263
+[750.114999 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_kset insn_cnt=14602 hash=356d772d6c80142d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[785.319935 pid=1258 tid=1280] native-loader jit-info original fd=23 id=264 type=2 name=lkm_seeker_kset tag=5ae93ff432fc3927 jited_len=62632 xlated_len=108512 nr_jited_ksyms=1 ksym0=0xffff80008369b690 ksym1=0x0
+[785.321278 pid=1258 tid=1280] native-loader jit-info native fd=245 id=265 type=2 name=lkm_seeker_kset tag=acce632fa2867084 jited_len=45624 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836ae1ac ksym1=0x0
+[785.322057 pid=1258 tid=1280] native-loader replaced prog=lkm_seeker_kset original_fd=23 native_fd=245 manifest=/opt/bpf-benchmark/native-bpf/arm64/tracee/manifest.json source=/tmp/bpfrejit_1258_356d772d6c80142d.bpf
+[785.348293 pid=1258 tid=1280]   PROG_LOAD -> fd=245 errno=0 kernel_prog_id=265
+[785.349880 pid=1258 tid=1280] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_mod_ insn_cnt=218 hash=1a172a5c24257940 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0

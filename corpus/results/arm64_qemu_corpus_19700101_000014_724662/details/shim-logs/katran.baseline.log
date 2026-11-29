@@ -1,0 +1,71 @@
+[30.158351 pid=732 tid=732] shim_init pid=732 exe=/artifacts/user/repo-artifacts/arm64/katran/bin/katran_server_grpc
+[30.525694 pid=732 tid=732] kinsnprober exit=0 target=/tmp/target.json
+[30.536935 pid=732 tid=737] socket: listening on /var/run/bpfrejit/shim-732.sock
+[30.655344 pid=732 tid=737] socket: cmd=list_progs len=22
+[30.757432 pid=732 tid=732] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.762291 pid=732 tid=732]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=4
+[30.763564 pid=732 tid=732] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.764918 pid=732 tid=732]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=5
+[30.765673 pid=732 tid=732] BPF_MAP_CREATE type=9 key_size=40 value_size=16 max_entries=1024 name=katran_lru0
+[30.767494 pid=732 tid=732]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=3
+[30.791628 pid=732 tid=732] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.794734 pid=732 tid=732]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=6
+[30.801854 pid=732 tid=732] BPF_PROG_LOAD type=2 (kprobe) name=det_arg_ctx insn_cnt=4 hash=3ae725ddb7d69e19 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=13 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.811179 pid=732 tid=732]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=7
+[30.817693 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=1024 name=stats
+[30.821725 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=4
+[30.822571 pid=732 tid=732] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=16 name=ctl_array
+[30.823196 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=5
+[30.823769 pid=732 tid=732] BPF_MAP_CREATE type=1 key_size=20 value_size=8 max_entries=512 name=vip_map
+[30.825045 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=6
+[30.825611 pid=732 tid=732] BPF_MAP_CREATE type=9 key_size=40 value_size=16 max_entries=1000 name=fallback_cache
+[30.826411 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=7
+[30.826961 pid=732 tid=732] BPF_MAP_CREATE type=12 key_size=4 value_size=4 max_entries=128 name=lru_mapping
+[30.828592 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=8
+[30.829120 pid=732 tid=732] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=33554944 name=ch_rings
+[30.874167 pid=732 tid=737] socket: cmd=list_progs len=22
+[30.964295 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=9
+[30.965614 pid=732 tid=732] BPF_MAP_CREATE type=2 key_size=4 value_size=20 max_entries=4096 name=reals
+[30.966715 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=10
+[30.967473 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=4096 name=reals_stats
+[30.978603 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=11
+[30.979296 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=4096 name=lru_miss_stats
+[30.991363 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=12
+[30.992006 pid=732 tid=732] BPF_MAP_CREATE type=2 key_size=4 value_size=20 max_entries=1 name=vip_miss_stats
+[30.992723 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=13
+[30.993309 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=104 max_entries=1 name=quic_stats_map
+[30.994004 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=14
+[30.994598 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=40 max_entries=1 name=stable_rt_stats
+[30.995261 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=15
+[30.995820 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=512 name=decap_vip_stats
+[30.997628 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=16
+[30.998213 pid=732 tid=732] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16777214 name=server_id_map
+[31.066142 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=17
+[31.067590 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=32 max_entries=1 name=tpr_stats_map
+[31.068533 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=18
+[31.069219 pid=732 tid=732] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=512 name=server_id_stats
+[31.071571 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=19
+[31.072230 pid=732 tid=732] BPF_MAP_CREATE type=1 key_size=4 value_size=1 max_entries=4096 name=vip_to_down_rea
+[31.073228 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=20
+[31.073858 pid=732 tid=732] BPF_MAP_CREATE type=13 key_size=20 value_size=4 max_entries=512 name=vip_to_down_rea
+[31.075361 pid=732 tid=732]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=21
+[31.076849 pid=732 tid=732] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[31.079237 pid=732 tid=732]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=8
+[31.081711 pid=732 tid=732] BPF_PROG_LOAD type=6 (xdp) name=balancer_ingres insn_cnt=2542 hash=0325eddd38cf33c9 license=GPL expected_attach=37 attach_btf_id=0 prog_btf_fd=13 attach_btf_obj_fd=0 attach_prog_fd=0
+[31.087691 pid=732 tid=737] socket: cmd=list_progs len=22
+[31.299807 pid=732 tid=737] socket: cmd=list_progs len=22
+[31.515183 pid=732 tid=737] socket: cmd=list_progs len=22
+[31.727550 pid=732 tid=737] socket: cmd=list_progs len=22
+[31.729859 pid=732 tid=732]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=9
+[31.940789 pid=732 tid=737] socket: cmd=list_progs len=22
+[32.154193 pid=732 tid=737] socket: cmd=list_progs len=22
+[32.367751 pid=732 tid=737] socket: cmd=list_progs len=22
+[32.580600 pid=732 tid=737] socket: cmd=list_progs len=22
+[32.793650 pid=732 tid=737] socket: cmd=list_progs len=22
+[33.006512 pid=732 tid=737] socket: cmd=list_progs len=22
+[33.219819 pid=732 tid=737] socket: cmd=list_progs len=22
+[33.433084 pid=732 tid=737] socket: cmd=list_progs len=22
+[33.645429 pid=732 tid=737] socket: cmd=list_progs len=22
+[33.857812 pid=732 tid=737] socket: cmd=list_progs len=22
+[69.265625 pid=732 tid=737] socket: cmd=measure_start len=25
+[99.825248 pid=732 tid=737] socket: cmd=measure_finish len=26

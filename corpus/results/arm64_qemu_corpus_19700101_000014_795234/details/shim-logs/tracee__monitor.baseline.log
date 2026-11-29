@@ -1,0 +1,1660 @@
+[21.862782 pid=542 tid=542] shim_init pid=542 exe=/artifacts/tracee/bin/tracee
+[22.407793 pid=542 tid=542] kinsnprober exit=0 target=/tmp/target.json
+[22.436422 pid=542 tid=547] socket: listening on /var/run/bpfrejit/shim-542.sock
+[25.449543 pid=542 tid=547] socket: cmd=has_programs len=24
+[25.963368 pid=542 tid=547] socket: cmd=has_programs len=24
+[26.474617 pid=542 tid=547] socket: cmd=has_programs len=24
+[26.987515 pid=542 tid=547] socket: cmd=has_programs len=24
+[27.498611 pid=542 tid=547] socket: cmd=has_programs len=24
+[28.013817 pid=542 tid=547] socket: cmd=has_programs len=24
+[28.523505 pid=542 tid=547] socket: cmd=has_programs len=24
+[28.985648 pid=542 tid=550] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[28.990579 pid=542 tid=550]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=4
+[28.991825 pid=542 tid=550] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=
+[29.020243 pid=542 tid=550]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=3
+[29.022968 pid=542 tid=550] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=2 hash=c922f2517112e7eb license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.029561 pid=542 tid=550]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=5
+[29.036255 pid=542 tid=547] socket: cmd=has_programs len=24
+[29.041993 pid=542 tid=547] socket: cmd=list_progs len=22
+[29.050812 pid=542 tid=550] BPF_PROG_LOAD type=29 (lsm) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=26 attach_btf_id=1 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.052265 pid=542 tid=550]   PROG_LOAD -> fd=-1 errno=22 kernel_prog_id=0
+[29.064535 pid=542 tid=550] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.067089 pid=542 tid=550]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=6
+[29.068970 pid=542 tid=550] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.070761 pid=542 tid=550]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=7
+[29.071375 pid=542 tid=550] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[29.072095 pid=542 tid=550]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=4
+[29.078013 pid=542 tid=550] BPF_PROG_LOAD type=2 (kprobe) name=det_arg_ctx insn_cnt=4 hash=3ae725ddb7d69e19 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=112 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.083717 pid=542 tid=550]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=8
+[29.088100 pid=542 tid=550] BPF_MAP_CREATE type=2 key_size=4 value_size=1 max_entries=1 name=check_result_ma
+[29.089202 pid=542 tid=550]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=5
+[29.091180 pid=542 tid=550] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[29.091988 pid=542 tid=550]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=6
+[29.093033 pid=542 tid=550] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=5779f8b386f4a078 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.111476 pid=542 tid=550]   PROG_LOAD -> fd=116 errno=0 kernel_prog_id=9
+[29.112281 pid=542 tid=550] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=.rodata
+[29.113066 pid=542 tid=550]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=7
+[29.117851 pid=542 tid=550] BPF_PROG_LOAD type=2 (kprobe) name=security_bpf_kp insn_cnt=14 hash=452262bde7432058 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=112 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.136725 pid=542 tid=550]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=10
+[29.137368 pid=542 tid=550] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[29.137916 pid=542 tid=550]   MAP_CREATE -> fd=116 errno=0 kernel_map_id=8
+[29.138460 pid=542 tid=550] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.139816 pid=542 tid=550]   PROG_LOAD -> fd=117 errno=0 kernel_prog_id=11
+[29.188653 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360759792 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bpf kprobe_addr=0 -> fd=116 errno=0
+[29.189818 pid=542 tid=550] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.191870 pid=542 tid=550]   PROG_LOAD -> fd=117 errno=0 kernel_prog_id=12
+[29.192955 pid=542 tid=550] BPF_LINK_CREATE prog_fd=117 target_fd=4294967295 attach_type=41 flags=0
+[29.193532 pid=542 tid=550]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[29.194278 pid=542 tid=550] BPF_LINK_CREATE prog_fd=115 target_fd=116 attach_type=41 flags=0
+[29.197134 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=116 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=10 probe_offset=0 probe_addr=18446603338377051040 symbol=security_bpf
+[29.197548 pid=542 tid=550]   LINK_CREATE -> fd=117 errno=0 kernel_link_id=3
+[29.198325 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=116
+[29.201734 pid=542 tid=553] PERF_EVENT_IOC_DISABLE event_fd=116
+[29.273626 pid=542 tid=547] socket: cmd=list_progs len=22
+[29.497535 pid=542 tid=547] socket: cmd=list_progs len=22
+[29.531773 pid=542 tid=553] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.533862 pid=542 tid=553]   PROG_LOAD -> fd=114 errno=0 kernel_prog_id=13
+[29.721252 pid=542 tid=547] socket: cmd=list_progs len=22
+[29.809730 pid=542 tid=553] BPF_MAP_CREATE type=2 key_size=4 value_size=1 max_entries=1 name=check_result_ma
+[29.810920 pid=542 tid=553]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=9
+[29.811865 pid=542 tid=553] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=.rodata
+[29.812663 pid=542 tid=553]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=10
+[29.822624 pid=542 tid=553] BPF_PROG_LOAD type=29 (lsm) name=lsm_bpf_check insn_cnt=14 hash=bfbc513b5b520e69 license=GPL expected_attach=27 attach_btf_id=69861 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[29.842235 pid=542 tid=553]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=14
+[29.857228 pid=542 tid=553] BPF_LINK_CREATE prog_fd=115 target_fd=0 attach_type=27 flags=0
+[29.869050 pid=542 tid=553]   LINK_CREATE -> fd=116 errno=0 kernel_link_id=4
+[29.945178 pid=542 tid=547] socket: cmd=list_progs len=22
+[30.169158 pid=542 tid=547] socket: cmd=list_progs len=22
+[30.394936 pid=542 tid=547] socket: cmd=list_progs len=22
+[30.620820 pid=542 tid=547] socket: cmd=list_progs len=22
+[30.845047 pid=542 tid=556] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=2 hash=bf7505f91f32cdb8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.845698 pid=542 tid=547] socket: cmd=list_progs len=22
+[30.847968 pid=542 tid=556]   PROG_LOAD -> fd=113 errno=0 kernel_prog_id=15
+[31.077283 pid=542 tid=547] socket: cmd=list_progs len=22
+[31.234848 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.236891 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=11
+[31.238547 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.239492 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=12
+[31.240247 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.241271 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=13
+[31.241793 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.242318 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=14
+[31.242760 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.243265 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=15
+[31.243798 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.244281 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=16
+[31.244777 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.245321 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=17
+[31.245754 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.246241 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=18
+[31.246733 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.247228 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=19
+[31.247712 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.248190 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=20
+[31.248672 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.249154 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=21
+[31.249629 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.250245 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=22
+[31.250855 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.251408 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=23
+[31.251832 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.252333 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=24
+[31.252839 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.253371 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=25
+[31.253712 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.255252 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=26
+[31.256971 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.257753 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=27
+[31.258419 pid=542 tid=557] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.259074 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=28
+[31.259616 pid=542 tid=557] BPF_MAP_CREATE type=22 key_size=0 value_size=4 max_entries=1 name=
+[31.260390 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=29
+[31.260891 pid=542 tid=557] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.261425 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=30
+[31.262078 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.262665 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=31
+[31.263161 pid=542 tid=557] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=1 name=
+[31.263717 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=32
+[31.264295 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.264857 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=33
+[31.265318 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.265873 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=34
+[31.266325 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.266897 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=35
+[31.267595 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.268681 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=36
+[31.269164 pid=542 tid=554] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=
+[31.289725 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=37
+[31.290759 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.291749 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=38
+[31.293890 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.294873 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=39
+[31.295702 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.296376 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=40
+[31.297036 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.297828 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=41
+[31.298455 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.299074 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=42
+[31.299544 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.300098 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=43
+[31.300806 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.301379 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=44
+[31.301945 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.303275 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=45
+[31.303900 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.306405 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=46
+[31.307078 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.307714 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=47
+[31.308214 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.308799 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=48
+[31.309300 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.310153 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=49
+[31.310977 pid=542 tid=554] BPF_MAP_CREATE type=7 key_size=4 value_size=8 max_entries=1 name=
+[31.312800 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=50
+[31.313961 pid=542 tid=547] socket: cmd=list_progs len=22
+[31.314649 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.315252 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=51
+[31.315806 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.316614 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=52
+[31.317356 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.318071 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=53
+[31.320226 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.321015 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=54
+[31.321576 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.322295 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=55
+[31.323044 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.324056 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=56
+[31.324567 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.325274 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=57
+[31.326063 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.326854 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=58
+[31.327435 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.328394 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=59
+[31.328862 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.329691 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=60
+[31.330883 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.331585 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=61
+[31.332361 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.333008 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=62
+[31.335085 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.336454 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=63
+[31.340436 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.341220 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=64
+[31.341810 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.342516 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=65
+[31.343011 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.343603 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=66
+[31.344000 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.344966 pid=542 tid=554]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=67
+[31.345594 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.346371 pid=542 tid=554]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=68
+[31.347195 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.348083 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=69
+[31.348729 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.349377 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=70
+[31.349731 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.350827 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=71
+[31.351430 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.352002 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=72
+[31.352449 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.353098 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=73
+[31.353581 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.354127 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=74
+[31.354477 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.355344 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=75
+[31.355888 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.356449 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=76
+[31.356905 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.357687 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=77
+[31.358141 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.358752 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=78
+[31.359158 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.360329 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=79
+[31.360986 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.361597 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=80
+[31.362085 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.362635 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=81
+[31.373389 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.374028 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=82
+[31.374380 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.375265 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=83
+[31.375965 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.376563 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=84
+[31.377196 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.377755 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=85
+[31.378374 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.378926 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=86
+[31.379244 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.380203 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=87
+[31.380831 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.381412 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=88
+[31.381979 pid=542 tid=557] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[31.382842 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=89
+[31.383377 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.384087 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=90
+[31.384413 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.385250 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=91
+[31.385859 pid=542 tid=557] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[31.386526 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=92
+[31.387044 pid=542 tid=557] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[31.387607 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=93
+[31.388108 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.388650 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=94
+[31.388970 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.389794 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=95
+[31.390488 pid=542 tid=557] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=1 name=
+[31.391157 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=96
+[31.391663 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.392207 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=97
+[31.392747 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.393282 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=98
+[31.393600 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.394426 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=99
+[31.395050 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.395595 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=100
+[31.396097 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.396638 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=101
+[31.397145 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.397711 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=102
+[31.398033 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.398852 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=103
+[31.399453 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.400305 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=104
+[31.400845 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.401420 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=105
+[31.401954 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.402520 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=106
+[31.402845 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.403679 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=107
+[31.404265 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.404955 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=108
+[31.405454 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.406000 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=109
+[31.406493 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.407032 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=110
+[31.407376 pid=542 tid=557] BPF_MAP_CREATE type=13 key_size=4 value_size=4 max_entries=1 name=
+[31.408215 pid=542 tid=557]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=111
+[31.408806 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.409342 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=112
+[31.409836 pid=542 tid=557] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[31.410435 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=113
+[31.411218 pid=542 tid=557] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[31.411788 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=114
+[31.412358 pid=542 tid=557] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[31.413140 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=115
+[31.413670 pid=542 tid=557] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[31.414211 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=116
+[31.414721 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.415264 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=117
+[31.415754 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.416282 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=118
+[31.416793 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.417326 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=119
+[31.417821 pid=542 tid=557] BPF_MAP_CREATE type=9 key_size=4 value_size=4 max_entries=1 name=
+[31.418343 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=120
+[31.418839 pid=542 tid=557] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1 name=
+[31.419409 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=121
+[31.420284 pid=542 tid=557] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=1 name=
+[31.420899 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=122
+[31.421450 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.422024 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=123
+[31.422538 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.423087 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=124
+[31.423584 pid=542 tid=557] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1 name=
+[31.424106 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=125
+[31.424605 pid=542 tid=557] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.425138 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=126
+[31.425654 pid=542 tid=557] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.426162 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=127
+[31.426703 pid=542 tid=557] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[31.427252 pid=542 tid=557]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=128
+[31.428684 pid=542 tid=554] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[31.430694 pid=542 tid=554]   PROG_LOAD -> fd=112 errno=0 kernel_prog_id=16
+[31.538011 pid=542 tid=547] socket: cmd=list_progs len=22
+[31.760931 pid=542 tid=547] socket: cmd=list_progs len=22
+[31.984197 pid=542 tid=547] socket: cmd=list_progs len=22
+[32.207702 pid=542 tid=547] socket: cmd=list_progs len=22
+[32.431154 pid=542 tid=547] socket: cmd=list_progs len=22
+[32.653425 pid=542 tid=547] socket: cmd=list_progs len=22
+[32.878753 pid=542 tid=547] socket: cmd=list_progs len=22
+[33.106220 pid=542 tid=547] socket: cmd=list_progs len=22
+[33.329924 pid=542 tid=547] socket: cmd=list_progs len=22
+[33.553468 pid=542 tid=547] socket: cmd=list_progs len=22
+[37.286597 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1024 name=sys_32_to_64_ma
+[37.288365 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=129
+[37.289565 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_init_
+[37.290825 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=130
+[37.291896 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=200 max_entries=10240 name=task_info_map
+[37.295151 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=131
+[37.295975 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=272 max_entries=1 name=config_map
+[37.296627 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=132
+[37.297443 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_submi
+[37.298078 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=133
+[37.298678 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_enter_tails
+[37.299464 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=134
+[37.300230 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=8 value_size=64 max_entries=1024 name=fd_arg_path_map
+[37.301536 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=135
+[37.303835 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_init_t
+[37.304611 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=136
+[37.305280 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_submit
+[37.306095 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=137
+[37.306627 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=sys_exit_tails
+[37.307370 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=138
+[37.307997 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=generic_sys_ent
+[37.308638 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=139
+[37.309194 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=794 name=generic_sys_exi
+[37.309776 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=140
+[37.310437 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=368 max_entries=30720 name=proc_info_map
+[37.320267 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=141
+[37.320930 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=process_tree_ma
+[37.322199 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=142
+[37.322796 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=process_tree_ma
+[37.324205 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=143
+[37.324781 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=process_tree_ma
+[37.325922 pid=542 tid=554]   MAP_CREATE -> fd=115 errno=0 kernel_map_id=144
+[37.326747 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=1 name=module_context_
+[37.327372 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=145
+[37.327995 pid=542 tid=554] BPF_MAP_CREATE type=22 key_size=0 value_size=8 max_entries=330 name=walk_mod_tree_q
+[37.328664 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=146
+[37.329248 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=15 name=prog_array
+[37.329831 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=147
+[37.330598 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=1 max_entries=10240 name=containers_map
+[37.331856 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=148
+[37.332555 pid=542 tid=554] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=15 name=prog_array_tp
+[37.333192 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=149
+[37.333807 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=8 value_size=16 max_entries=330 name=new_module_map
+[37.334536 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=150
+[37.336186 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=8 value_size=8 max_entries=50 name=recent_deleted_
+[37.336890 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=151
+[37.337864 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=48 value_size=198 max_entries=4096 name=cgrpctxmap_in
+[37.339631 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=152
+[37.340701 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=48 value_size=198 max_entries=4096 name=cgrpctxmap_eg
+[37.342383 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=153
+[37.343045 pid=542 tid=554] BPF_MAP_CREATE type=33 key_size=0 value_size=0 max_entries=1 name=features_test_a
+[37.363774 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=154
+[37.365031 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=10240 name=kconfig_map
+[37.366305 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=155
+[37.366952 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=8 value_size=48 max_entries=10240 name=args_map
+[37.368577 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=156
+[37.369202 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=64 value_size=8 max_entries=1024 name=ksymbols_map
+[37.369972 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=157
+[37.370773 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=64 max_entries=3 name=file_write_path
+[37.371364 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=158
+[37.371958 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=64 max_entries=3 name=file_read_path_
+[37.372536 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=159
+[37.373124 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2 name=file_type_filte
+[37.373703 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=160
+[37.374283 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=netconfig_map
+[37.374856 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=161
+[37.375440 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=500 name=expected_sys_ca
+[37.376019 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=162
+[37.376596 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=32768 max_entries=2 name=bufs
+[37.377532 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=163
+[37.378147 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=256 max_entries=1 name=data_filter_buf
+[37.378745 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=164
+[37.379333 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=260 max_entries=1 name=data_filter_lpm
+[37.379935 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=165
+[37.380690 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=24 value_size=1 max_entries=4096 name=syscall_source_
+[37.381764 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=166
+[37.382378 pid=542 tid=554] BPF_MAP_CREATE type=7 key_size=4 value_size=160 max_entries=1024 name=stack_addresses
+[37.383193 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=167
+[37.383803 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=32 max_entries=1024 name=bpf_attach_map
+[37.384548 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=168
+[37.385152 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=32 max_entries=1024 name=bpf_attach_tmp_
+[37.385880 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=169
+[37.386482 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=8 max_entries=1024 name=bpf_prog_load_m
+[37.387191 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=170
+[37.387786 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=32536 max_entries=1 name=event_data_map
+[37.388594 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=171
+[37.389184 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=32072 max_entries=1 name=signal_data_map
+[37.390398 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=172
+[37.391003 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=88 value_size=16 max_entries=4096 name=logs_count
+[37.392187 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=173
+[37.392801 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=368 max_entries=2 name=scratch_map
+[37.393439 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=174
+[37.394087 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=16 value_size=4 max_entries=10240 name=file_modificati
+[37.395636 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=175
+[37.396264 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=24 value_size=4096 max_entries=5 name=io_file_path_ca
+[37.396908 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=176
+[37.397503 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=24 value_size=1 max_entries=64 name=elf_files_map
+[37.398142 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=177
+[37.398736 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=256 max_entries=1 name=policies_config
+[37.399355 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=178
+[37.399943 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=256 max_entries=1 name=policies_config
+[37.400777 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=179
+[37.401298 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=policies_config
+[37.402399 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=180
+[37.403094 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=uid_filter
+[37.403756 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=181
+[37.404362 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=uid_filter_vers
+[37.405002 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=182
+[37.405498 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=uid_filter_vers
+[37.406461 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=183
+[37.407131 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_filter
+[37.407787 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=184
+[37.408467 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_filter_vers
+[37.409099 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=185
+[37.409585 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=pid_filter_vers
+[37.410644 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=186
+[37.411316 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=mnt_ns_filter
+[37.411930 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=187
+[37.412508 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=mnt_ns_filter_v
+[37.413131 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=188
+[37.413619 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=mnt_ns_filter_v
+[37.414561 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=189
+[37.415221 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_ns_filter
+[37.416003 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=190
+[37.416593 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_ns_filter_v
+[37.417218 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=191
+[37.417699 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=pid_ns_filter_v
+[37.418641 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=192
+[37.419300 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=uts_ns_filter
+[37.420249 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=193
+[37.420846 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=uts_ns_filter_v
+[37.421494 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=194
+[37.421992 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=uts_ns_filter_v
+[37.422928 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=195
+[37.423594 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=256 value_size=16 max_entries=1024 name=data_filter_exa
+[37.424855 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=196
+[37.425495 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=256 value_size=16 max_entries=1024 name=data_filter_exa
+[37.426365 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=197
+[37.426866 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_exa
+[37.427801 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=198
+[37.428460 pid=542 tid=554] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_suf
+[37.429131 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=199
+[37.429730 pid=542 tid=554] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_suf
+[37.430435 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=200
+[37.430935 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_suf
+[37.431859 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=201
+[37.432511 pid=542 tid=554] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_pre
+[37.433130 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=202
+[37.433727 pid=542 tid=554] BPF_MAP_CREATE type=11 key_size=260 value_size=16 max_entries=1024 name=data_filter_pre
+[37.434321 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=203
+[37.434805 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=64 name=data_filter_pre
+[37.435754 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=204
+[37.436430 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=comm_filter
+[37.437081 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=205
+[37.437679 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=comm_filter_ver
+[37.438308 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=206
+[37.438800 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=comm_filter_ver
+[37.439718 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=207
+[37.440567 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=cgroup_id_filte
+[37.441258 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=208
+[37.441858 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=cgroup_id_filte
+[37.442489 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=209
+[37.442973 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=cgroup_id_filte
+[37.443902 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=210
+[37.444567 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=260 value_size=16 max_entries=256 name=binary_filter
+[37.445311 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=211
+[37.445909 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=260 value_size=16 max_entries=256 name=binary_filter_v
+[37.446627 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=212
+[37.447126 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=binary_filter_v
+[37.448054 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=213
+[37.448745 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=64 max_entries=794 name=events_map
+[37.449458 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=214
+[37.452029 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=64 max_entries=794 name=events_map_vers
+[37.452852 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=215
+[37.453512 pid=542 tid=554] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=64 name=events_map_vers
+[37.454505 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=216
+[37.455214 pid=542 tid=554] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=logs
+[37.455849 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=217
+[37.456394 pid=542 tid=554] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=events
+[37.457150 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=218
+[37.457695 pid=542 tid=554] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=file_writes
+[37.458267 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=219
+[37.458799 pid=542 tid=554] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=1024 name=signals
+[37.459402 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=220
+[37.459925 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=41 value_size=9 max_entries=65535 name=netflowmap
+[37.468224 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=221
+[37.468962 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=8 value_size=128 max_entries=65535 name=inodemap
+[37.480507 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=222
+[37.481490 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=8 value_size=8 max_entries=65535 name=sockmap
+[37.487999 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=223
+[37.488967 pid=542 tid=554] BPF_MAP_CREATE type=9 key_size=4 value_size=48 max_entries=2048 name=entrymap
+[37.490291 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=224
+[37.491013 pid=542 tid=554] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=10240 name=net_cap_events
+[37.491830 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=225
+[37.492507 pid=542 tid=554] BPF_MAP_CREATE type=6 key_size=4 value_size=32536 max_entries=1 name=net_heap_event
+[37.493546 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=226
+[37.494238 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=8 value_size=1 max_entries=660 name=modules_map
+[37.495096 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=227
+[37.495774 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=794 name=suspicious_sysc
+[37.496639 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=228
+[37.497309 pid=542 tid=554] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=794 name=stack_pivot_sys
+[37.498144 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=229
+[37.498823 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=72 max_entries=1 name=.rodata
+[37.499663 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=230
+[37.501264 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=246 max_entries=1 name=.rodata.str1.1
+[37.501999 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=231
+[37.503221 pid=542 tid=554] BPF_MAP_CREATE type=2 key_size=4 value_size=19 max_entries=1 name=.bss
+[37.504008 pid=542 tid=554]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=232
+[37.506285 pid=542 tid=554] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.508293 pid=542 tid=554]   PROG_LOAD -> fd=23 errno=0 kernel_prog_id=17
+[37.522543 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__raw insn_cnt=29 hash=0d694aea33f2416a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.534900 pid=542 tid=554]   PROG_LOAD -> fd=23 errno=0 kernel_prog_id=18
+[37.536813 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_enter_init insn_cnt=528 hash=d3a20020ffb3610b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.573323 pid=542 tid=554]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=19
+[37.575829 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_enter_submi insn_cnt=3717 hash=e2671a51ce93dd21 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.719637 pid=542 tid=554]   PROG_LOAD -> fd=62 errno=0 kernel_prog_id=20
+[37.721781 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__raw insn_cnt=36 hash=d40eced0d029c6be license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.732271 pid=542 tid=554]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=21
+[37.733933 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_exit_init insn_cnt=479 hash=e366751a445b0527 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.759598 pid=542 tid=554]   PROG_LOAD -> fd=68 errno=0 kernel_prog_id=22
+[37.761435 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sys_exit_submit insn_cnt=2548 hash=6c510b24c99e7efe license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.858591 pid=542 tid=554]   PROG_LOAD -> fd=71 errno=0 kernel_prog_id=23
+[37.861057 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=trace_sys_enter insn_cnt=1698 hash=cbbfa780e0b81a9b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[37.929567 pid=542 tid=554]   PROG_LOAD -> fd=74 errno=0 kernel_prog_id=24
+[37.931648 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=trace_sys_exit insn_cnt=1705 hash=8373d883dc90424d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.001304 pid=542 tid=554]   PROG_LOAD -> fd=77 errno=0 kernel_prog_id=25
+[38.003405 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ptrace insn_cnt=506 hash=d6aa0fd08b71432f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.029365 pid=542 tid=554]   PROG_LOAD -> fd=80 errno=0 kernel_prog_id=26
+[38.031430 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_ptrac insn_cnt=2482 hash=5e9d1e06829ca371 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.140412 pid=542 tid=554]   PROG_LOAD -> fd=83 errno=0 kernel_prog_id=27
+[38.142457 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_process_v insn_cnt=506 hash=9a32b5b507fa4fc3 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.165491 pid=542 tid=554]   PROG_LOAD -> fd=86 errno=0 kernel_prog_id=28
+[38.167312 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_proce insn_cnt=2482 hash=caa4040c6a198698 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.281754 pid=542 tid=554]   PROG_LOAD -> fd=89 errno=0 kernel_prog_id=29
+[38.283885 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_arch_prct insn_cnt=506 hash=1dc55b068da0988f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.310903 pid=542 tid=554]   PROG_LOAD -> fd=92 errno=0 kernel_prog_id=30
+[38.312831 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_arch_ insn_cnt=2482 hash=fd0b4efbe4192d29 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.432314 pid=542 tid=554]   PROG_LOAD -> fd=95 errno=0 kernel_prog_id=31
+[38.434470 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup insn_cnt=506 hash=b03a4ff7c54f9167 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.461505 pid=542 tid=554]   PROG_LOAD -> fd=115 errno=0 kernel_prog_id=32
+[38.463511 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup insn_cnt=2482 hash=81563b0424a1060b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.582774 pid=542 tid=554]   PROG_LOAD -> fd=116 errno=0 kernel_prog_id=33
+[38.584216 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup2 insn_cnt=506 hash=1dc55b068da0988f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.611019 pid=542 tid=554]   PROG_LOAD -> fd=117 errno=0 kernel_prog_id=34
+[38.613733 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup2 insn_cnt=2482 hash=fd0b4efbe4192d29 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.736250 pid=542 tid=554]   PROG_LOAD -> fd=118 errno=0 kernel_prog_id=35
+[38.737694 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_dup3 insn_cnt=506 hash=5bb27a4729be247b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.764477 pid=542 tid=554]   PROG_LOAD -> fd=119 errno=0 kernel_prog_id=36
+[38.768463 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_dup3 insn_cnt=2482 hash=5f3a81765657d7b0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.891131 pid=542 tid=554]   PROG_LOAD -> fd=120 errno=0 kernel_prog_id=37
+[38.893341 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4165 hash=b1fff3840cc9095a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.011864 pid=542 tid=554]   PROG_LOAD -> fd=121 errno=0 kernel_prog_id=38
+[39.013851 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4191 hash=558e60c17bd4eb39 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.137617 pid=542 tid=554]   PROG_LOAD -> fd=122 errno=0 kernel_prog_id=39
+[39.141171 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4219 hash=73e048cfb3085471 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.283062 pid=542 tid=554]   PROG_LOAD -> fd=123 errno=0 kernel_prog_id=40
+[39.286787 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__execve insn_cnt=4245 hash=6e2cb98307aa4fa0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.512884 pid=542 tid=554]   PROG_LOAD -> fd=124 errno=0 kernel_prog_id=41
+[39.518734 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=sys_dup_exit_ta insn_cnt=2353 hash=ae2f191869b2ced5 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.727545 pid=542 tid=554]   PROG_LOAD -> fd=125 errno=0 kernel_prog_id=42
+[39.731963 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=4263 hash=4c35b9f88b4e6b81 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.168449 pid=542 tid=554]   PROG_LOAD -> fd=126 errno=0 kernel_prog_id=43
+[40.188941 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sched_process_f insn_cnt=1036 hash=3c1c3304dafae05e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.358545 pid=542 tid=554]   PROG_LOAD -> fd=127 errno=0 kernel_prog_id=44
+[40.363000 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_modt insn_cnt=13815 hash=23dc0f59981bec4a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[45.424623 pid=542 tid=554]   PROG_LOAD -> fd=128 errno=0 kernel_prog_id=45
+[45.426406 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=heartbeat_captu insn_cnt=27 hash=49fe59e5a11a5c3b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[45.488388 pid=542 tid=554]   PROG_LOAD -> fd=129 errno=0 kernel_prog_id=46
+[45.512442 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_lkm_seek insn_cnt=1413 hash=0839b507c3d7371e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[45.638044 pid=542 tid=554]   PROG_LOAD -> fd=130 errno=0 kernel_prog_id=47
+[45.644400 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_lkm_seek insn_cnt=1050 hash=54150b83882b05d1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[45.891539 pid=542 tid=554]   PROG_LOAD -> fd=131 errno=0 kernel_prog_id=48
+[45.895765 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_kset insn_cnt=14602 hash=356d772d6c80142d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[49.210190 pid=542 tid=547] socket: cmd=measure_start len=25
+[57.221087 pid=542 tid=554]   PROG_LOAD -> fd=132 errno=0 kernel_prog_id=49
+[57.245600 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_mod_ insn_cnt=218 hash=1a172a5c24257940 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[57.390835 pid=542 tid=554]   PROG_LOAD -> fd=133 errno=0 kernel_prog_id=50
+[57.402162 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_proc insn_cnt=13343 hash=cf055182bf0ccdbb license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[59.786134 pid=542 tid=547] socket: cmd=measure_finish len=26
+[61.368794 pid=542 tid=554]   PROG_LOAD -> fd=134 errno=0 kernel_prog_id=51
+[61.371240 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=lkm_seeker_new_ insn_cnt=888 hash=f9c16a9687e68b4e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[61.522134 pid=542 tid=554]   PROG_LOAD -> fd=135 errno=0 kernel_prog_id=52
+[61.524570 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=4296 hash=88496d9d075d2ad6 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[61.712666 pid=542 tid=554]   PROG_LOAD -> fd=136 errno=0 kernel_prog_id=53
+[61.715366 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sched_process_e insn_cnt=5041 hash=bf6d0f8ecad2d39e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[61.892022 pid=542 tid=554]   PROG_LOAD -> fd=137 errno=0 kernel_prog_id=54
+[61.894542 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sched_process_e insn_cnt=4672 hash=486a07ae8787bcc8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.061521 pid=542 tid=554]   PROG_LOAD -> fd=138 errno=0 kernel_prog_id=55
+[62.063732 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=1828 hash=132e5cb90d34579b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.153090 pid=542 tid=554]   PROG_LOAD -> fd=139 errno=0 kernel_prog_id=56
+[62.154954 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=sched_process_e insn_cnt=268 hash=3b12c88c28e893a0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.190869 pid=542 tid=554]   PROG_LOAD -> fd=140 errno=0 kernel_prog_id=57
+[62.192411 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=46 hash=2b1480acce13882a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.205548 pid=542 tid=554]   PROG_LOAD -> fd=141 errno=0 kernel_prog_id=58
+[62.206938 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__accept insn_cnt=1713 hash=1352bb9d067de982 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.269483 pid=542 tid=554]   PROG_LOAD -> fd=142 errno=0 kernel_prog_id=59
+[62.271411 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__sch insn_cnt=1855 hash=5c64fb64daa7267e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.331258 pid=542 tid=554]   PROG_LOAD -> fd=143 errno=0 kernel_prog_id=60
+[62.333056 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_filldir64 insn_cnt=1708 hash=92adfe69bbb8e041 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.388431 pid=542 tid=554]   PROG_LOAD -> fd=144 errno=0 kernel_prog_id=61
+[62.391064 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_call_user insn_cnt=4821 hash=a09b8de1454f40e4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.533437 pid=542 tid=554]   PROG_LOAD -> fd=145 errno=0 kernel_prog_id=62
+[62.535707 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_exit insn_cnt=1681 hash=35fe86159c715e5e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[62.603698 pid=542 tid=554]   PROG_LOAD -> fd=146 errno=0 kernel_prog_id=63
+[62.607140 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_syscall_ insn_cnt=12994 hash=1516067cc310f3fa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[64.661217 pid=542 tid=554]   PROG_LOAD -> fd=147 errno=0 kernel_prog_id=64
+[64.663631 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_seq_ops_ insn_cnt=1435 hash=4576afe77ee5793f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[64.761932 pid=542 tid=554]   PROG_LOAD -> fd=148 errno=0 kernel_prog_id=65
+[64.763813 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe_mem_dump insn_cnt=1403 hash=568ad524ba3d6d13 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[64.817227 pid=542 tid=554]   PROG_LOAD -> fd=149 errno=0 kernel_prog_id=66
+[64.819222 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2316 hash=00e144eb4c13dce8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[64.897513 pid=542 tid=554]   PROG_LOAD -> fd=150 errno=0 kernel_prog_id=67
+[64.899903 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_tracepoin insn_cnt=1983 hash=b4486f436e37bea5 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[64.972731 pid=542 tid=554]   PROG_LOAD -> fd=151 errno=0 kernel_prog_id=68
+[64.974889 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__cgr insn_cnt=1815 hash=ba0afca2b3814b89 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.042233 pid=542 tid=554]   PROG_LOAD -> fd=152 errno=0 kernel_prog_id=69
+[65.044356 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__cgr insn_cnt=1820 hash=99c2b9b346aae711 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.117421 pid=542 tid=554]   PROG_LOAD -> fd=153 errno=0 kernel_prog_id=70
+[65.119664 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__cgr insn_cnt=1820 hash=b04e5dd126baa601 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.188508 pid=542 tid=554]   PROG_LOAD -> fd=154 errno=0 kernel_prog_id=71
+[65.191102 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=6699 hash=d2eb53edf420991a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.383729 pid=542 tid=554]   PROG_LOAD -> fd=155 errno=0 kernel_prog_id=72
+[65.386103 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=4527 hash=401ff963b83c1004 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.636129 pid=542 tid=554]   PROG_LOAD -> fd=156 errno=0 kernel_prog_id=73
+[65.638406 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3680 hash=90abf07b7cd6f563 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.768340 pid=542 tid=554]   PROG_LOAD -> fd=157 errno=0 kernel_prog_id=74
+[65.770779 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2048 hash=33acfc478e449482 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.853842 pid=542 tid=554]   PROG_LOAD -> fd=158 errno=0 kernel_prog_id=75
+[65.855943 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_commit_cr insn_cnt=2233 hash=bdd629629d2deff1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[65.929172 pid=542 tid=554]   PROG_LOAD -> fd=159 errno=0 kernel_prog_id=76
+[65.931851 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_switch_ta insn_cnt=2080 hash=7f1ce8402ddaeafd license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.009936 pid=542 tid=554]   PROG_LOAD -> fd=160 errno=0 kernel_prog_id=77
+[66.012063 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_cap_capab insn_cnt=1706 hash=2872fc6bcea6d5ba license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.071904 pid=542 tid=554]   PROG_LOAD -> fd=161 errno=0 kernel_prog_id=78
+[66.074036 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1765 hash=bdfa71576ecf978a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.133142 pid=542 tid=554]   PROG_LOAD -> fd=162 errno=0 kernel_prog_id=79
+[66.135200 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1906 hash=de8b21589c20e585 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.212175 pid=542 tid=554]   PROG_LOAD -> fd=163 errno=0 kernel_prog_id=80
+[66.214071 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_proc_crea insn_cnt=1726 hash=cd252fadfbd78b03 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.276109 pid=542 tid=554]   PROG_LOAD -> fd=164 errno=0 kernel_prog_id=81
+[66.278138 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace___debugfs insn_cnt=1958 hash=ddc55b4a9dd38058 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.370749 pid=542 tid=554]   PROG_LOAD -> fd=165 errno=0 kernel_prog_id=82
+[66.372847 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_debugfs_c insn_cnt=1897 hash=a45c88e068d26cda license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.447709 pid=542 tid=554]   PROG_LOAD -> fd=166 errno=0 kernel_prog_id=83
+[66.449810 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2065 hash=6ff25e44539f94fa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.513468 pid=542 tid=554]   PROG_LOAD -> fd=167 errno=0 kernel_prog_id=84
+[66.515461 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1936 hash=f6b7507eb0495747 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.578568 pid=542 tid=554]   PROG_LOAD -> fd=168 errno=0 kernel_prog_id=85
+[66.580676 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2118 hash=41b58db356865bb4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.644692 pid=542 tid=554]   PROG_LOAD -> fd=169 errno=0 kernel_prog_id=86
+[66.646751 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1966 hash=ed6825a96c2f7904 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.716878 pid=542 tid=554]   PROG_LOAD -> fd=170 errno=0 kernel_prog_id=87
+[66.718874 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2099 hash=160cffa3718457c6 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.784084 pid=542 tid=554]   PROG_LOAD -> fd=171 errno=0 kernel_prog_id=88
+[66.785963 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=send_bin insn_cnt=180 hash=65e8e9b2f1ca0a5d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.838862 pid=542 tid=554]   PROG_LOAD -> fd=172 errno=0 kernel_prog_id=89
+[66.840710 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=send_bin_tp insn_cnt=180 hash=9ca16efc4b5da086 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.893042 pid=542 tid=554]   PROG_LOAD -> fd=173 errno=0 kernel_prog_id=90
+[66.894463 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_vfs_write insn_cnt=29 hash=0a7871b97ca24ce7 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.908825 pid=542 tid=554]   PROG_LOAD -> fd=174 errno=0 kernel_prog_id=91
+[66.910694 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=vfs_write_magic insn_cnt=54 hash=371d427985efe8fa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[66.925815 pid=542 tid=554]   PROG_LOAD -> fd=175 errno=0 kernel_prog_id=92
+[66.927755 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_w insn_cnt=3937 hash=8663bef3b2cde757 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.051534 pid=542 tid=554]   PROG_LOAD -> fd=176 errno=0 kernel_prog_id=93
+[67.053873 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=vfs_write_magic insn_cnt=4514 hash=55bb767a2f5ed3d8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.243010 pid=542 tid=554]   PROG_LOAD -> fd=177 errno=0 kernel_prog_id=94
+[67.245792 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_w insn_cnt=6283 hash=734d4258dc3bfb2e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.657085 pid=542 tid=554]   PROG_LOAD -> fd=178 errno=0 kernel_prog_id=95
+[67.658938 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_vfs_write insn_cnt=29 hash=0e071a7b5e3844c2 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.673715 pid=542 tid=554]   PROG_LOAD -> fd=179 errno=0 kernel_prog_id=96
+[67.674783 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=vfs_writev_magi insn_cnt=54 hash=371d427985efe8fa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.690436 pid=542 tid=554]   PROG_LOAD -> fd=180 errno=0 kernel_prog_id=97
+[67.692660 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_w insn_cnt=3936 hash=5d95b20549e6aa9f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[67.822188 pid=542 tid=554]   PROG_LOAD -> fd=181 errno=0 kernel_prog_id=98
+[67.824820 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=vfs_writev_magi insn_cnt=4533 hash=dd0f81b7af96ed48 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.015163 pid=542 tid=554]   PROG_LOAD -> fd=182 errno=0 kernel_prog_id=99
+[68.017899 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_w insn_cnt=6306 hash=c9911da2f84cd0d5 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.428411 pid=542 tid=554]   PROG_LOAD -> fd=183 errno=0 kernel_prog_id=100
+[68.430525 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_kernel_wr insn_cnt=29 hash=6d508a831ab894cc license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.445428 pid=542 tid=554]   PROG_LOAD -> fd=184 errno=0 kernel_prog_id=101
+[68.446564 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=kernel_write_ma insn_cnt=54 hash=371d427985efe8fa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.462413 pid=542 tid=554]   PROG_LOAD -> fd=185 errno=0 kernel_prog_id=102
+[68.464477 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_kerne insn_cnt=3937 hash=1fa3a208be8f75fb license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.590945 pid=542 tid=554]   PROG_LOAD -> fd=186 errno=0 kernel_prog_id=103
+[68.592331 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=kernel_write_ma insn_cnt=4514 hash=55bb767a2f5ed3d8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[68.774426 pid=542 tid=554]   PROG_LOAD -> fd=187 errno=0 kernel_prog_id=104
+[68.777048 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_kerne insn_cnt=6283 hash=4a411b0c0b32a141 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.174723 pid=542 tid=554]   PROG_LOAD -> fd=188 errno=0 kernel_prog_id=105
+[69.176729 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_vfs_read insn_cnt=29 hash=8af630be508fc4dd license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.194542 pid=542 tid=554]   PROG_LOAD -> fd=189 errno=0 kernel_prog_id=106
+[69.196468 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_r insn_cnt=3937 hash=0ce7bed2b9db3b61 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.330691 pid=542 tid=554]   PROG_LOAD -> fd=190 errno=0 kernel_prog_id=107
+[69.332964 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_r insn_cnt=3720 hash=ea98693b9d56e2a0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.560842 pid=542 tid=554]   PROG_LOAD -> fd=191 errno=0 kernel_prog_id=108
+[69.562553 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_vfs_readv insn_cnt=29 hash=aa1e93d651567390 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.577496 pid=542 tid=554]   PROG_LOAD -> fd=192 errno=0 kernel_prog_id=109
+[69.579239 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_r insn_cnt=3936 hash=14973b342e828041 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.703945 pid=542 tid=554]   PROG_LOAD -> fd=193 errno=0 kernel_prog_id=110
+[69.706268 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_vfs_r insn_cnt=3735 hash=b5db2c1c57b9eec8 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.943228 pid=542 tid=554]   PROG_LOAD -> fd=194 errno=0 kernel_prog_id=111
+[69.945640 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_mmap_aler insn_cnt=4016 hash=4dae1ecbf3f41ccf license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[70.102130 pid=542 tid=554]   PROG_LOAD -> fd=195 errno=0 kernel_prog_id=112
+[70.104205 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_mmap insn_cnt=29 hash=221b886dc509979c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[70.122186 pid=542 tid=554]   PROG_LOAD -> fd=196 errno=0 kernel_prog_id=113
+[70.124051 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_do_mm insn_cnt=3932 hash=9e38b8d11630c714 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[70.259887 pid=542 tid=554]   PROG_LOAD -> fd=197 errno=0 kernel_prog_id=114
+[70.262697 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=7451 hash=526147b44ef94ec6 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[70.646053 pid=542 tid=554]   PROG_LOAD -> fd=198 errno=0 kernel_prog_id=115
+[70.649247 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=7303 hash=e4f6a7f083959552 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[70.998939 pid=542 tid=554]   PROG_LOAD -> fd=199 errno=0 kernel_prog_id=116
+[71.001056 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=syscall__init_m insn_cnt=101 hash=b7e0f300592ce322 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.021348 pid=542 tid=554]   PROG_LOAD -> fd=200 errno=0 kernel_prog_id=117
+[71.023073 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3392 hash=87883b95c59dce21 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.121871 pid=542 tid=554]   PROG_LOAD -> fd=201 errno=0 kernel_prog_id=118
+[71.123960 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_register_ insn_cnt=29 hash=cd9714ba4fdb12e2 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.139512 pid=542 tid=554]   PROG_LOAD -> fd=202 errno=0 kernel_prog_id=119
+[71.141186 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_regis insn_cnt=1829 hash=0c6770c365963525 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.198656 pid=542 tid=554]   PROG_LOAD -> fd=203 errno=0 kernel_prog_id=120
+[71.200558 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1753 hash=975b5d34ac042516 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.258250 pid=542 tid=554]   PROG_LOAD -> fd=204 errno=0 kernel_prog_id=121
+[71.260291 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1940 hash=ac1a299685babf09 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.325474 pid=542 tid=554]   PROG_LOAD -> fd=205 errno=0 kernel_prog_id=122
+[71.327264 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_bpf_check insn_cnt=1285 hash=c19a040136456fe1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.376485 pid=542 tid=554]   PROG_LOAD -> fd=206 errno=0 kernel_prog_id=123
+[71.378158 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_check_map insn_cnt=1338 hash=8c56d18a7247d7df license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.428109 pid=542 tid=554]   PROG_LOAD -> fd=207 errno=0 kernel_prog_id=124
+[71.430411 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_check_hel insn_cnt=1343 hash=d6f11525e68f810a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.481421 pid=542 tid=554]   PROG_LOAD -> fd=208 errno=0 kernel_prog_id=125
+[71.483234 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3760 hash=d8eda999a650174b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.597561 pid=542 tid=554]   PROG_LOAD -> fd=209 errno=0 kernel_prog_id=126
+[71.600236 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3721 hash=01bb2a528d9b3120 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.721738 pid=542 tid=554]   PROG_LOAD -> fd=210 errno=0 kernel_prog_id=127
+[71.723576 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1890 hash=960c1ff3d8db2e98 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.797785 pid=542 tid=554]   PROG_LOAD -> fd=211 errno=0 kernel_prog_id=128
+[71.799820 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_device_ad insn_cnt=1793 hash=a21703554bfc80e2 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.857881 pid=542 tid=554]   PROG_LOAD -> fd=212 errno=0 kernel_prog_id=129
+[71.859623 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace___registe insn_cnt=29 hash=af4a1929a465f96f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.874922 pid=542 tid=554]   PROG_LOAD -> fd=213 errno=0 kernel_prog_id=130
+[71.876703 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret__regi insn_cnt=1823 hash=c96f07e7400ca612 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.942543 pid=542 tid=554]   PROG_LOAD -> fd=214 errno=0 kernel_prog_id=131
+[71.944173 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_splice insn_cnt=29 hash=5e016c0539dd62b0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[71.959692 pid=542 tid=554]   PROG_LOAD -> fd=215 errno=0 kernel_prog_id=132
+[71.961469 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_do_sp insn_cnt=4019 hash=a88858da80e309ae license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.080952 pid=542 tid=554]   PROG_LOAD -> fd=216 errno=0 kernel_prog_id=133
+[72.083296 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__mod insn_cnt=4025 hash=a6c1466b4a0624a3 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.205541 pid=542 tid=554]   PROG_LOAD -> fd=217 errno=0 kernel_prog_id=134
+[72.207472 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__mod insn_cnt=1880 hash=a5de35d890ea4f06 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.267970 pid=542 tid=554]   PROG_LOAD -> fd=218 errno=0 kernel_prog_id=135
+[72.269976 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_init_m insn_cnt=29 hash=4952615806aa9025 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.288600 pid=542 tid=554]   PROG_LOAD -> fd=219 errno=0 kernel_prog_id=136
+[72.290675 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_do_in insn_cnt=3016 hash=2f5d8e244d2e5349 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.385578 pid=542 tid=554]   PROG_LOAD -> fd=220 errno=0 kernel_prog_id=137
+[72.387819 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_load_elf_ insn_cnt=3744 hash=04b838b792f24ff7 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.515760 pid=542 tid=554]   PROG_LOAD -> fd=221 errno=0 kernel_prog_id=138
+[72.517632 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1825 hash=8e37b91566407bdb license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.582921 pid=542 tid=554]   PROG_LOAD -> fd=222 errno=0 kernel_prog_id=139
+[72.584828 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__tas insn_cnt=1755 hash=9331fd61a43ccc3a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.648288 pid=542 tid=554]   PROG_LOAD -> fd=223 errno=0 kernel_prog_id=140
+[72.650162 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=2023 hash=9fd4777d35b2ff6d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.735757 pid=542 tid=554]   PROG_LOAD -> fd=224 errno=0 kernel_prog_id=141
+[72.737684 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_kallsyms_ insn_cnt=29 hash=66980d24b33bb41f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.753934 pid=542 tid=554]   PROG_LOAD -> fd=225 errno=0 kernel_prog_id=142
+[72.755717 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_kalls insn_cnt=1751 hash=0ec4d2e9a8cf0fda license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.819453 pid=542 tid=554]   PROG_LOAD -> fd=226 errno=0 kernel_prog_id=143
+[72.821438 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_sigact insn_cnt=2044 hash=b6ce23962578f6e0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[72.887636 pid=542 tid=554]   PROG_LOAD -> fd=227 errno=0 kernel_prog_id=144
+[72.890351 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_vfs_utime insn_cnt=3739 hash=eee7398c82489f74 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.013983 pid=542 tid=554]   PROG_LOAD -> fd=228 errno=0 kernel_prog_id=145
+[73.015484 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_utimes_co insn_cnt=3739 hash=eee7398c82489f74 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.138007 pid=542 tid=554]   PROG_LOAD -> fd=229 errno=0 kernel_prog_id=146
+[73.140406 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_do_trunca insn_cnt=1965 hash=c5d62cee1db5ed52 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.214202 pid=542 tid=554]   PROG_LOAD -> fd=230 errno=0 kernel_prog_id=147
+[73.216213 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_fd_instal insn_cnt=3313 hash=8cb06266b72bd56b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.322599 pid=542 tid=554]   PROG_LOAD -> fd=231 errno=0 kernel_prog_id=148
+[73.324847 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_filp_clos insn_cnt=3301 hash=23eabb64b9d01743 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.437076 pid=542 tid=554]   PROG_LOAD -> fd=232 errno=0 kernel_prog_id=149
+[73.438959 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_file_upda insn_cnt=111 hash=c0fbf3fbde4dfe9c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.456924 pid=542 tid=554]   PROG_LOAD -> fd=233 errno=0 kernel_prog_id=150
+[73.458769 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_file_ insn_cnt=3852 hash=ce03abb72987a99e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.586003 pid=542 tid=554]   PROG_LOAD -> fd=234 errno=0 kernel_prog_id=151
+[73.587873 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_file_modi insn_cnt=113 hash=1526900fbc3d931a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.605592 pid=542 tid=554]   PROG_LOAD -> fd=235 errno=0 kernel_prog_id=152
+[73.607404 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_file_ insn_cnt=3825 hash=d33edee44912564f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.727499 pid=542 tid=554]   PROG_LOAD -> fd=236 errno=0 kernel_prog_id=153
+[73.729413 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_inotify_f insn_cnt=29 hash=d57ebc8cd0eaf841 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.746111 pid=542 tid=554]   PROG_LOAD -> fd=237 errno=0 kernel_prog_id=154
+[73.748364 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_inoti insn_cnt=3669 hash=de9b579d03b36f47 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.867714 pid=542 tid=554]   PROG_LOAD -> fd=238 errno=0 kernel_prog_id=155
+[73.870390 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=process_execute insn_cnt=2441 hash=258f35203474c470 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[73.954895 pid=542 tid=554]   PROG_LOAD -> fd=239 errno=0 kernel_prog_id=156
+[73.957249 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_exec_binp insn_cnt=3518 hash=29982eda96563bf7 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.075727 pid=542 tid=554]   PROG_LOAD -> fd=240 errno=0 kernel_prog_id=157
+[74.078033 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3549 hash=2f0e1494dad79308 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.195595 pid=542 tid=554]   PROG_LOAD -> fd=241 errno=0 kernel_prog_id=158
+[74.198068 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_execute_f insn_cnt=4888 hash=07d0881d6343a428 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.336446 pid=542 tid=554]   PROG_LOAD -> fd=242 errno=0 kernel_prog_id=159
+[74.338796 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=3741 hash=9ce375491dfa6e8e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.468463 pid=542 tid=554]   PROG_LOAD -> fd=243 errno=0 kernel_prog_id=160
+[74.471025 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_set_fs_pw insn_cnt=3697 hash=8042f2df89d58196 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.592391 pid=542 tid=554]   PROG_LOAD -> fd=244 errno=0 kernel_prog_id=161
+[74.594678 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1812 hash=45cbbb156dbb42aa license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.654195 pid=542 tid=554]   PROG_LOAD -> fd=245 errno=0 kernel_prog_id=162
+[74.656246 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1799 hash=9df49e8bbcf15305 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.715731 pid=542 tid=554]   PROG_LOAD -> fd=246 errno=0 kernel_prog_id=163
+[74.717754 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_chmod_com insn_cnt=3567 hash=3e42797dd8f4b6da license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[74.834763 pid=542 tid=554]   PROG_LOAD -> fd=247 errno=0 kernel_prog_id=164
+[74.837628 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=9459 hash=e605bf916207ee16 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.281283 pid=542 tid=554]   PROG_LOAD -> fd=248 errno=0 kernel_prog_id=165
+[75.283885 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=syscall_checker insn_cnt=4718 hash=a7a000b3c20d1576 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.436920 pid=542 tid=554]   PROG_LOAD -> fd=249 errno=0 kernel_prog_id=166
+[75.439113 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1965 hash=18ae95977ceedb6f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.524277 pid=542 tid=554]   PROG_LOAD -> fd=250 errno=0 kernel_prog_id=167
+[75.526207 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_sock_allo insn_cnt=76 hash=a753dbcbd47656de license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.562878 pid=542 tid=554]   PROG_LOAD -> fd=251 errno=0 kernel_prog_id=168
+[75.564657 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_ret_sock_ insn_cnt=1681 hash=e37597eb9ee3f840 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.630781 pid=542 tid=554]   PROG_LOAD -> fd=252 errno=0 kernel_prog_id=169
+[75.632471 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=69 hash=a7d4657084c3bf1b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.662922 pid=542 tid=554]   PROG_LOAD -> fd=253 errno=0 kernel_prog_id=170
+[75.664798 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1726 hash=5b8458f3a7ff6db1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.732948 pid=542 tid=554]   PROG_LOAD -> fd=254 errno=0 kernel_prog_id=171
+[75.734360 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=trace_security_ insn_cnt=1726 hash=5b8458f3a7ff6db1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.818139 pid=542 tid=554]   PROG_LOAD -> fd=255 errno=0 kernel_prog_id=172
+[75.820290 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=cgroup_bpf_run_ insn_cnt=1100 hash=d3d0a638c26a1a41 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.879267 pid=542 tid=554]   PROG_LOAD -> fd=256 errno=0 kernel_prog_id=173
+[75.880835 pid=542 tid=554] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[75.882899 pid=542 tid=554]   PROG_LOAD -> fd=257 errno=0 kernel_prog_id=174
+[75.884827 pid=542 tid=554] BPF_PROG_LOAD type=8 (cgroup_skb) name=cgroup_skb_ingr insn_cnt=3602 hash=87a512b7c385e09c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.013315 pid=542 tid=554]   PROG_LOAD -> fd=257 errno=0 kernel_prog_id=175
+[76.015955 pid=542 tid=554] BPF_PROG_LOAD type=8 (cgroup_skb) name=cgroup_skb_egre insn_cnt=3602 hash=05ed9650a280a014 license=GPL expected_attach=1 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.147052 pid=542 tid=554]   PROG_LOAD -> fd=258 errno=0 kernel_prog_id=176
+[76.149061 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=cgroup_mkdir_si insn_cnt=200 hash=bea86575d489e51a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.188141 pid=542 tid=554]   PROG_LOAD -> fd=259 errno=0 kernel_prog_id=177
+[76.190370 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=cgroup_rmdir_si insn_cnt=195 hash=6c462c8f348471fd license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.229780 pid=542 tid=554]   PROG_LOAD -> fd=260 errno=0 kernel_prog_id=178
+[76.231134 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=empty_kprobe insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.233638 pid=542 tid=554]   PROG_LOAD -> fd=261 errno=0 kernel_prog_id=179
+[76.236590 pid=542 tid=554] BPF_PROG_LOAD type=17 (raw_tracepoint) name=tracepoint__exe insn_cnt=11827 hash=49cb8b84c3a40ec1 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.639708 pid=542 tid=554]   PROG_LOAD -> fd=262 errno=0 kernel_prog_id=180
+[76.649358 pid=542 tid=554] BPF_PROG_LOAD type=29 (lsm) name=lsm_file_open_t insn_cnt=1659 hash=f2ff6af52d54da53 license=GPL expected_attach=27 attach_btf_id=69897 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.714075 pid=542 tid=554]   PROG_LOAD -> fd=263 errno=0 kernel_prog_id=181
+[76.716107 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe__feature insn_cnt=752 hash=888957ed6abb5acf license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.764097 pid=542 tid=554]   PROG_LOAD -> fd=264 errno=0 kernel_prog_id=182
+[76.766245 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe__feature insn_cnt=454 hash=1c8c775c0791b983 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.801677 pid=542 tid=554]   PROG_LOAD -> fd=265 errno=0 kernel_prog_id=183
+[76.803438 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe__feature insn_cnt=454 hash=a33b8ed6b7da4130 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.836070 pid=542 tid=554]   PROG_LOAD -> fd=266 errno=0 kernel_prog_id=184
+[76.837738 pid=542 tid=554] BPF_PROG_LOAD type=2 (kprobe) name=uprobe__feature insn_cnt=454 hash=c153492fde5e100d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=114 attach_btf_obj_fd=0 attach_prog_fd=0
+[76.869245 pid=542 tid=554]   PROG_LOAD -> fd=267 errno=0 kernel_prog_id=185
+[76.970985 pid=542 tid=549] BPF_MAP_CREATE type=1 key_size=4 value_size=64 max_entries=794 name=events_map_1
+[76.972010 pid=542 tid=549]   MAP_CREATE -> fd=113 errno=0 kernel_map_id=233
+[77.048211 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=mnt_ns_filter_1
+[77.049278 pid=542 tid=550]   MAP_CREATE -> fd=269 errno=0 kernel_map_id=234
+[77.052363 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=uts_ns_filter_1
+[77.053080 pid=542 tid=550]   MAP_CREATE -> fd=271 errno=0 kernel_map_id=235
+[77.055389 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=16 value_size=16 max_entries=256 name=comm_filter_1
+[77.056066 pid=542 tid=550]   MAP_CREATE -> fd=273 errno=0 kernel_map_id=236
+[77.058174 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=cgroup_id_filte
+[77.058837 pid=542 tid=550]   MAP_CREATE -> fd=275 errno=0 kernel_map_id=237
+[77.073888 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=process_tree_ma
+[77.075385 pid=542 tid=550]   MAP_CREATE -> fd=277 errno=0 kernel_map_id=238
+[77.077742 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=uid_filter_1
+[77.078410 pid=542 tid=550]   MAP_CREATE -> fd=279 errno=0 kernel_map_id=239
+[77.080736 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_filter_1
+[77.081407 pid=542 tid=550]   MAP_CREATE -> fd=281 errno=0 kernel_map_id=240
+[77.083476 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=256 name=pid_ns_filter_1
+[77.084112 pid=542 tid=550]   MAP_CREATE -> fd=283 errno=0 kernel_map_id=241
+[77.086183 pid=542 tid=550] BPF_MAP_CREATE type=1 key_size=260 value_size=16 max_entries=256 name=binary_filter_1
+[77.086894 pid=542 tid=550]   MAP_CREATE -> fd=285 errno=0 kernel_map_id=242
+[77.106105 pid=542 tid=549] BPF_MAP_CREATE type=1 key_size=4 value_size=256 max_entries=1 name=policies_config
+[77.106869 pid=542 tid=549]   MAP_CREATE -> fd=287 errno=0 kernel_map_id=243
+[77.120337 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=289 errno=0
+[77.125344 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=289
+[77.126906 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=290 errno=0
+[77.130642 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=290
+[77.131568 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=291 errno=0
+[77.135345 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=291
+[77.136195 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=292 errno=0
+[77.139313 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=292
+[77.281952 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=294 errno=0
+[77.285719 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=294
+[77.286769 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=295 errno=0
+[77.290422 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=295
+[77.291540 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=296 errno=0
+[77.295049 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=296
+[77.295908 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=297 errno=0
+[77.299503 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=297
+[77.302396 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=299 errno=0
+[77.306145 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=299
+[77.307028 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=300 errno=0
+[77.310775 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=300
+[77.311624 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=301 errno=0
+[77.315551 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=301
+[77.316943 pid=542 tid=550] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=302 errno=0
+[77.320379 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=302
+[77.323683 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=304 errno=0
+[77.326997 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=304
+[77.328143 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=305 errno=0
+[77.332022 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=305
+[77.332915 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=306 errno=0
+[77.336042 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=306
+[77.336921 pid=542 tid=554] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=307 errno=0
+[77.341044 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=307
+[77.359903 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472292359360 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup kprobe_addr=0 -> fd=308 errno=0
+[77.360809 pid=542 tid=550] BPF_LINK_CREATE prog_fd=115 target_fd=308 attach_type=41 flags=0
+[77.361732 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=308 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=32 probe_offset=0 probe_addr=18446603338373921456 symbol=__arm64_sys_dup
+[77.362196 pid=542 tid=550]   LINK_CREATE -> fd=309 errno=0 kernel_link_id=5
+[77.362493 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=308
+[77.388910 pid=542 tid=554] perf_event_open type=8 config=0 config1=281472360690448 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=tracepoint_probe_register_prio_may_exist kprobe_addr=0 -> fd=310 errno=0
+[77.389482 pid=542 tid=554] BPF_LINK_CREATE prog_fd=151 target_fd=310 attach_type=41 flags=0
+[77.390507 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=310 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=68 probe_offset=0 probe_addr=18446603338371078944 symbol=tracepoint_probe_register_prio_may_exist
+[77.391085 pid=542 tid=554]   LINK_CREATE -> fd=311 errno=0 kernel_link_id=6
+[77.391426 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=310
+[77.410868 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472292359360 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_mmap kprobe_addr=0 -> fd=312 errno=0
+[77.411322 pid=542 tid=550] BPF_LINK_CREATE prog_fd=196 target_fd=312 attach_type=41 flags=0
+[77.412109 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=312 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=113 probe_offset=0 probe_addr=18446603338372853728 symbol=do_mmap
+[77.412427 pid=542 tid=550]   LINK_CREATE -> fd=313 errno=0 kernel_link_id=7
+[77.412731 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=312
+[77.416474 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472292359360 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_mmap kprobe_addr=0 -> fd=314 errno=0
+[77.417002 pid=542 tid=550] BPF_LINK_CREATE prog_fd=197 target_fd=314 attach_type=41 flags=0
+[77.417881 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=314 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=114 probe_offset=0 probe_addr=18446603338372853728 symbol=do_mmap
+[77.418287 pid=542 tid=550]   LINK_CREATE -> fd=315 errno=0 kernel_link_id=8
+[77.418594 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=314
+[77.420643 pid=542 tid=554] BPF_RAW_TRACEPOINT_OPEN name=cgroup_attach_task prog_fd=152
+[77.424579 pid=542 tid=554]   RAW_TRACEPOINT_OPEN -> fd=316 errno=0
+[77.442123 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822600992 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=chmod_common kprobe_addr=0 -> fd=317 errno=0
+[77.442619 pid=542 tid=554] BPF_LINK_CREATE prog_fd=247 target_fd=317 attach_type=41 flags=0
+[77.443353 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=317 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=164 probe_offset=0 probe_addr=18446603338373698760 symbol=chmod_common
+[77.443697 pid=542 tid=554]   LINK_CREATE -> fd=318 errno=0 kernel_link_id=10
+[77.444081 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=317
+[77.454830 pid=542 tid=554] BPF_RAW_TRACEPOINT_OPEN name=sched_process_free prog_fd=141
+[77.458438 pid=542 tid=554]   RAW_TRACEPOINT_OPEN -> fd=319 errno=0
+[77.459133 pid=542 tid=554] BPF_RAW_TRACEPOINT_OPEN name=cgroup_mkdir prog_fd=153
+[77.459875 pid=542 tid=554]   RAW_TRACEPOINT_OPEN -> fd=320 errno=0
+[77.478938 pid=542 tid=554] perf_event_open type=8 config=0 config1=281472360344768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_kernel_post_read_file kprobe_addr=0 -> fd=321 errno=0
+[77.479453 pid=542 tid=554] BPF_LINK_CREATE prog_fd=210 target_fd=321 attach_type=41 flags=0
+[77.480488 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=321 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=127 probe_offset=0 probe_addr=18446603338376964256 symbol=security_kernel_post_read_file
+[77.481024 pid=542 tid=554]   LINK_CREATE -> fd=322 errno=0 kernel_link_id=13
+[77.481388 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=321
+[77.496702 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627104 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_utimes kprobe_addr=0 -> fd=323 errno=0
+[77.497261 pid=542 tid=550] BPF_LINK_CREATE prog_fd=228 target_fd=323 attach_type=41 flags=0
+[77.498011 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=323 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=145 probe_offset=0 probe_addr=18446603338374094600 symbol=vfs_utimes
+[77.498519 pid=542 tid=550]   LINK_CREATE -> fd=324 errno=0 kernel_link_id=14
+[77.498955 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=323
+[77.532585 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627104 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=proc_create kprobe_addr=0 -> fd=325 errno=0
+[77.533423 pid=542 tid=550] BPF_LINK_CREATE prog_fd=164 target_fd=325 attach_type=41 flags=0
+[77.534187 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=325 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=81 probe_offset=0 probe_addr=18446603338374611000 symbol=proc_create
+[77.534644 pid=542 tid=550]   LINK_CREATE -> fd=326 errno=0 kernel_link_id=15
+[77.535361 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=325
+[77.563393 pid=542 tid=554] perf_event_open type=8 config=1 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_execveat kprobe_addr=0 -> fd=327 errno=0
+[77.564028 pid=542 tid=554] BPF_LINK_CREATE prog_fd=242 target_fd=327 attach_type=41 flags=0
+[77.564833 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=327 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=159 probe_offset=0 probe_addr=18446603338373767944 symbol=__arm64_sys_execveat
+[77.565278 pid=542 tid=554]   LINK_CREATE -> fd=328 errno=0 kernel_link_id=16
+[77.565648 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=327
+[77.580700 pid=542 tid=554] perf_event_open type=8 config=1 config1=281472360344768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_compat_sys_execveat kprobe_addr=0 -> fd=329 errno=0
+[77.581325 pid=542 tid=554] BPF_LINK_CREATE prog_fd=242 target_fd=329 attach_type=41 flags=0
+[77.582198 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=329 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=159 probe_offset=0 probe_addr=18446603338373767680 symbol=__arm64_compat_sys_execveat
+[77.582566 pid=542 tid=554]   LINK_CREATE -> fd=330 errno=0 kernel_link_id=17
+[77.582897 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=329
+[77.610023 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_connect kprobe_addr=0 -> fd=331 errno=0
+[77.610816 pid=542 tid=554] BPF_LINK_CREATE prog_fd=168 target_fd=331 attach_type=41 flags=0
+[77.611685 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=331 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=85 probe_offset=0 probe_addr=18446603338377039960 symbol=security_socket_connect
+[77.612043 pid=542 tid=554]   LINK_CREATE -> fd=332 errno=0 kernel_link_id=18
+[77.612360 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=331
+[77.630666 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bpf_map kprobe_addr=0 -> fd=333 errno=0
+[77.631359 pid=542 tid=550] BPF_LINK_CREATE prog_fd=204 target_fd=333 attach_type=41 flags=0
+[77.632313 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=333 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=121 probe_offset=0 probe_addr=18446603338377051472 symbol=security_bpf_map
+[77.632770 pid=542 tid=550]   LINK_CREATE -> fd=334 errno=0 kernel_link_id=19
+[77.633398 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=333
+[77.654011 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360459280 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_compat_sys_execve kprobe_addr=0 -> fd=335 errno=0
+[77.654522 pid=542 tid=550] BPF_LINK_CREATE prog_fd=242 target_fd=335 attach_type=41 flags=0
+[77.655401 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=335 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=159 probe_offset=0 probe_addr=18446603338373767816 symbol=__arm64_compat_sys_execve
+[77.655845 pid=542 tid=550]   LINK_CREATE -> fd=336 errno=0 kernel_link_id=20
+[77.656215 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=335
+[77.675045 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292360816 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_task_setrlimit kprobe_addr=0 -> fd=337 errno=0
+[77.675796 pid=542 tid=549] BPF_LINK_CREATE prog_fd=245 target_fd=337 attach_type=41 flags=0
+[77.676660 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=337 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=162 probe_offset=0 probe_addr=18446603338377026952 symbol=security_task_setrlimit
+[77.677024 pid=542 tid=549]   LINK_CREATE -> fd=338 errno=0 kernel_link_id=21
+[77.677316 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=337
+[77.695736 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=call_usermodehelper kprobe_addr=0 -> fd=339 errno=0
+[77.696255 pid=542 tid=554] BPF_LINK_CREATE prog_fd=145 target_fd=339 attach_type=41 flags=0
+[77.697131 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=339 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=62 probe_offset=0 probe_addr=18446603338369658104 symbol=call_usermodehelper
+[77.697611 pid=542 tid=554]   LINK_CREATE -> fd=340 errno=0 kernel_link_id=22
+[77.698010 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=339
+[77.720898 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292360816 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__register_chrdev kprobe_addr=0 -> fd=341 errno=0
+[77.721563 pid=542 tid=549] BPF_LINK_CREATE prog_fd=213 target_fd=341 attach_type=41 flags=0
+[77.722329 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=341 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=130 probe_offset=0 probe_addr=18446603338373746600 symbol=__register_chrdev
+[77.722657 pid=542 tid=549]   LINK_CREATE -> fd=342 errno=0 kernel_link_id=23
+[77.722943 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=341
+[77.743350 pid=542 tid=549] perf_event_open type=8 config=1 config1=281472292360816 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_read kprobe_addr=0 -> fd=343 errno=0
+[77.744021 pid=542 tid=549] BPF_LINK_CREATE prog_fd=190 target_fd=343 attach_type=41 flags=0
+[77.744750 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=343 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=107 probe_offset=0 probe_addr=18446603338373717568 symbol=vfs_read
+[77.745066 pid=542 tid=549]   LINK_CREATE -> fd=344 errno=0 kernel_link_id=24
+[77.745364 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=343
+[77.763381 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292360816 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_recvmsg kprobe_addr=0 -> fd=345 errno=0
+[77.763918 pid=542 tid=549] BPF_LINK_CREATE prog_fd=254 target_fd=345 attach_type=41 flags=0
+[77.764886 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=345 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=171 probe_offset=0 probe_addr=18446603338377041432 symbol=security_socket_recvmsg
+[77.765262 pid=542 tid=549]   LINK_CREATE -> fd=346 errno=0 kernel_link_id=25
+[77.765551 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=345
+[77.766320 pid=542 tid=549] BPF_RAW_TRACEPOINT_OPEN name=sched_process_exit prog_fd=140
+[77.767448 pid=542 tid=549]   RAW_TRACEPOINT_OPEN -> fd=347 errno=0
+[79.953060 pid=542 tid=542] perf_event_open type=9 config=0 config1=132466304 config2=26696448 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26696448 -> fd=349 errno=0
+[79.954034 pid=542 tid=542] BPF_LINK_CREATE prog_fd=147 target_fd=349 attach_type=41 flags=0
+[79.955073 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=349 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=64 probe_offset=26696448 probe_addr=0 symbol=/proc/self/exe
+[79.955428 pid=542 tid=542]   LINK_CREATE -> fd=350 errno=0 kernel_link_id=27
+[79.955725 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=349
+[80.010517 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=debugfs_create_dir kprobe_addr=0 -> fd=348 errno=0
+[80.011357 pid=542 tid=550] BPF_LINK_CREATE prog_fd=166 target_fd=348 attach_type=41 flags=0
+[80.012164 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=348 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=83 probe_offset=0 probe_addr=18446603338376773928 symbol=debugfs_create_dir
+[80.012598 pid=542 tid=550]   LINK_CREATE -> fd=351 errno=0 kernel_link_id=28
+[80.013020 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=348
+[80.043489 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_write kprobe_addr=0 -> fd=352 errno=0
+[80.044130 pid=542 tid=550] BPF_LINK_CREATE prog_fd=174 target_fd=352 attach_type=41 flags=0
+[80.045089 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=352 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=91 probe_offset=0 probe_addr=18446603338373719688 symbol=vfs_write
+[80.045637 pid=542 tid=550]   LINK_CREATE -> fd=353 errno=0 kernel_link_id=29
+[80.045978 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=352
+[80.074147 pid=542 tid=550] perf_event_open type=8 config=0 config1=281471822627136 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_sigaction kprobe_addr=0 -> fd=354 errno=0
+[80.075011 pid=542 tid=550] BPF_LINK_CREATE prog_fd=227 target_fd=354 attach_type=41 flags=0
+[80.075899 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=354 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=144 probe_offset=0 probe_addr=18446603338369625648 symbol=do_sigaction
+[80.076492 pid=542 tid=550]   LINK_CREATE -> fd=355 errno=0 kernel_link_id=30
+[80.077138 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=354
+[80.077874 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sys_enter prog_fd=23
+[80.079046 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=356 errno=0
+[80.112622 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360454768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_inode_mknod kprobe_addr=0 -> fd=357 errno=0
+[80.113207 pid=542 tid=550] BPF_LINK_CREATE prog_fd=211 target_fd=357 attach_type=41 flags=0
+[80.114033 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=357 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=128 probe_offset=0 probe_addr=18446603338377004048 symbol=security_inode_mknod
+[80.114397 pid=542 tid=550]   LINK_CREATE -> fd=358 errno=0 kernel_link_id=32
+[80.114731 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=357
+[80.116770 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sched_process_fork prog_fd=127
+[80.117703 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=359 errno=0
+[80.119389 pid=542 tid=550] BPF_LINK_CREATE prog_fd=258 target_fd=360 attach_type=1 flags=0
+[80.121323 pid=542 tid=550]   LINK_CREATE -> fd=361 errno=0 kernel_link_id=34
+[80.139768 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_sk_clone kprobe_addr=0 -> fd=360 errno=0
+[80.140421 pid=542 tid=550] BPF_LINK_CREATE prog_fd=253 target_fd=360 attach_type=41 flags=0
+[80.141534 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=360 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=170 probe_offset=0 probe_addr=18446603338376969440 symbol=security_sk_clone
+[80.142092 pid=542 tid=550]   LINK_CREATE -> fd=362 errno=0 kernel_link_id=35
+[80.142505 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=360
+[80.159920 pid=542 tid=542] perf_event_open type=8 config=0 config1=132466304 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_ptrace kprobe_addr=0 -> fd=363 errno=0
+[80.161085 pid=542 tid=542] BPF_LINK_CREATE prog_fd=80 target_fd=363 attach_type=41 flags=0
+[80.161944 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=363 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=26 probe_offset=0 probe_addr=18446603338369579392 symbol=__arm64_sys_ptrace
+[80.162319 pid=542 tid=542]   LINK_CREATE -> fd=364 errno=0 kernel_link_id=36
+[80.162676 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=363
+[80.200663 pid=542 tid=542] perf_event_open type=8 config=0 config1=132466304 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bprm_check kprobe_addr=0 -> fd=365 errno=0
+[80.201559 pid=542 tid=542] BPF_LINK_CREATE prog_fd=261 target_fd=365 attach_type=41 flags=0
+[80.202562 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=365 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=179 probe_offset=0 probe_addr=18446603338376992632 symbol=security_bprm_check
+[80.203043 pid=542 tid=542]   LINK_CREATE -> fd=366 errno=0 kernel_link_id=37
+[80.203504 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=365
+[80.237255 pid=542 tid=542] perf_event_open type=8 config=0 config1=132466304 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_settime64 kprobe_addr=0 -> fd=367 errno=0
+[80.238029 pid=542 tid=542] BPF_LINK_CREATE prog_fd=246 target_fd=367 attach_type=41 flags=0
+[80.239027 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=367 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=163 probe_offset=0 probe_addr=18446603338376991440 symbol=security_settime64
+[80.239613 pid=542 tid=542]   LINK_CREATE -> fd=368 errno=0 kernel_link_id=38
+[80.240155 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=367
+[80.241312 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=task_rename prog_fd=223
+[80.242628 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=369 errno=0
+[80.259349 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=set_fs_pwd kprobe_addr=0 -> fd=370 errno=0
+[80.259874 pid=542 tid=550] BPF_LINK_CREATE prog_fd=244 target_fd=370 attach_type=41 flags=0
+[80.260852 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=370 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=161 probe_offset=0 probe_addr=18446603338374101664 symbol=set_fs_pwd
+[80.261254 pid=542 tid=550]   LINK_CREATE -> fd=371 errno=0 kernel_link_id=40
+[80.261626 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=370
+[80.266597 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=cgroup_rmdir prog_fd=154
+[80.269914 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=372 errno=0
+[80.290567 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=file_update_time kprobe_addr=0 -> fd=373 errno=0
+[80.292147 pid=542 tid=550] BPF_LINK_CREATE prog_fd=234 target_fd=373 attach_type=41 flags=0
+[80.293070 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=373 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=151 probe_offset=0 probe_addr=18446603338373908272 symbol=file_update_time
+[80.293814 pid=542 tid=550]   LINK_CREATE -> fd=374 errno=0 kernel_link_id=42
+[80.294338 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=373
+[80.310326 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=register_kprobe kprobe_addr=0 -> fd=375 errno=0
+[80.310924 pid=542 tid=550] BPF_LINK_CREATE prog_fd=202 target_fd=375 attach_type=41 flags=0
+[80.311975 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=375 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=119 probe_offset=0 probe_addr=18446603338371034208 symbol=register_kprobe
+[80.312441 pid=542 tid=550]   LINK_CREATE -> fd=376 errno=0 kernel_link_id=43
+[80.312965 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=375
+[80.316328 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=register_kprobe kprobe_addr=0 -> fd=377 errno=0
+[80.316830 pid=542 tid=550] BPF_LINK_CREATE prog_fd=203 target_fd=377 attach_type=41 flags=0
+[80.317670 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=377 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=120 probe_offset=0 probe_addr=18446603338371034208 symbol=register_kprobe
+[80.318112 pid=542 tid=550]   LINK_CREATE -> fd=378 errno=0 kernel_link_id=44
+[80.318519 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=377
+[80.319207 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sched_process_fork prog_fd=126
+[80.320196 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=379 errno=0
+[80.350888 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_file_mprotect kprobe_addr=0 -> fd=380 errno=0
+[80.351651 pid=542 tid=550] BPF_LINK_CREATE prog_fd=199 target_fd=380 attach_type=41 flags=0
+[80.352608 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=380 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=116 probe_offset=0 probe_addr=18446603338377017496 symbol=security_file_mprotect
+[80.353071 pid=542 tid=550]   LINK_CREATE -> fd=381 errno=0 kernel_link_id=46
+[80.353636 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=380
+[80.383696 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup2 kprobe_addr=0 -> fd=382 errno=0
+[80.384598 pid=542 tid=550] BPF_LINK_CREATE prog_fd=118 target_fd=382 attach_type=41 flags=0
+[80.385639 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=382 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=35 probe_offset=0 probe_addr=18446603338373922704 symbol=__arm64_sys_dup2
+[80.386064 pid=542 tid=550]   LINK_CREATE -> fd=383 errno=0 kernel_link_id=47
+[80.386428 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=382
+[80.423551 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=exec_binprm kprobe_addr=0 -> fd=384 errno=0
+[80.424164 pid=542 tid=550] BPF_LINK_CREATE prog_fd=240 target_fd=384 attach_type=41 flags=0
+[80.425003 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=384 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=157 probe_offset=0 probe_addr=18446603338373763376 symbol=exec_binprm
+[80.425473 pid=542 tid=550]   LINK_CREATE -> fd=385 errno=0 kernel_link_id=48
+[80.425899 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=384
+[80.427149 pid=542 tid=542] BPF_RAW_TRACEPOINT_OPEN name=sys_enter prog_fd=74
+[80.428041 pid=542 tid=542]   RAW_TRACEPOINT_OPEN -> fd=386 errno=0
+[80.429670 pid=542 tid=542] BPF_RAW_TRACEPOINT_OPEN name=sched_process_exec prog_fd=262
+[80.431236 pid=542 tid=542]   RAW_TRACEPOINT_OPEN -> fd=387 errno=0
+[80.447037 pid=542 tid=542] perf_event_open type=8 config=0 config1=132466304 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=switch_task_namespaces kprobe_addr=0 -> fd=388 errno=0
+[80.447601 pid=542 tid=542] BPF_LINK_CREATE prog_fd=160 target_fd=388 attach_type=41 flags=0
+[80.448477 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=388 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=77 probe_offset=0 probe_addr=18446603338369750944 symbol=switch_task_namespaces
+[80.448897 pid=542 tid=542]   LINK_CREATE -> fd=389 errno=0 kernel_link_id=51
+[80.449276 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=388
+[80.466280 pid=542 tid=542] perf_event_open type=8 config=0 config1=132469424 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bprm_creds_for_exec kprobe_addr=0 -> fd=390 errno=0
+[80.466967 pid=542 tid=542] BPF_LINK_CREATE prog_fd=241 target_fd=390 attach_type=41 flags=0
+[80.467989 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=390 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=158 probe_offset=0 probe_addr=18446603338376991976 symbol=security_bprm_creds_for_exec
+[80.468493 pid=542 tid=542]   LINK_CREATE -> fd=391 errno=0 kernel_link_id=52
+[80.469032 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=390
+[80.473706 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bprm_check kprobe_addr=0 -> fd=392 errno=0
+[80.474209 pid=542 tid=542] BPF_LINK_CREATE prog_fd=155 target_fd=392 attach_type=41 flags=0
+[80.475093 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=392 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=72 probe_offset=0 probe_addr=18446603338376992632 symbol=security_bprm_check
+[80.475506 pid=542 tid=542]   LINK_CREATE -> fd=393 errno=0 kernel_link_id=53
+[80.475894 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=392
+[80.493361 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=fd_install kprobe_addr=0 -> fd=394 errno=0
+[80.494265 pid=542 tid=542] BPF_LINK_CREATE prog_fd=231 target_fd=394 attach_type=41 flags=0
+[80.495795 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=394 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=148 probe_offset=0 probe_addr=18446603338373917952 symbol=fd_install
+[80.496485 pid=542 tid=542]   LINK_CREATE -> fd=395 errno=0 kernel_link_id=54
+[80.496974 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=394
+[80.515895 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=cap_capable kprobe_addr=0 -> fd=396 errno=0
+[80.516521 pid=542 tid=542] BPF_LINK_CREATE prog_fd=161 target_fd=396 attach_type=41 flags=0
+[80.518011 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=396 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=78 probe_offset=0 probe_addr=18446603338376952760 symbol=cap_capable
+[80.518530 pid=542 tid=542]   LINK_CREATE -> fd=397 errno=0 kernel_link_id=55
+[80.518948 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=396
+[80.524548 pid=542 tid=542] perf_event_open type=8 config=1 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup kprobe_addr=0 -> fd=398 errno=0
+[80.525142 pid=542 tid=542] BPF_LINK_CREATE prog_fd=116 target_fd=398 attach_type=41 flags=0
+[80.526202 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=398 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=33 probe_offset=0 probe_addr=18446603338373921456 symbol=__arm64_sys_dup
+[80.526675 pid=542 tid=542]   LINK_CREATE -> fd=399 errno=0 kernel_link_id=56
+[80.527110 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=398
+[80.547211 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_readv kprobe_addr=0 -> fd=400 errno=0
+[80.548031 pid=542 tid=550] BPF_LINK_CREATE prog_fd=192 target_fd=400 attach_type=41 flags=0
+[80.549098 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=400 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=109 probe_offset=0 probe_addr=18446603338373709976 symbol=vfs_readv
+[80.549533 pid=542 tid=550]   LINK_CREATE -> fd=401 errno=0 kernel_link_id=57
+[80.549926 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=400
+[80.555560 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_readv kprobe_addr=0 -> fd=402 errno=0
+[80.556124 pid=542 tid=550] BPF_LINK_CREATE prog_fd=193 target_fd=402 attach_type=41 flags=0
+[80.557146 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=402 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=110 probe_offset=0 probe_addr=18446603338373709976 symbol=vfs_readv
+[80.557589 pid=542 tid=550]   LINK_CREATE -> fd=403 errno=0 kernel_link_id=58
+[80.558028 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=402
+[80.561946 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_write kprobe_addr=0 -> fd=404 errno=0
+[80.562834 pid=542 tid=550] BPF_LINK_CREATE prog_fd=176 target_fd=404 attach_type=41 flags=0
+[80.564304 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=404 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=93 probe_offset=0 probe_addr=18446603338373719688 symbol=vfs_write
+[80.565346 pid=542 tid=550]   LINK_CREATE -> fd=405 errno=0 kernel_link_id=59
+[80.565859 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=404
+[80.567304 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sched_process_exit prog_fd=139
+[80.568634 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=406 errno=0
+[80.569282 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=cgroup_mkdir prog_fd=259
+[80.570178 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=407 errno=0
+[80.590274 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=device_add kprobe_addr=0 -> fd=408 errno=0
+[80.590964 pid=542 tid=550] BPF_LINK_CREATE prog_fd=212 target_fd=408 attach_type=41 flags=0
+[80.592058 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=408 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=129 probe_offset=0 probe_addr=18446603338380178296 symbol=device_add
+[80.592501 pid=542 tid=550]   LINK_CREATE -> fd=409 errno=0 kernel_link_id=62
+[80.592930 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=408
+[80.626577 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=sock_alloc_file kprobe_addr=0 -> fd=410 errno=0
+[80.627405 pid=542 tid=550] BPF_LINK_CREATE prog_fd=252 target_fd=410 attach_type=41 flags=0
+[80.628585 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=410 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=169 probe_offset=0 probe_addr=18446603338381346184 symbol=sock_alloc_file
+[80.629056 pid=542 tid=550]   LINK_CREATE -> fd=411 errno=0 kernel_link_id=63
+[80.629485 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=410
+[80.631948 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sched_switch prog_fd=143
+[80.633654 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=412 errno=0
+[80.637493 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_read kprobe_addr=0 -> fd=413 errno=0
+[80.638114 pid=542 tid=550] BPF_LINK_CREATE prog_fd=189 target_fd=413 attach_type=41 flags=0
+[80.639282 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=413 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=106 probe_offset=0 probe_addr=18446603338373717568 symbol=vfs_read
+[80.640013 pid=542 tid=550]   LINK_CREATE -> fd=414 errno=0 kernel_link_id=65
+[80.640721 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=413
+[80.667649 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=file_modified kprobe_addr=0 -> fd=415 errno=0
+[80.668748 pid=542 tid=550] BPF_LINK_CREATE prog_fd=236 target_fd=415 attach_type=41 flags=0
+[80.669949 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=415 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=153 probe_offset=0 probe_addr=18446603338373908408 symbol=file_modified
+[80.670794 pid=542 tid=550]   LINK_CREATE -> fd=416 errno=0 kernel_link_id=66
+[80.671533 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=415
+[80.694843 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_bind kprobe_addr=0 -> fd=417 errno=0
+[80.695558 pid=542 tid=550] BPF_LINK_CREATE prog_fd=170 target_fd=417 attach_type=41 flags=0
+[80.696751 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=417 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=87 probe_offset=0 probe_addr=18446603338377039568 symbol=security_socket_bind
+[80.697356 pid=542 tid=550]   LINK_CREATE -> fd=418 errno=0 kernel_link_id=67
+[80.697923 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=417
+[80.730767 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_exit kprobe_addr=0 -> fd=419 errno=0
+[80.731460 pid=542 tid=550] BPF_LINK_CREATE prog_fd=146 target_fd=419 attach_type=41 flags=0
+[80.732595 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=419 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=63 probe_offset=0 probe_addr=18446603338369531944 symbol=do_exit
+[80.733224 pid=542 tid=550]   LINK_CREATE -> fd=420 errno=0 kernel_link_id=68
+[80.733799 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=419
+[80.734598 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=module_free prog_fd=218
+[80.738281 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=421 errno=0
+[80.763861 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_splice kprobe_addr=0 -> fd=422 errno=0
+[80.764989 pid=542 tid=550] BPF_LINK_CREATE prog_fd=216 target_fd=422 attach_type=41 flags=0
+[80.766452 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=422 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=133 probe_offset=0 probe_addr=18446603338374087992 symbol=do_splice
+[80.767112 pid=542 tid=550]   LINK_CREATE -> fd=423 errno=0 kernel_link_id=70
+[80.767766 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=422
+[80.771726 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=file_modified kprobe_addr=0 -> fd=424 errno=0
+[80.772516 pid=542 tid=550] BPF_LINK_CREATE prog_fd=235 target_fd=424 attach_type=41 flags=0
+[80.773987 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=424 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=152 probe_offset=0 probe_addr=18446603338373908408 symbol=file_modified
+[80.774569 pid=542 tid=550]   LINK_CREATE -> fd=425 errno=0 kernel_link_id=71
+[80.775210 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=424
+[80.776120 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sched_process_exec prog_fd=137
+[80.776899 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=426 errno=0
+[80.777638 pid=542 tid=550] BPF_RAW_TRACEPOINT_OPEN name=sys_exit prog_fd=65
+[80.778787 pid=542 tid=550]   RAW_TRACEPOINT_OPEN -> fd=427 errno=0
+[80.782151 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup2 kprobe_addr=0 -> fd=428 errno=0
+[80.782759 pid=542 tid=550] BPF_LINK_CREATE prog_fd=117 target_fd=428 attach_type=41 flags=0
+[80.783865 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=428 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=34 probe_offset=0 probe_addr=18446603338373922704 symbol=__arm64_sys_dup2
+[80.784411 pid=542 tid=550]   LINK_CREATE -> fd=429 errno=0 kernel_link_id=74
+[80.784927 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=428
+[80.834265 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_task_prctl kprobe_addr=0 -> fd=430 errno=0
+[80.835402 pid=542 tid=542] BPF_LINK_CREATE prog_fd=248 target_fd=430 attach_type=41 flags=0
+[80.836981 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=430 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=165 probe_offset=0 probe_addr=18446603338377028704 symbol=security_task_prctl
+[80.837748 pid=542 tid=542]   LINK_CREATE -> fd=431 errno=0 kernel_link_id=75
+[80.838502 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=430
+[80.876263 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=18446603338374410280 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func= kprobe_addr=18446603338374410280 -> fd=432 errno=0
+[80.877157 pid=542 tid=550] BPF_LINK_CREATE prog_fd=221 target_fd=432 attach_type=41 flags=0
+[80.878472 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=432 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=138 probe_offset=0 probe_addr=18446603338374410280 symbol=
+[80.879819 pid=542 tid=550]   LINK_CREATE -> fd=433 errno=0 kernel_link_id=76
+[80.881001 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=432
+[80.899538 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=18446603338374397888 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func= kprobe_addr=18446603338374397888 -> fd=434 errno=0
+[80.900652 pid=542 tid=550] BPF_LINK_CREATE prog_fd=221 target_fd=434 attach_type=41 flags=0
+[80.902157 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=434 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=138 probe_offset=0 probe_addr=18446603338374397888 symbol=
+[80.902978 pid=542 tid=550]   LINK_CREATE -> fd=435 errno=0 kernel_link_id=77
+[80.903683 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=434
+[83.341567 pid=542 tid=550] perf_event_open type=9 config=0 config1=281472360499552 config2=26800464 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26800464 -> fd=437 errno=0
+[83.342789 pid=542 tid=550] BPF_LINK_CREATE prog_fd=264 target_fd=437 attach_type=41 flags=0
+[83.344129 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=437 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=182 probe_offset=26800464 probe_addr=0 symbol=/proc/self/exe
+[83.344784 pid=542 tid=550]   LINK_CREATE -> fd=438 errno=0 kernel_link_id=78
+[83.345407 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=437
+[83.390621 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_sb_umount kprobe_addr=0 -> fd=436 errno=0
+[83.391422 pid=542 tid=554] BPF_LINK_CREATE prog_fd=250 target_fd=436 attach_type=41 flags=0
+[83.392854 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=436 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=167 probe_offset=0 probe_addr=18446603338376996792 symbol=security_sb_umount
+[83.393544 pid=542 tid=554]   LINK_CREATE -> fd=439 errno=0 kernel_link_id=79
+[83.394216 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=436
+[83.397709 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=file_update_time kprobe_addr=0 -> fd=440 errno=0
+[83.398465 pid=542 tid=554] BPF_LINK_CREATE prog_fd=233 target_fd=440 attach_type=41 flags=0
+[83.399649 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=440 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=150 probe_offset=0 probe_addr=18446603338373908272 symbol=file_update_time
+[83.400987 pid=542 tid=554]   LINK_CREATE -> fd=441 errno=0 kernel_link_id=80
+[83.401580 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=440
+[83.429871 pid=542 tid=554] perf_event_open type=8 config=1 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_init_module kprobe_addr=0 -> fd=442 errno=0
+[83.430952 pid=542 tid=554] BPF_LINK_CREATE prog_fd=220 target_fd=442 attach_type=41 flags=0
+[83.432352 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=442 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=137 probe_offset=0 probe_addr=18446603338370544920 symbol=do_init_module
+[83.433051 pid=542 tid=554]   LINK_CREATE -> fd=443 errno=0 kernel_link_id=81
+[83.433774 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=442
+[83.437697 pid=542 tid=554] perf_event_open type=8 config=1 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_ptrace kprobe_addr=0 -> fd=444 errno=0
+[83.438313 pid=542 tid=554] BPF_LINK_CREATE prog_fd=83 target_fd=444 attach_type=41 flags=0
+[83.439415 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=444 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=27 probe_offset=0 probe_addr=18446603338369579392 symbol=__arm64_sys_ptrace
+[83.439970 pid=542 tid=554]   LINK_CREATE -> fd=445 errno=0 kernel_link_id=82
+[83.440664 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=444
+[83.483876 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__kernel_write kprobe_addr=0 -> fd=446 errno=0
+[83.484662 pid=542 tid=554] BPF_LINK_CREATE prog_fd=185 target_fd=446 attach_type=41 flags=0
+[83.485887 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=446 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=102 probe_offset=0 probe_addr=18446603338373719224 symbol=__kernel_write
+[83.486455 pid=542 tid=554]   LINK_CREATE -> fd=447 errno=0 kernel_link_id=83
+[83.487022 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=446
+[83.526482 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_path_notify kprobe_addr=0 -> fd=448 errno=0
+[83.527382 pid=542 tid=554] BPF_LINK_CREATE prog_fd=243 target_fd=448 attach_type=41 flags=0
+[83.528629 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=448 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=160 probe_offset=0 probe_addr=18446603338376997824 symbol=security_path_notify
+[83.529178 pid=542 tid=554]   LINK_CREATE -> fd=449 errno=0 kernel_link_id=84
+[83.529695 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=448
+[83.568932 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=bpf_check kprobe_addr=0 -> fd=450 errno=0
+[83.569835 pid=542 tid=554] BPF_LINK_CREATE prog_fd=206 target_fd=450 attach_type=41 flags=0
+[83.571321 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=450 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=123 probe_offset=0 probe_addr=18446603338371749832 symbol=bpf_check
+[83.571959 pid=542 tid=554]   LINK_CREATE -> fd=451 errno=0 kernel_link_id=85
+[83.572568 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=450
+[83.607021 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__debugfs_create_file kprobe_addr=0 -> fd=452 errno=0
+[83.607776 pid=542 tid=554] BPF_LINK_CREATE prog_fd=165 target_fd=452 attach_type=41 flags=0
+[83.609069 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=452 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=82 probe_offset=0 probe_addr=18446603338376772808 symbol=__debugfs_create_file
+[83.609734 pid=542 tid=554]   LINK_CREATE -> fd=453 errno=0 kernel_link_id=86
+[83.610291 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=452
+[83.651017 pid=542 tid=554] perf_event_open type=8 config=0 config1=281471822628768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_inode_unlink kprobe_addr=0 -> fd=454 errno=0
+[83.652569 pid=542 tid=554] BPF_LINK_CREATE prog_fd=158 target_fd=454 attach_type=41 flags=0
+[83.654115 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=454 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=75 probe_offset=0 probe_addr=18446603338377002928 symbol=security_inode_unlink
+[83.654934 pid=542 tid=554]   LINK_CREATE -> fd=455 errno=0 kernel_link_id=87
+[83.655606 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=454
+[83.695657 pid=542 tid=554] perf_event_open type=8 config=0 config1=281472360344768 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_file_permission kprobe_addr=0 -> fd=456 errno=0
+[83.696732 pid=542 tid=554] BPF_LINK_CREATE prog_fd=222 target_fd=456 attach_type=41 flags=0
+[83.698248 pid=542 tid=554] BPF_TASK_FD_QUERY target_fd=456 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=139 probe_offset=0 probe_addr=18446603338377014992 symbol=security_file_permission
+[83.699051 pid=542 tid=554]   LINK_CREATE -> fd=457 errno=0 kernel_link_id=88
+[83.699819 pid=542 tid=554] PERF_EVENT_IOC_ENABLE event_fd=456
+[86.271655 pid=542 tid=550] perf_event_open type=9 config=0 config1=281472360499552 config2=26800448 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26800448 -> fd=459 errno=0
+[86.273023 pid=542 tid=550] BPF_LINK_CREATE prog_fd=149 target_fd=459 attach_type=41 flags=0
+[86.274401 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=459 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=66 probe_offset=26800448 probe_addr=0 symbol=/proc/self/exe
+[86.275296 pid=542 tid=550]   LINK_CREATE -> fd=460 errno=0 kernel_link_id=89
+[86.275975 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=459
+[86.320680 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=commit_creds kprobe_addr=0 -> fd=458 errno=0
+[86.321482 pid=542 tid=550] BPF_LINK_CREATE prog_fd=159 target_fd=458 attach_type=41 flags=0
+[86.322786 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=458 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=76 probe_offset=0 probe_addr=18446603338369766424 symbol=commit_creds
+[86.323511 pid=542 tid=550]   LINK_CREATE -> fd=461 errno=0 kernel_link_id=90
+[86.324107 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=458
+[88.851131 pid=542 tid=550] perf_event_open type=9 config=0 config1=281472360499552 config2=27219408 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=27219408 -> fd=463 errno=0
+[88.852151 pid=542 tid=550] BPF_LINK_CREATE prog_fd=129 target_fd=463 attach_type=41 flags=0
+[88.853408 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=463 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=46 probe_offset=27219408 probe_addr=0 symbol=/proc/self/exe
+[88.853990 pid=542 tid=550]   LINK_CREATE -> fd=464 errno=0 kernel_link_id=91
+[88.854536 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=463
+[88.899326 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_truncate kprobe_addr=0 -> fd=462 errno=0
+[88.900470 pid=542 tid=550] BPF_LINK_CREATE prog_fd=230 target_fd=462 attach_type=41 flags=0
+[88.901840 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=462 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=147 probe_offset=0 probe_addr=18446603338373696680 symbol=do_truncate
+[88.902483 pid=542 tid=550]   LINK_CREATE -> fd=465 errno=0 kernel_link_id=92
+[88.903108 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=462
+[88.941908 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_sendmsg kprobe_addr=0 -> fd=466 errno=0
+[88.943163 pid=542 tid=550] BPF_LINK_CREATE prog_fd=255 target_fd=466 attach_type=41 flags=0
+[88.944478 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=466 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=172 probe_offset=0 probe_addr=18446603338377041040 symbol=security_socket_sendmsg
+[88.945177 pid=542 tid=550]   LINK_CREATE -> fd=467 errno=0 kernel_link_id=93
+[88.945780 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=466
+[89.073957 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360499552 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=kallsyms_lookup_name kprobe_addr=0 -> fd=468 errno=0
+[89.075387 pid=542 tid=550] BPF_LINK_CREATE prog_fd=226 target_fd=468 attach_type=41 flags=0
+[89.076850 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=468 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=143 probe_offset=0 probe_addr=18446603338370787472 symbol=kallsyms_lookup_name
+[89.077435 pid=542 tid=550]   LINK_CREATE -> fd=469 errno=0 kernel_link_id=94
+[89.077985 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=468
+[89.099680 pid=542 tid=550] perf_event_open type=8 config=1 config1=281472360459280 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_process_vm_writev kprobe_addr=0 -> fd=470 errno=0
+[89.100651 pid=542 tid=550] BPF_LINK_CREATE prog_fd=89 target_fd=470 attach_type=41 flags=0
+[89.101944 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=470 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=29 probe_offset=0 probe_addr=18446603338372996856 symbol=__arm64_sys_process_vm_writev
+[89.102580 pid=542 tid=550]   LINK_CREATE -> fd=471 errno=0 kernel_link_id=95
+[89.103249 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=470
+[89.150161 pid=542 tid=550] perf_event_open type=8 config=0 config1=281472360685408 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_inode_rename kprobe_addr=0 -> fd=472 errno=0
+[89.151149 pid=542 tid=550] BPF_LINK_CREATE prog_fd=224 target_fd=472 attach_type=41 flags=0
+[89.152484 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=472 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=141 probe_offset=0 probe_addr=18446603338377004480 symbol=security_inode_rename
+[89.153190 pid=542 tid=550]   LINK_CREATE -> fd=473 errno=0 kernel_link_id=96
+[89.153802 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=472
+[89.185995 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_listen kprobe_addr=0 -> fd=474 errno=0
+[89.186947 pid=542 tid=553] BPF_LINK_CREATE prog_fd=167 target_fd=474 attach_type=41 flags=0
+[89.188389 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=474 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=84 probe_offset=0 probe_addr=18446603338377040352 symbol=security_socket_listen
+[89.189037 pid=542 tid=553]   LINK_CREATE -> fd=475 errno=0 kernel_link_id=97
+[89.189819 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=474
+[89.210738 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_file_ioctl kprobe_addr=0 -> fd=476 errno=0
+[89.211775 pid=542 tid=553] BPF_LINK_CREATE prog_fd=150 target_fd=476 attach_type=41 flags=0
+[89.213429 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=476 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=67 probe_offset=0 probe_addr=18446603338376962424 symbol=security_file_ioctl
+[89.214310 pid=542 tid=553]   LINK_CREATE -> fd=477 errno=0 kernel_link_id=98
+[89.215054 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=476
+[89.245308 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bpf_prog kprobe_addr=0 -> fd=478 errno=0
+[89.246363 pid=542 tid=553] BPF_LINK_CREATE prog_fd=205 target_fd=478 attach_type=41 flags=0
+[89.247807 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=478 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=122 probe_offset=0 probe_addr=18446603338377051816 symbol=security_bpf_prog
+[89.248600 pid=542 tid=553]   LINK_CREATE -> fd=479 errno=0 kernel_link_id=99
+[89.249271 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=478
+[89.252131 pid=542 tid=553] BPF_RAW_TRACEPOINT_OPEN name=cgroup_rmdir prog_fd=260
+[89.253331 pid=542 tid=553]   RAW_TRACEPOINT_OPEN -> fd=480 errno=0
+[89.257244 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_write kprobe_addr=0 -> fd=481 errno=0
+[89.257988 pid=542 tid=553] BPF_LINK_CREATE prog_fd=175 target_fd=481 attach_type=41 flags=0
+[89.259390 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=481 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=92 probe_offset=0 probe_addr=18446603338373719688 symbol=vfs_write
+[89.260257 pid=542 tid=553]   LINK_CREATE -> fd=482 errno=0 kernel_link_id=101
+[89.261165 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=481
+[89.286808 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_file_open kprobe_addr=0 -> fd=483 errno=0
+[89.287820 pid=542 tid=553] BPF_LINK_CREATE prog_fd=156 target_fd=483 attach_type=41 flags=0
+[89.289250 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=483 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=73 probe_offset=0 probe_addr=18446603338377019608 symbol=security_file_open
+[89.289825 pid=542 tid=553]   LINK_CREATE -> fd=484 errno=0 kernel_link_id=102
+[89.290567 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=483
+[89.295002 pid=542 tid=553] perf_event_open type=8 config=0 config1=281472360765872 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_init_module kprobe_addr=0 -> fd=485 errno=0
+[89.295758 pid=542 tid=553] BPF_LINK_CREATE prog_fd=219 target_fd=485 attach_type=41 flags=0
+[89.297043 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=485 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=136 probe_offset=0 probe_addr=18446603338370544920 symbol=do_init_module
+[89.297601 pid=542 tid=553]   LINK_CREATE -> fd=486 errno=0 kernel_link_id=103
+[89.298128 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=485
+[89.301674 pid=542 tid=553] perf_event_open type=8 config=0 config1=281471956826576 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_process_vm_writev kprobe_addr=0 -> fd=487 errno=0
+[89.302264 pid=542 tid=553] BPF_LINK_CREATE prog_fd=86 target_fd=487 attach_type=41 flags=0
+[89.303391 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=487 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=28 probe_offset=0 probe_addr=18446603338372996856 symbol=__arm64_sys_process_vm_writev
+[89.303943 pid=542 tid=553]   LINK_CREATE -> fd=488 errno=0 kernel_link_id=104
+[89.304445 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=487
+[89.343813 pid=542 tid=553] perf_event_open type=8 config=0 config1=281471956826576 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=check_map_func_compatibility kprobe_addr=0 -> fd=489 errno=0
+[89.344676 pid=542 tid=553] BPF_LINK_CREATE prog_fd=207 target_fd=489 attach_type=41 flags=0
+[89.346058 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=489 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=124 probe_offset=0 probe_addr=18446603338371613888 symbol=check_map_func_compatibility
+[89.346624 pid=542 tid=553]   LINK_CREATE -> fd=490 errno=0 kernel_link_id=105
+[89.347177 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=489
+[89.347976 pid=542 tid=553] BPF_RAW_TRACEPOINT_OPEN name=sys_exit prog_fd=77
+[89.349244 pid=542 tid=553]   RAW_TRACEPOINT_OPEN -> fd=491 errno=0
+[89.352830 pid=542 tid=553] perf_event_open type=8 config=0 config1=281471956816864 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=do_splice kprobe_addr=0 -> fd=492 errno=0
+[89.353470 pid=542 tid=553] BPF_LINK_CREATE prog_fd=215 target_fd=492 attach_type=41 flags=0
+[89.354945 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=492 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=132 probe_offset=0 probe_addr=18446603338374087992 symbol=do_splice
+[89.355659 pid=542 tid=553]   LINK_CREATE -> fd=493 errno=0 kernel_link_id=107
+[89.356332 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=492
+[89.397286 pid=542 tid=553] perf_event_open type=8 config=0 config1=281471956826576 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_setsockopt kprobe_addr=0 -> fd=494 errno=0
+[89.398422 pid=542 tid=553] BPF_LINK_CREATE prog_fd=171 target_fd=494 attach_type=41 flags=0
+[89.399777 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=494 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=88 probe_offset=0 probe_addr=18446603338377042872 symbol=security_socket_setsockopt
+[89.400524 pid=542 tid=553]   LINK_CREATE -> fd=495 errno=0 kernel_link_id=108
+[89.401134 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=494
+[89.438399 pid=542 tid=553] perf_event_open type=8 config=0 config1=281471956818192 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=filldir64 kprobe_addr=0 -> fd=496 errno=0
+[89.439806 pid=542 tid=553] BPF_LINK_CREATE prog_fd=144 target_fd=496 attach_type=41 flags=0
+[89.441310 pid=542 tid=553] BPF_TASK_FD_QUERY target_fd=496 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=61 probe_offset=0 probe_addr=18446603338373849912 symbol=filldir64
+[89.441903 pid=542 tid=553]   LINK_CREATE -> fd=497 errno=0 kernel_link_id=109
+[89.442451 pid=542 tid=553] PERF_EVENT_IOC_ENABLE event_fd=496
+[89.443637 pid=542 tid=553] BPF_LINK_CREATE prog_fd=257 target_fd=498 attach_type=0 flags=0
+[89.445140 pid=542 tid=553]   LINK_CREATE -> fd=499 errno=0 kernel_link_id=110
+[91.861350 pid=542 tid=550] perf_event_open type=9 config=0 config1=281472360685408 config2=26793904 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26793904 -> fd=500 errno=0
+[91.862656 pid=542 tid=550] BPF_LINK_CREATE prog_fd=148 target_fd=500 attach_type=41 flags=0
+[91.864145 pid=542 tid=550] BPF_TASK_FD_QUERY target_fd=500 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=65 probe_offset=26793904 probe_addr=0 symbol=/proc/self/exe
+[91.864756 pid=542 tid=550]   LINK_CREATE -> fd=501 errno=0 kernel_link_id=111
+[91.865307 pid=542 tid=550] PERF_EVENT_IOC_ENABLE event_fd=500
+[91.890751 pid=542 tid=550] BPF_LINK_CREATE prog_fd=263 target_fd=0 attach_type=27 flags=0
+[91.898578 pid=542 tid=550]   LINK_CREATE -> fd=498 errno=0 kernel_link_id=112
+[94.301181 pid=542 tid=542] perf_event_open type=9 config=0 config1=132470624 config2=26693952 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26693952 -> fd=503 errno=0
+[94.302503 pid=542 tid=542] BPF_LINK_CREATE prog_fd=130 target_fd=503 attach_type=41 flags=0
+[94.304116 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=503 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=47 probe_offset=26693952 probe_addr=0 symbol=/proc/self/exe
+[94.304746 pid=542 tid=542]   LINK_CREATE -> fd=504 errno=0 kernel_link_id=113
+[94.305327 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=503
+[94.353684 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_create kprobe_addr=0 -> fd=502 errno=0
+[94.354744 pid=542 tid=542] BPF_LINK_CREATE prog_fd=162 target_fd=502 attach_type=41 flags=0
+[94.356164 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=502 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=79 probe_offset=0 probe_addr=18446603338377038672 symbol=security_socket_create
+[94.356853 pid=542 tid=542]   LINK_CREATE -> fd=505 errno=0 kernel_link_id=114
+[94.357496 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=502
+[94.381955 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_sb_mount kprobe_addr=0 -> fd=506 errno=0
+[94.383002 pid=542 tid=542] BPF_LINK_CREATE prog_fd=157 target_fd=506 attach_type=41 flags=0
+[94.384384 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=506 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=74 probe_offset=0 probe_addr=18446603338376996320 symbol=security_sb_mount
+[94.385042 pid=542 tid=542]   LINK_CREATE -> fd=507 errno=0 kernel_link_id=115
+[94.385672 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=506
+[94.392071 pid=542 tid=542] perf_event_open type=8 config=1 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__register_chrdev kprobe_addr=0 -> fd=508 errno=0
+[94.392706 pid=542 tid=542] BPF_LINK_CREATE prog_fd=214 target_fd=508 attach_type=41 flags=0
+[94.393907 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=508 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=131 probe_offset=0 probe_addr=18446603338373746600 symbol=__register_chrdev
+[94.394462 pid=542 tid=542]   LINK_CREATE -> fd=509 errno=0 kernel_link_id=116
+[94.395002 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=508
+[94.398397 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__kernel_write kprobe_addr=0 -> fd=510 errno=0
+[94.399033 pid=542 tid=542] BPF_LINK_CREATE prog_fd=184 target_fd=510 attach_type=41 flags=0
+[94.400297 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=510 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=101 probe_offset=0 probe_addr=18446603338373719224 symbol=__kernel_write
+[94.400867 pid=542 tid=542]   LINK_CREATE -> fd=511 errno=0 kernel_link_id=117
+[94.401381 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=510
+[94.443892 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=kallsyms_lookup_name kprobe_addr=0 -> fd=512 errno=0
+[94.444969 pid=542 tid=542] BPF_LINK_CREATE prog_fd=225 target_fd=512 attach_type=41 flags=0
+[94.446392 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=512 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=142 probe_offset=0 probe_addr=18446603338370787472 symbol=kallsyms_lookup_name
+[94.447064 pid=542 tid=542]   LINK_CREATE -> fd=513 errno=0 kernel_link_id=118
+[94.447730 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=512
+[94.482159 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_inode_symlink kprobe_addr=0 -> fd=514 errno=0
+[94.483003 pid=542 tid=542] BPF_LINK_CREATE prog_fd=163 target_fd=514 attach_type=41 flags=0
+[94.484390 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=514 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=80 probe_offset=0 probe_addr=18446603338377003288 symbol=security_inode_symlink
+[94.485095 pid=542 tid=542]   LINK_CREATE -> fd=515 errno=0 kernel_link_id=119
+[94.485828 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=514
+[94.506746 pid=542 tid=542] perf_event_open type=8 config=1 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup3 kprobe_addr=0 -> fd=516 errno=0
+[94.507439 pid=542 tid=542] BPF_LINK_CREATE prog_fd=120 target_fd=516 attach_type=41 flags=0
+[94.508754 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=516 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=37 probe_offset=0 probe_addr=18446603338373922640 symbol=__arm64_sys_dup3
+[94.509387 pid=542 tid=542]   LINK_CREATE -> fd=517 errno=0 kernel_link_id=120
+[94.509941 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=516
+[94.538782 pid=542 tid=542] perf_event_open type=8 config=1 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__kernel_write kprobe_addr=0 -> fd=518 errno=0
+[94.539518 pid=542 tid=542] BPF_LINK_CREATE prog_fd=186 target_fd=518 attach_type=41 flags=0
+[94.540930 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=518 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=103 probe_offset=0 probe_addr=18446603338373719224 symbol=__kernel_write
+[94.541540 pid=542 tid=542]   LINK_CREATE -> fd=519 errno=0 kernel_link_id=121
+[94.542113 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=518
+[94.566080 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470624 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_bpf kprobe_addr=0 -> fd=520 errno=0
+[94.566877 pid=542 tid=542] BPF_LINK_CREATE prog_fd=201 target_fd=520 attach_type=41 flags=0
+[94.568873 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=520 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=118 probe_offset=0 probe_addr=18446603338377051040 symbol=security_bpf
+[94.569593 pid=542 tid=542]   LINK_CREATE -> fd=521 errno=0 kernel_link_id=122
+[94.573151 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=520
+[94.593211 pid=542 tid=542] perf_event_open type=8 config=0 config1=132470016 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_kernel_read_file kprobe_addr=0 -> fd=522 errno=0
+[94.594101 pid=542 tid=542] BPF_LINK_CREATE prog_fd=209 target_fd=522 attach_type=41 flags=0
+[94.595407 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=522 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=126 probe_offset=0 probe_addr=18446603338376963864 symbol=security_kernel_read_file
+[94.595989 pid=542 tid=542]   LINK_CREATE -> fd=523 errno=0 kernel_link_id=123
+[94.596570 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=522
+[94.614423 pid=542 tid=542] perf_event_open type=8 config=1 config1=132479344 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_writev kprobe_addr=0 -> fd=524 errno=0
+[94.615147 pid=542 tid=542] BPF_LINK_CREATE prog_fd=181 target_fd=524 attach_type=41 flags=0
+[94.616517 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=524 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=98 probe_offset=0 probe_addr=18446603338373712640 symbol=vfs_writev
+[94.617190 pid=542 tid=542]   LINK_CREATE -> fd=525 errno=0 kernel_link_id=124
+[94.617746 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=524
+[94.618751 pid=542 tid=542] BPF_RAW_TRACEPOINT_OPEN name=module_load prog_fd=217
+[94.619819 pid=542 tid=542]   RAW_TRACEPOINT_OPEN -> fd=526 errno=0
+[94.646386 pid=542 tid=542] perf_event_open type=8 config=0 config1=132479344 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_mmap_addr kprobe_addr=0 -> fd=527 errno=0
+[94.647365 pid=542 tid=542] BPF_LINK_CREATE prog_fd=195 target_fd=527 attach_type=41 flags=0
+[94.648796 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=527 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=112 probe_offset=0 probe_addr=18446603338377017184 symbol=security_mmap_addr
+[94.649412 pid=542 tid=542]   LINK_CREATE -> fd=528 errno=0 kernel_link_id=126
+[94.649990 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=527
+[94.684664 pid=542 tid=542] perf_event_open type=8 config=1 config1=132479344 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_execve kprobe_addr=0 -> fd=529 errno=0
+[94.685671 pid=542 tid=542] BPF_LINK_CREATE prog_fd=242 target_fd=529 attach_type=41 flags=0
+[94.687082 pid=542 tid=542] BPF_TASK_FD_QUERY target_fd=529 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=159 probe_offset=0 probe_addr=18446603338373768080 symbol=__arm64_sys_execve
+[94.687679 pid=542 tid=542]   LINK_CREATE -> fd=530 errno=0 kernel_link_id=127
+[94.688223 pid=542 tid=542] PERF_EVENT_IOC_ENABLE event_fd=529
+[97.201224 pid=542 tid=549] perf_event_open type=9 config=0 config1=281471822634720 config2=26693936 pid=-1 cpu=0 group_fd=-1 flags=8 uprobe_path=/proc/self/exe probe_offset=26693936 -> fd=532 errno=0
+[97.202336 pid=542 tid=549] BPF_LINK_CREATE prog_fd=131 target_fd=532 attach_type=41 flags=0
+[97.203653 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=532 attach_type=41 -> ret=0 errno=0 fd_type=4 prog_id=48 probe_offset=26693936 probe_addr=0 symbol=/proc/self/exe
+[97.204245 pid=542 tid=549]   LINK_CREATE -> fd=533 errno=0 kernel_link_id=128
+[97.204800 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=532
+[97.240325 pid=542 tid=549] perf_event_open type=8 config=1 config1=281471822634720 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_writev kprobe_addr=0 -> fd=531 errno=0
+[97.241242 pid=542 tid=549] BPF_LINK_CREATE prog_fd=182 target_fd=531 attach_type=41 flags=0
+[97.242632 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=531 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=99 probe_offset=0 probe_addr=18446603338373712640 symbol=vfs_writev
+[97.243564 pid=542 tid=549]   LINK_CREATE -> fd=534 errno=0 kernel_link_id=129
+[97.244486 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=531
+[97.245662 pid=542 tid=549] BPF_RAW_TRACEPOINT_OPEN name=sched_process_exec prog_fd=136
+[97.246627 pid=542 tid=549]   RAW_TRACEPOINT_OPEN -> fd=535 errno=0
+[97.266077 pid=542 tid=549] perf_event_open type=8 config=0 config1=281471822634720 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_mmap_file kprobe_addr=0 -> fd=536 errno=0
+[97.266911 pid=542 tid=549] BPF_LINK_CREATE prog_fd=198 target_fd=536 attach_type=41 flags=0
+[97.268401 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=536 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=115 probe_offset=0 probe_addr=18446603338377016304 symbol=security_mmap_file
+[97.269000 pid=542 tid=549]   LINK_CREATE -> fd=537 errno=0 kernel_link_id=131
+[97.269524 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=536
+[97.273279 pid=542 tid=549] perf_event_open type=8 config=0 config1=281471822634720 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=sock_alloc_file kprobe_addr=0 -> fd=538 errno=0
+[97.273973 pid=542 tid=549] BPF_LINK_CREATE prog_fd=251 target_fd=538 attach_type=41 flags=0
+[97.275140 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=538 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=168 probe_offset=0 probe_addr=18446603338381346184 symbol=sock_alloc_file
+[97.275686 pid=542 tid=549]   LINK_CREATE -> fd=539 errno=0 kernel_link_id=132
+[97.276200 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=538
+[97.307635 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292365728 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__cgroup_bpf_run_filter_skb kprobe_addr=0 -> fd=540 errno=0
+[97.308686 pid=542 tid=549] BPF_LINK_CREATE prog_fd=256 target_fd=540 attach_type=41 flags=0
+[97.310443 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=540 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=173 probe_offset=0 probe_addr=18446603338372105568 symbol=__cgroup_bpf_run_filter_skb
+[97.311250 pid=542 tid=549]   LINK_CREATE -> fd=541 errno=0 kernel_link_id=133
+[97.311819 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=540
+[97.315253 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_writev kprobe_addr=0 -> fd=542 errno=0
+[97.315885 pid=542 tid=549] BPF_LINK_CREATE prog_fd=180 target_fd=542 attach_type=41 flags=0
+[97.317074 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=542 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=97 probe_offset=0 probe_addr=18446603338373712640 symbol=vfs_writev
+[97.317598 pid=542 tid=549]   LINK_CREATE -> fd=543 errno=0 kernel_link_id=134
+[97.318319 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=542
+[97.323148 pid=542 tid=549] perf_event_open type=8 config=1 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__kernel_write kprobe_addr=0 -> fd=544 errno=0
+[97.323883 pid=542 tid=549] BPF_LINK_CREATE prog_fd=187 target_fd=544 attach_type=41 flags=0
+[97.325155 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=544 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=104 probe_offset=0 probe_addr=18446603338373719224 symbol=__kernel_write
+[97.325789 pid=542 tid=549]   LINK_CREATE -> fd=545 errno=0 kernel_link_id=135
+[97.326462 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=544
+[97.359259 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=filp_close kprobe_addr=0 -> fd=546 errno=0
+[97.360415 pid=542 tid=549] BPF_LINK_CREATE prog_fd=232 target_fd=546 attach_type=41 flags=0
+[97.361895 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=546 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=149 probe_offset=0 probe_addr=18446603338373690976 symbol=filp_close
+[97.362526 pid=542 tid=549]   LINK_CREATE -> fd=547 errno=0 kernel_link_id=136
+[97.363120 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=546
+[97.371014 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_writev kprobe_addr=0 -> fd=548 errno=0
+[97.371665 pid=542 tid=549] BPF_LINK_CREATE prog_fd=179 target_fd=548 attach_type=41 flags=0
+[97.372947 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=548 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=96 probe_offset=0 probe_addr=18446603338373712640 symbol=vfs_writev
+[97.373506 pid=542 tid=549]   LINK_CREATE -> fd=549 errno=0 kernel_link_id=137
+[97.374119 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=548
+[97.397343 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=security_socket_accept kprobe_addr=0 -> fd=550 errno=0
+[97.398304 pid=542 tid=549] BPF_LINK_CREATE prog_fd=169 target_fd=550 attach_type=41 flags=0
+[97.399746 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=550 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=86 probe_offset=0 probe_addr=18446603338377040696 symbol=security_socket_accept
+[97.400538 pid=542 tid=549]   LINK_CREATE -> fd=551 errno=0 kernel_link_id=138
+[97.401143 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=550
+[97.405790 pid=542 tid=549] perf_event_open type=8 config=1 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=vfs_write kprobe_addr=0 -> fd=552 errno=0
+[97.406596 pid=542 tid=549] BPF_LINK_CREATE prog_fd=177 target_fd=552 attach_type=41 flags=0
+[97.407860 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=552 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=94 probe_offset=0 probe_addr=18446603338373719688 symbol=vfs_write
+[97.408595 pid=542 tid=549]   LINK_CREATE -> fd=553 errno=0 kernel_link_id=139
+[97.409142 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=552
+[97.412743 pid=542 tid=549] perf_event_open type=8 config=0 config1=281472292366880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=__arm64_sys_dup3 kprobe_addr=0 -> fd=554 errno=0
+[97.413325 pid=542 tid=549] BPF_LINK_CREATE prog_fd=119 target_fd=554 attach_type=41 flags=0
+[97.414493 pid=542 tid=549] BPF_TASK_FD_QUERY target_fd=554 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=36 probe_offset=0 probe_addr=18446603338373922640 symbol=__arm64_sys_dup3
+[97.415054 pid=542 tid=549]   LINK_CREATE -> fd=555 errno=0 kernel_link_id=140
+[97.415548 pid=542 tid=549] PERF_EVENT_IOC_ENABLE event_fd=554
+[99.262373 pid=542 tid=550] PERF_EVENT_IOC_DISABLE event_fd=294
+[99.264832 pid=542 tid=550] PERF_EVENT_IOC_DISABLE event_fd=295
+[99.269002 pid=542 tid=550] PERF_EVENT_IOC_DISABLE event_fd=296
+[99.270811 pid=542 tid=550] PERF_EVENT_IOC_DISABLE event_fd=297
+[99.274131 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=299
+[99.281027 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=300
+[99.283588 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=301
+[99.285289 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=302
+[99.289867 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=304
+[99.294857 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=305
+[99.296435 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=306
+[99.297864 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=307
+[99.299547 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=289
+[99.303426 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=290
+[99.307374 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=291
+[99.309414 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=292
+[99.310897 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=552
+[99.511167 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=333
+[99.741074 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=410
+[99.922968 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=345
+[100.150912 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=440
+[100.321106 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=444
+[100.490897 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=516
+[100.691154 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=437
+[101.072044 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=446
+[101.240789 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=474
+[101.440866 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=522
+[101.650773 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=408
+[101.830713 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=442
+[102.000980 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=468
+[102.191042 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=554
+[102.370952 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=485
+[102.560958 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=487
+[102.730953 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=396
+[102.940852 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=518
+[103.140977 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=496
+[103.351556 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=327
+[103.562004 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=339
+[103.911090 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=308
+[104.150949 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=512
+[104.351887 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=394
+[104.541118 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=390
+[104.731945 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=382
+[105.081246 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=481
+[105.250755 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=331
+[105.450933 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=314
+[105.620876 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=462
+[105.814146 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=392
+[105.980866 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=494
+[106.180976 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=532
+[106.561639 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=470
+[107.041268 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=454
+[107.241144 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=424
+[107.421602 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=483
+[107.611071 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=478
+[107.770909 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=419
+[108.141905 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=413
+[108.331598 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=335
+[108.521058 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=550
+[108.711019 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=373
+[108.972105 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=527
+[109.180936 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=542
+[109.420998 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=458
+[109.633593 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=404
+[109.800902 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=520
+[110.001026 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=357
+[110.181386 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=428
+[110.380889 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=341
+[110.560815 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=310
+[110.741355 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=363
+[110.921091 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=524
+[111.100999 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=531
+[111.281129 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=472
+[111.451208 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=476
+[111.630794 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=450
+[111.820921 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=365
+[112.000883 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=417
+[112.210750 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=536
+[112.390841 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=312
+[112.571336 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=432
+[112.751063 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=434
+[112.920821 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=540
+[113.100821 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=436
+[113.280973 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=506
+[113.481010 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=422
+[113.651097 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=503
+[114.022019 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=360
+[114.210871 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=343
+[114.390972 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=400
+[114.580948 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=546
+[114.770892 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=352
+[114.970985 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=502
+[115.150838 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=514
+[115.330790 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=325
+[115.521032 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=402
+[115.701270 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=321
+[115.880877 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=380
+[116.060836 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=489
+[116.254207 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=492
+[116.430985 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=448
+[116.621478 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=348
+[116.830869 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=349
+[117.171595 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=323
+[117.330790 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=415
+[117.520919 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=384
+[117.701476 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=388
+[117.911154 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=377
+[118.080944 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=452
+[118.270828 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=466
+[118.480705 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=544
+[118.630972 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=538
+[118.811033 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=370
+[118.990906 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=463
+[119.382047 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=317
+[119.610720 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=459
+[119.991689 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=529
+[120.190842 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=354
+[120.350714 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=398
+[120.530782 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=430
+[120.730764 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=510
+[120.912625 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=456
+[121.143616 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=500
+[121.534469 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=367
+[121.720838 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=375
+[121.890972 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=508
+[122.050960 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=329
+[122.220904 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=337
+[122.423354 pid=542 tid=1232] PERF_EVENT_IOC_DISABLE event_fd=548

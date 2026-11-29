@@ -1,0 +1,17 @@
+{
+  "ended_utc": "2026-11-29T07:16:08.988798+00:00",
+  "pid": 2023963,
+  "controller": "kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-check/controller.json",
+  "image": "f4324f7fb6b47795d7ac8f60214dc835ed53cd5a61adfb0858a8e5a1b90b828c",
+  "make_returncode": 0,
+  "functional_pass": false,
+  "cases": [
+    {"app": "otelcol-ebpf-profiler/profiling", "status": "ok", "installed": 13, "native_failures": 0},
+    {"app": "bcc/set", "status": "ok", "installed": 23, "native_failures": 0},
+    {"app": "cilium/agent", "status": "error", "installed": 32, "native_failures": 0, "error": "HTTP500 PUT /v1/endpoint/0 initial endpoint generation context deadline exceeded"},
+    {"app": "tetragon/observer", "status": "ok", "installed": 91, "native_failures": 0},
+    {"app": "tracee/monitor", "status": "ok", "installed": 34, "native_failures": 0, "ended_utc": "2026-11-29T07:12:32Z", "run": "corpus/results/arm64_qemu_corpus_19700101_000014_795234"},
+    {"app": "katran", "status": "ok", "installed": 1, "native_failures": 0, "ended_utc": "2026-11-29T07:16:01Z", "run": "corpus/results/arm64_qemu_corpus_19700101_000014_724662"}
+  ],
+  "scope": "Frozen ARM six-app check defaults: Cortex-A57 TCG,4vCPU,8GiB,1x10s,stats on. Functional diagnostics, not timing gains or policy-work equality. Native installation counts describe captured logs, not app startup success. Image unchanged before/after; no retry."
+}
