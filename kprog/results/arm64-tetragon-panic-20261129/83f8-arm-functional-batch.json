@@ -1,0 +1,70 @@
+{
+  "image": "sha256:83f826c39859efafd7a915b071ca62dbd96299d097cff471e9994eabe3ad11ea",
+  "controller_status": "complete",
+  "ended_utc": "2026-11-29T09:53:02.677685+00:00",
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "ended_utc": "2026-11-29T08:51:04Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000015_814255",
+      "native_installed": 13,
+      "native_failed": 0,
+      "app_error": ""
+    },
+    {
+      "app": "bcc/set",
+      "ended_utc": "2026-11-29T08:55:17Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_869591",
+      "native_installed": 23,
+      "native_failed": 0,
+      "app_error": ""
+    },
+    {
+      "app": "cilium/agent",
+      "ended_utc": "2026-11-29T09:08:08Z",
+      "app_status": "error",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000015_715061",
+      "native_installed": 33,
+      "native_failed": 0,
+      "app_error": "Cilium API PUT /v1/endpoint/0 returned HTTP 500: \"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\""
+    },
+    {
+      "app": "tetragon/observer",
+      "ended_utc": "2026-11-29T09:35:58Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_978693",
+      "native_installed": 91,
+      "native_failed": 0,
+      "app_error": ""
+    },
+    {
+      "app": "tracee/monitor",
+      "ended_utc": "2026-11-29T09:49:23Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_919039",
+      "native_installed": 34,
+      "native_failed": 0,
+      "app_error": ""
+    },
+    {
+      "app": "katran",
+      "ended_utc": "2026-11-29T09:52:52Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_769967",
+      "native_installed": 1,
+      "native_failed": 0,
+      "app_error": ""
+    }
+  ],
+  "app_successes": 5,
+  "app_errors": 1,
+  "scope": "Frozen ARM TCG functional batch completed, five apps ok and Cilium startup error. Controller completion and Make rc0 do not imply all apps passed. Native installations and stressor outcomes are retained separately from policy-event equality. No timing rerun, retry or settings change."
+}
