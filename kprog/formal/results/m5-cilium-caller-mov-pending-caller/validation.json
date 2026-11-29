@@ -1,0 +1,155 @@
+{
+  "scope": "original MOV caller execution and pending GOT transfer in the current linked world",
+  "parent_commit": "fe6238988e1ad253787cfb52bc570d2630969e41",
+  "sources": {
+    "Arm64CiliumCallerMOVPendingCaller": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCaller.lean",
+      "sha256": "3b41344c1fb2b6517c0016fea324997c80689df7bb0bf79136032b6ca8178100"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-pending-caller/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-pending-caller/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7530200481414795,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCaller"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCaller"
+      ],
+      "exit": 0,
+      "seconds": 2.0470798015594482,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.644960641860962,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-pending-caller/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-pending-caller/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3611443042755127,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1827,
+  "root_queries": {
+    "Arm64CiliumCallerMOVPendingCaller": [
+      "source",
+      "start_run",
+      "leave",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "0f4e1405af56456db5a4bd63afbad1d99ffbf43c8a5298b3d3c620faed63a517",
+      "failure": "ActualLeanparser reserves prefix; ONLYunpublishedlemma name prefix->start_run and its use/unrunquery names. Fullsource/log/terminal raw+repo; source/native/169statements/defaultlimits unchanged."
+    }
+  ],
+  "observations": "OriginalADRPSource.restactualMOVlabelc reusesacceptedCURRENTMOVWrite.execute166steps andactualPendingCopy operand/storeeffect transfer. AddsONLY2prefix+1skip-to-originalGOTsuccessor=169steps withSAMEfinalheap/stores/Pending; actualnativeMOVReference.stepfromcurrentPCorigin+12/UnaffectedCodeword3/noError. Source8symbolpointer/tag7 andnative8GOTpage stayseparate. No fullintermediateRep/finalRep/Run/purity/nativeagreementoracle; no reproof/rerunaccepted166body. ActualsourceGOTwordrewrite/tag6/nativeGOTread/fullendpoint/currentFFIheap/wholeP remain.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
