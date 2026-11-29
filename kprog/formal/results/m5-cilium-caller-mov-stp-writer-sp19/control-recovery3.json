@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-29T19:18:03Z",
+  "failure": "Generic recipe had replaced full cilium labels but left short own accepted-output/index/cleanup names at write-tag19. Fix only own output/filename references; parent accepted/cleanup names remain actual parent.",
+  "changes": {
+    "audit": {
+      "before_sha256": "01e4290cd137deef096d3abeb09c575122ce9bd0aafca539e76adbcb555c6f87",
+      "after_sha256": "f9dc47acc4ad773a5a09b878ecc7d68c57ac053952ba0c34adffc0f3f3cde52a"
+    },
+    "publish": {
+      "before_sha256": "1d6db22dd1b3d552485fe3837f105e2767e44d2531a851bd274c4e317f460ebe",
+      "after_sha256": "070564d4a334bf64987704656200c071063ce91ff2ddf653df193b187182f31b"
+    },
+    "finish": {
+      "before_sha256": "39306d41269f0e0be9b6eec8b6d0db3367ac2da4a0cff8a4891ed42857f27ca5",
+      "after_sha256": "64f50440f4d6029ffd2b0d5b165c24f6decec71bd7727dabf77655f290d9f40d"
+    }
+  },
+  "proof_source_changed": false,
+  "accepted_checks_replayed": false,
+  "prefix_active_publisher_index": "May already use old write-tag19.index; preserve its normal commit/push then clean ONLYactual finished index against new Prefix accepted commit; audit will read corrected own output before first invocation."
+}
