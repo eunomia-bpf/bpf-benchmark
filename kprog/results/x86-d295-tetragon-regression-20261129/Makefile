@@ -39,3 +39,7 @@ map-ops-relink:
 .PHONY: map-ops-refresh
 map-ops-refresh:
 	python3 map_ops_refresh.py
+
+.PHONY: map-ops-capture
+map-ops-capture:
+	python3 capture_map_ops.py
