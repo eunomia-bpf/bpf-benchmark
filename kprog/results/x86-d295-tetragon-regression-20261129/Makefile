@@ -20,3 +20,7 @@ load-activity:
 .PHONY: tail-code
 tail-code:
 	python3 tail_code.py
+
+.PHONY: tail-helpers
+tail-helpers:
+	python3 tail_helpers.py
