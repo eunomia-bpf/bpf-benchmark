@@ -73,3 +73,7 @@ symbol-cache-publication:
 .PHONY: aggregate-composition
 aggregate-composition:
 	python3 aggregate_composition.py
+
+.PHONY: arm-case
+arm-case:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_case.py $(CASE)
