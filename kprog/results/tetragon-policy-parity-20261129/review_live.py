@@ -22,6 +22,13 @@ errors = {int(index): name for name, index in re.findall(
 operations = {int(index): name for name, index in re.findall(
     r'^\s*(MSG_OP_\w+)\s*=\s*(\d+)',
     (ROOT / 'vendor/bpf/tetragon/bpf/lib/msg_types.h').read_text(), re.M)}
+windows = {}
+for phase in {s['phase'] for s in state['snapshots']}:
+    log = Path(state['run']) / f'details/shim-logs/tetragon__observer.{phase}.log'
+    events = re.findall(r'^\[([\d.]+) [^]]+\] socket: cmd=(measure_start|measure_finish) ',
+                        log.read_text(), re.M)
+    windows[phase] = {kind: [float(t) for t, event in events if event == kind]
+                      for kind in ['measure_start', 'measure_finish']}
 snapshots = []
 for capture in state['snapshots']:
     if 'ended_monotonic' not in capture:
@@ -34,6 +41,12 @@ for capture in state['snapshots']:
                start=capture['started_monotonic'], end=capture['ended_monotonic'],
                workers_before=capture['workers_before'], workers_after=capture['workers_after'],
                policies=[], output_errors=[])
+    window = windows[capture['phase']]
+    row['within_shim_measurement_commands'] = bool(
+        window['measure_start'] and window['measure_finish'] and
+        min(window['measure_start']) <= row['start'] <= row['end'] <= max(window['measure_finish']))
+    row['measured_workers_observed'] = bool(row['within_shim_measurement_commands'] and
+                                           row['workers_before'] and row['workers_after'])
     for record in capture['maps']:
         ident = record['id']
         metadata = by_id[ident]
@@ -112,18 +125,50 @@ for phase in sorted({s['phase'] for s in snapshots}):
                     for action in actions} if len(values) > 1 else None)
             for (name, ident), values in sorted(policies.items(), key=lambda p: (str(p[0][0]), p[0][1]))],
         observed_error_deltas=error_deltas)
+    measured = {}
+    for row in rows:
+        if row['measured_workers_observed']:
+            for policy in row['policies']:
+                measured.setdefault((policy['name'], policy['map_id']), []).append(policy)
+    phases[phase]['measured_worker_policy_deltas'] = [dict(
+        name=name, map_id=ident, observations=len(values),
+        first_time=values[0]['time'], last_time=values[-1]['time'],
+        deltas={action: values[-1]['counters'][action] - values[0]['counters'][action]
+                for action in actions} if len(values) > 1 else None)
+        for (name, ident), values in sorted(measured.items(), key=lambda p: (str(p[0][0]), p[0][1]))]
+    measured_errors = []
+    for category in error_deltas:
+        observations = []
+        for row in rows:
+            if not row['measured_workers_observed']:
+                continue
+            for mapping in row['output_errors']:
+                if mapping['map_id'] != category['map_id']:
+                    continue
+                counts = {(v['operation'], v['error']): v['count'] for v in mapping['counts']}
+                observations.append(dict(time=mapping['time'], count=counts.get(
+                    (category['operation'], category['error']), 0)))
+        measured_errors.append(dict(map_id=category['map_id'], operation=category['operation'],
+            error=category['error'], observations=observations,
+            delta=observations[-1]['count'] - observations[0]['count']
+            if len(observations) > 1 else None))
+    phases[phase]['measured_worker_error_deltas'] = measured_errors
 result = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
               observer=str(source / 'observer.json'), observer_status=state['status'],
-              actions=actions, error_indices=errors, snapshots=snapshots, phases=phases,
+              actions=actions, error_indices=errors, measurement_commands=windows,
+              snapshots=snapshots, phases=phases,
               scope='Per-policy identity comes from kernel bpffs pin paths; hook associations '
               'come from program map IDs and pinned config_map paths. Counter differences '
               'use matching map IDs and actual per-map sample times, not sums across startup '
               'map sets. Send errors are per-CPU values summed by operation/error; zero '
               'entries remain in full raw captures. Deltas are observed intervals and need '
-              'not equal full worker windows. Missing phases are not parity evidence.')
+              'not equal full worker windows. Shim command intervals may include blocking '
+              'before actual workers start. measured_worker_policy_deltas require workers '
+              'before/after each capture inside those intervals, excluding the frozen '
+              'warmup. Missing phases are not parity evidence.')
 destination.write_text(json.dumps(result, indent=2) + '\n')
 for phase, data in phases.items():
     print(phase, [(p['name'], p['deltas']['POLICY_POST'] if p['deltas'] else None)
-                  for p in data['observed_policy_deltas']])
+                  for p in data['measured_worker_policy_deltas']])
     print('output errors', [(e['operation'], e['error'], e['delta'])
-                             for e in data['observed_error_deltas']])
+                             for e in data['measured_worker_error_deltas']])
