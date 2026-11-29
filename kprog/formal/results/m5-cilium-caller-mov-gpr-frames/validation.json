@@ -1,0 +1,157 @@
+{
+  "scope": "current GPR supplied-heap prefix observations and first actual initializer entry",
+  "parent_commit": "b1f241493df3566b5aa84b2b8db712f0e358e9c7",
+  "sources": {
+    "Arm64CiliumCallerMOVGPRFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrames.lean",
+      "sha256": "bb9dc5ec3b75954d96123a78649a4f03ea3bf051ea0e92971d0213b07a749bf1"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-frames/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-frames/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.649794578552246,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrames"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrames"
+      ],
+      "exit": 0,
+      "seconds": 1.8838269710540771,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.005612373352051,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-gpr-frames/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-gpr-frames/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.186717987060547,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1718,
+  "root_queries": {
+    "Arm64CiliumCallerMOVGPRFrames": [
+      "input_returns_initialized",
+      "literal_zero_initialized",
+      "first_from_defaults"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "8c340db32f11da2f07221f06641a7275a5b0e05fc20c6b4d06cc43506cabfec4",
+      "exit": 1,
+      "seconds": 1.9023678302764893,
+      "failure": "Only final first_source rewrite cannot match stage0 against stage(inputIndex0)",
+      "repair": "Closed Fin30->Fin31 zero equality lifted through stage; rewrite statement only, keeping dependent Stores and final states intact; same domain/default limits"
+    }
+  ],
+  "observations": "Current actual input6 outcome/local rights derive same Stores and source call/return. Mature data-only stored_prefix extends Initialized observations from ACTUALsupplied heap to i+1, never inferring them from pre-call heap. Same literal-zero current stores advance30to31. Actual current Defaults.after heap/temps/traces and its ABI/default/CB observations feed exact first GPR callback; count0 is vacuous on any supplied heap, whose actual local permissions derive count1. Full traces and actual store records retained.",
+  "axiom_scope": "actual3queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "No provider existence/purity/precall preservation/wholeheap initial-access equality/native agreement. ABI/default/CB reads retained at pre-GPR frontier; postcallback frames relative to actual supplied heap. Remaining30callback composition needs actual consecutive outcomes/observations; whole31prefix/native mapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
