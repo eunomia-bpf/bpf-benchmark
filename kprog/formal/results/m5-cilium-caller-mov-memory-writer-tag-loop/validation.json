@@ -1,0 +1,151 @@
+{
+  "scope": "current original tag loop and same payload store composition",
+  "parent_commit": "53ec11b47f6f9d3c895cf9f187856fa0d05f0f81",
+  "sources": {
+    "Arm64CiliumCallerMOVMemoryWriterTagLoop": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTagLoop.lean",
+      "sha256": "90341a2d6f57acbd8c32b7bb2f1915717a216fb9b91469dad71e87a142ff2c7e"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-tag-loop/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-tag-loop/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0264432430267334,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTagLoop"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTagLoop"
+      ],
+      "exit": 0,
+      "seconds": 2.2989988327026367,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5745692253112793,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-memory-writer-tag-loop/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-memory-writer-tag-loop/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.402609348297119,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1758,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemoryWriterTagLoop": [
+      "values",
+      "tag_frame",
+      "prepare",
+      "advance",
+      "data_values",
+      "from_payload"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Re-prove current-ge original tag-loop header7 deriving actual ti0/ts0 from writer index0, preserve tag10 through exact temps, compose actual current tag RMW/builtins and original loop exit2. Current tag/payload/word frames retain materialized arbitrary-base word and relative payload0. Compose actual payload builtin/loop with complete original tag loop on SAME payload/tag Store witnesses; selected payload/tag Mint64Writable and actual reached tag-word read only, no wholeinitialaccess/callbackpurity.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actual remaining firstSTR writer loops/completion/STP/code-aware MOV_l_c. Actual tag word read remains reached evidence and materialized word arbitrary base; relative payload0 does not claim native code address0. ActualFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
