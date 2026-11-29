@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/code-size-current-20261129/measure.py", line 217, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/code-size-current-20261129/measure.py", line 188, in main
+    result = partition(pair, capture, output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/results/code-size-current-20261129/measure.py", line 140, in partition
+    raise ValueError(('Local-function extent', blob, symbol.name))
+ValueError: ('Local-function extent', PosixPath('/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_212408_047725/post_rejit-start/linkcache/c67e799447d4/7addc32156b6109f.blob.bin'), 'data_event_bytes')
+make: *** [Makefile:3: measure] Error 1

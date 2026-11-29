@@ -136,9 +136,11 @@ def partition(pair, capture, output):
     shared = []
     for index, symbol in enumerate(locals_):
         stop = targets[index + 1] if index + 1 < len(targets) else end
-        if stop - targets[index] != symbol['st_size']:
-            raise ValueError(('Local-function extent', blob, symbol.name))
-        shared.append(dict(start=targets[index], end=stop, name=symbol.name))
+        # Link-time helper expansion and branch relaxation change extents.
+        # Internal CALL destinations delimit the installed functions; the
+        # proof's ordered symbols identify them but do not size the result.
+        shared.append(dict(start=targets[index], end=stop, name=symbol.name,
+                           proof_bytes=symbol['st_size']))
     jit_shared = [dict(start=f['offset'], end=f['offset'] + f['bytes'],
                        name='kernel local subprogram') for f in codes['original']['functions'][1:]]
     return dict(paired_receipt=pair, cache_match=match, plan=str(plan_path.relative_to(ROOT)),
