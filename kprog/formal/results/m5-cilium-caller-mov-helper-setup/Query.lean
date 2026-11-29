@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.with_entry_temps
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.with_entry_temps
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.from_scalars
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHelperSetup.from_scalars
