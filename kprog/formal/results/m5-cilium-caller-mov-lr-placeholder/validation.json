@@ -1,0 +1,157 @@
+{
+  "scope": "current-world source LR-placeholder zero store and flag-chain continuation",
+  "parent_commit": "275bba7a3bde2ad3850ec91d8ae512b30cdcdd41",
+  "sources": {
+    "Arm64CiliumCallerMOVLRPlaceholder": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVLRPlaceholder.lean",
+      "sha256": "5a8625600dbe5b03806a79db206205637f79beddc5eee42d340d5f88f2002cb6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-lr-placeholder/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-lr-placeholder/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.4426796436309814,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder"
+      ],
+      "exit": 0,
+      "seconds": 3.5867176055908203,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7008025646209717,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-lr-placeholder/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-lr-placeholder/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4105324745178223,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1722,
+  "root_queries": {
+    "Arm64CiliumCallerMOVLRPlaceholder": [
+      "resources",
+      "execute",
+      "from_flags"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "effc57c7617eb77dbf9dbc42814068ed9f95b110cc5ca575c652cad69f7ee655",
+      "exit": 1,
+      "seconds": 3.2906925678253174,
+      "failure": "Closed sizeof(tulong) alias did not simplify; initialize is reserved declaration token and causes parser cascades",
+      "repair": "Explicit kernel size8 certificate and public theorem name execute; no semantic/resource/domain/limit change"
+    }
+  ],
+  "observations": "Current795allocation derives LRLocal binding, freshness and owned8B range. Actual supplied Mint64 write permission derives exact original zero assignment, load/readback and three source internal steps to vectorStart. Same actual four-flag chain composes with exact heaps, temps and trace.",
+  "axiom_scope": "actual3queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Source placeholder0 is not architectural X30 or a native materialized return address. vectorStart is first vector callback directly; no _i initialization. Provider availability/purity/precall frame/native agreement remain unassumed. Vector/header/ABI/helper/source paths/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.from_flags
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVLRPlaceholder.from_flags
