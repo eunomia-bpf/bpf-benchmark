@@ -1,0 +1,23 @@
+{
+  "pid": 2805220,
+  "started_utc": "2026-11-29T20:08:13.481669+00:00",
+  "command": [
+    "setsid",
+    "nohup",
+    "make",
+    "-C",
+    "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129",
+    "map-ops-arm-refresh"
+  ],
+  "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-arm-refresh.launch.log",
+  "controller": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/controller.json",
+  "source_commit": "b4f7cfa0d7843c8b502f0369cbf88386f67c1c5e",
+  "preservation_commit": "b908a447fff5038073bfd28d4b2efdc9cfddee8a",
+  "fix_commit": "350a52e23281f518cf2aac0967d9fa393c22f996",
+  "images_before": {
+    "bpf-benchmark/kprog:current": "sha256:2f22f89c858a5c67a72be81fae0d52be6bfe7f7faf861a3f3035d672e449fa77",
+    "bpf-benchmark/runner-runtime:arm64": "sha256:a44a4db1494010408d39ea8f18efc79359008a046facb993b374960cb6b502f3"
+  },
+  "dry_run_returncode": 0,
+  "scope": "Existing canonicalARM components/image/root/defaultTCG6app recipes, imageEX then imageSH; rawrecords published before root retirement. No P/kernel/flags/framework changes. No build/app outcome read or claimed at launch."
+}
