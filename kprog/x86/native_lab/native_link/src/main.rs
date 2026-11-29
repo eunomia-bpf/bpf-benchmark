@@ -2335,7 +2335,7 @@ fn rewrite_arm64_pass(
                         // A map call takes the form of its own map, found by the map name in x0
                         // (lookups only); a call whose map is unknown, and every update, calls
                         // the helper, which dispatches on the map.
-                        let lookup_site = if reloc.target_name == "bpf_map_lookup_elem" && is_entry {
+                        let lookup_site = if reloc.target_name == "bpf_map_lookup_elem" {
                             reg_map_names[0].as_ref().and_then(|name| {
                                 lookup_sites
                                     .iter()
@@ -2347,7 +2347,7 @@ fn rewrite_arm64_pass(
                         };
                         // A map-in-map lookup returns an inner map, which takes the outer map's
                         // inner-template form (`<map>#inner` in the plan), as the verifier does.
-                        let inner_name = if reloc.target_name == "bpf_map_lookup_elem" && is_entry {
+                        let inner_name = if reloc.target_name == "bpf_map_lookup_elem" {
                             reg_map_names[0]
                                 .as_ref()
                                 .map(|m| format!("{m}#inner"))
@@ -2879,42 +2879,54 @@ mod tests {
     fn arm64_named_lookup_in_local_function_uses_map_target() {
         // Detect generic dispatch replacing a known map lookup merely because
         // the compiler outlined the source body into a local function.
-        let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
-        let text = object.section_id(StandardSection::Text);
-        let words = [0x94000000u32, 0xd65f03c0, // entry: bl local; ret
-                     0x90000000, 0xf9400000, 0x94000000, 0xd65f03c0];
-        for word in words { object.append_section_data(text, &word.to_le_bytes(), 4); }
-        let mut symbol = |name: &str, value, size, kind, section| object.add_symbol(WriteSymbol {
-            name: name.as_bytes().to_vec(), value, size, kind,
-            scope: SymbolScope::Linkage, weak: false, section, flags: SymbolFlags::None,
-        });
-        symbol("entry", 0, 8, SymbolKind::Text, WriteSymbolSection::Section(text));
-        let local = symbol("local", 8, 16, SymbolKind::Text, WriteSymbolSection::Section(text));
-        let map = symbol("known_map", 0, 0, SymbolKind::Data, WriteSymbolSection::Undefined);
-        let lookup = symbol("bpf_map_lookup_elem", 0, 0, SymbolKind::Text, WriteSymbolSection::Undefined);
-        for (offset, symbol, r_type) in [(0, local, R_AARCH64_CALL26),
-            (8, map, R_AARCH64_ADR_GOT_PAGE), (12, map, R_AARCH64_LD64_GOT_LO12_NC),
-            (16, lookup, R_AARCH64_CALL26)] {
-            object.add_relocation(text, WriteRelocation { offset, symbol, addend: 0,
-                flags: RelocationFlags::Elf { r_type } }).unwrap();
+        for inner in [false, true] {
+            let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
+            let text = object.section_id(StandardSection::Text);
+            let mut words = vec![0x94000000u32, 0xd65f03c0, // entry: bl local; ret
+                                0x90000000, 0xf9400000, 0x94000000, 0xd65f03c0];
+            if inner { words.insert(5, 0x94000000); }
+            for word in &words { object.append_section_data(text, &word.to_le_bytes(), 4); }
+            let mut symbol = |name: &str, value, size, kind, section| object.add_symbol(WriteSymbol {
+                name: name.as_bytes().to_vec(), value, size, kind,
+                scope: SymbolScope::Linkage, weak: false, section, flags: SymbolFlags::None,
+            });
+            symbol("entry", 0, 8, SymbolKind::Text, WriteSymbolSection::Section(text));
+            let local = symbol("local", 8, (words.len() as u64-2)*4, SymbolKind::Text, WriteSymbolSection::Section(text));
+            let map = symbol("known_map", 0, 0, SymbolKind::Data, WriteSymbolSection::Undefined);
+            let lookup = symbol("bpf_map_lookup_elem", 0, 0, SymbolKind::Text, WriteSymbolSection::Undefined);
+            for (offset, symbol, r_type) in [(0, local, R_AARCH64_CALL26),
+                (8, map, R_AARCH64_ADR_GOT_PAGE), (12, map, R_AARCH64_LD64_GOT_LO12_NC),
+                (16, lookup, R_AARCH64_CALL26)] {
+                object.add_relocation(text, WriteRelocation { offset, symbol, addend: 0,
+                    flags: RelocationFlags::Elf { r_type } }).unwrap();
+            }
+            if inner { object.add_relocation(text, WriteRelocation { offset: 20, symbol: lookup, addend: 0,
+                flags: RelocationFlags::Elf { r_type: R_AARCH64_CALL26 } }).unwrap(); }
+            let bytes = object.write().unwrap();
+            let elf = object::File::parse(bytes.as_slice()).unwrap();
+            let entry = find_symbol_by_name(&elf, "entry").unwrap();
+            let included = discover_reachable_arm64(&elf, &entry).unwrap();
+            let mut spec = LookupSiteSpec { kind: LookupKind::Hash, target_addr: 0x2222,
+                key_offset: 0, max_entries: 16, elem_size: 8, index_mask: 0,
+                value_offset: 0, percpu_base_addr: 0, map_name: Some("known_map".into()) };
+            let mut maps = HashMap::new();
+            if inner {
+                let mut template = spec.clone();
+                template.map_name = Some("known_map#inner".into());
+                maps.insert("known_map#inner".into(), template);
+                spec.kind = LookupKind::ArrayOfMaps;
+            }
+            let linked = rewrite_arm64(&elf, &entry, &included,
+                &HashMap::from([("bpf_map_lookup_elem".into(), 0x1111)]),
+                &HashMap::from([("known_map".into(), 0x3333)]), &HashMap::new(),
+                &[spec], &maps, false, true, false).unwrap();
+            let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
+                .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+            let typed = sequence(0x2222);
+            let generic = sequence(0x1111);
+            assert!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed));
+            assert!(!linked.blob.windows(generic.len()).any(|bytes| bytes == generic));
         }
-        let bytes = object.write().unwrap();
-        let elf = object::File::parse(bytes.as_slice()).unwrap();
-        let entry = find_symbol_by_name(&elf, "entry").unwrap();
-        let included = discover_reachable_arm64(&elf, &entry).unwrap();
-        let spec = LookupSiteSpec { kind: LookupKind::Hash, target_addr: 0x2222,
-            key_offset: 0, max_entries: 16, elem_size: 8, index_mask: 0,
-            value_offset: 0, percpu_base_addr: 0, map_name: Some("known_map".into()) };
-        let linked = rewrite_arm64(&elf, &entry, &included,
-            &HashMap::from([("bpf_map_lookup_elem".into(), 0x1111)]),
-            &HashMap::from([("known_map".into(), 0x3333)]), &HashMap::new(),
-            &[spec], &HashMap::new(), false, true, false).unwrap();
-        let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
-            .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
-        let typed = sequence(0x2222);
-        let generic = sequence(0x1111);
-        assert!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed));
-        assert!(!linked.blob.windows(generic.len()).any(|bytes| bytes == generic));
     }
 
     #[test]

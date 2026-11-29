@@ -1,0 +1,32 @@
+   Compiling native-link v0.1.0 (/workspaces/repository/kprog/x86/native_lab/native_link)
+warning: function `control_targets` is never used
+   --> src/x86_readonly_relocs.rs:238:15
+    |
+238 | pub(super) fn control_targets(elf: &object::File, sym: &SymInfo)
+    |               ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `target_offset` is never read
+   --> src/x86_readonly_relocs.rs:336:43
+    |
+336 |     AbsoluteCode { proof: ProofDataReloc, target_offset: u64 },
+    |     ------------ field in this variant    ^^^^^^^^^^^^^
+
+warning: `native-link` (bin "native-link" test) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 23.41s
+     Running unittests src/main.rs (/workspaces/repository/kprog/x86/native_lab/native_link/target/release/deps/native_link-62ccb5c6f5eda54e)
+native-link: entry=entry (43 bytes), 1 reachable symbol(s) total
+  - entry (vaddr 0x0, 43 bytes) [entry]
+native-link: wrote proof object 48 bytes, 3 reloc(s) -> /workspaces/repository/kprog/x86/native_lab/native_link/target/frozen-ir-test-1977085/input.proof.o
+native-link: arm64 entry=entry (80 bytes), 1 reachable symbol(s) total
+  - entry (vaddr 0x0, 80 bytes) [entry]
+native-link: wrote proof object 84 bytes, 5 reloc(s) -> /workspaces/repository/kprog/x86/native_lab/native_link/target/frozen-ir-test-1977085/input.proof.o
+native-link: entry=entry (15 bytes), 1 reachable symbol(s) total
+  - entry (vaddr 0x0, 15 bytes) [entry]
+native-link: wrote proof object 12 bytes, 2 reloc(s) -> /workspaces/repository/kprog/x86/native_lab/native_link/target/frozen-lpm-test-1977085/input.proof.o
+native-link: entry=entry (55 bytes), 1 reachable symbol(s) total
+  - entry (vaddr 0x0, 55 bytes) [entry]
+native-link: wrote proof object 53 bytes, 4 reloc(s) -> /workspaces/repository/kprog/x86/native_lab/native_link/target/frozen-lpm-test-1977085/input.proof.o
+error: test failed, to rerun pass `--bin native-link`
+make: *** [Makefile:45: native-link-tests] Error 101
