@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.sp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.sp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.flags_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.flags_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.vectors_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.vectors_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.registers
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.registers
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVRegisters.paired
