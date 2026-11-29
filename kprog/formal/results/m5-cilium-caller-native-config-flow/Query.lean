@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.fallthrough
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.fallthrough
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.context
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.context
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.fallthrough_context
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigFlow.fallthrough_context
