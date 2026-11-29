@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-29T17:35:02.180099+00:00",
+  "image": "sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2",
+  "parent_pid": 2726828,
+  "check_pid": 2735563,
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "run": "corpus/results/x86_kvm_corpus_20261129_172400_337537",
+      "app_status": "ok",
+      "app_error": "",
+      "baseline_present": true,
+      "native_present": true,
+      "native_installs": 14,
+      "native_failures": 0,
+      "raw_files": 6,
+      "raw_bytes": 142507,
+      "case_log": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/logs/20261129T172236Z-check-otelcol-ebpf-profiler_profiling.log",
+      "run_identity": "Observer exact run argument; frozen check log has empty run for OTel",
+      "observer_controller": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/observer.json"
+    },
+    {
+      "app": "bcc/set",
+      "run": "corpus/results/x86_kvm_corpus_20261129_172711_537247",
+      "app_status": "ok",
+      "app_error": "",
+      "baseline_present": true,
+      "native_present": true,
+      "native_installs": 25,
+      "native_failures": 0,
+      "raw_files": 6,
+      "raw_bytes": 167660,
+      "case_log": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/logs/20261129T172537Z-check-bcc_set.log",
+      "run_identity": "Frozen check log explicit run",
+      "observer_controller": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172711_537247/observer.json"
+    },
+    {
+      "app": "cilium/agent",
+      "run": "corpus/results/x86_kvm_corpus_20261129_173001_965355",
+      "app_status": "ok",
+      "app_error": "",
+      "baseline_present": true,
+      "native_present": true,
+      "native_installs": 99,
+      "native_failures": 0,
+      "raw_files": 6,
+      "raw_bytes": 402652,
+      "case_log": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/logs/20261129T172843Z-check-cilium_agent.log",
+      "run_identity": "Frozen check log explicit run",
+      "observer_controller": "kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/observer.json"
+    }
+  ],
+  "shutdown_fault": {
+    "case": "otelcol-ebpf-profiler/profiling",
+    "uptime_seconds": 150.375216,
+    "pc": "0x0",
+    "return_site": "netfs_unbuffered_write+0x2a7",
+    "comm": "kworker/u32:1",
+    "workqueue": "loop0 loop_rootcg_workfn",
+    "indirect_call_offset": "0x2a2",
+    "pointer_load": "mov 0xb0(%rbx),%rax",
+    "fault_rax": "0x0",
+    "measurement_finish": 147.460106,
+    "call_trace_has_bpf_or_native_frame": false,
+    "disassembly": "kprog/results/x86-d295-tetragon-regression-20261129/netfs-unbuffered-write.dis",
+    "kernel_sha256": "7e83c2f18c3c4b115c0bc45f2ad5828d6963b81adcb775e416999edfcb26dfa8",
+    "limit": "Fault site is a NULL netfs callback via retpoline during shutdown, not a native instruction. Origin of callback corruption/absence is not established; native corruption is not excluded from this stack alone."
+  },
+  "scope": "First three CLOSED cases of same frozen check; app raw counters retained including OTel both phases. Make0/OTel appok does not erase shutdown panic or empty frozen run path. No full-check or source-cause claim; Tetragon/Tracee/Katran continue."
+}

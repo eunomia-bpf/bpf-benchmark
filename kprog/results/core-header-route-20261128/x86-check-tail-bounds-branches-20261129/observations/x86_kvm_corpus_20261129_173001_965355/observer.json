@@ -1,0 +1,165 @@
+{
+  "app": "cilium/agent",
+  "started_monotonic": 80.470969134,
+  "scope": "Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.",
+  "phases": {
+    "baseline": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_173001_965355/details/shim-logs/cilium__agent.baseline.log",
+      "start_times": [
+        98.422707
+      ],
+      "finish_times": [
+        108.823267
+      ],
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 99.476718949,
+          "already_finished": false
+        },
+        {
+          "label": "late",
+          "monotonic": 106.493900113,
+          "already_finished": false
+        }
+      ],
+      "snapshots": [
+        {
+          "started_monotonic": 99.489151894,
+          "path": "baseline-start",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/baseline-start/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-start/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+                "",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/baseline-start/progs"
+              ],
+              "returncode": 0,
+              "log": "baseline-start/progs.log"
+            }
+          ],
+          "linkcache": [
+            {
+              "container": "860811f1d2e1",
+              "pid": 1809,
+              "source_exists": false
+            }
+          ],
+          "stress_pids": [],
+          "docker_ps_returncode": 0,
+          "ended_monotonic": 100.815294143
+        },
+        {
+          "started_monotonic": 106.505163027,
+          "path": "baseline-late",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/baseline-late/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-late/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [],
+          "ended_monotonic": 107.119765939
+        }
+      ]
+    },
+    "post_rejit": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_173001_965355/details/shim-logs/cilium__agent.post_rejit.log",
+      "start_times": [
+        142.773039
+      ],
+      "finish_times": [
+        153.31329
+      ],
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 143.898675154,
+          "already_finished": false
+        },
+        {
+          "label": "late",
+          "monotonic": 159.289687506,
+          "already_finished": false
+        }
+      ],
+      "snapshots": [
+        {
+          "started_monotonic": 143.909649131,
+          "path": "post_rejit-start",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/post_rejit-start/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+                "",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/post_rejit-start/progs"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/progs.log"
+            }
+          ],
+          "linkcache": [
+            {
+              "container": "860811f1d2e1",
+              "pid": 1809,
+              "source_exists": true,
+              "copied_files": 439
+            }
+          ],
+          "stress_pids": [],
+          "docker_ps_returncode": 0,
+          "ended_monotonic": 159.282294375
+        },
+        {
+          "started_monotonic": 159.299363379,
+          "path": "post_rejit-late",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_173001_965355/post_rejit-late/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-late/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [],
+          "ended_monotonic": 159.801371562
+        }
+      ]
+    }
+  },
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_173001_965355"
+}

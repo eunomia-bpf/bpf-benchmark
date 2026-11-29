@@ -1,0 +1,85 @@
+WARNING: No swap limit support
+WARNING: IPv4 forwarding is disabled
+Loaded image: bpf-benchmark/kprog:current
+WARNING: IPv4 forwarding is disabled. Networking will not work.
+IT_CORPUS_APPS=otelcol-ebpf-profiler/profiling BPFREJIT_CORPUS_BPF_STATS=1 \
+  BPFREJIT_SHIM_NATIVE_LOADER=post \
+  BPFREJIT_SHIM_NATIVE_MANIFEST=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json \
+  BPFREJIT_BENCH_PASSES= \
+  BPFREJIT_NATIVE_LOADER_SO=/usr/local/lib/bpfrejit/libnative_loader.so \
+  KEEP_WORKDIRS=all BPFREJIT_KEEP_ALL_WORKDIRS=1 SKIP_REJIT=norejit \
+  make -C /workspaces/repository __runtime-vm-corpus PLATFORM=kvm ARCH=x86 \
+  X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current X86_RUNNER_RUNTIME_IMAGE_TAR=/var/tmp/runtime.image.tar \
+  SAMPLES=1 WORKLOAD_DURATION=10
+make[1]: Entering directory '/workspaces/repository'
+install -d /run/bpf-benchmark-docker /run/bpf-benchmark-docker/data /run/bpf-benchmark-docker/exec
+truncate -s "${BPFREJIT_VM_DOCKER_DISK_SIZE:-64G}" /var/tmp/bpf-benchmark-docker.img
+mkfs.ext4 -F -q /var/tmp/bpf-benchmark-docker.img
+mount -o loop,discard /var/tmp/bpf-benchmark-docker.img /run/bpf-benchmark-docker
+dockerd --data-root /run/bpf-benchmark-docker/data --exec-root /run/bpf-benchmark-docker/exec --pidfile /run/bpf-benchmark-docker/docker.pid --host unix:///run/docker.sock --bridge=none --iptables=false --ip-masq=false --ip-forward=false >/run/bpf-benchmark-docker/dockerd.log 2>&1 &
+for _ in 1 2 3 4 5 6 7 8 9 10; do docker info >/dev/null 2>&1 && break; sleep 1; done
+docker info >/dev/null
+install -d "/workspaces/repository/corpus/results"
+"/workspaces/repository/runner/scripts/bpfrejit-install" --image "bpf-benchmark/kprog:current" "/var/tmp/runtime.image.tar"
+docker run --rm --privileged --pid=host --network=host --ipc=host --cgroupns=host -e BPFREJIT_INSIDE_RUNTIME_CONTAINER=1 -e HOME=/root -e TARGET="x86-kvm" -e RUN_TARGET_NAME="x86-kvm" -e RUN_TOKEN="46f74b41" -e RUN_TARGET_ARCH="x86_64" -e RUN_EXECUTOR="kvm" -e RUN_REMOTE_PYTHON_BIN="python3" -e RUN_RUNTIME_PYTHON_BIN="python3" -e RUN_BPFTOOL_BIN="bpftool" -e RUN_NATIVE_REPOS_CSV="bcc,katran,tracee,tetragon" -e SAMPLES="1"      -e FUZZ_ROUNDS="1000"  -e WORKLOAD_DURATION="10" -e KEEP_WORKDIRS="all"  -e BPFREJIT_CORPUS_APPS="otelcol-ebpf-profiler/profiling" -e SKIP_REJIT="norejit"           -e BPFREJIT_CORPUS_BPF_STATS="1" -e BPFREJIT_SHIM_NATIVE_LOADER="post" -e BPFREJIT_SHIM_NATIVE_MANIFEST="/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json"  -e BPFREJIT_NATIVE_LOADER_SO="/usr/local/lib/bpfrejit/libnative_loader.so"  -w "/workspaces/repository" -v /sys:/sys -v /sys/fs/bpf:/sys/fs/bpf -v /sys/kernel/debug:/sys/kernel/debug -v /lib/modules:/lib/modules:ro -v /boot:/boot:ro -v "/workspaces/repository/corpus/results:/workspaces/repository/corpus/results" "bpf-benchmark/kprog:current" python3 -m corpus.driver
+{"app": "otelcol-ebpf-profiler/profiling", "event": "app_start", "runner": "otelcol-ebpf-profiler", "workload": "otel_mixed_workload"}
+{"app": "otelcol-ebpf-profiler/profiling", "event": "measurement_start", "phase": "baseline", "runner": "otelcol-ebpf-profiler", "samples": 1, "workload": "otel_mixed_workload"}
+{"app": "otelcol-ebp[  150.375216] BUG: kernel NULL pointer dereference, address: 0000000000000000
+[  150.376327] ACPI: PM: Preparing to enter system sleep state S5
+[  150.377080] #PF: supervisor instruction fetch in kernel mode
+[  150.378027] kvm: exiting hardware virtualization
+[  150.378792] #PF: error_code(0x0010) - not-present page
+[  150.380255] PGD 0 P4D 0 
+[  150.380649] Oops: Oops: 0010 [#1] SMP NOPTI
+[  150.381265] CPU: 4 UID: 0 PID: 57 Comm: kworker/u32:1 Tainted: G           OE       7.0.0-rc2+ #30 PREEMPT(lazy) 
+[  150.382768] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  150.383546] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  150.385161] Workqueue: loop0 loop_rootcg_workfn
+[  150.385839] RIP: 0010:0x0
+[  150.386239] Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+[  150.387180] RSP: 0018:ffffd45480227ce0 EFLAGS: 00010206
+[  150.387948] RAX: 0000000000000000 RBX: ffff8c66821f7480 RCX: 000000000000007f
+[  150.388976] RDX: 0000000000000001 RSI: 00000000000139d8 RDI: ffff8c6685907300
+[  150.390001] RBP: ffff8c6685907300 R08: ffff8c6748eae800 R09: 0000000000001000
+[  150.391034] R10: ffffd45480227bf8 R11: ffffd45480227b28 R12: ffff8c66821f7510
+[  150.392060] R13: ffff8c6685907388 R14: 0000000000000000 R15: ffff8c6685695020
+[  150.393135] FS:  0000000000000000(0000) GS:ffff8c75f6a68000(0000) knlGS:0000000000000000
+[  150.394291] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  150.395125] CR2: ffffffffffffffd6 CR3: 0000000109183001 CR4: 0000000000772ef0
+[  150.396147] PKRU: 55555554
+[  150.396559] Call Trace:
+[  150.396931]  <TASK>
+[  150.397264]  netfs_unbuffered_write+0x2a7/0x490
+[  150.397955]  netfs_unbuffered_write_iter_locked+0x1db/0x240
+[  150.398789]  netfs_unbuffered_write_iter+0x11f/0x200
+[  150.399521]  lo_rw_aio.isra.0+0x262/0x2a0
+[  150.400112]  loop_process_work+0x87/0x3f0
+[  150.400705]  process_one_work+0x190/0x3d0
+[  150.401298]  worker_thread+0x192/0x300
+[  150.401862]  ? __pfx_worker_thread+0x10/0x10
+[  150.402503]  kthread+0xdf/0x120
+[  150.402987]  ? __pfx_kthread+0x10/0x10
+[  150.403559]  ret_from_fork+0x1b1/0x260
+[  150.404111]  ? __pfx_kthread+0x10/0x10
+[  150.404727]  ret_from_fork_asm+0x1a/0x30
+[  150.405319]  </TASK>
+[  150.405665] Modules linked in: xfrm_user(E) xfrm_algo(E) xt_set(E) ip_set(E) nft_chain_nat(E) nf_nat(E) xt_addrtype(E) nft_compat(E) nf_tables(E) nfnetlink(E) bpf_x86_native_lab(OE) sr_mod(E) cdrom(E) sg(E) ghash_clmulni_intel(E) kvm_intel(E) ata_piix(E) mousedev(E) libata(E) kvm(E) i2c_piix4(E) psmouse(E) scsi_mod(E) i2c_smbus(E) vmw_vsock_virtio_transport(E) irqbypass(E) scsi_common(E) i2c_core(E) button(E) vmw_vsock_vmci_transport(E) vmw_vmci(E) vsock_loopback(E) vmw_vsock_virtio_transport_common(E) vsock(E) atkbd(E) vivaldi_fmap(E) libps2(E) i8042(E) serio(E) virtio_mmio(E) virtiofs(E) fuse(E)
+[  150.413033] CR2: 0000000000000000
+[  150.413545] ---[ end trace 0000000000000000 ]---
+[  150.414216] RIP: 0010:0x0
+[  150.414626] Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+[  150.415570] RSP: 0018:ffffd45480227ce0 EFLAGS: 00010206
+[  150.416328] RAX: 0000000000000000 RBX: ffff8c66821f7480 RCX: 000000000000007f
+[  150.417357] RDX: 0000000000000001 RSI: 00000000000139d8 RDI: ffff8c6685907300
+[  150.418380] RBP: ffff8c6685907300 R08: ffff8c6748eae800 R09: 0000000000001000
+[  150.419425] R10: ffffd45480227bf8 R11: ffffd45480227b28 R12: ffff8c66821f7510
+[  150.420458] R13: ffff8c6685907388 R14: 0000000000000000 R15: ffff8c6685695020
+[  150.421495] FS:  0000000000000000(0000) GS:ffff8c75f6a68000(0000) knlGS:0000000000000000
+[  150.422685] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  150.423527] CR2: ffffffffffffffd6 CR3: 0000000109183001 CR4: 0000000000772ef0
+[  150.424568] PKRU: 55555554
+[  150.424979] Kernel panic - not syncing: Fatal exception
+[  150.426612] Kernel Offset: 0x5000000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[  150.428129] Rebooting in 30 seconds..
+rm -f /var/tmp/kprog-tmp/one-image/var-tmp/bpf-benchmark-docker.img
+make[1]: Leaving directory '/workspaces/repository'

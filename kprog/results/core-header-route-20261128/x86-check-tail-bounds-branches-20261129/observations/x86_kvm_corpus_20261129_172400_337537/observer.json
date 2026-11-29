@@ -1,0 +1,170 @@
+{
+  "app": "otelcol-ebpf-profiler/profiling",
+  "started_monotonic": 85.552030974,
+  "scope": "Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.",
+  "phases": {
+    "baseline": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_172400_337537/details/shim-logs/otelcol-ebpf-profiler__profiling.baseline.log",
+      "start_times": [
+        98.15506
+      ],
+      "finish_times": [
+        109.786449
+      ],
+      "work_snapshot_attempted": 99.304620381,
+      "snapshots": [
+        {
+          "started_monotonic": 99.387572292,
+          "path": "baseline-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/baseline-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-work/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/baseline-work/unwind-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-work/unwind-maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            1895,
+            1904
+          ],
+          "ended_monotonic": 109.72286126
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 110.019480763,
+          "already_finished": true
+        },
+        {
+          "label": "late",
+          "monotonic": 110.025053364,
+          "already_finished": true
+        }
+      ]
+    },
+    "post_rejit": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_172400_337537/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "start_times": [
+        132.765435
+      ],
+      "finish_times": [],
+      "work_snapshot_attempted": 133.743546342,
+      "snapshots": [
+        {
+          "started_monotonic": 133.901465866,
+          "path": "post_rejit-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-work/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-work/unwind-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-work/unwind-maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            2088,
+            2091
+          ],
+          "ended_monotonic": 146.411334383
+        },
+        {
+          "started_monotonic": 146.952543598,
+          "path": "post_rejit-start",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/unwind-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/unwind-maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+                "",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/progs"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/progs.log"
+            }
+          ],
+          "linkcache": [
+            {
+              "container": "fbd34fdecabc",
+              "pid": 1800,
+              "source_exists": true
+            }
+          ],
+          "stress_pids": [],
+          "docker_ps_returncode": 0,
+          "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py\", line 35, in snapshot\n    if src.exists():shutil.copytree(src,dest,symlinks=True);row['copied_files']=sum(x.is_file() for x in dest.rglob('*'))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/shutil.py\", line 600, in copytree\n    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/shutil.py\", line 554, in _copytree\n    raise Error(errors)\nshutil.Error: [('/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.map-patches.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/88825bd57a749032.map-patches.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.map-patches.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/00410de7b51063e4.tmp.1926.1933.blob.frozen.proof.o', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/00410de7b51063e4.tmp.1926.1933.blob.frozen.proof.o', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/00410de7b51063e4.tmp.1926.1933.blob.frozen.proof.o'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/a2523e816bf577be.tmp.1926.1933.link-plan.json', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/a2523e816bf577be.tmp.1926.1933.link-plan.json', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/a2523e816bf577be.tmp.1926.1933.link-plan.json'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.tmp.1926.1933.link-plan.json', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/d53d6b2e7effdb32.tmp.1926.1933.link-plan.json', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.tmp.1926.1933.link-plan.json'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.tmp.1926.1933.link-plan.json', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/88825bd57a749032.tmp.1926.1933.link-plan.json', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.tmp.1926.1933.link-plan.json'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.tmp.1926.1933.blob.frozen.proof.o', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/d53d6b2e7effdb32.tmp.1926.1933.blob.frozen.proof.o', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.tmp.1926.1933.blob.frozen.proof.o'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/00410de7b51063e4.abi.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/00410de7b51063e4.abi.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/00410de7b51063e4.abi.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/d4ad4aaf3d1ca2f1.proof.o', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/d4ad4aaf3d1ca2f1.proof.o', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/d4ad4aaf3d1ca2f1.proof.o'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/09916eebcdc11ee8.blob.bin', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/09916eebcdc11ee8.blob.bin', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/09916eebcdc11ee8.blob.bin'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/81b469301c56eb98.map-patches.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/81b469301c56eb98.map-patches.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/81b469301c56eb98.map-patches.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/42dc14732e7fc128.map-patches.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/42dc14732e7fc128.map-patches.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/42dc14732e7fc128.map-patches.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.relocs.bin', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/88825bd57a749032.relocs.bin', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/88825bd57a749032.relocs.bin'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/a2523e816bf577be.map-patches.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/a2523e816bf577be.map-patches.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/a2523e816bf577be.map-patches.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.map-patches.tsv', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/d53d6b2e7effdb32.map-patches.tsv', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/d53d6b2e7effdb32.map-patches.tsv'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/0dcdaa4d12fb06ff.blob.bin', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/0dcdaa4d12fb06ff.blob.bin', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/0dcdaa4d12fb06ff.blob.bin'\"), ('/proc/1800/root/tmp/native_kernel_link_cache/a380b4aac1dd952d.blob.bin', '/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc/a380b4aac1dd952d.blob.bin', \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache/a380b4aac1dd952d.blob.bin'\"), (PosixPath('/proc/1800/root/tmp/native_kernel_link_cache'), PosixPath('/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-tail-bounds-branches-20261129/observations/x86_kvm_corpus_20261129_172400_337537/post_rejit-start/linkcache/fbd34fdecabc'), \"[Errno 2] No such file or directory: '/proc/1800/root/tmp/native_kernel_link_cache'\")]\n",
+          "ended_monotonic": 150.307047407
+        },
+        {
+          "started_monotonic": 150.323718759,
+          "path": "post_rejit-late",
+          "commands": [],
+          "linkcache": []
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 146.813106369,
+          "already_finished": false
+        },
+        {
+          "label": "late",
+          "monotonic": 150.315173296,
+          "already_finished": false
+        }
+      ]
+    }
+  },
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_172400_337537"
+}

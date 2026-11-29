@@ -1,0 +1,263 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff81741bf0 <netfs_unbuffered_write>:
+ffffffff81741bf0:	e8 9b df b3 ff       	call   ffffffff8127fb90 <__fentry__>
+ffffffff81741bf5:	41 55                	push   %r13
+ffffffff81741bf7:	41 54                	push   %r12
+ffffffff81741bf9:	4c 8d a7 90 00 00 00 	lea    0x90(%rdi),%r12
+ffffffff81741c00:	55                   	push   %rbp
+ffffffff81741c01:	53                   	push   %rbx
+ffffffff81741c02:	80 bf 4d 02 00 00 0b 	cmpb   $0xb,0x24d(%rdi)
+ffffffff81741c09:	48 89 fb             	mov    %rdi,%rbx
+ffffffff81741c0c:	75 0b                	jne    ffffffff81741c19 <netfs_unbuffered_write+0x29>
+ffffffff81741c0e:	48 8b 47 40          	mov    0x40(%rdi),%rax
+ffffffff81741c12:	f0 ff 80 54 01 00 00 	lock incl 0x154(%rax)
+ffffffff81741c19:	48 8b 83 00 02 00 00 	mov    0x200(%rbx),%rax
+ffffffff81741c20:	31 ed                	xor    %ebp,%ebp
+ffffffff81741c22:	48 89 83 d8 00 00 00 	mov    %rax,0xd8(%rbx)
+ffffffff81741c29:	48 85 ed             	test   %rbp,%rbp
+ffffffff81741c2c:	0f 84 74 02 00 00    	je     ffffffff81741ea6 <netfs_unbuffered_write+0x2b6>
+ffffffff81741c32:	48 8b 85 88 00 00 00 	mov    0x88(%rbp),%rax
+ffffffff81741c39:	f6 c4 04             	test   $0x4,%ah
+ffffffff81741c3c:	0f 85 fa 00 00 00    	jne    ffffffff81741d3c <netfs_unbuffered_write+0x14c>
+ffffffff81741c42:	48 8b 55 50          	mov    0x50(%rbp),%rdx
+ffffffff81741c46:	48 8b 83 e0 01 00 00 	mov    0x1e0(%rbx),%rax
+ffffffff81741c4d:	48 2b 83 e8 01 00 00 	sub    0x1e8(%rbx),%rax
+ffffffff81741c54:	48 39 d0             	cmp    %rdx,%rax
+ffffffff81741c57:	73 07                	jae    ffffffff81741c60 <netfs_unbuffered_write+0x70>
+ffffffff81741c59:	48 89 45 50          	mov    %rax,0x50(%rbp)
+ffffffff81741c5d:	48 89 c2             	mov    %rax,%rdx
+ffffffff81741c60:	48 85 d2             	test   %rdx,%rdx
+ffffffff81741c63:	0f 84 ec 00 00 00    	je     ffffffff81741d55 <netfs_unbuffered_write+0x165>
+ffffffff81741c69:	8b 8b a0 00 00 00    	mov    0xa0(%rbx),%ecx
+ffffffff81741c6f:	48 8b 93 98 00 00 00 	mov    0x98(%rbx),%rdx
+ffffffff81741c76:	48 8d 7d 38          	lea    0x38(%rbp),%rdi
+ffffffff81741c7a:	31 f6                	xor    %esi,%esi
+ffffffff81741c7c:	e8 af 0d 00 00       	call   ffffffff81742a30 <netfs_limit_iter>
+ffffffff81741c81:	48 89 45 68          	mov    %rax,0x68(%rbp)
+ffffffff81741c85:	48 3b 45 50          	cmp    0x50(%rbp),%rax
+ffffffff81741c89:	73 04                	jae    ffffffff81741c8f <netfs_unbuffered_write+0x9f>
+ffffffff81741c8b:	48 89 45 50          	mov    %rax,0x50(%rbp)
+ffffffff81741c8f:	89 83 ac 00 00 00    	mov    %eax,0xac(%rbx)
+ffffffff81741c95:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ffffffff81741c9a:	48 8b 83 b8 00 00 00 	mov    0xb8(%rbx),%rax
+ffffffff81741ca1:	48 89 ef             	mov    %rbp,%rdi
+ffffffff81741ca4:	e8 d7 0f 8d 00       	call   ffffffff82012c80 <__x86_indirect_thunk_array>
+ffffffff81741ca9:	4c 89 e6             	mov    %r12,%rsi
+ffffffff81741cac:	48 89 df             	mov    %rbx,%rdi
+ffffffff81741caf:	e8 dc 5a 00 00       	call   ffffffff81747790 <netfs_wait_for_in_progress_stream>
+ffffffff81741cb4:	48 8b 85 88 00 00 00 	mov    0x88(%rbp),%rax
+ffffffff81741cbb:	f6 c4 02             	test   $0x2,%ah
+ffffffff81741cbe:	0f 85 f6 00 00 00    	jne    ffffffff81741dba <netfs_unbuffered_write+0x1ca>
+ffffffff81741cc4:	48 8b 85 88 00 00 00 	mov    0x88(%rbp),%rax
+ffffffff81741ccb:	f6 c4 04             	test   $0x4,%ah
+ffffffff81741cce:	0f 85 27 03 00 00    	jne    ffffffff81741ffb <netfs_unbuffered_write+0x40b>
+ffffffff81741cd4:	48 89 ea             	mov    %rbp,%rdx
+ffffffff81741cd7:	4c 89 e6             	mov    %r12,%rsi
+ffffffff81741cda:	48 89 df             	mov    %rbx,%rdi
+ffffffff81741cdd:	e8 7e fa ff ff       	call   ffffffff81741760 <netfs_unbuffered_write_collect>
+ffffffff81741ce2:	48 8b 93 e8 01 00 00 	mov    0x1e8(%rbx),%rdx
+ffffffff81741ce9:	48 3b 93 e0 01 00 00 	cmp    0x1e0(%rbx),%rdx
+ffffffff81741cf0:	73 63                	jae    ffffffff81741d55 <netfs_unbuffered_write+0x165>
+ffffffff81741cf2:	48 83 7b 50 00       	cmpq   $0x0,0x50(%rbx)
+ffffffff81741cf7:	0f 84 b5 01 00 00    	je     ffffffff81741eb2 <netfs_unbuffered_write+0x2c2>
+ffffffff81741cfd:	48 03 93 00 02 00 00 	add    0x200(%rbx),%rdx
+ffffffff81741d04:	4c 89 e6             	mov    %r12,%rsi
+ffffffff81741d07:	48 89 df             	mov    %rbx,%rdi
+ffffffff81741d0a:	e8 a1 bc 00 00       	call   ffffffff8174d9b0 <netfs_prepare_write>
+ffffffff81741d0f:	48 8b ab 90 00 00 00 	mov    0x90(%rbx),%rbp
+ffffffff81741d16:	48 c7 83 d0 00 00 00 	movq   $0x0,0xd0(%rbx)
+ffffffff81741d1d:	00 00 00 00 
+ffffffff81741d21:	48 c7 83 90 00 00 00 	movq   $0x0,0x90(%rbx)
+ffffffff81741d28:	00 00 00 00 
+ffffffff81741d2c:	48 8b 85 88 00 00 00 	mov    0x88(%rbp),%rax
+ffffffff81741d33:	f6 c4 04             	test   $0x4,%ah
+ffffffff81741d36:	0f 84 06 ff ff ff    	je     ffffffff81741c42 <netfs_unbuffered_write+0x52>
+ffffffff81741d3c:	48 0f bf 75 7c       	movswq 0x7c(%rbp),%rsi
+ffffffff81741d41:	48 89 ef             	mov    %rbp,%rdi
+ffffffff81741d44:	e8 f7 a4 00 00       	call   ffffffff8174c240 <netfs_write_subrequest_terminated>
+ffffffff81741d49:	48 0f bf 45 7c       	movswq 0x7c(%rbp),%rax
+ffffffff81741d4e:	48 89 83 f0 01 00 00 	mov    %rax,0x1f0(%rbx)
+ffffffff81741d55:	31 ed                	xor    %ebp,%ebp
+ffffffff81741d57:	e9 85 01 00 00       	jmp    ffffffff81741ee1 <netfs_unbuffered_write+0x2f1>
+ffffffff81741d5c:	65 8b 05 d1 e2 b6 02 	mov    %gs:0x2b6e2d1(%rip),%eax        # ffffffff842b0034 <cpu_number>
+ffffffff81741d63:	48 0f a3 05 b5 97 22 	bt     %rax,0x22297b5(%rip)        # ffffffff8396b520 <__cpu_online_mask>
+ffffffff81741d6a:	02 
+ffffffff81741d6b:	0f 83 29 ff ff ff    	jae    ffffffff81741c9a <netfs_unbuffered_write+0xaa>
+ffffffff81741d71:	4c 8b 2d 68 a1 0a 02 	mov    0x20aa168(%rip),%r13        # ffffffff837ebee0 <tracepoint_srcu>
+ffffffff81741d78:	65 49 ff 45 00       	incq   %gs:0x0(%r13)
+ffffffff81741d7d:	48 8b 05 f4 3a 1e 02 	mov    0x21e3af4(%rip),%rax        # ffffffff83925878 <__tracepoint_netfs_sreq+0x38>
+ffffffff81741d84:	48 85 c0             	test   %rax,%rax
+ffffffff81741d87:	74 11                	je     ffffffff81741d9a <netfs_unbuffered_write+0x1aa>
+ffffffff81741d89:	48 8b 78 08          	mov    0x8(%rax),%rdi
+ffffffff81741d8d:	ba 21 00 00 00       	mov    $0x21,%edx
+ffffffff81741d92:	48 89 ee             	mov    %rbp,%rsi
+ffffffff81741d95:	e8 e6 2b 8d 00       	call   ffffffff82014980 <__SCT__tp_func_netfs_sreq>
+ffffffff81741d9a:	48 b8 df be 7e 83 ff 	movabs $0xffffffff837ebedf,%rax
+ffffffff81741da1:	ff ff ff 
+ffffffff81741da4:	48 3d ff ef ff ff    	cmp    $0xffffffffffffefff,%rax
+ffffffff81741daa:	0f 87 ea fe ff ff    	ja     ffffffff81741c9a <netfs_unbuffered_write+0xaa>
+ffffffff81741db0:	65 49 ff 45 08       	incq   %gs:0x8(%r13)
+ffffffff81741db5:	e9 e0 fe ff ff       	jmp    ffffffff81741c9a <netfs_unbuffered_write+0xaa>
+ffffffff81741dba:	b8 f5 ff ff ff       	mov    $0xfffffff5,%eax
+ffffffff81741dbf:	66 89 45 7c          	mov    %ax,0x7c(%rbp)
+ffffffff81741dc3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ffffffff81741dc8:	48 8b 75 70          	mov    0x70(%rbp),%rsi
+ffffffff81741dcc:	48 85 f6             	test   %rsi,%rsi
+ffffffff81741dcf:	0f 85 87 01 00 00    	jne    ffffffff81741f5c <netfs_unbuffered_write+0x36c>
+ffffffff81741dd5:	80 bb ea 00 00 00 05 	cmpb   $0x5,0xea(%rbx)
+ffffffff81741ddc:	0f 84 93 01 00 00    	je     ffffffff81741f75 <netfs_unbuffered_write+0x385>
+ffffffff81741de2:	4c 8d ad 88 00 00 00 	lea    0x88(%rbp),%r13
+ffffffff81741de9:	49 0f ba 75 00 09    	btrq   $0x9,0x0(%r13)
+ffffffff81741def:	49 0f ba 75 00 06    	btrq   $0x6,0x0(%r13)
+ffffffff81741df5:	49 0f ba 75 00 0a    	btrq   $0xa,0x0(%r13)
+ffffffff81741dfb:	48 8b 83 78 01 00 00 	mov    0x178(%rbx),%rax
+ffffffff81741e02:	be 01 00 00 00       	mov    $0x1,%esi
+ffffffff81741e07:	48 89 ef             	mov    %rbp,%rdi
+ffffffff81741e0a:	48 89 45 38          	mov    %rax,0x38(%rbp)
+ffffffff81741e0e:	48 8b 83 80 01 00 00 	mov    0x180(%rbx),%rax
+ffffffff81741e15:	48 89 45 40          	mov    %rax,0x40(%rbp)
+ffffffff81741e19:	48 8b 83 88 01 00 00 	mov    0x188(%rbx),%rax
+ffffffff81741e20:	48 89 45 48          	mov    %rax,0x48(%rbp)
+ffffffff81741e24:	48 8b 83 90 01 00 00 	mov    0x190(%rbx),%rax
+ffffffff81741e2b:	48 89 45 50          	mov    %rax,0x50(%rbp)
+ffffffff81741e2f:	48 8b 83 98 01 00 00 	mov    0x198(%rbx),%rax
+ffffffff81741e36:	48 89 45 58          	mov    %rax,0x58(%rbp)
+ffffffff81741e3a:	48 8b 83 e8 01 00 00 	mov    0x1e8(%rbx),%rax
+ffffffff81741e41:	48 03 83 00 02 00 00 	add    0x200(%rbx),%rax
+ffffffff81741e48:	48 89 45 60          	mov    %rax,0x60(%rbp)
+ffffffff81741e4c:	48 8b 83 e0 01 00 00 	mov    0x1e0(%rbx),%rax
+ffffffff81741e53:	48 2b 83 e8 01 00 00 	sub    0x1e8(%rbx),%rax
+ffffffff81741e5a:	80 85 84 00 00 00 01 	addb   $0x1,0x84(%rbp)
+ffffffff81741e61:	48 89 45 68          	mov    %rax,0x68(%rbp)
+ffffffff81741e65:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+ffffffff81741e6a:	48 c7 45 70 00 00 00 	movq   $0x0,0x70(%rbp)
+ffffffff81741e71:	00 
+ffffffff81741e72:	48 89 83 98 00 00 00 	mov    %rax,0x98(%rbx)
+ffffffff81741e79:	c7 83 a0 00 00 00 ff 	movl   $0x7fffffff,0xa0(%rbx)
+ffffffff81741e80:	ff ff 7f 
+ffffffff81741e83:	e8 38 62 00 00       	call   ffffffff817480c0 <netfs_get_subrequest>
+ffffffff81741e88:	48 8b 83 b0 00 00 00 	mov    0xb0(%rbx),%rax
+ffffffff81741e8f:	48 89 ef             	mov    %rbp,%rdi
+ffffffff81741e92:	e8 e9 0d 8d 00       	call   ffffffff82012c80 <__x86_indirect_thunk_array>
+ffffffff81741e97:	49 0f ba 6d 00 08    	btsq   $0x8,0x0(%r13)
+ffffffff81741e9d:	48 85 ed             	test   %rbp,%rbp
+ffffffff81741ea0:	0f 85 8c fd ff ff    	jne    ffffffff81741c32 <netfs_unbuffered_write+0x42>
+ffffffff81741ea6:	48 8b 93 e8 01 00 00 	mov    0x1e8(%rbx),%rdx
+ffffffff81741ead:	e9 4b fe ff ff       	jmp    ffffffff81741cfd <netfs_unbuffered_write+0x10d>
+ffffffff81741eb2:	65 48 8b 05 5e e1 b6 	mov    %gs:0x2b6e15e(%rip),%rax        # ffffffff842b0018 <current_task>
+ffffffff81741eb9:	02 
+ffffffff81741eba:	48 8b 08             	mov    (%rax),%rcx
+ffffffff81741ebd:	83 e1 04             	and    $0x4,%ecx
+ffffffff81741ec0:	75 0b                	jne    ffffffff81741ecd <netfs_unbuffered_write+0x2dd>
+ffffffff81741ec2:	48 8b 00             	mov    (%rax),%rax
+ffffffff81741ec5:	a8 02                	test   $0x2,%al
+ffffffff81741ec7:	0f 84 30 fe ff ff    	je     ffffffff81741cfd <netfs_unbuffered_write+0x10d>
+ffffffff81741ecd:	48 83 fa 01          	cmp    $0x1,%rdx
+ffffffff81741ed1:	19 ed                	sbb    %ebp,%ebp
+ffffffff81741ed3:	81 e5 04 fe ff ff    	and    $0xfffffe04,%ebp
+ffffffff81741ed9:	83 ed 04             	sub    $0x4,%ebp
+ffffffff81741edc:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ffffffff81741ee1:	48 89 df             	mov    %rbx,%rdi
+ffffffff81741ee4:	e8 57 fa ff ff       	call   ffffffff81741940 <netfs_unbuffered_write_done>
+ffffffff81741ee9:	89 e8                	mov    %ebp,%eax
+ffffffff81741eeb:	5b                   	pop    %rbx
+ffffffff81741eec:	5d                   	pop    %rbp
+ffffffff81741eed:	41 5c                	pop    %r12
+ffffffff81741eef:	41 5d                	pop    %r13
+ffffffff81741ef1:	e9 ba 19 8d 00       	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+ffffffff81741ef6:	65 8b 05 37 e1 b6 02 	mov    %gs:0x2b6e137(%rip),%eax        # ffffffff842b0034 <cpu_number>
+ffffffff81741efd:	48 0f a3 05 1b 96 22 	bt     %rax,0x222961b(%rip)        # ffffffff8396b520 <__cpu_online_mask>
+ffffffff81741f04:	02 
+ffffffff81741f05:	0f 83 bd fe ff ff    	jae    ffffffff81741dc8 <netfs_unbuffered_write+0x1d8>
+ffffffff81741f0b:	4c 8b 2d ce 9f 0a 02 	mov    0x20a9fce(%rip),%r13        # ffffffff837ebee0 <tracepoint_srcu>
+ffffffff81741f12:	65 49 ff 45 00       	incq   %gs:0x0(%r13)
+ffffffff81741f17:	48 8b 05 5a 39 1e 02 	mov    0x21e395a(%rip),%rax        # ffffffff83925878 <__tracepoint_netfs_sreq+0x38>
+ffffffff81741f1e:	48 85 c0             	test   %rax,%rax
+ffffffff81741f21:	74 11                	je     ffffffff81741f34 <netfs_unbuffered_write+0x344>
+ffffffff81741f23:	48 8b 78 08          	mov    0x8(%rax),%rdi
+ffffffff81741f27:	ba 1e 00 00 00       	mov    $0x1e,%edx
+ffffffff81741f2c:	48 89 ee             	mov    %rbp,%rsi
+ffffffff81741f2f:	e8 4c 2a 8d 00       	call   ffffffff82014980 <__SCT__tp_func_netfs_sreq>
+ffffffff81741f34:	48 b8 df be 7e 83 ff 	movabs $0xffffffff837ebedf,%rax
+ffffffff81741f3b:	ff ff ff 
+ffffffff81741f3e:	48 3d ff ef ff ff    	cmp    $0xffffffffffffefff,%rax
+ffffffff81741f44:	0f 87 7e fe ff ff    	ja     ffffffff81741dc8 <netfs_unbuffered_write+0x1d8>
+ffffffff81741f4a:	65 49 ff 45 08       	incq   %gs:0x8(%r13)
+ffffffff81741f4f:	48 8b 75 70          	mov    0x70(%rbp),%rsi
+ffffffff81741f53:	48 85 f6             	test   %rsi,%rsi
+ffffffff81741f56:	0f 84 79 fe ff ff    	je     ffffffff81741dd5 <netfs_unbuffered_write+0x1e5>
+ffffffff81741f5c:	48 8d bb 78 01 00 00 	lea    0x178(%rbx),%rdi
+ffffffff81741f63:	e8 08 4f 2e 00       	call   ffffffff81a26e70 <iov_iter_advance>
+ffffffff81741f68:	80 bb ea 00 00 00 05 	cmpb   $0x5,0xea(%rbx)
+ffffffff81741f6f:	0f 85 6d fe ff ff    	jne    ffffffff81741de2 <netfs_unbuffered_write+0x1f2>
+ffffffff81741f75:	48 8b 83 60 02 00 00 	mov    0x260(%rbx),%rax
+ffffffff81741f7c:	48 8b 80 80 00 00 00 	mov    0x80(%rax),%rax
+ffffffff81741f83:	48 85 c0             	test   %rax,%rax
+ffffffff81741f86:	0f 84 56 fe ff ff    	je     ffffffff81741de2 <netfs_unbuffered_write+0x1f2>
+ffffffff81741f8c:	4c 89 e6             	mov    %r12,%rsi
+ffffffff81741f8f:	48 89 df             	mov    %rbx,%rdi
+ffffffff81741f92:	e8 e9 0c 8d 00       	call   ffffffff82012c80 <__x86_indirect_thunk_array>
+ffffffff81741f97:	e9 46 fe ff ff       	jmp    ffffffff81741de2 <netfs_unbuffered_write+0x1f2>
+ffffffff81741f9c:	65 8b 05 91 e0 b6 02 	mov    %gs:0x2b6e091(%rip),%eax        # ffffffff842b0034 <cpu_number>
+ffffffff81741fa3:	48 0f a3 05 75 95 22 	bt     %rax,0x2229575(%rip)        # ffffffff8396b520 <__cpu_online_mask>
+ffffffff81741faa:	02 
+ffffffff81741fab:	0f 83 30 ff ff ff    	jae    ffffffff81741ee1 <netfs_unbuffered_write+0x2f1>
+ffffffff81741fb1:	4c 8b 25 28 9f 0a 02 	mov    0x20a9f28(%rip),%r12        # ffffffff837ebee0 <tracepoint_srcu>
+ffffffff81741fb8:	65 49 ff 04 24       	incq   %gs:(%r12)
+ffffffff81741fbd:	48 8b 05 14 39 1e 02 	mov    0x21e3914(%rip),%rax        # ffffffff839258d8 <__tracepoint_netfs_rreq+0x38>
+ffffffff81741fc4:	48 85 c0             	test   %rax,%rax
+ffffffff81741fc7:	74 11                	je     ffffffff81741fda <netfs_unbuffered_write+0x3ea>
+ffffffff81741fc9:	48 8b 78 08          	mov    0x8(%rax),%rdi
+ffffffff81741fcd:	ba 08 00 00 00       	mov    $0x8,%edx
+ffffffff81741fd2:	48 89 de             	mov    %rbx,%rsi
+ffffffff81741fd5:	e8 9e 29 8d 00       	call   ffffffff82014978 <__SCT__tp_func_netfs_rreq>
+ffffffff81741fda:	48 b8 df be 7e 83 ff 	movabs $0xffffffff837ebedf,%rax
+ffffffff81741fe1:	ff ff ff 
+ffffffff81741fe4:	48 3d ff ef ff ff    	cmp    $0xffffffffffffefff,%rax
+ffffffff81741fea:	0f 87 f1 fe ff ff    	ja     ffffffff81741ee1 <netfs_unbuffered_write+0x2f1>
+ffffffff81741ff0:	65 49 ff 44 24 08    	incq   %gs:0x8(%r12)
+ffffffff81741ff6:	e9 e6 fe ff ff       	jmp    ffffffff81741ee1 <netfs_unbuffered_write+0x2f1>
+ffffffff81741ffb:	48 0f bf 45 7c       	movswq 0x7c(%rbp),%rax
+ffffffff81742000:	48 89 83 f0 01 00 00 	mov    %rax,0x1f0(%rbx)
+ffffffff81742007:	49 89 c4             	mov    %rax,%r12
+ffffffff8174200a:	8b 4d 78             	mov    0x78(%rbp),%ecx
+ffffffff8174200d:	66 90                	xchg   %ax,%ax
+ffffffff8174200f:	eb 1f                	jmp    ffffffff81742030 <netfs_unbuffered_write+0x440>
+ffffffff81742011:	48 8b 45 00          	mov    0x0(%rbp),%rax
+ffffffff81742015:	0f b7 55 7e          	movzwl 0x7e(%rbp),%edx
+ffffffff81742019:	8b b0 34 02 00 00    	mov    0x234(%rax),%esi
+ffffffff8174201f:	65 8b 05 0e e0 b6 02 	mov    %gs:0x2b6e00e(%rip),%eax        # ffffffff842b0034 <cpu_number>
+ffffffff81742026:	48 0f a3 05 f2 94 22 	bt     %rax,0x22294f2(%rip)        # ffffffff8396b520 <__cpu_online_mask>
+ffffffff8174202d:	02 
+ffffffff8174202e:	72 09                	jb     ffffffff81742039 <netfs_unbuffered_write+0x449>
+ffffffff81742030:	41 0f bf ec          	movswl %r12w,%ebp
+ffffffff81742034:	e9 a8 fe ff ff       	jmp    ffffffff81741ee1 <netfs_unbuffered_write+0x2f1>
+ffffffff81742039:	48 8b 2d a0 9e 0a 02 	mov    0x20a9ea0(%rip),%rbp        # ffffffff837ebee0 <tracepoint_srcu>
+ffffffff81742040:	65 48 ff 45 00       	incq   %gs:0x0(%rbp)
+ffffffff81742045:	48 8b 05 0c 37 1e 02 	mov    0x21e370c(%rip),%rax        # ffffffff83925758 <__tracepoint_netfs_sreq_ref+0x38>
+ffffffff8174204c:	48 85 c0             	test   %rax,%rax
+ffffffff8174204f:	74 0f                	je     ffffffff81742060 <netfs_unbuffered_write+0x470>
+ffffffff81742051:	48 8b 78 08          	mov    0x8(%rax),%rdi
+ffffffff81742055:	41 b8 11 00 00 00    	mov    $0x11,%r8d
+ffffffff8174205b:	e8 38 29 8d 00       	call   ffffffff82014998 <__SCT__tp_func_netfs_sreq_ref>
+ffffffff81742060:	48 b8 df be 7e 83 ff 	movabs $0xffffffff837ebedf,%rax
+ffffffff81742067:	ff ff ff 
+ffffffff8174206a:	48 3d ff ef ff ff    	cmp    $0xffffffffffffefff,%rax
+ffffffff81742070:	77 be                	ja     ffffffff81742030 <netfs_unbuffered_write+0x440>
+ffffffff81742072:	65 48 ff 45 08       	incq   %gs:0x8(%rbp)
+ffffffff81742077:	eb b7                	jmp    ffffffff81742030 <netfs_unbuffered_write+0x440>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:
