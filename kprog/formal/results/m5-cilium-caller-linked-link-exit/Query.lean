@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.pointer_location
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.pointer_location
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.execute_pair
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.execute_pair
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkExit.finish
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkExit.finish
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkExit.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkExit.execute

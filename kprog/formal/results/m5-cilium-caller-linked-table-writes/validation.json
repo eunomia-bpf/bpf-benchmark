@@ -1,0 +1,38 @@
+{
+  "parent_commit": "e0139d37a15f387e30a81651a0b440df06d1df0b",
+  "source_sha256": "ec3868b3f893f2ca59486fd8f515dabdbd4cbc1165b3ea0f78c76c36144a0d4a",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-table-writes/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 37.224552392959595,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedTableWrites"
+    ],
+    "exit": 0,
+    "seconds": 37.11457896232605,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1658,
+  "batch": "../m5-cilium-caller-linked-link-exit",
+  "scope": "whole original Cilium inline LINK macro at0x54 in actual linked environment, same current actual initializer resources",
+  "boundary": "local site theorem, not reached entry-prefix; no native loaded-helper/GOT physical-origin, initial-byte binding, native whole-state/program result or runtime fidelity claim; source token88 remains separate from nativeorigin+88; CODE9consumer/nativebinding/wholeP/O1O2O4 remain; context/provider contracts unchanged"
+}
