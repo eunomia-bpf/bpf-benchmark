@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.native_context_pair
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.native_context_pair
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.enter
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.enter
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.read
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.read
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.selected_prefix
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.selected_prefix
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.through_context
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer.through_context

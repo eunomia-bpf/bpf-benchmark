@@ -1,0 +1,29 @@
+{
+  "stage1": {
+    "classification": "interrupted known-failing leaf; partial output, not complete failure",
+    "receipt": "cilium-caller-xdp-pointer-stage1.json",
+    "termination": "cilium-caller-xdp-pointer-stage1-terminated.json",
+    "source": "cilium-caller-xdp-pointer-stage1-source.lean",
+    "source_sha256": "d3c60c2fe37b491eb9bc741afa23ed1b87abfdfb0a6bf8cca2c9818f185c355f",
+    "diagnostics": "actual branch helper16 remained opaque in 8-step source selector; no caps increase"
+  },
+  "stage2": {
+    "repair": "explicit actual helper16 unfolding; actual decoder certificate and complete loop/context composition",
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-pointer-stage2.json",
+    "source": "cilium-caller-xdp-pointer-stage2-source.lean",
+    "source_sha256": "f1b88701eab7d18a79902846de9e1db522b9f45723d7f401585d7499d3bcd75a",
+    "diagnostics": "actual native decode/selector/cast/loop/context composition pass; word-step change hits defaultrecursion while normalizing zero pointer field offset"
+  },
+  "stage3": {
+    "repair": "explicit kernel-decided zero offset before actual word read rewrite, avoiding deep change; fix comment: three pointer loads plus cast, not four memory loads; same statement/defaultcaps",
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-pointer-stage3.json",
+    "source": "cilium-caller-xdp-pointer-stage3-source.lean",
+    "source_sha256": "cc675a6f3da601c1b664fa789b149bf54c1d29976d0798c713f8894be69bcc28",
+    "diagnostics": "zero rewrite exposes unresolved union lookup: existing layout uses another export namespace identifiers; simp discrimination did not apply it to Arm64Program identifiers"
+  },
+  "stage4": {
+    "repair": "reuse existing actual union data/certificates through explicit Arm64Program identifier wrappers; actual zero/read rewrites; same semantics/domain/defaultcaps"
+  }
+}

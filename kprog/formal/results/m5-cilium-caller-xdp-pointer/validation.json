@@ -1,0 +1,126 @@
+{
+  "scope": "actual retained context pair decode/R19 source pointer loop and SAME selected XDP context prefix",
+  "parent_commit": "8ccbc52cbc2f15fc031f992afb37107d0aaba3d7",
+  "sources": {
+    "Arm64CiliumCallerXDPPointer": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPPointer.lean",
+      "snapshot": "cilium-caller-xdp-pointer-stage4-source.lean",
+      "sha256": "f79169a2fa9e0cdfd0ae03a2ed12331993ceccfed8b670541d200d8b49344260",
+      "lines": 327
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-pointer/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 79.25801587104797,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPPointer"
+      ],
+      "exit": 0,
+      "seconds": 79.95222902297974,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.8885223865509033,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-pointer/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.417004108428955,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1686,
+  "root_queries": {
+    "Arm64CiliumCallerXDPPointer": [
+      "native_context_pair",
+      "enter",
+      "read",
+      "execute",
+      "selected_prefix",
+      "through_context"
+    ]
+  },
+  "diagnostics": {
+    "stage1": {
+      "classification": "interrupted known-failing leaf; partial output, not complete failure",
+      "receipt": "cilium-caller-xdp-pointer-stage1.json",
+      "termination": "cilium-caller-xdp-pointer-stage1-terminated.json",
+      "source": "cilium-caller-xdp-pointer-stage1-source.lean",
+      "source_sha256": "d3c60c2fe37b491eb9bc741afa23ed1b87abfdfb0a6bf8cca2c9818f185c355f",
+      "diagnostics": "actual branch helper16 remained opaque in 8-step source selector; no caps increase"
+    },
+    "stage2": {
+      "repair": "explicit actual helper16 unfolding; actual decoder certificate and complete loop/context composition",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-pointer-stage2.json",
+      "source": "cilium-caller-xdp-pointer-stage2-source.lean",
+      "source_sha256": "f1b88701eab7d18a79902846de9e1db522b9f45723d7f401585d7499d3bcd75a",
+      "diagnostics": "actual native decode/selector/cast/loop/context composition pass; word-step change hits defaultrecursion while normalizing zero pointer field offset"
+    },
+    "stage3": {
+      "repair": "explicit kernel-decided zero offset before actual word read rewrite, avoiding deep change; fix comment: three pointer loads plus cast, not four memory loads; same statement/defaultcaps",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-pointer-stage3.json",
+      "source": "cilium-caller-xdp-pointer-stage3-source.lean",
+      "source_sha256": "cc675a6f3da601c1b664fa789b149bf54c1d29976d0798c713f8894be69bcc28",
+      "diagnostics": "zero rewrite exposes unresolved union lookup: existing layout uses another export namespace identifiers; simp discrimination did not apply it to Arm64Program identifiers"
+    },
+    "stage4": {
+      "repair": "reuse existing actual union data/certificates through explicit Arm64Program identifier wrappers; actual zero/read rewrites; same semantics/domain/defaultcaps"
+    }
+  },
+  "observations": "kernel-check imported decode of retained word a9402269 ->signed-offset64 pair load Rn19/Rt9/Rt2_8; original selected pointerloop R19 selectors8steps plus actual root/slot/unionPTR/readcasts10steps plus real loopfinish6steps; full24step pointerloop derives pointer/block/offset from CURRENT header/table/cell reads; actual selectedbody27steps reaches afterPointer; SAME actual15step context segment yields42steps selected->afterContext with SAMEheap and saved outerloop continuation, no finishedloop/finalpointer oracle",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 allowed; no new/native-evaluation axioms",
+  "boundary": "current R19 pointer readback required; earlier MOV/history must establish it, not assumed after firstSTR; actual R19 retained path not universal coverage; native decode not execution/loaded physical origin proof; actualfieldguards/dynamiccontextFFI/width/nativeguestmap/profile/physicalaliases/helperGOT/control/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
