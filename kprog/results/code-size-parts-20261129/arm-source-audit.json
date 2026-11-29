@@ -1,0 +1,1236 @@
+{
+  "utc": "2026-11-29T12:55:11.589045+00:00",
+  "revision": "7279059eaea984e645de286eb5df9485114aeab9",
+  "kernel_source": {
+    "path": "vendor/linux-framework/arch/arm64/net/bpf_jit_comp.c",
+    "sha256": "e8eaefafcebc59f969747d03b13bfb78d041565ab2c365dc98abbbd5ff5f1dab",
+    "commit": "83e0fabe355d6cf682ba9ce2bb575f1ee1214a16",
+    "native_save_instructions": 5,
+    "native_restore_instructions": 5,
+    "native_pair_instruction_bytes": 40,
+    "native_save_area_bytes": 80
+  },
+  "linker_source": {
+    "path": "kprog/x86/native_lab/native_link/src/main.rs",
+    "sha256": "6d7be4320119681def2753a9d230d35f5d8a29347f83f2b7ed601ac786d2790d",
+    "tail_call_contract": "Native tail lowering resets SP to X26-80 and restores all five register pairs; standalone frame shrinking would violate that coupled layout."
+  },
+  "programs": [
+    {
+      "path": "/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run9-20261129/artifacts/user/native-bpf/arm64/tracee/tracee.native.o",
+      "source_sha256": "ae156fd7cdb9917dee9368dd4d113aba0df6f3044f3760c0fc8eec5b0cdae77d",
+      "symbol": "tracepoint__raw_syscalls__sys_exit",
+      "source_address": 15040,
+      "source_bytes": 132,
+      "body_sha256": "fc9b0840c03f0c94406512dd2d32fe38a8357a6d91eedc6f6d0fdc49ef03cced",
+      "command": [
+        "llvm-objdump-18",
+        "-d",
+        "--disassemble-symbols=tracepoint__raw_syscalls__sys_exit",
+        "/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run9-20261129/artifacts/user/native-bpf/arm64/tracee/tracee.native.o"
+      ],
+      "stack_pairs": [
+        {
+          "offset": 4,
+          "address": 15044,
+          "word": "a9014ff4",
+          "load": false,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 16,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 12,
+          "address": 15052,
+          "word": "aa0003f3",
+          "load": false,
+          "registers": [
+            19,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 100,
+          "address": 15140,
+          "word": "aa1303e0",
+          "load": false,
+          "registers": [
+            0,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 304,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 116,
+          "address": 15156,
+          "word": "a9414ff4",
+          "load": true,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 16,
+          "selected_by_common_strip": true
+        }
+      ],
+      "strip_counts": {
+        "saves": {
+          "20": 1,
+          "19": 1
+        },
+        "restores": {
+          "20": 1,
+          "19": 1
+        }
+      },
+      "common_strip_eligible": true,
+      "predicted_nop_sites": [
+        {
+          "offset": 4,
+          "address": 15044,
+          "word": "a9014ff4",
+          "load": false,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 16,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 116,
+          "address": 15156,
+          "word": "a9414ff4",
+          "load": true,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 16,
+          "selected_by_common_strip": true
+        }
+      ],
+      "predicted_nop_bytes": 8,
+      "retained_stack_pair_bytes": 8,
+      "register_mentions_outside_stack_pairs": {
+        "20": 6
+      },
+      "limit": "Original retained P before possible frozen-IR re-emission; predicted NOPs are source-rule observations, not installed byte measurements or bytes proven removable."
+    },
+    {
+      "path": "/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run9-20261129/artifacts/user/native-bpf/arm64/tetragon/bpf_generic_tracepoint_v61.native.o",
+      "source_sha256": "331aee34cda041c57dc5496548c9de69c7f42a219ddf5aec59475b123a122df6",
+      "symbol": "generic_tracepoint_event",
+      "source_address": 43248,
+      "source_bytes": 11116,
+      "body_sha256": "a4600abd11f02a0309536dae169f7fdd58595a53215bc9ff8e90415c7f209d01",
+      "command": [
+        "llvm-objdump-18",
+        "-d",
+        "--disassemble-symbols=generic_tracepoint_event",
+        "/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run9-20261129/artifacts/user/native-bpf/arm64/tetragon/bpf_generic_tracepoint_v61.native.o"
+      ],
+      "stack_pairs": [
+        {
+          "offset": 8,
+          "address": 43256,
+          "word": "a9045ff8",
+          "load": false,
+          "registers": [
+            24,
+            23
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 64,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 12,
+          "address": 43260,
+          "word": "a90557f6",
+          "load": false,
+          "registers": [
+            22,
+            21
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 80,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 16,
+          "address": 43264,
+          "word": "a9064ff4",
+          "load": false,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 96,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 20,
+          "address": 43268,
+          "word": "aa0003f3",
+          "load": false,
+          "registers": [
+            19,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 48,
+          "address": 43296,
+          "word": "aa0003f4",
+          "load": false,
+          "registers": [
+            20,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 76,
+          "address": 43324,
+          "word": "aa0003f5",
+          "load": false,
+          "registers": [
+            21,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 108,
+          "address": 43356,
+          "word": "aa0003f6",
+          "load": false,
+          "registers": [
+            22,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 340,
+          "address": 43588,
+          "word": "aa1603e0",
+          "load": false,
+          "registers": [
+            0,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 352,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 356,
+          "address": 43604,
+          "word": "aa1f03f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 792,
+          "address": 44040,
+          "word": "aa1603e0",
+          "load": false,
+          "registers": [
+            0,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 352,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 972,
+          "address": 44220,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 1000,
+          "address": 44248,
+          "word": "aa0003e2",
+          "load": false,
+          "registers": [
+            2,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 1028,
+          "address": 44276,
+          "word": "aa0203f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 32,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 1624,
+          "address": 44872,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 1664,
+          "address": 44912,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 2132,
+          "address": 45380,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 2152,
+          "address": 45400,
+          "word": "aa1f03f8",
+          "load": false,
+          "registers": [
+            24,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 2688,
+          "address": 45936,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 2716,
+          "address": 45964,
+          "word": "aa0003e2",
+          "load": false,
+          "registers": [
+            2,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 2744,
+          "address": 45992,
+          "word": "aa0203f8",
+          "load": false,
+          "registers": [
+            24,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 32,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 3340,
+          "address": 46588,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 3380,
+          "address": 46628,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 3908,
+          "address": 47156,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 4020,
+          "address": 47268,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 4040,
+          "address": 47288,
+          "word": "aa1f03f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 4576,
+          "address": 47824,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 4604,
+          "address": 47852,
+          "word": "aa0003e2",
+          "load": false,
+          "registers": [
+            2,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 4632,
+          "address": 47880,
+          "word": "aa0203f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 32,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 5228,
+          "address": 48476,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 5268,
+          "address": 48516,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 5796,
+          "address": 49044,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 5908,
+          "address": 49156,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 5928,
+          "address": 49176,
+          "word": "aa1f03f8",
+          "load": false,
+          "registers": [
+            24,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 6464,
+          "address": 49712,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 6492,
+          "address": 49740,
+          "word": "aa0003e2",
+          "load": false,
+          "registers": [
+            2,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 6520,
+          "address": 49768,
+          "word": "aa0203f8",
+          "load": false,
+          "registers": [
+            24,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 32,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 7116,
+          "address": 50364,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 7156,
+          "address": 50404,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 7684,
+          "address": 50932,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 7796,
+          "address": 51044,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 7816,
+          "address": 51064,
+          "word": "aa1f03f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 8352,
+          "address": 51600,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 8380,
+          "address": 51628,
+          "word": "aa0003e2",
+          "load": false,
+          "registers": [
+            2,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 0,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 8408,
+          "address": 51656,
+          "word": "aa0203f7",
+          "load": false,
+          "registers": [
+            23,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 32,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9004,
+          "address": 52252,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9044,
+          "address": 52292,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9572,
+          "address": 52820,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9684,
+          "address": 52932,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9836,
+          "address": 53084,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9840,
+          "address": 53088,
+          "word": "aa1f03ea",
+          "load": false,
+          "registers": [
+            10,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 9844,
+          "address": 53092,
+          "word": "aa1f03e9",
+          "load": false,
+          "registers": [
+            9,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10072,
+          "address": 53320,
+          "word": "aa1f03e8",
+          "load": false,
+          "registers": [
+            8,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10092,
+          "address": 53340,
+          "word": "aa1303e0",
+          "load": false,
+          "registers": [
+            0,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 304,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10116,
+          "address": 53364,
+          "word": "a9464ff4",
+          "load": true,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 96,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 10128,
+          "address": 53376,
+          "word": "a94557f6",
+          "load": true,
+          "registers": [
+            22,
+            21
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 80,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 10132,
+          "address": 53380,
+          "word": "a9445ff8",
+          "load": true,
+          "registers": [
+            24,
+            23
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 64,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10296,
+          "address": 53544,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10336,
+          "address": 53584,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10376,
+          "address": 53624,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10416,
+          "address": 53664,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10456,
+          "address": 53704,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10496,
+          "address": 53744,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10536,
+          "address": 53784,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10576,
+          "address": 53824,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10616,
+          "address": 53864,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10656,
+          "address": 53904,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10696,
+          "address": 53944,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10736,
+          "address": 53984,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10776,
+          "address": 54024,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10816,
+          "address": 54064,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10856,
+          "address": 54104,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10896,
+          "address": 54144,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10936,
+          "address": 54184,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 10976,
+          "address": 54224,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 11016,
+          "address": 54264,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 11056,
+          "address": 54304,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        },
+        {
+          "offset": 11096,
+          "address": 54344,
+          "word": "aa1f03e3",
+          "load": false,
+          "registers": [
+            3,
+            0
+          ],
+          "addressing_mode": 0,
+          "stack_offset": 496,
+          "selected_by_common_strip": false
+        }
+      ],
+      "strip_counts": {
+        "saves": {
+          "22": 1,
+          "21": 1,
+          "20": 1,
+          "19": 1
+        },
+        "restores": {
+          "20": 1,
+          "19": 1,
+          "22": 1,
+          "21": 1
+        }
+      },
+      "common_strip_eligible": true,
+      "predicted_nop_sites": [
+        {
+          "offset": 12,
+          "address": 43260,
+          "word": "a90557f6",
+          "load": false,
+          "registers": [
+            22,
+            21
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 80,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 16,
+          "address": 43264,
+          "word": "a9064ff4",
+          "load": false,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 96,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 10116,
+          "address": 53364,
+          "word": "a9464ff4",
+          "load": true,
+          "registers": [
+            20,
+            19
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 96,
+          "selected_by_common_strip": true
+        },
+        {
+          "offset": 10128,
+          "address": 53376,
+          "word": "a94557f6",
+          "load": true,
+          "registers": [
+            22,
+            21
+          ],
+          "addressing_mode": 2,
+          "stack_offset": 80,
+          "selected_by_common_strip": true
+        }
+      ],
+      "predicted_nop_bytes": 16,
+      "retained_stack_pair_bytes": 292,
+      "register_mentions_outside_stack_pairs": {
+        "23": 134,
+        "22": 3,
+        "20": 44,
+        "21": 43,
+        "24": 106,
+        "19": 5
+      },
+      "limit": "Original retained P before possible frozen-IR re-emission; predicted NOPs are source-rule observations, not installed byte measurements or bytes proven removable."
+    }
+  ],
+  "limits": [
+    "No installed ARM instruction dump is present; these are static-P and source observations.",
+    "A register absent from this P body can still be used by its wrapper or later LTO result; mention counts do not prove a save dead.",
+    "Kernel native frame and linker tail cleanup form one ABI; exception/private-stack and register restoration obligations require a common audit.",
+    "No production, guest, image, compiler flag, kernel or benchmark change."
+  ]
+}
