@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-29T02:58:22Z",
+  "utc": "2026-11-29T03:28:36Z",
   "scope": "negative proof-check evidence only; no native first STR theorem accepted",
   "last_accepted_proof": "80ed590beb286497f94fed9f3df3c843a4530776",
   "checks": [
@@ -86,9 +86,114 @@
         "address_space_bytes": 34359738368,
         "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
       }
+    },
+    {
+      "stage": 5,
+      "status": "terminated-after-reported-errors",
+      "source_sha256": "292f65d52d7e7a68feabf85ac80b839d733594a18e1f79eeec958a1f40cb2b5b",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage5-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage5.log",
+      "retained_log_bytes": 4096,
+      "retained_log_sha256": "a22c79567dbc769e9f4ec931d05c1924b993e9f8a904ec834a728203ee1b7644",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 143,
+        "seconds": 367.0523884296417,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
+    },
+    {
+      "stage": 6,
+      "status": "terminated-after-reported-errors",
+      "source_sha256": "273d4c4e21942956434e814c6e5eb1338b2b3312273f2e0c59daa13a5c4a8f73",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage6-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage6.log",
+      "retained_log_bytes": 4114,
+      "retained_log_sha256": "da4347038bb414a51b01040acb8f63d9622e2c3690a4dbb7b161bf2c9df40653",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 143,
+        "seconds": 248.56244730949402,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
+    },
+    {
+      "stage": 7,
+      "status": "complete-check-failed",
+      "source_sha256": "4aa12e6dbbb5b23c0327865f49a5ab1883a19b6c90cae39f7ebd1618a4f978f8",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage7-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage7.log",
+      "retained_log_bytes": 4366,
+      "retained_log_sha256": "61731f1fd5febda638f565bd1fd17ccb097bc5f3dcc009f236b9367769c12f08",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 548.2995538711548,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "539s kernel typechecking; execute_written/reference_step deep recursion; reserved meta identifier"
+    },
+    {
+      "stage": 8,
+      "status": "terminated-after-reported-errors",
+      "source_sha256": "b2361153dd4642bcdd6819f4dc51380a589a485cbdb09a50945d1d2635b99a46",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage8-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage8.log",
+      "retained_log_bytes": 4133,
+      "retained_log_sha256": "019e744b40ef7b26fd62149073f109dbbd8d01ca20cb4a1ee2cd2c7cb8d7126f",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 143,
+        "seconds": 219.13088393211365,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
     }
   ],
-  "current_check": "stage5 active; uncommitted Proof.lean is excluded from this records publication",
+  "current_check": "stage9 active; actual read lemmas/closed write body/let delimiter/dispatch zeta; proof draft excluded until checks pass",
   "limits": "CPU17/j1/nice0/32GiB/default200kheartbeat/512recursion/no timinglock",
-  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z",
+  "previous_diagnostics_publication": "10304de0f3c0dcf6b7b0c6a1050e1c9604ecc8be"
 }
