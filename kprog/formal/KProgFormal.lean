@@ -747,3 +747,4 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPair
 import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCopy
 import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCaller
 import KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource
+import KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite

@@ -1,0 +1,17 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.stores
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.stores
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.access
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.access
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.frontier
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.frontier
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.bound_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.bound_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.helper
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.helper
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.leave
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.leave
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.readback
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.readback
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite.execute

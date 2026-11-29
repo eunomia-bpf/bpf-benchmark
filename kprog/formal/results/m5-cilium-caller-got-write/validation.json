@@ -1,0 +1,153 @@
+{
+  "scope": "original GOT pointer rewrite and tag6 stores with complete caller execution",
+  "parent_commit": "cea0a9aaefb3c87432e35e5d7460b90d03d3d85c",
+  "sources": {
+    "Arm64CiliumCallerGOTWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTWrite.lean",
+      "sha256": "7baefbbb58f020d4a04e7d7b22796852ed5bd581d6a7ae9cde75f0a9a4d8113e"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0023789405822754,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTWrite"
+      ],
+      "exit": 0,
+      "seconds": 2.3123726844787598,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7061409950256348,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.487802743911743,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1829,
+  "root_queries": {
+    "Arm64CiliumCallerGOTWrite": [
+      "stores",
+      "access",
+      "frontier",
+      "bound_frame",
+      "helper",
+      "leave",
+      "readback",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "DerivesSAMEactualX8globalpointerwordrewrite ANDtag6byteStorefromcurrentselectedrights; actualoriginalpointerwriter53steps inCURRENT3unitlayout/SP/header/word-tagtableloads. Actualstores giveptr/tag6readbacks/access/frontier/boundframes. OriginalGOTsource35+writer53+return2=90steps toactualbyte-loadsuccessor, currentPending/source8deriveoperand, no helperreturn/Run/finalRep/purity/nativeagreementoracle. FullCodeRegisters endpoint/nativeGOTorderedread/currentFFIheap/wholeP remain.",
+  "axiom_scope": "8 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
