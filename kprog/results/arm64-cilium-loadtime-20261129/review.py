@@ -94,20 +94,32 @@ def main():
         min(r['inclusive_seconds'] for r in installed),
         max(r['inclusive_seconds'] for r in installed)]
     # These are application-reported BPF template compiles, not native LTO.
-    templates = []
+    templates, endpoint_events = [], {}
     for line in app['error'].splitlines():
         match = re.search(r'file-path=(\S+) BPFCompilationTime=([\d.]+)s', line)
         if match:
             templates.append(dict(file=match[1], seconds=float(match[2]), raw_line=line))
+        for event in ('Create endpoint request', 'Waiting for endpoint to be generated',
+                      'Reloaded endpoint BPF program', 'Creation of endpoint failed'):
+            if f'msg="{event}"' in line:
+                clock = re.search(r'time=1970-01-01T(\d+):(\d+):([\d.]+)Z', line)
+                if not clock or event in endpoint_events:
+                    raise ValueError(('Ambiguous application event', event, line))
+                h, m, s = map(float, clock.groups())
+                endpoint_events[event] = dict(wall_seconds=h*3600+m*60+s, raw_line=line)
     guest = ROOT / 'kprog/results/arm64-checked-corpus-20261127/guest-20261127T090610Z'
     controller = json.loads((guest / 'controller.json').read_text())
     outcome = json.loads((guest / 'startup-outcome.json').read_text())
+    checked_attribution_file = guest.parent / 'loadtime-attribution.json'
+    checked_attribution = json.loads(checked_attribution_file.read_text())
     profile_dir = ROOT / 'kprog/results/arm64-loadtime-20261127/profile-20261127T112230Z'
     profile = json.loads((profile_dir / 'controller.json').read_text())
     checked = dict(controller=str((guest / 'controller.json').relative_to(ROOT)),
                    source_revision=controller['revision'],
                    started_utc=controller['started_utc'], guest_command=controller['guest_command'],
                    startup_outcome=outcome,
+                   historical_stage_attribution_source=str(checked_attribution_file.relative_to(ROOT)),
+                   historical_stage_attribution=checked_attribution,
                    historical_frontend_profile=dict(
                        controller=str((profile_dir / 'controller.json').relative_to(ROOT)),
                        scope=profile['scope'], specimen=profile['specimen'],
@@ -134,7 +146,11 @@ def main():
                                     app_error=app['error'], post_present=app['post_rejit'] is not None,
                                     native_member=native_member, baseline_member=baseline_member,
                                     app_member=app_member, native=native, baseline=baseline,
-                                    application_bpf_template_compiles=templates),
+                                    application_bpf_template_compiles=templates,
+                                    application_endpoint_events=endpoint_events,
+                                    application_wait_to_reload_seconds=(
+                                        endpoint_events['Reloaded endpoint BPF program']['wall_seconds']-
+                                        endpoint_events['Waiting for endpoint to be generated']['wall_seconds'])),
                   historical_checked_tcg=checked, ordinary_spark_inventory=spark,
                   limits=[
                       'Shim times use CLOCK_MONOTONIC; app tail has wall timestamps. No cross-clock subtraction.',
