@@ -1,0 +1,267 @@
+{
+  "utc": "2026-11-29T05:55:32.918357+00:00",
+  "earlier_image": "6b88c0ba4c22",
+  "fresh_image": "518695727325",
+  "relocation_count": 164,
+  "changed_relocations": [
+    {
+      "index": 3,
+      "old_offset": 526,
+      "new_offset": 526,
+      "old": {
+        "helpers": [
+          "bpf_map_lookup_elem"
+        ]
+      },
+      "new": {
+        "lookup_shapes": [
+          [
+            "hash",
+            56
+          ],
+          [
+            "hash_of_maps",
+            56
+          ],
+          [
+            "lru_hash",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "old_offset": 1078,
+      "new_offset": 1087,
+      "old": {
+        "helpers": [
+          "bpf_map_lookup_elem"
+        ]
+      },
+      "new": {
+        "lookup_shapes": [
+          [
+            "hash",
+            56
+          ],
+          [
+            "hash_of_maps",
+            56
+          ],
+          [
+            "lru_hash",
+            56
+          ]
+        ]
+      }
+    }
+  ],
+  "added_postprocessing_instructions": 6,
+  "remaining_instruction_count": 2786,
+  "mapped_direct_branch_targets_checked": 726,
+  "plan_bound_operands": [
+    {
+      "old": {
+        "offset": 51,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 51,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 344,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 344,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 351,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 351,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 1335,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 1353,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 1342,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 1360,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 3379,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 3397,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 3386,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 3404,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 5629,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 5647,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 5636,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 5654,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 7879,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 7897,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 7886,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 7904,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 10169,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 10187,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 10176,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 10194,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    },
+    {
+      "old": {
+        "offset": 11919,
+        "op": "mov",
+        "args": "$0xffffffffa62b0018,%rax"
+      },
+      "new": {
+        "offset": 11937,
+        "op": "mov",
+        "args": "$0xffffffffb72b0018,%rax"
+      },
+      "normalized": "$<helper-binding:__native_x86_current_task>,%rax"
+    },
+    {
+      "old": {
+        "offset": 11926,
+        "op": "add",
+        "args": "%gs:0xffffffffa62b0028,%rax"
+      },
+      "new": {
+        "offset": 11944,
+        "op": "add",
+        "args": "%gs:0xffffffffb72b0028,%rax"
+      },
+      "normalized": "%gs:<helper-binding:__native_x86_this_cpu_off>,%rax"
+    }
+  ],
+  "other_instructions_and_mapped_branch_destinations_equal": true,
+  "captured_constants_equal": [
+    true
+  ],
+  "capture_guest_status": "failed",
+  "capture_guest_exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/capture_live.py\", line 48, in guest\n    dest.mkdir(parents=True)\n  File \"/usr/lib/python3.12/pathlib.py\", line 1313, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/live-tracepoint-518/cache/831d2695ac92/7a88a1c55248ad2d'\n",
+  "scope": "Offline review of retained usable first cache capture. Guest duplicate-intermediate-proof error is retained; transport rc0 alone was insufficient and reader corrected7826a6f4d. Current-image evidence is separate from rotate4ac; raw binding state and runtime timing attribution remain separate."
+}

@@ -1,0 +1,26 @@
+--- earlier-five-01acea2cc2f009ec-generic_tracepoint_event
+
++++ live-tracepoint-518/cache/831d2695ac92/7a88a1c55248ad2d/7a88a1c55248ad2d.blob.bin
+
+@@ -121,6 +121,9 @@
+
+ lea    0x18(%rsp),%rsi
+ mov    %r12,%rdi
+ call <target>
++test   %rax,%rax
++je <target>
++add    $0x38,%rax
+ test   %rax,%rax
+ je <target>
+ mov    %r14,%r12
+@@ -251,6 +254,9 @@
+
+ lea    0x10(%rsp),%rsi
+ mov    %r12,%rdi
+ call <target>
++test   %rax,%rax
++je <target>
++add    $0x38,%rax
+ test   %rax,%rax
+ je <target>
+ movl   $0x1,0x20(%rsp)

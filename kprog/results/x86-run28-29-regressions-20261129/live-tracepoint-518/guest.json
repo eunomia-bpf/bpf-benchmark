@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-11-29T05:52:36.051198+00:00",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+        "generic_tracepo",
+        "/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/live-tracepoint-518/progs"
+      ],
+      "returncode": 0
+    }
+  ],
+  "cache": [
+    {
+      "container": "831d2695ac92",
+      "pid": 1808,
+      "key": "7a88a1c55248ad2d",
+      "files": [
+        {
+          "name": "7a88a1c55248ad2d.abi.tsv",
+          "bytes": 5295
+        },
+        {
+          "name": "7a88a1c55248ad2d.blob.bin",
+          "bytes": 13597
+        },
+        {
+          "name": "7a88a1c55248ad2d.map-patches.tsv",
+          "bytes": 2009
+        },
+        {
+          "name": "7a88a1c55248ad2d.proof.o",
+          "bytes": 1705696
+        },
+        {
+          "name": "7a88a1c55248ad2d.relocs.bin",
+          "bytes": 2624
+        },
+        {
+          "name": "7a88a1c55248ad2d.tmp.1988.1999.blob.frozen.proof.o",
+          "bytes": 369056
+        },
+        {
+          "name": "7a88a1c55248ad2d.tmp.1988.1999.link-plan.json",
+          "bytes": 53317
+        }
+      ]
+    }
+  ],
+  "status": "failed",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/capture_live.py\", line 48, in guest\n    dest.mkdir(parents=True)\n  File \"/usr/lib/python3.12/pathlib.py\", line 1313, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/workspaces/repository/kprog/results/x86-run28-29-regressions-20261129/live-tracepoint-518/cache/831d2695ac92/7a88a1c55248ad2d'\n",
+  "ended_utc": "2026-11-29T05:52:38.611652+00:00"
+}
