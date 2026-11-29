@@ -1,0 +1,85 @@
+{
+  "scope": "complete existing CodeRegisters relation for same actual linked Cilium inline LINK51 and genuine native BL, derived from BEFORE relation",
+  "parent_commit": "ae73e792b7a778c899803071863a659f4a14a0ef",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedLinkRegisters": "d9812c7350daaa8ccd22ff4095ce6cdf005e70905c56985588a80ebbf3608d55"
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7019164562225342,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.2446558475494385,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.098974704742432,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.7525320053100586,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": 685,
+  "full_jobs": 1665,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedLinkRegisters": [
+      "transport",
+      "paired"
+    ]
+  },
+  "reuse": "same accepted Result source execution/stores/resources; real GPR/SP/vector/NZCV consumer frames and actual initialized31slots/32vectorpointers; imported native-only BL field/resource lemmas",
+  "observations": "all31GPR ValueRep+CODE9Coordinate, SP, all32vectors andNZCV relation CONSTRUCTED afterBL from BEFORE relation and R30derivedCoordinate; existing labels/materialize/pointer origins unchanged; paired retains SAME full51 source Result/realnativeStep/nativePC andall8native resource equations",
+  "boundary": "conditional LOCAL at original0x54; no entry-to-site reachability/native load admission/loadedhelper-GOT physicalorigin/initialnativebytes/mappingalias/controlhistory/wholememory/wholeP/O1O2O4/recount or runtimefidelity claim; no assumed finalRepresents, identity labels, rawunresolvedBL0fetch or providerpurity",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

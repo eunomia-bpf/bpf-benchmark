@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkRegisters.transport
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkRegisters.transport
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkRegisters.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkRegisters.paired
