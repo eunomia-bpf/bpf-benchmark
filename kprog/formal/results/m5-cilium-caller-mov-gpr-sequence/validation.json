@@ -1,0 +1,161 @@
+{
+  "scope": "finite actual current-world31GPRdeclaration chain and original caller entry prefix",
+  "parent_commit": "9c6d9808baf4d8fcf17e8a1162ca67813691b265",
+  "sources": {
+    "Arm64CiliumCallerMOVGPRSequence": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRSequence.lean",
+      "sha256": "e18a5634251335b94e9468e1a6df107f076334841d349aea8b9d8e4edba43270"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-sequence/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-sequence/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0100574493408203,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence"
+      ],
+      "exit": 0,
+      "seconds": 2.5205600261688232,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.018712997436523,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-gpr-sequence/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-gpr-sequence/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.750466823577881,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1719,
+  "root_queries": {
+    "Arm64CiliumCallerMOVGPRSequence": [
+      "input_visit",
+      "zero_visit",
+      "visit_run",
+      "chain_run",
+      "chain_initialized",
+      "whole",
+      "entry"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "0d8d1794f595b612663a1e285ac6d2edabbb0553d477e441202aba235558a6f6",
+      "exit": 1,
+      "seconds": 2.0891528129577637,
+      "failure": "Only redundant rfl after simp closed temps equality; two deprecated dif_neg names warned",
+      "repair": "Remove already-solved-goal tactic and use standard dite_eq_right alias; same visit/chain semantics, signatures and default limits"
+    }
+  ],
+  "observations": "Finite Visit data carries actual current input6 outcomes and exact Stores equations, or actual literal30zero stores. Rights constructors derive visit data; every source visit is derived from current call_ready and mature generic declaration stored proofs. Chain structural induction composes exact indices/next source/temps/heaps/full traces, requiring no provider frame or Initialized premise. Separately actual supplied observations derive initialized prefix via mature stored_prefix. Whole31prefix reaches original Initializers.start; current real entry/defaults binds same chain on same reached heap/traces.",
+  "axiom_scope": "actual7queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Conditional on finite actual outcomes/store equations, not a source-run oracle or provider existence/forall-availability/purity/precall frame/native agreement. Initialized31 requires actual supplied observations; no inference from pre-call heap.62pointertables/remaininginitializers/source-native guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

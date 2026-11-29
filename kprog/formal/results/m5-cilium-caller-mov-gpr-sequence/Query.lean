@@ -1,0 +1,15 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.input_visit
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.input_visit
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.zero_visit
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.zero_visit
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.visit_run
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.visit_run
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.chain_run
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.chain_run
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.chain_initialized
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.chain_initialized
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.whole
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.whole
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRSequence.entry
