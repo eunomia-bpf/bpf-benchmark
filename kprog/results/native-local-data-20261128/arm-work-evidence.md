@@ -59,3 +59,25 @@ workers and the measurement/loading timeline; `arm-tracee-raw.tar.gz`
 retains all seven original case/console records, each byte-compared to its
 original. The result is kept as recorded; benchmark settings are unchanged.
 Katran is the remaining case; Cilium's earlier failure remains recorded.
+
+Katran completed at 2026-11-29T00:11:35Z: case exit 0, application status
+`ok`, one native replacement and zero logged load failures. Its one active
+post-phase program is native ID 16. Both phases use the same four pktgen
+thread configurations and return 0. Successful transmitted packets are
+2056396 / 2400083; XDP calls are 2056397 / 2400084,
+one more than successful packets in each window. Recorded transmit errors
+are 7564497 / 7218486 and remain in the result. These counts
+do not show VIP/backend map growth: the unchanged entry captured no such
+map readbacks. Full thread outputs and program counters are in
+`arm-katran-result.json`, with seven byte-compared originals in
+`arm-katran-raw.tar.gz`. No performance claim follows.
+
+The complete six-case check ended 2026-11-29T00:11:41.069464+00:00; PID 1810514 exited.
+Image `43f4b317480f` remained unchanged. Five application statuses are `ok`;
+Cilium reports its retained startup-deadline error. Tracee has zero measured
+BPF calls in both windows. Thus the controller's `functional_pass` is false.
+`arm-final-result.json` retains every case outcome and active-program IDs;
+`arm-check-controls.tar.gz` retains the closed controller and aggregate logs.
+Each app's complete case/console archive remains available. The frozen
+benchmark, kernel, applications and settings were unchanged. Coordinator
+Spark timing follows the existing item 5 plan, with these observations.

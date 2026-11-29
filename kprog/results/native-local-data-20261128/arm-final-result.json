@@ -1,0 +1,198 @@
+{
+  "utc": "2026-11-29T00:22:58.583697+00:00",
+  "started_utc": "2026-11-28T23:07:10.502111+00:00",
+  "ended_utc": "2026-11-29T00:11:41.069464+00:00",
+  "controller_pid": 1810514,
+  "source_revision": "0c7c43765d6e51eb17e4595a4bcb2938831012f3",
+  "image": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "image_after": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "image_unchanged": true,
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image-arm64/Makefile",
+    "check",
+    "LOGS=/workspaces/repository/kprog/results/native-local-data-20261128/arm-six-check/logs"
+  ],
+  "scope": "Frozen default ARM six-app check,4vCPU/8G/Cortex-A57 TCG/1x10s/stats-on; host16-19,imageSH,no timing lock or guest wiring changes. Functional diagnostics only.",
+  "make_returncode": 0,
+  "functional_pass": false,
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "ended_utc": "2026-11-28T23:12:52Z",
+      "case_returncode": 0,
+      "app_status": "ok",
+      "app_error": "",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_471257/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+        "installed": 13,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [
+          15,
+          16
+        ],
+        "post_rejit": [
+          43,
+          45
+        ]
+      },
+      "post_active_without_native_id": []
+    },
+    {
+      "app": "bcc/set",
+      "ended_utc": "2026-11-28T23:16:38Z",
+      "case_returncode": 0,
+      "app_status": "ok",
+      "app_error": "",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_076822/details/shim-logs/bcc__set.post_rejit.log",
+        "installed": 23,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [
+          19,
+          24,
+          34,
+          38,
+          55,
+          57,
+          61,
+          63,
+          66,
+          69,
+          73,
+          75,
+          76
+        ],
+        "post_rejit": [
+          125,
+          127,
+          131,
+          133,
+          134,
+          137,
+          143,
+          152,
+          155,
+          157,
+          159,
+          165,
+          171
+        ]
+      },
+      "post_active_without_native_id": []
+    },
+    {
+      "app": "cilium/agent",
+      "ended_utc": "2026-11-28T23:27:50Z",
+      "case_returncode": 0,
+      "app_status": "error",
+      "app_error": "Cilium API PUT /v1/endpoint/0 returned HTTP 500: \"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"; cilium-agent output tail:\ntime=1970-01-01T00:03:35.69890944Z level=info msg=\"Datapath signal listener running\" module=agent.controlplane.signal\ntime=1970-01-01T00:03:35.705908448Z level=info msg=\"BPF host routing requires kube-proxy-replacement. Falling back to legacy host routing (enable-host-legacy-routing=true).\" module=agent.controlplane.kube-proxy-replacement-init\ntime=1970-01-01T00:03:35.706314352Z level=info msg=\"kube-proxy replacement starting with the following config\" module=agent.controlplane.kube-proxy-replacement-init kprConfiguration=\"{KubeProxyReplacement:false EnableSocketLB:false}\"\ntime=1970-01-01T00:03:35.70586976Z level=info msg=\"Starting connection tracking garbage collector\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:35.757851184Z level=info msg=\"Restored node IDs from the BPF map\" module=agent.datapath count=0\ntime=1970-01-01T00:03:35.759352864Z level=info msg=\"Removing stale endpoint interfaces\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.763291424Z level=info msg=\"Reading old endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.769785168Z level=info msg=\"No old endpoints found.\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.7721684Z level=info msg=\"Initializing daemon\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.77271176Z level=info msg=\"Direct routing device detected\" module=agent.controlplane.daemon direct-routing-device=bpfbench0\ntime=1970-01-01T00:03:35.783793984Z level=info msg=\"Initializing node addressing\" module=agent.controlplane.ipam\ntime=1970-01-01T00:03:35.792130176Z level=info msg=\"Initializing IPAM\" module=agent.controlplane.ipam mode=cluster-pool v4Prefix=10.244.0.0/24 v6Prefix=<nil>\ntime=1970-01-01T00:03:35.794316592Z level=info msg=\"Restoring endpoints...\" module=agent.controlplane.endpoint-restore\ntime=1970-01-01T00:03:35.796162048Z level=info msg=\"Endpoints restored\" module=agent.controlplane.endpoint-restore restored=0 failed=0\ntime=1970-01-01T00:03:35.82055584Z level=info msg=\"More than one stale router IP was found on the cilium_host device after restoration, cleaning up old router IPs.\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:35.827996816Z level=info msg=\"Adding local node to cluster\" module=agent.controlplane.nodediscovery node=(none)\ntime=1970-01-01T00:03:35.831502Z level=info msg=\"Node updated\" module=agent.controlplane.node-manager clusterName=default nodeName=(none) spi=0\ntime=1970-01-01T00:03:35.83583032Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1\ntime=1970-01-01T00:03:35.838691152Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:35.840632464Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=fe80::3887:70ff:fe76:695a device=cilium_host\ntime=1970-01-01T00:03:35.84491464Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 count=0 revision=3\ntime=1970-01-01T00:03:35.845332848Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/nodes/v1 revision=4\ntime=1970-01-01T00:03:35.870102368Z level=info msg=\"Initializing identity allocator\" module=agent.controlplane.identity.identity\ntime=1970-01-01T00:03:35.87610584Z level=info msg=\"Allocating identities between range\" module=agent.controlplane.identity.identity min=256 max=65535 clusterID=0\ntime=1970-01-01T00:03:35.891332784Z level=info msg=\"Validating configured node address ranges\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892248768Z level=info msg=\"Daemon initialization completed\" module=agent.controlplane.daemon\ntime=1970-01-01T00:03:35.892860272Z level=info msg=\"Start hook executed\" function=\"cmd.daemonLegacyInitialization.func1 (cmd/daemon_main.go:1286) (agent.controlplane.daemon)\" duration=120.725248ms\ntime=1970-01-01T00:03:35.894577776Z level=info msg=\"New lease successfully acquired\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" leaseID=1803410175835983374 ttl=15m0s\ntime=1970-01-01T00:03:35.9194336Z level=info msg=\"Serving cilium API at unix:///var/tmp/ciliumrunner_06oxpee1/state/cilium.sock\" module=agent.infra.cilium-api-server\ntime=1970-01-01T00:03:35.949808576Z level=info msg=\"Hubble server is disabled\" module=agent.controlplane.hubble\ntime=1970-01-01T00:03:35.996272912Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"nat-stats (stats.(*Stats).countNat)\" duration=48.336\u00b5s\ntime=1970-01-01T00:03:36.028221568Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"reconcile (reconciler.Register[...].func2 (.../statedb/reconciler/builder.go:84))\" duration=76.112\u00b5s\ntime=1970-01-01T00:03:36.029669664Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"refresh (reconciler.Register[...].func3 (.../statedb/reconciler/builder.go:86))\" duration=201.68\u00b5s\ntime=1970-01-01T00:03:36.049259392Z level=info msg=\"Starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id\ntime=1970-01-01T00:03:36.065749296Z level=info msg=\"Starting healthz status API server\" module=agent.infra.agent-healthz address=127.0.0.1:9879\ntime=1970-01-01T00:03:36.111426192Z level=info msg=\"Shell listening\" module=agent.infra.shell socket=/var/run/cilium/shell.sock\ntime=1970-01-01T00:03:36.142330704Z level=info msg=\"Successfully listed keys before starting watcher\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id count=0 revision=4\ntime=1970-01-01T00:03:36.143253632Z level=info msg=\"Starting to watch prefix\" module=agent.infra.kvstore-client backendName=etcd endpoints=[127.0.0.1:37581] config=\"\" prefix=cilium/state/identities/v1/id revision=5\ntime=1970-01-01T00:03:36.229828016Z level=info msg=\"Regenerating restored endpoints\" module=agent.controlplane.endpoint-restore restored=0\ntime=1970-01-01T00:03:36.236317696Z level=info msg=\"Creating host endpoint\" module=agent.controlplane.agent-infra-endpoints\ntime=1970-01-01T00:03:36.236393152Z level=info msg=\"Fence waiting\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1\ntime=1970-01-01T00:03:36.25843688Z level=info msg=\"Processing queued deletion requests\" module=agent.controlplane.endpoint-api lenEndpoints=0\ntime=1970-01-01T00:03:36.26703584Z level=info msg=\"Fence done\" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1 duration=30.79872ms\ntime=1970-01-01T00:03:36.267658736Z level=info msg=\"Finished regenerating restored endpoints\" module=agent.controlplane.endpoint-restore regenerated=0 failed=0 total=0\ntime=1970-01-01T00:03:36.285787856Z level=info msg=\"Start hook executed\" module=jobs function=*job.queuedJob.Start detail=\"dns-garbage-collector-job (namemanager.(*manager).doGC)\" duration=556.368\u00b5s\ntime=1970-01-01T00:03:36.288940768Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=true\ntime=1970-01-01T00:03:36.299425008Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_dyn\ntime=1970-01-01T00:03:36.316769872Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_cidr_v6_fix\ntime=1970-01-01T00:03:36.317479648Z level=info msg=\"Removed stale bpf map\" module=agent.datapath.map-sweeper file-path=/var/tmp/ciliumrunner_06oxpee1/bpffs/tc/globals/cilium_lb4_maglev\ntime=1970-01-01T00:03:36.343033856Z level=info msg=\"New endpoint\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint\ntime=1970-01-01T00:03:36.369835168Z level=info msg=\"Resolving identity labels (blocking)\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint identityLabels=reserved:host\ntime=1970-01-01T00:03:36.382013728Z level=info msg=\"initial gc of ct and nat maps completed\" module=agent.datapath.maps.ct-nat-map-gc duration=93.171232ms\ntime=1970-01-01T00:03:36.384848416Z level=info msg=\"Initial scan of connection tracking completed, starting ctmap pressure metrics controller\" module=agent.datapath.maps.ct-nat-map-gc\ntime=1970-01-01T00:03:36.4124328Z level=info msg=\"Identity of endpoint changed\" containerInterface=\"\" containerID=\"\" k8sPodName=/ ipv4=\"\" ipv6=\"\" ciliumEndpointName=/ endpointID=603 subsys=endpoint new-identity=1 old-identity=\"no identity\" identityLabels=\"map[host:{Key:host Value: Source:reserved cidr:<nil>}]\"\ntime=1970-01-01T00:03:36.459302992Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:36.4612496Z level=info msg=\"Node addresses updated\" module=agent.datapath.node-address addresses=\"10.244.0.97 (primary), fe80::3887:70ff:fe76:695a\" device=cilium_host\ntime=1970-01-01T00:03:36.896734448Z level=info msg=\"Start hook executed\" function=\"datapath.initDatapath.func1 (pkg/datapath/cells.go:175) (agent.datapath)\" duration=889.113776ms\ntime=1970-01-01T00:03:36.958214768Z level=info msg=\"Started hive\" duration=5.067564272s\ntime=1970-01-01T00:03:38.23670704Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.540823232Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:38.741525008Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:40.037095568Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.192356192Z level=info msg=\"Create endpoint request\" module=agent.controlplane.endpoint-api addressing=\"&{IPv4:10.244.0.185 IPv4ExpirationUUID: IPv4PoolName:default IPv6: IPv6ExpirationUUID: IPv6PoolName:}\" containerID=bpfbench-cepa containerInterface=eth0 datapathConfiguration=\"&{DisableSipVerification:false ExternalIpam:false InstallEndpointRoute:false RequireArpPassthrough:false RequireEgressProg:false RequireRouting:<nil>}\" interface=lxcbench0 k8sPodName=/ k8sUID=\"\" labels=\"[container:app=bpfbench-cilium container:instance=a]\" sync-build=true\ntime=1970-01-01T00:03:41.198052032Z level=info msg=\"New endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:03:41.199005792Z level=info msg=\"Resolving identity labels (blocking)\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint identityLabels=\"container:app=bpfbench-cilium,container:instance=a\"\ntime=1970-01-01T00:03:41.23947624Z level=info msg=\"Fallback node addresses updated\" module=agent.datapath.node-address addresses=\"198.18.0.1 (primary), fe80::801c:b4ff:fe56:fa0c (primary)\" device=*\ntime=1970-01-01T00:03:41.302619808Z level=info msg=\"Identity of endpoint changed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint new-identity=9579 old-identity=\"no identity\" identityLabels=\"map[app:{Key:app Value:bpfbench-cilium Source:container cidr:<nil>} instance:{Key:instance Value:a Source:container cidr:<nil>}]\"\ntime=1970-01-01T00:03:41.31332032Z level=info msg=\"Waiting for endpoint to be generated\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:04:21.500567168Z level=info msg=\"No existing link found for program\" module=agent.datapath.loader link=/var/tmp/ciliumrunner_06oxpee1/bpffs/cilium/devices/bpfbench0/links/cil_xdp_entry progName=cil_xdp_entry\ntime=1970-01-01T00:04:21.519559104Z level=info msg=\"Program attached using bpf_link\" module=agent.datapath.loader progName=cil_xdp_entry\ntime=1970-01-01T00:05:15.7898484Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/5f968f81c0e66564c5cc2b6be3eed51f3a62cbd3af8658dc79c85f024363a19f/bpf_host.o BPFCompilationTime=37.830328896s\ntime=1970-01-01T00:05:16.674452224Z level=info msg=\"Compiled new BPF template\" module=agent.datapath.loader file-path=/var/tmp/ciliumrunner_06oxpee1/state/state/templates/af235195e328fd442a150973479c008ded5092265da47cbcf52456ab1d9f9587/bpf_lxc.o BPFCompilationTime=38.688923984s\ntime=1970-01-01T00:08:36.38452672Z level=info msg=\"Starting GC of connection tracking\" module=agent.datapath.maps.ct-nat-map-gc first=false\ntime=1970-01-01T00:08:55.556654288Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_to_host device=cilium_host\ntime=1970-01-01T00:08:55.606245424Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_host device=cilium_host\ntime=1970-01-01T00:10:02.134252256Z level=info msg=\"Program attached to device using tcx\" module=agent.datapath.loader progName=cil_from_container device=lxcbench0\ntime=1970-01-01T00:10:02.149026144Z level=info msg=\"Reloaded endpoint BPF program\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.228161856Z level=info msg=\"Released last local use of key, invoking global release\" module=agent.controlplane.identity.identity subsys=kvstorebackend key=\"[container:app=bpfbench-cilium container:instance=a]\"\ntime=1970-01-01T00:10:02.264489168Z level=info msg=\"Removed endpoint\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint\ntime=1970-01-01T00:10:02.266985168Z level=warn msg=\"Creation of endpoint failed\" endpointID=584 containerID=bpfbench-c k8sPodName=/ identity=9579 ipv4=10.244.0.185 ciliumEndpointName=/ ipv6=\"\" containerInterface=\"\" subsys=endpoint-api error=\"timeout while waiting for initial endpoint generation to complete: context deadline exceeded\"",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000013_937389/details/shim-logs/cilium__agent.post_rejit.log",
+        "installed": 33,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [
+          103,
+          112,
+          120,
+          83,
+          86
+        ],
+        "post_rejit": null
+      },
+      "post_active_without_native_id": null
+    },
+    {
+      "app": "tetragon/observer",
+      "ended_utc": "2026-11-28T23:54:48Z",
+      "case_returncode": 0,
+      "app_status": "ok",
+      "app_error": "",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000013_994673/details/shim-logs/tetragon__observer.post_rejit.log",
+        "installed": 91,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [
+          109,
+          22,
+          24,
+          27,
+          28,
+          32,
+          49,
+          57,
+          63,
+          70,
+          83,
+          88,
+          90,
+          97
+        ],
+        "post_rejit": [
+          246,
+          250,
+          254,
+          260,
+          266,
+          306,
+          320,
+          328,
+          330,
+          370,
+          378,
+          380,
+          400
+        ]
+      },
+      "post_active_without_native_id": []
+    },
+    {
+      "app": "tracee/monitor",
+      "ended_utc": "2026-11-29T00:08:20Z",
+      "case_returncode": 0,
+      "app_status": "ok",
+      "app_error": "",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000016_020506/details/shim-logs/tracee__monitor.post_rejit.log",
+        "installed": 34,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [],
+        "post_rejit": []
+      },
+      "post_active_without_native_id": []
+    },
+    {
+      "app": "katran",
+      "ended_utc": "2026-11-29T00:11:35Z",
+      "case_returncode": 0,
+      "app_status": "ok",
+      "app_error": "",
+      "native": {
+        "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_316916/details/shim-logs/katran.post_rejit.log",
+        "installed": 1,
+        "failed": 0
+      },
+      "active_program_ids": {
+        "baseline": [
+          9
+        ],
+        "post_rejit": [
+          16
+        ]
+      },
+      "post_active_without_native_id": []
+    }
+  ],
+  "interpretation": "All six cases completed. Five application statuses ok, Cilium error. Tracee both measured windows have zero BPF calls; do not infer BPF workload execution from its ok status. TCG functional diagnostics, not performance or equal-work proof. Spark timing remains coordinator-owned."
+}
