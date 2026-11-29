@@ -76,7 +76,11 @@ aggregate-composition:
 
 .PHONY: arm-case
 arm-case:
-	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_case.py $(CASE)
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_case.py kprog/results/native-local-data-20261128/arm-map-ops-check-20261129 map-ops-arm-$(firstword $(subst /, ,$(CASE)))-collection.json arm-map-ops-functional 2805220 $(CASE)
+
+.PHONY: cache-publication-arm-case
+cache-publication-arm-case:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_case.py kprog/results/native-local-data-20261128/arm-cache-publication-20261129-check cache-publication-arm-$(firstword $(subst /, ,$(CASE)))-collection.json arm-cache-publication-functional 2836203 $(CASE)
 
 .PHONY: arm-shapes
 arm-shapes:
