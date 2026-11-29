@@ -4,7 +4,10 @@ import datetime, fcntl, json, os, re, subprocess, sys, time, traceback
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
+if len(sys.argv) != 3:
+    raise SystemExit('usage: check_arm_apps.py OUTPUT ROOT_CONTROLLER')
 OUT = HERE / sys.argv[1]
+ROOT_CONTROLLER = ROOT / sys.argv[2]
 OUT.mkdir(exist_ok=False)
 ENTRY = ROOT / 'kprog/perf/one-image-arm64/Makefile'
 os.sched_setaffinity(0, {16, 17, 18, 19})
@@ -50,7 +53,8 @@ try:
     save()
     with open('/workspaces/.agent-state/kprog-lanes/locks/image', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_SH)
-        root = json.loads((HERE / 'arm-root-refresh/controller.json').read_text())
+        root = json.loads(ROOT_CONTROLLER.read_text())
+        state['root_controller'] = str(ROOT_CONTROLLER)
         assert root['status'] == 'complete'
         state.update(image=image(), source_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip())
         command = ['make', '-f', str(ENTRY), 'check', 'LOGS=' + str(OUT / 'logs')]

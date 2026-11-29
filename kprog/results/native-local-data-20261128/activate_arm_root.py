@@ -4,12 +4,15 @@ import datetime, fcntl, json, os, resource, shutil, subprocess, sys, tarfile, tr
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
+if len(sys.argv) != 5:
+    raise SystemExit('usage: activate_arm_root.py OUTPUT IMAGE_CONTROLLER PRESERVATION_JSON REVISION')
 OUT = HERE / sys.argv[1]
+IMAGE_CONTROLLER = ROOT / sys.argv[2]
+PRESERVATION = ROOT / sys.argv[3]
+REVISION = sys.argv[4]
 OUT.mkdir(exist_ok=False)
 BASE = ROOT / '.cache/qemu-arm64-root'
 TAR = ROOT / '.cache/container-images/arm64-runner-runtime.image.tar'
-PRESERVED = HERE / 'arm-root-before'
-REVISION = 'db2aeea6489854f453a32ded3105ccc534ca9e99'
 os.sched_setaffinity(0, {16, 18})
 resource.setrlimit(resource.RLIMIT_AS, (48 * 1024**3, 48 * 1024**3))
 state = dict(pid=os.getpid(), started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -25,21 +28,24 @@ try:
     save()
     with open('/workspaces/.agent-state/kprog-lanes/locks/image', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        source = json.loads((HERE / 'arm-image-refresh/controller.json').read_text())
+        source = json.loads(IMAGE_CONTROLLER.read_text())
+        preservation = json.loads(PRESERVATION.read_text())
+        archive_path = ROOT / preservation['archive']['path']
+        assert preservation['canonical_root'] == str(BASE)
         assert source['status'] == 'complete'
         state.update(source_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                      arm_image_before=image('bpf-benchmark/runner-runtime:arm64'), x86_image_before=image('bpf-benchmark/kprog:current'),
                      preservation_revision=REVISION, phase='preserved-record-comparison')
         assert state['arm_image_before'] == source['new_arm_image']
-        for path in (PRESERVED / 'old-root-records.tar.gz', PRESERVED / 'preservation.json'):
+        for path in (archive_path, PRESERVATION):
             process = subprocess.Popen(['git', 'cat-file', 'blob', REVISION + ':' + str(path.relative_to(ROOT))], cwd=ROOT, stdout=subprocess.PIPE)
             compared = subprocess.run(['cmp', '-', str(path)], stdin=process.stdout)
             process.stdout.close()
             assert process.wait() == 0 and compared.returncode == 0
-        with tarfile.open(PRESERVED / 'old-root-records.tar.gz', 'r:gz') as archive:
+        with tarfile.open(archive_path, 'r:gz') as archive:
             members = archive.getmembers()
             for member in members:
-                original = ROOT / member.name
+                original = BASE / member.name
                 if member.issym():
                     assert original.is_symlink() and os.readlink(original) == member.linkname
                 else:
@@ -47,7 +53,15 @@ try:
                         while chunk := packed.read(1024 * 1024):
                             assert data.read(len(chunk)) == chunk, member.name
                         assert data.read(1) == b''
-        state.update(preserved_members_rechecked=len(members), phase='root-replacement')
+        for name in preservation['host_matching_files']:
+            with (BASE / name).open('rb') as old, (Path('/') / name).open('rb') as host:
+                while chunk := old.read(1024 * 1024):
+                    assert host.read(len(chunk)) == chunk, name
+                assert host.read(1) == b''
+        state.update(preserved_members_rechecked=len(members),
+                     host_matching_files_rechecked=len(preservation['host_matching_files']),
+                     image_controller=str(IMAGE_CONTROLLER), preservation=str(PRESERVATION),
+                     phase='root-replacement')
         save()
         # Retire the old disposable root first so the frozen export recipe
         # never keeps a second base alongside it. Its raw records are above.
