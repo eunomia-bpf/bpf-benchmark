@@ -186,16 +186,23 @@ mod tests {
         let included = x86::discover_reachable(&elf, &entry)?;
         let linked = x86::rewrite_x86(&elf, &entry, &included, &side.helper_addrs,
             &side.map_addrs, &side.const_values, &side.lookup_sites, &side.lookup_maps, false, false, false)?;
-        let target = linked.proof_symbols.iter().find(|s| s.name == helper).unwrap();
         let decoded: Vec<_> = iced_x86::Decoder::with_ip(64, &linked.blob, 0,
             iced_x86::DecoderOptions::NONE).into_iter().collect();
-        assert_eq!(decoded.iter().filter(|i| i.flow_control() == iced_x86::FlowControl::Call
-            && i.near_branch_target() == target.offset).count(), calls);
+        let external: HashSet<_> = linked.relocs.iter().filter(|r| r.kind == 1)
+            .map(|r| u64::from(r.offset)).collect();
+        let targets: Vec<_> = decoded.iter().filter(|i| i.flow_control() == iced_x86::FlowControl::Call
+            && !external.contains(&i.ip())).map(|i| i.near_branch_target()).collect();
+        assert_eq!(targets.len(), calls);
+        let target = targets[0];
+        assert!(target > 0 && target < linked.blob.len() as u64);
+        assert!(targets.iter().all(|&ip| ip == target));
+        assert!(decoded.iter().any(|i| i.ip() >= target
+            && i.flow_control() == iced_x86::FlowControl::Return));
         let old = fs::read(capture.join(format!("{key}.blob.bin")))?;
         assert!(linked.blob.len() < old.len());
         fs::write(dir.join("linked.bin"), &linked.blob)?;
-        println!("captured LPM body {} -> {} bytes; {calls} calls share {} bytes",
-                 old.len(), linked.blob.len(), target.size);
+        println!("captured LPM body {} -> {} bytes; {calls} calls share callee at {target:#x}",
+                 old.len(), linked.blob.len());
         Ok(())
     }
 
