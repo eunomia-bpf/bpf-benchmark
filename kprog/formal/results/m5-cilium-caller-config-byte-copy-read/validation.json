@@ -1,0 +1,157 @@
+{
+  "scope": "original copied-byte local read and unsigned64 extension, with undefined cast refusal",
+  "parent_commit": "b01df895c8a07d45b5efeaacb5969c74f4a44d93",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCopyRead": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "sha256": "869a0521694fb085217165a5e093f12ef1edbd4536dec59819c340529d5d93dc"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy-read/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy-read/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1378629207611084,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead"
+      ],
+      "exit": 0,
+      "seconds": 2.4295027256011963,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5231595039367676,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy-read/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy-read/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1539080142974854,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1841,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCopyRead": [
+      "source",
+      "decode_byte",
+      "execute",
+      "value",
+      "undefined_cast"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "7ca78296b45d074be11926b330e87c15f4de7d4296ce3926e2eb587eb6ed1bbd",
+      "exit": 1,
+      "reason": "Actual read and widen lemmas both proved; generic simp cannot infer output-only value through BitVec.setWidth; explicitly instantiate original extend_value at actual assigned environment and gss read. Same four steps, source/heap/undef behavior/default limits."
+    }
+  ],
+  "observations": "Actual original Copy.tail local unsigned-byte read and 64bit extension,4source steps on SAME storebytes result. Actual copied MemVal.Byte derives local load/zeroextension; no supplied completed reader result/native agreement/purity. General raw Copy effect still retains Undef/fragments; actual undefined cast explicitly refuses rather than silently returns a byte. Original exact caller local binding/current3unitge. Preceding postFFI/guard-data route, following width1/loop exits/W9write/fullnativebytepair/world/CBZ/wholeP remain M5.",
+  "axiom_scope": "5 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual preceding postFFI/data setup, following body exits/W9write/native pairing/CBZ and wholeP remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

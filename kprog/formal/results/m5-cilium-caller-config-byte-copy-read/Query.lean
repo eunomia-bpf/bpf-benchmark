@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.decode_byte
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.decode_byte
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.undefined_cast
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyRead.undefined_cast
