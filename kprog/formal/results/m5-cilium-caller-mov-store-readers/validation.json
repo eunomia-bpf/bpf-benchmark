@@ -1,0 +1,152 @@
+{
+  "scope": "current complete GPR SP vector and flag checked reader frames",
+  "parent_commit": "454a12264ee8d62c5f0255e24936f9724f39885b",
+  "sources": {
+    "Arm64CiliumCallerMOVStoreReaders": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreReaders.lean",
+      "sha256": "1db98a67e7eba8fe0a69506f4fb991484c54db4e2386a5e8d7470869d663b73a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-readers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-readers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1576249599456787,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders"
+      ],
+      "exit": 0,
+      "seconds": 2.379206895828247,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.834881544113159,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-store-readers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-store-readers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6163713932037354,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1765,
+  "root_queries": {
+    "Arm64CiliumCallerMOVStoreReaders": [
+      "gpr",
+      "pointers",
+      "checked_vector",
+      "vectors",
+      "borrowed",
+      "sp",
+      "flags"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Use CURRENTStoreFrames on SAME actual cache/word/payload/tag witnesses to re-prove all31 two-table GPR checked walks, both preserved header vector-pointer arrays/all32 full vector reads, borrowed actual SP/LR and allfour flag-byte readers. Exact frontier/failure/undef/pointer/permission behavior retained. Actual supplied header/table/cell/vector-pointer observations identify allocated sources; no successful final-reader result oracle. Only genuinely world-independent checked-memory form lemmas reused, never oldlinked execution/outcomes or old two-unit initialized tail globals.",
+  "axiom_scope": "actual7queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actual current code-aware FirstSTRRegisters relation and32byteRegion/native profile/kind3 binding/realFFI/native-source heap-world linkage/earlierentry. Actual STP/code-aware MOV_l_c/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6. No callback purity or final representation oracle.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

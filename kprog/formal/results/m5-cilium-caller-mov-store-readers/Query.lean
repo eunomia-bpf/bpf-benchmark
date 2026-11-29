@@ -1,0 +1,15 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.gpr
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.gpr
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.pointers
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.pointers
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.checked_vector
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.checked_vector
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.vectors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.vectors
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.borrowed
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.borrowed
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.sp
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.sp
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.flags
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReaders.flags
