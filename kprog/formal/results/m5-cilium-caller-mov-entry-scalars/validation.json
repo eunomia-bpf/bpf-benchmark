@@ -1,0 +1,157 @@
+{
+  "scope": "current linked signed64 SPzero and uchar is_xdp1 assignments after real stack tags",
+  "parent_commit": "0bf834b89a322e0ea250c548c128420bedf04bd9",
+  "sources": {
+    "Arm64CiliumCallerMOVEntryScalars": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryScalars.lean",
+      "sha256": "ca45707a42f5148b938a93380ffdb46798227676804b6e4a66d462c222cda4bc"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-entry-scalars/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-entry-scalars/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7162449359893799,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars"
+      ],
+      "exit": 0,
+      "seconds": 2.0270273685455322,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.420686960220337,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-entry-scalars/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-entry-scalars/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2528727054595947,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1726,
+  "root_queries": {
+    "Arm64CiliumCallerMOVEntryScalars": [
+      "resources",
+      "locals_separate",
+      "store_row",
+      "execute",
+      "from_tags"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "ffcd296021277c33bfa006c1f573e3cb84d0a1e14603237339032f6c74b48ec3",
+      "diagnosis": "Only from_tags middleRights: unfolding rangePerm leaves private rangePermAux memories unequal.",
+      "repair": "Use upstream Mem.rangePerm_congr with the actual tagAccess equality, then validAccess; no initialaccess/providerframe/limits/domain change."
+    }
+  ],
+  "observations": "Current795allocator derives original two local bindings and distinct blocks. Actual supplied Mint64/Mint8 rights derive real constant/cast/typedStore/readback/otherblocks/rawframe/access/frontier. Original2rows6source steps compose by actual store permission frame. Same8stack-tag output heap/temps receives two assignments; total30steps preserve all8tag zero reads using currentdistinct allocations and only localrights. No initialwholeaccess identity or providerframe/purity/existence assumed.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Source SPplaceholder0/is_xdp1 are original local defaults, not nativeSP correspondence. Helperctx/ABIbase/contextGPR/header and nativeFFI-guestmemory/wholeP/O1O2O4/recount remain open. No provider availability/purity/initialwholeaccess identity/native agreement.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.locals_separate
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.locals_separate
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.from_tags
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryScalars.from_tags
