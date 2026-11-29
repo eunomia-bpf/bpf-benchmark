@@ -222,3 +222,6 @@ ARMcache-publication refresh queued as setsidnohupMake2836203 at2026-11-29T21:19
 
 
 PERF 2026-11-29T21:21:34Z: SAME6e60 frozen x86 check has two closed cases in its authoritative logs/check.log: OTel21:17:16Z/BCC21:20:05Z, eachMake0/appOK, nativeinstalls14/25,0loaderrors/unfinishedloads, every positive-count postrow native-backed. All phasecounter rows, complete worker trees and twelve raw files plus two closed consoles retained in cache-publication-x86-first-cases.json and original run dirs. Existing committed case reader reused with explicit recorded run paths. The original controller intentionally fills checks after the whole batch ends (check_x86.py64); its running checks[] field is separate from these completed raw log entries. Remaining four apps and final batch verdict are pending; ARMrefresh stays resource-queued behind the same x86 imageSH.
+
+
+PERF 2026-11-29T21:25:24Z: SAME6e60 frozenx86 check Cilium closed21:22:51Z/Make0/appOK/99nativeinstalls/0loadererrors/0unfinishedloads, allpositive-countpostrows have native installation receipts. Fullrawcounter/worker/installationrecords, sixrawfiles+closedconsole and explicitoriginalrunpath retained. Currentx86remainingTetra/Tracee/Katran andqueuedARMrefreshcontinue; no newguest/retry/benchmarkchange/overallpass/performanceclaim.
