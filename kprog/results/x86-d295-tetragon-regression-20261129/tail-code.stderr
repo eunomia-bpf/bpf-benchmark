@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/tail_code.py", line 126, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/tail_code.py", line 66, in main
+    row['original_jit'], jit = disassemble(folder, original, destination, label)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/tail_code.py", line 25, in disassemble
+    address, size = source.with_name(source.name.replace('.jited.bin', '.funcs.txt')).read_text().split()
+    ^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+make: *** [Makefile:22: tail-code] Error 1

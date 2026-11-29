@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-29T19:02:13.112973+00:00",
+  "failed_publisher_returncode": 1,
+  "private_indexes_verified_and_removed": [
+    {
+      "index": "perf-private-2773691.index",
+      "sha256": "c06ff3af607c7d5c93ee398cc4a9ba99dd2e3d39255482fbae05a4843727877b",
+      "staged": [
+        "COORDINATION.md",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail-code-disassembly/518-704.dis",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail-code-disassembly/518-704.stderr",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail-code-first-execution.json",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail-code.stderr",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail-code.stdout",
+        "kprog/results/x86-d295-tetragon-regression-20261129/tail_code.py"
+      ],
+      "reason": "Directory path in own-file allowlist did not include descendants; assertion before commit. Shared index not mutated by failed publisher."
+    }
+  ],
+  "forward_action": "Expand own directory to explicit file paths, publish normal hooks/push."
+}

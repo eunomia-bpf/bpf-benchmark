@@ -22,15 +22,17 @@ def symbols(folder):
 
 def disassemble(folder, ident, destination, label):
     source, = folder.glob(f'progs/prog-{ident}-*.jited.bin')
-    address, size = source.with_name(source.name.replace('.jited.bin', '.funcs.txt')).read_text().split()
+    functions = [(int(address, 16), int(size)) for address, size in
+                 (line.split() for line in source.with_name(source.name.replace('.jited.bin', '.funcs.txt')).read_text().splitlines())]
     raw = source.read_bytes()
-    assert len(raw) == int(size)
+    assert len(raw) == sum(size for address, size in functions)
     command = ['objdump', '-D', '-b', 'binary', '-m', 'i386:x86-64', '--insn-width=16', str(source)]
     proc = subprocess.run(command, capture_output=True)
     (destination / f'{label}-{ident}.dis').write_bytes(proc.stdout)
     (destination / f'{label}-{ident}.stderr').write_bytes(proc.stderr)
     proc.check_returncode()
-    return dict(source=str(source), sha256=hashlib.sha256(raw).hexdigest(), address=int(address, 16),
+    return dict(source=str(source), sha256=hashlib.sha256(raw).hexdigest(), address=functions[0][0],
+                functions=[dict(address=hex(address), bytes=size) for address, size in functions],
                 bytes=len(raw), command=command, returncode=proc.returncode), raw
 
 
@@ -51,7 +53,7 @@ def translated(folder, ident):
 
 def main():
     os.sched_setaffinity(0, {16, 18})
-    destination = HERE / 'tail-code-disassembly'
+    destination = HERE / 'tail-code-disassembly-v2'
     destination.mkdir(exist_ok=False)
     plan_path, = CACHE.glob(KEY + '.*link-plan.json')
     plan = json.loads(plan_path.read_text())
@@ -63,6 +65,7 @@ def main():
     for label, folder, native, original in [('518', OLD, 704, 703), ('d295', NEW, 714, 713)]:
         syms = symbols(folder)
         row, installed = disassemble(folder, native, destination, label)
+        assert len(row['functions']) == 1
         row['original_jit'], jit = disassemble(folder, original, destination, label)
         row['translated'] = translated(folder, original)
         offset = installed.find(blob[:14])
