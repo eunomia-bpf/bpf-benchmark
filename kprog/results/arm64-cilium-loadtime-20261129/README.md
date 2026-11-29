@@ -1,5 +1,7 @@
 # ARM Cilium loading attribution
 
+2026-11-29 coordinator corrections 03:18Z/04:17Z retain the historical baseline scope (`2ad2e7c21`). The newly collected [Spark run-8/run-9 analysis](spark-summary.md) adds inclusive load intervals, workload-correlated waits, post-window failures, and matching original-tag counters from retained records. It preserves the baseline and requires the coordinator's explicit rotate-ended line before any image build.
+
 Following item (c) of the 2026-11-29T01:20Z a–e progress line in the 15:52Z coordinator block. This is an audit of retained records, with no guest, image, source, flag, or benchmark change.
 
 Run `taskset -c 16,18 python3 kprog/results/arm64-cilium-loadtime-20261129/review.py` to produce the per-thread load timeline, overlapping-load union, application-reported template compilation durations, historical checked-path frontend profile, and existing ordinary Spark run 5–8 status inventory. Original records remain in their published archives or existing persistent raw directories. No archive is extracted to another build or source tree.
