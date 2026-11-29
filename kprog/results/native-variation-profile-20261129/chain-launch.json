@@ -1,0 +1,34 @@
+{
+  "pid": 2746690,
+  "started_utc": "2026-11-29T17:50:00.122946+00:00",
+  "source_revision": "f93e3a4413841bc008144aa60b8d9ceddbed036c",
+  "launch_head": "f93e3a4413841bc008144aa60b8d9ceddbed036c",
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "19",
+    "make",
+    "-C",
+    "/workspaces/repository/kprog/results/native-variation-profile-20261129",
+    "chain"
+  ],
+  "image": "sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2",
+  "preflight": {
+    "command": [
+      "make",
+      "-C",
+      "/workspaces/repository/kprog/results/native-variation-profile-20261129",
+      "preflight"
+    ],
+    "returncode": 0,
+    "event": "cpu_atom/cycles/",
+    "cpus": "16-19",
+    "evidence": [
+      "preflight-atom.stdout",
+      "preflight-atom.stderr"
+    ]
+  },
+  "scope": "Scoped OTel frozen retry then ONE Tetragon guest-PMU/actual-work diagnostic, imageSH+batchEX/CPUs16-19/no timinglock. Both frozen check defaults, no rebuild/settings changes. Collect SAME job next turn."
+}
