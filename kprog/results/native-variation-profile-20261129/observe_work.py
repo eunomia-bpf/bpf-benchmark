@@ -9,10 +9,13 @@ import time
 import traceback
 
 ROOT = Path('/workspaces/repository')
-RUN, OUT = map(Path, sys.argv[1:])
+RUN, OUT = map(Path, sys.argv[1:3])
+PHASES = sys.argv[3:] or ['baseline', 'post_rejit']
+if not PHASES or not set(PHASES) <= {'baseline', 'post_rejit'}:
+    raise ValueError('Expected baseline and/or post_rejit observation phase')
 KEY = 'tetragon__observer'
 OUT.mkdir(exist_ok=False)
-record = dict(pid=os.getpid(), run=str(RUN), phases={},
+record = dict(pid=os.getpid(), run=str(RUN), phases={}, requested_phases=PHASES,
               scope='Read-only actual-stress snapshots. No app, worker, BPF or map changes.')
 
 
@@ -85,16 +88,17 @@ def snapshot(phase, pids):
 try:
     record['started'] = clock()
     save()
-    while len(record['phases']) < 2:
+    while not set(PHASES) <= set(record['phases']):
         pids = stress_pids()
         if pids:
-            for phase in ('baseline', 'post_rejit'):
-                log = RUN / 'details/shim-logs' / (KEY + '.' + phase + '.log')
-                if phase in record['phases'] or not log.exists():
-                    continue
-                text = log.read_text()
-                if 'cmd=measure_start ' in text and 'cmd=measure_finish ' not in text:
-                    snapshot(phase, pids)
+            # The frozen two-start lifecycle creates the native log only after
+            # baseline teardown. Avoid reading a concurrently appended file over
+            # virtiofs; its presence plus actual workers identifies the phase.
+            native_log = RUN / 'details/shim-logs' / (KEY + '.post_rejit.log')
+            phase = 'post_rejit' if native_log.exists() else 'baseline'
+            log = RUN / 'details/shim-logs' / (KEY + '.' + phase + '.log')
+            if phase in PHASES and phase not in record['phases'] and log.exists():
+                snapshot(phase, pids)
         time.sleep(0.1)
     record['status'] = 'complete'
 except Exception:
