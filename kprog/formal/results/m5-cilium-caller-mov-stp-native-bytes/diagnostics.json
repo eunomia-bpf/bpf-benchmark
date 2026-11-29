@@ -1,0 +1,18 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "b2abdff46f104c9f7fad5bf7c79f5def6d76ae9da308aad13cd0c55260dfefe2",
+    "failure": "Actual low/high extract side goals retained opaque Fin16 constructor projections, so omega treated them independently of supplied Fin8 j. Add ONLY explicit change to actual byte equality at j.val and8+j.val before applying core append-extract lemmas; source/nativeoperations/limits unchanged.",
+    "source": "stage1-source.lean",
+    "log": "stage1.log.gz",
+    "receipt": "stage1-failure.json"
+  },
+  {
+    "stage": 3,
+    "source_sha256": "2f10405c006906af105f020b364173ce2b9c9a4f000e159601f1e59e0ab5fb4d",
+    "failure": "ActualStage3: unknown BitVec.ofNat_zero; successor raw_byte omega sees opaque Fin projections; implicit n/value inference in rewrite of read_mem_of_write_mem_bytes_different exceedsdefaultheartbeat. ONLYreplacezero byclosedrfl equality, explicitlychange successor byteindices, andgive exacttyped 8-byte frame certificate before rewrite. Sameops/induction/whitelist/defaultlimits.",
+    "source": "stage3-source.lean",
+    "log": "stage3.log.gz",
+    "receipt": "stage3-failure.json"
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "scope": "actual native STP x20-x19 bytes and initialization in both pair granularities",
+  "parent_commit": "4c1059b22c068f9ca34a9dbeccfa864316a7ae4a",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPNativeBytes": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPNativeBytes.lean",
+      "sha256": "4a1ae77f97bd0f3ac3c4e33dab68793d48a8c63f872c327ecebcdef55ddbda0a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPNativeBytes.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPNativeBytes.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.8111209869384766,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPNativeBytes"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPNativeBytes"
+      ],
+      "exit": 0,
+      "seconds": 3.242853879928589,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5461995601654053,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-native-bytes/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-native-bytes/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.33575701713562,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1814,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPNativeBytes": [
+      "memory",
+      "readback",
+      "outside",
+      "mode_memory_eq",
+      "written_byte",
+      "low_byte",
+      "high_byte",
+      "initialized",
+      "initialized_inside",
+      "view_outside"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "b2abdff46f104c9f7fad5bf7c79f5def6d76ae9da308aad13cd0c55260dfefe2",
+      "failure": "Actual low/high extract side goals retained opaque Fin16 constructor projections, so omega treated them independently of supplied Fin8 j. Add ONLY explicit change to actual byte equality at j.val and8+j.val before applying core append-extract lemmas; source/nativeoperations/limits unchanged.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    },
+    {
+      "stage": 3,
+      "source_sha256": "2f10405c006906af105f020b364173ce2b9c9a4f000e159601f1e59e0ab5fb4d",
+      "failure": "ActualStage3: unknown BitVec.ofNat_zero; successor raw_byte omega sees opaque Fin projections; implicit n/value inference in rewrite of read_mem_of_write_mem_bytes_different exceedsdefaultheartbeat. ONLYreplacezero byclosedrfl equality, explicitlychange successor byteindices, andgive exacttyped 8-byte frame certificate before rewrite. Sameops/induction/whitelist/defaultlimits.",
+      "source": "stage3-source.lean",
+      "log": "stage3.log.gz",
+      "receipt": "stage3-failure.json"
+    }
+  ],
+  "observations": "ActualNativeSTP x20/x19 written/advance/after memoryequals imported write16(high++low) orwrite8low then8high, notdifferentkernelpairinstruction. Genericpure split_readback/byte_at reused; ownreadback/outside/wrappingseparation/mode_memory_eq establishidenticalphysicalbytes inbothactualpairmodes. Actualoperandbyteextractions and initialized range16 derivedfromactualNativeSTP.finalProfile inbothmodes; readable/writable/outsidebytes-initializationpreserved. No sourceexecution/nativeagreement/finalRep oracle or inventedundefinedbyte.",
+  "axiom_scope": "10 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next32byteRegion forSAMEcurrentWord16-Tag2-Word24-Tag3Stores usingactualnativeSP+16/+24 bytes, sourcepermissions/undefinedoutsidefirst16, thenfullCodeRegisters/currentheapworld/realFFI/ADRP_GOT/MOV/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
