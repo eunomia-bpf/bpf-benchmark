@@ -1,0 +1,143 @@
+{
+  "pid": 2022184,
+  "started_utc": "2026-11-29T06:05:44.654384+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-n",
+        "-C",
+        "/workspaces/repository",
+        "-o",
+        "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
+        "-o",
+        "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/vmlinuz.efi",
+        "-o",
+        "host-kernel-arm64",
+        "-o",
+        "host-kinsn-arm64",
+        "-o",
+        "host-rust-arm64",
+        "-o",
+        "host-shim-arm64",
+        "-o",
+        "host-source-apps-arm64",
+        "-o",
+        "host-runner-arm64",
+        "-o",
+        "host-micro-programs-arm64",
+        "-o",
+        "host-stage2-programs-arm64",
+        "-o",
+        "host-bpfopt-llvm-arm64",
+        "-o",
+        "host-native-bpf-arm64",
+        "-o",
+        "host-arm64-sim-proofs",
+        "arm64-runner-runtime-image-tar",
+        "HOST_KERNEL_BUILD_DIR_ARM64=/workspaces/.agent-state/kprog-ck/build-arm64",
+        "NATIVE_BPF_ARTIFACTS_ARM64=/workspaces/repository/vendor/build/native-bpf/arm64/stage",
+        "ARM64_RUNNER_RUNTIME_IMAGE=bpf-benchmark/runner-runtime:arm64",
+        "JOBS=2",
+        "IMAGE_BUILD_JOBS=2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-image/image-dry-run.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository",
+        "-o",
+        "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
+        "-o",
+        "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/vmlinuz.efi",
+        "-o",
+        "host-kernel-arm64",
+        "-o",
+        "host-kinsn-arm64",
+        "-o",
+        "host-rust-arm64",
+        "-o",
+        "host-shim-arm64",
+        "-o",
+        "host-source-apps-arm64",
+        "-o",
+        "host-runner-arm64",
+        "-o",
+        "host-micro-programs-arm64",
+        "-o",
+        "host-stage2-programs-arm64",
+        "-o",
+        "host-bpfopt-llvm-arm64",
+        "-o",
+        "host-native-bpf-arm64",
+        "-o",
+        "host-arm64-sim-proofs",
+        "arm64-runner-runtime-image-tar",
+        "HOST_KERNEL_BUILD_DIR_ARM64=/workspaces/.agent-state/kprog-ck/build-arm64",
+        "NATIVE_BPF_ARTIFACTS_ARM64=/workspaces/repository/vendor/build/native-bpf/arm64/stage",
+        "ARM64_RUNNER_RUNTIME_IMAGE=bpf-benchmark/runner-runtime:arm64",
+        "JOBS=2",
+        "IMAGE_BUILD_JOBS=2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-image/image.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "rm",
+        "988543363c28d71a39278ad57e0eb61ddc0ae815d08476fd3c5692cb28b54811"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-image/inspection-container-removal.log",
+      "returncode": 0
+    }
+  ],
+  "scope": "Existing ARM image/tag/tar only; canonical P/kernel/products already built. CPU16/18,48GiB,max2,imageEX. No root or guest changes.",
+  "source_revision": "e28eade7a37ba07c78e09e73d3020872e945d0bf",
+  "old_arm_image": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+  "x86_image_before": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "phase": "root-activation-pending",
+  "new_arm_image": "sha256:f4324f7fb6b47795d7ac8f60214dc835ed53cd5a61adfb0858a8e5a1b90b828c",
+  "payload": [
+    {
+      "command": [
+        "docker",
+        "cp",
+        "988543363c28d71a39278ad57e0eb61ddc0ae815d08476fd3c5692cb28b54811:/artifacts/user/native-bpf/arm64",
+        "-"
+      ],
+      "entries": 119,
+      "bytes": 236672125,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "988543363c28d71a39278ad57e0eb61ddc0ae815d08476fd3c5692cb28b54811:/usr/local/bin/native-link",
+        "-"
+      ],
+      "entries": 1,
+      "bytes": 2692960,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "988543363c28d71a39278ad57e0eb61ddc0ae815d08476fd3c5692cb28b54811:/usr/local/lib/bpfrejit/libnative_loader.so",
+        "-"
+      ],
+      "entries": 1,
+      "bytes": 1057368,
+      "all_payload_bytes_equal": true
+    }
+  ],
+  "old_image_retirement": "already absent",
+  "x86_image_after": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "ended_utc": "2026-11-29T06:06:03.868534+00:00"
+}
