@@ -53,7 +53,7 @@ def translated(folder, ident):
 
 def main():
     os.sched_setaffinity(0, {16, 18})
-    destination = HERE / 'tail-code-disassembly-v2'
+    destination = HERE / 'tail-code-disassembly-v3'
     destination.mkdir(exist_ok=False)
     plan_path, = CACHE.glob(KEY + '.*link-plan.json')
     plan = json.loads(plan_path.read_text())
@@ -99,9 +99,14 @@ def main():
                              offset64=pointer % 64, offset4096=pointer % 4096,
                              occurrences_in_original_jit=jit.count(struct.pack('<Q', pointer))))
         body = installed[offset:offset + len(blob)]
+        suffix = installed[offset + len(blob):]
+        assert suffix[-5] == 0xe9
+        wrapper_target = row['address'] + len(installed) + struct.unpack_from('<i', suffix, len(suffix) - 4)[0]
         row.update(label=label, native_id=native, original_id=original, body_offset=offset,
                    body_bytes=len(blob), calls=calls, symbol_bindings=bindings, map_operands=maps,
                    prefix_hex=installed[:offset].hex(), suffix_hex=installed[offset + len(blob):].hex(),
+                   suffix_before_final_jump_hex=suffix[:-5].hex(),
+                   wrapper_final_jump=dict(target=hex(wrapper_target), symbol=syms.get(wrapper_target)),
                    unexplained_byte_offsets=[i for i, (a, b) in enumerate(zip(expected, body)) if a != b],
                    all_calls_match_plan_names=all(c['symbol'] == c['planned_symbol'] for c in calls))
         assert len(body) == len(blob)
@@ -110,13 +115,16 @@ def main():
         plan=str(plan_path), plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest(),
         prefix_equal=rows[0]['prefix_hex'] == rows[1]['prefix_hex'],
         suffix_equal=rows[0]['suffix_hex'] == rows[1]['suffix_hex'],
+        suffix_equal_except_named_final_jump=(rows[0]['suffix_before_final_jump_hex'] == rows[1]['suffix_before_final_jump_hex']
+            and rows[0]['wrapper_final_jump']['symbol'] is not None
+            and rows[0]['wrapper_final_jump']['symbol'] == rows[1]['wrapper_final_jump']['symbol']),
         translated_equal_except_map_ids=rows[0]['translated']['map_id_normalized_sha256'] == rows[1]['translated']['map_id_normalized_sha256'],
         limits=['Only retained functional518 target704 and d295 target714; not timed4ac/d295/repeat state.',
                 'Map operands are exposed, not proved equal: new-plan labels alone do not identify old runtime maps.',
                 'Only recorded call relocations, named GS symbol operands, and explicit map patch positions rebound.',
                 'Map-object pointers and JIT occurrences do not identify perCPU element or physical placement.',
                 'No claim of dynamic tail reachability or loop iterations; no production change or guest.'])
-    with (HERE / 'tail-code-review.json').open('x') as out:
+    with (HERE / 'tail-code-review-v3.json').open('x') as out:
         out.write(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('rows', 'limits')}))
     for row in rows:
