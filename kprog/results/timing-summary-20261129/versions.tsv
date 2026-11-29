@@ -1,0 +1,188 @@
+arch	version	end	app	per_call	ebpf_ns	native_ns	throughput	defect	apps_with_stats_on	per_call_geomean	defect_free
+arm64	run5	2026-11-23T09:51	OTel	1.004	253.1	252.1	1.013		6	1.126	yes
+arm64	run5	2026-11-23T10:15	BCC	0.952	93.3	98.0	1.011		6	1.126	yes
+arm64	run5	2026-11-23T10:40	Cilium	1.015	1000.6	985.7	1.084		6	1.126	yes
+arm64	run5	2026-11-23T09:53	Tetragon	1.384	446.0	322.2	1.237		6	1.126	yes
+arm64	run5	2026-11-23T10:19	Tracee	1.585	334.1	210.8	1.398		6	1.126	yes
+arm64	run5	2026-11-23T10:44	Katran	0.957	165.3	172.8	1.008		6	1.126	yes
+arm64	run6	2026-11-23T21:21	OTel	1.017	261.8	257.5	1.016		6	1.115	yes
+arm64	run6	2026-11-23T21:46	BCC	0.938	93.0	99.2	0.980		6	1.115	yes
+arm64	run6	2026-11-23T22:11	Cilium	1.017	995.3	978.7	1.050		6	1.115	yes
+arm64	run6	2026-11-23T21:24	Tetragon	1.384	446.8	322.7	1.222		6	1.115	yes
+arm64	run6	2026-11-23T21:50	Tracee	1.534	332.9	217.0	1.404		6	1.115	yes
+arm64	run6	2026-11-23T22:15	Katran	0.932	162.8	174.6	0.991		6	1.115	yes
+arm64	run7	2026-11-24T05:23	BCC	0.956	93.2	97.5	1.071		4	1.072	yes
+arm64	run7	2026-11-24T04:59	Cilium	1.035	1012.3	978.2	1.124		4	1.072	yes
+arm64	run7	2026-11-24T05:24	Tetragon	1.400	450.4	321.7	1.245		4	1.072	yes
+arm64	run7	2026-11-24T05:00	Katran	0.954	164.5	172.4	1.001		4	1.072	yes
+arm64	run8	2026-11-26T17:12	OTel	1.055	253.6	240.4	0.999		6	1.161	no
+arm64	run8	2026-11-26T17:37	BCC	0.971	94.6	97.5	1.021		6	1.161	no
+arm64	run8	2026-11-26T18:02	Cilium	1.020	988.4	969.4	1.009		6	1.161	no
+arm64	run8	2026-11-26T17:15	Tetragon	1.435	447.8	312.1	1.230		6	1.161	no
+arm64	run8	2026-11-26T17:41	Tracee	1.645	334.2	203.1	1.512	run 8 native read task_struct at wrong offsets (arm64-spark-run9-20261129)	6	1.161	no
+arm64	run8	2026-11-26T18:06	Katran	0.993	164.2	165.3	1.015		6	1.161	no
+arm64	run9	2026-11-29T02:59	OTel	1.044	291.3	278.9	1.004		6	1.061	yes
+arm64	run9	2026-11-29T03:24	BCC	0.905	95.2	105.2	1.036		6	1.061	yes
+arm64	run9	2026-11-29T03:49	Cilium	0.822	1081.3	1314.7	1.031		6	1.061	yes
+arm64	run9	2026-11-29T03:04	Tetragon	1.444	425.0	294.3	1.359		6	1.061	yes
+arm64	run9	2026-11-29T03:33	Tracee	1.267	399.7	315.6	1.327		6	1.061	yes
+arm64	run9	2026-11-29T03:58	Katran	1.001	181.1	181.0	1.028		6	1.061	yes
+arm64	run10	2026-11-29T08:58	OTel	1.054	293.0	277.9	1.020		5	1.086	yes
+arm64	run10	2026-11-29T09:23	BCC	0.959	95.4	99.4	1.036		5	1.086	yes
+arm64	run10	2026-11-29T09:48	Cilium	0.970	1044.0	1076.2	0.919		5	1.086	yes
+arm64	run10	2026-11-29T09:08	Tracee	1.582	421.7	266.6	1.412		5	1.086	yes
+arm64	run10	2026-11-29T09:33	Katran	0.975	184.7	189.4	0.999		5	1.086	yes
+arm64	run11	2026-11-29T11:58	OTel	1.006	292.3	290.5	1.015		6	1.085	yes
+arm64	run11	2026-11-29T12:23	BCC	0.917	94.5	103.1	1.037		6	1.085	yes
+arm64	run11	2026-11-29T12:49	Cilium	0.958	1036.8	1082.1	0.883		6	1.085	yes
+arm64	run11	2026-11-29T12:03	Tetragon	1.389	415.7	299.3	1.427		6	1.085	yes
+arm64	run11	2026-11-29T12:32	Tracee	1.384	410.2	296.3	1.558		6	1.085	yes
+arm64	run11	2026-11-29T12:57	Katran	0.957	178.8	186.8	1.020		6	1.085	yes
+x86	corpus-2026-05-13	2026-05-13T07:06	Katran						0		no
+x86	corpus-2026-05-26	2026-05-26T22:12	OTel	15.207	3224.9	212.1		native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	3	3.707	no
+x86	corpus-2026-05-26	2026-05-26T21:42	BCC	1.009	103.8	102.9			3	3.707	no
+x86	corpus-2026-05-26	2026-05-26T23:27	Cilium	3.321	443.5	133.5			3	3.707	no
+x86	corpus-2026-05-27	2026-05-27T00:50	Tetragon	2.306	701.2	304.1			3	1.409	no
+x86	corpus-2026-05-27	2026-05-27T01:51	Tracee	0.991	321.4	324.4			3	1.409	no
+x86	corpus-2026-05-27	2026-05-27T01:20	Katran	1.223	177.3	144.9		old linker bound three LRU lookups by call order	3	1.409	no
+x86	corpus-2026-05-28	2026-05-28T22:00	OTel	15.295	3267.9	213.7	1.800	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	2	3.926	no
+x86	corpus-2026-05-28	2026-05-28T20:44	BCC	1.008	102.8	102.0			2	3.926	no
+x86	corpus-2026-05-29	2026-05-29T02:40	OTel	14.812	3210.4	216.7		native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	6	2.060	no
+x86	corpus-2026-05-29	2026-05-29T01:21	BCC	1.010	103.6	102.5			6	2.060	no
+x86	corpus-2026-05-29	2026-05-29T03:59	Cilium	1.863	488.7	262.3			6	2.060	no
+x86	corpus-2026-05-29	2026-05-29T05:20	Tetragon	2.230	695.2	311.8			6	2.060	no
+x86	corpus-2026-05-29	2026-05-29T07:58	Tracee	0.981	324.5	330.9			6	2.060	no
+x86	corpus-2026-05-29	2026-05-29T06:39	Katran	1.252	178.3	142.4		old linker bound three LRU lookups by call order	6	2.060	no
+x86	corpus-2026-06-04	2026-06-04T06:57	OTel	0.939	4491.7	4783.8	0.994		6	1.002	yes
+x86	corpus-2026-06-04	2026-06-04T06:27	BCC	1.009	104.8	103.9	1.009		6	1.002	yes
+x86	corpus-2026-06-04	2026-06-04T07:27	Cilium	0.991	525.7	530.5	1.074		6	1.002	yes
+x86	corpus-2026-06-04	2026-06-04T07:57	Tetragon	1.012	698.5	690.3	1.002		6	1.002	yes
+x86	corpus-2026-06-04	2026-06-04T08:59	Tracee	1.000	322.3	322.2	1.003		6	1.002	yes
+x86	corpus-2026-06-04	2026-06-04T08:27	Katran	1.063	177.7	167.1	1.030		6	1.002	yes
+x86	corpus-2026-06-25	2026-06-25T21:04	OTel						0		no
+x86	corpus-2026-06-25	2026-06-25T12:17	BCC						0		no
+x86	corpus-2026-06-25	2026-06-25T16:23	Cilium						0		no
+x86	corpus-2026-06-25	2026-06-25T18:35	Tetragon						0		no
+x86	corpus-2026-06-25	2026-06-25T14:22	Tracee						0		no
+x86	corpus-2026-06-25	2026-06-25T10:15	Katran						0		no
+x86	corpus-2026-06-26	2026-06-26T22:34	OTel						0		no
+x86	corpus-2026-06-26	2026-06-26T15:36	BCC						0		no
+x86	corpus-2026-06-26	2026-06-26T19:50	Cilium						0		no
+x86	corpus-2026-06-26	2026-06-26T21:46	Tetragon						0		no
+x86	corpus-2026-06-26	2026-06-26T17:45	Tracee						0		no
+x86	corpus-2026-06-26	2026-06-26T13:37	Katran						0		no
+x86	corpus-2026-11-06	2026-11-06T20:40	BCC	1.003	103.1	102.8	1.001		1	1.003	yes
+x86	corpus-2026-11-07	2026-11-07T03:20	OTel	9.036	5338.3	590.8		native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	5	1.927	no
+x86	corpus-2026-11-07	2026-11-07T02:32	Cilium	1.649	685.4	415.7			5	1.927	no
+x86	corpus-2026-11-07	2026-11-07T00:45	Tetragon	1.018	748.3	735.3			5	1.927	no
+x86	corpus-2026-11-07	2026-11-07T05:06	Tracee	1.804	365.6	202.7			5	1.927	no
+x86	corpus-2026-11-07	2026-11-07T01:19	Katran	0.972	173.2	178.2			5	1.927	no
+x86	corpus-2026-11-09	2026-11-09T15:28	BCC	1.001	104.9	104.7			2	1.015	yes
+x86	corpus-2026-11-09	2026-11-09T23:37	Katran	1.029	173.8	168.9			2	1.015	yes
+x86	corpus-2026-11-10	2026-11-10T08:53	OTel	14.636	3299.1	225.4	1.885	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	6	2.293	no
+x86	corpus-2026-11-10	2026-11-10T05:06	BCC	0.991	105.9	106.8	1.003		6	2.293	no
+x86	corpus-2026-11-10	2026-11-10T15:32	Cilium	4.701	823.8	175.3	1.068	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	6	2.293	no
+x86	corpus-2026-11-10	2026-11-10T09:22	Tetragon	1.289	1773.2	1375.3	1.008		6	2.293	no
+x86	corpus-2026-11-10	2026-11-10T16:44	Tracee	1.609	358.5	222.8	1.438		6	2.293	no
+x86	corpus-2026-11-10	2026-11-10T13:00	Katran	1.028	176.5	171.7	1.010		6	2.293	no
+x86	corpus-2026-11-11	2026-11-11T19:08	OTel	18.726	3227.9	172.4	1.852	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	6	2.420	no
+x86	corpus-2026-11-11	2026-11-11T19:35	BCC	0.995	103.3	103.8	1.007		6	2.420	no
+x86	corpus-2026-11-11	2026-11-11T22:40	Cilium	4.068	599.8	147.4	1.401	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	6	2.420	no
+x86	corpus-2026-11-11	2026-11-11T20:27	Tetragon	2.223	718.4	323.2	1.255	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	2.420	no
+x86	corpus-2026-11-11	2026-11-11T20:54	Tracee	1.006	343.5	341.3	0.998		6	2.420	no
+x86	corpus-2026-11-11	2026-11-11T23:06	Katran	1.186	174.1	146.8	1.112	old linker bound three LRU lookups by call order	6	2.420	no
+x86	corpus-2026-11-12	2026-11-12T17:18	OTel	14.047	3207.9	228.4	1.831	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)	6	2.820	no
+x86	corpus-2026-11-12	2026-11-12T17:45	BCC	0.989	104.0	105.2	1.016		6	2.820	no
+x86	corpus-2026-11-12	2026-11-12T18:11	Cilium	4.576	780.7	170.6	1.294	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	6	2.820	no
+x86	corpus-2026-11-12	2026-11-12T18:38	Tetragon	2.310	714.3	309.2	1.318	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	2.820	no
+x86	corpus-2026-11-12	2026-11-12T21:31	Tracee	2.810	337.7	120.2	0.981		6	2.820	no
+x86	corpus-2026-11-12	2026-11-12T19:31	Katran	1.218	173.8	142.7	1.100	old linker bound three LRU lookups by call order	6	2.820	no
+x86	corpus-2026-11-13	2026-11-13T05:45	Tetragon	1.979	792.3	400.4		filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	2	1.625	no
+x86	corpus-2026-11-13	2026-11-13T23:34	Katran	1.335	154.9	116.0		old linker bound three LRU lookups by call order	2	1.625	no
+x86	corpus-2026-11-14	2026-11-14T18:06	OTel	1.129	2323.2	2057.7	1.161		6	1.536	no
+x86	corpus-2026-11-14	2026-11-14T14:42	BCC	1.001	71.9	71.9			6	1.536	no
+x86	corpus-2026-11-14	2026-11-14T17:40	Cilium	4.428	685.4	154.8		native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	6	1.536	no
+x86	corpus-2026-11-14	2026-11-14T20:04	Tetragon	2.157	527.1	244.4		filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	1.536	no
+x86	corpus-2026-11-14	2026-11-14T09:19	Tracee	1.024	248.4	242.5			6	1.536	no
+x86	corpus-2026-11-14	2026-11-14T01:51	Katran	1.187	122.4	103.1		old linker bound three LRU lookups by call order	6	1.536	no
+x86	corpus-2026-11-15	2026-11-15T21:01	Tracee	1.007	340.6	338.3			2	1.016	yes
+x86	corpus-2026-11-15	2026-11-15T22:09	Katran	1.025	176.3	172.0			2	1.016	yes
+x86	corpus-2026-11-16	2026-11-16T20:21	OTel	0.960	3519.6	3667.7	0.801		5	1.287	no
+x86	corpus-2026-11-16	2026-11-16T20:48	BCC	0.890	123.4	138.6	0.929		5	1.287	no
+x86	corpus-2026-11-16	2026-11-16T21:14	Cilium	4.103	790.5	192.6	1.245	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	5	1.287	no
+x86	corpus-2026-11-16	2026-11-16T21:55	Tracee	1.015	371.8	366.2	1.179		5	1.287	no
+x86	corpus-2026-11-16	2026-11-16T22:22	Katran	0.992	185.8	187.3	0.914		5	1.287	no
+x86	corpus-2026-11-17	2026-11-17T09:39	OTel				1.053		0		no
+x86	corpus-2026-11-17	2026-11-17T10:06	BCC				0.998		0		no
+x86	corpus-2026-11-17	2026-11-17T10:33	Cilium				2.819	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)	0		no
+x86	corpus-2026-11-17	2026-11-17T10:59	Tetragon				1.042	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	0		no
+x86	corpus-2026-11-17	2026-11-17T13:37	Tracee				1.466		0		no
+x86	corpus-2026-11-17	2026-11-17T14:04	Katran				1.027		0		no
+x86	corpus-2026-11-18	2026-11-18T09:51	OTel				0.990		0		no
+x86	corpus-2026-11-18	2026-11-18T10:28	BCC				0.874		0		no
+x86	corpus-2026-11-19	2026-11-19T13:35	BCC	0.918	103.5	112.8	1.023		2	0.997	yes
+x86	corpus-2026-11-19	2026-11-19T19:25	Katran	1.084	187.8	173.3			2	0.997	yes
+x86	corpus-2026-11-20	2026-11-20T08:40	OTel	0.950	3214.3	3384.8	0.999		5	1.183	no
+x86	corpus-2026-11-20	2026-11-20T09:59	BCC	1.000	103.3	103.3	0.968		5	1.183	no
+x86	corpus-2026-11-20	2026-11-20T00:07	Cilium	0.885	637.8	720.5	1.013		5	1.183	no
+x86	corpus-2026-11-20	2026-11-20T15:29	Tetragon	2.790	733.1	262.7	0.874	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	5	1.183	no
+x86	corpus-2026-11-20	2026-11-20T11:48	Tracee	0.987	363.8	368.5	1.864		5	1.183	no
+x86	corpus-2026-11-20	2026-11-20T02:46	Katran				0.988		5	1.183	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T00:12	OTel	0.936	3259.9	3482.5			6	1.187	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T00:38	BCC	1.144	119.9	104.8			6	1.187	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T01:05	Cilium	1.012	726.7	718.4			6	1.187	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T01:31	Tetragon	1.248	743.8	596.0	3.291	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	1.187	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T01:59	Tracee	2.036	365.0	179.3	1.884		6	1.187	no
+x86	rotate-3b5fa4b40-20261120T210836Z	2026-11-21T02:25	Katran	1.017	179.7	176.7	0.962		6	1.187	no
+x86	rerun3-after-os-20261121T085828Z	2026-11-21T13:10	OTel	0.955	3242.9	3396.5	0.979		3	1.094	yes
+x86	rerun3-after-os-20261121T085828Z	2026-11-21T13:37	BCC	1.017	103.3	101.6	1.009		3	1.094	yes
+x86	rerun3-after-os-20261121T085828Z	2026-11-21T14:04	Cilium	1.348	604.6	448.4	1.027		3	1.094	yes
+x86	corpus-2026-11-21	2026-11-21T22:33	OTel	19.317	3208.8	166.1	1.847		4	2.687	no
+x86	corpus-2026-11-21	2026-11-21T23:00	BCC	0.999	104.5	104.7	1.014		4	2.687	no
+x86	corpus-2026-11-21	2026-11-21T23:26	Cilium	1.108	616.5	556.4	1.026		4	2.687	no
+x86	corpus-2026-11-21	2026-11-21T23:53	Tetragon	2.439	4025.1	1650.4	1.335	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	4	2.687	no
+x86	corpus-2026-11-21	2026-11-21T21:41	Tracee				1.908		4	2.687	no
+x86	corpus-2026-11-21	2026-11-21T22:07	Katran				1.106		4	2.687	no
+x86	corpus-2026-11-22	2026-11-22T15:27	OTel	0.943	3201.7	3393.5	0.994		6	1.116	no
+x86	corpus-2026-11-22	2026-11-22T15:53	BCC	0.993	103.4	104.1	1.013		6	1.116	no
+x86	corpus-2026-11-22	2026-11-22T16:19	Cilium	0.461	622.9	1350.7	0.667	x86 linker dropped the jiffies_64 GOT read (fixed in dcf4a1aef)	6	1.116	no
+x86	corpus-2026-11-22	2026-11-22T16:46	Tetragon	2.237	740.2	330.9	1.337	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	1.116	no
+x86	corpus-2026-11-22	2026-11-22T17:13	Tracee	1.987	365.6	183.9	1.871		6	1.116	no
+x86	corpus-2026-11-22	2026-11-22T17:40	Katran	1.007	176.8	175.6	1.022		6	1.116	no
+x86	corpus-2026-11-23	2026-11-23T11:08	OTel	0.930	3161.2	3399.6	1.061		6	1.292	no
+x86	corpus-2026-11-23	2026-11-23T11:35	BCC	0.984	106.4	108.1	1.006		6	1.292	no
+x86	corpus-2026-11-23	2026-11-23T12:01	Cilium	1.205	726.7	602.9	1.169		6	1.292	no
+x86	corpus-2026-11-23	2026-11-23T12:28	Tetragon	2.351	748.0	318.1	1.291	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	6	1.292	no
+x86	corpus-2026-11-23	2026-11-23T12:55	Tracee	1.793	378.8	211.3	1.901		6	1.292	no
+x86	corpus-2026-11-23	2026-11-23T13:21	Katran	1.002	180.1	179.8	1.006		6	1.292	no
+x86	trie-20261123	2026-11-23T17:58	OTel				0.992		0		no
+x86	inner-20261123	2026-11-23T22:15	OTel	0.944	3183.7	3371.2	1.019		5	1.459	no
+x86	inner-20261123	2026-11-23T22:41	Cilium	1.105	678.0	613.6	1.190		5	1.459	no
+x86	inner-20261123	2026-11-23T23:09	Tetragon	2.876	3107.5	1080.5	0.459	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	5	1.459	no
+x86	inner-20261123	2026-11-23T23:36	Tracee	2.112	411.1	194.6	1.928		5	1.459	no
+x86	inner-20261123	2026-11-24T00:02	Katran	1.042	182.5	175.1	1.037		5	1.459	no
+x86	rerun-20261124	2026-11-24T06:38	OTel	0.976	3374.7	3458.7	1.006		4	1.303	no
+x86	rerun-20261124	2026-11-24T07:04	BCC	1.015	111.8	110.1	1.005		4	1.303	no
+x86	rerun-20261124	2026-11-24T06:12	Cilium	1.248	743.7	595.8	1.179		4	1.303	no
+x86	rerun-20261124	2026-11-24T07:59	Tetragon	2.333	3428.5	1469.3	0.803	filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)	4	1.303	no
+x86	x86-rotate-20261128	2026-11-28T08:48	OTel	1.054	3201.8	3038.8	1.074		6	1.251	yes
+x86	x86-rotate-20261128	2026-11-28T09:14	BCC	1.041	103.9	99.8	0.877		6	1.251	yes
+x86	x86-rotate-20261128	2026-11-28T09:41	Cilium	1.234	713.8	578.7	1.032		6	1.251	yes
+x86	x86-rotate-20261128	2026-11-28T10:08	Tetragon	1.262	732.2	580.0	1.406		6	1.251	yes
+x86	x86-rotate-20261128	2026-11-28T10:36	Tracee	2.181	364.6	167.2	1.862		6	1.251	yes
+x86	x86-rotate-20261128	2026-11-28T11:03	Katran	1.028	174.5	169.8	1.030		6	1.251	yes
+x86	x86-rotate-20261129	2026-11-29T02:24	OTel	1.034	3192.4	3087.1	1.037		6	1.311	yes
+x86	x86-rotate-20261129	2026-11-29T02:51	BCC	1.127	117.0	103.8	1.034		6	1.311	yes
+x86	x86-rotate-20261129	2026-11-29T03:17	Cilium	1.366	745.3	545.5	1.107		6	1.311	yes
+x86	x86-rotate-20261129	2026-11-29T03:44	Tetragon	1.240	794.8	641.0	1.109		6	1.311	yes
+x86	x86-rotate-20261129	2026-11-29T04:12	Tracee	2.279	366.8	160.9	2.492		6	1.311	yes
+x86	x86-rotate-20261129	2026-11-29T04:38	Katran	1.126	190.9	169.6	1.085		6	1.311	yes
+x86	x86-rotate-20261129-d295	2026-11-29T13:33	OTel	1.026	3168.7	3088.5	1.033		6	1.210	yes
+x86	x86-rotate-20261129-d295	2026-11-29T13:59	BCC	1.075	115.9	107.8	1.013		6	1.210	yes
+x86	x86-rotate-20261129-d295	2026-11-29T14:25	Cilium	1.297	715.9	551.9	1.289		6	1.210	yes
+x86	x86-rotate-20261129-d295	2026-11-29T14:52	Tetragon	0.738	736.7	997.8	1.129		6	1.210	yes
+x86	x86-rotate-20261129-d295	2026-11-29T15:20	Tracee	2.476	368.7	148.9	2.260		6	1.210	yes
+x86	x86-rotate-20261129-d295	2026-11-29T15:46	Katran	1.202	196.9	163.9	1.033		6	1.210	yes
+x86	x86-tetragon-repeat-20261129	2026-11-29T16:44	Tetragon	1.299	768.6	591.6			1	1.299	yes
+x86	x86-rotate-20261129-6e60	2026-11-29T22:55	OTel				1.060		0		no
+x86	x86-rotate-20261129-6e60	2026-11-29T23:21	BCC				1.046		0		no
