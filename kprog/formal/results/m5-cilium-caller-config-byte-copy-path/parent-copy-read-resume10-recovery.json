@@ -1,0 +1,35 @@
+{
+  "old_unrun": {
+    "pid": 2871001,
+    "script": "continue-cilium-caller-config-byte-copy-path-resume1-local.py",
+    "script_sha256": "269e378ba452307b54fb7a096d0f1e9cf3e3f446ceb822e97c8f228b161cbf54",
+    "parent_pid": 2870919
+  },
+  "old_unrun_status": {
+    "utc": "2026-11-29T23:03:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T23:03:37Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-29T23:03:37Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-29T23:03:37Z",
+          "state": "STOP-first-actual-direct4-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_status_path": "continue-cilium-caller-config-byte-copy-path-stage1-status.json",
+  "control_failure": "resume1 inherited stage1 status filename; no own compiler/check/publication ran; resume2 gets a distinct status filename and latest read10 parent",
+  "new_parent": {
+    "pid": 2871643,
+    "script": "continue-cilium-caller-config-byte-copy-read-resume10-local.py",
+    "script_sha256": "aafa046be666e3a244c6d8c135143b6fc69f26da260334712acc41dd3ed65f3f",
+    "parent_pid": 2871642
+  },
+  "source_unchanged": true,
+  "checks_not_replayed": true
+}

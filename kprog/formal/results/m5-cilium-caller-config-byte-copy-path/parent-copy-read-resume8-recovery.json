@@ -1,0 +1,34 @@
+{
+  "old_unrun": {
+    "pid": 2869957,
+    "script": "continue-cilium-caller-config-byte-copy-path-stage1-local.py",
+    "script_sha256": "a0972683990f0c515cac5a396f4b12c8b25a2c7355504ed7da2096afb460e3e6",
+    "parent_pid": 2869815,
+    "direct_stage": 1
+  },
+  "old_unrun_status": {
+    "utc": "2026-11-29T22:58:54Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T22:58:25Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-29T22:58:25Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-29T22:58:25Z",
+          "state": "STOP-first-actual-direct3-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "new_parent": {
+    "pid": 2870919,
+    "script": "continue-cilium-caller-config-byte-copy-read-resume8-local.py",
+    "script_sha256": "a83faac835e770d5bc393bf2bbf0cf880a01698947c103abdf869b95b998821d",
+    "parent_pid": 2870918
+  },
+  "source_unchanged": true,
+  "checks_not_replayed": true
+}

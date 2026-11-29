@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath.execute

@@ -1,0 +1,147 @@
+{
+  "scope": "original selected width1 memcpy byte path through local read widening and loop exits",
+  "parent_commit": "23ecadb4c48d64c954d3b5c3aa38b7194bdcd8f0",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCopyPath": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyPath.lean",
+      "sha256": "82528bf3e44c85c63fe2bbfd8f15d3ffbc72477f6f2422cad88fb308dd8896c4"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy-path/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy-path/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.064288377761841,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath"
+      ],
+      "exit": 0,
+      "seconds": 2.401956796646118,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.711435317993164,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy-path/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy-path/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.392958164215088,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1842,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCopyPath": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original s669 selected width1 branch keeps unchanged cold width2 source. Actual before source-byte loadbytes and destinationWritable construct SAME memcpy1 storebytes effect; actual source-pointer/offset0/width1/caller-local binding feed real builtin, original local unsigned-byte read/64widen and loop exits. Composes3internal+1builtin+7internal=11source transitions/traceE0/current3unitge/SAMEafterheap. No supplied Run/helperreturn/purity/heapidentity/nativeagreement. General raw Copy effect retains undef/fragments/selfcopy/disjointaliases; this definedByte path is justified by actual rawsource byte. Earlier guard/postFFI/data setup and following W9writer/native byte pairing/world/CBZ/wholeP remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual preceding postFFI/data setup and following W9write/native pairing/CBZ/world/wholeP remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
