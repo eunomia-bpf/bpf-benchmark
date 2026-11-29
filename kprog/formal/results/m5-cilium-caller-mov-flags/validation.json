@@ -1,0 +1,166 @@
+{
+  "scope": "current-world four original flag callbacks and actual supplied-byte stores",
+  "parent_commit": "1417c359b259ed2127aeeb13992364db6be359f7",
+  "sources": {
+    "Arm64CiliumCallerMOVFlags": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFlags.lean",
+      "sha256": "6364ddfa76844080eecb3024d417bc431829c2f0caa1de1873d3f573af0c6dd6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-flags/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-flags/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 29.292935609817505,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags"
+      ],
+      "exit": 0,
+      "seconds": 30.029635906219482,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5894646644592285,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-flags/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-flags/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.430290699005127,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1721,
+  "root_queries": {
+    "Arm64CiliumCallerMOVFlags": [
+      "resources",
+      "store",
+      "call_ready",
+      "writeback",
+      "input_returns",
+      "input_visit",
+      "visit_run",
+      "chain_run",
+      "chain_initialized",
+      "whole",
+      "table_frame",
+      "after_tables"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "3d63f4b7ab7c87b24d513329b795eea6f72d8d7252931dcca0d6a95bc8375b00",
+      "exit": 1,
+      "seconds": 32.232150077819824,
+      "failure": "Parser treats comma-star without separating whitespace as unexpected token in byte readback simp list; cascaded unfinished Store goal",
+      "repair": "Add required whitespace before simp-list wildcard; same statements/resources/default limits"
+    }
+  ],
+  "observations": "Current795allocator derives actual uchar flag binding; supplied local Mint8 permission derives exact Store/readback of original flagWord(value&1,unsigned8cast), with0or1 proof. Current input6 lookup and mature flag_call_body/flag_return_body derive3call/4RETURNsteps and actual externalCall trace/value/suppliedheap. Finite actual4visit/store-equationchain source execution requires no provider frame/availability; initialized flags follow actual supplied observations only. Same current62table output heap/temps/trace composes to original Flags.after. Current Initialized table records can extend only with explicit actual table observation equality.",
+  "axiom_scope": "actual12queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Flags.after is original source LR-placeholder zero assignment before vectorStart; no nativeLR0 or _i initialization asserted. No provider existence/purity/precall frame/initial whole-access identity/native agreement. Remaining LR/vector/header/ABI/helper/source paths/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

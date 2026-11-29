@@ -1,0 +1,25 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.store
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.store
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.call_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.writeback
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.writeback
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.input_returns
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.input_returns
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.input_visit
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.input_visit
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.visit_run
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.visit_run
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.chain_run
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.chain_run
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.chain_initialized
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.chain_initialized
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.whole
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.whole
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.table_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.table_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.after_tables
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFlags.after_tables
