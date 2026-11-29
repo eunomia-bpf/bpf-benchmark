@@ -1,0 +1,160 @@
+{
+  "scope": "current linked actual vector-pointer stores/32iterations andsamecurrenttail composition",
+  "parent_commit": "7c745013bb537a28c1d5cdeecef7aeddf2836895",
+  "sources": {
+    "Arm64CiliumCallerMOVVectorPointerLoop": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoop.lean",
+      "sha256": "7f953c076b6b6908ede7fe669bbd3fd935dfafdc7779119cf81d1ab5f48681a8"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-pointer-loop/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector-pointer-loop/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9957304000854492,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorPointerLoop"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVectorPointerLoop"
+      ],
+      "exit": 0,
+      "seconds": 2.3391826152801514,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4282281398773193,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-vector-pointer-loop/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-vector-pointer-loop/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.322352886199951,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1735,
+  "root_queries": {
+    "Arm64CiliumCallerMOVVectorPointerLoop": [
+      "store",
+      "assign",
+      "iteration",
+      "run_from",
+      "execute",
+      "from_tail"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "18a186a794eef592839814e196a4c0c9d45c18daa44357f0b7883c3accaa8da8",
+      "failure": "assign: raw Store uses old world-independent offset alias while current assignment uses current alias; unfold both identical vectorLoopSourceOffset definitions",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Auditedworld-independent LoopMemory.Store DATA type reused; witnesses are derived onlyactualselectedheaderMint64rights, currenttarget/RHS/casts andrealStoreequations. Lowstore transports highright throughactualstorepermissionframe. Currentguard/increment/actual_i getter derive11source steps per iteration withsameheaps/temps/continuations.32iterations plus acceptedcurrent4setup/6exit compose original362steps; remainingrights transported throughprovedactualaccessframes, notinitialallocation identity. SAMEcurrenttailheap/temps gives410steps, preserving NEWcurrentpayloadTailInitialized/fixed12fields throughactualtailframes whileNULLslots areoverwritten byrealvectorpointers. No oldge/execution/providerpurity/nativeagreement assumed.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Original successor is actualcallerlabel. Realcode-aware sourcepaths/currentnativeFFIvalues-effects/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6. No nativepointer/address/effects agreement or universalwholeP claim.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
