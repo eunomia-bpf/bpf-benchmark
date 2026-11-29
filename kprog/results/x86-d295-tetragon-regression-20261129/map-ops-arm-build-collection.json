@@ -1,0 +1,53 @@
+{
+  "order": "todo section 0, 2026-11-28T15:52Z block item 5; coordinator 2026-11-29T17:17Z common native-path defect hunt",
+  "production_fix": "350a52e23281f518cf2aac0967d9fa393c22f996",
+  "recipe_revision": "b4f7cfa0d7843c8b502f0369cbf88386f67c1c5e",
+  "parent_make_pid": 2805220,
+  "parent_controller": "kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/controller.json",
+  "completed_phases": [
+    {
+      "name": "components",
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-components-20261129/controller.json",
+      "status": "complete",
+      "command_returncodes": [0, 0, 0, 0],
+      "ended_utc": "2026-11-29T20:08:23.331579+00:00"
+    },
+    {
+      "name": "image",
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-image-20261129/controller.json",
+      "status": "complete",
+      "command_returncodes": [0, 0, 0],
+      "ended_utc": "2026-11-29T20:08:42.973785+00:00",
+      "old_image": "sha256:a44a4db1494010408d39ea8f18efc79359008a046facb993b374960cb6b502f3",
+      "new_image": "sha256:b70e74ac8b35ef02b49dffa05fc27b94b61fcc116a6d381a469c31d867caac76",
+      "old_image_retirement": "already absent after existing recipe",
+      "inspection_container_removed": "1a84a4f9625fb445d66d49b26e7aba20a9ba9f932a9089e6406d0b44547fe711",
+      "payload_entries": 121,
+      "payload_bytes": 240490805,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "name": "root",
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-root-20261129/controller.json",
+      "status": "complete",
+      "command_returncodes": [0],
+      "ended_utc": "2026-11-29T20:08:51.494932+00:00",
+      "preservation_revision": "b908a447fff5038073bfd28d4b2efdc9cfddee8a",
+      "preserved_members_rechecked": 39,
+      "host_matching_files_rechecked": 153,
+      "old_root_retired_utc": "2026-11-29T20:08:44.059516+00:00",
+      "all_four_root_payload_checks_equal": true
+    }
+  ],
+  "x86_image_before_and_after_each_phase": "sha256:2f22f89c858a5c67a72be81fae0d52be6bfe7f7faf861a3f3035d672e449fa77",
+  "check_observation": {
+    "controller": "kprog/results/native-local-data-20261128/arm-map-ops-check-20261129/controller.json",
+    "pid": 2806047,
+    "started_utc": "2026-11-29T20:08:51.528410+00:00",
+    "heartbeat_utc": "2026-11-29T20:12:36.590328+00:00",
+    "status": "running",
+    "closed_cases": [],
+    "outcome_claimed": false
+  },
+  "scope": "Completed build/image/root receipts only; same kernel, P, compile flags and benchmark. The original six-app check continues without duplication; no runtime binding count, equal-work or speedup claim."
+}
