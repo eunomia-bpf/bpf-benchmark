@@ -7,5 +7,17 @@
   "stderr_bytes": 0,
   "report": "aggregate-composition.json",
   "validation": "Exact rational within + mix + appearance/disappearance identity passed for all three pairs. All287 original rows from each run retained, including rows outside the existing parser threshold.",
-  "scope": "Existing-record analysis only; no guest, image, production code or benchmark change."
+  "scope": "Existing-record analysis only; no guest, image, production code or benchmark change.",
+  "original_parser_cross_check": {
+    "initial_module_import": "failed: ModuleNotFoundError: No module named 'matplotlib' at native_eval_20260529.py:18",
+    "checked_source": "kprog/docs/archive/native_eval_20260529.py:194 bpf_aggregate",
+    "method": "Parsed the original file and compiled its unmodified bpf_aggregate FunctionDef alone, supplying its existing typing.Any annotation and math namespace. No plotting dependency installed, source edited or aggregate result substituted.",
+    "results": [
+      {"case": "4ac-rotate", "ns_per_call": 640.9943631575777, "retained": 22, "total": 287},
+      {"case": "d295-rotate", "ns_per_call": 997.8449257473003, "retained": 22, "total": 287},
+      {"case": "d295-repeat", "ns_per_call": 591.6227127941679, "retained": 24, "total": 287}
+    ],
+    "all_match_report_exactly": true,
+    "cilium_receipt_cross_check": "Original app error/post null, six raw-file counts/bytes, native-install counts and ended timestamp agree with the running collector."
+  }
 }
