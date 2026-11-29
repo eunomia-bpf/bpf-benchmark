@@ -1,0 +1,394 @@
+
+/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run8-20261126/artifacts/user/native-bpf/arm64/tracee/tracee.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000003bc0 <sys_exit_init>:
+    3bc0: d10243ff     	sub	sp, sp, #0x90
+    3bc4: f9002bfe     	str	x30, [sp, #0x50]
+    3bc8: a9065ff8     	stp	x24, x23, [sp, #0x60]
+    3bcc: a90757f6     	stp	x22, x21, [sp, #0x70]
+    3bd0: a9084ff4     	stp	x20, x19, [sp, #0x80]
+    3bd4: aa0003f3     	mov	x19, x0
+    3bd8: 94000000     	bl	0x3bd8 <sys_exit_init+0x18>
+		0000000000003bd8:  R_AARCH64_CALL26	bpf_get_current_task
+    3bdc: aa0003f4     	mov	x20, x0
+    3be0: 94000000     	bl	0x3be0 <sys_exit_init+0x20>
+		0000000000003be0:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+    3be4: b90007e0     	str	w0, [sp, #0x4]
+    3be8: 90000000     	adrp	x0, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003be8:  R_AARCH64_ADR_GOT_PAGE	task_info_map
+    3bec: 910013e1     	add	x1, sp, #0x4
+    3bf0: f9400000     	ldr	x0, [x0]
+		0000000000003bf0:  R_AARCH64_LD64_GOT_LO12_NC	task_info_map
+    3bf4: 94000000     	bl	0x3bf4 <sys_exit_init+0x34>
+		0000000000003bf4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3bf8: b4000580     	cbz	x0, 0x3ca8 <sys_exit_init+0xe8>
+    3bfc: 3942c008     	ldrb	w8, [x0, #0xb0]
+    3c00: 34000468     	cbz	w8, 0x3c8c <sys_exit_init+0xcc>
+    3c04: 3902c01f     	strb	wzr, [x0, #0xb0]
+    3c08: 2a1f03e2     	mov	w2, wzr
+    3c0c: a9405668     	ldp	x8, x21, [x19]
+    3c10: 91046108     	add	x8, x8, #0x118
+    3c14: b6f80048     	tbz	x8, #0x3f, 0x3c1c <sys_exit_init+0x5c>
+    3c18: b9400102     	ldr	w2, [x8]
+    3c1c: b9000be2     	str	w2, [sp, #0x8]
+    3c20: b6f801d4     	tbz	x20, #0x3f, 0x3c58 <sys_exit_init+0x98>
+    3c24: f9400288     	ldr	x8, [x20]
+    3c28: 36b00188     	tbz	w8, #0x16, 0x3c58 <sys_exit_init+0x98>
+    3c2c: 90000008     	adrp	x8, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003c2c:  R_AARCH64_ADR_GOT_PAGE	sys_32_to_64_map
+    3c30: 910023e1     	add	x1, sp, #0x8
+    3c34: aa0003f4     	mov	x20, x0
+    3c38: f9400108     	ldr	x8, [x8]
+		0000000000003c38:  R_AARCH64_LD64_GOT_LO12_NC	sys_32_to_64_map
+    3c3c: aa0803e0     	mov	x0, x8
+    3c40: 94000000     	bl	0x3c40 <sys_exit_init+0x80>
+		0000000000003c40:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3c44: aa0003e8     	mov	x8, x0
+    3c48: b4000220     	cbz	x0, 0x3c8c <sys_exit_init+0xcc>
+    3c4c: b9400102     	ldr	w2, [x8]
+    3c50: aa1403e0     	mov	x0, x20
+    3c54: b9000be2     	str	w2, [sp, #0x8]
+    3c58: b9406808     	ldr	w8, [x0, #0x68]
+    3c5c: 6b02011f     	cmp	w8, w2
+    3c60: 54000161     	b.ne	0x3c8c <sys_exit_init+0xcc>
+    3c64: f9005415     	str	x21, [x0, #0xa8]
+    3c68: 90000001     	adrp	x1, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003c68:  R_AARCH64_ADR_GOT_PAGE	sys_exit_submit_tail
+    3c6c: aa1303e0     	mov	x0, x19
+    3c70: f9400021     	ldr	x1, [x1]
+		0000000000003c70:  R_AARCH64_LD64_GOT_LO12_NC	sys_exit_submit_tail
+    3c74: 94000000     	bl	0x3c74 <sys_exit_init+0xb4>
+		0000000000003c74:  R_AARCH64_CALL26	bpf_tail_call
+    3c78: 90000001     	adrp	x1, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003c78:  R_AARCH64_ADR_GOT_PAGE	sys_exit_tails
+    3c7c: b9400be2     	ldr	w2, [sp, #0x8]
+    3c80: aa1303e0     	mov	x0, x19
+    3c84: f9400021     	ldr	x1, [x1]
+		0000000000003c84:  R_AARCH64_LD64_GOT_LO12_NC	sys_exit_tails
+    3c88: 94000000     	bl	0x3c88 <sys_exit_init+0xc8>
+		0000000000003c88:  R_AARCH64_CALL26	bpf_tail_call
+    3c8c: a9484ff4     	ldp	x20, x19, [sp, #0x80]
+    3c90: 2a1f03e0     	mov	w0, wzr
+    3c94: f9402bfe     	ldr	x30, [sp, #0x50]
+    3c98: a94757f6     	ldp	x22, x21, [sp, #0x70]
+    3c9c: a9465ff8     	ldp	x24, x23, [sp, #0x60]
+    3ca0: 910243ff     	add	sp, sp, #0x90
+    3ca4: d65f03c0     	ret
+    3ca8: b94007e8     	ldr	w8, [sp, #0x4]
+    3cac: 90000000     	adrp	x0, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003cac:  R_AARCH64_ADR_GOT_PAGE	scratch_map
+    3cb0: 910163e1     	add	x1, sp, #0x58
+    3cb4: 290b23ff     	stp	wzr, w8, [sp, #0x58]
+    3cb8: f9400000     	ldr	x0, [x0]
+		0000000000003cb8:  R_AARCH64_LD64_GOT_LO12_NC	scratch_map
+    3cbc: 94000000     	bl	0x3cbc <sys_exit_init+0xfc>
+		0000000000003cbc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3cc0: b4fffe60     	cbz	x0, 0x3c8c <sys_exit_init+0xcc>
+    3cc4: b9405fe8     	ldr	w8, [sp, #0x5c]
+    3cc8: a9057c1f     	stp	xzr, xzr, [x0, #0x50]
+    3ccc: 90000015     	adrp	x21, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003ccc:  R_AARCH64_ADR_GOT_PAGE	task_info_map
+    3cd0: aa0003e2     	mov	x2, x0
+    3cd4: 910023e1     	add	x1, sp, #0x8
+    3cd8: 52800023     	mov	w3, #0x1                // =1
+    3cdc: a9067c1f     	stp	xzr, xzr, [x0, #0x60]
+    3ce0: f900601f     	str	xzr, [x0, #0xc0]
+    3ce4: b9000be8     	str	w8, [sp, #0x8]
+    3ce8: a9007c1f     	stp	xzr, xzr, [x0]
+    3cec: a9017c1f     	stp	xzr, xzr, [x0, #0x10]
+    3cf0: a9027c1f     	stp	xzr, xzr, [x0, #0x20]
+    3cf4: a9037c1f     	stp	xzr, xzr, [x0, #0x30]
+    3cf8: a9047c1f     	stp	xzr, xzr, [x0, #0x40]
+    3cfc: a9077c1f     	stp	xzr, xzr, [x0, #0x70]
+    3d00: a9087c1f     	stp	xzr, xzr, [x0, #0x80]
+    3d04: a9097c1f     	stp	xzr, xzr, [x0, #0x90]
+    3d08: a90a7c1f     	stp	xzr, xzr, [x0, #0xa0]
+    3d0c: a90b7c1f     	stp	xzr, xzr, [x0, #0xb0]
+    3d10: f94002b5     	ldr	x21, [x21]
+		0000000000003d10:  R_AARCH64_LD64_GOT_LO12_NC	task_info_map
+    3d14: aa1503e0     	mov	x0, x21
+    3d18: 94000000     	bl	0x3d18 <sys_exit_init+0x158>
+		0000000000003d18:  R_AARCH64_CALL26	bpf_map_update_elem
+    3d1c: 910173e1     	add	x1, sp, #0x5c
+    3d20: aa1503e0     	mov	x0, x21
+    3d24: 94000000     	bl	0x3d24 <sys_exit_init+0x164>
+		0000000000003d24:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3d28: b4fffb20     	cbz	x0, 0x3c8c <sys_exit_init+0xcc>
+    3d2c: aa0003f5     	mov	x21, x0
+    3d30: b9005fff     	str	wzr, [sp, #0x5c]
+    3d34: 90000000     	adrp	x0, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003d34:  R_AARCH64_ADR_GOT_PAGE	config_map
+    3d38: 910173e1     	add	x1, sp, #0x5c
+    3d3c: f9400000     	ldr	x0, [x0]
+		0000000000003d3c:  R_AARCH64_LD64_GOT_LO12_NC	config_map
+    3d40: 94000000     	bl	0x3d40 <sys_exit_init+0x180>
+		0000000000003d40:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3d44: b4fffa40     	cbz	x0, 0x3c8c <sys_exit_init+0xcc>
+    3d48: 9100c289     	add	x9, x20, #0x30
+    3d4c: aa0903e8     	mov	x8, x9
+    3d50: b6f80068     	tbz	x8, #0x3f, 0x3d5c <sys_exit_init+0x19c>
+    3d54: f9400116     	ldr	x22, [x8]
+    3d58: 14000002     	b	0x3d60 <sys_exit_init+0x1a0>
+    3d5c: aa1f03f6     	mov	x22, xzr
+    3d60: aa1503e8     	mov	x8, x21
+    3d64: 9100a2ca     	add	x10, x22, #0x28
+    3d68: b6f8006a     	tbz	x10, #0x3f, 0x3d74 <sys_exit_init+0x1b4>
+    3d6c: f940014a     	ldr	x10, [x10]
+    3d70: 14000002     	b	0x3d78 <sys_exit_init+0x1b8>
+    3d74: aa1f03ea     	mov	x10, xzr
+    3d78: 9100c14a     	add	x10, x10, #0x30
+    3d7c: b6f8006a     	tbz	x10, #0x3f, 0x3d88 <sys_exit_init+0x1c8>
+    3d80: f9400157     	ldr	x23, [x10]
+    3d84: 14000002     	b	0x3d8c <sys_exit_init+0x1cc>
+    3d88: aa1f03f7     	mov	x23, xzr
+    3d8c: 910072ea     	add	x10, x23, #0x1c
+    3d90: b6f8006a     	tbz	x10, #0x3f, 0x3d9c <sys_exit_init+0x1dc>
+    3d94: b940014a     	ldr	w10, [x10]
+    3d98: 14000002     	b	0x3da0 <sys_exit_init+0x1e0>
+    3d9c: 2a1f03ea     	mov	w10, wzr
+    3da0: b900250a     	str	w10, [x8, #0x24]
+    3da4: 9100428a     	add	x10, x20, #0x10
+    3da8: aa0a03eb     	mov	x11, x10
+    3dac: b6f8006b     	tbz	x11, #0x3f, 0x3db8 <sys_exit_init+0x1f8>
+    3db0: f940016b     	ldr	x11, [x11]
+    3db4: 14000002     	b	0x3dbc <sys_exit_init+0x1fc>
+    3db8: aa1f03eb     	mov	x11, xzr
+    3dbc: aa0b03ec     	mov	x12, x11
+    3dc0: b6f8006c     	tbz	x12, #0x3f, 0x3dcc <sys_exit_init+0x20c>
+    3dc4: b940018c     	ldr	w12, [x12]
+    3dc8: 14000002     	b	0x3dd0 <sys_exit_init+0x210>
+    3dcc: 2a1f03ec     	mov	w12, wzr
+    3dd0: 8b2c516b     	add	x11, x11, w12, uxtw #4
+    3dd4: 9100216b     	add	x11, x11, #0x8
+    3dd8: b6f8006b     	tbz	x11, #0x3f, 0x3de4 <sys_exit_init+0x224>
+    3ddc: b940016b     	ldr	w11, [x11]
+    3de0: 14000002     	b	0x3de8 <sys_exit_init+0x228>
+    3de4: 2a1f03eb     	mov	w11, wzr
+    3de8: b900150b     	str	w11, [x8, #0x14]
+    3dec: b6f80069     	tbz	x9, #0x3f, 0x3df8 <sys_exit_init+0x238>
+    3df0: f9400129     	ldr	x9, [x9]
+    3df4: 14000002     	b	0x3dfc <sys_exit_init+0x23c>
+    3df8: aa1f03e9     	mov	x9, xzr
+    3dfc: 91004129     	add	x9, x9, #0x10
+    3e00: b6f80069     	tbz	x9, #0x3f, 0x3e0c <sys_exit_init+0x24c>
+    3e04: f9400129     	ldr	x9, [x9]
+    3e08: 14000002     	b	0x3e10 <sys_exit_init+0x250>
+    3e0c: aa1f03e9     	mov	x9, xzr
+    3e10: aa0903eb     	mov	x11, x9
+    3e14: b6f8006b     	tbz	x11, #0x3f, 0x3e20 <sys_exit_init+0x260>
+    3e18: b940016b     	ldr	w11, [x11]
+    3e1c: 14000002     	b	0x3e24 <sys_exit_init+0x264>
+    3e20: 2a1f03eb     	mov	w11, wzr
+    3e24: 8b2b5129     	add	x9, x9, w11, uxtw #4
+    3e28: 91002129     	add	x9, x9, #0x8
+    3e2c: b6f80069     	tbz	x9, #0x3f, 0x3e38 <sys_exit_init+0x278>
+    3e30: b9400129     	ldr	w9, [x9]
+    3e34: 14000002     	b	0x3e3c <sys_exit_init+0x27c>
+    3e38: 2a1f03e9     	mov	w9, wzr
+    3e3c: b9001109     	str	w9, [x8, #0x10]
+    3e40: b6f8006a     	tbz	x10, #0x3f, 0x3e4c <sys_exit_init+0x28c>
+    3e44: f9400149     	ldr	x9, [x10]
+    3e48: 14000002     	b	0x3e50 <sys_exit_init+0x290>
+    3e4c: aa1f03e9     	mov	x9, xzr
+    3e50: aa0903ea     	mov	x10, x9
+    3e54: b6f8006a     	tbz	x10, #0x3f, 0x3e60 <sys_exit_init+0x2a0>
+    3e58: b940014a     	ldr	w10, [x10]
+    3e5c: 14000002     	b	0x3e64 <sys_exit_init+0x2a4>
+    3e60: 2a1f03ea     	mov	w10, wzr
+    3e64: 8b2a5129     	add	x9, x9, w10, uxtw #4
+    3e68: 91004129     	add	x9, x9, #0x10
+    3e6c: b6f80069     	tbz	x9, #0x3f, 0x3e78 <sys_exit_init+0x2b8>
+    3e70: f9400129     	ldr	x9, [x9]
+    3e74: 14000002     	b	0x3e7c <sys_exit_init+0x2bc>
+    3e78: aa1f03e9     	mov	x9, xzr
+    3e7c: 91003129     	add	x9, x9, #0xc
+    3e80: b6f80069     	tbz	x9, #0x3f, 0x3e8c <sys_exit_init+0x2cc>
+    3e84: b9400129     	ldr	w9, [x9]
+    3e88: 14000002     	b	0x3e90 <sys_exit_init+0x2d0>
+    3e8c: 2a1f03e9     	mov	w9, wzr
+    3e90: 910042ea     	add	x10, x23, #0x10
+    3e94: aa0a03eb     	mov	x11, x10
+    3e98: b6f8006b     	tbz	x11, #0x3f, 0x3ea4 <sys_exit_init+0x2e4>
+    3e9c: f940016b     	ldr	x11, [x11]
+    3ea0: 14000002     	b	0x3ea8 <sys_exit_init+0x2e8>
+    3ea4: aa1f03eb     	mov	x11, xzr
+    3ea8: aa0b03ec     	mov	x12, x11
+    3eac: b6f8006c     	tbz	x12, #0x3f, 0x3eb8 <sys_exit_init+0x2f8>
+    3eb0: b940018c     	ldr	w12, [x12]
+    3eb4: 14000002     	b	0x3ebc <sys_exit_init+0x2fc>
+    3eb8: 2a1f03ec     	mov	w12, wzr
+    3ebc: 8b2c516b     	add	x11, x11, w12, uxtw #4
+    3ec0: 9100416b     	add	x11, x11, #0x10
+    3ec4: b6f8006b     	tbz	x11, #0x3f, 0x3ed0 <sys_exit_init+0x310>
+    3ec8: f940016b     	ldr	x11, [x11]
+    3ecc: 14000002     	b	0x3ed4 <sys_exit_init+0x314>
+    3ed0: aa1f03eb     	mov	x11, xzr
+    3ed4: 9100316b     	add	x11, x11, #0xc
+    3ed8: b6f8006b     	tbz	x11, #0x3f, 0x3ee4 <sys_exit_init+0x324>
+    3edc: b940016b     	ldr	w11, [x11]
+    3ee0: 14000002     	b	0x3ee8 <sys_exit_init+0x328>
+    3ee4: 2a1f03eb     	mov	w11, wzr
+    3ee8: 6b0b013f     	cmp	w9, w11
+    3eec: 54000221     	b.ne	0x3f30 <sys_exit_init+0x370>
+    3ef0: b6f8006a     	tbz	x10, #0x3f, 0x3efc <sys_exit_init+0x33c>
+    3ef4: f940014a     	ldr	x10, [x10]
+    3ef8: 14000002     	b	0x3f00 <sys_exit_init+0x340>
+    3efc: aa1f03ea     	mov	x10, xzr
+    3f00: aa0a03eb     	mov	x11, x10
+    3f04: b6f8006b     	tbz	x11, #0x3f, 0x3f10 <sys_exit_init+0x350>
+    3f08: b940016b     	ldr	w11, [x11]
+    3f0c: 14000002     	b	0x3f14 <sys_exit_init+0x354>
+    3f10: 2a1f03eb     	mov	w11, wzr
+    3f14: 8b2b514a     	add	x10, x10, w11, uxtw #4
+    3f18: 9100214a     	add	x10, x10, #0x8
+    3f1c: b6f8006a     	tbz	x10, #0x3f, 0x3f28 <sys_exit_init+0x368>
+    3f20: b940014a     	ldr	w10, [x10]
+    3f24: 14000002     	b	0x3f2c <sys_exit_init+0x36c>
+    3f28: 2a1f03ea     	mov	w10, wzr
+    3f2c: b900190a     	str	w10, [x8, #0x18]
+    3f30: 91026298     	add	x24, x20, #0x98
+    3f34: b9003109     	str	w9, [x8, #0x30]
+    3f38: aa1803e9     	mov	x9, x24
+    3f3c: b6f80069     	tbz	x9, #0x3f, 0x3f48 <sys_exit_init+0x388>
+    3f40: f9400129     	ldr	x9, [x9]
+    3f44: 14000002     	b	0x3f4c <sys_exit_init+0x38c>
+    3f48: aa1f03e9     	mov	x9, xzr
+    3f4c: 91004129     	add	x9, x9, #0x10
+    3f50: b6f80069     	tbz	x9, #0x3f, 0x3f5c <sys_exit_init+0x39c>
+    3f54: f9400129     	ldr	x9, [x9]
+    3f58: 14000002     	b	0x3f60 <sys_exit_init+0x3a0>
+    3f5c: aa1f03e9     	mov	x9, xzr
+    3f60: b6f80069     	tbz	x9, #0x3f, 0x3f6c <sys_exit_init+0x3ac>
+    3f64: b9400129     	ldr	w9, [x9]
+    3f68: 14000002     	b	0x3f70 <sys_exit_init+0x3b0>
+    3f6c: 2a1f03e9     	mov	w9, wzr
+    3f70: b9002d09     	str	w9, [x8, #0x2c]
+    3f74: 94000000     	bl	0x3f74 <sys_exit_init+0x3b4>
+		0000000000003f74:  R_AARCH64_CALL26	bpf_get_current_uid_gid
+    3f78: aa1503e8     	mov	x8, x21
+    3f7c: b9002aa0     	str	w0, [x21, #0x28]
+    3f80: 91016289     	add	x9, x20, #0x58
+    3f84: b6f80069     	tbz	x9, #0x3f, 0x3f90 <sys_exit_init+0x3d0>
+    3f88: f9400129     	ldr	x9, [x9]
+    3f8c: 14000002     	b	0x3f94 <sys_exit_init+0x3d4>
+    3f90: aa1f03e9     	mov	x9, xzr
+    3f94: f9000109     	str	x9, [x8]
+    3f98: 910162c9     	add	x9, x22, #0x58
+    3f9c: b6f80069     	tbz	x9, #0x3f, 0x3fa8 <sys_exit_init+0x3e8>
+    3fa0: f9400129     	ldr	x9, [x9]
+    3fa4: 14000002     	b	0x3fac <sys_exit_init+0x3ec>
+    3fa8: aa1f03e9     	mov	x9, xzr
+    3fac: f9002d09     	str	x9, [x8, #0x58]
+    3fb0: 910162e9     	add	x9, x23, #0x58
+    3fb4: b6f80069     	tbz	x9, #0x3f, 0x3fc0 <sys_exit_init+0x400>
+    3fb8: f9400129     	ldr	x9, [x9]
+    3fbc: 14000002     	b	0x3fc4 <sys_exit_init+0x404>
+    3fc0: aa1f03e9     	mov	x9, xzr
+    3fc4: f9003109     	str	x9, [x8, #0x60]
+    3fc8: aa1403e9     	mov	x9, x20
+    3fcc: b6f800c9     	tbz	x9, #0x3f, 0x3fe4 <sys_exit_init+0x424>
+    3fd0: f9400129     	ldr	x9, [x9]
+    3fd4: 36b00089     	tbz	w9, #0x16, 0x3fe4 <sys_exit_init+0x424>
+    3fd8: b9405509     	ldr	w9, [x8, #0x54]
+    3fdc: 321f0129     	orr	w9, w9, #0x2
+    3fe0: b9005509     	str	w9, [x8, #0x54]
+    3fe4: aa0803e0     	mov	x0, x8
+    3fe8: 52800201     	mov	w1, #0x10               // =16
+    3fec: f8034c1f     	str	xzr, [x0, #0x34]!
+    3ff0: f900041f     	str	xzr, [x0, #0x8]
+    3ff4: 94000000     	bl	0x3ff4 <sys_exit_init+0x434>
+		0000000000003ff4:  R_AARCH64_CALL26	bpf_get_current_comm
+    3ff8: aa1f03e8     	mov	x8, xzr
+    3ffc: b6f80058     	tbz	x24, #0x3f, 0x4004 <sys_exit_init+0x444>
+    4000: f9400308     	ldr	x8, [x24]
+    4004: b6f80068     	tbz	x8, #0x3f, 0x4010 <sys_exit_init+0x450>
+    4008: f9400108     	ldr	x8, [x8]
+    400c: 14000002     	b	0x4014 <sys_exit_init+0x454>
+    4010: aa1f03e8     	mov	x8, xzr
+    4014: aa1503e0     	mov	x0, x21
+    4018: b6f80208     	tbz	x8, #0x3f, 0x4058 <sys_exit_init+0x498>
+    401c: f9400109     	ldr	x9, [x8]
+    4020: f90007e9     	str	x9, [sp, #0x8]
+    4024: f9400509     	ldr	x9, [x8, #0x8]
+    4028: f9000be9     	str	x9, [sp, #0x10]
+    402c: f9400909     	ldr	x9, [x8, #0x10]
+    4030: f9000fe9     	str	x9, [sp, #0x18]
+    4034: f9400d09     	ldr	x9, [x8, #0x18]
+    4038: f90013e9     	str	x9, [sp, #0x20]
+    403c: f9401109     	ldr	x9, [x8, #0x20]
+    4040: f90017e9     	str	x9, [sp, #0x28]
+    4044: f9401509     	ldr	x9, [x8, #0x28]
+    4048: f9001be9     	str	x9, [sp, #0x30]
+    404c: f9401909     	ldr	x9, [x8, #0x30]
+    4050: f9401d09     	ldr	x9, [x8, #0x38]
+    4054: 39410108     	ldrb	w8, [x8, #0x40]
+    4058: 910023e8     	add	x8, sp, #0x8
+    405c: b6f807e8     	tbz	x8, #0x3f, 0x4158 <sys_exit_init+0x598>
+    4060: 39400109     	ldrb	w9, [x8]
+    4064: 72001d3f     	tst	w9, #0xff
+    4068: 38044009     	sturb	w9, [x0, #0x44]
+    406c: 54ffdc80     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4070: 39400509     	ldrb	w9, [x8, #0x1]
+    4074: 72001d3f     	tst	w9, #0xff
+    4078: 39011409     	strb	w9, [x0, #0x45]
+    407c: 54ffdc00     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4080: 39400909     	ldrb	w9, [x8, #0x2]
+    4084: 72001d3f     	tst	w9, #0xff
+    4088: 39011809     	strb	w9, [x0, #0x46]
+    408c: 54ffdb80     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4090: 39400d09     	ldrb	w9, [x8, #0x3]
+    4094: 72001d3f     	tst	w9, #0xff
+    4098: 39011c09     	strb	w9, [x0, #0x47]
+    409c: 54ffdb00     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40a0: 39401109     	ldrb	w9, [x8, #0x4]
+    40a4: 72001d3f     	tst	w9, #0xff
+    40a8: 39012009     	strb	w9, [x0, #0x48]
+    40ac: 54ffda80     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40b0: 39401509     	ldrb	w9, [x8, #0x5]
+    40b4: 72001d3f     	tst	w9, #0xff
+    40b8: 39012409     	strb	w9, [x0, #0x49]
+    40bc: 54ffda00     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40c0: 39401909     	ldrb	w9, [x8, #0x6]
+    40c4: 72001d3f     	tst	w9, #0xff
+    40c8: 39012809     	strb	w9, [x0, #0x4a]
+    40cc: 54ffd980     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40d0: 39401d09     	ldrb	w9, [x8, #0x7]
+    40d4: 72001d3f     	tst	w9, #0xff
+    40d8: 39012c09     	strb	w9, [x0, #0x4b]
+    40dc: 54ffd900     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40e0: 39402109     	ldrb	w9, [x8, #0x8]
+    40e4: 72001d3f     	tst	w9, #0xff
+    40e8: 39013009     	strb	w9, [x0, #0x4c]
+    40ec: 54ffd880     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    40f0: 39402509     	ldrb	w9, [x8, #0x9]
+    40f4: 72001d3f     	tst	w9, #0xff
+    40f8: 39013409     	strb	w9, [x0, #0x4d]
+    40fc: 54ffd800     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4100: 39402909     	ldrb	w9, [x8, #0xa]
+    4104: 72001d3f     	tst	w9, #0xff
+    4108: 39013809     	strb	w9, [x0, #0x4e]
+    410c: 54ffd780     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4110: 39402d09     	ldrb	w9, [x8, #0xb]
+    4114: 72001d3f     	tst	w9, #0xff
+    4118: 39013c09     	strb	w9, [x0, #0x4f]
+    411c: 54ffd700     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4120: 39403109     	ldrb	w9, [x8, #0xc]
+    4124: 72001d3f     	tst	w9, #0xff
+    4128: 39014009     	strb	w9, [x0, #0x50]
+    412c: 54ffd680     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4130: 39403509     	ldrb	w9, [x8, #0xd]
+    4134: 72001d3f     	tst	w9, #0xff
+    4138: 39014409     	strb	w9, [x0, #0x51]
+    413c: 54ffd600     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4140: 39403908     	ldrb	w8, [x8, #0xe]
+    4144: 72001d1f     	tst	w8, #0xff
+    4148: 39014808     	strb	w8, [x0, #0x52]
+    414c: 54ffd580     	b.eq	0x3bfc <sys_exit_init+0x3c>
+    4150: 39014c1f     	strb	wzr, [x0, #0x53]
+    4154: 17fffeaa     	b	0x3bfc <sys_exit_init+0x3c>
+    4158: f804c01f     	stur	xzr, [x0, #0x4c]
+    415c: f804401f     	stur	xzr, [x0, #0x44]
+    4160: 17fffea7     	b	0x3bfc <sys_exit_init+0x3c>
+		...

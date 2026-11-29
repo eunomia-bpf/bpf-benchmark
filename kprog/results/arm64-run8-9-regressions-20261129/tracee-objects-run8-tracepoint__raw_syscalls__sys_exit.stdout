@@ -1,0 +1,48 @@
+
+/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run8-20261126/artifacts/user/native-bpf/arm64/tracee/tracee.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000003b30 <tracepoint__raw_syscalls__sys_exit>:
+    3b30: f81e0ffe     	str	x30, [sp, #-0x20]!
+    3b34: a9014ff4     	stp	x20, x19, [sp, #0x10]
+    3b38: f9400008     	ldr	x8, [x0]
+    3b3c: aa0003f3     	mov	x19, x0
+    3b40: 91046108     	add	x8, x8, #0x118
+    3b44: b6f800c8     	tbz	x8, #0x3f, 0x3b5c <tracepoint__raw_syscalls__sys_exit+0x2c>
+    3b48: b9400114     	ldr	w20, [x8]
+    3b4c: b9000ff4     	str	w20, [sp, #0xc]
+    3b50: 94000000     	bl	0x3b50 <tracepoint__raw_syscalls__sys_exit+0x20>
+		0000000000003b50:  R_AARCH64_CALL26	bpf_get_current_task
+    3b54: b7f800c0     	tbnz	x0, #0x3f, 0x3b6c <tracepoint__raw_syscalls__sys_exit+0x3c>
+    3b58: 1400000e     	b	0x3b90 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3b5c: 2a1f03f4     	mov	w20, wzr
+    3b60: b9000fff     	str	wzr, [sp, #0xc]
+    3b64: 94000000     	bl	0x3b64 <tracepoint__raw_syscalls__sys_exit+0x34>
+		0000000000003b64:  R_AARCH64_CALL26	bpf_get_current_task
+    3b68: b6f80140     	tbz	x0, #0x3f, 0x3b90 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3b6c: f9400008     	ldr	x8, [x0]
+    3b70: 36b00108     	tbz	w8, #0x16, 0x3b90 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3b74: 90000000     	adrp	x0, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003b74:  R_AARCH64_ADR_GOT_PAGE	sys_32_to_64_map
+    3b78: 910033e1     	add	x1, sp, #0xc
+    3b7c: f9400000     	ldr	x0, [x0]
+		0000000000003b7c:  R_AARCH64_LD64_GOT_LO12_NC	sys_32_to_64_map
+    3b80: 94000000     	bl	0x3b80 <tracepoint__raw_syscalls__sys_exit+0x50>
+		0000000000003b80:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3b84: b4000100     	cbz	x0, 0x3ba4 <tracepoint__raw_syscalls__sys_exit+0x74>
+    3b88: b9400014     	ldr	w20, [x0]
+    3b8c: b9000ff4     	str	w20, [sp, #0xc]
+    3b90: 90000001     	adrp	x1, 0x3000 <sys_enter_submit+0x2720>
+		0000000000003b90:  R_AARCH64_ADR_GOT_PAGE	sys_exit_init_tail
+    3b94: aa1303e0     	mov	x0, x19
+    3b98: 2a1403e2     	mov	w2, w20
+    3b9c: f9400021     	ldr	x1, [x1]
+		0000000000003b9c:  R_AARCH64_LD64_GOT_LO12_NC	sys_exit_init_tail
+    3ba0: 94000000     	bl	0x3ba0 <tracepoint__raw_syscalls__sys_exit+0x70>
+		0000000000003ba0:  R_AARCH64_CALL26	bpf_tail_call
+    3ba4: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+    3ba8: 2a1f03e0     	mov	w0, wzr
+    3bac: f84207fe     	ldr	x30, [sp], #0x20
+    3bb0: d65f03c0     	ret
+		...
