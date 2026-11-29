@@ -1,0 +1,66 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff814c6960 <lookup_nulls_elem_raw>:
+ffffffff814c6960:	call   ffffffff8127fb90 <__fentry__>
+ffffffff814c6965:	push   %r15
+ffffffff814c6967:	mov    %esi,%r15d
+ffffffff814c696a:	push   %r14
+ffffffff814c696c:	mov    %r8d,%r14d
+ffffffff814c696f:	push   %r13
+ffffffff814c6971:	mov    %rdi,%r13
+ffffffff814c6974:	push   %r12
+ffffffff814c6976:	mov    %rdx,%r12
+ffffffff814c6979:	push   %rbp
+ffffffff814c697a:	mov    %ecx,%ebp
+ffffffff814c697c:	push   %rbx
+ffffffff814c697d:	mov    0x0(%r13),%rbx
+ffffffff814c6981:	test   $0x1,%bl
+ffffffff814c6984:	je     ffffffff814c6990 <lookup_nulls_elem_raw+0x30>
+ffffffff814c6986:	jmp    ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>
+ffffffff814c6988:	mov    (%rbx),%rbx
+ffffffff814c698b:	test   $0x1,%bl
+ffffffff814c698e:	jne    ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>
+ffffffff814c6990:	cmp    %r15d,0x28(%rbx)
+ffffffff814c6994:	jne    ffffffff814c6988 <lookup_nulls_elem_raw+0x28>
+ffffffff814c6996:	lea    0x30(%rbx),%rdi
+ffffffff814c699a:	mov    %rbp,%rdx
+ffffffff814c699d:	mov    %r12,%rsi
+ffffffff814c69a0:	call   ffffffff81fed3f0 <memcmp>
+ffffffff814c69a5:	test   %eax,%eax
+ffffffff814c69a7:	jne    ffffffff814c6988 <lookup_nulls_elem_raw+0x28>
+ffffffff814c69a9:	mov    %rbx,%rax
+ffffffff814c69ac:	pop    %rbx
+ffffffff814c69ad:	pop    %rbp
+ffffffff814c69ae:	pop    %r12
+ffffffff814c69b0:	pop    %r13
+ffffffff814c69b2:	pop    %r14
+ffffffff814c69b4:	pop    %r15
+ffffffff814c69b6:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+ffffffff814c69bb:	lea    -0x1(%r14),%eax
+ffffffff814c69bf:	shr    $1,%rbx
+ffffffff814c69c2:	and    %r15d,%eax
+ffffffff814c69c5:	cmp    %rbx,%rax
+ffffffff814c69c8:	jne    ffffffff814c697d <lookup_nulls_elem_raw+0x1d>
+ffffffff814c69ca:	xor    %ebx,%ebx
+ffffffff814c69cc:	mov    %rbx,%rax
+ffffffff814c69cf:	pop    %rbx
+ffffffff814c69d0:	pop    %rbp
+ffffffff814c69d1:	pop    %r12
+ffffffff814c69d3:	pop    %r13
+ffffffff814c69d5:	pop    %r14
+ffffffff814c69d7:	pop    %r15
+ffffffff814c69d9:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

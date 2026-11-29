@@ -1,0 +1,40 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff814c69f0 <__htab_map_lookup_elem>:
+ffffffff814c69f0:	call   ffffffff8127fb90 <__fentry__>
+ffffffff814c69f5:	push   %r12
+ffffffff814c69f7:	push   %rbp
+ffffffff814c69f8:	mov    %rsi,%rbp
+ffffffff814c69fb:	push   %rbx
+ffffffff814c69fc:	mov    0x3c(%rdi),%r12d
+ffffffff814c6a00:	mov    %rdi,%rbx
+ffffffff814c6a03:	mov    0x340(%rdi),%edx
+ffffffff814c6a09:	mov    %rbp,%rdi
+ffffffff814c6a0c:	mov    %r12d,%esi
+ffffffff814c6a0f:	call   ffffffff814c6000 <htab_map_hash>
+ffffffff814c6a14:	mov    0x338(%rbx),%r8d
+ffffffff814c6a1b:	mov    %r12d,%ecx
+ffffffff814c6a1e:	mov    %rbp,%rdx
+ffffffff814c6a21:	mov    %eax,%esi
+ffffffff814c6a23:	lea    -0x1(%r8),%edi
+ffffffff814c6a27:	and    %eax,%edi
+ffffffff814c6a29:	shl    $0x4,%rdi
+ffffffff814c6a2d:	add    0x1c0(%rbx),%rdi
+ffffffff814c6a34:	pop    %rbx
+ffffffff814c6a35:	pop    %rbp
+ffffffff814c6a36:	pop    %r12
+ffffffff814c6a38:	jmp    ffffffff814c6960 <lookup_nulls_elem_raw>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

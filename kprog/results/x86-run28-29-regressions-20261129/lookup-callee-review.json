@@ -1,0 +1,1630 @@
+{
+  "utc": "2026-11-29T06:15:41.468628+00:00",
+  "revision": "988e876ac6ab05db27379b95648e3f18a524d0db",
+  "rows": [
+    {
+      "input": "/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko",
+      "symbol": {
+        "name": "kprog_htab_elem_k8",
+        "address": 1552,
+        "bytes": 181
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=kprog_htab_elem_k8",
+        "/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 5888,
+          "op": "call",
+          "args": "1705 <kprog_htab_elem_k8+0x5>"
+        },
+        {
+          "offset": 5893,
+          "op": "mov",
+          "args": "0x340(%rdi),%eax"
+        },
+        {
+          "offset": 5899,
+          "op": "mov",
+          "args": "%rsi,%rcx"
+        },
+        {
+          "offset": 5902,
+          "op": "mov",
+          "args": "(%rsi),%esi"
+        },
+        {
+          "offset": 5904,
+          "op": "lea",
+          "args": "-0x21524109(%rax),%edx"
+        },
+        {
+          "offset": 5910,
+          "op": "mov",
+          "args": "0x4(%rcx),%eax"
+        },
+        {
+          "offset": 5913,
+          "op": "add",
+          "args": "%edx,%esi"
+        },
+        {
+          "offset": 5915,
+          "op": "add",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 5917,
+          "op": "mov",
+          "args": "%eax,%r8d"
+        },
+        {
+          "offset": 5920,
+          "op": "xor",
+          "args": "%eax,%edx"
+        },
+        {
+          "offset": 5922,
+          "op": "rol",
+          "args": "$0xe,%r8d"
+        },
+        {
+          "offset": 5926,
+          "op": "sub",
+          "args": "%r8d,%edx"
+        },
+        {
+          "offset": 5929,
+          "op": "mov",
+          "args": "%edx,%r8d"
+        },
+        {
+          "offset": 5932,
+          "op": "xor",
+          "args": "%edx,%esi"
+        },
+        {
+          "offset": 5934,
+          "op": "rol",
+          "args": "$0xb,%r8d"
+        },
+        {
+          "offset": 5938,
+          "op": "sub",
+          "args": "%r8d,%esi"
+        },
+        {
+          "offset": 5941,
+          "op": "mov",
+          "args": "%esi,%r8d"
+        },
+        {
+          "offset": 5944,
+          "op": "xor",
+          "args": "%esi,%eax"
+        },
+        {
+          "offset": 5946,
+          "op": "ror",
+          "args": "$0x7,%r8d"
+        },
+        {
+          "offset": 5950,
+          "op": "sub",
+          "args": "%r8d,%eax"
+        },
+        {
+          "offset": 5953,
+          "op": "mov",
+          "args": "%eax,%r8d"
+        },
+        {
+          "offset": 5956,
+          "op": "xor",
+          "args": "%eax,%edx"
+        },
+        {
+          "offset": 5958,
+          "op": "rol",
+          "args": "$0x10,%r8d"
+        },
+        {
+          "offset": 5962,
+          "op": "sub",
+          "args": "%r8d,%edx"
+        },
+        {
+          "offset": 5965,
+          "op": "mov",
+          "args": "%edx,%r8d"
+        },
+        {
+          "offset": 5968,
+          "op": "xor",
+          "args": "%edx,%esi"
+        },
+        {
+          "offset": 5970,
+          "op": "rol",
+          "args": "$0x4,%r8d"
+        },
+        {
+          "offset": 5974,
+          "op": "sub",
+          "args": "%r8d,%esi"
+        },
+        {
+          "offset": 5977,
+          "op": "xor",
+          "args": "%esi,%eax"
+        },
+        {
+          "offset": 5979,
+          "op": "rol",
+          "args": "$0xe,%esi"
+        },
+        {
+          "offset": 5982,
+          "op": "sub",
+          "args": "%esi,%eax"
+        },
+        {
+          "offset": 5984,
+          "op": "xor",
+          "args": "%eax,%edx"
+        },
+        {
+          "offset": 5986,
+          "op": "ror",
+          "args": "$0x8,%eax"
+        },
+        {
+          "offset": 5989,
+          "op": "sub",
+          "args": "%eax,%edx"
+        },
+        {
+          "offset": 5991,
+          "op": "mov",
+          "args": "0x338(%rdi),%eax"
+        },
+        {
+          "offset": 5997,
+          "op": "lea",
+          "args": "-0x1(%rax),%esi"
+        },
+        {
+          "offset": 6000,
+          "op": "and",
+          "args": "%edx,%esi"
+        },
+        {
+          "offset": 6002,
+          "op": "mov",
+          "args": "%rsi,%rax"
+        },
+        {
+          "offset": 6005,
+          "op": "shl",
+          "args": "$0x4,%rax"
+        },
+        {
+          "offset": 6009,
+          "op": "add",
+          "args": "0x1c0(%rdi),%rax"
+        },
+        {
+          "offset": 6016,
+          "op": "mov",
+          "args": "%rax,%rdi"
+        },
+        {
+          "offset": 6019,
+          "op": "mov",
+          "args": "(%rdi),%rax"
+        },
+        {
+          "offset": 6022,
+          "op": "test",
+          "args": "$0x1,%al"
+        },
+        {
+          "offset": 6024,
+          "op": "je",
+          "args": "1793 <kprog_htab_elem_k8+0x93>"
+        },
+        {
+          "offset": 6026,
+          "op": "jmp",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6028,
+          "op": "mov",
+          "args": "(%rax),%rax"
+        },
+        {
+          "offset": 6031,
+          "op": "test",
+          "args": "$0x1,%al"
+        },
+        {
+          "offset": 6033,
+          "op": "jne",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6035,
+          "op": "cmp",
+          "args": "0x28(%rax),%edx"
+        },
+        {
+          "offset": 6038,
+          "op": "jne",
+          "args": "178c <kprog_htab_elem_k8+0x8c>"
+        },
+        {
+          "offset": 6040,
+          "op": "mov",
+          "args": "(%rcx),%r9"
+        },
+        {
+          "offset": 6043,
+          "op": "cmp",
+          "args": "%r9,0x30(%rax)"
+        },
+        {
+          "offset": 6047,
+          "op": "jne",
+          "args": "178c <kprog_htab_elem_k8+0x8c>"
+        },
+        {
+          "offset": 6049,
+          "op": "jmp",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6054,
+          "op": "shr",
+          "args": "$1,%rax"
+        },
+        {
+          "offset": 6057,
+          "op": "cmp",
+          "args": "%rax,%rsi"
+        },
+        {
+          "offset": 6060,
+          "op": "jne",
+          "args": "1783 <kprog_htab_elem_k8+0x83>"
+        },
+        {
+          "offset": 6062,
+          "op": "xor",
+          "args": "%eax,%eax"
+        },
+        {
+          "offset": 6064,
+          "op": "jmp",
+          "args": "17b5 <kprog_htab_elem_k8+0xb5>"
+        }
+      ],
+      "calls": [
+        {
+          "offset": 5888,
+          "op": "call",
+          "args": "1705 <kprog_htab_elem_k8+0x5>"
+        }
+      ],
+      "jumps": [
+        {
+          "offset": 6024,
+          "op": "je",
+          "args": "1793 <kprog_htab_elem_k8+0x93>"
+        },
+        {
+          "offset": 6026,
+          "op": "jmp",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6033,
+          "op": "jne",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6038,
+          "op": "jne",
+          "args": "178c <kprog_htab_elem_k8+0x8c>"
+        },
+        {
+          "offset": 6047,
+          "op": "jne",
+          "args": "178c <kprog_htab_elem_k8+0x8c>"
+        },
+        {
+          "offset": 6049,
+          "op": "jmp",
+          "args": "17a6 <kprog_htab_elem_k8+0xa6>"
+        },
+        {
+          "offset": 6060,
+          "op": "jne",
+          "args": "1783 <kprog_htab_elem_k8+0x83>"
+        },
+        {
+          "offset": 6064,
+          "op": "jmp",
+          "args": "17b5 <kprog_htab_elem_k8+0xb5>"
+        }
+      ],
+      "relocations": [
+        {
+          "offset": 5889,
+          "kind": "R_X86_64_PLT32",
+          "target": "__fentry__-0x4"
+        },
+        {
+          "offset": 6050,
+          "kind": "R_X86_64_PLT32",
+          "target": "__x86_return_thunk-0x4"
+        },
+        {
+          "offset": 6065,
+          "kind": "R_X86_64_PLT32",
+          "target": "__x86_return_thunk-0x4"
+        }
+      ]
+    },
+    {
+      "input": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol": {
+        "name": "__htab_map_lookup_elem",
+        "address": 18446744071583853040,
+        "bytes": 77
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=__htab_map_lookup_elem",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 18446744071583853040,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583853045,
+          "op": "push",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583853047,
+          "op": "push",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583853048,
+          "op": "mov",
+          "args": "%rsi,%rbp"
+        },
+        {
+          "offset": 18446744071583853051,
+          "op": "push",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583853052,
+          "op": "mov",
+          "args": "0x3c(%rdi),%r12d"
+        },
+        {
+          "offset": 18446744071583853056,
+          "op": "mov",
+          "args": "%rdi,%rbx"
+        },
+        {
+          "offset": 18446744071583853059,
+          "op": "mov",
+          "args": "0x340(%rdi),%edx"
+        },
+        {
+          "offset": 18446744071583853065,
+          "op": "mov",
+          "args": "%rbp,%rdi"
+        },
+        {
+          "offset": 18446744071583853068,
+          "op": "mov",
+          "args": "%r12d,%esi"
+        },
+        {
+          "offset": 18446744071583853071,
+          "op": "call",
+          "args": "ffffffff814c6000 <htab_map_hash>"
+        },
+        {
+          "offset": 18446744071583853076,
+          "op": "mov",
+          "args": "0x338(%rbx),%r8d"
+        },
+        {
+          "offset": 18446744071583853083,
+          "op": "mov",
+          "args": "%r12d,%ecx"
+        },
+        {
+          "offset": 18446744071583853086,
+          "op": "mov",
+          "args": "%rbp,%rdx"
+        },
+        {
+          "offset": 18446744071583853089,
+          "op": "mov",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583853091,
+          "op": "lea",
+          "args": "-0x1(%r8),%edi"
+        },
+        {
+          "offset": 18446744071583853095,
+          "op": "and",
+          "args": "%eax,%edi"
+        },
+        {
+          "offset": 18446744071583853097,
+          "op": "shl",
+          "args": "$0x4,%rdi"
+        },
+        {
+          "offset": 18446744071583853101,
+          "op": "add",
+          "args": "0x1c0(%rbx),%rdi"
+        },
+        {
+          "offset": 18446744071583853108,
+          "op": "pop",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583853109,
+          "op": "pop",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583853110,
+          "op": "pop",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583853112,
+          "op": "jmp",
+          "args": "ffffffff814c6960 <lookup_nulls_elem_raw>"
+        }
+      ],
+      "calls": [
+        {
+          "offset": 18446744071583853040,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583853071,
+          "op": "call",
+          "args": "ffffffff814c6000 <htab_map_hash>"
+        }
+      ],
+      "jumps": [
+        {
+          "offset": 18446744071583853112,
+          "op": "jmp",
+          "args": "ffffffff814c6960 <lookup_nulls_elem_raw>"
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "input": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol": {
+        "name": "htab_map_hash",
+        "address": 18446744071583850496,
+        "bytes": 232
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=htab_map_hash",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 18446744071583850496,
+          "op": "mov",
+          "args": "%esi,%eax"
+        },
+        {
+          "offset": 18446744071583850498,
+          "op": "test",
+          "args": "$0x3,%sil"
+        },
+        {
+          "offset": 18446744071583850502,
+          "op": "jne",
+          "args": "ffffffff814c60e3 <htab_map_hash+0xe3>"
+        },
+        {
+          "offset": 18446744071583850508,
+          "op": "mov",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850510,
+          "op": "mov",
+          "args": "%esi,%r8d"
+        },
+        {
+          "offset": 18446744071583850513,
+          "op": "and",
+          "args": "$0xfffffffc,%ecx"
+        },
+        {
+          "offset": 18446744071583850516,
+          "op": "shr",
+          "args": "$0x2,%r8d"
+        },
+        {
+          "offset": 18446744071583850520,
+          "op": "cmp",
+          "args": "$0xf,%eax"
+        },
+        {
+          "offset": 18446744071583850523,
+          "op": "lea",
+          "args": "-0x21524111(%rdx,%rcx,1),%esi"
+        },
+        {
+          "offset": 18446744071583850530,
+          "op": "mov",
+          "args": "%esi,%eax"
+        },
+        {
+          "offset": 18446744071583850532,
+          "op": "mov",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850534,
+          "op": "jbe",
+          "args": "ffffffff814c6084 <htab_map_hash+0x84>"
+        },
+        {
+          "offset": 18446744071583850536,
+          "op": "mov",
+          "args": "(%rdi),%ecx"
+        },
+        {
+          "offset": 18446744071583850538,
+          "op": "add",
+          "args": "0x8(%rdi),%eax"
+        },
+        {
+          "offset": 18446744071583850541,
+          "op": "sub",
+          "args": "$0x3,%r8d"
+        },
+        {
+          "offset": 18446744071583850545,
+          "op": "add",
+          "args": "$0xc,%rdi"
+        },
+        {
+          "offset": 18446744071583850549,
+          "op": "add",
+          "args": "-0x8(%rdi),%edx"
+        },
+        {
+          "offset": 18446744071583850552,
+          "op": "sub",
+          "args": "%eax,%ecx"
+        },
+        {
+          "offset": 18446744071583850554,
+          "op": "add",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850556,
+          "op": "mov",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850558,
+          "op": "add",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850560,
+          "op": "rol",
+          "args": "$0x4,%esi"
+        },
+        {
+          "offset": 18446744071583850563,
+          "op": "xor",
+          "args": "%ecx,%esi"
+        },
+        {
+          "offset": 18446744071583850565,
+          "op": "mov",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850567,
+          "op": "sub",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850569,
+          "op": "add",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850571,
+          "op": "rol",
+          "args": "$0x6,%ecx"
+        },
+        {
+          "offset": 18446744071583850574,
+          "op": "xor",
+          "args": "%edx,%ecx"
+        },
+        {
+          "offset": 18446744071583850576,
+          "op": "mov",
+          "args": "%ecx,%edx"
+        },
+        {
+          "offset": 18446744071583850578,
+          "op": "sub",
+          "args": "%ecx,%eax"
+        },
+        {
+          "offset": 18446744071583850580,
+          "op": "add",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850582,
+          "op": "rol",
+          "args": "$0x8,%edx"
+        },
+        {
+          "offset": 18446744071583850585,
+          "op": "xor",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850587,
+          "op": "mov",
+          "args": "%eax,%edx"
+        },
+        {
+          "offset": 18446744071583850589,
+          "op": "sub",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850591,
+          "op": "add",
+          "args": "%ecx,%eax"
+        },
+        {
+          "offset": 18446744071583850593,
+          "op": "rol",
+          "args": "$0x10,%edx"
+        },
+        {
+          "offset": 18446744071583850596,
+          "op": "xor",
+          "args": "%edx,%esi"
+        },
+        {
+          "offset": 18446744071583850598,
+          "op": "mov",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850600,
+          "op": "sub",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850602,
+          "op": "add",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850604,
+          "op": "ror",
+          "args": "$0xd,%edx"
+        },
+        {
+          "offset": 18446744071583850607,
+          "op": "xor",
+          "args": "%ecx,%edx"
+        },
+        {
+          "offset": 18446744071583850609,
+          "op": "sub",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850611,
+          "op": "mov",
+          "args": "%eax,%ecx"
+        },
+        {
+          "offset": 18446744071583850613,
+          "op": "mov",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850615,
+          "op": "add",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850617,
+          "op": "rol",
+          "args": "$0x4,%eax"
+        },
+        {
+          "offset": 18446744071583850620,
+          "op": "xor",
+          "args": "%ecx,%eax"
+        },
+        {
+          "offset": 18446744071583850622,
+          "op": "cmp",
+          "args": "$0x3,%r8d"
+        },
+        {
+          "offset": 18446744071583850626,
+          "op": "ja",
+          "args": "ffffffff814c6028 <htab_map_hash+0x28>"
+        },
+        {
+          "offset": 18446744071583850628,
+          "op": "cmp",
+          "args": "$0x2,%r8d"
+        },
+        {
+          "offset": 18446744071583850632,
+          "op": "je",
+          "args": "ffffffff814c609e <htab_map_hash+0x9e>"
+        },
+        {
+          "offset": 18446744071583850634,
+          "op": "cmp",
+          "args": "$0x3,%r8d"
+        },
+        {
+          "offset": 18446744071583850638,
+          "op": "je",
+          "args": "ffffffff814c609b <htab_map_hash+0x9b>"
+        },
+        {
+          "offset": 18446744071583850640,
+          "op": "cmp",
+          "args": "$0x1,%r8d"
+        },
+        {
+          "offset": 18446744071583850644,
+          "op": "je",
+          "args": "ffffffff814c60a1 <htab_map_hash+0xa1>"
+        },
+        {
+          "offset": 18446744071583850646,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583850651,
+          "op": "add",
+          "args": "0x8(%rdi),%eax"
+        },
+        {
+          "offset": 18446744071583850654,
+          "op": "add",
+          "args": "0x4(%rdi),%edx"
+        },
+        {
+          "offset": 18446744071583850657,
+          "op": "mov",
+          "args": "%edx,%ecx"
+        },
+        {
+          "offset": 18446744071583850659,
+          "op": "xor",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850661,
+          "op": "add",
+          "args": "(%rdi),%esi"
+        },
+        {
+          "offset": 18446744071583850663,
+          "op": "rol",
+          "args": "$0xe,%ecx"
+        },
+        {
+          "offset": 18446744071583850666,
+          "op": "sub",
+          "args": "%ecx,%eax"
+        },
+        {
+          "offset": 18446744071583850668,
+          "op": "mov",
+          "args": "%eax,%ecx"
+        },
+        {
+          "offset": 18446744071583850670,
+          "op": "xor",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850672,
+          "op": "rol",
+          "args": "$0xb,%ecx"
+        },
+        {
+          "offset": 18446744071583850675,
+          "op": "sub",
+          "args": "%ecx,%esi"
+        },
+        {
+          "offset": 18446744071583850677,
+          "op": "mov",
+          "args": "%esi,%ecx"
+        },
+        {
+          "offset": 18446744071583850679,
+          "op": "xor",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850681,
+          "op": "ror",
+          "args": "$0x7,%ecx"
+        },
+        {
+          "offset": 18446744071583850684,
+          "op": "sub",
+          "args": "%ecx,%edx"
+        },
+        {
+          "offset": 18446744071583850686,
+          "op": "mov",
+          "args": "%edx,%ecx"
+        },
+        {
+          "offset": 18446744071583850688,
+          "op": "xor",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850690,
+          "op": "rol",
+          "args": "$0x10,%ecx"
+        },
+        {
+          "offset": 18446744071583850693,
+          "op": "sub",
+          "args": "%ecx,%eax"
+        },
+        {
+          "offset": 18446744071583850695,
+          "op": "mov",
+          "args": "%eax,%ecx"
+        },
+        {
+          "offset": 18446744071583850697,
+          "op": "xor",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583850699,
+          "op": "rol",
+          "args": "$0x4,%ecx"
+        },
+        {
+          "offset": 18446744071583850702,
+          "op": "sub",
+          "args": "%ecx,%esi"
+        },
+        {
+          "offset": 18446744071583850704,
+          "op": "xor",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850706,
+          "op": "rol",
+          "args": "$0xe,%esi"
+        },
+        {
+          "offset": 18446744071583850709,
+          "op": "sub",
+          "args": "%esi,%edx"
+        },
+        {
+          "offset": 18446744071583850711,
+          "op": "xor",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850713,
+          "op": "ror",
+          "args": "$0x8,%edx"
+        },
+        {
+          "offset": 18446744071583850716,
+          "op": "sub",
+          "args": "%edx,%eax"
+        },
+        {
+          "offset": 18446744071583850718,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583850723,
+          "op": "jmp",
+          "args": "ffffffff814c5c90 <jhash>"
+        }
+      ],
+      "calls": [],
+      "jumps": [
+        {
+          "offset": 18446744071583850502,
+          "op": "jne",
+          "args": "ffffffff814c60e3 <htab_map_hash+0xe3>"
+        },
+        {
+          "offset": 18446744071583850534,
+          "op": "jbe",
+          "args": "ffffffff814c6084 <htab_map_hash+0x84>"
+        },
+        {
+          "offset": 18446744071583850626,
+          "op": "ja",
+          "args": "ffffffff814c6028 <htab_map_hash+0x28>"
+        },
+        {
+          "offset": 18446744071583850632,
+          "op": "je",
+          "args": "ffffffff814c609e <htab_map_hash+0x9e>"
+        },
+        {
+          "offset": 18446744071583850638,
+          "op": "je",
+          "args": "ffffffff814c609b <htab_map_hash+0x9b>"
+        },
+        {
+          "offset": 18446744071583850644,
+          "op": "je",
+          "args": "ffffffff814c60a1 <htab_map_hash+0xa1>"
+        },
+        {
+          "offset": 18446744071583850646,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583850718,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583850723,
+          "op": "jmp",
+          "args": "ffffffff814c5c90 <jhash>"
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "input": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol": {
+        "name": "lookup_nulls_elem_raw",
+        "address": 18446744071583852896,
+        "bytes": 126
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=lookup_nulls_elem_raw",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 18446744071583852896,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583852901,
+          "op": "push",
+          "args": "%r15"
+        },
+        {
+          "offset": 18446744071583852903,
+          "op": "mov",
+          "args": "%esi,%r15d"
+        },
+        {
+          "offset": 18446744071583852906,
+          "op": "push",
+          "args": "%r14"
+        },
+        {
+          "offset": 18446744071583852908,
+          "op": "mov",
+          "args": "%r8d,%r14d"
+        },
+        {
+          "offset": 18446744071583852911,
+          "op": "push",
+          "args": "%r13"
+        },
+        {
+          "offset": 18446744071583852913,
+          "op": "mov",
+          "args": "%rdi,%r13"
+        },
+        {
+          "offset": 18446744071583852916,
+          "op": "push",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583852918,
+          "op": "mov",
+          "args": "%rdx,%r12"
+        },
+        {
+          "offset": 18446744071583852921,
+          "op": "push",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583852922,
+          "op": "mov",
+          "args": "%ecx,%ebp"
+        },
+        {
+          "offset": 18446744071583852924,
+          "op": "push",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583852925,
+          "op": "mov",
+          "args": "0x0(%r13),%rbx"
+        },
+        {
+          "offset": 18446744071583852929,
+          "op": "test",
+          "args": "$0x1,%bl"
+        },
+        {
+          "offset": 18446744071583852932,
+          "op": "je",
+          "args": "ffffffff814c6990 <lookup_nulls_elem_raw+0x30>"
+        },
+        {
+          "offset": 18446744071583852934,
+          "op": "jmp",
+          "args": "ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>"
+        },
+        {
+          "offset": 18446744071583852936,
+          "op": "mov",
+          "args": "(%rbx),%rbx"
+        },
+        {
+          "offset": 18446744071583852939,
+          "op": "test",
+          "args": "$0x1,%bl"
+        },
+        {
+          "offset": 18446744071583852942,
+          "op": "jne",
+          "args": "ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>"
+        },
+        {
+          "offset": 18446744071583852944,
+          "op": "cmp",
+          "args": "%r15d,0x28(%rbx)"
+        },
+        {
+          "offset": 18446744071583852948,
+          "op": "jne",
+          "args": "ffffffff814c6988 <lookup_nulls_elem_raw+0x28>"
+        },
+        {
+          "offset": 18446744071583852950,
+          "op": "lea",
+          "args": "0x30(%rbx),%rdi"
+        },
+        {
+          "offset": 18446744071583852954,
+          "op": "mov",
+          "args": "%rbp,%rdx"
+        },
+        {
+          "offset": 18446744071583852957,
+          "op": "mov",
+          "args": "%r12,%rsi"
+        },
+        {
+          "offset": 18446744071583852960,
+          "op": "call",
+          "args": "ffffffff81fed3f0 <memcmp>"
+        },
+        {
+          "offset": 18446744071583852965,
+          "op": "test",
+          "args": "%eax,%eax"
+        },
+        {
+          "offset": 18446744071583852967,
+          "op": "jne",
+          "args": "ffffffff814c6988 <lookup_nulls_elem_raw+0x28>"
+        },
+        {
+          "offset": 18446744071583852969,
+          "op": "mov",
+          "args": "%rbx,%rax"
+        },
+        {
+          "offset": 18446744071583852972,
+          "op": "pop",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583852973,
+          "op": "pop",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583852974,
+          "op": "pop",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583852976,
+          "op": "pop",
+          "args": "%r13"
+        },
+        {
+          "offset": 18446744071583852978,
+          "op": "pop",
+          "args": "%r14"
+        },
+        {
+          "offset": 18446744071583852980,
+          "op": "pop",
+          "args": "%r15"
+        },
+        {
+          "offset": 18446744071583852982,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583852987,
+          "op": "lea",
+          "args": "-0x1(%r14),%eax"
+        },
+        {
+          "offset": 18446744071583852991,
+          "op": "shr",
+          "args": "$1,%rbx"
+        },
+        {
+          "offset": 18446744071583852994,
+          "op": "and",
+          "args": "%r15d,%eax"
+        },
+        {
+          "offset": 18446744071583852997,
+          "op": "cmp",
+          "args": "%rbx,%rax"
+        },
+        {
+          "offset": 18446744071583853000,
+          "op": "jne",
+          "args": "ffffffff814c697d <lookup_nulls_elem_raw+0x1d>"
+        },
+        {
+          "offset": 18446744071583853002,
+          "op": "xor",
+          "args": "%ebx,%ebx"
+        },
+        {
+          "offset": 18446744071583853004,
+          "op": "mov",
+          "args": "%rbx,%rax"
+        },
+        {
+          "offset": 18446744071583853007,
+          "op": "pop",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583853008,
+          "op": "pop",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583853009,
+          "op": "pop",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583853011,
+          "op": "pop",
+          "args": "%r13"
+        },
+        {
+          "offset": 18446744071583853013,
+          "op": "pop",
+          "args": "%r14"
+        },
+        {
+          "offset": 18446744071583853015,
+          "op": "pop",
+          "args": "%r15"
+        },
+        {
+          "offset": 18446744071583853017,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        }
+      ],
+      "calls": [
+        {
+          "offset": 18446744071583852896,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583852960,
+          "op": "call",
+          "args": "ffffffff81fed3f0 <memcmp>"
+        }
+      ],
+      "jumps": [
+        {
+          "offset": 18446744071583852932,
+          "op": "je",
+          "args": "ffffffff814c6990 <lookup_nulls_elem_raw+0x30>"
+        },
+        {
+          "offset": 18446744071583852934,
+          "op": "jmp",
+          "args": "ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>"
+        },
+        {
+          "offset": 18446744071583852942,
+          "op": "jne",
+          "args": "ffffffff814c69bb <lookup_nulls_elem_raw+0x5b>"
+        },
+        {
+          "offset": 18446744071583852948,
+          "op": "jne",
+          "args": "ffffffff814c6988 <lookup_nulls_elem_raw+0x28>"
+        },
+        {
+          "offset": 18446744071583852967,
+          "op": "jne",
+          "args": "ffffffff814c6988 <lookup_nulls_elem_raw+0x28>"
+        },
+        {
+          "offset": 18446744071583852982,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        },
+        {
+          "offset": 18446744071583853000,
+          "op": "jne",
+          "args": "ffffffff814c697d <lookup_nulls_elem_raw+0x1d>"
+        },
+        {
+          "offset": 18446744071583853017,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "input": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol": {
+        "name": "htab_map_lookup_elem",
+        "address": 18446744071583859168,
+        "bytes": 104
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=htab_map_lookup_elem",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 18446744071583859168,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583859173,
+          "op": "push",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583859175,
+          "op": "push",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583859176,
+          "op": "mov",
+          "args": "%rsi,%rbp"
+        },
+        {
+          "offset": 18446744071583859179,
+          "op": "push",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583859180,
+          "op": "mov",
+          "args": "0x3c(%rdi),%r12d"
+        },
+        {
+          "offset": 18446744071583859184,
+          "op": "mov",
+          "args": "%rdi,%rbx"
+        },
+        {
+          "offset": 18446744071583859187,
+          "op": "mov",
+          "args": "0x340(%rdi),%edx"
+        },
+        {
+          "offset": 18446744071583859193,
+          "op": "mov",
+          "args": "%rbp,%rdi"
+        },
+        {
+          "offset": 18446744071583859196,
+          "op": "mov",
+          "args": "%r12d,%esi"
+        },
+        {
+          "offset": 18446744071583859199,
+          "op": "call",
+          "args": "ffffffff814c6000 <htab_map_hash>"
+        },
+        {
+          "offset": 18446744071583859204,
+          "op": "mov",
+          "args": "0x338(%rbx),%r8d"
+        },
+        {
+          "offset": 18446744071583859211,
+          "op": "mov",
+          "args": "%r12d,%ecx"
+        },
+        {
+          "offset": 18446744071583859214,
+          "op": "mov",
+          "args": "%rbp,%rdx"
+        },
+        {
+          "offset": 18446744071583859217,
+          "op": "mov",
+          "args": "%eax,%esi"
+        },
+        {
+          "offset": 18446744071583859219,
+          "op": "lea",
+          "args": "-0x1(%r8),%edi"
+        },
+        {
+          "offset": 18446744071583859223,
+          "op": "and",
+          "args": "%eax,%edi"
+        },
+        {
+          "offset": 18446744071583859225,
+          "op": "shl",
+          "args": "$0x4,%rdi"
+        },
+        {
+          "offset": 18446744071583859229,
+          "op": "add",
+          "args": "0x1c0(%rbx),%rdi"
+        },
+        {
+          "offset": 18446744071583859236,
+          "op": "call",
+          "args": "ffffffff814c6960 <lookup_nulls_elem_raw>"
+        },
+        {
+          "offset": 18446744071583859241,
+          "op": "test",
+          "args": "%rax,%rax"
+        },
+        {
+          "offset": 18446744071583859244,
+          "op": "je",
+          "args": "ffffffff814c823f <htab_map_lookup_elem+0x5f>"
+        },
+        {
+          "offset": 18446744071583859246,
+          "op": "mov",
+          "args": "0x3c(%rbx),%edx"
+        },
+        {
+          "offset": 18446744071583859249,
+          "op": "sub",
+          "args": "$0x1,%edx"
+        },
+        {
+          "offset": 18446744071583859252,
+          "op": "or",
+          "args": "$0x7,%edx"
+        },
+        {
+          "offset": 18446744071583859255,
+          "op": "add",
+          "args": "$0x1,%edx"
+        },
+        {
+          "offset": 18446744071583859258,
+          "op": "lea",
+          "args": "0x30(%rax,%rdx,1),%rax"
+        },
+        {
+          "offset": 18446744071583859263,
+          "op": "pop",
+          "args": "%rbx"
+        },
+        {
+          "offset": 18446744071583859264,
+          "op": "pop",
+          "args": "%rbp"
+        },
+        {
+          "offset": 18446744071583859265,
+          "op": "pop",
+          "args": "%r12"
+        },
+        {
+          "offset": 18446744071583859267,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        }
+      ],
+      "calls": [
+        {
+          "offset": 18446744071583859168,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583859199,
+          "op": "call",
+          "args": "ffffffff814c6000 <htab_map_hash>"
+        },
+        {
+          "offset": 18446744071583859236,
+          "op": "call",
+          "args": "ffffffff814c6960 <lookup_nulls_elem_raw>"
+        }
+      ],
+      "jumps": [
+        {
+          "offset": 18446744071583859244,
+          "op": "je",
+          "args": "ffffffff814c823f <htab_map_lookup_elem+0x5f>"
+        },
+        {
+          "offset": 18446744071583859267,
+          "op": "jmp",
+          "args": "ffffffff820138b0 <__pi___x86_return_thunk>"
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "input": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol": {
+        "name": "bpf_map_lookup_elem",
+        "address": 18446744071583795744,
+        "bytes": 18
+      },
+      "command": [
+        "objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble=bpf_map_lookup_elem",
+        "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux"
+      ],
+      "returncode": 0,
+      "instructions": [
+        {
+          "offset": 18446744071583795744,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        },
+        {
+          "offset": 18446744071583795749,
+          "op": "mov",
+          "args": "0x20(%rdi),%rax"
+        },
+        {
+          "offset": 18446744071583795753,
+          "op": "mov",
+          "args": "0x60(%rax),%rax"
+        },
+        {
+          "offset": 18446744071583795757,
+          "op": "jmp",
+          "args": "ffffffff82012c80 <__x86_indirect_thunk_array>"
+        }
+      ],
+      "calls": [
+        {
+          "offset": 18446744071583795744,
+          "op": "call",
+          "args": "ffffffff8127fb90 <__fentry__>"
+        }
+      ],
+      "jumps": [
+        {
+          "offset": 18446744071583795757,
+          "op": "jmp",
+          "args": "ffffffff82012c80 <__x86_indirect_thunk_array>"
+        }
+      ],
+      "relocations": []
+    }
+  ],
+  "scope": [
+    "Current canonical x86 module/kernel static code, read-only. Captured runtime kallsyms resolves the fresh tracepoint target to kprog_htab_elem_k8.",
+    "Selected kernel functions cover the generic helper, hash map value wrapper, element lookup, hash computation and bucket traversal; direct external callees remain explicit boundaries.",
+    "Module ELF calls/returns and instrumentation can be relocated or patched on load; static listings are separate from live helper instruction captures.",
+    "Symbol bytes, static instruction/call counts and source structure supply code evidence; runtime helper latency and map/policy context remain separate."
+  ]
+}

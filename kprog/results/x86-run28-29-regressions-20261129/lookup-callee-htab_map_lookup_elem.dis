@@ -1,0 +1,48 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff814c81e0 <htab_map_lookup_elem>:
+ffffffff814c81e0:	call   ffffffff8127fb90 <__fentry__>
+ffffffff814c81e5:	push   %r12
+ffffffff814c81e7:	push   %rbp
+ffffffff814c81e8:	mov    %rsi,%rbp
+ffffffff814c81eb:	push   %rbx
+ffffffff814c81ec:	mov    0x3c(%rdi),%r12d
+ffffffff814c81f0:	mov    %rdi,%rbx
+ffffffff814c81f3:	mov    0x340(%rdi),%edx
+ffffffff814c81f9:	mov    %rbp,%rdi
+ffffffff814c81fc:	mov    %r12d,%esi
+ffffffff814c81ff:	call   ffffffff814c6000 <htab_map_hash>
+ffffffff814c8204:	mov    0x338(%rbx),%r8d
+ffffffff814c820b:	mov    %r12d,%ecx
+ffffffff814c820e:	mov    %rbp,%rdx
+ffffffff814c8211:	mov    %eax,%esi
+ffffffff814c8213:	lea    -0x1(%r8),%edi
+ffffffff814c8217:	and    %eax,%edi
+ffffffff814c8219:	shl    $0x4,%rdi
+ffffffff814c821d:	add    0x1c0(%rbx),%rdi
+ffffffff814c8224:	call   ffffffff814c6960 <lookup_nulls_elem_raw>
+ffffffff814c8229:	test   %rax,%rax
+ffffffff814c822c:	je     ffffffff814c823f <htab_map_lookup_elem+0x5f>
+ffffffff814c822e:	mov    0x3c(%rbx),%edx
+ffffffff814c8231:	sub    $0x1,%edx
+ffffffff814c8234:	or     $0x7,%edx
+ffffffff814c8237:	add    $0x1,%edx
+ffffffff814c823a:	lea    0x30(%rax,%rdx,1),%rax
+ffffffff814c823f:	pop    %rbx
+ffffffff814c8240:	pop    %rbp
+ffffffff814c8241:	pop    %r12
+ffffffff814c8243:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

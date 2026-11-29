@@ -1,0 +1,110 @@
+[
+  {
+    "name": "kprog_htab_elem_k8",
+    "bytes": 181,
+    "instructions": 59,
+    "calls": [
+      {
+        "offset": 5888,
+        "op": "call",
+        "args": "1705 <kprog_htab_elem_k8+0x5>"
+      }
+    ],
+    "relocations": [
+      {
+        "offset": 5889,
+        "kind": "R_X86_64_PLT32",
+        "target": "__fentry__-0x4"
+      },
+      {
+        "offset": 6050,
+        "kind": "R_X86_64_PLT32",
+        "target": "__x86_return_thunk-0x4"
+      },
+      {
+        "offset": 6065,
+        "kind": "R_X86_64_PLT32",
+        "target": "__x86_return_thunk-0x4"
+      }
+    ]
+  },
+  {
+    "name": "__htab_map_lookup_elem",
+    "bytes": 77,
+    "instructions": 23,
+    "calls": [
+      {
+        "offset": 18446744071583853040,
+        "op": "call",
+        "args": "ffffffff8127fb90 <__fentry__>"
+      },
+      {
+        "offset": 18446744071583853071,
+        "op": "call",
+        "args": "ffffffff814c6000 <htab_map_hash>"
+      }
+    ],
+    "relocations": []
+  },
+  {
+    "name": "htab_map_hash",
+    "bytes": 232,
+    "instructions": 89,
+    "calls": [],
+    "relocations": []
+  },
+  {
+    "name": "lookup_nulls_elem_raw",
+    "bytes": 126,
+    "instructions": 49,
+    "calls": [
+      {
+        "offset": 18446744071583852896,
+        "op": "call",
+        "args": "ffffffff8127fb90 <__fentry__>"
+      },
+      {
+        "offset": 18446744071583852960,
+        "op": "call",
+        "args": "ffffffff81fed3f0 <memcmp>"
+      }
+    ],
+    "relocations": []
+  },
+  {
+    "name": "htab_map_lookup_elem",
+    "bytes": 104,
+    "instructions": 31,
+    "calls": [
+      {
+        "offset": 18446744071583859168,
+        "op": "call",
+        "args": "ffffffff8127fb90 <__fentry__>"
+      },
+      {
+        "offset": 18446744071583859199,
+        "op": "call",
+        "args": "ffffffff814c6000 <htab_map_hash>"
+      },
+      {
+        "offset": 18446744071583859236,
+        "op": "call",
+        "args": "ffffffff814c6960 <lookup_nulls_elem_raw>"
+      }
+    ],
+    "relocations": []
+  },
+  {
+    "name": "bpf_map_lookup_elem",
+    "bytes": 18,
+    "instructions": 4,
+    "calls": [
+      {
+        "offset": 18446744071583795744,
+        "op": "call",
+        "args": "ffffffff8127fb90 <__fentry__>"
+      }
+    ],
+    "relocations": []
+  }
+]

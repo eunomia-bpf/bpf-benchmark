@@ -1,0 +1,106 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff814c6000 <htab_map_hash>:
+ffffffff814c6000:	mov    %esi,%eax
+ffffffff814c6002:	test   $0x3,%sil
+ffffffff814c6006:	jne    ffffffff814c60e3 <htab_map_hash+0xe3>
+ffffffff814c600c:	mov    %esi,%ecx
+ffffffff814c600e:	mov    %esi,%r8d
+ffffffff814c6011:	and    $0xfffffffc,%ecx
+ffffffff814c6014:	shr    $0x2,%r8d
+ffffffff814c6018:	cmp    $0xf,%eax
+ffffffff814c601b:	lea    -0x21524111(%rdx,%rcx,1),%esi
+ffffffff814c6022:	mov    %esi,%eax
+ffffffff814c6024:	mov    %esi,%edx
+ffffffff814c6026:	jbe    ffffffff814c6084 <htab_map_hash+0x84>
+ffffffff814c6028:	mov    (%rdi),%ecx
+ffffffff814c602a:	add    0x8(%rdi),%eax
+ffffffff814c602d:	sub    $0x3,%r8d
+ffffffff814c6031:	add    $0xc,%rdi
+ffffffff814c6035:	add    -0x8(%rdi),%edx
+ffffffff814c6038:	sub    %eax,%ecx
+ffffffff814c603a:	add    %esi,%ecx
+ffffffff814c603c:	mov    %eax,%esi
+ffffffff814c603e:	add    %edx,%eax
+ffffffff814c6040:	rol    $0x4,%esi
+ffffffff814c6043:	xor    %ecx,%esi
+ffffffff814c6045:	mov    %esi,%ecx
+ffffffff814c6047:	sub    %esi,%edx
+ffffffff814c6049:	add    %eax,%esi
+ffffffff814c604b:	rol    $0x6,%ecx
+ffffffff814c604e:	xor    %edx,%ecx
+ffffffff814c6050:	mov    %ecx,%edx
+ffffffff814c6052:	sub    %ecx,%eax
+ffffffff814c6054:	add    %esi,%ecx
+ffffffff814c6056:	rol    $0x8,%edx
+ffffffff814c6059:	xor    %edx,%eax
+ffffffff814c605b:	mov    %eax,%edx
+ffffffff814c605d:	sub    %eax,%esi
+ffffffff814c605f:	add    %ecx,%eax
+ffffffff814c6061:	rol    $0x10,%edx
+ffffffff814c6064:	xor    %edx,%esi
+ffffffff814c6066:	mov    %esi,%edx
+ffffffff814c6068:	sub    %esi,%ecx
+ffffffff814c606a:	add    %eax,%esi
+ffffffff814c606c:	ror    $0xd,%edx
+ffffffff814c606f:	xor    %ecx,%edx
+ffffffff814c6071:	sub    %edx,%eax
+ffffffff814c6073:	mov    %eax,%ecx
+ffffffff814c6075:	mov    %edx,%eax
+ffffffff814c6077:	add    %esi,%edx
+ffffffff814c6079:	rol    $0x4,%eax
+ffffffff814c607c:	xor    %ecx,%eax
+ffffffff814c607e:	cmp    $0x3,%r8d
+ffffffff814c6082:	ja     ffffffff814c6028 <htab_map_hash+0x28>
+ffffffff814c6084:	cmp    $0x2,%r8d
+ffffffff814c6088:	je     ffffffff814c609e <htab_map_hash+0x9e>
+ffffffff814c608a:	cmp    $0x3,%r8d
+ffffffff814c608e:	je     ffffffff814c609b <htab_map_hash+0x9b>
+ffffffff814c6090:	cmp    $0x1,%r8d
+ffffffff814c6094:	je     ffffffff814c60a1 <htab_map_hash+0xa1>
+ffffffff814c6096:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+ffffffff814c609b:	add    0x8(%rdi),%eax
+ffffffff814c609e:	add    0x4(%rdi),%edx
+ffffffff814c60a1:	mov    %edx,%ecx
+ffffffff814c60a3:	xor    %edx,%eax
+ffffffff814c60a5:	add    (%rdi),%esi
+ffffffff814c60a7:	rol    $0xe,%ecx
+ffffffff814c60aa:	sub    %ecx,%eax
+ffffffff814c60ac:	mov    %eax,%ecx
+ffffffff814c60ae:	xor    %eax,%esi
+ffffffff814c60b0:	rol    $0xb,%ecx
+ffffffff814c60b3:	sub    %ecx,%esi
+ffffffff814c60b5:	mov    %esi,%ecx
+ffffffff814c60b7:	xor    %esi,%edx
+ffffffff814c60b9:	ror    $0x7,%ecx
+ffffffff814c60bc:	sub    %ecx,%edx
+ffffffff814c60be:	mov    %edx,%ecx
+ffffffff814c60c0:	xor    %edx,%eax
+ffffffff814c60c2:	rol    $0x10,%ecx
+ffffffff814c60c5:	sub    %ecx,%eax
+ffffffff814c60c7:	mov    %eax,%ecx
+ffffffff814c60c9:	xor    %eax,%esi
+ffffffff814c60cb:	rol    $0x4,%ecx
+ffffffff814c60ce:	sub    %ecx,%esi
+ffffffff814c60d0:	xor    %esi,%edx
+ffffffff814c60d2:	rol    $0xe,%esi
+ffffffff814c60d5:	sub    %esi,%edx
+ffffffff814c60d7:	xor    %edx,%eax
+ffffffff814c60d9:	ror    $0x8,%edx
+ffffffff814c60dc:	sub    %edx,%eax
+ffffffff814c60de:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+ffffffff814c60e3:	jmp    ffffffff814c5c90 <jhash>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

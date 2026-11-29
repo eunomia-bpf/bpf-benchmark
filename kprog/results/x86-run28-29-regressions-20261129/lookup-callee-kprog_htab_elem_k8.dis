@@ -1,0 +1,73 @@
+
+/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001700 <kprog_htab_elem_k8>:
+    1700:	call   1705 <kprog_htab_elem_k8+0x5>
+			1701: R_X86_64_PLT32	__fentry__-0x4
+    1705:	mov    0x340(%rdi),%eax
+    170b:	mov    %rsi,%rcx
+    170e:	mov    (%rsi),%esi
+    1710:	lea    -0x21524109(%rax),%edx
+    1716:	mov    0x4(%rcx),%eax
+    1719:	add    %edx,%esi
+    171b:	add    %edx,%eax
+    171d:	mov    %eax,%r8d
+    1720:	xor    %eax,%edx
+    1722:	rol    $0xe,%r8d
+    1726:	sub    %r8d,%edx
+    1729:	mov    %edx,%r8d
+    172c:	xor    %edx,%esi
+    172e:	rol    $0xb,%r8d
+    1732:	sub    %r8d,%esi
+    1735:	mov    %esi,%r8d
+    1738:	xor    %esi,%eax
+    173a:	ror    $0x7,%r8d
+    173e:	sub    %r8d,%eax
+    1741:	mov    %eax,%r8d
+    1744:	xor    %eax,%edx
+    1746:	rol    $0x10,%r8d
+    174a:	sub    %r8d,%edx
+    174d:	mov    %edx,%r8d
+    1750:	xor    %edx,%esi
+    1752:	rol    $0x4,%r8d
+    1756:	sub    %r8d,%esi
+    1759:	xor    %esi,%eax
+    175b:	rol    $0xe,%esi
+    175e:	sub    %esi,%eax
+    1760:	xor    %eax,%edx
+    1762:	ror    $0x8,%eax
+    1765:	sub    %eax,%edx
+    1767:	mov    0x338(%rdi),%eax
+    176d:	lea    -0x1(%rax),%esi
+    1770:	and    %edx,%esi
+    1772:	mov    %rsi,%rax
+    1775:	shl    $0x4,%rax
+    1779:	add    0x1c0(%rdi),%rax
+    1780:	mov    %rax,%rdi
+    1783:	mov    (%rdi),%rax
+    1786:	test   $0x1,%al
+    1788:	je     1793 <kprog_htab_elem_k8+0x93>
+    178a:	jmp    17a6 <kprog_htab_elem_k8+0xa6>
+    178c:	mov    (%rax),%rax
+    178f:	test   $0x1,%al
+    1791:	jne    17a6 <kprog_htab_elem_k8+0xa6>
+    1793:	cmp    0x28(%rax),%edx
+    1796:	jne    178c <kprog_htab_elem_k8+0x8c>
+    1798:	mov    (%rcx),%r9
+    179b:	cmp    %r9,0x30(%rax)
+    179f:	jne    178c <kprog_htab_elem_k8+0x8c>
+    17a1:	jmp    17a6 <kprog_htab_elem_k8+0xa6>
+			17a2: R_X86_64_PLT32	__x86_return_thunk-0x4
+    17a6:	shr    $1,%rax
+    17a9:	cmp    %rax,%rsi
+    17ac:	jne    1783 <kprog_htab_elem_k8+0x83>
+    17ae:	xor    %eax,%eax
+    17b0:	jmp    17b5 <kprog_htab_elem_k8+0xb5>
+			17b1: R_X86_64_PLT32	__x86_return_thunk-0x4
+
+Disassembly of section .init.text:
+
+Disassembly of section .exit.text:
