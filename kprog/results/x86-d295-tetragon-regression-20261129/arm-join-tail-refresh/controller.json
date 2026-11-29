@@ -1,0 +1,56 @@
+{
+  "pid": 2680359,
+  "started_utc": "2026-11-29T16:14:46.075435+00:00",
+  "status": "failed",
+  "phases": [
+    {
+      "name": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/refresh_arm_image.py",
+        "arm-join-tail-image-20261129"
+      ],
+      "started_utc": "2026-11-29T16:14:46.076854+00:00",
+      "controller": "kprog/results/native-local-data-20261128/arm-join-tail-image-20261129/controller.json",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-join-tail-refresh/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T16:15:05.380655+00:00"
+    },
+    {
+      "name": "root",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/activate_arm_root.py",
+        "arm-join-tail-root-20261129",
+        "kprog/results/native-local-data-20261128/arm-join-tail-image-20261129/controller.json",
+        "kprog/results/loader-phase-diagnostics-20261129/arm-root-before-join-tail/preservation.json",
+        "c7542b62d70b60f5aab538df709206c0149c35f8"
+      ],
+      "started_utc": "2026-11-29T16:15:05.380886+00:00",
+      "controller": "kprog/results/native-local-data-20261128/arm-join-tail-root-20261129/controller.json",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-join-tail-refresh/root.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T16:15:13.731080+00:00"
+    },
+    {
+      "name": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py",
+        "arm-join-tail-check-20261129",
+        "kprog/results/native-local-data-20261128/arm-join-tail-root-20261129/controller.json"
+      ],
+      "started_utc": "2026-11-29T16:15:13.731314+00:00",
+      "controller": "kprog/results/native-local-data-20261128/arm-join-tail-check-20261129/controller.json",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-join-tail-refresh/check.log",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T17:21:44.436680+00:00"
+    }
+  ],
+  "source_revision": "42afaaa2083b60231de2d3f5f4ddc949ecce0aef",
+  "preservation_revision": "c7542b62d70b60f5aab538df709206c0149c35f8",
+  "scope": "Coordinator15:48Z authorized ARM join/tail refresh. Existing image/root/check recipes in sequence; their resource locks and frozen check defaults retained. CPU16/18,48GiB; check recipe places guest16-19. No new build tree, benchmark setting, kernel, P or compiler flag.",
+  "phase": "check",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm_refresh.py\", line 54, in main\n    result.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py', 'arm-join-tail-check-20261129', 'kprog/results/native-local-data-20261128/arm-join-tail-root-20261129/controller.json']' returned non-zero exit status 1.\n",
+  "ended_utc": "2026-11-29T17:21:44.442710+00:00"
+}
