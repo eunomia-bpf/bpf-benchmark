@@ -3,7 +3,7 @@ set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadOffset
-open Arm64ProgramEntryAllocation (world)
+variable {world : CC.CGenv}
 open Arm64MemcpyReadCall (reader)
 
 private structure Parts where
@@ -523,7 +523,7 @@ theorem to_tag (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (extra 
 /-- The genuine thirteen-local reader entry reaches its actual source-tag
 continuation, with offset i derived from its seven real call arguments. -/
 theorem original (before : CC.Mem) (entry : CC.Block) (extra : BitVec 64) (k : CC.Cont) :
-    InternalRun world 78
+    InternalRun Arm64ProgramEntryAllocation.world 78
       (.Callstate (.Internal reader) (Arm64MemcpyReadCall.arguments entry extra) k before)
       (.State reader tagRest (Arm64MemcpyReadSource.outerCont k) (Arm64MemcpyReadSource.allocation before).1
         (temps (Arm64MemcpyReadSource.initialTemps entry extra) extra) (Arm64MemcpyReadSource.allocation before).2) := by

@@ -1,0 +1,122 @@
+{
+  "scope": "actual linked original R19 width8 reader call through SAME13-local FunctionEntry2 allocation and original offset loop to tag reader",
+  "parent_commit": "2442b5591f284d6255ce82555b692d8e3e1f3069",
+  "sources": {
+    "Arm64CiliumCallerXDPReaderEntry": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderEntry.lean",
+      "sha256": "2e13dce22df4fd82c57bef69069c31ec9174c2229f0f393df1638fca4284e4fe"
+    },
+    "Arm64MemcpyReadOffset": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadOffset.lean",
+      "sha256": "097bf5e8963c0a82767befccb5a3240dc66b547d7f41524656544191f1be191c"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.651384353637695,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "offset_focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64MemcpyReadOffset"
+      ],
+      "exit": 0,
+      "seconds": 10.920420169830322,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderEntry"
+      ],
+      "exit": 0,
+      "seconds": 1136.6391270160675,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 295.7931282520294,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-reader-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2103476524353027,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1691,
+  "root_queries": {
+    "Arm64CiliumCallerXDPReaderEntry": [
+      "allocated",
+      "entry_valid",
+      "enter",
+      "inputs",
+      "execute"
+    ],
+    "Arm64MemcpyReadOffset": [
+      "execute",
+      "to_tag",
+      "original"
+    ]
+  },
+  "diagnostics": {
+    "complete_failures": 0,
+    "interrupted": 0,
+    "note": "both first checks passed with default limits; no failure or interruption inferred"
+  },
+  "observations": "original seven arguments R19/255/255/0/extra/8; original two undef-temp chunks and real13locals allocation in linked ge; four entry transitions plus74 actual no-index offset transitions give78; original call inputsR19/width8/entry preserved and actual requested extra derived; same recordedentry/allocator and caller frame exported. Offset proof generalized in place to implicit arbitraryCGenv, all originalsource branches/proof unchanged; legacy original stack entry remains fixed defaultworld; full rebuild checks all oldcallers",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 only; no new/native-evaluation axioms",
+  "boundary": "ends actual tag loop, not complete reader call-to-return; actualR19 tag-table loads/source selection/currentXDPflag must next reach accepted selected body and true return/free; currentcontextFFI/nativevalues/effects/memory-profile/aliases/guestmapping/priorMOVR19/history/helperGOT/wholeP/O1O2O4/recount remain open; no R1width1 argument substitution, transport of oldge execution or completed-reader oracle",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
