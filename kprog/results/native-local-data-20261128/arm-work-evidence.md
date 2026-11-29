@@ -81,3 +81,12 @@ BPF calls in both windows. Thus the controller's `functional_pass` is false.
 Each app's complete case/console archive remains available. The frozen
 benchmark, kernel, applications and settings were unchanged. Coordinator
 Spark timing follows the existing item 5 plan, with these observations.
+
+After publication, every closed case/control original and corresponding
+guest copy was compared directly to its member in the published archives.
+Exact duplicates were then retired; `arm-closed-duplicate-retirement.json`
+lists every path and archive member. The complete original raw bytes remain
+in the six app archives and `arm-check-controls.tar.gz`; historical archive
+manifests describe the originals at archive creation. The original terminal
+controller is in the control archive, and `arm-final-result.json` remains the
+current ledger. Cilium's failure and Tracee's zero-call windows are retained.
