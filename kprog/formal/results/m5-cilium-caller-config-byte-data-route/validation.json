@@ -1,0 +1,214 @@
+{
+  "scope": "actual original constant post-provider data address setup before tag read",
+  "parent_commit": "c0a0ffdbed1c85d8941dae3bcbcf404e7123a0ea",
+  "sources": {
+    "Arm64CiliumCallerConfigByteDataRoute": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean",
+      "sha256": "8e2495b07aacd5f7fedcf85134a5dfdf15a69089b241d77a0ad74606c86d5f96"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-route/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-route/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.4229841232299805,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute"
+      ],
+      "exit": 0,
+      "seconds": 6.866240501403809,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.055854320526123,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-route/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-route/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6417791843414307,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1843,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteDataRoute": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "471a526b8af748f2d939be76857aaee8f61a142d719f94a738dea23d0792a7b7",
+      "exit": 1,
+      "reason": "Actual cached source shows tag loop nested inside readBody rather than top-level next source; preserve original read-loop/rest continuation and capture actual nested Parts. Existential witness holes use inference underscores so run tactic receives the actual InternalRun goal. No source semantics/premise/defaultlimit change."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "938d1918d1d1df9000489dde6287d498fd366d89eeea31cee047300f81bdeac2",
+      "exit": 1,
+      "reason": "Actual stage2 source/continuation equalities now proved; inferred existential underscore witnesses rejected before later proof tactic. Use named existential metavariables and focus the run goal so actual execution determines count/environment before offset observation. Same source/endpoints/defaults."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "853b58e03daf131f93c02f90a4e860e302fa8a8a35be9c9746d2ba7b1e2e8cfa",
+      "exit": 1,
+      "reason": "Named existential witness goals are retained, but actual run tactic reports unexpected unnormalized goal; normalize goal head/metadata and include exact actual target in failure rather than guessing statement semantics. Same source/arbitraryheap/offset endpoint/defaultlimits."
+    },
+    {
+      "stage": 4,
+      "source_sha256": "3203b4850fc751c7d7cddc3f30bde54cc3e8080afff3e2fd2e732ae5412c9bf1",
+      "exit": 1,
+      "reason": "Actual stage4 reaches correct InternalRun goal but named existential count is synthetic-opaque and cannot be assigned by step unification. Construct ordinary inference metavariables for existential count/reached env; same checked InternalRun steps/offset goal prove witnesses, then build original Exists/And constructors. No axiom/native evaluator/defaultlimit/semantic premise changes."
+    },
+    {
+      "stage": 5,
+      "source_sha256": "fb2a6e459a5d179e1e673dcb86670a9006afe4651f3d237a6245ec4ea379f665",
+      "exit": 1,
+      "reason": "Actual ordinary existential inference now advances through source guards; rfl stops at original temp628 read because PTree.get-after-set on arbitrary input tree needs proved gss/gso, not definitional reduction. Rewrite ONLY actual doStep/doEvalExpr/finite-map identities then rfl per original transition; unchanged source/arbitraryheap/count witness/defaultlimits."
+    },
+    {
+      "stage": 6,
+      "source_sha256": "3b808ae654d3ee33407963b1db7faded369c9337f7a987c6cd9de03f71105793",
+      "exit": 1,
+      "reason": "Actual stage6 advances to original named statement616, where simp expanded doStep before exposing source constructor and therefore missed finite-map rewrites revealed only by rfl. Normalize ONLY current original statement head before each unchanged relational step. This preserves exact captured source by definitional equality and keeps defaults/heap/endpoints."
+    },
+    {
+      "stage": 7,
+      "source_sha256": "8bd4c50ccf805880ff58ad04a5a0bb92601d14bf40b6e24ac35f3fe6458def53",
+      "exit": 1,
+      "reason": "Actual stage7 elaboration reports only wrong namespace Lean.Meta.instantiateMVars; correct to existing Lean.instantiateMVars. Same proof generation/source/defaultlimits, no accepted compiler phase replay."
+    },
+    {
+      "stage": 8,
+      "source_sha256": "05764b033b54b152b2cf5dcb261510433f078446f93c01cf59c0bdc29fd2e682",
+      "exit": 1,
+      "reason": "Actual stage8 advances to MBO source selector; original isrc temp read is underneath distinct index/imm updates, and simp only does not discharge their closed identifier inequality premises for PTree.gso. Use kernel decision ONLY as simp side-condition discharger for these finite-map identities; no broad state decision, new axioms or limit change."
+    },
+    {
+      "stage": 9,
+      "source_sha256": "2eab7503cd57b0f800b042e5ac008efc56e8d4297b6a0ce3402c770208a07218",
+      "exit": 1,
+      "reason": "Actual stage9 default200kwhnf timeout in whole-prefix execution. Split ONLY proof into original guards/preupdate/offset components with abstract continuations, same limits; compose twelve actual structural steps/add-zero. Public original existential endpoint/arbitraryheap/offset0 type unchanged."
+    },
+    {
+      "stage": 10,
+      "source_sha256": "2efcb3b75c5f434b687dce5e960596fe42c3429c6d41a643904c40d4af34ae71",
+      "exit": 1,
+      "reason": "Actual stage10 guard12/preupdate24 components succeed but standalone offset component still hits default200kwhnf timeout. Add minimal actual statement/counter and observation-phase provenance to locate exact offset calculation before changing its proof; unchanged statement/defaultlimits/no accepted phases repeated."
+    },
+    {
+      "stage": 11,
+      "source_sha256": "f7f755d9c29fe2c4df901f41210f2adf1e4947c67f43508f581d339e5a7a0049",
+      "exit": 1,
+      "reason": "Actual stage11 provenance proves ALL70 original offset transitions finish; timeout is solely final observation rfl over arbitrary-input PTree.set, whose readback needs gss/gso. Rewrite ONLY actual finite-map readback identities in observation then check scalar reflexivity, same actual source/componentcounts/defaultlimits/publictype."
+    }
+  ],
+  "observations": "Actual original post-kind6 data prefix executes 118 internal transitions on arbitrary e/le/post-provider heap and derives memory_off2=0 before the original tag-table loop633/634. Original unsupported-form/preupdate/address-offset gates are interpreted, with every real source transition kernel-checked. SAME reached heap is proved by these internal steps; no provider purity/faultfree/access-map identity, completed reader Run or native agreement is assumed. Actual tag-table reads/data source routing/memcpy setup/W9writer/native event/world/CBZ/wholeP remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

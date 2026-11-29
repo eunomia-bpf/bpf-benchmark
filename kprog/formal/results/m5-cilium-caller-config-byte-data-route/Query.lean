@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute.execute
