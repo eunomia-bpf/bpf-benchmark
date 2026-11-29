@@ -11,7 +11,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
 stage = sys.argv[1]
-if stage not in ('bounds', 'branches'):
+if stage not in ('bounds', 'bounds2', 'branches'):
     raise ValueError(stage)
 os.sched_setaffinity(0, {16, 18})
 binary = ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'

@@ -1,0 +1,52 @@
+   Compiling native-link v0.1.0 (/workspaces/repository/kprog/x86/native_lab/native_link)
+error[E0599]: no method named `collect` found for struct `iced_x86::Decoder<'_>` in the current scope
+    --> src/x86.rs:4128:89
+     |
+4128 |         let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).collect();
+     |                                                                                         ^^^^^^^ `iced_x86::Decoder<'_>` is not an iterator
+     |
+help: call `.into_iter()` first
+     |
+4128 |         let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).into_iter().collect();
+     |                                                                                         ++++++++++++
+
+error[E0599]: no method named `filter` found for struct `iced_x86::Decoder<'_>` in the current scope
+    --> src/x86.rs:4173:18
+     |
+4172 |               let branches: Vec<_> = Decoder::with_ip(64, &folded, 0, DecoderOptions::NONE)
+     |  ____________________________________-
+4173 | |                 .filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
+     | |                 -^^^^^^ `iced_x86::Decoder<'_>` is not an iterator
+     | |_________________|
+     |
+     |
+help: call `.into_iter()` first
+     |
+4173 |                 .into_iter().filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
+     |                  ++++++++++++
+
+error[E0599]: no method named `collect` found for struct `iced_x86::Decoder<'_>` in the current scope
+    --> src/x86.rs:4184:86
+     |
+4184 |             let insns: Vec<_> = Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).collect();
+     |                                                                                      ^^^^^^^ `iced_x86::Decoder<'_>` is not an iterator
+     |
+help: call `.into_iter()` first
+     |
+4184 |             let insns: Vec<_> = Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).into_iter().collect();
+     |                                                                                      ++++++++++++
+
+error[E0599]: no method named `collect` found for struct `iced_x86::Decoder<'_>` in the current scope
+    --> src/x86.rs:4188:97
+     |
+4188 |         let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).collect();
+     |                                                                                                 ^^^^^^^ `iced_x86::Decoder<'_>` is not an iterator
+     |
+help: call `.into_iter()` first
+     |
+4188 |         let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).into_iter().collect();
+     |                                                                                                 ++++++++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `native-link` (bin "native-link" test) due to 4 previous errors
+make: *** [Makefile:6: check] Error 101
