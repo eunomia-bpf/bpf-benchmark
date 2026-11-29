@@ -1,0 +1,147 @@
+{
+  "scope": "actual first native STR paired with same current source store witnesses",
+  "parent_commit": "12fbd7ea41b7ca049a4be5c58458fff25094048e",
+  "sources": {
+    "Arm64CiliumCallerMOVFirstSTRPair": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRPair.lean",
+      "sha256": "45ae3cb23e116f6d4c0715dc198b9e5f500467146cdf3d468c893591bf98e8b4"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-first-str-pair/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-first-str-pair/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.619150161743164,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair"
+      ],
+      "exit": 0,
+      "seconds": 1.9034881591796875,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4242398738861084,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-first-str-pair/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-first-str-pair/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.252880811691284,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1760,
+  "root_queries": {
+    "Arm64CiliumCallerMOVFirstSTRPair": [
+      "entry_values",
+      "paired"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Re-prove code-aware entry reader/Represents consequences SP=stack and R30=returnAddress, keeping source raw RETURN10 zero distinct from native LR. Pair actual LNSym firstSTR with SAME actual current cache/word/payload/tag Store witnesses through CURRENTTagLoop.data_values/CURRENTTail.sp_read. Native actual profile/read/writable bytes/SP alignment/noerror/fetched original instruction and explicit kind3 base=returnAddress invocation binding retained. Derive exact native SPminus32/PCplus4/storebytes and source word/SP readbacks, no oldlinked execution transport.",
+  "axiom_scope": "actual2queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Pointwise firstSTR/store pairing is not whole-body source/native refinement. Compose actual current firstSTR source loops and realFFI/guest memory mapping; native/source heap-world linkage, aliases/helperGOT/STP/code-aware MOV_l_c/wholeP/O1O2O4/recount remain beforeM6. No callback purity/native code address zero assumption.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair.entry_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair.entry_values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair.paired

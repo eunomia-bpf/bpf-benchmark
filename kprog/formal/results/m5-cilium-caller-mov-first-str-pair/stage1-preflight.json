@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-29T16:39:26Z",
+  "old_pid": 2706936,
+  "old_status": {
+    "utc": "2026-11-29T16:38:18Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T16:38:18Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-29T16:38:18Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-29T16:38:18Z",
+          "state": "STOP-actual-direct1-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "source_sha256": "fa5e73ca0fd2db3c2bdf6811846837dd3d103991253791651c334f0375716668",
+  "first_compiler_started": false,
+  "reason": "Same final-end namespace defect reported by actual Tag compiler found in queued FirstSTRPair preflight. Fix only final end before first compiler; old full snapshot retained.",
+  "type": "preflight repair after parent control stop; not compiler negative"
+}
