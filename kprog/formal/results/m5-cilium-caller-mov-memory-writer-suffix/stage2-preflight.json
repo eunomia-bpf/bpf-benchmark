@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-29T16:45:38Z",
+  "old_pid": 2716630,
+  "old_status": {
+    "utc": "2026-11-29T16:43:36Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T16:43:36Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-29T16:43:36Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-29T16:43:36Z",
+          "state": "STOP-actual-direct1-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "source_sha256": "989405b2a1ff561738cc3f1f2aae9b2db0c95f0a0dbeb60a20d2611461cf0313",
+  "first_compiler_started": false,
+  "reason": "Same diagnosed missing direct import class found in queued Suffix: it calls current SP/Guard interfaces but imports only the independently built Address/Mask chain. Add direct current MemoryWriterSP import (transitively includes Guard/Prefix). Old full source retained.",
+  "type": "preflight only after parent control stop; not compiler negative"
+}

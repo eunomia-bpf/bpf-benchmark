@@ -1,0 +1,159 @@
+{
+  "scope": "complete current post cache first STR memory writer suffix",
+  "parent_commit": "38629025fc9262fcf6bc28cba2e62fa4a3d303c7",
+  "sources": {
+    "Arm64CiliumCallerMOVMemoryWriterSuffix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSuffix.lean",
+      "sha256": "3ea6a9d6dfe9c806f03ef9a23b03b4727e75deb63de30a80e0e6c6700e174dec"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-suffix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-suffix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.547391891479492,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterSuffix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterSuffix"
+      ],
+      "exit": 0,
+      "seconds": 5.008459091186523,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4188175201416016,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-memory-writer-suffix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-memory-writer-suffix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2432312965393066,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1762,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemoryWriterSuffix": [
+      "selected_access",
+      "source_values",
+      "payload_values",
+      "prefix_run",
+      "resume"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 3,
+      "source_sha256": "b583727cafa1b7103a3985cc36ab8760236d884d5e59e9181d651d4a0b10cecd",
+      "failure": "missing direct CURRENTStoreTag import makes current StoreTag and its ReturnEntry APIs unknown; downstream goals cascade from unresolved names",
+      "source": "stage3-source.lean",
+      "log": "stage3.log.gz",
+      "receipt": "stage3-failure.json"
+    }
+  ],
+  "observations": "Compose actual current StoreTag26/source51/address18/mask-store-unmaterialize69 into164 internalsteps retaining SAMEcache/word Store. Derive SP/off0/width8/base/tag10/index0/payload0/loss_off from exact current resultEnv/temp frames. Only actual supplied ABI1/SPdelta/slot30/tag10/tagword observations and three selected word/payload/tag Mint64Writable rights are used; transfer selected rights/readbacks through same current cache and word Store frames. Compose actual payload/tag/tail stores and current successor16 to actual following instruction statement with exact original group/loop continuations and SAMEword/payload/tag witnesses plus concrete word/payload/tag/SP reads. Incoming width8/off0/valuebase are reached-path temp invariants to discharge from current entry/provider certificates.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Post-cache source suffix only: attach actual current ReturnEntry/provider outcome and prove full native/source heap-world correspondence/CodeRegisters/32byteRegion/realFFI. No callback purity/whole initialaccess/oldlinked execution transported. Actual STP/code-aware MOV_l_c/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
