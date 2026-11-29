@@ -1,0 +1,151 @@
+{
+  "scope": "current original R30 reader and selected pointer-table/union-cell loads",
+  "parent_commit": "dddd2fe3d3d1f80f923f9542d4b5c01d7258540b",
+  "sources": {
+    "Arm64CiliumCallerMOVR30Word": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Word.lean",
+      "sha256": "a6caeb3773a1820d7f286d8dd60b1b073bb089da04fa82409e13369b7a1ea45e"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-r30-word/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-r30-word/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 159.52566933631897,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word"
+      ],
+      "exit": 0,
+      "seconds": 155.8077747821808,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.399707794189453,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-r30-word/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-r30-word/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.268385648727417,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1743,
+  "root_queries": {
+    "Arm64CiliumCallerMOVR30Word": [
+      "pointer_value",
+      "word_value",
+      "execute",
+      "after_sp",
+      "temp_frame",
+      "advance"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original actualR30 sourcegroup/reader extractedunchanged. Re-provedexpressionevaluations and21originalreader steps inCURRENTge usingacceptedCURRENTMOVGPR.layout;25includinggroupentry/leave withoriginalcontinuations/SAMEheap. Onlyactualselectedslot30andpointedcell0 loads required, notwholeCurrentGPR orprovidersourcerun. Current795allocator bindingseparation +actualSPStore.otherBlocks transportsactualPREwriterselectedobservations throughSPwrite; thisdoesnotinfer64vectorcallbackpurity orpreservation. Exact5temporaryframe retained.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Postcallback selectedslot/cell observations still needrealstores/FFIeffect evidence when composingwholeentry. NextoriginalR30tag/returnmaterialization/CURRENTnativeorigin externalcall/actualoutcome/selectedcachewrites/firstSTRspill/STP/code-awareMOV_l_c. RealFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

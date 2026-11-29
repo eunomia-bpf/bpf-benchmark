@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.pointer_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.pointer_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.word_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.word_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.after_sp
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.after_sp
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.temp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.advance
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word.advance
