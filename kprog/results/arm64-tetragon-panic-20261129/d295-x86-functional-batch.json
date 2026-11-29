@@ -1,0 +1,103 @@
+{
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "check_pid": 2161493,
+  "ended_utc": "2026-11-29T10:25:57.004349+00:00",
+  "status": "complete",
+  "functional_pass": true,
+  "image_unchanged": true,
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "ended_utc": "2026-11-29T10:06:31Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353",
+      "native_installed": 14,
+      "native_failed": 0
+    },
+    {
+      "app": "bcc/set",
+      "ended_utc": "2026-11-29T10:09:28Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932",
+      "native_installed": 25,
+      "native_failed": 0
+    },
+    {
+      "app": "cilium/agent",
+      "ended_utc": "2026-11-29T10:12:20Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482",
+      "native_installed": 99,
+      "native_failed": 0
+    },
+    {
+      "app": "tetragon/observer",
+      "ended_utc": "2026-11-29T10:18:21Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828",
+      "native_installed": 288,
+      "native_failed": 0
+    },
+    {
+      "app": "tracee/monitor",
+      "ended_utc": "2026-11-29T10:23:36Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353",
+      "native_installed": 169,
+      "native_failed": 0
+    },
+    {
+      "app": "katran",
+      "ended_utc": "2026-11-29T10:25:56Z",
+      "app_status": "ok",
+      "check_returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571",
+      "native_installed": 1,
+      "native_failed": 0
+    }
+  ],
+  "observer_outcomes": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353",
+      "exception": null
+    },
+    {
+      "app": "bcc/set",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932",
+      "exception": null
+    },
+    {
+      "app": "cilium/agent",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101051_553482",
+      "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py\", line 49, in <module>\n    with path.open() as f:f.seek(offsets.get(phase,0));text=buffers.get(phase,'')+f.read();offsets[phase]=f.tell()\n                                                                                  ^^^^^^^^\nOSError: [Errno 61] No data available\n"
+    },
+    {
+      "app": "tetragon/observer",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101345_024828",
+      "exception": null
+    },
+    {
+      "app": "tracee/monitor",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101938_399353",
+      "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py\", line 49, in <module>\n    with path.open() as f:f.seek(offsets.get(phase,0));text=buffers.get(phase,'')+f.read();offsets[phase]=f.tell()\n                                                                                  ^^^^^^^^\nOSError: [Errno 61] No data available\n"
+    },
+    {
+      "app": "katran",
+      "returncode": 1,
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_102451_699571",
+      "exception": null
+    }
+  ],
+  "scope": "Frozen x86 six-app functional pass, not policy-event equality or official timing. Tetragon map-identity review and sparse policy-work gap retained separately. ARM batch5ok/Cilium startup error remains; coordinator already started Spark11 and x86 rotate per10:20/10:26 orders. No image rebuild until rotate ends."
+}

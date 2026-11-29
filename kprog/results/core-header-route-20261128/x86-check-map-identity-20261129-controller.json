@@ -1,0 +1,2627 @@
+{
+  "pid": 2161493,
+  "started_utc": "2026-11-29T10:04:04.607067+00:00",
+  "status": "complete",
+  "checks": [
+    {
+      "ended_utc": "2026-11-29T10:06:31Z",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353/details/apps/otelcol-ebpf-profiler__profiling.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 20,
+            "text": "[111.289719 pid=1930 tid=1940] native-loader replaced prog=read_task_struc original_fd=13 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_6b2dc94f90220b82.bpf"
+          },
+          {
+            "line": 184,
+            "text": "[111.595322 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_sto original_fd=56 native_fd=99 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_6e4bdb9171e4b9f2.bpf"
+          },
+          {
+            "line": 192,
+            "text": "[112.200957 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_nat original_fd=56 native_fd=101 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_beb63377c20ce135.bpf"
+          },
+          {
+            "line": 200,
+            "text": "[113.058081 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_hot original_fd=56 native_fd=103 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_c49b34100559eb95.bpf"
+          },
+          {
+            "line": 208,
+            "text": "[113.453818 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_per original_fd=56 native_fd=105 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_bb7861b47bf3784f.bpf"
+          },
+          {
+            "line": 216,
+            "text": "[113.912890 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_php original_fd=56 native_fd=107 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_bff825d18ec00eeb.bpf"
+          },
+          {
+            "line": 224,
+            "text": "[114.257490 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_pyt original_fd=56 native_fd=109 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_52b3206e1233905f.bpf"
+          },
+          {
+            "line": 232,
+            "text": "[114.657130 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_rub original_fd=56 native_fd=111 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_ef57fd40f88d92df.bpf"
+          },
+          {
+            "line": 240,
+            "text": "[115.298089 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_v8 original_fd=56 native_fd=113 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_547ac23363f3aebb.bpf"
+          },
+          {
+            "line": 248,
+            "text": "[115.975011 pid=1930 tid=1936] native-loader replaced prog=perf_unwind_dot original_fd=56 native_fd=115 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_45843b8a32f9aa78.bpf"
+          },
+          {
+            "line": 255,
+            "text": "[116.183755 pid=1930 tid=1936] native-loader replaced prog=perf_go_labels original_fd=56 native_fd=116 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_0b1dc65a76dee44d.bpf"
+          },
+          {
+            "line": 263,
+            "text": "[116.374931 pid=1930 tid=1936] native-loader replaced prog=tracepoint__sch original_fd=56 native_fd=118 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_eccfeec60eed687f.bpf"
+          },
+          {
+            "line": 269,
+            "text": "[116.637789 pid=1930 tid=1936] native-loader replaced prog=native_tracer_e original_fd=56 native_fd=121 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_778de254669a1760.bpf"
+          },
+          {
+            "line": 275,
+            "text": "[116.884338 pid=1930 tid=1936] native-loader replaced prog=custom__generic original_fd=56 native_fd=122 manifest=/opt/bpf-benchmark/native-bpf/x86_64/otelcol-ebpf-profiler/manifest.json source=/tmp/bpfrejit_1930_9df75c1d6199ccb2.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 14,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    },
+    {
+      "ended_utc": "2026-11-29T10:09:28Z",
+      "app": "bcc/set",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932/details/apps/bcc__set.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932/details/shim-logs/bcc__set.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 252,
+            "text": "[129.788745 pid=2001 tid=2001] native-loader replaced prog=fentry_vfs_read original_fd=8 native_fd=12 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2001_ca9822ef332acdf2.bpf"
+          },
+          {
+            "line": 257,
+            "text": "[129.815945 pid=2001 tid=2001] native-loader replaced prog=fentry_vfs_writ original_fd=8 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2001_d0c2d468d90e10ba.bpf"
+          },
+          {
+            "line": 262,
+            "text": "[129.848606 pid=2001 tid=2001] native-loader replaced prog=fentry_vfs_fsyn original_fd=8 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2001_cc6d44cf3357ea62.bpf"
+          },
+          {
+            "line": 267,
+            "text": "[129.867372 pid=2001 tid=2001] native-loader replaced prog=fentry_vfs_open original_fd=8 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2001_c826085eb7cf6f2a.bpf"
+          },
+          {
+            "line": 272,
+            "text": "[129.874688 pid=2001 tid=2001] native-loader replaced prog=fentry_vfs_crea original_fd=8 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2001_8656aae1a3bb4f12.bpf"
+          },
+          {
+            "line": 286,
+            "text": "[129.942775 pid=2007 tid=2007] native-loader replaced prog=sys_enter original_fd=11 native_fd=15 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2007_a88ae21d0f87b8fa.bpf"
+          },
+          {
+            "line": 296,
+            "text": "[130.038177 pid=2013 tid=2013] native-loader replaced prog=inet_sock_set_s original_fd=11 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2013_8e43f6c8f4b557f0.bpf"
+          },
+          {
+            "line": 331,
+            "text": "[130.051419 pid=2004 tid=2004] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2004_d1065e8f646a994e.bpf"
+          },
+          {
+            "line": 341,
+            "text": "[130.116770 pid=2010 tid=2010] native-loader replaced prog=tcp_v4_connect original_fd=13 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2010_9b37d763eeafa7fa.bpf"
+          },
+          {
+            "line": 351,
+            "text": "[130.180523 pid=1995 tid=1995] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1995_870f49dfc7705d8c.bpf"
+          },
+          {
+            "line": 361,
+            "text": "[130.249527 pid=2016 tid=2016] native-loader replaced prog=sched_wakeup original_fd=12 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2016_664da210f6a9400d.bpf"
+          },
+          {
+            "line": 371,
+            "text": "[130.321477 pid=2007 tid=2007] native-loader replaced prog=sys_exit original_fd=11 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2007_b73a9e8ecdbe64c4.bpf"
+          },
+          {
+            "line": 391,
+            "text": "[130.385400 pid=1998 tid=1998] native-loader replaced prog=blk_account_io_ original_fd=13 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1998_e873fdad705e3f0f.bpf"
+          },
+          {
+            "line": 401,
+            "text": "[130.401784 pid=2004 tid=2004] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2004_67e42c98e01a90ee.bpf"
+          },
+          {
+            "line": 406,
+            "text": "[130.473534 pid=2010 tid=2010] native-loader replaced prog=tcp_v4_connect_ original_fd=13 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2010_9928e6ae2f001c9a.bpf"
+          },
+          {
+            "line": 411,
+            "text": "[130.541047 pid=1995 tid=1995] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1995_e09b549328e1631b.bpf"
+          },
+          {
+            "line": 415,
+            "text": "[130.614405 pid=2016 tid=2016] native-loader replaced prog=sched_wakeup_ne original_fd=12 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2016_664da210f6a9400d.bpf"
+          },
+          {
+            "line": 451,
+            "text": "[130.694240 pid=1998 tid=1998] native-loader replaced prog=block_rq_insert original_fd=13 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1998_7a3cc784f2afd7b0.bpf"
+          },
+          {
+            "line": 456,
+            "text": "[130.709423 pid=2004 tid=2004] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2004_3ee7b67cec664f61.bpf"
+          },
+          {
+            "line": 462,
+            "text": "[130.784470 pid=2010 tid=2010] native-loader replaced prog=tcp_v6_connect original_fd=13 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2010_9b37d763eeafa7fa.bpf"
+          },
+          {
+            "line": 467,
+            "text": "[130.886865 pid=2016 tid=2016] native-loader replaced prog=sched_switch original_fd=12 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2016_b10d44abfbb937d0.bpf"
+          },
+          {
+            "line": 478,
+            "text": "[130.961156 pid=1998 tid=1998] native-loader replaced prog=block_rq_issue original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1998_bcc1df550d6af5d3.bpf"
+          },
+          {
+            "line": 483,
+            "text": "[130.978978 pid=2004 tid=2004] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2004_3ee7b67cec664f61.bpf"
+          },
+          {
+            "line": 528,
+            "text": "[131.061556 pid=2010 tid=2010] native-loader replaced prog=tcp_v6_connect_ original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_2010_597c5385273447d9.bpf"
+          },
+          {
+            "line": 573,
+            "text": "[131.131532 pid=1998 tid=1998] native-loader replaced prog=block_rq_comple original_fd=13 native_fd=25 manifest=/opt/bpf-benchmark/native-bpf/x86_64/bcc/manifest.json source=/tmp/bpfrejit_1998_5979a2ca13e1d758.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 25,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    },
+    {
+      "ended_utc": "2026-11-29T10:12:20Z",
+      "app": "cilium/agent",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482/details/apps/cilium__agent.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482/details/shim-logs/cilium__agent.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 473,
+            "text": "[121.084015 pid=3409 tid=3419] native-loader replaced prog=cil_xdp_entry original_fd=82 native_fd=109 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ef76bf46144894f0.bpf"
+          },
+          {
+            "line": 833,
+            "text": "[123.785345 pid=3409 tid=3419] native-loader replaced prog=tail_nodeport_n original_fd=84 native_fd=145 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_75df47239fb06456.bpf"
+          },
+          {
+            "line": 838,
+            "text": "[124.092186 pid=3409 tid=3419] native-loader replaced prog=tail_nodeport_n original_fd=107 native_fd=147 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_b2c16f0b6b86289b.bpf"
+          },
+          {
+            "line": 843,
+            "text": "[124.314464 pid=3409 tid=3419] native-loader replaced prog=cil_to_host original_fd=107 native_fd=148 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_d6a98c8b9e9c92f9.bpf"
+          },
+          {
+            "line": 848,
+            "text": "[124.857589 pid=3409 tid=3419] native-loader replaced prog=tail_handle_sna original_fd=107 native_fd=152 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_500b4f5e6c4b3b31.bpf"
+          },
+          {
+            "line": 853,
+            "text": "[125.326928 pid=3409 tid=3419] native-loader replaced prog=tail_handle_ipv original_fd=107 native_fd=153 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_a30d973611db391e.bpf"
+          },
+          {
+            "line": 881,
+            "text": "[125.622530 pid=3409 tid=3419] native-loader replaced prog=tail_handle_ipv original_fd=107 native_fd=199 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c94280d0590f1f99.bpf"
+          },
+          {
+            "line": 886,
+            "text": "[125.864594 pid=3409 tid=3417] native-loader replaced prog=tail_ipv4_ct_eg original_fd=162 native_fd=204 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_3831856116d2af51.bpf"
+          },
+          {
+            "line": 891,
+            "text": "[126.084934 pid=3409 tid=3419] native-loader replaced prog=cil_from_netdev original_fd=107 native_fd=202 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_7c6c501b07560bc0.bpf"
+          },
+          {
+            "line": 896,
+            "text": "[126.291060 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_r original_fd=160 native_fd=203 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_fdeafc6b9b77094a.bpf"
+          },
+          {
+            "line": 901,
+            "text": "[126.519136 pid=3409 tid=3419] native-loader replaced prog=cil_to_netdev original_fd=107 native_fd=200 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_8efddfe7ff88b628.bpf"
+          },
+          {
+            "line": 906,
+            "text": "[126.530140 pid=3409 tid=3419] native-loader replaced prog=cil_host_policy original_fd=107 native_fd=124 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 911,
+            "text": "[126.833513 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=121 native_fd=215 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_7377991d1a99ad6c.bpf"
+          },
+          {
+            "line": 916,
+            "text": "[127.063538 pid=3409 tid=3419] native-loader replaced prog=cil_from_host original_fd=107 native_fd=217 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_d64f969790011ff3.bpf"
+          },
+          {
+            "line": 921,
+            "text": "[127.199274 pid=3409 tid=3417] native-loader replaced prog=cil_from_contai original_fd=121 native_fd=221 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_fe188f6d7e2c92b4.bpf"
+          },
+          {
+            "line": 926,
+            "text": "[127.330728 pid=3409 tid=3419] native-loader replaced prog=tail_drop_notif original_fd=107 native_fd=201 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c7e4309dadffa2f7.bpf"
+          },
+          {
+            "line": 953,
+            "text": "[127.419149 pid=3409 tid=3419] native-loader replaced prog=cil_host_policy original_fd=166 native_fd=184 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 958,
+            "text": "[127.554541 pid=3409 tid=3417] native-loader replaced prog=tail_ipv4_ct_in original_fd=121 native_fd=245 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_e3b46a1dacb5a991.bpf"
+          },
+          {
+            "line": 963,
+            "text": "[127.682473 pid=3409 tid=3419] native-loader replaced prog=tail_drop_notif original_fd=166 native_fd=214 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f61e3ca161ab494d.bpf"
+          },
+          {
+            "line": 968,
+            "text": "[127.842964 pid=3409 tid=3417] native-loader replaced prog=cil_to_containe original_fd=121 native_fd=236 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_e2563a9eb24356fe.bpf"
+          },
+          {
+            "line": 973,
+            "text": "[128.078448 pid=3409 tid=3419] native-loader replaced prog=cil_to_netdev original_fd=166 native_fd=239 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_0ee42f877637888c.bpf"
+          },
+          {
+            "line": 978,
+            "text": "[128.427564 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=121 native_fd=242 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_991a4707fd7f26ee.bpf"
+          },
+          {
+            "line": 983,
+            "text": "[128.792644 pid=3409 tid=3419] native-loader replaced prog=tail_handle_ipv original_fd=166 native_fd=255 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_dace760615779641.bpf"
+          },
+          {
+            "line": 988,
+            "text": "[128.918368 pid=3409 tid=3417] native-loader replaced prog=tail_drop_notif original_fd=121 native_fd=206 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_a8294bb9404c585a.bpf"
+          },
+          {
+            "line": 993,
+            "text": "[128.929262 pid=3409 tid=3417] native-loader replaced prog=cil_lxc_policy_ original_fd=121 native_fd=176 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 998,
+            "text": "[129.134327 pid=3409 tid=3419] native-loader replaced prog=tail_handle_ipv original_fd=166 native_fd=261 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_63cf2492fff63591.bpf"
+          },
+          {
+            "line": 1003,
+            "text": "[129.281327 pid=3409 tid=3417] native-loader replaced prog=tail_handle_arp original_fd=121 native_fd=262 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_dfb27b64928b9d0d.bpf"
+          },
+          {
+            "line": 1008,
+            "text": "[129.415044 pid=3409 tid=3419] native-loader replaced prog=cil_to_host original_fd=166 native_fd=235 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_b8bec0566382eb1c.bpf"
+          },
+          {
+            "line": 1013,
+            "text": "[129.735900 pid=3409 tid=3417] native-loader replaced prog=tail_ipv4_polic original_fd=121 native_fd=256 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_1c34358d8f1869ab.bpf"
+          },
+          {
+            "line": 1018,
+            "text": "[130.156103 pid=3409 tid=3419] native-loader replaced prog=tail_handle_sna original_fd=166 native_fd=265 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f4a8551fb87d95bb.bpf"
+          },
+          {
+            "line": 1023,
+            "text": "[130.369784 pid=3409 tid=3417] native-loader replaced prog=cil_lxc_policy original_fd=121 native_fd=264 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f8750de761e907c6.bpf"
+          },
+          {
+            "line": 1028,
+            "text": "[130.589838 pid=3409 tid=3419] native-loader replaced prog=tail_nodeport_n original_fd=166 native_fd=273 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c5d917be5f26748d.bpf"
+          },
+          {
+            "line": 1033,
+            "text": "[130.816819 pid=3409 tid=3417] native-loader replaced prog=tail_no_service original_fd=121 native_fd=272 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_89be632042287476.bpf"
+          },
+          {
+            "line": 1038,
+            "text": "[131.055095 pid=3409 tid=3419] native-loader replaced prog=cil_from_netdev original_fd=166 native_fd=258 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_336ce75fc79988a1.bpf"
+          },
+          {
+            "line": 1043,
+            "text": "[131.388121 pid=3409 tid=3417] native-loader replaced prog=tail_ipv4_to_en original_fd=121 native_fd=271 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_3afc3da9ece490d1.bpf"
+          },
+          {
+            "line": 1084,
+            "text": "[131.695537 pid=3409 tid=3419] native-loader replaced prog=tail_nodeport_n original_fd=166 native_fd=257 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_262fb4ee18276eb1.bpf"
+          },
+          {
+            "line": 1089,
+            "text": "[131.958086 pid=3409 tid=3416] native-loader replaced prog=cil_to_containe original_fd=209 native_fd=295 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_22a2f4a32d03ca6f.bpf"
+          },
+          {
+            "line": 1094,
+            "text": "[132.192066 pid=3409 tid=3417] native-loader replaced prog=cil_from_host original_fd=222 native_fd=301 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_bc46e2174cd0982f.bpf"
+          },
+          {
+            "line": 1099,
+            "text": "[132.320155 pid=3409 tid=3416] native-loader replaced prog=tail_drop_notif original_fd=209 native_fd=246 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_2722f7e83c97b7e3.bpf"
+          },
+          {
+            "line": 1104,
+            "text": "[132.555446 pid=3409 tid=3417] native-loader replaced prog=tail_no_service original_fd=218 native_fd=279 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_5a7ec2bea0c26f19.bpf"
+          },
+          {
+            "line": 1131,
+            "text": "[132.608306 pid=3409 tid=3417] native-loader replaced prog=cil_host_policy original_fd=280 native_fd=282 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 1136,
+            "text": "[132.897565 pid=3409 tid=3416] native-loader replaced prog=tail_ipv4_to_en original_fd=209 native_fd=325 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_4e961955cae74d9b.bpf"
+          },
+          {
+            "line": 1141,
+            "text": "[133.209556 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=280 native_fd=322 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_89a9a41b9723b3e1.bpf"
+          },
+          {
+            "line": 1146,
+            "text": "[133.509496 pid=3409 tid=3416] native-loader replaced prog=tail_handle_ipv original_fd=209 native_fd=336 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_26dc8ef9a0a009ad.bpf"
+          },
+          {
+            "line": 1151,
+            "text": "[133.630791 pid=3409 tid=3417] native-loader replaced prog=tail_drop_notif original_fd=277 native_fd=321 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_2b3b571d64398727.bpf"
+          },
+          {
+            "line": 1156,
+            "text": "[133.772236 pid=3409 tid=3416] native-loader replaced prog=tail_handle_arp original_fd=209 native_fd=337 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_b8ead333bb5f6cfa.bpf"
+          },
+          {
+            "line": 1161,
+            "text": "[134.009964 pid=3409 tid=3417] native-loader replaced prog=tail_no_service original_fd=229 native_fd=329 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_a74191a39f2cfd8b.bpf"
+          },
+          {
+            "line": 1166,
+            "text": "[134.255112 pid=3409 tid=3416] native-loader replaced prog=tail_ipv4_ct_eg original_fd=209 native_fd=338 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_213d0e3902588615.bpf"
+          },
+          {
+            "line": 1171,
+            "text": "[134.460925 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=229 native_fd=344 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_abb80c26900de1bb.bpf"
+          },
+          {
+            "line": 1176,
+            "text": "[134.602387 pid=3409 tid=3416] native-loader replaced prog=cil_from_contai original_fd=209 native_fd=334 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_9bb51c6d8a6f9198.bpf"
+          },
+          {
+            "line": 1181,
+            "text": "[134.825803 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=229 native_fd=340 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ac3089c68ff1e502.bpf"
+          },
+          {
+            "line": 1186,
+            "text": "[135.141746 pid=3409 tid=3416] native-loader replaced prog=tail_ipv4_polic original_fd=209 native_fd=349 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_8a43b333a8083036.bpf"
+          },
+          {
+            "line": 1191,
+            "text": "[135.367885 pid=3409 tid=3417] native-loader replaced prog=cil_from_netdev original_fd=229 native_fd=345 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f640d7b3351e6543.bpf"
+          },
+          {
+            "line": 1196,
+            "text": "[135.601237 pid=3409 tid=3416] native-loader replaced prog=cil_lxc_policy original_fd=209 native_fd=353 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_6b1507313e0ffda3.bpf"
+          },
+          {
+            "line": 1201,
+            "text": "[135.733847 pid=3409 tid=3417] native-loader replaced prog=cil_to_host original_fd=229 native_fd=328 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cc3718108728ff20.bpf"
+          },
+          {
+            "line": 1206,
+            "text": "[136.077996 pid=3409 tid=3416] native-loader replaced prog=tail_handle_ipv original_fd=209 native_fd=348 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cfe350ba4e3e98d4.bpf"
+          },
+          {
+            "line": 1211,
+            "text": "[136.502869 pid=3409 tid=3417] native-loader replaced prog=tail_handle_sna original_fd=229 native_fd=356 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_817e636f076a8fc0.bpf"
+          },
+          {
+            "line": 1216,
+            "text": "[136.698607 pid=3409 tid=3416] native-loader replaced prog=tail_nodeport_r original_fd=209 native_fd=360 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_e7af452a2918b724.bpf"
+          },
+          {
+            "line": 1221,
+            "text": "[136.934668 pid=3409 tid=3417] native-loader replaced prog=cil_from_host original_fd=229 native_fd=363 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ed246b298644b822.bpf"
+          },
+          {
+            "line": 1226,
+            "text": "[137.172451 pid=3409 tid=3416] native-loader replaced prog=tail_no_service original_fd=209 native_fd=351 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_82b089c512a5fa61.bpf"
+          },
+          {
+            "line": 1231,
+            "text": "[137.397723 pid=3409 tid=3417] native-loader replaced prog=cil_to_netdev original_fd=229 native_fd=364 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c4e145836185e19d.bpf"
+          },
+          {
+            "line": 1236,
+            "text": "[137.611279 pid=3409 tid=3416] native-loader replaced prog=tail_ipv4_ct_in original_fd=209 native_fd=354 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_7fd713f12374d8d9.bpf"
+          },
+          {
+            "line": 1241,
+            "text": "[137.613870 pid=3409 tid=3416] native-loader replaced prog=cil_lxc_policy_ original_fd=209 native_fd=283 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 1268,
+            "text": "[148.074543 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=229 native_fd=292 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f236f6f404b54e0d.bpf"
+          },
+          {
+            "line": 1298,
+            "text": "[158.728312 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=100 native_fd=150 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_7f9e7e9fe8622139.bpf"
+          },
+          {
+            "line": 1303,
+            "text": "[158.793936 pid=3409 tid=3417] native-loader replaced prog=cil_to_host original_fd=100 native_fd=151 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_06c79d9ba5a5b09d.bpf"
+          },
+          {
+            "line": 1308,
+            "text": "[159.147979 pid=3409 tid=3417] native-loader replaced prog=cil_from_netdev original_fd=100 native_fd=154 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_2e68bec3159cd7ac.bpf"
+          },
+          {
+            "line": 1313,
+            "text": "[159.476617 pid=3409 tid=3417] native-loader replaced prog=cil_from_host original_fd=104 native_fd=59 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_0f9549163ab0b7ce.bpf"
+          },
+          {
+            "line": 1318,
+            "text": "[159.540225 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=52 native_fd=135 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_983f2abfecf89dd4.bpf"
+          },
+          {
+            "line": 1323,
+            "text": "[159.609661 pid=3409 tid=3417] native-loader replaced prog=tail_handle_sna original_fd=52 native_fd=138 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_bf9be03775eec00c.bpf"
+          },
+          {
+            "line": 1328,
+            "text": "[159.659903 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=52 native_fd=140 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_b52be8a064d21889.bpf"
+          },
+          {
+            "line": 1333,
+            "text": "[159.982823 pid=3409 tid=3417] native-loader replaced prog=cil_to_netdev original_fd=52 native_fd=141 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_57efbb1356eefc63.bpf"
+          },
+          {
+            "line": 1338,
+            "text": "[160.048005 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=52 native_fd=143 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_b35b7767bd8cf668.bpf"
+          },
+          {
+            "line": 1343,
+            "text": "[160.248632 pid=3409 tid=3417] native-loader replaced prog=tail_drop_notif original_fd=52 native_fd=142 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_4eba8859cab9421f.bpf"
+          },
+          {
+            "line": 1348,
+            "text": "[160.251098 pid=3409 tid=3417] native-loader replaced prog=cil_host_policy original_fd=52 native_fd=61 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 1375,
+            "text": "[160.828595 pid=3409 tid=3417] native-loader replaced prog=tail_handle_sna original_fd=124 native_fd=191 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_57bcd270fcf5f24d.bpf"
+          },
+          {
+            "line": 1380,
+            "text": "[161.129162 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=124 native_fd=193 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c0d084a24c254150.bpf"
+          },
+          {
+            "line": 1385,
+            "text": "[161.343615 pid=3409 tid=3417] native-loader replaced prog=tail_drop_notif original_fd=124 native_fd=190 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_f613fe2bfdfa4c90.bpf"
+          },
+          {
+            "line": 1390,
+            "text": "[161.664325 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=124 native_fd=196 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_6797693a32891294.bpf"
+          },
+          {
+            "line": 1395,
+            "text": "[161.877857 pid=3409 tid=3417] native-loader replaced prog=cil_to_host original_fd=124 native_fd=197 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_34ec5aa061b6c30d.bpf"
+          },
+          {
+            "line": 1400,
+            "text": "[162.358482 pid=3409 tid=3417] native-loader replaced prog=tail_handle_ipv original_fd=124 native_fd=200 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ab8fef8e50f42343.bpf"
+          },
+          {
+            "line": 1405,
+            "text": "[162.685737 pid=3409 tid=3417] native-loader replaced prog=tail_no_service original_fd=124 native_fd=202 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_3ebf980f41994875.bpf"
+          },
+          {
+            "line": 1410,
+            "text": "[163.013738 pid=3409 tid=3417] native-loader replaced prog=cil_from_netdev original_fd=124 native_fd=204 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_86ac96dd1a58d773.bpf"
+          },
+          {
+            "line": 1415,
+            "text": "[163.339671 pid=3409 tid=3417] native-loader replaced prog=cil_from_host original_fd=124 native_fd=206 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_4ffd064372b54cf5.bpf"
+          },
+          {
+            "line": 1420,
+            "text": "[163.342024 pid=3409 tid=3417] native-loader replaced prog=cil_host_policy original_fd=124 native_fd=145 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 1425,
+            "text": "[163.655287 pid=3409 tid=3417] native-loader replaced prog=cil_to_netdev original_fd=124 native_fd=210 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_877544a615a121c9.bpf"
+          },
+          {
+            "line": 1430,
+            "text": "[164.059502 pid=3409 tid=3417] native-loader replaced prog=tail_nodeport_n original_fd=124 native_fd=214 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_7e43aeda03869f59.bpf"
+          },
+          {
+            "line": 1457,
+            "text": "[164.397739 pid=3409 tid=3409] native-loader replaced prog=cil_to_netdev original_fd=74 native_fd=150 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_9acf6e59d65bdc8e.bpf"
+          },
+          {
+            "line": 1462,
+            "text": "[164.791070 pid=3409 tid=3409] native-loader replaced prog=tail_nodeport_n original_fd=78 native_fd=155 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_146509452c8b97aa.bpf"
+          },
+          {
+            "line": 1467,
+            "text": "[165.108854 pid=3409 tid=3409] native-loader replaced prog=cil_from_netdev original_fd=78 native_fd=157 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ddfa5822cb5b0894.bpf"
+          },
+          {
+            "line": 1472,
+            "text": "[165.433435 pid=3409 tid=3409] native-loader replaced prog=cil_from_host original_fd=78 native_fd=159 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c6c58c63a4750c04.bpf"
+          },
+          {
+            "line": 1477,
+            "text": "[165.972025 pid=3409 tid=3409] native-loader replaced prog=tail_handle_sna original_fd=78 native_fd=162 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_d5523b2efccd33b9.bpf"
+          },
+          {
+            "line": 1482,
+            "text": "[166.257295 pid=3409 tid=3409] native-loader replaced prog=tail_handle_ipv original_fd=78 native_fd=164 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_1a7cd6bec54f2bb7.bpf"
+          },
+          {
+            "line": 1487,
+            "text": "[166.259857 pid=3409 tid=4499] native-loader replaced prog=cil_host_policy original_fd=78 native_fd=87 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_cb31b0266819cba4.bpf"
+          },
+          {
+            "line": 1492,
+            "text": "[166.583201 pid=3409 tid=4499] native-loader replaced prog=tail_nodeport_n original_fd=78 native_fd=184 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_c75f24e173ae6769.bpf"
+          },
+          {
+            "line": 1497,
+            "text": "[167.047295 pid=3409 tid=4499] native-loader replaced prog=tail_handle_ipv original_fd=78 native_fd=189 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_eb1bee75e339f7a7.bpf"
+          },
+          {
+            "line": 1502,
+            "text": "[167.363793 pid=3409 tid=4499] native-loader replaced prog=tail_no_service original_fd=78 native_fd=191 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_755ddf4fb888bcbe.bpf"
+          },
+          {
+            "line": 1507,
+            "text": "[167.569763 pid=3409 tid=4499] native-loader replaced prog=tail_drop_notif original_fd=78 native_fd=190 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_8620c784b7539b96.bpf"
+          },
+          {
+            "line": 1512,
+            "text": "[167.796145 pid=3409 tid=4499] native-loader replaced prog=cil_to_host original_fd=78 native_fd=194 manifest=/opt/bpf-benchmark/native-bpf/x86_64/cilium/manifest.json source=/tmp/bpfrejit_3409_ec330bfc258a9298.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 99,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    },
+    {
+      "ended_utc": "2026-11-29T10:18:21Z",
+      "app": "tetragon/observer",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828/details/apps/tetragon__observer.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828/details/shim-logs/tetragon__observer.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 261,
+            "text": "[137.028592 pid=2028 tid=2035] native-loader replaced prog=event_exit_acct original_fd=69 native_fd=115 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6b75955a78ab318d.bpf"
+          },
+          {
+            "line": 266,
+            "text": "[137.145002 pid=2028 tid=2035] native-loader replaced prog=event_exit_disa original_fd=69 native_fd=117 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a2a48ebf741242ca.bpf"
+          },
+          {
+            "line": 409,
+            "text": "[137.364402 pid=2028 tid=2035] native-loader replaced prog=event_wake_up_n original_fd=70 native_fd=118 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ec8156f6aec384b1.bpf"
+          },
+          {
+            "line": 547,
+            "text": "[137.881864 pid=2028 tid=2034] native-loader replaced prog=event_execve original_fd=87 native_fd=135 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6311bf15209b98dd.bpf"
+          },
+          {
+            "line": 553,
+            "text": "[138.159937 pid=2028 tid=2034] native-loader replaced prog=execve_send original_fd=87 native_fd=133 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d3afbc133f2cb4f0.bpf"
+          },
+          {
+            "line": 558,
+            "text": "[138.300964 pid=2028 tid=2034] native-loader replaced prog=execve_rate original_fd=87 native_fd=140 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f18cd218a74ffc73.bpf"
+          },
+          {
+            "line": 676,
+            "text": "[138.363832 pid=2028 tid=2059] native-loader replaced prog=tg_kp_bprm_comm original_fd=55 native_fd=100 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c966bec5b4896319.bpf"
+          },
+          {
+            "line": 813,
+            "text": "[138.434722 pid=2028 tid=2042] native-loader replaced prog=execve_map_upda original_fd=65 native_fd=114 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3867b5c382f9426d.bpf"
+          },
+          {
+            "line": 1051,
+            "text": "[139.318094 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=221 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cc7098e268cd7dc6.bpf"
+          },
+          {
+            "line": 1057,
+            "text": "[139.541169 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=4 native_fd=225 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ef95987aaddd631e.bpf"
+          },
+          {
+            "line": 1063,
+            "text": "[140.547847 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=226 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0099e5651bfad7e6.bpf"
+          },
+          {
+            "line": 1069,
+            "text": "[140.785872 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=229 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_efa9c42d6154bb92.bpf"
+          },
+          {
+            "line": 1075,
+            "text": "[141.212956 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=231 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_fd3b78a1f64153de.bpf"
+          },
+          {
+            "line": 1081,
+            "text": "[141.453627 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=230 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9d32333bd077dc0f.bpf"
+          },
+          {
+            "line": 1087,
+            "text": "[142.109529 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=154 native_fd=235 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5b7ee2da0bf94482.bpf"
+          },
+          {
+            "line": 1304,
+            "text": "[142.212949 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=233 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_88a11349bb0923e6.bpf"
+          },
+          {
+            "line": 1310,
+            "text": "[142.354516 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=232 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d376d6f369d72b49.bpf"
+          },
+          {
+            "line": 1315,
+            "text": "[142.422081 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=236 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_75a71d8df3e0d191.bpf"
+          },
+          {
+            "line": 1320,
+            "text": "[142.479297 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=237 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_60be55572711bf9d.bpf"
+          },
+          {
+            "line": 1325,
+            "text": "[142.538538 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=241 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5daa7a36f227af19.bpf"
+          },
+          {
+            "line": 1331,
+            "text": "[142.720395 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=164 native_fd=243 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8084065db15b700f.bpf"
+          },
+          {
+            "line": 1336,
+            "text": "[142.899347 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=150 native_fd=245 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_58e6e80fbc2099ab.bpf"
+          },
+          {
+            "line": 1554,
+            "text": "[143.023516 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=243 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b3622ebe3a093b6e.bpf"
+          },
+          {
+            "line": 1560,
+            "text": "[143.208717 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=245 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f865de70903cac13.bpf"
+          },
+          {
+            "line": 1565,
+            "text": "[143.346255 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=244 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_609f26223f942f5c.bpf"
+          },
+          {
+            "line": 1570,
+            "text": "[143.406598 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=247 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_fc06f2283533778e.bpf"
+          },
+          {
+            "line": 1576,
+            "text": "[143.469396 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=251 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_739eea4ce34750b9.bpf"
+          },
+          {
+            "line": 1581,
+            "text": "[143.650598 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=148 native_fd=253 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_abe36ab1bee44a68.bpf"
+          },
+          {
+            "line": 1587,
+            "text": "[143.722631 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=173 native_fd=254 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8ab3e2d3246802d1.bpf"
+          },
+          {
+            "line": 2182,
+            "text": "[144.276580 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=376 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_17d297ab1632c9d3.bpf"
+          },
+          {
+            "line": 2188,
+            "text": "[144.937934 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=374 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ce8bfeb445ce03b7.bpf"
+          },
+          {
+            "line": 2194,
+            "text": "[145.624115 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=304 native_fd=379 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2ae04360314fa358.bpf"
+          },
+          {
+            "line": 2200,
+            "text": "[145.896597 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=378 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_aa04747f9e800715.bpf"
+          },
+          {
+            "line": 2205,
+            "text": "[145.998040 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=383 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cfd676095b2bbd35.bpf"
+          },
+          {
+            "line": 2211,
+            "text": "[146.278326 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=385 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9886f3124dc21b24.bpf"
+          },
+          {
+            "line": 2217,
+            "text": "[146.548476 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=307 native_fd=387 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0000c7fd87c1594f.bpf"
+          },
+          {
+            "line": 2335,
+            "text": "[146.817544 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=302 native_fd=379 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4bec36a75cac1111.bpf"
+          },
+          {
+            "line": 2341,
+            "text": "[147.473637 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=300 native_fd=382 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b676fe38dc97a86e.bpf"
+          },
+          {
+            "line": 2347,
+            "text": "[148.418507 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=302 native_fd=384 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_dc70f6cea9c76593.bpf"
+          },
+          {
+            "line": 2353,
+            "text": "[148.814464 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=302 native_fd=387 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_14af2e05db67a1d6.bpf"
+          },
+          {
+            "line": 2449,
+            "text": "[148.945453 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=391 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_85f0363dcb58994c.bpf"
+          },
+          {
+            "line": 2455,
+            "text": "[149.050205 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=393 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5f53c81cb241693e.bpf"
+          },
+          {
+            "line": 2460,
+            "text": "[149.220165 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=392 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_45fb4886381dbb1a.bpf"
+          },
+          {
+            "line": 2466,
+            "text": "[149.430941 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=397 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5b8bf5a6c86a7518.bpf"
+          },
+          {
+            "line": 2471,
+            "text": "[149.529941 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=320 native_fd=396 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0dd390600cebb37b.bpf"
+          },
+          {
+            "line": 2477,
+            "text": "[149.739502 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=402 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8857ac4b206f8047.bpf"
+          },
+          {
+            "line": 2482,
+            "text": "[149.846370 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=323 native_fd=403 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0d1ff150ea3fa5b6.bpf"
+          },
+          {
+            "line": 2588,
+            "text": "[149.994368 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=333 native_fd=401 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cc38f5031b0d8f3d.bpf"
+          },
+          {
+            "line": 2594,
+            "text": "[150.211261 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=332 native_fd=403 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b9d7c483a3a6959e.bpf"
+          },
+          {
+            "line": 2599,
+            "text": "[150.314992 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=333 native_fd=402 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8530289901e11df7.bpf"
+          },
+          {
+            "line": 2605,
+            "text": "[150.526085 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=333 native_fd=408 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cc460bc0b51e32e2.bpf"
+          },
+          {
+            "line": 2610,
+            "text": "[150.629443 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=333 native_fd=409 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_492d8567ca29d792.bpf"
+          },
+          {
+            "line": 2615,
+            "text": "[150.729475 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=333 native_fd=411 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a29aa1e9216a99f7.bpf"
+          },
+          {
+            "line": 2621,
+            "text": "[150.901324 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=332 native_fd=410 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1db03b294a6686d4.bpf"
+          },
+          {
+            "line": 3581,
+            "text": "[151.460836 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=525 native_fd=594 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_575ae3b35e427f7c.bpf"
+          },
+          {
+            "line": 3586,
+            "text": "[151.612043 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=522 native_fd=596 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4eb1f232d67aca87.bpf"
+          },
+          {
+            "line": 3592,
+            "text": "[151.859391 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=525 native_fd=598 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3d0e9fede2e6611a.bpf"
+          },
+          {
+            "line": 3597,
+            "text": "[152.014459 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=4 native_fd=600 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ce537409db0d3bbf.bpf"
+          },
+          {
+            "line": 3603,
+            "text": "[152.266337 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=525 native_fd=603 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8841538661a4d242.bpf"
+          },
+          {
+            "line": 3608,
+            "text": "[152.419944 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=522 native_fd=601 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6479481154837703.bpf"
+          },
+          {
+            "line": 3614,
+            "text": "[152.634201 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=525 native_fd=604 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_109a298df92bd8c1.bpf"
+          },
+          {
+            "line": 3732,
+            "text": "[152.953659 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=521 native_fd=595 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f115a63c45cf30ea.bpf"
+          },
+          {
+            "line": 3737,
+            "text": "[153.131883 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=521 native_fd=601 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1600673cbf620088.bpf"
+          },
+          {
+            "line": 3743,
+            "text": "[153.378056 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=521 native_fd=603 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b25be30342c72fb8.bpf"
+          },
+          {
+            "line": 3749,
+            "text": "[153.615196 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=521 native_fd=606 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1bfbba0a5778ffb5.bpf"
+          },
+          {
+            "line": 3846,
+            "text": "[153.879926 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=542 native_fd=608 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4b47b08be269bf95.bpf"
+          },
+          {
+            "line": 3851,
+            "text": "[154.035090 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=540 native_fd=612 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4528b2d1eb1ed575.bpf"
+          },
+          {
+            "line": 3857,
+            "text": "[154.292949 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=542 native_fd=615 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1d7393a15e09cf87.bpf"
+          },
+          {
+            "line": 3863,
+            "text": "[154.553490 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=540 native_fd=616 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_25e46ccca762c7dc.bpf"
+          },
+          {
+            "line": 3868,
+            "text": "[154.714265 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=540 native_fd=618 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_258e81aeaa18a7db.bpf"
+          },
+          {
+            "line": 3874,
+            "text": "[154.866913 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=542 native_fd=620 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_db68a9974e072def.bpf"
+          },
+          {
+            "line": 3879,
+            "text": "[155.031427 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=540 native_fd=619 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ee9eb79843fac055.bpf"
+          },
+          {
+            "line": 3987,
+            "text": "[155.235342 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=620 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2b1404062afc92f2.bpf"
+          },
+          {
+            "line": 3993,
+            "text": "[155.392568 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=622 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_30919ea2a8d6f012.bpf"
+          },
+          {
+            "line": 3999,
+            "text": "[155.653806 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=551 native_fd=625 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ae1f9072ff60f8f2.bpf"
+          },
+          {
+            "line": 4004,
+            "text": "[155.816984 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=626 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9a2b343fae6340d4.bpf"
+          },
+          {
+            "line": 4010,
+            "text": "[156.078109 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=628 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8841ebdfcd087b56.bpf"
+          },
+          {
+            "line": 4015,
+            "text": "[156.238142 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=627 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_001bc6535c3ba40f.bpf"
+          },
+          {
+            "line": 4021,
+            "text": "[156.462672 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=552 native_fd=630 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_eb5fb7a66dedba9c.bpf"
+          },
+          {
+            "line": 4132,
+            "text": "[156.658760 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=630 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_29bd08b97963c092.bpf"
+          },
+          {
+            "line": 4138,
+            "text": "[156.886834 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=629 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4b4f8579244318b3.bpf"
+          },
+          {
+            "line": 4143,
+            "text": "[157.264266 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=561 native_fd=634 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_18d198aa7a560cfb.bpf"
+          },
+          {
+            "line": 4148,
+            "text": "[157.724815 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=636 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8d764cca3f472ae0.bpf"
+          },
+          {
+            "line": 4153,
+            "text": "[158.277748 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=639 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4de4438b4a7315f5.bpf"
+          },
+          {
+            "line": 4158,
+            "text": "[158.600418 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=637 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1a97fdc9d6a90bce.bpf"
+          },
+          {
+            "line": 4163,
+            "text": "[159.056573 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=562 native_fd=642 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5d79dd57ed8cdeb5.bpf"
+          },
+          {
+            "line": 4274,
+            "text": "[160.011292 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=638 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6a26410aa285df62.bpf"
+          },
+          {
+            "line": 4279,
+            "text": "[160.668098 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=643 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9a50337b4107e5fb.bpf"
+          },
+          {
+            "line": 4284,
+            "text": "[161.043977 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=644 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1aebbede4d8961c0.bpf"
+          },
+          {
+            "line": 4289,
+            "text": "[161.462335 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=646 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a9b38e970fc920b5.bpf"
+          },
+          {
+            "line": 4294,
+            "text": "[162.076058 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=648 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f4707936865b588c.bpf"
+          },
+          {
+            "line": 4299,
+            "text": "[162.724344 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=647 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_481a6ba45d91e113.bpf"
+          },
+          {
+            "line": 4304,
+            "text": "[163.054898 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=572 native_fd=652 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_03e96df61d1fa67c.bpf"
+          },
+          {
+            "line": 4415,
+            "text": "[163.966399 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=648 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c72f20d708aabdfa.bpf"
+          },
+          {
+            "line": 4420,
+            "text": "[164.236893 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=652 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a7ae437aa1f0ca8f.bpf"
+          },
+          {
+            "line": 4425,
+            "text": "[164.545608 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=654 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_121762528251334a.bpf"
+          },
+          {
+            "line": 4430,
+            "text": "[164.927738 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=653 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5455def7a4f0d222.bpf"
+          },
+          {
+            "line": 4435,
+            "text": "[165.316716 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=658 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9b060b4c33f4351f.bpf"
+          },
+          {
+            "line": 4440,
+            "text": "[166.000350 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=661 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_526daa31aff09a0b.bpf"
+          },
+          {
+            "line": 4445,
+            "text": "[166.559005 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=582 native_fd=662 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_14ac2f236d2908d9.bpf"
+          },
+          {
+            "line": 4687,
+            "text": "[167.253133 pid=2028 tid=2038] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=688 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_bbadd7a2cdc7c82c.bpf"
+          },
+          {
+            "line": 4692,
+            "text": "[167.430023 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=690 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cb725d10ae733d57.bpf"
+          },
+          {
+            "line": 4697,
+            "text": "[167.609433 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=692 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_bd0a680226f653e2.bpf"
+          },
+          {
+            "line": 4702,
+            "text": "[167.848013 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=691 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d79520e1d428403e.bpf"
+          },
+          {
+            "line": 4707,
+            "text": "[168.125187 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=696 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_81814e1a0a77f12f.bpf"
+          },
+          {
+            "line": 4712,
+            "text": "[168.299080 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=695 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5fc0c0d90fd3f117.bpf"
+          },
+          {
+            "line": 4717,
+            "text": "[168.577936 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=620 native_fd=701 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2793ea148e7cdacc.bpf"
+          },
+          {
+            "line": 5546,
+            "text": "[169.270859 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=849 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f5bd8d6827b9173b.bpf"
+          },
+          {
+            "line": 5551,
+            "text": "[169.600677 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=854 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e43d9ae1506850c1.bpf"
+          },
+          {
+            "line": 5556,
+            "text": "[169.843157 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=855 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_13e655d22afb3c35.bpf"
+          },
+          {
+            "line": 5561,
+            "text": "[170.087491 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=857 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_96d844f0eb3e9a5c.bpf"
+          },
+          {
+            "line": 5566,
+            "text": "[170.319238 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=859 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_589c539a2905d171.bpf"
+          },
+          {
+            "line": 5571,
+            "text": "[170.649122 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=861 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4e89961e631314a8.bpf"
+          },
+          {
+            "line": 5576,
+            "text": "[170.888435 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=783 native_fd=860 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_18cc862480d6533f.bpf"
+          },
+          {
+            "line": 5695,
+            "text": "[171.191377 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=778 native_fd=854 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_7c101fff665daf90.bpf"
+          },
+          {
+            "line": 5700,
+            "text": "[171.504253 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=778 native_fd=858 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cba1078f718e0e67.bpf"
+          },
+          {
+            "line": 5705,
+            "text": "[171.742629 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=778 native_fd=855 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_43c9f37e7766dabb.bpf"
+          },
+          {
+            "line": 5710,
+            "text": "[172.050955 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=778 native_fd=863 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c5c140597bb153e2.bpf"
+          },
+          {
+            "line": 5804,
+            "text": "[172.315535 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=868 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_55b7e3c08644cb97.bpf"
+          },
+          {
+            "line": 5809,
+            "text": "[172.560397 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=870 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_24950592db0b4adc.bpf"
+          },
+          {
+            "line": 5814,
+            "text": "[172.889702 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=873 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_778f439713f756cd.bpf"
+          },
+          {
+            "line": 5819,
+            "text": "[173.129397 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=871 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_bb9dee2e95e15c5c.bpf"
+          },
+          {
+            "line": 5824,
+            "text": "[173.446784 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=876 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6c1b4beac4632540.bpf"
+          },
+          {
+            "line": 5829,
+            "text": "[173.690557 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=878 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_58f7fa42aa6b3a96.bpf"
+          },
+          {
+            "line": 5834,
+            "text": "[173.992452 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=800 native_fd=877 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d2949fd1ace52ec7.bpf"
+          },
+          {
+            "line": 5953,
+            "text": "[174.293670 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=795 native_fd=871 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_95fd8d22e440efe1.bpf"
+          },
+          {
+            "line": 5958,
+            "text": "[174.608920 pid=2028 tid=2042] native-loader replaced prog=generic_retkpro original_fd=795 native_fd=876 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e2c57a4cd13252e1.bpf"
+          },
+          {
+            "line": 5963,
+            "text": "[174.930972 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=795 native_fd=877 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_843aae9aeb489953.bpf"
+          },
+          {
+            "line": 5968,
+            "text": "[175.174699 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=795 native_fd=873 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8b98b0afe6b62814.bpf"
+          },
+          {
+            "line": 6062,
+            "text": "[175.451317 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=883 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_603c173d33a0cfcf.bpf"
+          },
+          {
+            "line": 6067,
+            "text": "[175.701683 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=887 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_205d349bf8d6dbe7.bpf"
+          },
+          {
+            "line": 6072,
+            "text": "[176.035688 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=890 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ce76fb9decc4a75d.bpf"
+          },
+          {
+            "line": 6077,
+            "text": "[176.269338 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=891 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a2a3af116b0e4ff4.bpf"
+          },
+          {
+            "line": 6082,
+            "text": "[176.520304 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=893 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d73e488c21396c4d.bpf"
+          },
+          {
+            "line": 6087,
+            "text": "[176.826565 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=892 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e26904d3231623b6.bpf"
+          },
+          {
+            "line": 6092,
+            "text": "[177.153440 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=817 native_fd=897 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_161f62d117fe95ad.bpf"
+          },
+          {
+            "line": 6211,
+            "text": "[177.512112 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=812 native_fd=890 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c0fb57a41756870d.bpf"
+          },
+          {
+            "line": 6216,
+            "text": "[177.831830 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=812 native_fd=893 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_867681681e2399c6.bpf"
+          },
+          {
+            "line": 6221,
+            "text": "[178.101821 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=812 native_fd=891 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e9ebe34882a3982c.bpf"
+          },
+          {
+            "line": 6226,
+            "text": "[178.347509 pid=2028 tid=2117] native-loader replaced prog=generic_retkpro original_fd=812 native_fd=889 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_19d01d23673991eb.bpf"
+          },
+          {
+            "line": 6714,
+            "text": "[178.940951 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=966 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3ea829fcaeb6ecc9.bpf"
+          },
+          {
+            "line": 6719,
+            "text": "[179.215462 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=968 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e15a97b0d819da2f.bpf"
+          },
+          {
+            "line": 6724,
+            "text": "[179.466004 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=971 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_57c159538f7eb0cc.bpf"
+          },
+          {
+            "line": 6729,
+            "text": "[179.814652 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=974 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_24306b323bef1d76.bpf"
+          },
+          {
+            "line": 6734,
+            "text": "[180.137857 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=972 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c434161bcb4cdda3.bpf"
+          },
+          {
+            "line": 6739,
+            "text": "[180.474799 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=977 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_17710204f3009c88.bpf"
+          },
+          {
+            "line": 6744,
+            "text": "[180.741657 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=898 native_fd=975 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4d7ad42bbd5f414e.bpf"
+          },
+          {
+            "line": 6965,
+            "text": "[181.057354 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=897 native_fd=970 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a22a2b03cccc3878.bpf"
+          },
+          {
+            "line": 6970,
+            "text": "[181.397292 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=897 native_fd=976 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1ce65e5ce0aa6442.bpf"
+          },
+          {
+            "line": 6975,
+            "text": "[181.733317 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=897 native_fd=979 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a508812cb5dac333.bpf"
+          },
+          {
+            "line": 6980,
+            "text": "[182.023273 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=897 native_fd=977 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_42b9a5798fb72153.bpf"
+          },
+          {
+            "line": 7074,
+            "text": "[182.330237 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1001 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_24a238c4d83c015a.bpf"
+          },
+          {
+            "line": 7079,
+            "text": "[182.686588 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1005 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d01a46dc146b1dde.bpf"
+          },
+          {
+            "line": 7084,
+            "text": "[182.959936 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1006 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_97ae8544e5cd4188.bpf"
+          },
+          {
+            "line": 7089,
+            "text": "[183.288155 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1004 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_52d0a6c28cb56cc8.bpf"
+          },
+          {
+            "line": 7094,
+            "text": "[183.632331 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1010 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4d6c36f2cc3a53a1.bpf"
+          },
+          {
+            "line": 7099,
+            "text": "[183.914997 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1011 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9440439efc519375.bpf"
+          },
+          {
+            "line": 7104,
+            "text": "[184.191651 pid=2028 tid=2059] native-loader replaced prog=generic_kprobe_ original_fd=934 native_fd=1009 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8ccf7f3660be81a1.bpf"
+          },
+          {
+            "line": 7221,
+            "text": "[184.506337 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=929 native_fd=1003 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0c933a0a8c021865.bpf"
+          },
+          {
+            "line": 7226,
+            "text": "[184.807337 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=929 native_fd=1007 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cd4c2a70e628dd10.bpf"
+          },
+          {
+            "line": 7231,
+            "text": "[185.154046 pid=2028 tid=2059] native-loader replaced prog=generic_retkpro original_fd=929 native_fd=1012 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ae8182b8ae1db2cf.bpf"
+          },
+          {
+            "line": 7236,
+            "text": "[185.493496 pid=2028 tid=2040] native-loader replaced prog=generic_retkpro original_fd=929 native_fd=1013 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_14de85c99db32381.bpf"
+          },
+          {
+            "line": 7444,
+            "text": "[185.897847 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1001 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ad23ed0d8288e909.bpf"
+          },
+          {
+            "line": 7449,
+            "text": "[186.177999 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1000 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4c6f0321d2a44d1e.bpf"
+          },
+          {
+            "line": 7454,
+            "text": "[186.465695 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=999 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_daf96655c7f2e53b.bpf"
+          },
+          {
+            "line": 7459,
+            "text": "[186.789896 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1004 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_7f2c1116bbe01dd5.bpf"
+          },
+          {
+            "line": 7464,
+            "text": "[187.053383 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1008 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_446ba26f44c0fbbd.bpf"
+          },
+          {
+            "line": 7469,
+            "text": "[187.329547 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1009 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a2a701bacda20a2e.bpf"
+          },
+          {
+            "line": 7474,
+            "text": "[187.671738 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=915 native_fd=1012 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_44006e9bf0947884.bpf"
+          },
+          {
+            "line": 7691,
+            "text": "[188.039204 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1008 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a9f7fef1d7743889.bpf"
+          },
+          {
+            "line": 7696,
+            "text": "[188.392649 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1013 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ece2203cf4910118.bpf"
+          },
+          {
+            "line": 7701,
+            "text": "[188.673962 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1012 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5cbd60b56d11d15d.bpf"
+          },
+          {
+            "line": 7706,
+            "text": "[188.948709 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1011 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_db5cd011adcd1219.bpf"
+          },
+          {
+            "line": 7711,
+            "text": "[189.228781 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1017 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b240cdac2693ca40.bpf"
+          },
+          {
+            "line": 7716,
+            "text": "[189.573882 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1020 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_59185a5db5162cc1.bpf"
+          },
+          {
+            "line": 7721,
+            "text": "[189.832093 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=925 native_fd=1022 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8004e7059cc59fd9.bpf"
+          },
+          {
+            "line": 7956,
+            "text": "[190.380711 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1030 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_aa26c5f77dbb719b.bpf"
+          },
+          {
+            "line": 7961,
+            "text": "[190.667573 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1028 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_fbefbd70a63b92c5.bpf"
+          },
+          {
+            "line": 7966,
+            "text": "[190.968549 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1033 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5fa09c371b0a093b.bpf"
+          },
+          {
+            "line": 7971,
+            "text": "[191.337410 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1037 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a64b0c7b0902f9ec.bpf"
+          },
+          {
+            "line": 7976,
+            "text": "[191.629644 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1036 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2e62fa1102b39cd7.bpf"
+          },
+          {
+            "line": 7981,
+            "text": "[191.968049 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1038 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_decdc93f1a45ae15.bpf"
+          },
+          {
+            "line": 7986,
+            "text": "[192.322370 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=962 native_fd=1042 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3cd754b673394b1f.bpf"
+          },
+          {
+            "line": 8219,
+            "text": "[193.217183 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1078 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_7f0aec3e4c188a8a.bpf"
+          },
+          {
+            "line": 8224,
+            "text": "[194.402430 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1080 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ad148f9bbc8ed8f6.bpf"
+          },
+          {
+            "line": 8229,
+            "text": "[195.234907 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1079 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8f76e7f59391fd3d.bpf"
+          },
+          {
+            "line": 8234,
+            "text": "[196.076333 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1084 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e6fdcce47df50cf8.bpf"
+          },
+          {
+            "line": 8239,
+            "text": "[196.551167 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1083 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_572a783c4143b070.bpf"
+          },
+          {
+            "line": 8244,
+            "text": "[197.181164 pid=2028 tid=2036] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1089 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0e0a8c1183f46cb7.bpf"
+          },
+          {
+            "line": 8476,
+            "text": "[198.187293 pid=2028 tid=2036] native-loader replaced prog=generic_rawtp_f original_fd=1046 native_fd=1114 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_9b45a47b19392507.bpf"
+          },
+          {
+            "line": 8481,
+            "text": "[198.807626 pid=2028 tid=2036] native-loader replaced prog=generic_rawtp_s original_fd=1046 native_fd=1102 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8296c9262be78734.bpf"
+          },
+          {
+            "line": 8486,
+            "text": "[199.449510 pid=2028 tid=2034] native-loader replaced prog=generic_rawtp_e original_fd=1046 native_fd=1117 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_950192f6ecfe19a2.bpf"
+          },
+          {
+            "line": 8491,
+            "text": "[200.775869 pid=2028 tid=2034] native-loader replaced prog=generic_rawtp_p original_fd=1046 native_fd=1120 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_798874f923b158d0.bpf"
+          },
+          {
+            "line": 8496,
+            "text": "[201.718181 pid=2028 tid=2034] native-loader replaced prog=generic_rawtp_p original_fd=1046 native_fd=1119 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0e74a1b447300538.bpf"
+          },
+          {
+            "line": 8501,
+            "text": "[202.430966 pid=2028 tid=2034] native-loader replaced prog=generic_rawtp_a original_fd=1046 native_fd=1125 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a87a286fdcbc0ba1.bpf"
+          },
+          {
+            "line": 8506,
+            "text": "[203.030771 pid=2028 tid=2034] native-loader replaced prog=generic_rawtp_o original_fd=1046 native_fd=1122 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ab6392fccb7e70a2.bpf"
+          },
+          {
+            "line": 8742,
+            "text": "[203.751141 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1150 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_dc3b511bdc044836.bpf"
+          },
+          {
+            "line": 8747,
+            "text": "[204.154658 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1156 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e0fab32e5a84d71c.bpf"
+          },
+          {
+            "line": 8752,
+            "text": "[204.623314 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1155 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_bf521567bc174f0c.bpf"
+          },
+          {
+            "line": 8757,
+            "text": "[205.113816 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1161 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3b5f65af1bee16be.bpf"
+          },
+          {
+            "line": 8762,
+            "text": "[205.564656 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1145 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2ea178c8928b3d92.bpf"
+          },
+          {
+            "line": 8767,
+            "text": "[206.029212 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1164 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_bb57e8642b1a61b0.bpf"
+          },
+          {
+            "line": 8772,
+            "text": "[206.493795 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1086 native_fd=1163 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_93cdcb15c5b4628e.bpf"
+          },
+          {
+            "line": 9009,
+            "text": "[207.225032 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1155 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_67f8210584528a11.bpf"
+          },
+          {
+            "line": 9014,
+            "text": "[207.673614 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1156 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d0fa6a376709da92.bpf"
+          },
+          {
+            "line": 9019,
+            "text": "[208.111019 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1157 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4d0596462d90e24f.bpf"
+          },
+          {
+            "line": 9024,
+            "text": "[208.588021 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1160 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5e4e787ebc8205e0.bpf"
+          },
+          {
+            "line": 9029,
+            "text": "[209.087190 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1165 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4724dfd7a77724d6.bpf"
+          },
+          {
+            "line": 9034,
+            "text": "[209.557170 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1166 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8fbd53af98a14846.bpf"
+          },
+          {
+            "line": 9039,
+            "text": "[209.964449 pid=2028 tid=2042] native-loader replaced prog=generic_kprobe_ original_fd=1078 native_fd=1168 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_26c3bca07d68631e.bpf"
+          },
+          {
+            "line": 9274,
+            "text": "[211.588532 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1174 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_921568cdf6b6a768.bpf"
+          },
+          {
+            "line": 9279,
+            "text": "[213.105347 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1176 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_980989bae3e1e641.bpf"
+          },
+          {
+            "line": 9284,
+            "text": "[214.564318 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1177 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_23bbb80be0f2e8c3.bpf"
+          },
+          {
+            "line": 9289,
+            "text": "[215.713897 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1182 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ab673fcc8851c51d.bpf"
+          },
+          {
+            "line": 9294,
+            "text": "[217.169324 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1183 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a5c1599cd738000a.bpf"
+          },
+          {
+            "line": 9299,
+            "text": "[218.440049 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1186 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b4bd7b1102c48ea4.bpf"
+          },
+          {
+            "line": 9304,
+            "text": "[219.741375 pid=2028 tid=2036] native-loader replaced prog=generic_kprobe_ original_fd=1108 native_fd=1189 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_93ff579ff242c7e5.bpf"
+          },
+          {
+            "line": 10033,
+            "text": "[221.576750 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1351 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_fb432b899af6a6c4.bpf"
+          },
+          {
+            "line": 10038,
+            "text": "[223.270228 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1334 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d2380958bcd3c478.bpf"
+          },
+          {
+            "line": 10043,
+            "text": "[224.739742 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1353 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_6791d8c57bd4d3ee.bpf"
+          },
+          {
+            "line": 10048,
+            "text": "[226.435822 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1335 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_aa877257a0cbe8fa.bpf"
+          },
+          {
+            "line": 10053,
+            "text": "[228.100517 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1336 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_fa1287c97aff79f2.bpf"
+          },
+          {
+            "line": 10058,
+            "text": "[229.599134 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1357 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f8838372ed4c5604.bpf"
+          },
+          {
+            "line": 10063,
+            "text": "[230.936296 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1282 native_fd=1362 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_7b67f31cee4b3916.bpf"
+          },
+          {
+            "line": 10180,
+            "text": "[232.655097 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1276 native_fd=1350 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_59b498d86c906bb0.bpf"
+          },
+          {
+            "line": 10185,
+            "text": "[234.098029 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1276 native_fd=1356 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b289ab71705d97a7.bpf"
+          },
+          {
+            "line": 10190,
+            "text": "[235.417079 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1276 native_fd=1359 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2682faacc2aed51a.bpf"
+          },
+          {
+            "line": 10195,
+            "text": "[237.021588 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1276 native_fd=1358 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0d5ede10629b88d6.bpf"
+          },
+          {
+            "line": 10291,
+            "text": "[238.693528 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1346 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_7ad237b9e9eb3cd6.bpf"
+          },
+          {
+            "line": 10296,
+            "text": "[240.118466 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1367 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_acbfc075eba8803b.bpf"
+          },
+          {
+            "line": 10301,
+            "text": "[241.783767 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1350 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_02cb27953d2d2d5b.bpf"
+          },
+          {
+            "line": 10306,
+            "text": "[243.093638 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1372 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e02a655a65e2ea38.bpf"
+          },
+          {
+            "line": 10311,
+            "text": "[244.510263 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1375 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0f68d9646aaa6007.bpf"
+          },
+          {
+            "line": 10316,
+            "text": "[246.201443 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1356 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cb0a47643a0643df.bpf"
+          },
+          {
+            "line": 10321,
+            "text": "[247.715283 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1298 native_fd=1374 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_effa95bd51958384.bpf"
+          },
+          {
+            "line": 10428,
+            "text": "[249.462520 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1359 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0de2b867533d1269.bpf"
+          },
+          {
+            "line": 10433,
+            "text": "[250.900990 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1377 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e57b12d7e506cb73.bpf"
+          },
+          {
+            "line": 10438,
+            "text": "[252.350563 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1381 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d91848842a21435d.bpf"
+          },
+          {
+            "line": 10443,
+            "text": "[254.009708 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1361 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_68201675125812b0.bpf"
+          },
+          {
+            "line": 10448,
+            "text": "[255.521854 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1380 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1d3235b704af34ff.bpf"
+          },
+          {
+            "line": 10453,
+            "text": "[256.852970 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1386 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1fbf45e623c00a1b.bpf"
+          },
+          {
+            "line": 10458,
+            "text": "[258.502574 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1308 native_fd=1364 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_139a03bb41d6f506.bpf"
+          },
+          {
+            "line": 10565,
+            "text": "[260.209256 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1369 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e11aff2188207988.bpf"
+          },
+          {
+            "line": 10570,
+            "text": "[261.652188 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1387 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_41aed50c37f071aa.bpf"
+          },
+          {
+            "line": 10575,
+            "text": "[262.974788 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1390 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_cefb361740cce099.bpf"
+          },
+          {
+            "line": 10580,
+            "text": "[264.605503 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1370 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_96466450404f40ae.bpf"
+          },
+          {
+            "line": 10585,
+            "text": "[266.123587 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1391 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e4c1443e44ac9653.bpf"
+          },
+          {
+            "line": 10590,
+            "text": "[267.603104 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1396 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3d8c9aca7ba8acad.bpf"
+          },
+          {
+            "line": 10595,
+            "text": "[269.289541 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1318 native_fd=1375 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4a901952f0262938.bpf"
+          },
+          {
+            "line": 10812,
+            "text": "[270.648855 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1379 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3a602643200eb45d.bpf"
+          },
+          {
+            "line": 10817,
+            "text": "[272.094547 pid=2028 tid=2035] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1382 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_948a0b14629dff78.bpf"
+          },
+          {
+            "line": 10822,
+            "text": "[273.759280 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1362 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_0168eab9026c34ae.bpf"
+          },
+          {
+            "line": 10827,
+            "text": "[275.458701 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1366 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_c8b65b5245b81a72.bpf"
+          },
+          {
+            "line": 10832,
+            "text": "[276.974261 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1384 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f481a5dc5badf438.bpf"
+          },
+          {
+            "line": 10837,
+            "text": "[278.428951 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1388 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_82e7c75211be5751.bpf"
+          },
+          {
+            "line": 10842,
+            "text": "[280.068051 pid=2028 tid=2034] native-loader replaced prog=generic_kprobe_ original_fd=1264 native_fd=1367 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_d98ed99dbb5255d1.bpf"
+          },
+          {
+            "line": 11063,
+            "text": "[281.597331 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1262 native_fd=1385 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ec368e48c0f71fdb.bpf"
+          },
+          {
+            "line": 11068,
+            "text": "[282.917495 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1262 native_fd=1388 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_71cfe36e4888534d.bpf"
+          },
+          {
+            "line": 11073,
+            "text": "[284.527886 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1262 native_fd=1387 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4bda2d47ac49c4a1.bpf"
+          },
+          {
+            "line": 11078,
+            "text": "[286.207559 pid=2028 tid=2034] native-loader replaced prog=generic_retkpro original_fd=1262 native_fd=1384 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_faa349cc3f2cf708.bpf"
+          },
+          {
+            "line": 11544,
+            "text": "[288.098113 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1473 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_45a2a589f1f942a6.bpf"
+          },
+          {
+            "line": 11549,
+            "text": "[289.529580 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1490 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_84b5a60630b23ea4.bpf"
+          },
+          {
+            "line": 11554,
+            "text": "[291.066688 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1474 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_66bcc1584ffae60c.bpf"
+          },
+          {
+            "line": 11559,
+            "text": "[292.899799 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1472 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4095c3d1dca15185.bpf"
+          },
+          {
+            "line": 11564,
+            "text": "[294.479480 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1482 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b47096b5905018c4.bpf"
+          },
+          {
+            "line": 11569,
+            "text": "[296.313270 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1477 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_69f178953d722190.bpf"
+          },
+          {
+            "line": 11574,
+            "text": "[298.114042 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1425 native_fd=1478 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_42d175125a6d28e9.bpf"
+          },
+          {
+            "line": 11681,
+            "text": "[299.582626 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1498 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_2beeb82156cbe231.bpf"
+          },
+          {
+            "line": 11686,
+            "text": "[301.460390 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1480 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_603d38d195b60efe.bpf"
+          },
+          {
+            "line": 11691,
+            "text": "[303.111658 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1485 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_4467e63cf7deaa78.bpf"
+          },
+          {
+            "line": 11696,
+            "text": "[304.941348 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1483 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_223726220880e9a2.bpf"
+          },
+          {
+            "line": 11701,
+            "text": "[306.545116 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1487 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_dcb2c9083ade3467.bpf"
+          },
+          {
+            "line": 11706,
+            "text": "[308.360775 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1486 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_1808851d2842d3f4.bpf"
+          },
+          {
+            "line": 11711,
+            "text": "[309.956689 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1435 native_fd=1496 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5552660bd184c58e.bpf"
+          },
+          {
+            "line": 11818,
+            "text": "[311.427078 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1508 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_f31e87e46ccec81e.bpf"
+          },
+          {
+            "line": 11823,
+            "text": "[313.289412 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1490 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_056a96d4a1107ad6.bpf"
+          },
+          {
+            "line": 11828,
+            "text": "[315.155168 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1492 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_5a200ec560bf875a.bpf"
+          },
+          {
+            "line": 11833,
+            "text": "[316.967035 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1493 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_67dc9e31d0188aa2.bpf"
+          },
+          {
+            "line": 11838,
+            "text": "[318.676545 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1499 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_a7ec80669c3189bf.bpf"
+          },
+          {
+            "line": 11843,
+            "text": "[320.342619 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1498 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3784020f42616b41.bpf"
+          },
+          {
+            "line": 11848,
+            "text": "[322.015339 pid=2028 tid=2117] native-loader replaced prog=generic_kprobe_ original_fd=1445 native_fd=1506 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_93cb3e210bd77b15.bpf"
+          },
+          {
+            "line": 12085,
+            "text": "[324.462515 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1417 native_fd=1491 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_65a188e65c753e3f.bpf"
+          },
+          {
+            "line": 12091,
+            "text": "[336.053747 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=1416 native_fd=1497 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_3516b860fc661ada.bpf"
+          },
+          {
+            "line": 12096,
+            "text": "[337.722767 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=4 native_fd=1499 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b2c9ddf11cdbf768.bpf"
+          },
+          {
+            "line": 12101,
+            "text": "[339.602539 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=25 native_fd=1493 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_ba43cc2d9be28de5.bpf"
+          },
+          {
+            "line": 12106,
+            "text": "[341.089872 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=25 native_fd=1516 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_b35fa0361ae9a86f.bpf"
+          },
+          {
+            "line": 12111,
+            "text": "[343.956956 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=25 native_fd=1495 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_8f538d2dea751ace.bpf"
+          },
+          {
+            "line": 12116,
+            "text": "[346.584924 pid=2028 tid=2040] native-loader replaced prog=generic_kprobe_ original_fd=25 native_fd=1502 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_2028_e283b5eacab5af56.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 288,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    },
+    {
+      "ended_utc": "2026-11-29T10:23:36Z",
+      "app": "tracee/monitor",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353/details/apps/tracee__monitor.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353/details/shim-logs/tracee__monitor.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 31,
+            "text": "[135.116814 pid=4106 tid=4118] native-loader replaced prog=security_bpf_kp original_fd=116 native_fd=120 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_452262bde7432058.bpf"
+          },
+          {
+            "line": 62,
+            "text": "[135.371321 pid=4106 tid=4118] native-loader replaced prog=lsm_bpf_check original_fd=116 native_fd=122 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_452262bde7432058.bpf"
+          },
+          {
+            "line": 531,
+            "text": "[136.384702 pid=4106 tid=4118] native-loader replaced prog=tracepoint__raw original_fd=24 native_fd=223 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_db023415dd9df842.bpf"
+          },
+          {
+            "line": 537,
+            "text": "[136.700585 pid=4106 tid=4118] native-loader replaced prog=sys_enter_init original_fd=24 native_fd=226 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9d5d09a1333130bb.bpf"
+          },
+          {
+            "line": 543,
+            "text": "[137.493765 pid=4106 tid=4118] native-loader replaced prog=sys_enter_submi original_fd=24 native_fd=230 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_cb4c81a0ccefaa51.bpf"
+          },
+          {
+            "line": 549,
+            "text": "[137.749280 pid=4106 tid=4118] native-loader replaced prog=tracepoint__raw original_fd=24 native_fd=228 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f71823bf60f6c9a1.bpf"
+          },
+          {
+            "line": 555,
+            "text": "[138.052940 pid=4106 tid=4118] native-loader replaced prog=sys_exit_init original_fd=24 native_fd=232 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9c4dcbd37563f2ed.bpf"
+          },
+          {
+            "line": 561,
+            "text": "[138.674822 pid=4106 tid=4118] native-loader replaced prog=sys_exit_submit original_fd=24 native_fd=235 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_fb4d89953d9856d4.bpf"
+          },
+          {
+            "line": 567,
+            "text": "[139.143693 pid=4106 tid=4118] native-loader replaced prog=trace_sys_enter original_fd=24 native_fd=237 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_96bfbe660fc19c9c.bpf"
+          },
+          {
+            "line": 573,
+            "text": "[139.617790 pid=4106 tid=4118] native-loader replaced prog=trace_sys_exit original_fd=24 native_fd=239 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_898c5cde82d184d5.bpf"
+          },
+          {
+            "line": 579,
+            "text": "[139.931950 pid=4106 tid=4118] native-loader replaced prog=trace_ptrace original_fd=24 native_fd=240 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f362535c774ef50e.bpf"
+          },
+          {
+            "line": 585,
+            "text": "[140.549832 pid=4106 tid=4118] native-loader replaced prog=trace_ret_ptrac original_fd=24 native_fd=243 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8f85c5cc1d0d7126.bpf"
+          },
+          {
+            "line": 591,
+            "text": "[140.870558 pid=4106 tid=4118] native-loader replaced prog=trace_process_v original_fd=24 native_fd=244 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_20fdafc2afd47df2.bpf"
+          },
+          {
+            "line": 597,
+            "text": "[141.493536 pid=4106 tid=4118] native-loader replaced prog=trace_ret_proce original_fd=24 native_fd=247 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_692a313d3d50006b.bpf"
+          },
+          {
+            "line": 603,
+            "text": "[141.815699 pid=4106 tid=4118] native-loader replaced prog=trace_arch_prct original_fd=24 native_fd=248 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_609dd7b39d11e2ca.bpf"
+          },
+          {
+            "line": 609,
+            "text": "[142.440100 pid=4106 tid=4118] native-loader replaced prog=trace_ret_arch_ original_fd=24 native_fd=251 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_ae65dc215440b225.bpf"
+          },
+          {
+            "line": 615,
+            "text": "[142.764065 pid=4106 tid=4118] native-loader replaced prog=trace_dup original_fd=24 native_fd=252 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_083153d9a73b5172.bpf"
+          },
+          {
+            "line": 621,
+            "text": "[143.392535 pid=4106 tid=4118] native-loader replaced prog=trace_ret_dup original_fd=24 native_fd=255 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a547f52d82c860ff.bpf"
+          },
+          {
+            "line": 627,
+            "text": "[143.751107 pid=4106 tid=4118] native-loader replaced prog=trace_dup2 original_fd=24 native_fd=256 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_c3569066e9043856.bpf"
+          },
+          {
+            "line": 633,
+            "text": "[144.383030 pid=4106 tid=4118] native-loader replaced prog=trace_ret_dup2 original_fd=24 native_fd=259 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f357d1a5485a6dda.bpf"
+          },
+          {
+            "line": 639,
+            "text": "[144.708393 pid=4106 tid=4118] native-loader replaced prog=trace_dup3 original_fd=4 native_fd=260 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_467d2fa574b6d96e.bpf"
+          },
+          {
+            "line": 645,
+            "text": "[145.345575 pid=4106 tid=4118] native-loader replaced prog=trace_ret_dup3 original_fd=24 native_fd=263 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b826303977c72ad0.bpf"
+          },
+          {
+            "line": 651,
+            "text": "[146.438541 pid=4106 tid=4118] native-loader replaced prog=syscall__execve original_fd=24 native_fd=265 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_5e8748f07bac42a7.bpf"
+          },
+          {
+            "line": 657,
+            "text": "[147.577581 pid=4106 tid=4118] native-loader replaced prog=syscall__execve original_fd=24 native_fd=267 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_596e0e241e3aa624.bpf"
+          },
+          {
+            "line": 663,
+            "text": "[148.667541 pid=4106 tid=4118] native-loader replaced prog=syscall__execve original_fd=24 native_fd=269 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_cabe61c50fc8df25.bpf"
+          },
+          {
+            "line": 669,
+            "text": "[149.772566 pid=4106 tid=4118] native-loader replaced prog=syscall__execve original_fd=24 native_fd=271 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_e61e7a8c98e29ac4.bpf"
+          },
+          {
+            "line": 675,
+            "text": "[150.386654 pid=4106 tid=4118] native-loader replaced prog=sys_dup_exit_ta original_fd=24 native_fd=273 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d69719e0dd83d11c.bpf"
+          },
+          {
+            "line": 681,
+            "text": "[151.146412 pid=4106 tid=4118] native-loader replaced prog=tracepoint__sch original_fd=24 native_fd=275 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_eeb67a3456fc77d9.bpf"
+          },
+          {
+            "line": 687,
+            "text": "[151.518584 pid=4106 tid=4118] native-loader replaced prog=sched_process_f original_fd=24 native_fd=272 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_054005f78a7796d9.bpf"
+          },
+          {
+            "line": 693,
+            "text": "[153.774096 pid=4106 tid=4118] native-loader replaced prog=lkm_seeker_modt original_fd=24 native_fd=278 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_84ec429b8479b764.bpf"
+          },
+          {
+            "line": 699,
+            "text": "[154.047965 pid=4106 tid=4118] native-loader replaced prog=heartbeat_captu original_fd=24 native_fd=277 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_635207d5ee063dfb.bpf"
+          },
+          {
+            "line": 705,
+            "text": "[154.500754 pid=4106 tid=4118] native-loader replaced prog=uprobe_lkm_seek original_fd=24 native_fd=279 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b47b900c385841bb.bpf"
+          },
+          {
+            "line": 711,
+            "text": "[154.869623 pid=4106 tid=4118] native-loader replaced prog=uprobe_lkm_seek original_fd=24 native_fd=284 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b158005ea5edd796.bpf"
+          },
+          {
+            "line": 717,
+            "text": "[157.166417 pid=4106 tid=4118] native-loader replaced prog=lkm_seeker_kset original_fd=24 native_fd=286 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_ad32ae9a9e3e8816.bpf"
+          },
+          {
+            "line": 723,
+            "text": "[157.446365 pid=4106 tid=4118] native-loader replaced prog=lkm_seeker_mod_ original_fd=24 native_fd=283 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_67b607667099f988.bpf"
+          },
+          {
+            "line": 729,
+            "text": "[159.435195 pid=4106 tid=4118] native-loader replaced prog=lkm_seeker_proc original_fd=24 native_fd=290 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_345448ec9e7348c5.bpf"
+          },
+          {
+            "line": 735,
+            "text": "[159.827330 pid=4106 tid=4118] native-loader replaced prog=lkm_seeker_new_ original_fd=24 native_fd=291 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_524c497fbcacd536.bpf"
+          },
+          {
+            "line": 741,
+            "text": "[160.747904 pid=4106 tid=4118] native-loader replaced prog=tracepoint__sch original_fd=24 native_fd=296 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d3a0b9ac722a465d.bpf"
+          },
+          {
+            "line": 747,
+            "text": "[161.806622 pid=4106 tid=4118] native-loader replaced prog=sched_process_e original_fd=24 native_fd=293 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_80bb03cfb1bd8624.bpf"
+          },
+          {
+            "line": 753,
+            "text": "[162.830855 pid=4106 tid=4118] native-loader replaced prog=sched_process_e original_fd=24 native_fd=297 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f982950d151e3e84.bpf"
+          },
+          {
+            "line": 759,
+            "text": "[163.336668 pid=4106 tid=4118] native-loader replaced prog=tracepoint__sch original_fd=24 native_fd=301 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9f8e76150d1a96e2.bpf"
+          },
+          {
+            "line": 765,
+            "text": "[163.645305 pid=4106 tid=4118] native-loader replaced prog=sched_process_e original_fd=24 native_fd=299 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1cab05e181ec6d16.bpf"
+          },
+          {
+            "line": 771,
+            "text": "[163.928226 pid=4106 tid=4118] native-loader replaced prog=tracepoint__sch original_fd=24 native_fd=304 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_3535ce4b4e5109f1.bpf"
+          },
+          {
+            "line": 777,
+            "text": "[164.463070 pid=4106 tid=4118] native-loader replaced prog=syscall__accept original_fd=24 native_fd=307 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_29b54d54574cc121.bpf"
+          },
+          {
+            "line": 783,
+            "text": "[165.000211 pid=4106 tid=4118] native-loader replaced prog=tracepoint__sch original_fd=24 native_fd=309 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f6b72109af723e94.bpf"
+          },
+          {
+            "line": 789,
+            "text": "[165.517679 pid=4106 tid=4118] native-loader replaced prog=trace_filldir64 original_fd=24 native_fd=311 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2223539a721f6a76.bpf"
+          },
+          {
+            "line": 795,
+            "text": "[166.782332 pid=4106 tid=4118] native-loader replaced prog=trace_call_user original_fd=24 native_fd=313 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b633b2de7d12c9dc.bpf"
+          },
+          {
+            "line": 801,
+            "text": "[167.271699 pid=4106 tid=4118] native-loader replaced prog=trace_do_exit original_fd=24 native_fd=315 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0c10d0086086ae56.bpf"
+          },
+          {
+            "line": 807,
+            "text": "[169.125959 pid=4106 tid=4118] native-loader replaced prog=uprobe_syscall_ original_fd=24 native_fd=314 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_abfa9180ea269e5d.bpf"
+          },
+          {
+            "line": 813,
+            "text": "[169.595162 pid=4106 tid=4118] native-loader replaced prog=uprobe_seq_ops_ original_fd=24 native_fd=317 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_6eb8ac970dc1d2ee.bpf"
+          },
+          {
+            "line": 819,
+            "text": "[170.053707 pid=4106 tid=4118] native-loader replaced prog=uprobe_mem_dump original_fd=24 native_fd=319 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_10d3f550bf33aa0a.bpf"
+          },
+          {
+            "line": 825,
+            "text": "[170.676963 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=323 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_e6e45ed8363542d6.bpf"
+          },
+          {
+            "line": 831,
+            "text": "[171.235112 pid=4106 tid=4118] native-loader replaced prog=trace_tracepoin original_fd=24 native_fd=325 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_3392095ced209285.bpf"
+          },
+          {
+            "line": 837,
+            "text": "[171.752021 pid=4106 tid=4118] native-loader replaced prog=tracepoint__cgr original_fd=24 native_fd=327 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0bc3aadd33bc4692.bpf"
+          },
+          {
+            "line": 843,
+            "text": "[172.270680 pid=4106 tid=4118] native-loader replaced prog=tracepoint__cgr original_fd=24 native_fd=329 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_453bf2253bfe1ad9.bpf"
+          },
+          {
+            "line": 849,
+            "text": "[172.791241 pid=4106 tid=4118] native-loader replaced prog=tracepoint__cgr original_fd=24 native_fd=331 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_908d03e9c7a185ed.bpf"
+          },
+          {
+            "line": 855,
+            "text": "[174.423683 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=333 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_69358d191e05d613.bpf"
+          },
+          {
+            "line": 861,
+            "text": "[175.356540 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=338 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_88cc939eb2524fd5.bpf"
+          },
+          {
+            "line": 867,
+            "text": "[176.189308 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=336 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_36640408a88df69b.bpf"
+          },
+          {
+            "line": 873,
+            "text": "[176.770887 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=339 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2dbc77681910627f.bpf"
+          },
+          {
+            "line": 879,
+            "text": "[177.323709 pid=4106 tid=4118] native-loader replaced prog=trace_commit_cr original_fd=24 native_fd=341 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_09e43ffac533fa5f.bpf"
+          },
+          {
+            "line": 885,
+            "text": "[177.884874 pid=4106 tid=4118] native-loader replaced prog=trace_switch_ta original_fd=24 native_fd=343 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0d7fda16b0eac9bd.bpf"
+          },
+          {
+            "line": 891,
+            "text": "[178.383838 pid=4106 tid=4118] native-loader replaced prog=trace_cap_capab original_fd=24 native_fd=345 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d951e87eecf0e6c6.bpf"
+          },
+          {
+            "line": 897,
+            "text": "[178.902613 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=347 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a52439c31706a812.bpf"
+          },
+          {
+            "line": 903,
+            "text": "[179.456423 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=349 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_5163a3829a60609d.bpf"
+          },
+          {
+            "line": 909,
+            "text": "[179.971055 pid=4106 tid=4118] native-loader replaced prog=trace_proc_crea original_fd=24 native_fd=351 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_5e37cb038cf458f3.bpf"
+          },
+          {
+            "line": 915,
+            "text": "[180.539795 pid=4106 tid=4118] native-loader replaced prog=trace___debugfs original_fd=24 native_fd=353 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_7aacf6a5d295c998.bpf"
+          },
+          {
+            "line": 921,
+            "text": "[181.093080 pid=4106 tid=4118] native-loader replaced prog=trace_debugfs_c original_fd=24 native_fd=355 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8df3b3bd6593501a.bpf"
+          },
+          {
+            "line": 927,
+            "text": "[181.674644 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=357 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1d7a78b4dc7f0c86.bpf"
+          },
+          {
+            "line": 933,
+            "text": "[182.234870 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=359 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a5767191e2b87b31.bpf"
+          },
+          {
+            "line": 939,
+            "text": "[182.834199 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=361 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b73b67eb69f178c1.bpf"
+          },
+          {
+            "line": 945,
+            "text": "[183.409536 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=363 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d7fead4ef921d10c.bpf"
+          },
+          {
+            "line": 951,
+            "text": "[184.011333 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=365 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0e421d7aaf7bb6d2.bpf"
+          },
+          {
+            "line": 957,
+            "text": "[184.338303 pid=4106 tid=4118] native-loader replaced prog=send_bin original_fd=24 native_fd=364 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0783b68488132018.bpf"
+          },
+          {
+            "line": 963,
+            "text": "[184.664790 pid=4106 tid=4118] native-loader replaced prog=send_bin_tp original_fd=24 native_fd=367 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_bdf5fac4c1646f93.bpf"
+          },
+          {
+            "line": 969,
+            "text": "[184.977708 pid=4106 tid=4118] native-loader replaced prog=trace_vfs_write original_fd=24 native_fd=368 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_adb96f8d9f17c448.bpf"
+          },
+          {
+            "line": 975,
+            "text": "[185.287762 pid=4106 tid=4118] native-loader replaced prog=vfs_write_magic original_fd=4 native_fd=370 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2ea97dc964a67edd.bpf"
+          },
+          {
+            "line": 981,
+            "text": "[186.205895 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_w original_fd=24 native_fd=376 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a282455681b68b7b.bpf"
+          },
+          {
+            "line": 987,
+            "text": "[187.179271 pid=4106 tid=4118] native-loader replaced prog=vfs_write_magic original_fd=24 native_fd=380 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0ade263d9039da63.bpf"
+          },
+          {
+            "line": 993,
+            "text": "[188.517416 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_w original_fd=24 native_fd=379 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_73ff69b596bf6d71.bpf"
+          },
+          {
+            "line": 999,
+            "text": "[188.824558 pid=4106 tid=4118] native-loader replaced prog=trace_vfs_write original_fd=24 native_fd=375 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f311c20886fd67c5.bpf"
+          },
+          {
+            "line": 1005,
+            "text": "[189.135714 pid=4106 tid=4118] native-loader replaced prog=vfs_writev_magi original_fd=24 native_fd=378 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2ea97dc964a67edd.bpf"
+          },
+          {
+            "line": 1011,
+            "text": "[190.037740 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_w original_fd=24 native_fd=386 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_71873be9621b3c0d.bpf"
+          },
+          {
+            "line": 1017,
+            "text": "[191.031611 pid=4106 tid=4118] native-loader replaced prog=vfs_writev_magi original_fd=24 native_fd=390 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_6c9f73c513cf5a5b.bpf"
+          },
+          {
+            "line": 1023,
+            "text": "[192.409732 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_w original_fd=24 native_fd=389 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_5886a0e815fdbf44.bpf"
+          },
+          {
+            "line": 1029,
+            "text": "[192.718440 pid=4106 tid=4118] native-loader replaced prog=trace_kernel_wr original_fd=24 native_fd=385 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d5dd6fbc11cdbe13.bpf"
+          },
+          {
+            "line": 1035,
+            "text": "[193.027034 pid=4106 tid=4118] native-loader replaced prog=kernel_write_ma original_fd=24 native_fd=388 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2ea97dc964a67edd.bpf"
+          },
+          {
+            "line": 1041,
+            "text": "[193.944682 pid=4106 tid=4118] native-loader replaced prog=trace_ret_kerne original_fd=24 native_fd=396 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2c4dff86e7058db7.bpf"
+          },
+          {
+            "line": 1047,
+            "text": "[194.920192 pid=4106 tid=4118] native-loader replaced prog=kernel_write_ma original_fd=24 native_fd=400 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0ade263d9039da63.bpf"
+          },
+          {
+            "line": 1053,
+            "text": "[196.296434 pid=4106 tid=4118] native-loader replaced prog=trace_ret_kerne original_fd=24 native_fd=399 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d0e4a830769acae6.bpf"
+          },
+          {
+            "line": 1059,
+            "text": "[196.610179 pid=4106 tid=4118] native-loader replaced prog=trace_vfs_read original_fd=24 native_fd=395 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_3bbdba30b197371a.bpf"
+          },
+          {
+            "line": 1065,
+            "text": "[197.528566 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_r original_fd=24 native_fd=404 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_ff2fcab0aedec2f9.bpf"
+          },
+          {
+            "line": 1071,
+            "text": "[198.441175 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_r original_fd=24 native_fd=403 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_749c073c78fa8b16.bpf"
+          },
+          {
+            "line": 1077,
+            "text": "[198.754472 pid=4106 tid=4118] native-loader replaced prog=trace_vfs_readv original_fd=24 native_fd=402 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8f943ce76e16a06f.bpf"
+          },
+          {
+            "line": 1083,
+            "text": "[199.660593 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_r original_fd=24 native_fd=410 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_6f36d55723ab9207.bpf"
+          },
+          {
+            "line": 1089,
+            "text": "[200.566358 pid=4106 tid=4118] native-loader replaced prog=trace_ret_vfs_r original_fd=24 native_fd=409 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d385b838753e1d3c.bpf"
+          },
+          {
+            "line": 1095,
+            "text": "[201.484975 pid=4106 tid=4118] native-loader replaced prog=trace_mmap_aler original_fd=24 native_fd=413 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9e62effaee98384e.bpf"
+          },
+          {
+            "line": 1101,
+            "text": "[201.795333 pid=4106 tid=4118] native-loader replaced prog=trace_do_mmap original_fd=24 native_fd=411 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_52836ec79d06d763.bpf"
+          },
+          {
+            "line": 1107,
+            "text": "[202.706240 pid=4106 tid=4118] native-loader replaced prog=trace_ret_do_mm original_fd=24 native_fd=417 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0b4f8ce528fc8d27.bpf"
+          },
+          {
+            "line": 1113,
+            "text": "[204.189679 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=422 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_bd6ed5affc5987e8.bpf"
+          },
+          {
+            "line": 1119,
+            "text": "[205.739785 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=421 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a71421d3e11cb2fe.bpf"
+          },
+          {
+            "line": 1125,
+            "text": "[206.069191 pid=4106 tid=4118] native-loader replaced prog=syscall__init_m original_fd=24 native_fd=420 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8aa29c3aff398ae9.bpf"
+          },
+          {
+            "line": 1131,
+            "text": "[206.933025 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=426 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_c088260d6fd9fe01.bpf"
+          },
+          {
+            "line": 1137,
+            "text": "[207.249775 pid=4106 tid=4118] native-loader replaced prog=trace_register_ original_fd=24 native_fd=423 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a7c7b58fc2949a25.bpf"
+          },
+          {
+            "line": 1143,
+            "text": "[207.814202 pid=4106 tid=4118] native-loader replaced prog=trace_ret_regis original_fd=24 native_fd=429 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8c4a8b800200ace5.bpf"
+          },
+          {
+            "line": 1149,
+            "text": "[208.360761 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=431 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2c882cd38632fe86.bpf"
+          },
+          {
+            "line": 1155,
+            "text": "[208.943078 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=433 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9ffbe1c88ab819f7.bpf"
+          },
+          {
+            "line": 1161,
+            "text": "[209.401458 pid=4106 tid=4118] native-loader replaced prog=trace_bpf_check original_fd=24 native_fd=435 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_00743a12081e9c19.bpf"
+          },
+          {
+            "line": 1167,
+            "text": "[209.863577 pid=4106 tid=4118] native-loader replaced prog=trace_check_map original_fd=24 native_fd=437 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_070db80ecb930ae8.bpf"
+          },
+          {
+            "line": 1173,
+            "text": "[210.330317 pid=4106 tid=4118] native-loader replaced prog=trace_check_hel original_fd=24 native_fd=439 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_c2303effcfe23ab9.bpf"
+          },
+          {
+            "line": 1179,
+            "text": "[211.197214 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=441 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a29e5d6ff62b5337.bpf"
+          },
+          {
+            "line": 1185,
+            "text": "[212.068235 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=444 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_e68ad331d32698ed.bpf"
+          },
+          {
+            "line": 1191,
+            "text": "[212.642844 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=445 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_0a25292a542ecedc.bpf"
+          },
+          {
+            "line": 1197,
+            "text": "[213.191408 pid=4106 tid=4118] native-loader replaced prog=trace_device_ad original_fd=24 native_fd=447 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_88e66103b9d390e6.bpf"
+          },
+          {
+            "line": 1203,
+            "text": "[213.525822 pid=4106 tid=4118] native-loader replaced prog=trace___registe original_fd=4 native_fd=443 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b6907c4e39f91090.bpf"
+          },
+          {
+            "line": 1209,
+            "text": "[214.088477 pid=4106 tid=4118] native-loader replaced prog=trace_ret__regi original_fd=24 native_fd=451 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_84c56e1149032f01.bpf"
+          },
+          {
+            "line": 1215,
+            "text": "[214.418090 pid=4106 tid=4118] native-loader replaced prog=trace_do_splice original_fd=4 native_fd=449 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d648e863b4040dcf.bpf"
+          },
+          {
+            "line": 1221,
+            "text": "[215.357413 pid=4106 tid=4118] native-loader replaced prog=trace_ret_do_sp original_fd=24 native_fd=455 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d7d5b96681aeab49.bpf"
+          },
+          {
+            "line": 1227,
+            "text": "[216.331780 pid=4106 tid=4118] native-loader replaced prog=tracepoint__mod original_fd=24 native_fd=457 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_ff4aa80749895958.bpf"
+          },
+          {
+            "line": 1233,
+            "text": "[216.884955 pid=4106 tid=4118] native-loader replaced prog=tracepoint__mod original_fd=24 native_fd=459 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_96e815c659a5754d.bpf"
+          },
+          {
+            "line": 1239,
+            "text": "[217.215896 pid=4106 tid=4118] native-loader replaced prog=trace_do_init_m original_fd=4 native_fd=456 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_332c1353ebb373a2.bpf"
+          },
+          {
+            "line": 1245,
+            "text": "[217.988773 pid=4106 tid=4118] native-loader replaced prog=trace_ret_do_in original_fd=24 native_fd=463 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d28b245d2e8eb045.bpf"
+          },
+          {
+            "line": 1251,
+            "text": "[218.876792 pid=4106 tid=4118] native-loader replaced prog=trace_load_elf_ original_fd=24 native_fd=465 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1a7ca0962816d583.bpf"
+          },
+          {
+            "line": 1257,
+            "text": "[219.439666 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=467 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9d61a1374aadd814.bpf"
+          },
+          {
+            "line": 1263,
+            "text": "[220.016953 pid=4106 tid=4118] native-loader replaced prog=tracepoint__tas original_fd=24 native_fd=469 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_886bf7a9e00638b7.bpf"
+          },
+          {
+            "line": 1269,
+            "text": "[220.626656 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=471 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_7fdb065ea817a6dd.bpf"
+          },
+          {
+            "line": 1275,
+            "text": "[220.971214 pid=4106 tid=4118] native-loader replaced prog=trace_kallsyms_ original_fd=24 native_fd=468 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_898e5afff8a413c0.bpf"
+          },
+          {
+            "line": 1281,
+            "text": "[221.523402 pid=4106 tid=4118] native-loader replaced prog=trace_ret_kalls original_fd=24 native_fd=475 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8744e487a6091842.bpf"
+          },
+          {
+            "line": 1287,
+            "text": "[222.111519 pid=4106 tid=4118] native-loader replaced prog=trace_do_sigact original_fd=24 native_fd=477 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1d7324f737aeb73e.bpf"
+          },
+          {
+            "line": 1293,
+            "text": "[223.003808 pid=4106 tid=4118] native-loader replaced prog=trace_vfs_utime original_fd=24 native_fd=479 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_c27d8f7c6da1f160.bpf"
+          },
+          {
+            "line": 1299,
+            "text": "[223.915636 pid=4106 tid=4118] native-loader replaced prog=trace_utimes_co original_fd=24 native_fd=481 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_c27d8f7c6da1f160.bpf"
+          },
+          {
+            "line": 1305,
+            "text": "[224.518429 pid=4106 tid=4118] native-loader replaced prog=trace_do_trunca original_fd=24 native_fd=483 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_3c69f3821452c5ca.bpf"
+          },
+          {
+            "line": 1311,
+            "text": "[225.314151 pid=4106 tid=4118] native-loader replaced prog=trace_fd_instal original_fd=24 native_fd=485 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_327e670e3a62d989.bpf"
+          },
+          {
+            "line": 1317,
+            "text": "[226.115900 pid=4106 tid=4118] native-loader replaced prog=trace_filp_clos original_fd=24 native_fd=487 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9a766cf802ad7bcd.bpf"
+          },
+          {
+            "line": 1323,
+            "text": "[226.463177 pid=4106 tid=4118] native-loader replaced prog=trace_file_upda original_fd=24 native_fd=484 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1948127382832293.bpf"
+          },
+          {
+            "line": 1329,
+            "text": "[227.368841 pid=4106 tid=4118] native-loader replaced prog=trace_ret_file_ original_fd=24 native_fd=491 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_afd532890e598882.bpf"
+          },
+          {
+            "line": 1335,
+            "text": "[227.715855 pid=4106 tid=4118] native-loader replaced prog=trace_file_modi original_fd=24 native_fd=489 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_8a227caa3820532d.bpf"
+          },
+          {
+            "line": 1341,
+            "text": "[228.616795 pid=4106 tid=4118] native-loader replaced prog=trace_ret_file_ original_fd=24 native_fd=495 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_777619ec0b88b6b7.bpf"
+          },
+          {
+            "line": 1347,
+            "text": "[228.959202 pid=4106 tid=4118] native-loader replaced prog=trace_inotify_f original_fd=24 native_fd=493 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_7108405d5be62a26.bpf"
+          },
+          {
+            "line": 1353,
+            "text": "[229.821800 pid=4106 tid=4118] native-loader replaced prog=trace_ret_inoti original_fd=24 native_fd=499 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_07a222bd015bae80.bpf"
+          },
+          {
+            "line": 1359,
+            "text": "[230.525970 pid=4106 tid=4118] native-loader replaced prog=process_execute original_fd=24 native_fd=498 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d5d56856db84111d.bpf"
+          },
+          {
+            "line": 1365,
+            "text": "[231.383732 pid=4106 tid=4118] native-loader replaced prog=trace_exec_binp original_fd=24 native_fd=504 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_94dff62003dfc877.bpf"
+          },
+          {
+            "line": 1371,
+            "text": "[232.233842 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=506 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_db0bf1b80a7271a5.bpf"
+          },
+          {
+            "line": 1377,
+            "text": "[233.560416 pid=4106 tid=4118] native-loader replaced prog=trace_execute_f original_fd=24 native_fd=507 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f59d05326e34d18e.bpf"
+          },
+          {
+            "line": 1383,
+            "text": "[234.451157 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=509 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_f9f4f71024a1a026.bpf"
+          },
+          {
+            "line": 1389,
+            "text": "[235.340681 pid=4106 tid=4118] native-loader replaced prog=trace_set_fs_pw original_fd=24 native_fd=511 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_efb0c5ca5b8d50cb.bpf"
+          },
+          {
+            "line": 1395,
+            "text": "[235.941914 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=513 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b96ce248d19d2e88.bpf"
+          },
+          {
+            "line": 1401,
+            "text": "[236.519760 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=515 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_800c5798a1434765.bpf"
+          },
+          {
+            "line": 1407,
+            "text": "[237.382359 pid=4106 tid=4118] native-loader replaced prog=trace_chmod_com original_fd=24 native_fd=517 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_4ad69037b661859e.bpf"
+          },
+          {
+            "line": 1413,
+            "text": "[239.327319 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=519 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d5c0b3428b92bd01.bpf"
+          },
+          {
+            "line": 1419,
+            "text": "[239.985174 pid=4106 tid=4118] native-loader replaced prog=syscall_checker original_fd=24 native_fd=516 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1a46d8050407e7ab.bpf"
+          },
+          {
+            "line": 1425,
+            "text": "[240.587917 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=523 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_65ae88f0e4ef8bb3.bpf"
+          },
+          {
+            "line": 1431,
+            "text": "[240.947374 pid=4106 tid=4118] native-loader replaced prog=trace_sock_allo original_fd=24 native_fd=521 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_7a626465770e2e41.bpf"
+          },
+          {
+            "line": 1437,
+            "text": "[241.480584 pid=4106 tid=4118] native-loader replaced prog=trace_ret_sock_ original_fd=24 native_fd=527 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_d3b6c154373027e2.bpf"
+          },
+          {
+            "line": 1443,
+            "text": "[241.833601 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=525 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_9eb89d4dcf659f21.bpf"
+          },
+          {
+            "line": 1449,
+            "text": "[242.383469 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=531 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_691782b70cae77ad.bpf"
+          },
+          {
+            "line": 1455,
+            "text": "[242.943361 pid=4106 tid=4118] native-loader replaced prog=trace_security_ original_fd=24 native_fd=533 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_691782b70cae77ad.bpf"
+          },
+          {
+            "line": 1461,
+            "text": "[243.418462 pid=4106 tid=4118] native-loader replaced prog=cgroup_bpf_run_ original_fd=24 native_fd=532 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_72d9703cdec45120.bpf"
+          },
+          {
+            "line": 1470,
+            "text": "[243.937198 pid=4106 tid=4118] native-loader replaced prog=cgroup_skb_ingr original_fd=24 native_fd=534 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_a26e52ffac0698e3.bpf"
+          },
+          {
+            "line": 1476,
+            "text": "[244.454392 pid=4106 tid=4118] native-loader replaced prog=cgroup_skb_egre original_fd=24 native_fd=536 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_1e178e34d4c8e313.bpf"
+          },
+          {
+            "line": 1482,
+            "text": "[244.833368 pid=4106 tid=4118] native-loader replaced prog=cgroup_mkdir_si original_fd=24 native_fd=539 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_44c9791f8f5d8832.bpf"
+          },
+          {
+            "line": 1488,
+            "text": "[245.212687 pid=4106 tid=4118] native-loader replaced prog=cgroup_rmdir_si original_fd=24 native_fd=541 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_6c372d5d08077965.bpf"
+          },
+          {
+            "line": 1494,
+            "text": "[245.564856 pid=4106 tid=4118] native-loader replaced prog=empty_kprobe original_fd=4 native_fd=391 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_58255400910d7827.bpf"
+          },
+          {
+            "line": 1500,
+            "text": "[247.822774 pid=4106 tid=4118] native-loader replaced prog=tracepoint__exe original_fd=24 native_fd=547 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_01654e89a6d084a3.bpf"
+          },
+          {
+            "line": 1506,
+            "text": "[248.373504 pid=4106 tid=4118] native-loader replaced prog=lsm_file_open_t original_fd=24 native_fd=550 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_cace5d238d94466f.bpf"
+          },
+          {
+            "line": 1512,
+            "text": "[248.802021 pid=4106 tid=4118] native-loader replaced prog=uprobe__feature original_fd=24 native_fd=549 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_2942c6e643ab5ac4.bpf"
+          },
+          {
+            "line": 1518,
+            "text": "[249.213034 pid=4106 tid=4118] native-loader replaced prog=uprobe__feature original_fd=24 native_fd=551 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_41625c2a0f03bcbc.bpf"
+          },
+          {
+            "line": 1524,
+            "text": "[249.633572 pid=4106 tid=4118] native-loader replaced prog=uprobe__feature original_fd=24 native_fd=553 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_7db101bc456a53eb.bpf"
+          },
+          {
+            "line": 1530,
+            "text": "[250.050128 pid=4106 tid=4118] native-loader replaced prog=uprobe__feature original_fd=24 native_fd=555 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json source=/tmp/bpfrejit_4106_b0cad387ce5c7ade.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 169,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    },
+    {
+      "ended_utc": "2026-11-29T10:25:56Z",
+      "app": "katran",
+      "returncode": 0,
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571",
+      "app_json": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571/details/apps/katran.json",
+      "app_status": "ok",
+      "native_events": {
+        "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571/details/shim-logs/katran.post_rejit.log",
+        "installed_events": [
+          {
+            "line": 60,
+            "text": "[108.415086 pid=2793 tid=2793] native-loader replaced prog=balancer_ingres original_fd=19 native_fd=50 manifest=/opt/bpf-benchmark/native-bpf/x86_64/katran/manifest.json source=/tmp/bpfrejit_2793_0325eddd38cf33c9.bpf"
+          }
+        ],
+        "failed_events": [],
+        "installed_count": 1,
+        "failed_count": 0,
+        "poison_failure_count": 0,
+        "scope": "Terminal native load events, not distinct program names; each failed load already has an original kernel program fd. Marker failure is never accepted as native execution."
+      }
+    }
+  ],
+  "observers": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353",
+      "pid": 2161958,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py otelcol-ebpf-profiler/profiling /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353",
+      "started_utc": "2026-11-29T10:05:29.458962+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004292+00:00"
+    },
+    {
+      "app": "bcc/set",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932",
+      "pid": 2162515,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py bcc/set /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932",
+      "started_utc": "2026-11-29T10:07:57.379527+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004316+00:00"
+    },
+    {
+      "app": "cilium/agent",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482",
+      "pid": 2163376,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py cilium/agent /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101051_553482 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101051_553482",
+      "started_utc": "2026-11-29T10:10:53.791348+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004320+00:00"
+    },
+    {
+      "app": "tetragon/observer",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828",
+      "pid": 2163757,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py tetragon/observer /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101345_024828 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101345_024828"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101345_024828",
+      "started_utc": "2026-11-29T10:13:46.549309+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004324+00:00"
+    },
+    {
+      "app": "tracee/monitor",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353",
+      "pid": 2166293,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py tracee/monitor /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101938_399353 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101938_399353"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101938_399353",
+      "started_utc": "2026-11-29T10:19:38.750604+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004327+00:00"
+    },
+    {
+      "app": "katran",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571",
+      "pid": 2173595,
+      "command": [
+        "vng",
+        "--console-client",
+        "65061",
+        "--remote-cmd",
+        "python3 /workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py katran /workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_102451_699571 /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_102451_699571"
+      ],
+      "output": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_102451_699571",
+      "started_utc": "2026-11-29T10:24:53.395302+00:00",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T10:25:57.004330+00:00"
+    }
+  ],
+  "parent_address_space_limit": [
+    -1,
+    -1
+  ],
+  "scope": "15:52Z item3 frozen make check/default six apps/1x10s/stats on/8vCPU/64G. Host placement16-19 follows the functional-test CPU allocation; existing VNG diagnostic console retained. No workload/sample/pass/app/guest-command changes. No full timing or same-work acceptance from exit status alone.",
+  "diagnostic_verbose": true,
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "apps": [
+    "otelcol-ebpf-profiler/profiling",
+    "bcc/set",
+    "cilium/agent",
+    "tetragon/observer",
+    "tracee/monitor",
+    "katran"
+  ],
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "CPUS=16-19",
+    "LOGS=/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/logs",
+    "VNG_FLAGS=--console 65061 --verbose"
+  ],
+  "source_revision": "76e969d417d54013bc6f52441bb50e44acf0b09b",
+  "heartbeat_utc": "2026-11-29T10:25:42.065052+00:00",
+  "make_returncode": 0,
+  "functional_pass": true,
+  "image_unchanged": true,
+  "ended_utc": "2026-11-29T10:25:57.004349+00:00"
+}
