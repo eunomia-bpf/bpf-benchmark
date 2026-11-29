@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-29T21:40:42.014424+00:00",
+  "fix": "0b73fa47f now packaged in both canonical runtimes",
+  "phases": {
+    "components": {
+      "controller": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-components/controller.json",
+      "source_revision": "08eead3f2c7126efaa8679fcf0955a7c27926231",
+      "ended_utc": "2026-11-29T21:36:50.492368+00:00",
+      "commands": 4,
+      "all_commands_passed": true
+    },
+    "image": {
+      "controller": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-image/controller.json",
+      "source_revision": "08eead3f2c7126efaa8679fcf0955a7c27926231",
+      "ended_utc": "2026-11-29T21:37:07.800879+00:00",
+      "commands": 3,
+      "all_commands_passed": true,
+      "old_image": "sha256:b70e74ac8b35ef02b49dffa05fc27b94b61fcc116a6d381a469c31d867caac76",
+      "new_image": "sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190",
+      "payload_entries": 121,
+      "payload_bytes": 240490821,
+      "all_payload_bytes_equal": true,
+      "x86_image_before": "sha256:6e60b13603fdd7c0e53576c24b480e795a4262a06c7fa9fea46c6e9eb93844fa",
+      "x86_image_after": "sha256:6e60b13603fdd7c0e53576c24b480e795a4262a06c7fa9fea46c6e9eb93844fa",
+      "old_image_retirement": "already absent"
+    },
+    "root": {
+      "controller": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-root/controller.json",
+      "source_revision": "08eead3f2c7126efaa8679fcf0955a7c27926231",
+      "ended_utc": "2026-11-29T21:37:13.462524+00:00",
+      "commands": 1,
+      "all_commands_passed": true,
+      "old_root_retired_utc": "2026-11-29T21:37:08.392888+00:00",
+      "preservation_revision": "7a2bbe2e17e3752b258fe84b89788582691dfe2c",
+      "preserved_members_rechecked": 39,
+      "host_matching_files_rechecked": 153,
+      "payload": [
+        {
+          "path": "/artifacts/user/native-bpf/arm64/kprog-perf-context-lto",
+          "bytes": 994880,
+          "all_bytes_equal": true
+        },
+        {
+          "path": "/usr/local/bin/native-link",
+          "bytes": 2761312,
+          "all_bytes_equal": true
+        },
+        {
+          "path": "/usr/local/lib/bpfrejit/libnative_loader.so",
+          "bytes": 1057384,
+          "all_bytes_equal": true
+        },
+        {
+          "path": "/qemu-init",
+          "bytes": 1205,
+          "all_bytes_equal": true
+        }
+      ],
+      "x86_image_before": "sha256:6e60b13603fdd7c0e53576c24b480e795a4262a06c7fa9fea46c6e9eb93844fa",
+      "x86_image_after": "sha256:6e60b13603fdd7c0e53576c24b480e795a4262a06c7fa9fea46c6e9eb93844fa"
+    }
+  },
+  "scope": "Closed ARM component/image/root phases of SAME queued job; old-root raw preservation was published and rechecked before retirement. Frozen default ARM TCG check continues separately, so runtime acceptance remains pending."
+}
