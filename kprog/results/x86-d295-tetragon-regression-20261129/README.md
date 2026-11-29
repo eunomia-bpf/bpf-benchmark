@@ -89,3 +89,18 @@ Source inspection: both architecture `bpf_native_jit` functions already call the
 What remains open: installed loop offsets/branches and data references, per-CPU/map virtual and physical placement, and the cost of the executed paths. Retained JIT-info logs do not include per-CPU/map addresses or loop counts. The existing image/code captures and binding plans must be checked for those facts before attributing the run variation to a common-path defect. No speculative alignment padding, flags or runtime tuning is introduced.
 
 The queued x86 refresh finished17:22:36Z with sole image`b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2`. All six build/dry-run/cleanup commands returned0; all119P entries plus linker, shared loader, kernel and module matched canonical bytes. `x86-image-collection.json` retains the totals; closed build/controller/payload logs are preserved. Old d295 was already absent after the existing recipe, and inspection container81a9d4055475 was removed. The same parent2726828 started frozen x86 check2735563 at17:22:36Z (8vCPU/64G/1x10s/stats-on/host16–19 plus existing read-only phase observers). No app outcome or full pass is claimed at this image collection.
+
+`layout.py` (published7052ecd8f before execution, Make0) audits captured d295 native root708 and its original JIT707, plus every retained target in both maps named`tp_calls`. The actual root code has **zero static CFG cycles on both sides** (native13643B/JIT14942B). Thus these captured root bodies have no local loop entry to align; calls into kernel routines and indirect tail destinations remain outside that local CFG. This is functional-capture code, not the installed bytes from the three timed cases.
+
+| Captured program ID | Native bytes | Static CFG cycles | Cycles reachable from entry | Snapshot dispatch calls |
+|---|---:|---:|---:|---:|
+| 708 root | 13643 | 0 | 0 | 13928757 |
+| 704 tail target | 20130 | 21 | 21 | 0 |
+| 706 tail target | 9623 | 11 | 11 | 0 |
+| 710 tail target | 4182 | 2 | 0 | 0 |
+| 712 tail target | 1229 | 0 | 0 | 0 |
+| 714 tail target | 10538 | 11 | 1 | 0 |
+
+The second same-named array and all its targets716–726 remain explicit in`layout.json`; name alone does not establish which array binds the root. Every listed target has zero snapshot dispatch counters. Those zeros prove neither execution nor non-execution through tail jumps. Kernel`__bpf_prog_run` charges elapsed time around dispatch; emitted tail calls jump directly to the destination without separately calling that accounting wrapper. Therefore the earlier arithmetic invocation-mix split does **not** exclude variation in tail-reached work charged to the root. Static cycle counts, reachable cold paths and snapshot counts do not identify the executed loop or its iteration count.
+
+The installed518/d295 root map-object operands all have64B offset0. For`process_call_heap`,4KiB offset changed1024->512;`config_map` stayed2048;`tp_calls` changed1024->1536. Full addresses, every operand site, per-function entry addresses and CFG branch sites are retained. A map-object address is not the per-CPU element pointer loaded from it, so these observations do not establish per-CPU data alignment or physical placement. Both captures are functional runs separate from the timed cases. No source cause, alignment padding, flags or loader/linker repair is claimed from this evidence.
