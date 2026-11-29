@@ -1,0 +1,24 @@
+otelcol-ebpf-profiler__profiling {"baseline": [293.01707232941936, 292.29088530106117], "post_rejit": [277.93556794439843, 290.4845969257707]}
+{"key": [7, "native_tracer_e", "97fe0ea589356d49", 6000], "contribution_change_ns": 12.548556244811891, "before_ns": 277.9336999705578, "after_ns": 290.4822362231507, "before_bytes": [2968], "after_bytes": [2968]}
+{"key": [5, "tracepoint__sch", "451fa1e5c20b1ceb", 1320], "contribution_change_ns": 0.0004727365603883838, "before_ns": 4606.808510638298, "after_ns": 7152.0, "before_bytes": [1176], "after_bytes": [1176]}
+{"key": [2, "custom__generic", "2b78366e9a566a5a", 5848], "contribution_change_ns": 0.0, "before_ns": null, "after_ns": null, "before_bytes": [2592], "after_bytes": [2592]}
+{"key": [7, "perf_go_labels", "b7ef8d34620680ba", 2504], "contribution_change_ns": 0.0, "before_ns": null, "after_ns": null, "before_bytes": [1200], "after_bytes": [1200]}
+{"key": [7, "perf_unwind_hot", "f6c362ea303ecc52", 24472], "contribution_change_ns": 0.0, "before_ns": null, "after_ns": null, "before_bytes": [11896], "after_bytes": [11896]}
+bcc__set {"baseline": [95.38488688311035, 94.54697522210972], "post_rejit": [99.42241987759148, 103.10068236437029]}
+{"key": [5, "sys_exit", "0704c0b615b10245", 656], "contribution_change_ns": 3.5470196855342024, "before_ns": 84.88912739921118, "after_ns": 93.46258353754992, "before_bytes": [504], "after_bytes": [504]}
+{"key": [5, "sys_enter", "b384d88950b7bbb9", 168], "contribution_change_ns": -0.5663824318660318, "before_ns": 104.06110785654262, "after_ns": 103.33909564319578, "before_bytes": [224], "after_bytes": [224]}
+{"key": [5, "tracepoint__sys", "ae739a47b4daed15", 792], "contribution_change_ns": 0.305516349754023, "before_ns": 269.8420954551203, "after_ns": 275.26722268366956, "before_bytes": [488], "after_bytes": [488]}
+{"key": [5, "tracepoint__sys", "faeb442ee60dc635", 240], "contribution_change_ns": 0.17953313539316373, "before_ns": 92.3330343607774, "after_ns": 98.5479329222004, "before_bytes": [216], "after_bytes": [216]}
+{"key": [26, "sched_wakeup", "ee6ac51a86a93ae8", 184], "contribution_change_ns": 0.10449880257181365, "before_ns": 120.39567997773155, "after_ns": 120.79789654241512, "before_bytes": [216], "after_bytes": [216]}
+tracee__monitor {"baseline": [421.67938918044496, 410.18533435257996], "post_rejit": [266.5506518251227, 296.272610408241]}
+{"key": [17, "tracepoint__raw", "63696dbb67b3069f", 304], "contribution_change_ns": 51.44492781546775, "before_ns": 316.5788182743052, "after_ns": 562.352787057733, "before_bytes": [368], "after_bytes": [368]}
+{"key": [17, "trace_sys_exit", "69b76d052177f5ff", 13744], "contribution_change_ns": -21.75521009017941, "before_ns": 364.9489903974262, "after_ns": 263.25873149492264, "before_bytes": [7424], "after_bytes": [7424]}
+{"key": [17, "trace_sys_enter", "05d409944483a869", 13688], "contribution_change_ns": -1.9611165093304734, "before_ns": 294.1196313522806, "after_ns": 286.12529580835667, "before_bytes": [7392], "after_bytes": [7392]}
+{"key": [2, "trace_ret_vfs_w", "cac0074d4b63feae", 31440], "contribution_change_ns": 0.960988524966996, "before_ns": 346.3985971717919, "after_ns": 571.2260164823729, "before_bytes": [15560], "after_bytes": [15560]}
+{"key": [17, "tracepoint__raw", "0de68a30ef7f7a4c", 248], "contribution_change_ns": 0.4982624652064054, "before_ns": 139.88871879393892, "after_ns": 142.87912259342428, "before_bytes": [336], "after_bytes": [336]}
+cilium__agent {"baseline": [1044.037803515621, 1036.7936580520407], "post_rejit": [1076.2038019649835, 1082.055705968189]}
+{"key": [3, "cil_from_contai", "5aab4cb104333426", 1720], "contribution_change_ns": 5.851928298902067, "before_ns": 1076.2037726351382, "after_ns": 1082.0556954134404, "before_bytes": [952], "after_bytes": [952]}
+{"key": [3, "cil_from_host", "9b28ec2d81652ae1", 7040], "contribution_change_ns": -1.255279153710016e-05, "before_ns": 5120.0, "after_ns": null, "before_bytes": [2992], "after_bytes": [2992]}
+{"key": [3, "cil_to_host", "71e82f0009f3a76b", 1512], "contribution_change_ns": -7.026772767660755e-06, "before_ns": 2960.0, "after_ns": 3168.0, "before_bytes": [536], "after_bytes": [536]}
+{"key": [6, "cil_xdp_entry", "b40241fdea6aac68", 880], "contribution_change_ns": -4.716132383187854e-06, "before_ns": 3152.0, "after_ns": 2272.0, "before_bytes": [1240], "after_bytes": [1248]}
+{"key": [3, "cil_from_netdev", "f963956d70bc23c4", 5936], "contribution_change_ns": 0.0, "before_ns": null, "after_ns": null, "before_bytes": [2896], "after_bytes": [2896]}
