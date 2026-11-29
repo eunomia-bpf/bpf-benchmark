@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.read_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.read_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.pointer
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.pointer
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.writer_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.writer_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource.execute

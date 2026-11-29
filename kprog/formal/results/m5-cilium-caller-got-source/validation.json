@@ -1,0 +1,156 @@
+{
+  "scope": "original GOT pointer-reader call and actual same-pointer tag6 writer entry",
+  "parent_commit": "96dc212da451fdafb23a820f31cea80613382c70",
+  "sources": {
+    "Arm64CiliumCallerGOTSource": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTSource.lean",
+      "sha256": "769fed62aff61eca0da66c2970eebcc917311179eb78736394fbdf08e4ea00f5"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-source/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-got-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 165.9436957836151,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerGOTSource"
+      ],
+      "exit": 0,
+      "seconds": 173.41818857192993,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.9326024055480957,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-source/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-got-source/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5323030948638916,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1828,
+  "root_queries": {
+    "Arm64CiliumCallerGOTSource": [
+      "source",
+      "read_ready",
+      "pointer",
+      "writer_ready",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "78a0b9dcee32558bf09812df7d882c8f8349f90e371888d9abd934ecdd568b87",
+      "failure": "Actualwriter_readyapplyInternalRun.step trivial elaboratesInternalState beforetargetstateunification; ONLYapplyconstructorfirst then trivial sidegoal. Actualreadready/pointer28/writerfnargschecked; fullsource/log/terminal raw+repo/defaultlimits/statementsunchanged."
+    }
+  ],
+  "observations": "ActualoriginalGOTlabel10/s588 sourceParts/current3unitcallee lookups/actualFunctionEntry unshadowed/headerbinding derivepointerreaderentry. ActualPending.source8+currentValueRep derivesgenericoriginalpointer28returnonSAMEheap; realreturnupdates_t604 andwriterargumentsX8/SAMEsymbolpointer/tag6 arederived. Original4+28+2+1=35steps toactualwriterentry, no suppliedhelperreturn/Run/finalRep/purity/nativeagreement/page=pointeroracle. Actualwordrewrite/tag6Store/helperreturn/nativeGOTread/fullendpoint/currentFFIheap/wholeP remain.",
+  "axiom_scope": "5 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
