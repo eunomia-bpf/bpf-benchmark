@@ -1,0 +1,159 @@
+{
+  "scope": "current original final SP guard and memory writer loop exits",
+  "parent_commit": "0f7b321beae233c74c22e7de13a2cdc9b76b3427",
+  "sources": {
+    "Arm64CiliumCallerMOVMemoryWriterTail": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "sha256": "947729655cd4cb1c19774d4ebd32e1bef403f3ae8aa6e2378d057aaa7fbd07f2"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-tail/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-tail/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 31.647809743881226,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTail"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTail"
+      ],
+      "exit": 0,
+      "seconds": 32.24056601524353,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4004249572753906,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-memory-writer-tail/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-memory-writer-tail/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.237781524658203,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1759,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemoryWriterTail": [
+      "sp_read",
+      "loss_offset",
+      "address_offset",
+      "execute",
+      "advance"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "1d933df4962148672720e0f1b456f0855ebc75a716819a10a503b05b13d97f4e",
+      "failure": "missing direct current MemoryWriterPrefix import makes continuation/rest identifiers unknown",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Re-prove current-ge actual final SP read/loss_off=SP guard and three writer-loop exits12 steps, preserving complete original cold alternative/current Address and Prefix continuations/rest. Actual supplied SP observation framed through same current cache/word/payload/tag stores; loss_off derived from actual current Address result plus mask/unmaterialization/tag-loop temp frames, no old incomingEnv. Compose SAME actual payload/tag Store witnesses and complete tag-loop with final12steps using only selected write rights and actual reached reads; no callback purity/whole initialaccess.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actual firstSTR completion and native firstSTR pairing/STP/code-aware MOV_l_c. Actual kind3 origin binding and guest memory mapping/permissions must reconcile source with native, arbitrary materialized base retained. ActualFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
