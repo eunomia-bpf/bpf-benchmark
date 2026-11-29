@@ -1,0 +1,151 @@
+{
+  "scope": "actual current original STP first-store offset input prefix",
+  "parent_commit": "df6bd54865d98d3e4490b7eeedd5c7c932c1e5a0",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPMemOffset": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean",
+      "sha256": "8876acc43ede7da4d1c14a5db0423607c73eee88dba555a1df361baac8554e0d"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-mem-offset/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-mem-offset/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.548351526260376,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPMemOffset"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPMemOffset"
+      ],
+      "exit": 0,
+      "seconds": 3.0017311573028564,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6104633808135986,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-mem-offset/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-mem-offset/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4317524433135986,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1772,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPMemOffset": [
+      "source",
+      "execute",
+      "temp_frame",
+      "values",
+      "ready",
+      "from_alignment"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original storechoice actualpm_load0 selects originalfirststore s469/470 in4steps, retaining complete loadbranch/secondslot/postindex. Fresh originalsource proof executes25inputprefix steps on SAMEheap: distinct __8temps derive noindex255/isrc1/immediate16/index0, preserve indexedcoldbranch. Actualcurrentge4+25=29 reaches originalnumericbody; frame preserves caller/dispatch inputs. No oldworldexecution/callback/purity/sourceRunoracle; earlierfirstSTRoffset0 proof is not transported.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original __8numericbody: encodedprepostfalse/noindex derives effectiveoffset16, then actualgpr20/read-tag/materialize/store/secondgpr19slot24/nativeSTP/fullregisters/Region. Actualselectedrights/realFFI/native-sourceheaplink/ADRP_GOTlabel8/MOVlabelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
