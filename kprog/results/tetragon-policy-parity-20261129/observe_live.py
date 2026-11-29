@@ -13,12 +13,12 @@ import traceback
 OUT = Path(sys.argv[1])
 OUT.mkdir(exist_ok=False)
 lib = C.CDLL('libbpf.so.1', use_errno=True)
-lib.bpf_num_possible_cpus.restype = C.c_int
+lib.libbpf_num_possible_cpus.restype = C.c_int
 lib.bpf_map_get_fd_by_id.argtypes = [C.c_uint]
 lib.bpf_map_get_fd_by_id.restype = C.c_int
 lib.bpf_map_lookup_elem.argtypes = [C.c_int, C.c_void_p, C.c_void_p]
 lib.bpf_map_lookup_elem.restype = C.c_int
-cpus = lib.bpf_num_possible_cpus()
+cpus = lib.libbpf_num_possible_cpus()
 if cpus < 1:
     raise RuntimeError(('Cannot read possible CPU count', cpus))
 state = dict(pid=os.getpid(), started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
