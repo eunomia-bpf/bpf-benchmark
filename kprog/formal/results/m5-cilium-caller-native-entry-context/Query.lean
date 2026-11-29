@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.steps
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.steps
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.context
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.context
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.memory
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeEntryContext.memory
