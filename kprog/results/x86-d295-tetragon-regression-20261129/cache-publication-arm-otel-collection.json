@@ -1,0 +1,3001 @@
+{
+  "image": "sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190",
+  "original_case_log": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-check/logs/check.log",
+  "record": {
+    "ended_utc": "2026-11-29T21:43:08Z",
+    "app": "otelcol-ebpf-profiler/profiling",
+    "returncode": 0,
+    "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023",
+    "app_status": "ok",
+    "app_error": "",
+    "app_json": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/apps/otelcol-ebpf-profiler__profiling.json",
+    "native": {
+      "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "installed": 13,
+      "failed": 0
+    }
+  },
+  "status": "ok",
+  "error": "",
+  "installs": 13,
+  "load_errors": [],
+  "unfinished_loads": [],
+  "active_rows_without_native_receipt": [],
+  "activity": {
+    "baseline": {
+      "rows": 12,
+      "active": 2,
+      "calls": 524063,
+      "time_ns": 9281549376
+    },
+    "post_rejit": {
+      "rows": 12,
+      "active": 2,
+      "calls": 707935,
+      "time_ns": 10293383008
+    }
+  },
+  "raw_workers": {
+    "baseline": [
+      {
+        "components": [
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-u",
+              "-c",
+              "import sys, time\nworker = int(sys.argv[2])\nx = worker + 1\nn = 0\nt0 = time.monotonic()\ndeadline = t0 + float(sys.argv[1])\nwhile time.monotonic() < deadline:\n    x = ((x * 1103515245) + 12345) & 0xffffffff\n    n += 1\nsys.stderr.write(f\"python3 int_loop ops={n} elapsed_s={time.monotonic()-t0:.6f} worker={worker} sink={x}\\n\")\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "python3",
+              "loop": "integer_lcg",
+              "tool": "python3",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 11.706597823999992,
+            "returncode": 0,
+            "stderr": "python3 int_loop ops=1114954 elapsed_s=10.000066 worker=0 sink=1900422815",
+            "stdout": "",
+            "workload_name": "otel_python3_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-u",
+              "-c",
+              "import sys, time\nworker = int(sys.argv[2])\nx = worker + 1\nn = 0\nt0 = time.monotonic()\ndeadline = t0 + float(sys.argv[1])\nwhile time.monotonic() < deadline:\n    x = ((x * 1103515245) + 12345) & 0xffffffff\n    n += 1\nsys.stderr.write(f\"python3 int_loop ops={n} elapsed_s={time.monotonic()-t0:.6f} worker={worker} sink={x}\\n\")\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "python3",
+              "loop": "integer_lcg",
+              "tool": "python3",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 11.714520720000003,
+            "returncode": 0,
+            "stderr": "python3 int_loop ops=1223154 elapsed_s=10.000058 worker=1 sink=145356832",
+            "stdout": "",
+            "workload_name": "otel_python3_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/ruby",
+              "-e",
+              "worker = ARGV.fetch(1).to_i\nx = worker + 1\nn = 0\nt0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)\ndeadline = t0 + ARGV.fetch(0).to_f\nwhile Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline\n  x = ((x * 1103515245) + 12345) & 0xffffffff\n  n += 1\nend\nelapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0\nSTDERR.puts \"ruby int_loop ops=#{n} elapsed_s=#{format(\"%.6f\", elapsed)} worker=#{worker} sink=#{x}\"\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "ruby",
+              "loop": "integer_lcg",
+              "tool": "ruby",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.973695615999993,
+            "returncode": 0,
+            "stderr": "ruby int_loop ops=2450546 elapsed_s=10.000641 worker=0 sink=2509303671",
+            "stdout": "",
+            "workload_name": "otel_ruby_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/ruby",
+              "-e",
+              "worker = ARGV.fetch(1).to_i\nx = worker + 1\nn = 0\nt0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)\ndeadline = t0 + ARGV.fetch(0).to_f\nwhile Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline\n  x = ((x * 1103515245) + 12345) & 0xffffffff\n  n += 1\nend\nelapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0\nSTDERR.puts \"ruby int_loop ops=#{n} elapsed_s=#{format(\"%.6f\", elapsed)} worker=#{worker} sink=#{x}\"\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "ruby",
+              "loop": "integer_lcg",
+              "tool": "ruby",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.976509999999998,
+            "returncode": 0,
+            "stderr": "ruby int_loop ops=2063903 elapsed_s=10.000091 worker=1 sink=1513625645",
+            "stdout": "",
+            "workload_name": "otel_ruby_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/nodejs",
+              "-e",
+              "const worker = Number(process.argv[2]);\nlet x = worker + 1;\nlet n = 0;\nconst t0 = process.hrtime.bigint();\nconst deadline = t0 + BigInt(Math.round(Number(process.argv[1]) * 1e9));\nwhile (process.hrtime.bigint() < deadline) {\n  x = (((x * 1103515245) + 12345) >>> 0);\n  n++;\n}\nconst dt = Number(process.hrtime.bigint() - t0) / 1e9;\nprocess.stderr.write(`nodejs int_loop ops=${n} elapsed_s=${dt.toFixed(6)} worker=${worker} sink=${x}\\n`);\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "nodejs",
+              "loop": "integer_lcg",
+              "tool": "nodejs",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.979661967999995,
+            "returncode": 0,
+            "stderr": "nodejs int_loop ops=2721722 elapsed_s=10.032501 worker=0 sink=905350144",
+            "stdout": "",
+            "workload_name": "otel_nodejs_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/nodejs",
+              "-e",
+              "const worker = Number(process.argv[2]);\nlet x = worker + 1;\nlet n = 0;\nconst t0 = process.hrtime.bigint();\nconst deadline = t0 + BigInt(Math.round(Number(process.argv[1]) * 1e9));\nwhile (process.hrtime.bigint() < deadline) {\n  x = (((x * 1103515245) + 12345) >>> 0);\n  n++;\n}\nconst dt = Number(process.hrtime.bigint() - t0) / 1e9;\nprocess.stderr.write(`nodejs int_loop ops=${n} elapsed_s=${dt.toFixed(6)} worker=${worker} sink=${x}\\n`);\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "nodejs",
+              "loop": "integer_lcg",
+              "tool": "nodejs",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.985194655999997,
+            "returncode": 0,
+            "stderr": "nodejs int_loop ops=2597724 elapsed_s=10.053409 worker=1 sink=4125077504",
+            "stdout": "",
+            "workload_name": "otel_nodejs_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/perl",
+              "-e",
+              "use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);\nmy $worker = int($ARGV[1]);\nmy $x = $worker + 1;\nmy $n = 0;\nmy $t0 = clock_gettime(CLOCK_MONOTONIC);\nmy $deadline = $t0 + $ARGV[0];\nwhile (clock_gettime(CLOCK_MONOTONIC) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\nmy $dt = clock_gettime(CLOCK_MONOTONIC) - $t0;\nprintf STDERR (\"perl int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x);\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "perl",
+              "loop": "integer_lcg",
+              "tool": "perl",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.989313312,
+            "returncode": 0,
+            "stderr": "perl int_loop ops=1832360 elapsed_s=10.000317 worker=0 sink=440925081",
+            "stdout": "",
+            "workload_name": "otel_perl_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/perl",
+              "-e",
+              "use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);\nmy $worker = int($ARGV[1]);\nmy $x = $worker + 1;\nmy $n = 0;\nmy $t0 = clock_gettime(CLOCK_MONOTONIC);\nmy $deadline = $t0 + $ARGV[0];\nwhile (clock_gettime(CLOCK_MONOTONIC) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\nmy $dt = clock_gettime(CLOCK_MONOTONIC) - $t0;\nprintf STDERR (\"perl int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x);\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "perl",
+              "loop": "integer_lcg",
+              "tool": "perl",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.991999904000004,
+            "returncode": 0,
+            "stderr": "perl int_loop ops=1436978 elapsed_s=10.007688 worker=1 sink=2291310048",
+            "stdout": "",
+            "workload_name": "otel_perl_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/php",
+              "-r",
+              "$worker = (int)$argv[2];\n$x = $worker + 1;\n$n = 0;\n$t0 = hrtime(true);\n$deadline = $t0 + (int)((float)$argv[1] * 1e9);\nwhile (hrtime(true) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\n$dt = (hrtime(true) - $t0) / 1e9;\nfwrite(STDERR, sprintf(\"php int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x));\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "php",
+              "loop": "integer_lcg",
+              "tool": "php",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.993901471999997,
+            "returncode": 0,
+            "stderr": "php int_loop ops=6441885 elapsed_s=10.002354 worker=0 sink=1107466426",
+            "stdout": "",
+            "workload_name": "otel_php_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/php",
+              "-r",
+              "$worker = (int)$argv[2];\n$x = $worker + 1;\n$n = 0;\n$t0 = hrtime(true);\n$deadline = $t0 + (int)((float)$argv[1] * 1e9);\nwhile (hrtime(true) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\n$dt = (hrtime(true) - $t0) / 1e9;\nfwrite(STDERR, sprintf(\"php int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x));\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "php",
+              "loop": "integer_lcg",
+              "tool": "php",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 30.996959232000002,
+            "returncode": 0,
+            "stderr": "php int_loop ops=6525416 elapsed_s=10.006227 worker=1 sink=1232629754",
+            "stdout": "",
+            "workload_name": "otel_php_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/stress-ng",
+              "--cpu",
+              "1",
+              "--timeout",
+              "10s",
+              "--metrics-brief",
+              "--temp-path",
+              "/var/tmp/bpfrejit-runtime/7c7db477"
+            ],
+            "config": {
+              "stressors": [
+                "cpu"
+              ],
+              "tool": "stress-ng"
+            },
+            "duration_s": 30.999966112000003,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "stress-ng: info:  [590] setting to a 10 secs run per stressor\nstress-ng: info:  [590] dispatching hogs: 1 cpu\nstress-ng: info:  [590] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [590] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [590]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [590] cpu                 123     10.04      4.62      0.09        12.25          26.16\nstress-ng: info:  [590] skipped: 0\nstress-ng: info:  [590] passed: 1: cpu (1)\nstress-ng: info:  [590] failed: 0\nstress-ng: info:  [590] metrics untrustworthy: 0\nstress-ng: info:  [590] successful run completed in 10.12 secs",
+            "workload_name": "otel_stress_ng_cpu"
+          }
+        ],
+        "workload_name": "otel_mixed_workload"
+      }
+    ],
+    "post_rejit": [
+      {
+        "components": [
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-u",
+              "-c",
+              "import sys, time\nworker = int(sys.argv[2])\nx = worker + 1\nn = 0\nt0 = time.monotonic()\ndeadline = t0 + float(sys.argv[1])\nwhile time.monotonic() < deadline:\n    x = ((x * 1103515245) + 12345) & 0xffffffff\n    n += 1\nsys.stderr.write(f\"python3 int_loop ops={n} elapsed_s={time.monotonic()-t0:.6f} worker={worker} sink={x}\\n\")\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "python3",
+              "loop": "integer_lcg",
+              "tool": "python3",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 11.970992143999979,
+            "returncode": 0,
+            "stderr": "python3 int_loop ops=1009419 elapsed_s=10.009931 worker=0 sink=3038185260",
+            "stdout": "",
+            "workload_name": "otel_python3_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-u",
+              "-c",
+              "import sys, time\nworker = int(sys.argv[2])\nx = worker + 1\nn = 0\nt0 = time.monotonic()\ndeadline = t0 + float(sys.argv[1])\nwhile time.monotonic() < deadline:\n    x = ((x * 1103515245) + 12345) & 0xffffffff\n    n += 1\nsys.stderr.write(f\"python3 int_loop ops={n} elapsed_s={time.monotonic()-t0:.6f} worker={worker} sink={x}\\n\")\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "python3",
+              "loop": "integer_lcg",
+              "tool": "python3",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 12.621067135999965,
+            "returncode": 0,
+            "stderr": "python3 int_loop ops=968912 elapsed_s=10.005351 worker=1 sink=3711291890",
+            "stdout": "",
+            "workload_name": "otel_python3_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/ruby",
+              "-e",
+              "worker = ARGV.fetch(1).to_i\nx = worker + 1\nn = 0\nt0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)\ndeadline = t0 + ARGV.fetch(0).to_f\nwhile Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline\n  x = ((x * 1103515245) + 12345) & 0xffffffff\n  n += 1\nend\nelapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0\nSTDERR.puts \"ruby int_loop ops=#{n} elapsed_s=#{format(\"%.6f\", elapsed)} worker=#{worker} sink=#{x}\"\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "ruby",
+              "loop": "integer_lcg",
+              "tool": "ruby",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 27.915169504000005,
+            "returncode": 0,
+            "stderr": "ruby int_loop ops=2481348 elapsed_s=10.020398 worker=0 sink=1998058621",
+            "stdout": "",
+            "workload_name": "otel_ruby_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/ruby",
+              "-e",
+              "worker = ARGV.fetch(1).to_i\nx = worker + 1\nn = 0\nt0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)\ndeadline = t0 + ARGV.fetch(0).to_f\nwhile Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline\n  x = ((x * 1103515245) + 12345) & 0xffffffff\n  n += 1\nend\nelapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0\nSTDERR.puts \"ruby int_loop ops=#{n} elapsed_s=#{format(\"%.6f\", elapsed)} worker=#{worker} sink=#{x}\"\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "ruby",
+              "loop": "integer_lcg",
+              "tool": "ruby",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 28.009010975999956,
+            "returncode": 0,
+            "stderr": "ruby int_loop ops=2624468 elapsed_s=10.001875 worker=1 sink=2670959678",
+            "stdout": "",
+            "workload_name": "otel_ruby_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/nodejs",
+              "-e",
+              "const worker = Number(process.argv[2]);\nlet x = worker + 1;\nlet n = 0;\nconst t0 = process.hrtime.bigint();\nconst deadline = t0 + BigInt(Math.round(Number(process.argv[1]) * 1e9));\nwhile (process.hrtime.bigint() < deadline) {\n  x = (((x * 1103515245) + 12345) >>> 0);\n  n++;\n}\nconst dt = Number(process.hrtime.bigint() - t0) / 1e9;\nprocess.stderr.write(`nodejs int_loop ops=${n} elapsed_s=${dt.toFixed(6)} worker=${worker} sink=${x}\\n`);\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "nodejs",
+              "loop": "integer_lcg",
+              "tool": "nodejs",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.90724857599997,
+            "returncode": 0,
+            "stderr": "nodejs int_loop ops=2198746 elapsed_s=10.051472 worker=0 sink=3643667456",
+            "stdout": "",
+            "workload_name": "otel_nodejs_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/nodejs",
+              "-e",
+              "const worker = Number(process.argv[2]);\nlet x = worker + 1;\nlet n = 0;\nconst t0 = process.hrtime.bigint();\nconst deadline = t0 + BigInt(Math.round(Number(process.argv[1]) * 1e9));\nwhile (process.hrtime.bigint() < deadline) {\n  x = (((x * 1103515245) + 12345) >>> 0);\n  n++;\n}\nconst dt = Number(process.hrtime.bigint() - t0) / 1e9;\nprocess.stderr.write(`nodejs int_loop ops=${n} elapsed_s=${dt.toFixed(6)} worker=${worker} sink=${x}\\n`);\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "nodejs",
+              "loop": "integer_lcg",
+              "tool": "nodejs",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.909827759999985,
+            "returncode": 0,
+            "stderr": "nodejs int_loop ops=2231093 elapsed_s=10.049510 worker=1 sink=3353340800",
+            "stdout": "",
+            "workload_name": "otel_nodejs_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/perl",
+              "-e",
+              "use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);\nmy $worker = int($ARGV[1]);\nmy $x = $worker + 1;\nmy $n = 0;\nmy $t0 = clock_gettime(CLOCK_MONOTONIC);\nmy $deadline = $t0 + $ARGV[0];\nwhile (clock_gettime(CLOCK_MONOTONIC) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\nmy $dt = clock_gettime(CLOCK_MONOTONIC) - $t0;\nprintf STDERR (\"perl int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x);\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "perl",
+              "loop": "integer_lcg",
+              "tool": "perl",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.91279255999996,
+            "returncode": 0,
+            "stderr": "perl int_loop ops=1671918 elapsed_s=10.000040 worker=0 sink=2452866587",
+            "stdout": "",
+            "workload_name": "otel_perl_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/perl",
+              "-e",
+              "use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);\nmy $worker = int($ARGV[1]);\nmy $x = $worker + 1;\nmy $n = 0;\nmy $t0 = clock_gettime(CLOCK_MONOTONIC);\nmy $deadline = $t0 + $ARGV[0];\nwhile (clock_gettime(CLOCK_MONOTONIC) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\nmy $dt = clock_gettime(CLOCK_MONOTONIC) - $t0;\nprintf STDERR (\"perl int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x);\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "perl",
+              "loop": "integer_lcg",
+              "tool": "perl",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.91480588799999,
+            "returncode": 0,
+            "stderr": "perl int_loop ops=1488326 elapsed_s=10.006128 worker=1 sink=4035831228",
+            "stdout": "",
+            "workload_name": "otel_perl_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/php",
+              "-r",
+              "$worker = (int)$argv[2];\n$x = $worker + 1;\n$n = 0;\n$t0 = hrtime(true);\n$deadline = $t0 + (int)((float)$argv[1] * 1e9);\nwhile (hrtime(true) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\n$dt = (hrtime(true) - $t0) / 1e9;\nfwrite(STDERR, sprintf(\"php int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x));\n",
+              "10",
+              "0"
+            ],
+            "config": {
+              "language": "php",
+              "loop": "integer_lcg",
+              "tool": "php",
+              "worker_index": 0,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.916257632,
+            "returncode": 0,
+            "stderr": "php int_loop ops=7212690 elapsed_s=10.002887 worker=0 sink=3247188823",
+            "stdout": "",
+            "workload_name": "otel_php_int_loop_0"
+          },
+          {
+            "command": [
+              "/usr/bin/php",
+              "-r",
+              "$worker = (int)$argv[2];\n$x = $worker + 1;\n$n = 0;\n$t0 = hrtime(true);\n$deadline = $t0 + (int)((float)$argv[1] * 1e9);\nwhile (hrtime(true) < $deadline) {\n  $x = (($x * 1103515245) + 12345) & 0xffffffff;\n  $n++;\n}\n$dt = (hrtime(true) - $t0) / 1e9;\nfwrite(STDERR, sprintf(\"php int_loop ops=%d elapsed_s=%.6f worker=%d sink=%d\\n\", $n, $dt, $worker, $x));\n",
+              "10",
+              "1"
+            ],
+            "config": {
+              "language": "php",
+              "loop": "integer_lcg",
+              "tool": "php",
+              "worker_index": 1,
+              "workers_per_language": 2
+            },
+            "duration_s": 35.92104761600001,
+            "returncode": 0,
+            "stderr": "php int_loop ops=6428175 elapsed_s=10.000097 worker=1 sink=349531581",
+            "stdout": "",
+            "workload_name": "otel_php_int_loop_1"
+          },
+          {
+            "command": [
+              "/usr/bin/stress-ng",
+              "--cpu",
+              "1",
+              "--timeout",
+              "10s",
+              "--metrics-brief",
+              "--temp-path",
+              "/var/tmp/bpfrejit-runtime/7c7db477"
+            ],
+            "config": {
+              "stressors": [
+                "cpu"
+              ],
+              "tool": "stress-ng"
+            },
+            "duration_s": 35.922819903999994,
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "stress-ng: info:  [749] setting to a 10 secs run per stressor\nstress-ng: info:  [749] dispatching hogs: 1 cpu\nstress-ng: info:  [749] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [749] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [749]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [749] cpu                 128     10.07      5.06      0.07        12.71          24.97\nstress-ng: info:  [749] skipped: 0\nstress-ng: info:  [749] passed: 1: cpu (1)\nstress-ng: info:  [749] failed: 0\nstress-ng: info:  [749] metrics untrustworthy: 0\nstress-ng: info:  [749] successful run completed in 10.16 secs",
+            "workload_name": "otel_stress_ng_cpu"
+          }
+        ],
+        "workload_name": "otel_mixed_workload"
+      }
+    ]
+  },
+  "raw_files": [
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/metadata.json",
+      "bytes": 973,
+      "sha256": "7e696f4fb619d2c1e3c8091c7b01ed4a5b2717d674641fbb33df5e5afa28c73b"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/result.json",
+      "bytes": 1892,
+      "sha256": "fff06a45dded0f2155fde3f861cc9862535fd9c14f5217e594831bad8cb3446f"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/progress.json",
+      "bytes": 103,
+      "sha256": "15576da806e3182dd8bcfe6f5acf2df3613cc9fec08e24725ba1742622c5ccf1"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/apps/otelcol-ebpf-profiler__profiling.json",
+      "bytes": 29933,
+      "sha256": "4a7341ed0a53211a9658fde7b56f5981e9e76168d0316a71292ffb4498f5dda2"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/shim-logs/otelcol-ebpf-profiler__profiling.baseline.log",
+      "bytes": 40849,
+      "sha256": "f68843ec5cbe96e535179f7d87e254843f27f0be32abf3e14ec13a29a2b30365"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "bytes": 44180,
+      "sha256": "fd67676bbf63e9b53a56c1da6fb8e7eef1866ce61e7a228666de6e42d548ab23"
+    }
+  ],
+  "parsed_case": {
+    "date": "cache-publication-arm",
+    "source": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/apps/otelcol-ebpf-profiler__profiling.json",
+    "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_895023/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+    "summary_row": {
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000014_895023",
+      "provenance": "explicit recorded case"
+    },
+    "status": "ok",
+    "error": "",
+    "phases": {
+      "baseline": {
+        "rows": [
+          {
+            "bytes_jited": 15168,
+            "bytes_xlated": 24768,
+            "id": 10,
+            "name": "perf_unwind_php",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 18776,
+            "bytes_xlated": 33192,
+            "id": 11,
+            "name": "perf_unwind_pyt",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 18496,
+            "bytes_xlated": 30264,
+            "id": 12,
+            "name": "perf_unwind_rub",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 20496,
+            "bytes_xlated": 34040,
+            "id": 13,
+            "name": "perf_unwind_v8",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 1640,
+            "bytes_xlated": 2504,
+            "id": 14,
+            "name": "perf_go_labels",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 928,
+            "bytes_xlated": 1320,
+            "id": 15,
+            "name": "tracepoint__sch",
+            "run_cnt_delta": 24,
+            "run_time_ns_delta": 569312,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 4112,
+            "bytes_xlated": 6000,
+            "id": 16,
+            "name": "native_tracer_e",
+            "run_cnt_delta": 524039,
+            "run_time_ns_delta": 9280980064,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 3928,
+            "bytes_xlated": 5848,
+            "id": 17,
+            "name": "custom__generic",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 3880,
+            "bytes_xlated": 6136,
+            "id": 6,
+            "name": "perf_unwind_sto",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 21952,
+            "bytes_xlated": 36624,
+            "id": 7,
+            "name": "perf_unwind_nat",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 14888,
+            "bytes_xlated": 24472,
+            "id": 8,
+            "name": "perf_unwind_hot",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          },
+          {
+            "bytes_jited": 18272,
+            "bytes_xlated": 29624,
+            "id": 9,
+            "name": "perf_unwind_per",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event"
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_php"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 15168,
+                "bytes_xlated": 24768,
+                "id": 10,
+                "name": "perf_unwind_php",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_pyt"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 18776,
+                "bytes_xlated": 33192,
+                "id": 11,
+                "name": "perf_unwind_pyt",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_rub"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 18496,
+                "bytes_xlated": 30264,
+                "id": 12,
+                "name": "perf_unwind_rub",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_v8"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 20496,
+                "bytes_xlated": 34040,
+                "id": 13,
+                "name": "perf_unwind_v8",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_go_labels"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1640,
+                "bytes_xlated": 2504,
+                "id": 14,
+                "name": "perf_go_labels",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracepoint",
+              "tracepoint__sch"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 928,
+                "bytes_xlated": 1320,
+                "id": 15,
+                "name": "tracepoint__sch",
+                "run_cnt_delta": 24,
+                "run_time_ns_delta": 569312,
+                "type": "tracepoint"
+              }
+            ],
+            "calls": 24,
+            "time_ns": 569312,
+            "ns_per_call": 23721.333333333332,
+            "call_fraction": 4.579602070743403e-05,
+            "aggregate_contribution_ns": 1.0863426725412784
+          },
+          {
+            "key": [
+              "perf_event",
+              "native_tracer_e"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 4112,
+                "bytes_xlated": 6000,
+                "id": 16,
+                "name": "native_tracer_e",
+                "run_cnt_delta": 524039,
+                "run_time_ns_delta": 9280980064,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 524039,
+            "time_ns": 9280980064,
+            "ns_per_call": 17710.47586916241,
+            "call_fraction": 0.9999542039792926,
+            "aggregate_contribution_ns": 17709.664799842765
+          },
+          {
+            "key": [
+              "kprobe",
+              "custom__generic"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 3928,
+                "bytes_xlated": 5848,
+                "id": 17,
+                "name": "custom__generic",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_sto"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 3880,
+                "bytes_xlated": 6136,
+                "id": 6,
+                "name": "perf_unwind_sto",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_nat"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 21952,
+                "bytes_xlated": 36624,
+                "id": 7,
+                "name": "perf_unwind_nat",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_hot"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 14888,
+                "bytes_xlated": 24472,
+                "id": 8,
+                "name": "perf_unwind_hot",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_per"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 18272,
+                "bytes_xlated": 29624,
+                "id": 9,
+                "name": "perf_unwind_per",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          }
+        ],
+        "tagged_groups": [],
+        "calls": 524063,
+        "time_ns": 9281549376,
+        "ns_per_call": 17710.75114251531
+      },
+      "post_rejit": {
+        "rows": [
+          {
+            "bytes_jited": 2592,
+            "bytes_xlated": 16,
+            "id": 25,
+            "name": "perf_unwind_sto",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 22,
+                "type": 7,
+                "name": "perf_unwind_sto",
+                "tag": "3f37c5a1a9ff4698",
+                "jited_bytes": 3824,
+                "xlated_bytes": 6136,
+                "line": 206,
+                "seconds": 119.332041
+              },
+              "native": {
+                "kind": "native",
+                "fd": 98,
+                "id": 25,
+                "type": 7,
+                "name": "perf_unwind_sto",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 2592,
+                "xlated_bytes": 16,
+                "line": 207,
+                "seconds": 119.332955
+              },
+              "load_start_line": 204,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 15384,
+            "bytes_xlated": 16,
+            "id": 27,
+            "name": "perf_unwind_nat",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 26,
+                "type": 7,
+                "name": "perf_unwind_nat",
+                "tag": "3dd14106407e33a5",
+                "jited_bytes": 21848,
+                "xlated_bytes": 36624,
+                "line": 214,
+                "seconds": 135.792057
+              },
+              "native": {
+                "kind": "native",
+                "fd": 100,
+                "id": 27,
+                "type": 7,
+                "name": "perf_unwind_nat",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 15384,
+                "xlated_bytes": 16,
+                "line": 215,
+                "seconds": 135.795562
+              },
+              "load_start_line": 212,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 11896,
+            "bytes_xlated": 16,
+            "id": 29,
+            "name": "perf_unwind_hot",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 28,
+                "type": 7,
+                "name": "perf_unwind_hot",
+                "tag": "f6c362ea303ecc52",
+                "jited_bytes": 14816,
+                "xlated_bytes": 24472,
+                "line": 222,
+                "seconds": 153.060255
+              },
+              "native": {
+                "kind": "native",
+                "fd": 102,
+                "id": 29,
+                "type": 7,
+                "name": "perf_unwind_hot",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 11896,
+                "xlated_bytes": 16,
+                "line": 223,
+                "seconds": 153.061253
+              },
+              "load_start_line": 220,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 13136,
+            "bytes_xlated": 16,
+            "id": 31,
+            "name": "perf_unwind_per",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 30,
+                "type": 7,
+                "name": "perf_unwind_per",
+                "tag": "6d0ddc2d3348a472",
+                "jited_bytes": 18088,
+                "xlated_bytes": 29624,
+                "line": 230,
+                "seconds": 165.862453
+              },
+              "native": {
+                "kind": "native",
+                "fd": 104,
+                "id": 31,
+                "type": 7,
+                "name": "perf_unwind_per",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 13136,
+                "xlated_bytes": 16,
+                "line": 231,
+                "seconds": 165.86338
+              },
+              "load_start_line": 228,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 11528,
+            "bytes_xlated": 16,
+            "id": 33,
+            "name": "perf_unwind_php",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 9,
+                "id": 32,
+                "type": 7,
+                "name": "perf_unwind_php",
+                "tag": "3d7b558c4f34c348",
+                "jited_bytes": 15064,
+                "xlated_bytes": 24768,
+                "line": 238,
+                "seconds": 182.272601
+              },
+              "native": {
+                "kind": "native",
+                "fd": 106,
+                "id": 33,
+                "type": 7,
+                "name": "perf_unwind_php",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 11528,
+                "xlated_bytes": 16,
+                "line": 239,
+                "seconds": 182.273601
+              },
+              "load_start_line": 236,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 9024,
+            "bytes_xlated": 16,
+            "id": 35,
+            "name": "perf_unwind_pyt",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 34,
+                "type": 7,
+                "name": "perf_unwind_pyt",
+                "tag": "9d8826935bceabba",
+                "jited_bytes": 18624,
+                "xlated_bytes": 33192,
+                "line": 246,
+                "seconds": 194.068203
+              },
+              "native": {
+                "kind": "native",
+                "fd": 108,
+                "id": 35,
+                "type": 7,
+                "name": "perf_unwind_pyt",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 9024,
+                "xlated_bytes": 16,
+                "line": 247,
+                "seconds": 194.069202
+              },
+              "load_start_line": 244,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 15320,
+            "bytes_xlated": 16,
+            "id": 37,
+            "name": "perf_unwind_rub",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 36,
+                "type": 7,
+                "name": "perf_unwind_rub",
+                "tag": "d62dbb20adc42aaa",
+                "jited_bytes": 18336,
+                "xlated_bytes": 30264,
+                "line": 254,
+                "seconds": 206.927211
+              },
+              "native": {
+                "kind": "native",
+                "fd": 110,
+                "id": 37,
+                "type": 7,
+                "name": "perf_unwind_rub",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 15320,
+                "xlated_bytes": 16,
+                "line": 255,
+                "seconds": 206.931147
+              },
+              "load_start_line": 252,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 16032,
+            "bytes_xlated": 16,
+            "id": 39,
+            "name": "perf_unwind_v8",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 55,
+                "id": 38,
+                "type": 7,
+                "name": "perf_unwind_v8",
+                "tag": "84d12c20649c29d7",
+                "jited_bytes": 20328,
+                "xlated_bytes": 34040,
+                "line": 262,
+                "seconds": 224.921935
+              },
+              "native": {
+                "kind": "native",
+                "fd": 109,
+                "id": 39,
+                "type": 7,
+                "name": "perf_unwind_v8",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 16032,
+                "xlated_bytes": 16,
+                "line": 263,
+                "seconds": 224.923299
+              },
+              "load_start_line": 260,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 1200,
+            "bytes_xlated": 16,
+            "id": 41,
+            "name": "perf_go_labels",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 4,
+                "id": 40,
+                "type": 7,
+                "name": "perf_go_labels",
+                "tag": "b7ef8d34620680ba",
+                "jited_bytes": 1640,
+                "xlated_bytes": 2504,
+                "line": 270,
+                "seconds": 235.007747
+              },
+              "native": {
+                "kind": "native",
+                "fd": 112,
+                "id": 41,
+                "type": 7,
+                "name": "perf_go_labels",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 1200,
+                "xlated_bytes": 16,
+                "line": 271,
+                "seconds": 235.008596
+              },
+              "load_start_line": 268,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 1176,
+            "bytes_xlated": 16,
+            "id": 43,
+            "name": "tracepoint__sch",
+            "run_cnt_delta": 25,
+            "run_time_ns_delta": 488944,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 4,
+                "id": 42,
+                "type": 5,
+                "name": "tracepoint__sch",
+                "tag": "451fa1e5c20b1ceb",
+                "jited_bytes": 920,
+                "xlated_bytes": 1320,
+                "line": 278,
+                "seconds": 248.400536
+              },
+              "native": {
+                "kind": "native",
+                "fd": 114,
+                "id": 43,
+                "type": 5,
+                "name": "tracepoint__sch",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 1176,
+                "xlated_bytes": 16,
+                "line": 279,
+                "seconds": 248.401488
+              },
+              "load_start_line": 276,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 2944,
+            "bytes_xlated": 16,
+            "id": 45,
+            "name": "native_tracer_e",
+            "run_cnt_delta": 707910,
+            "run_time_ns_delta": 10292894064,
+            "type": "perf_event",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 11,
+                "id": 44,
+                "type": 7,
+                "name": "native_tracer_e",
+                "tag": "97fe0ea589356d49",
+                "jited_bytes": 4080,
+                "xlated_bytes": 6000,
+                "line": 284,
+                "seconds": 262.947169
+              },
+              "native": {
+                "kind": "native",
+                "fd": 116,
+                "id": 45,
+                "type": 7,
+                "name": "native_tracer_e",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 2944,
+                "xlated_bytes": 16,
+                "line": 285,
+                "seconds": 262.94845
+              },
+              "load_start_line": 282,
+              "pid": 617
+            }
+          },
+          {
+            "bytes_jited": 2576,
+            "bytes_xlated": 16,
+            "id": 47,
+            "name": "custom__generic",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 11,
+                "id": 46,
+                "type": 2,
+                "name": "custom__generic",
+                "tag": "2b78366e9a566a5a",
+                "jited_bytes": 3896,
+                "xlated_bytes": 5848,
+                "line": 290,
+                "seconds": 276.650593
+              },
+              "native": {
+                "kind": "native",
+                "fd": 117,
+                "id": 47,
+                "type": 2,
+                "name": "custom__generic",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 2576,
+                "xlated_bytes": 16,
+                "line": 291,
+                "seconds": 276.653976
+              },
+              "load_start_line": 288,
+              "pid": 617
+            }
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_sto"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2592,
+                "bytes_xlated": 16,
+                "id": 25,
+                "name": "perf_unwind_sto",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 22,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "tag": "3f37c5a1a9ff4698",
+                    "jited_bytes": 3824,
+                    "xlated_bytes": 6136,
+                    "line": 206,
+                    "seconds": 119.332041
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 98,
+                    "id": 25,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2592,
+                    "xlated_bytes": 16,
+                    "line": 207,
+                    "seconds": 119.332955
+                  },
+                  "load_start_line": 204,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_nat"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 15384,
+                "bytes_xlated": 16,
+                "id": 27,
+                "name": "perf_unwind_nat",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 26,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "tag": "3dd14106407e33a5",
+                    "jited_bytes": 21848,
+                    "xlated_bytes": 36624,
+                    "line": 214,
+                    "seconds": 135.792057
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 100,
+                    "id": 27,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 15384,
+                    "xlated_bytes": 16,
+                    "line": 215,
+                    "seconds": 135.795562
+                  },
+                  "load_start_line": 212,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_hot"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 11896,
+                "bytes_xlated": 16,
+                "id": 29,
+                "name": "perf_unwind_hot",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 28,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "tag": "f6c362ea303ecc52",
+                    "jited_bytes": 14816,
+                    "xlated_bytes": 24472,
+                    "line": 222,
+                    "seconds": 153.060255
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 102,
+                    "id": 29,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 11896,
+                    "xlated_bytes": 16,
+                    "line": 223,
+                    "seconds": 153.061253
+                  },
+                  "load_start_line": 220,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_per"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 13136,
+                "bytes_xlated": 16,
+                "id": 31,
+                "name": "perf_unwind_per",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 30,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "tag": "6d0ddc2d3348a472",
+                    "jited_bytes": 18088,
+                    "xlated_bytes": 29624,
+                    "line": 230,
+                    "seconds": 165.862453
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 104,
+                    "id": 31,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 13136,
+                    "xlated_bytes": 16,
+                    "line": 231,
+                    "seconds": 165.86338
+                  },
+                  "load_start_line": 228,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_php"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 11528,
+                "bytes_xlated": 16,
+                "id": 33,
+                "name": "perf_unwind_php",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 9,
+                    "id": 32,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "tag": "3d7b558c4f34c348",
+                    "jited_bytes": 15064,
+                    "xlated_bytes": 24768,
+                    "line": 238,
+                    "seconds": 182.272601
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 106,
+                    "id": 33,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 11528,
+                    "xlated_bytes": 16,
+                    "line": 239,
+                    "seconds": 182.273601
+                  },
+                  "load_start_line": 236,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_pyt"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 9024,
+                "bytes_xlated": 16,
+                "id": 35,
+                "name": "perf_unwind_pyt",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 34,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "tag": "9d8826935bceabba",
+                    "jited_bytes": 18624,
+                    "xlated_bytes": 33192,
+                    "line": 246,
+                    "seconds": 194.068203
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 108,
+                    "id": 35,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 9024,
+                    "xlated_bytes": 16,
+                    "line": 247,
+                    "seconds": 194.069202
+                  },
+                  "load_start_line": 244,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_rub"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 15320,
+                "bytes_xlated": 16,
+                "id": 37,
+                "name": "perf_unwind_rub",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 36,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "tag": "d62dbb20adc42aaa",
+                    "jited_bytes": 18336,
+                    "xlated_bytes": 30264,
+                    "line": 254,
+                    "seconds": 206.927211
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 110,
+                    "id": 37,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 15320,
+                    "xlated_bytes": 16,
+                    "line": 255,
+                    "seconds": 206.931147
+                  },
+                  "load_start_line": 252,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_unwind_v8"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 16032,
+                "bytes_xlated": 16,
+                "id": 39,
+                "name": "perf_unwind_v8",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 38,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "tag": "84d12c20649c29d7",
+                    "jited_bytes": 20328,
+                    "xlated_bytes": 34040,
+                    "line": 262,
+                    "seconds": 224.921935
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 109,
+                    "id": 39,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 16032,
+                    "xlated_bytes": 16,
+                    "line": 263,
+                    "seconds": 224.923299
+                  },
+                  "load_start_line": 260,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "perf_event",
+              "perf_go_labels"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1200,
+                "bytes_xlated": 16,
+                "id": 41,
+                "name": "perf_go_labels",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 4,
+                    "id": 40,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "tag": "b7ef8d34620680ba",
+                    "jited_bytes": 1640,
+                    "xlated_bytes": 2504,
+                    "line": 270,
+                    "seconds": 235.007747
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 112,
+                    "id": 41,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1200,
+                    "xlated_bytes": 16,
+                    "line": 271,
+                    "seconds": 235.008596
+                  },
+                  "load_start_line": 268,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracepoint",
+              "tracepoint__sch"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1176,
+                "bytes_xlated": 16,
+                "id": 43,
+                "name": "tracepoint__sch",
+                "run_cnt_delta": 25,
+                "run_time_ns_delta": 488944,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 4,
+                    "id": 42,
+                    "type": 5,
+                    "name": "tracepoint__sch",
+                    "tag": "451fa1e5c20b1ceb",
+                    "jited_bytes": 920,
+                    "xlated_bytes": 1320,
+                    "line": 278,
+                    "seconds": 248.400536
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 114,
+                    "id": 43,
+                    "type": 5,
+                    "name": "tracepoint__sch",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1176,
+                    "xlated_bytes": 16,
+                    "line": 279,
+                    "seconds": 248.401488
+                  },
+                  "load_start_line": 276,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 25,
+            "time_ns": 488944,
+            "ns_per_call": 19557.76,
+            "call_fraction": 3.531397656564515e-05,
+            "aggregate_contribution_ns": 0.6906622783165121
+          },
+          {
+            "key": [
+              "perf_event",
+              "native_tracer_e"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2944,
+                "bytes_xlated": 16,
+                "id": 45,
+                "name": "native_tracer_e",
+                "run_cnt_delta": 707910,
+                "run_time_ns_delta": 10292894064,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 44,
+                    "type": 7,
+                    "name": "native_tracer_e",
+                    "tag": "97fe0ea589356d49",
+                    "jited_bytes": 4080,
+                    "xlated_bytes": 6000,
+                    "line": 284,
+                    "seconds": 262.947169
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 116,
+                    "id": 45,
+                    "type": 7,
+                    "name": "native_tracer_e",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2944,
+                    "xlated_bytes": 16,
+                    "line": 285,
+                    "seconds": 262.94845
+                  },
+                  "load_start_line": 282,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 707910,
+            "time_ns": 10292894064,
+            "ns_per_call": 14539.83425011654,
+            "call_fraction": 0.9999646860234344,
+            "aggregate_contribution_ns": 14539.320790750564
+          },
+          {
+            "key": [
+              "kprobe",
+              "custom__generic"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2576,
+                "bytes_xlated": 16,
+                "id": 47,
+                "name": "custom__generic",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 46,
+                    "type": 2,
+                    "name": "custom__generic",
+                    "tag": "2b78366e9a566a5a",
+                    "jited_bytes": 3896,
+                    "xlated_bytes": 5848,
+                    "line": 290,
+                    "seconds": 276.650593
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 117,
+                    "id": 47,
+                    "type": 2,
+                    "name": "custom__generic",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2576,
+                    "xlated_bytes": 16,
+                    "line": 291,
+                    "seconds": 276.653976
+                  },
+                  "load_start_line": 288,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          }
+        ],
+        "tagged_groups": [
+          {
+            "key": [
+              7,
+              "perf_unwind_sto",
+              "3f37c5a1a9ff4698",
+              6136
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2592,
+                "bytes_xlated": 16,
+                "id": 25,
+                "name": "perf_unwind_sto",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 22,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "tag": "3f37c5a1a9ff4698",
+                    "jited_bytes": 3824,
+                    "xlated_bytes": 6136,
+                    "line": 206,
+                    "seconds": 119.332041
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 98,
+                    "id": 25,
+                    "type": 7,
+                    "name": "perf_unwind_sto",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2592,
+                    "xlated_bytes": 16,
+                    "line": 207,
+                    "seconds": 119.332955
+                  },
+                  "load_start_line": 204,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_nat",
+              "3dd14106407e33a5",
+              36624
+            ],
+            "rows": [
+              {
+                "bytes_jited": 15384,
+                "bytes_xlated": 16,
+                "id": 27,
+                "name": "perf_unwind_nat",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 26,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "tag": "3dd14106407e33a5",
+                    "jited_bytes": 21848,
+                    "xlated_bytes": 36624,
+                    "line": 214,
+                    "seconds": 135.792057
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 100,
+                    "id": 27,
+                    "type": 7,
+                    "name": "perf_unwind_nat",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 15384,
+                    "xlated_bytes": 16,
+                    "line": 215,
+                    "seconds": 135.795562
+                  },
+                  "load_start_line": 212,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_hot",
+              "f6c362ea303ecc52",
+              24472
+            ],
+            "rows": [
+              {
+                "bytes_jited": 11896,
+                "bytes_xlated": 16,
+                "id": 29,
+                "name": "perf_unwind_hot",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 28,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "tag": "f6c362ea303ecc52",
+                    "jited_bytes": 14816,
+                    "xlated_bytes": 24472,
+                    "line": 222,
+                    "seconds": 153.060255
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 102,
+                    "id": 29,
+                    "type": 7,
+                    "name": "perf_unwind_hot",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 11896,
+                    "xlated_bytes": 16,
+                    "line": 223,
+                    "seconds": 153.061253
+                  },
+                  "load_start_line": 220,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_per",
+              "6d0ddc2d3348a472",
+              29624
+            ],
+            "rows": [
+              {
+                "bytes_jited": 13136,
+                "bytes_xlated": 16,
+                "id": 31,
+                "name": "perf_unwind_per",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 30,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "tag": "6d0ddc2d3348a472",
+                    "jited_bytes": 18088,
+                    "xlated_bytes": 29624,
+                    "line": 230,
+                    "seconds": 165.862453
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 104,
+                    "id": 31,
+                    "type": 7,
+                    "name": "perf_unwind_per",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 13136,
+                    "xlated_bytes": 16,
+                    "line": 231,
+                    "seconds": 165.86338
+                  },
+                  "load_start_line": 228,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_php",
+              "3d7b558c4f34c348",
+              24768
+            ],
+            "rows": [
+              {
+                "bytes_jited": 11528,
+                "bytes_xlated": 16,
+                "id": 33,
+                "name": "perf_unwind_php",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 9,
+                    "id": 32,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "tag": "3d7b558c4f34c348",
+                    "jited_bytes": 15064,
+                    "xlated_bytes": 24768,
+                    "line": 238,
+                    "seconds": 182.272601
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 106,
+                    "id": 33,
+                    "type": 7,
+                    "name": "perf_unwind_php",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 11528,
+                    "xlated_bytes": 16,
+                    "line": 239,
+                    "seconds": 182.273601
+                  },
+                  "load_start_line": 236,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_pyt",
+              "9d8826935bceabba",
+              33192
+            ],
+            "rows": [
+              {
+                "bytes_jited": 9024,
+                "bytes_xlated": 16,
+                "id": 35,
+                "name": "perf_unwind_pyt",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 34,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "tag": "9d8826935bceabba",
+                    "jited_bytes": 18624,
+                    "xlated_bytes": 33192,
+                    "line": 246,
+                    "seconds": 194.068203
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 108,
+                    "id": 35,
+                    "type": 7,
+                    "name": "perf_unwind_pyt",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 9024,
+                    "xlated_bytes": 16,
+                    "line": 247,
+                    "seconds": 194.069202
+                  },
+                  "load_start_line": 244,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_rub",
+              "d62dbb20adc42aaa",
+              30264
+            ],
+            "rows": [
+              {
+                "bytes_jited": 15320,
+                "bytes_xlated": 16,
+                "id": 37,
+                "name": "perf_unwind_rub",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 36,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "tag": "d62dbb20adc42aaa",
+                    "jited_bytes": 18336,
+                    "xlated_bytes": 30264,
+                    "line": 254,
+                    "seconds": 206.927211
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 110,
+                    "id": 37,
+                    "type": 7,
+                    "name": "perf_unwind_rub",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 15320,
+                    "xlated_bytes": 16,
+                    "line": 255,
+                    "seconds": 206.931147
+                  },
+                  "load_start_line": 252,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_unwind_v8",
+              "84d12c20649c29d7",
+              34040
+            ],
+            "rows": [
+              {
+                "bytes_jited": 16032,
+                "bytes_xlated": 16,
+                "id": 39,
+                "name": "perf_unwind_v8",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 55,
+                    "id": 38,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "tag": "84d12c20649c29d7",
+                    "jited_bytes": 20328,
+                    "xlated_bytes": 34040,
+                    "line": 262,
+                    "seconds": 224.921935
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 109,
+                    "id": 39,
+                    "type": 7,
+                    "name": "perf_unwind_v8",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 16032,
+                    "xlated_bytes": 16,
+                    "line": 263,
+                    "seconds": 224.923299
+                  },
+                  "load_start_line": 260,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              7,
+              "perf_go_labels",
+              "b7ef8d34620680ba",
+              2504
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1200,
+                "bytes_xlated": 16,
+                "id": 41,
+                "name": "perf_go_labels",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 4,
+                    "id": 40,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "tag": "b7ef8d34620680ba",
+                    "jited_bytes": 1640,
+                    "xlated_bytes": 2504,
+                    "line": 270,
+                    "seconds": 235.007747
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 112,
+                    "id": 41,
+                    "type": 7,
+                    "name": "perf_go_labels",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1200,
+                    "xlated_bytes": 16,
+                    "line": 271,
+                    "seconds": 235.008596
+                  },
+                  "load_start_line": 268,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              5,
+              "tracepoint__sch",
+              "451fa1e5c20b1ceb",
+              1320
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1176,
+                "bytes_xlated": 16,
+                "id": 43,
+                "name": "tracepoint__sch",
+                "run_cnt_delta": 25,
+                "run_time_ns_delta": 488944,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 4,
+                    "id": 42,
+                    "type": 5,
+                    "name": "tracepoint__sch",
+                    "tag": "451fa1e5c20b1ceb",
+                    "jited_bytes": 920,
+                    "xlated_bytes": 1320,
+                    "line": 278,
+                    "seconds": 248.400536
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 114,
+                    "id": 43,
+                    "type": 5,
+                    "name": "tracepoint__sch",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1176,
+                    "xlated_bytes": 16,
+                    "line": 279,
+                    "seconds": 248.401488
+                  },
+                  "load_start_line": 276,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 25,
+            "time_ns": 488944,
+            "ns_per_call": 19557.76,
+            "call_fraction": 3.531397656564515e-05,
+            "aggregate_contribution_ns": 0.6906622783165121
+          },
+          {
+            "key": [
+              7,
+              "native_tracer_e",
+              "97fe0ea589356d49",
+              6000
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2944,
+                "bytes_xlated": 16,
+                "id": 45,
+                "name": "native_tracer_e",
+                "run_cnt_delta": 707910,
+                "run_time_ns_delta": 10292894064,
+                "type": "perf_event",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 44,
+                    "type": 7,
+                    "name": "native_tracer_e",
+                    "tag": "97fe0ea589356d49",
+                    "jited_bytes": 4080,
+                    "xlated_bytes": 6000,
+                    "line": 284,
+                    "seconds": 262.947169
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 116,
+                    "id": 45,
+                    "type": 7,
+                    "name": "native_tracer_e",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2944,
+                    "xlated_bytes": 16,
+                    "line": 285,
+                    "seconds": 262.94845
+                  },
+                  "load_start_line": 282,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 707910,
+            "time_ns": 10292894064,
+            "ns_per_call": 14539.83425011654,
+            "call_fraction": 0.9999646860234344,
+            "aggregate_contribution_ns": 14539.320790750564
+          },
+          {
+            "key": [
+              2,
+              "custom__generic",
+              "2b78366e9a566a5a",
+              5848
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2576,
+                "bytes_xlated": 16,
+                "id": 47,
+                "name": "custom__generic",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 46,
+                    "type": 2,
+                    "name": "custom__generic",
+                    "tag": "2b78366e9a566a5a",
+                    "jited_bytes": 3896,
+                    "xlated_bytes": 5848,
+                    "line": 290,
+                    "seconds": 276.650593
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 117,
+                    "id": 47,
+                    "type": 2,
+                    "name": "custom__generic",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2576,
+                    "xlated_bytes": 16,
+                    "line": 291,
+                    "seconds": 276.653976
+                  },
+                  "load_start_line": 288,
+                  "pid": 617
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          }
+        ],
+        "calls": 707935,
+        "time_ns": 10293383008,
+        "ns_per_call": 14540.01145302888
+      }
+    },
+    "replacements": 13,
+    "installs": [
+      {
+        "original": {
+          "kind": "original",
+          "fd": 12,
+          "id": 20,
+          "type": 17,
+          "name": "read_task_struc",
+          "tag": "7f6621b619c2ec76",
+          "jited_bytes": 272,
+          "xlated_bytes": 304,
+          "line": 39,
+          "seconds": 108.96168
+        },
+        "native": {
+          "kind": "native",
+          "fd": 15,
+          "id": 21,
+          "type": 17,
+          "name": "read_task_struc",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 496,
+          "xlated_bytes": 16,
+          "line": 40,
+          "seconds": 108.96272
+        },
+        "load_start_line": 37,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 22,
+          "type": 7,
+          "name": "perf_unwind_sto",
+          "tag": "3f37c5a1a9ff4698",
+          "jited_bytes": 3824,
+          "xlated_bytes": 6136,
+          "line": 206,
+          "seconds": 119.332041
+        },
+        "native": {
+          "kind": "native",
+          "fd": 98,
+          "id": 25,
+          "type": 7,
+          "name": "perf_unwind_sto",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 2592,
+          "xlated_bytes": 16,
+          "line": 207,
+          "seconds": 119.332955
+        },
+        "load_start_line": 204,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 26,
+          "type": 7,
+          "name": "perf_unwind_nat",
+          "tag": "3dd14106407e33a5",
+          "jited_bytes": 21848,
+          "xlated_bytes": 36624,
+          "line": 214,
+          "seconds": 135.792057
+        },
+        "native": {
+          "kind": "native",
+          "fd": 100,
+          "id": 27,
+          "type": 7,
+          "name": "perf_unwind_nat",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 15384,
+          "xlated_bytes": 16,
+          "line": 215,
+          "seconds": 135.795562
+        },
+        "load_start_line": 212,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 28,
+          "type": 7,
+          "name": "perf_unwind_hot",
+          "tag": "f6c362ea303ecc52",
+          "jited_bytes": 14816,
+          "xlated_bytes": 24472,
+          "line": 222,
+          "seconds": 153.060255
+        },
+        "native": {
+          "kind": "native",
+          "fd": 102,
+          "id": 29,
+          "type": 7,
+          "name": "perf_unwind_hot",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 11896,
+          "xlated_bytes": 16,
+          "line": 223,
+          "seconds": 153.061253
+        },
+        "load_start_line": 220,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 30,
+          "type": 7,
+          "name": "perf_unwind_per",
+          "tag": "6d0ddc2d3348a472",
+          "jited_bytes": 18088,
+          "xlated_bytes": 29624,
+          "line": 230,
+          "seconds": 165.862453
+        },
+        "native": {
+          "kind": "native",
+          "fd": 104,
+          "id": 31,
+          "type": 7,
+          "name": "perf_unwind_per",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 13136,
+          "xlated_bytes": 16,
+          "line": 231,
+          "seconds": 165.86338
+        },
+        "load_start_line": 228,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 9,
+          "id": 32,
+          "type": 7,
+          "name": "perf_unwind_php",
+          "tag": "3d7b558c4f34c348",
+          "jited_bytes": 15064,
+          "xlated_bytes": 24768,
+          "line": 238,
+          "seconds": 182.272601
+        },
+        "native": {
+          "kind": "native",
+          "fd": 106,
+          "id": 33,
+          "type": 7,
+          "name": "perf_unwind_php",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 11528,
+          "xlated_bytes": 16,
+          "line": 239,
+          "seconds": 182.273601
+        },
+        "load_start_line": 236,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 34,
+          "type": 7,
+          "name": "perf_unwind_pyt",
+          "tag": "9d8826935bceabba",
+          "jited_bytes": 18624,
+          "xlated_bytes": 33192,
+          "line": 246,
+          "seconds": 194.068203
+        },
+        "native": {
+          "kind": "native",
+          "fd": 108,
+          "id": 35,
+          "type": 7,
+          "name": "perf_unwind_pyt",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 9024,
+          "xlated_bytes": 16,
+          "line": 247,
+          "seconds": 194.069202
+        },
+        "load_start_line": 244,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 36,
+          "type": 7,
+          "name": "perf_unwind_rub",
+          "tag": "d62dbb20adc42aaa",
+          "jited_bytes": 18336,
+          "xlated_bytes": 30264,
+          "line": 254,
+          "seconds": 206.927211
+        },
+        "native": {
+          "kind": "native",
+          "fd": 110,
+          "id": 37,
+          "type": 7,
+          "name": "perf_unwind_rub",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 15320,
+          "xlated_bytes": 16,
+          "line": 255,
+          "seconds": 206.931147
+        },
+        "load_start_line": 252,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 55,
+          "id": 38,
+          "type": 7,
+          "name": "perf_unwind_v8",
+          "tag": "84d12c20649c29d7",
+          "jited_bytes": 20328,
+          "xlated_bytes": 34040,
+          "line": 262,
+          "seconds": 224.921935
+        },
+        "native": {
+          "kind": "native",
+          "fd": 109,
+          "id": 39,
+          "type": 7,
+          "name": "perf_unwind_v8",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 16032,
+          "xlated_bytes": 16,
+          "line": 263,
+          "seconds": 224.923299
+        },
+        "load_start_line": 260,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 4,
+          "id": 40,
+          "type": 7,
+          "name": "perf_go_labels",
+          "tag": "b7ef8d34620680ba",
+          "jited_bytes": 1640,
+          "xlated_bytes": 2504,
+          "line": 270,
+          "seconds": 235.007747
+        },
+        "native": {
+          "kind": "native",
+          "fd": 112,
+          "id": 41,
+          "type": 7,
+          "name": "perf_go_labels",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 1200,
+          "xlated_bytes": 16,
+          "line": 271,
+          "seconds": 235.008596
+        },
+        "load_start_line": 268,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 4,
+          "id": 42,
+          "type": 5,
+          "name": "tracepoint__sch",
+          "tag": "451fa1e5c20b1ceb",
+          "jited_bytes": 920,
+          "xlated_bytes": 1320,
+          "line": 278,
+          "seconds": 248.400536
+        },
+        "native": {
+          "kind": "native",
+          "fd": 114,
+          "id": 43,
+          "type": 5,
+          "name": "tracepoint__sch",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 1176,
+          "xlated_bytes": 16,
+          "line": 279,
+          "seconds": 248.401488
+        },
+        "load_start_line": 276,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 11,
+          "id": 44,
+          "type": 7,
+          "name": "native_tracer_e",
+          "tag": "97fe0ea589356d49",
+          "jited_bytes": 4080,
+          "xlated_bytes": 6000,
+          "line": 284,
+          "seconds": 262.947169
+        },
+        "native": {
+          "kind": "native",
+          "fd": 116,
+          "id": 45,
+          "type": 7,
+          "name": "native_tracer_e",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 2944,
+          "xlated_bytes": 16,
+          "line": 285,
+          "seconds": 262.94845
+        },
+        "load_start_line": 282,
+        "pid": 617
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 11,
+          "id": 46,
+          "type": 2,
+          "name": "custom__generic",
+          "tag": "2b78366e9a566a5a",
+          "jited_bytes": 3896,
+          "xlated_bytes": 5848,
+          "line": 290,
+          "seconds": 276.650593
+        },
+        "native": {
+          "kind": "native",
+          "fd": 117,
+          "id": 47,
+          "type": 2,
+          "name": "custom__generic",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 2576,
+          "xlated_bytes": 16,
+          "line": 291,
+          "seconds": 276.653976
+        },
+        "load_start_line": 288,
+        "pid": 617
+      }
+    ],
+    "load_errors": [],
+    "unfinished_loads": [],
+    "native_rows_without_install_receipt": []
+  },
+  "scope": "Closed first case of SAME68ca ARM cache-publication frozen TCG batch; original statuses and all raw activity retained. No whole-batch or hardware/performance conclusion."
+}
