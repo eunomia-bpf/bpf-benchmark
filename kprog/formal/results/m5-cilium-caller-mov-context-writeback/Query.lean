@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.abi_storage
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.abi_storage
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.writeback
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.writeback
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.execute_pair
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.execute_pair
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.from_entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback.from_entry

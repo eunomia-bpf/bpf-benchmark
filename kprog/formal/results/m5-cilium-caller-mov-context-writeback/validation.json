@@ -1,0 +1,158 @@
+{
+  "scope": "actual current-world context provider return and ABI writeback",
+  "parent_commit": "89439fee9907e31cba8220d0c75b54fe1ec51459",
+  "sources": {
+    "Arm64CiliumCallerMOVContextWriteback": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextWriteback.lean",
+      "sha256": "7903461dc115e3ae505d438c5bcea656fd6866e765226e456f3e8c89ff265c9c"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-writeback/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-writeback/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 78.24256753921509,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextWriteback"
+      ],
+      "exit": 0,
+      "seconds": 78.29730653762817,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.402644634246826,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-context-writeback/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-context-writeback/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2281081676483154,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1713,
+  "root_queries": {
+    "Arm64CiliumCallerMOVContextWriteback": [
+      "abi_storage",
+      "writeback",
+      "execute_pair",
+      "from_entry"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "d1f56bf1df4810cf8935ae39c4f54c3a4a3b688a1c9af395c18dfc323d3baadb",
+      "exit": 1,
+      "seconds": 83.45636248588562,
+      "failure": "Open namespaces expose old/current layout/callContinuation/call_ready; ambiguous terms and cascaded unresolved-goal recursion/type errors",
+      "repair": "Select only original ABI/syntax/data names; resolve layout/continuation/call_ready exclusively to current MOVContextCall. Same theorem domains and default limits"
+    }
+  ],
+  "observations": "Current allocator/layout derives real ABI resource. Four original RETURN/assignment/continuation steps execute under current three-unit ge. Store success follows only actual supplied heap Mint64 write permission at the virtual ABI slot0/8. Full returned pointer block/offset is read back; store frames other supplied blocks, access/frontier and old-block raw view. Real current call_ready and actual current externalCall outcome retain exact trace/result/supplied heap; first callback composes from actual caller entry.",
+  "axiom_scope": "actual4queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Quantified actual provider outcome and supplied local write permission, no provider existence/purity/wholeheap access equality/emptytrace/precall frame/native value agreement. Frames are relative to supplied heap. Source/native guestmapping, both callbacks/current source resources, wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
