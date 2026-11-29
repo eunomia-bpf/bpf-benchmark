@@ -1,0 +1,158 @@
+{
+  "scope": "two original current-world context callbacks with arbitrary actual supplied heaps",
+  "parent_commit": "809983f827653d122666b23965a98e275a6a65a2",
+  "sources": {
+    "Arm64CiliumCallerMOVContextPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextPrefix.lean",
+      "sha256": "409c8b10fab9c071a66a2404e6e9e5d24fe48353a1f24163f8ced1c22b32cc81"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5595791339874268,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextPrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextPrefix"
+      ],
+      "exit": 0,
+      "seconds": 1.7947611808776855,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4047341346740723,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-context-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-context-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1935935020446777,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1714,
+  "root_queries": {
+    "Arm64CiliumCallerMOVContextPrefix": [
+      "source_stages",
+      "context_temp",
+      "first_outcome",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "65c7584f90bc49200a9e0edbf505f48b3087016f0ceda56887c3bf0a37c4a155",
+      "exit": 1,
+      "seconds": 1.6495766639709473,
+      "failure": "Only source_stages rfl expands large original statement tree and kernel recursion depth; all raw retained",
+      "repair": "Use generic ite_eq_left with closed true=true condition, as in original linked prefix. No source domain or proof-limit change"
+    }
+  ],
+  "observations": "First actual provider outcome and local supplied write permission produce actual current caller entry/callback/store. Its same afterFirst heap and actual ctx temp reach original second callback. Quantify actual second provider on exact afterFirst with arbitrary trace/result/suppliedSecond and local ABI8 write permission. Compose both exact source traces and full pointer results/stores. Final ABI8 equals actual second result; final ABI0 equals its actual suppliedSecond value through nonoverlapping second store, without assuming preservation of first result.",
+  "axiom_scope": "actual4queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Quantified actual outcomes, no provider existence/purity/wholeheap access equality/emptytrace/precall frame/native value agreement. Per-store frames relative to supplied heaps. Current source resources/header/ABI/helper/instruction paths and source-native guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
