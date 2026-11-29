@@ -1,0 +1,147 @@
+{
+  "scope": "ActualSAMEtwoStores andfullincomingRep pluscurrentheader/table/vectorresources deriveALLother30GPR/SP/32vectors/NZCV/CODE9 clauses, actualsourceX8pointer/tag7 andactualnativeADRPpage. Actualsymboladdress binding isdistinctfromactualloadedrelocationpage",
+  "parent_commit": "f66293cf0be55eb2cfc0799be01c3f11987f0dfe",
+  "sources": {
+    "Arm64CiliumCallerMOVADRPPending": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPending.lean",
+      "sha256": "e8f89c33b9547fb55250eab575571ef972e0e1ec9117e1768cc81a688570cf8a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-adrp-pending/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-adrp-pending/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7853755950927734,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending"
+      ],
+      "exit": 0,
+      "seconds": 2.15130877494812,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5617823600769043,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-adrp-pending/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-adrp-pending/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3607254028320312,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1824,
+  "root_queries": {
+    "Arm64CiliumCallerMOVADRPPending": [
+      "pending",
+      "source_value"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "ActualSAMEtwoStores andfullincomingRep pluscurrentheader/table/vectorresources deriveALLother30GPR/SP/32vectors/NZCV/CODE9 clauses, actualsourceX8pointer/tag7 andactualnativeADRPpage. Actualsymboladdress binding isdistinctfromactualloadedrelocationpage; no assumedpointer-page equality orfinalRep. IntermediatePending isproofresourceonly; wholefragmentendpointstillrequirescompleteCodeRegisters afteractualGOTload. ActualnativeADRPframe/currentfindSymbol retained; realfetch/loaderprovenance/currentFFIheap/wholeP remain.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

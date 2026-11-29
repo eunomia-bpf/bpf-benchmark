@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending.pending
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending.pending
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending.source_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPPending.source_value
