@@ -1,0 +1,93 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+taskset -c 16,18 prlimit --as=51539607552 -- python3 ../core-header-route-20261128/review_policy_work.py x86-check-cache-publication-20261129 x86-cache-publication-policy-20261129
+{
+  "baseline": {
+    "window": [
+      93.744327,
+      103.829462
+    ],
+    "snapshots": [
+      {
+        "uptime": 97.95,
+        "inside_window": true,
+        "stress_pids": [
+          1877,
+          1878,
+          1879,
+          1880,
+          1881,
+          1882,
+          1883,
+          1884,
+          1885,
+          1886,
+          1887,
+          1888,
+          1889,
+          1890
+        ],
+        "policy_maps": 6,
+        "post": 2103
+      },
+      {
+        "uptime": 103.98,
+        "inside_window": false,
+        "stress_pids": [],
+        "policy_maps": 6,
+        "post": 2103
+      },
+      {
+        "uptime": 106.12,
+        "inside_window": false,
+        "stress_pids": [],
+        "policy_maps": 10,
+        "post": 2103
+      }
+    ]
+  },
+  "post_rejit": {
+    "window": [
+      158.107595,
+      328.717678
+    ],
+    "snapshots": [
+      {
+        "uptime": 159.7,
+        "inside_window": true,
+        "stress_pids": [],
+        "policy_maps": 5,
+        "post": 1781
+      },
+      {
+        "uptime": 166.76,
+        "inside_window": true,
+        "stress_pids": [],
+        "policy_maps": 5,
+        "post": 1781
+      },
+      {
+        "uptime": 321.08,
+        "inside_window": true,
+        "stress_pids": [
+          2260,
+          2261,
+          2262,
+          2263,
+          2264,
+          2265,
+          2266,
+          2267,
+          2268,
+          2269,
+          2270,
+          2271,
+          2272,
+          2273
+        ],
+        "policy_maps": 15,
+        "post": 1781
+      }
+    ]
+  }
+}
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
