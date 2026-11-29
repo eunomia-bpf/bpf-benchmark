@@ -81,3 +81,13 @@ arm-case:
 .PHONY: arm-shapes
 arm-shapes:
 	taskset -c 16,18 prlimit --as=51539607552 -- python3 review_arm_shapes.py
+
+.PHONY: cache-publication-arm-preserve cache-publication-x86-refresh cache-publication-arm-refresh
+cache-publication-arm-preserve:
+	python3 ../loader-phase-diagnostics-20261129/preserve_arm_root.py arm-root-before-cache-publication
+
+cache-publication-x86-refresh:
+	python3 cache_publication_refresh.py x86 $(REFRESH_ARGS)
+
+cache-publication-arm-refresh:
+	python3 cache_publication_refresh.py arm64 --preservation-revision $(PRESERVATION_REVISION) $(REFRESH_ARGS)
