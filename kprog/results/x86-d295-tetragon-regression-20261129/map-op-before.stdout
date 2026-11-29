@@ -1,0 +1,6 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+install -d /var/tmp/kprog-tmp/perf
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 map_op_symbols_test.cpp /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=fopen -lelf -lz -lpthread -o /var/tmp/kprog-tmp/perf/map-op-symbols-test
+/var/tmp/kprog-tmp/perf/map-op-symbols-test late-d295-hot/capture/kallsyms.txt
+htab_map_update_elem	0
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'

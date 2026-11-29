@@ -419,6 +419,17 @@ constexpr const char *kRuntimeCallSymbols[] = {
     // The C bodies of bpf_ktime_get_ns and bpf_jiffies64 in vendor/bpf/native-helpers.h.
     "ktime_get_mono_fast_ns",
     "jiffies_64",
+    // The link schema binds updates/deletes to the verifier's map-type ops.
+    "htab_map_update_elem",
+    "htab_map_delete_elem",
+    "htab_lru_map_update_elem",
+    "htab_lru_map_delete_elem",
+    "htab_percpu_map_update_elem",
+    "htab_lru_percpu_map_update_elem",
+    "array_map_update_elem",
+    "array_map_delete_elem",
+    "trie_update_elem",
+    "trie_delete_elem",
 };
 
 constexpr const char *kTypedHelperSymbols[] = {

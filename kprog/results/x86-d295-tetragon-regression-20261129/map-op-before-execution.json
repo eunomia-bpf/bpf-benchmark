@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-29T19:15:03Z",
+  "source_commit": "09577cbbee9f55bb28833a2e0aa5e135e0f8e3fe",
+  "command": "taskset -c 16,18 prlimit --as=51539607552 -- make -C kprog/results/x86-d295-tetragon-regression-20261129 map-op-symbols",
+  "make_returncode": 2,
+  "test_returncode": 1,
+  "actual_error": "ordinary loader discarded captured map operation htab_map_update_elem",
+  "fixture": "late-d295-hot/capture/kallsyms.txt",
+  "source_fix": "Retain the ten existing map-type update/delete symbols in ordinary kRuntimeCallSymbols; no new parser/API/flags."
+}

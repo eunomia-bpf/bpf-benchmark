@@ -129,3 +129,7 @@ The final wrapper difference is resolved by v3 (7fcc8f3b3, actual Make0):518 jum
 |---|---:|---:|---:|---:|---:|---:|
 | 518 program704 | 10538 B | 10492 B | 46 B | 19 | 26 | 0 |
 | d295 program714 | 10538 B | 10492 B | 46 B | 19 | 26 | 0 |
+
+The actual-helper audit (da2ba8802, Make0) resolves every direct call using each JIT function's own base, rather than treating concatenated dumps as one function. The hot root707 has40 direct`htab_lru_percpu_map_update_elem` sites; native708 has40 generic`bpf_map_update_elem` sites. Tail713 has one`htab_map_delete_elem` while native714 calls generic`bpf_map_delete_elem`. Its three generic lookups match on both sides. These are static call sites, not measured execution counts.
+
+The ordinary loader's map-operation binding code already asks for the type-specific functions, but its restricted kallsyms cache does not retain their names. `map_op_symbols_test.cpp` redirects only the production reader's`/proc/kallsyms` input to the retained kernel capture; it then compares the real cache lookup against that capture's addresses. The pre-fix run (09577cbbe) compiles and fails with`ordinary loader discarded captured map operation htab_map_update_elem`, returning test1/Make2. The fix retains the ten names already used by the existing schema in the shared runtime-symbol list. It introduces no parser, mode, compile flag, kernel interface or benchmark change. This dispatch defect is separate from proving why unchanged code varied between timed runs.
