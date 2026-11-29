@@ -1,0 +1,105 @@
+{
+  "scope": "same original pointer-writer53 execution generalized to current loaded resources; all prior APIs retained",
+  "parent_commit": "1a71fcc687b9c7a04552b69d9604fd8d6ca1935a",
+  "sources": {
+    "Arm64PointerWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64PointerWrite.lean",
+      "sha256": "1cfcc415a12e385c7aecd923d08e43b51e28f850728f939609690cc869b8bfa5"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "KProgFormal/ClightRefinement/Arm64PointerWrite.lean"
+      ],
+      "exit": 0,
+      "seconds": 22.872061729431152,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64PointerWrite"
+      ],
+      "exit": 0,
+      "seconds": 23.69967007637024,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 6958.942806959152,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-pointer-write-loaded/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-pointer-write-loaded/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.213585615158081,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1696,
+  "root_queries": {
+    "Arm64PointerWrite": [
+      "execute_value_stores_loaded_layout",
+      "execute_value_stores_layout",
+      "execute_stores_layout",
+      "write_value"
+    ]
+  },
+  "observations": "existing actual-source execution proof generalized in place to explicit current entry/SP/table/cell loads and actual two stores; arbitrary original SP value retained; same real empty-local entry/free/casts/guards/continuation and53transitions. Old canonical Storage interface derives those loads through existing actual separation and delegates, preserving all clients",
+  "boundary": "this is the generic execution component. Actual Cilium allocation/permissions must still derive its current raw resources and stores; full MOV writer/caller/native/FFI-memory/history/wholeP/O1O2O4/recount remain open. No old producer allocation injected into Cilium or old-world execution transported",
+  "axiom_scope": "actual four queries checked against existing base3/CompCert5 whitelist; no new/native-evaluation axiom",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

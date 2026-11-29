@@ -174,38 +174,33 @@ private theorem ptr_literals :
     CC.Integers.Ptrofs.unsigned 0 = 0 := by decide +kernel
 
 set_option hygiene false in
-/-- Certify the actual internal transitions of the ordinary tagged-pointer writer. -/
-theorem execute_value_stores_layout (world : CC.CGenv)
-    (layout : GprLayout world) (k : CC.Cont)
-    (hk : CC.isCallCont k = true) (m before middle after : CC.Mem) (entry : HeaderLocal m)
-    (storage : Storage m before entry) (i : Fin 31) (value : CC.Val) (tag : BitVec 8)
+/-- Execute the same original writer from its CURRENT loaded resources.
+No allocation belonging to a different caller is substituted. -/
+theorem execute_value_stores_loaded_layout (world : CC.CGenv)
+    (layout : GprLayout world) (k : CC.Cont) (hk : CC.isCallCont k = true)
+    (before middle after : CC.Mem) (entry sp wordTable wordCell tagTable tagCell : CC.Block)
+    (oldSP : CC.Val) (i : Fin 31) (value : CC.Val) (tag : BitVec 8)
+    (spPointer : CC.Mem.load CC.Mptr before entry 40 = some (.Vptr sp 0))
+    (spRead : CC.Mem.load .Mint64 before sp 0 = some oldSP)
+    (wordRoot : CC.Mem.load CC.Mptr before entry 0 = some (.Vptr wordTable 0))
+    (wordSlot : CC.Mem.load CC.Mptr before wordTable (8 * (i.val : Int)) = some (.Vptr wordCell 0))
+    (tagRoot : CC.Mem.load CC.Mptr middle entry 8 = some (.Vptr tagTable 0))
+    (tagSlot : CC.Mem.load CC.Mptr middle tagTable (8 * (i.val : Int)) = some (.Vptr tagCell 0))
     (valueCast : ∀ memory, CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) memory = some value)
-    (wordStore : CC.Mem.store .Mint64 before ((storage.tables false).cellBlock i) 0 value = some middle)
-    (tagStore : CC.Mem.store .Mint8unsigned middle ((storage.tables true).cellBlock i) 0 (.Vint (tag.setWidth 32)) = some after) :
+    (wordStore : CC.Mem.store .Mint64 before wordCell 0 value = some middle)
+    (tagStore : CC.Mem.store .Mint8unsigned middle tagCell 0 (.Vint (tag.setWidth 32)) = some after) :
     InternalRun world 53
-      (.Callstate (.Internal procedure) (valueArguments entry.block i value tag) k before)
+      (.Callstate (.Internal procedure) (valueArguments entry i value tag) k before)
       (.Returnstate .Vundef k after) := by
   have cast := valueCast before
   simp only [CC.Cop.semCast,CC.Cop.classifyCast,CC.tptr,CC.tvoid,CC.Archi.ptr64,ite_true,ite_false] at cast
-  have pointerStore : CC.Mem.store CC.Mptr before ((storage.tables false).cellBlock i) 0 value = some middle := wordStore
-  have different : ∀ i : Fin 31, tableCellName false i ≠ Arm64Entry._entry ∧
-      tableCellName false i ≠ tableName true := by decide +kernel
-  have wordHeaderOther := storage.separate_local false i _ _ _ entry.binding (different i).1
-  have wordTagTableOther := storage.separate_local false i _ _ _ (storage.tables true).binding (different i).2
-  have wordRoot : CC.Mem.load CC.Mptr before entry.block 0 =
-      some (.Vptr (storage.tables false).tableBlock 0) := storage.roots false
-  have tagRoot : CC.Mem.load CC.Mptr middle entry.block 8 = some (.Vptr (storage.tables true).tableBlock 0) :=
-    (CC.Mem.load_store_other wordStore CC.Mptr entry.block 8 (.inl (Ne.symm wordHeaderOther))).trans (storage.roots true)
-  have tagSlot : CC.Mem.load CC.Mptr middle (storage.tables true).tableBlock (8 * (i.val : Int)) =
-      some (.Vptr ((storage.tables true).cellBlock i) 0) :=
-    (CC.Mem.load_store_other wordStore CC.Mptr (storage.tables true).tableBlock _ (.inl (Ne.symm wordTagTableOther))).trans
-      (storage.slots true i)
+  have pointerStore : CC.Mem.store CC.Mptr before wordCell 0 value = some middle := wordStore
   have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
   have checksBefore := guards world.genv_cenv before i
   have checksAfter := guards world.genv_cenv after i
   simp only [CC.tulong, CC.tuint, CC.Integers.Int.repr, CC.Integers.MI.repr] at checksBefore checksAfter
-  have addWord := add_slot world.genv_cenv before false (storage.tables false).tableBlock i
-  have addTag := add_slot world.genv_cenv middle true (storage.tables true).tableBlock i
+  have addWord := add_slot world.genv_cenv before false wordTable i
+  have addTag := add_slot world.genv_cenv middle true tagTable i
   have unionId : Arm64Entry._arm64_sim_gpr = Arm64Program._arm64_sim_gpr := rfl
   simp only [CC.tptr, CC.tuchar, tableCellType, unionId, eq_self, Bool.false_eq_true, ite_true, ite_false] at addWord addTag
   run_tac do
@@ -216,7 +211,7 @@ theorem execute_value_stores_layout (world : CC.CGenv)
       CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.doAssignLoc, CC.lvalOfField, CC.Mem.loadv, CC.Mem.storev,
       CC.accessMode, CC.typeof, layout.entry, layout.sp, layout.cells, layout.tags, layout.cell, layout.payload,
       layout.cellPointer, layout.tagPointer,
-      wordRoot, storage.slots false i, storage.spPointer, storage.spRead, tagRoot, tagSlot,
+      wordRoot, wordSlot, spPointer, spRead, tagRoot, tagSlot,
       checksBefore.1, checksBefore.2.1, checksBefore.2.2.1, checksBefore.2.2.2,
       checksAfter.1,
        addWord, addTag,
@@ -241,6 +236,36 @@ theorem execute_value_stores_layout (world : CC.CGenv)
 
       Lean.Elab.Tactic.evalTactic (← `(tactic|
         exact InternalRun.step trivial (.skip_call _ _ _ _ _ _ hk rfl) (InternalRun.refl _)))
+
+set_option hygiene false in
+/-- Certify the actual internal transitions of the ordinary tagged-pointer writer. -/
+theorem execute_value_stores_layout (world : CC.CGenv)
+    (layout : GprLayout world) (k : CC.Cont)
+    (hk : CC.isCallCont k = true) (m before middle after : CC.Mem) (entry : HeaderLocal m)
+    (storage : Storage m before entry) (i : Fin 31) (value : CC.Val) (tag : BitVec 8)
+    (valueCast : ∀ memory, CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) memory = some value)
+    (wordStore : CC.Mem.store .Mint64 before ((storage.tables false).cellBlock i) 0 value = some middle)
+    (tagStore : CC.Mem.store .Mint8unsigned middle ((storage.tables true).cellBlock i) 0 (.Vint (tag.setWidth 32)) = some after) :
+    InternalRun world 53
+      (.Callstate (.Internal procedure) (valueArguments entry.block i value tag) k before)
+      (.Returnstate .Vundef k after) := by
+  have different : ∀ i : Fin 31, tableCellName false i ≠ Arm64Entry._entry ∧
+      tableCellName false i ≠ tableName true := by decide +kernel
+  have wordHeaderOther := storage.separate_local false i _ _ _ entry.binding (different i).1
+  have wordTagTableOther := storage.separate_local false i _ _ _ (storage.tables true).binding (different i).2
+  have wordRoot : CC.Mem.load CC.Mptr before entry.block 0 =
+      some (.Vptr (storage.tables false).tableBlock 0) := storage.roots false
+  have tagRoot : CC.Mem.load CC.Mptr middle entry.block 8 = some (.Vptr (storage.tables true).tableBlock 0) :=
+    (CC.Mem.load_store_other wordStore CC.Mptr entry.block 8 (.inl (Ne.symm wordHeaderOther))).trans (storage.roots true)
+  have tagSlot : CC.Mem.load CC.Mptr middle (storage.tables true).tableBlock (8 * (i.val : Int)) =
+      some (.Vptr ((storage.tables true).cellBlock i) 0) :=
+    (CC.Mem.load_store_other wordStore CC.Mptr (storage.tables true).tableBlock _ (.inl (Ne.symm wordTagTableOther))).trans
+      (storage.slots true i)
+  exact execute_value_stores_loaded_layout world layout k hk before middle after entry.block storage.sp.block
+    (storage.tables false).tableBlock ((storage.tables false).cellBlock i)
+    (storage.tables true).tableBlock ((storage.tables true).cellBlock i) (.Vlong storage.spValue)
+    i value tag storage.spPointer storage.spRead wordRoot (storage.slots false i) tagRoot tagSlot
+    valueCast wordStore tagStore
 
 /-- Preserve the original raw-bit API through the generalized actual execution. -/
 theorem execute_stores_layout (world : CC.CGenv)

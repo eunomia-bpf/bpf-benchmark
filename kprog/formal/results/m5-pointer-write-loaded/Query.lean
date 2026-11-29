@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.execute_value_stores_loaded_layout
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.execute_value_stores_loaded_layout
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.execute_value_stores_layout
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.execute_value_stores_layout
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.execute_stores_layout
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.execute_stores_layout
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.write_value
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.write_value
