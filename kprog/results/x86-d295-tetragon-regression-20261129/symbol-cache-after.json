@@ -1,0 +1,28 @@
+{
+  "order": "todo0 2026-11-28T15:52Z; coordinator2026-11-29T17:17Z common native-only defect hunt",
+  "production_fix": "0b73fa47fb88c028feb67ca67a4e69488200930c",
+  "test_revision": "5e881f08f2bffaeebf6364cbb74670828758d600",
+  "observed_utc": "2026-11-29T20:24:38Z",
+  "publication_regression": {
+    "make_target": "symbol-cache-publication",
+    "make_returncode": 0,
+    "stderr_bytes": 0,
+    "stdout": "symbol-cache-after.stdout",
+    "stderr": "symbol-cache-after.stderr",
+    "returned_before_reader_finished": false,
+    "first": "ffffffff9d4c92f0",
+    "second": "ffffffff9d4c92f0",
+    "expected_from_captured_kernel_symbols": "ffffffff9d4c92f0"
+  },
+  "existing_map_operation_regression": {
+    "make_target": "map-op-symbols",
+    "make_returncode": 0,
+    "stderr_bytes": 0,
+    "stdout": "symbol-cache-existing-map-ops.stdout",
+    "stderr": "symbol-cache-existing-map-ops.stderr",
+    "all_ten_captured_operation_addresses_retained": true,
+    "all_six_existing_production_schema_bindings_match": true
+  },
+  "resources": "Both existing Make test recipes executed on CPUs16/18 with48GiB address-space limit, distinct test executables, no guest or image mutation.",
+  "limits": "Host production-reader regression and existing schema regression only. Source fix is not yet packaged into current x86/ARM images2f22/b70. No observed runtime incidence, old timing-variation cause, speedup or ARM hardware result is claimed."
+}
