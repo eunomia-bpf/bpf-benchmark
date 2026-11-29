@@ -1,0 +1,15 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.read
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.read
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.complete
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.complete
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.source_choice
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.source_choice
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.to_selected
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.to_selected
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.input_kept
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.input_kept
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.allocated_resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.allocated_resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.invoke
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag.invoke

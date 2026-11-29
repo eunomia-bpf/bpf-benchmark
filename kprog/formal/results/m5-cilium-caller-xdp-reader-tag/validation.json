@@ -1,0 +1,171 @@
+{
+  "scope": "actual linked R19 tag26, width8/tag1 source-choice19 and currentXDPflag12, composed with SAME original reader entry and true return/local release",
+  "parent_commit": "0edfa9a2b1a41fd12d11a29e3df7b68ee686439b",
+  "sources": {
+    "Arm64CiliumCallerXDPReaderTag": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderTag.lean",
+      "sha256": "4cbe6e325c4aa020b82d3bb7abae508cb024e436cdf07043587449fed3a98be6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 36.57532334327698,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag"
+      ],
+      "exit": 0,
+      "seconds": 37.04119086265564,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.595513343811035,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-reader-tag/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2474441528320312,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1692,
+  "root_queries": {
+    "Arm64CiliumCallerXDPReaderTag": [
+      "read",
+      "complete",
+      "source_choice",
+      "to_selected",
+      "input_kept",
+      "allocated_resources",
+      "invoke"
+    ]
+  },
+  "diagnostics": {
+    "classification": "complete import failure during prerequisite rebuild, not a proof diagnostic",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 1.9166736602783203,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "b2541fd0f4826e33098c23019e7117cd2bacc17bb5ceac92b04e7f80324a377a",
+    "diagnostic": "Arm64MemcpyTransferSourceTag.olean absent while same reader-entry dependent rebuild was rebuilding it; next direct check only after that finite prerequisite completes",
+    "stage2": {
+      "classification": "complete proof failure under unchanged default limits; no signal",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 36.145790815353394,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "source_sha256": "8eb06819c3bad4cca8305c6a2507bc1dad748df03b8489e2602500042aaa6065",
+      "diagnostic": "nested selected tag PTree simplification hits default512recursion; list membership last empty disjunct needs elimination"
+    },
+    "stage3": {
+      "classification": "complete proof failure under default limits; no signal",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 36.38062763214111,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "source_sha256": "3ce8376b43ab828dfd6f45c4d1a2a01727ff2339b221a6cc2347cade27132e48",
+      "diagnostic": "split tag certificate avoids recursion and empty-list disjunct fixed; explicit1#8 versus existing bare1 normalization mismatch remains in temp-map certificate applications"
+    }
+  },
+  "observations": "original R19 selector/guards, actual tag_cells header8/table152/byte1 loads; actual tag1 AND width8 false-stack choice including t17; real57step path to selectedbody, same input getters preserved; original before-call resources transported through SAME original13-local allocation frame; SAME original7arg Callstate/entry78 then57 then accepted dynamic selectedbody/actual outcome/trace/suppliedheap and original trueReturnstate/deallocation; only actualreaderlocal Freeableranges and original before-call live/readresources required",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 only; no new/native-evaluation axioms",
+  "boundary": "actual source reader invocation for0/8 virtualcontextoffsets with real dynamicFFIoutcome, not whole caller/native correspondence; currentFFI/nativevalues/effects/memory-profile/aliases/guestmapping/priorMOVR19/controlhistory/helperGOT/wholeP/O1O2O4/recount remain open; no nativeword or completed-reader oracle, no copied/fabricatedR1state, no providerpurity/repeatedoutputs/entryABIequality",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

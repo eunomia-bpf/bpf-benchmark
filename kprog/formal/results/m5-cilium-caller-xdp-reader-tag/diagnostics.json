@@ -1,0 +1,75 @@
+{
+  "classification": "complete import failure during prerequisite rebuild, not a proof diagnostic",
+  "receipt": {
+    "command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--profile",
+      "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.9166736602783203,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "source_sha256": "b2541fd0f4826e33098c23019e7117cd2bacc17bb5ceac92b04e7f80324a377a",
+  "diagnostic": "Arm64MemcpyTransferSourceTag.olean absent while same reader-entry dependent rebuild was rebuilding it; next direct check only after that finite prerequisite completes",
+  "stage2": {
+    "classification": "complete proof failure under unchanged default limits; no signal",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 36.145790815353394,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "8eb06819c3bad4cca8305c6a2507bc1dad748df03b8489e2602500042aaa6065",
+    "diagnostic": "nested selected tag PTree simplification hits default512recursion; list membership last empty disjunct needs elimination"
+  },
+  "stage3": {
+    "classification": "complete proof failure under default limits; no signal",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-tag/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 36.38062763214111,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "3ce8376b43ab828dfd6f45c4d1a2a01727ff2339b221a6cc2347cade27132e48",
+    "diagnostic": "split tag certificate avoids recursion and empty-list disjunct fixed; explicit1#8 versus existing bare1 normalization mismatch remains in temp-map certificate applications"
+  }
+}
