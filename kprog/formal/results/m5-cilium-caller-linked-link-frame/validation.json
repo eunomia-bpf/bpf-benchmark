@@ -1,0 +1,38 @@
+{
+  "parent_commit": "8b025e616bf8c4de65ecaa37757317b666a33b10",
+  "source_sha256": "b96b8557e38b95b9af80e8c64e3d0e8e036e976fc0193a3344dfdb587c8c91f0",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-link-frame/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.307718515396118,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkFrame"
+    ],
+    "exit": 0,
+    "seconds": 4.16999077796936,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1662,
+  "batch": "../m5-cilium-caller-linked-link-gpr-frame",
+  "scope": "same actual linked LINK51 Result, allocator-derived local frame and unchanged actual GPR consumers outside R30",
+  "boundary": "local frame of same accepted Result, not whole CodeRegisters relation/SP-vectors-NZCV preservation/entry-to-site/native load admission/initialbytes/helper-GOT binding/whole-state/wholeP/O1O2O4/recount or runtime fidelity; real current all31 slot readbacks supplied as already produced by actual entry, no new alias oracle or contiguous bank"
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "same actual linked LINK51 Result, allocator-derived local frame and unchanged actual GPR consumers outside R30",
+  "parent_commit": "8b025e616bf8c4de65ecaa37757317b666a33b10",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedLinkFrame": "b96b8557e38b95b9af80e8c64e3d0e8e036e976fc0193a3344dfdb587c8c91f0",
+    "Arm64CiliumCallerLinkedLinkGPRFrame": "576bd7264403ac13729d8467cbb456bc7003748c74655933caceb7afd7a9b73a"
+  },
+  "receipts": {
+    "cilium-caller-linked-link-frame-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-frame/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.307718515396118,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-frame-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkFrame"
+      ],
+      "exit": 0,
+      "seconds": 4.16999077796936,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-gpr-frame-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-gpr-frame/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6549046039581299,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-gpr-frame-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkGPRFrame"
+      ],
+      "exit": 0,
+      "seconds": 2.169539451599121,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.964040756225586,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-gpr-frame/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.386042356491089,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedLinkFrame": 680,
+    "Arm64CiliumCallerLinkedLinkGPRFrame": 681
+  },
+  "full_jobs": 1662,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedLinkFrame": [
+      "bound_frame",
+      "cell_frame",
+      "table_slots"
+    ],
+    "Arm64CiliumCallerLinkedLinkGPRFrame": [
+      "form",
+      "checked_cell",
+      "other_gpr"
+    ]
+  },
+  "reuse": "accepted Result three concrete stores and true allocator binding injectivity; original Cells/table metadata, HeaderSequence and actual checked consumer; no new execution or final-state premise",
+  "observations": "other allocated locals framed for every chunk/offset; all31 actual table slots preserved; every register-cell except30 preserves all imported loads and checked reads via unchanged frontier; actual header/table chain exposes current two checked cell loads; other_gpr preserves complete Option result including failure/undef/pointers without successful cell-read assumption",
+  "boundary": "local frame of same accepted Result, not whole CodeRegisters relation/SP-vectors-NZCV preservation/entry-to-site/native load admission/initialbytes/helper-GOT binding/whole-state/wholeP/O1O2O4/recount or runtime fidelity; real current all31 slot readbacks supplied as already produced by actual entry, no new alias oracle or contiguous bank",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
