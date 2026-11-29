@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.width
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.width
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.dispatch
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.dispatch
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix.values

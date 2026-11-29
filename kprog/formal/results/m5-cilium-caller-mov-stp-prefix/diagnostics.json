@@ -1,0 +1,26 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "0e60abe56fe8dcf2cae8600d20eefaa2db6b37b6b9d62a1102629533bf0c559c",
+    "failure": "dispatchEnv first dotted Vint values need explicit CC.Val type; original dispatch comparison needs typeconv/removeAttributes and concrete integer normalization in simp",
+    "source": "stage1-source.lean",
+    "log": "stage1.log.gz",
+    "receipt": "stage1-failure.json"
+  },
+  {
+    "stage": 2,
+    "source_sha256": "fae4e71b4f7b8930b7929e9611de1d26502eb0a6ec19b00fce838b1d07628b9e",
+    "failure": "Leading .set on continuation lines parsed as a function argument; dispatch simp200kheartbeat timeout. Repair chained expression with explicit local lets and use small source/evaluation identities without unfolding preserved guards.",
+    "source": "stage2-source.lean",
+    "log": "stage2.log.gz",
+    "receipt": "stage2-failure.json"
+  },
+  {
+    "stage": 3,
+    "source_sha256": "ef168df7ed1c5d634f30ba23a496efd88b745fec5742894143db49ed4df83334",
+    "failure": "Only final values theorem lacks concrete identifier inequalities for table temp frame. Actual width/dispatch43 proof passed; fix only simp +decide for values.",
+    "source": "stage3-source.lean",
+    "log": "stage3.log.gz",
+    "receipt": "stage3-failure.json"
+  }
+]

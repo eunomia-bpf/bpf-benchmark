@@ -1,0 +1,175 @@
+{
+  "scope": "actual current original STP label4 width and dispatch prefix",
+  "parent_commit": "8561f922c7c04ef5d83bd49fc1add25459101b0c",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "sha256": "30d075b5e3607b525a1c89a5167442daa108f32f7a9f4f64188d20c806272a98"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 77.13447904586792,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPPrefix"
+      ],
+      "exit": 0,
+      "seconds": 75.33207702636719,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.714174270629883,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.399015426635742,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1769,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPPrefix": [
+      "source",
+      "width",
+      "dispatch",
+      "execute",
+      "values"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "0e60abe56fe8dcf2cae8600d20eefaa2db6b37b6b9d62a1102629533bf0c559c",
+      "failure": "dispatchEnv first dotted Vint values need explicit CC.Val type; original dispatch comparison needs typeconv/removeAttributes and concrete integer normalization in simp",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    },
+    {
+      "stage": 2,
+      "source_sha256": "fae4e71b4f7b8930b7929e9611de1d26502eb0a6ec19b00fce838b1d07628b9e",
+      "failure": "Leading .set on continuation lines parsed as a function argument; dispatch simp200kheartbeat timeout. Repair chained expression with explicit local lets and use small source/evaluation identities without unfolding preserved guards.",
+      "source": "stage2-source.lean",
+      "log": "stage2.log.gz",
+      "receipt": "stage2-failure.json"
+    },
+    {
+      "stage": 3,
+      "source_sha256": "ef168df7ed1c5d634f30ba23a496efd88b745fec5742894143db49ed4df83334",
+      "failure": "Only final values theorem lacks concrete identifier inequalities for table temp frame. Actual width/dispatch43 proof passed; fix only simp +decide for values.",
+      "source": "stage3-source.lean",
+      "log": "stage3.log.gz",
+      "receipt": "stage3-failure.json"
+    }
+  ],
+  "observations": "Actual original WidthPrefix.rest label4 STP: current width helper lookup and original call/helper/return16 steps, then original pair-index/access/load/slots/width setup27 steps on SAMEheap; derive storemode1/loadfalse/two64bit slots. Preserve complete original unsupported guards/rest, no callback or memory write/sourceRun input/oldworldexecution.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next prove original STP unsupported/preindex guards, actual SP+16/two slot readers and same concrete stores, nativeSTP/register/Region correspondence. RealFFI/native-source heap-world link, ADRP_GOT label8/MOV labelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
