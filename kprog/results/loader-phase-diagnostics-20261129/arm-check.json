@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-29T02:56:08.608667+00:00",
+  "revision": "da132a09fb0fdbbcff3709397af1254477ef0f3d",
+  "scope": "ARM C++ syntax-only with existing CMake flags and cross compiler; canonical host/ARM products retained.",
+  "commands": [
+    {
+      "name": "arm-cxx-dry-run",
+      "command": [
+        "make",
+        "-f",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/Makefile",
+        "cxx-syntax",
+        "CXX=/usr/bin/aarch64-linux-gnu-g++",
+        "CXX_DEFINES=",
+        "CXX_INCLUDES=-I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-arm64 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -isystem /workspaces/repository/.cache/aarch64-sysroot/usr/include",
+        "CXX_FLAGS=-O3 -DNDEBUG -std=gnu++20",
+        "-n"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "arm-cxx",
+      "command": [
+        "make",
+        "-f",
+        "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/Makefile",
+        "cxx-syntax",
+        "CXX=/usr/bin/aarch64-linux-gnu-g++",
+        "CXX_DEFINES=",
+        "CXX_INCLUDES=-I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-arm64 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -isystem /workspaces/repository/.cache/aarch64-sysroot/usr/include",
+        "CXX_FLAGS=-O3 -DNDEBUG -std=gnu++20"
+      ],
+      "returncode": 0
+    }
+  ],
+  "products": [
+    {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "bytes": 2791768,
+      "byte_equal": true
+    },
+    {
+      "path": "/workspaces/repository/kprog/libnativeloader/build/libnative_loader.so",
+      "bytes": 4446048,
+      "byte_equal": true
+    },
+    {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2689760,
+      "byte_equal": true
+    },
+    {
+      "path": "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1057368,
+      "byte_equal": true
+    }
+  ],
+  "status": 0,
+  "runtime_validation": "Compiler/linker stage records and ordinary C-entry output require the post-rotate component/image rebuild and ARM Cilium diagnostic capture."
+}
