@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.callee_lookup
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.callee_lookup
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.call_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.from_entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextCall.from_entry
