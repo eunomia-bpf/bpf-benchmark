@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: preflight profile retry-otel chain profile-fixed analyse archive
+.PHONY: preflight profile retry-otel chain profile-fixed analyse archive chains
 preflight:
 	/workspaces/.agent-state/kprog-ck/perf-tool/perf stat -a -C 16-19 -e cpu_atom/cycles/ -- sleep 0.1
 
@@ -31,3 +31,6 @@ analyse:
 
 archive:
 	python3 archive.py
+
+chains:
+	python3 chains.py
