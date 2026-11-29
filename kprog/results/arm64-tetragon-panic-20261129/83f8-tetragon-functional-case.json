@@ -1,0 +1,226 @@
+{
+  "app": "tetragon/observer",
+  "ended_utc": "2026-11-29T09:35:58Z",
+  "run": "corpus/results/arm64_qemu_corpus_19700101_000014_978693",
+  "app_status": "ok",
+  "check_returncode": 0,
+  "installed_events": 91,
+  "failed_events": 0,
+  "image": "sha256:83f826c39859efafd7a915b071ca62dbd96299d097cff471e9994eabe3ad11ea",
+  "workload_config_equal": true,
+  "phases": {
+    "baseline": {
+      "workloads": [
+        {
+          "config": {
+            "stressors": [
+              "eventfd",
+              "mmap",
+              "udp",
+              "sock",
+              "sockfd",
+              "sockpair"
+            ],
+            "tool": "stress-ng"
+          },
+          "returncode": 0,
+          "duration_s": 11.033460048000023,
+          "stress_results": [
+            "stress-ng: info:  [565] passed: 6: eventfd (1) mmap (1) udp (1) sock (1) sockfd (1) sockpair (1)",
+            "stress-ng: info:  [565] failed: 0"
+          ]
+        }
+      ],
+      "active_generic_programs": [
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 101,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 19268,
+          "run_time_ns_delta": 1255547776,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 105,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 19268,
+          "run_time_ns_delta": 1428896336,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 32,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 7,
+          "run_time_ns_delta": 416912,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2144,
+          "bytes_xlated": 3272,
+          "id": 50,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 2,
+          "run_time_ns_delta": 91312,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 59,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9662,
+          "run_time_ns_delta": 217382544,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 15384,
+          "bytes_xlated": 26352,
+          "id": 61,
+          "name": "generic_retkpro",
+          "run_cnt_delta": 9662,
+          "run_time_ns_delta": 22874768,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 64,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9663,
+          "run_time_ns_delta": 211693040,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2144,
+          "bytes_xlated": 3272,
+          "id": 84,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9662,
+          "run_time_ns_delta": 285442912,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 15384,
+          "bytes_xlated": 26352,
+          "id": 85,
+          "name": "generic_retkpro",
+          "run_cnt_delta": 9662,
+          "run_time_ns_delta": 19124576,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 2152,
+          "bytes_xlated": 3272,
+          "id": 89,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9663,
+          "run_time_ns_delta": 286384624,
+          "type": "kprobe"
+        }
+      ]
+    },
+    "post_rejit": {
+      "workloads": [
+        {
+          "config": {
+            "stressors": [
+              "eventfd",
+              "mmap",
+              "udp",
+              "sock",
+              "sockfd",
+              "sockpair"
+            ],
+            "tool": "stress-ng"
+          },
+          "returncode": 0,
+          "duration_s": 10.934146768000119,
+          "stress_results": [
+            "stress-ng: info:  [847] passed: 6: eventfd (1) mmap (1) udp (1) sock (1) sockfd (1) sockpair (1)",
+            "stress-ng: info:  [847] failed: 0"
+          ]
+        }
+      ],
+      "active_generic_programs": [
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 263,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 2,
+          "run_time_ns_delta": 119456,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 309,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9854,
+          "run_time_ns_delta": 152624016,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 17696,
+          "bytes_xlated": 16,
+          "id": 321,
+          "name": "generic_retkpro",
+          "run_cnt_delta": 9854,
+          "run_time_ns_delta": 19779264,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 339,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9856,
+          "run_time_ns_delta": 169514592,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 365,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9854,
+          "run_time_ns_delta": 235538752,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 17696,
+          "bytes_xlated": 16,
+          "id": 371,
+          "name": "generic_retkpro",
+          "run_cnt_delta": 9854,
+          "run_time_ns_delta": 27558592,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 381,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 9856,
+          "run_time_ns_delta": 250766048,
+          "type": "kprobe"
+        },
+        {
+          "bytes_jited": 1288,
+          "bytes_xlated": 16,
+          "id": 397,
+          "name": "generic_kprobe_",
+          "run_cnt_delta": 25721,
+          "run_time_ns_delta": 797871696,
+          "type": "kprobe"
+        }
+      ]
+    }
+  },
+  "scope": "Fourth completed case of SAME frozen ARM check PID2143851. Tetragon functional app success with active native generic probes; not a hardware rerun or proof of every policy path. Sparse policy_stats snapshots and installed binding plans were not captured by this default ARM check; per-policy event equality remains unestablished. Cilium app failed startup, so whole batch and joint image readiness are not pass."
+}
