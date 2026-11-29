@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.pointer_layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.pointer_layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.separate
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.separate
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.from_abi
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR.from_abi

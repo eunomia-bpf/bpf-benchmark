@@ -1,0 +1,151 @@
+{
+  "scope": "current linked context X0pointer/X30tag10/X0tag1 source stores and same ABI-prefix composition",
+  "parent_commit": "49d4a5d0987c50b94f650c534a9c01c8ce4a85af",
+  "sources": {
+    "Arm64CiliumCallerMOVContextGPR": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean",
+      "sha256": "c2bd2ad7b34490597c7fa6c61013bb8970b3482e60cc324122152627f084c9d2"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-gpr/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context-gpr/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 119.03655552864075,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContextGPR"
+      ],
+      "exit": 0,
+      "seconds": 119.2707941532135,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.467984914779663,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-context-gpr/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-context-gpr/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2980213165283203,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1729,
+  "root_queries": {
+    "Arm64CiliumCallerMOVContextGPR": [
+      "pointer_layout",
+      "resources",
+      "separate",
+      "store_row",
+      "execute",
+      "from_abi"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Current3unit union_ptrlookup/offset0 kernel checked using originalcompositeDATA, no globalenv/execution transport. Current795allocator derives3localbindings/distinctblocks. ONLYactualbeforeheap selected Mint64/Mint8 rights+actualctx TempEnvgetter derive real lvalue/cast/Store/readback/otherblocks/rawframe/access/frontier. Original3rows9steps compose with actual store permission frames; SAME ABIbase output heap/temps gives12steps preserving actualABI pointer through currentdistinctblocks. Original X0numeric/tag0 values are overwritten; no nativeagreement/providerpurity/initialwholeaccess identity assumed.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Original context/GPR stores reached twelve fixed headerpointer assignments. No native R0/R30 correspondence/provider availability/purity/initialwholeaccess identity asserted. Header/sourcepaths/nativeFFI-guestmemory/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
