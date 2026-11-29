@@ -1,0 +1,7 @@
+# Common program-load synchronization
+
+Item (b) of the 2026-11-29T01:20Z progress line in the 15:52Z coordinator block. The paired [Tetragon capture](../tetragon-policy-parity-20261129/paired-summary-3.md) measured baseline workers while original loads continued, and native workers after loading. The source correction removes the native-enabled exception from the existing `BPF_PROG_LOAD` read-lock scope in `bpfopt/shim/libbpfrejit_shim.c`.
+
+Both phases now update the existing load-completion timestamp and hold the same lock across an intercepted load. The existing measurement-start wait and snapshot write lock receive baseline load activity as well as native activity. The wait's two-second quiet interval and 180-second bound, every app's workload, and the benchmark framework stay as recorded. The correction applies to every intercepted program load. Current image `4ac11a36f634` continues running its recorded source during the coordinator's rotate.
+
+Run `taskset -c 16,18 python3 kprog/results/startup-sync-20261129/check.py`. It invokes the existing component Make recipe with GCC syntax checking and `/dev/null` as the target, records the dry run and compiler output, and compares the existing canonical shim bytes in memory. The image and base products remain in place. The refreshed-image Tetragon policy capture remains the functional validation step after the rotate; source compilation alone supplies no policy-parity result.

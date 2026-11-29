@@ -476,7 +476,7 @@ long syscall(long number, ...) {
 
     struct shim_native_load_scope native_scope
         __attribute__((cleanup(shim_native_load_scope_end))) = {0};
-    if (cmd == BPF_PROG_LOAD && attr && shim_native_loader_enabled()) {
+    if (cmd == BPF_PROG_LOAD && attr) {
         pthread_rwlock_rdlock(&shim_native_load_lock);
         native_scope.active = 1;
     }
