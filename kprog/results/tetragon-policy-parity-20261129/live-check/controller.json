@@ -1,0 +1,22 @@
+{
+  "pid": 1863683,
+  "status": "failed",
+  "started_utc": "2026-11-29T01:42:37.103055+00:00",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "ORDER=tetragon/observer",
+    "CPUS=8-15",
+    "STATE=/var/tmp/kprog-tmp/perf/tetragon-policy-20261129",
+    "LOGS=/workspaces/repository/kprog/results/tetragon-policy-parity-20261129/live-check/logs",
+    "VNG_FLAGS=--console 65063 --verbose"
+  ],
+  "source_revision": "e28a13ac4beaf2e39066247325f958d102406d5e",
+  "scope": "Frozen Tetragon subset/1x10s/stats-on/8vCPU64G; guest CPUs8-15, imageSH, no timing/batch lock. Dedicated temporary runtime STATE avoids the coordinator rotate state. Read-only policy/error-map observations only.",
+  "dry_run_returncode": 2,
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/tetragon-policy-parity-20261129/run_check.py\", line 79, in <module>\n    raise RuntimeError('Frozen functional check dry run failed')\nRuntimeError: Frozen functional check dry run failed\n",
+  "ended_utc": "2026-11-29T01:42:37.175859+00:00"
+}

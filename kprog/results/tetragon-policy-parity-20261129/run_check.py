@@ -6,12 +6,13 @@ import json
 import os
 import shlex
 import subprocess
+import sys
 import time
 import traceback
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'live-check'
+OUT = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'live-check')
 OUT.mkdir(exist_ok=False)
 PORT = 65063
 os.sched_setaffinity(0, {16, 18})
@@ -70,8 +71,14 @@ try:
             scope='Frozen Tetragon subset/1x10s/stats-on/8vCPU64G; guest CPUs8-15, '
             'imageSH, no timing/batch lock. Dedicated temporary runtime STATE avoids '
             'the coordinator rotate state. Read-only policy/error-map observations only.')
+        # Recursive make -n still executes recipes containing $(MAKE). Keep its
+        # logging loop separate from the actual case ledger.
+        dry_logs = OUT / 'dry-run-logs'
+        dry_logs.mkdir()
+        dry_command = [arg if not arg.startswith('LOGS=') else 'LOGS=' + str(dry_logs)
+                       for arg in command]
         with (OUT / 'dry-run.log').open('wb') as f:
-            result = subprocess.run(command[:1] + ['-n'] + command[1:], cwd=ROOT,
+            result = subprocess.run(dry_command[:1] + ['-n'] + dry_command[1:], cwd=ROOT,
                                     stdout=f, stderr=subprocess.STDOUT)
         state['dry_run_returncode'] = result.returncode
         save()

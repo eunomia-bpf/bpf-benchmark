@@ -26,3 +26,12 @@ No new acceptance gate is introduced. Raw observations, counter vectors,
 query omissions and provenance are in `archived-gap.json`; originals stay
 in the published retry archive. Item b remains unfinished until those
 observations are collected and interpreted.
+
+The first targeted capture attempt (`live-check/`, PID 1863683) stopped in
+its make dry run before starting a guest. Recursive `make -n check` executes
+its logging loop, while the directory-creation line is only printed; this
+produced a missing-log-directory error. The failed controller and dry-run
+log are retained. The recipe now gives dry-run logging its own existing
+directory, so its synthetic case row cannot enter the actual check ledger.
+No benchmark/image change or completed Tetragon measurement resulted from
+that failed preparation. The next attempt uses a new raw-output directory.
