@@ -1,0 +1,411 @@
+{
+  "app": "tetragon/observer",
+  "ended_utc": "2026-11-29T10:18:21Z",
+  "check_pid": 2161493,
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "app_status": "ok",
+  "native_events": {
+    "installed": 288,
+    "failed": 0
+  },
+  "run": "corpus/results/x86_kvm_corpus_20261129_101345_024828",
+  "observer_returncode": 1,
+  "observer_exception": null,
+  "binding_plan_count": 25,
+  "descriptor_kinds": {
+    "string_prefix_maps": [
+      "array_of_maps"
+    ],
+    "string_prefix_maps_heap": [
+      "percpu_array"
+    ]
+  },
+  "policy_review": "kprog/results/core-header-route-20261128/policy-work-x86-map-identity-20261129.json",
+  "phases": {
+    "baseline": {
+      "window": [
+        102.226522,
+        112.294231
+      ],
+      "captures": [
+        {
+          "uptime": 108.05,
+          "inside_window": true,
+          "stress_pids": [
+            1879,
+            1880,
+            1881,
+            1882,
+            1883,
+            1884,
+            1885,
+            1886,
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892
+          ],
+          "recorded_post_total": 2104,
+          "policy_maps": 6
+        },
+        {
+          "uptime": 112.8,
+          "inside_window": false,
+          "stress_pids": [],
+          "recorded_post_total": 2104,
+          "policy_maps": 6
+        },
+        {
+          "uptime": 115.39,
+          "inside_window": false,
+          "stress_pids": [],
+          "recorded_post_total": 2104,
+          "policy_maps": 10
+        }
+      ],
+      "within_window_growth": [
+        {
+          "map_id": 257,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 825
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 514,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 43
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 813,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 1236
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1338,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1416,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1831,
+          "observations": [
+            {
+              "uptime": 108.05,
+              "post": 0
+            }
+          ],
+          "growth": null
+        }
+      ],
+      "workers": [
+        {
+          "config": {
+            "stressors": [
+              "eventfd",
+              "mmap",
+              "udp",
+              "sock",
+              "sockfd",
+              "sockpair"
+            ],
+            "tool": "stress-ng"
+          },
+          "returncode": 0,
+          "duration_s": 10.063707599000011,
+          "stress_results": [
+            "stress-ng: info:  [1879] passed: 6: eventfd (1) mmap (1) udp (1) sock (1) sockfd (1) sockpair (1)",
+            "stress-ng: info:  [1879] failed: 0"
+          ]
+        }
+      ]
+    },
+    "post_rejit": {
+      "window": [
+        166.969414,
+        334.565971
+      ],
+      "captures": [
+        {
+          "uptime": 168.9,
+          "inside_window": true,
+          "stress_pids": [],
+          "recorded_post_total": 1782,
+          "policy_maps": 5
+        },
+        {
+          "uptime": 177.73,
+          "inside_window": true,
+          "stress_pids": [],
+          "recorded_post_total": 1782,
+          "policy_maps": 5
+        },
+        {
+          "uptime": 327.11,
+          "inside_window": true,
+          "stress_pids": [
+            2268,
+            2269,
+            2270,
+            2271,
+            2272,
+            2273,
+            2274,
+            2275,
+            2276,
+            2277,
+            2278,
+            2279,
+            2280,
+            2281
+          ],
+          "recorded_post_total": 1782,
+          "policy_maps": 15
+        }
+      ],
+      "within_window_growth": [
+        {
+          "map_id": 3800,
+          "observations": [
+            {
+              "uptime": 168.9,
+              "post": 934
+            },
+            {
+              "uptime": 177.73,
+              "post": 934
+            },
+            {
+              "uptime": 327.11,
+              "post": 934
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4075,
+          "observations": [
+            {
+              "uptime": 168.9,
+              "post": 64
+            },
+            {
+              "uptime": 177.73,
+              "post": 64
+            },
+            {
+              "uptime": 327.11,
+              "post": 64
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4395,
+          "observations": [
+            {
+              "uptime": 168.9,
+              "post": 784
+            },
+            {
+              "uptime": 177.73,
+              "post": 784
+            },
+            {
+              "uptime": 327.11,
+              "post": 784
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4959,
+          "observations": [
+            {
+              "uptime": 168.9,
+              "post": 0
+            },
+            {
+              "uptime": 177.73,
+              "post": 0
+            },
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 5043,
+          "observations": [
+            {
+              "uptime": 168.9,
+              "post": 0
+            },
+            {
+              "uptime": 177.73,
+              "post": 0
+            },
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 5485,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 5956,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6071,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6152,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6238,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6287,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6370,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6489,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 7041,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 7248,
+          "observations": [
+            {
+              "uptime": 327.11,
+              "post": 0
+            }
+          ],
+          "growth": null
+        }
+      ],
+      "workers": [
+        {
+          "config": {
+            "stressors": [
+              "eventfd",
+              "mmap",
+              "udp",
+              "sock",
+              "sockfd",
+              "sockpair"
+            ],
+            "tool": "stress-ng"
+          },
+          "returncode": 0,
+          "duration_s": 10.06204387400004,
+          "stress_results": [
+            "stress-ng: info:  [2268] passed: 6: eventfd (1) mmap (1) udp (1) sock (1) sockfd (1) sockpair (1)",
+            "stress-ng: info:  [2268] failed: 0"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Tetragon reviewed first per09:17Z. Functional pass and repaired captured map identity, not policy-event equality or complete hardware execution coverage. Baseline has one in-window observation, so no baseline within-window growth estimate; six native maps have multiple observations and zero POST growth, while additional maps have only one. Different windows/map sets and sparse snapshots remain explicit. Latest10:20Z coordinator started Spark11 and queues x86 rotate on this check functional_pass/same image; no x86 rebuild until rotate ends."
+}
