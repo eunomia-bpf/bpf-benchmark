@@ -1,0 +1,3927 @@
+{
+  "order": "todo0 2026-11-28T15:52Z item5; coordinator2026-11-29T17:17Z",
+  "parent_make_pid": 2836203,
+  "check_pid": 2844113,
+  "image": "sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190",
+  "case": {
+    "ended_utc": "2026-11-29T22:39:36Z",
+    "app": "tracee/monitor",
+    "returncode": 0,
+    "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000019_895494",
+    "app_status": "ok",
+    "app_error": "",
+    "app_json": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/apps/tracee__monitor.json",
+    "native": {
+      "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/shim-logs/tracee__monitor.post_rejit.log",
+      "installed": 32,
+      "failed": 0
+    }
+  },
+  "console": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-check/logs/20261129T222601Z-check-tracee_monitor.log",
+  "raw_files": [
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/apps/tracee__monitor.json",
+      "bytes": 13183,
+      "sha256": "49b9e6f7247743f38e8778181c991529c408140400f47fb5f04d4373993a2f70"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/progress.json",
+      "bytes": 103,
+      "sha256": "3009ce16c76fce9562749aa06da7b6191cdc0a36cd7cb72642f884158e10e007"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/result.json",
+      "bytes": 1892,
+      "sha256": "161a104c70db8ec6b75b8dcd7314727ba24ddc14e714d682de4178f1ce08e123"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/shim-logs/tracee__monitor.baseline.log",
+      "bytes": 182581,
+      "sha256": "6e32a7c61eb69a90c6cf4e0495fbe3223d06150561d14af3164ed3ef07a2c4a5"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/shim-logs/tracee__monitor.post_rejit.log",
+      "bytes": 80384,
+      "sha256": "c0194e86ce3dec5f0d0679a4fd2976556c0f1cfa985acc7a69f42909251d7586"
+    },
+    {
+      "path": "corpus/results/arm64_qemu_corpus_19700101_000019_895494/metadata.json",
+      "bytes": 973,
+      "sha256": "4c73e225003453de9f7ac76d769043cbed05a9d9a803dfcdb8aafec3ef456283"
+    }
+  ],
+  "raw_bytes": 279116,
+  "scope": "Closed case of the same frozen TCG functional check; raw status, counters and workers retained.",
+  "limits": [
+    "Native installation receipts and app status are distinct observations.",
+    "This case supplies functional diagnostics; equal policy events and timing causality remain separate."
+  ],
+  "label": "arm-cache-publication-functional",
+  "parsed_loads": {
+    "completed": [
+      {
+        "start_line": 11,
+        "start_seconds": 146.045118,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "39f82ae52884c235",
+        "end_line": 13,
+        "end_seconds": 146.049987,
+        "inclusive_seconds": 0.004868999999985135,
+        "fd": 112,
+        "errno": 0,
+        "kernel_prog_id": 186
+      },
+      {
+        "start_line": 16,
+        "start_seconds": 146.076121,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2,
+        "captured_bytecode_hash": "c922f2517112e7eb",
+        "end_line": 18,
+        "end_seconds": 146.079489,
+        "inclusive_seconds": 0.0033679999999947086,
+        "fd": 112,
+        "errno": 0,
+        "kernel_prog_id": 187
+      },
+      {
+        "start_line": 19,
+        "start_seconds": 146.11031,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "",
+        "prog_type": 29,
+        "prog_type_name": "lsm",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 20,
+        "end_seconds": 146.111998,
+        "inclusive_seconds": 0.001688000000001466,
+        "fd": -1,
+        "errno": 22,
+        "kernel_prog_id": 0
+      },
+      {
+        "start_line": 21,
+        "start_seconds": 146.11964,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 23,
+        "end_seconds": 146.122282,
+        "inclusive_seconds": 0.002642000000008693,
+        "fd": 114,
+        "errno": 0,
+        "kernel_prog_id": 188
+      },
+      {
+        "start_line": 24,
+        "start_seconds": 146.124997,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "libbpf_nametest",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 26,
+        "end_seconds": 146.126977,
+        "inclusive_seconds": 0.0019800000000032014,
+        "fd": 114,
+        "errno": 0,
+        "kernel_prog_id": 189
+      },
+      {
+        "start_line": 29,
+        "start_seconds": 146.13564,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "det_arg_ctx",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 4,
+        "captured_bytecode_hash": "3ae725ddb7d69e19",
+        "end_line": 31,
+        "end_seconds": 146.138592,
+        "inclusive_seconds": 0.0029519999999934043,
+        "fd": 115,
+        "errno": 0,
+        "kernel_prog_id": 190
+      },
+      {
+        "start_line": 36,
+        "start_seconds": 146.146342,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 5,
+        "captured_bytecode_hash": "5779f8b386f4a078",
+        "end_line": 38,
+        "end_seconds": 146.170627,
+        "inclusive_seconds": 0.024284999999991896,
+        "fd": 116,
+        "errno": 0,
+        "kernel_prog_id": 191
+      },
+      {
+        "start_line": 41,
+        "start_seconds": 146.17592,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "security_bpf_kp",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 14,
+        "captured_bytecode_hash": "bfbc513b5b520e69",
+        "original_info": {
+          "line": 44,
+          "seconds": 152.992883,
+          "message": "native-loader jit-info original fd=115 id=192 type=2 name=security_bpf_kp tag=948e419733b77969 jited_len=136 xlated_len=112 nr_jited_ksyms=1 ksym0=0xffff8000835bdb88 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 45,
+          "seconds": 152.993764,
+          "message": "native-loader jit-info native fd=119 id=193 type=2 name=security_bpf_kp tag=59f4a931744dcdc6 jited_len=184 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bd888 ksym1=0x0"
+        },
+        "replacement_line": 46,
+        "replacement_seconds": 152.994368,
+        "end_line": 47,
+        "end_seconds": 153.012592,
+        "inclusive_seconds": 6.836672000000021,
+        "fd": 119,
+        "errno": 0,
+        "kernel_prog_id": 193
+      },
+      {
+        "start_line": 50,
+        "start_seconds": 153.035288,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 52,
+        "end_seconds": 153.03826,
+        "inclusive_seconds": 0.0029719999999997526,
+        "fd": 115,
+        "errno": 0,
+        "kernel_prog_id": 194
+      },
+      {
+        "start_line": 54,
+        "start_seconds": 153.059606,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "",
+        "prog_type": 5,
+        "prog_type_name": "tracepoint",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 56,
+        "end_seconds": 153.062004,
+        "inclusive_seconds": 0.002397999999999456,
+        "fd": 117,
+        "errno": 0,
+        "kernel_prog_id": 195
+      },
+      {
+        "start_line": 65,
+        "start_seconds": 153.285556,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 67,
+        "end_seconds": 153.288108,
+        "inclusive_seconds": 0.0025519999999801257,
+        "fd": 114,
+        "errno": 0,
+        "kernel_prog_id": 196
+      },
+      {
+        "start_line": 73,
+        "start_seconds": 153.583654,
+        "pid": 1436,
+        "tid": 1443,
+        "program": "lsm_bpf_check",
+        "prog_type": 29,
+        "prog_type_name": "lsm",
+        "insn_count": 14,
+        "captured_bytecode_hash": "bfbc513b5b520e69",
+        "original_info": {
+          "line": 75,
+          "seconds": 158.723091,
+          "message": "native-loader jit-info original fd=115 id=197 type=29 name=lsm_bpf_check tag=948e419733b77969 jited_len=136 xlated_len=112 nr_jited_ksyms=1 ksym0=0xffff8000835bd888 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 76,
+          "seconds": 158.724003,
+          "message": "native-loader jit-info native fd=121 id=198 type=29 name=lsm_bpf_check tag=59f4a931744dcdc6 jited_len=184 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bd954 ksym1=0x0"
+        },
+        "replacement_line": 77,
+        "replacement_seconds": 158.734091,
+        "end_line": 78,
+        "end_seconds": 158.751641,
+        "inclusive_seconds": 5.167987000000011,
+        "fd": 121,
+        "errno": 0,
+        "kernel_prog_id": 198
+      },
+      {
+        "start_line": 86,
+        "start_seconds": 159.969239,
+        "pid": 1436,
+        "tid": 1447,
+        "program": "",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2,
+        "captured_bytecode_hash": "bf7505f91f32cdb8",
+        "end_line": 88,
+        "end_seconds": 159.973473,
+        "inclusive_seconds": 0.004234000000025162,
+        "fd": 112,
+        "errno": 0,
+        "kernel_prog_id": 199
+      },
+      {
+        "start_line": 328,
+        "start_seconds": 160.601505,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "",
+        "prog_type": 1,
+        "prog_type_name": "socket_filter",
+        "insn_count": 2,
+        "captured_bytecode_hash": "58255400910d7827",
+        "end_line": 330,
+        "end_seconds": 160.603637,
+        "inclusive_seconds": 0.0021319999999889205,
+        "fd": 5,
+        "errno": 0,
+        "kernel_prog_id": 200
+      },
+      {
+        "start_line": 549,
+        "start_seconds": 167.169419,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "",
+        "prog_type": 5,
+        "prog_type_name": "tracepoint",
+        "insn_count": 6,
+        "captured_bytecode_hash": "7e4864ff1af3e9d4",
+        "end_line": 551,
+        "end_seconds": 167.173869,
+        "inclusive_seconds": 0.004449999999991405,
+        "fd": 23,
+        "errno": 0,
+        "kernel_prog_id": 201
+      },
+      {
+        "start_line": 552,
+        "start_seconds": 167.188258,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "tracepoint__raw",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 29,
+        "captured_bytecode_hash": "0d694aea33f2416a",
+        "original_info": {
+          "line": 554,
+          "seconds": 188.742534,
+          "message": "native-loader jit-info original fd=23 id=202 type=17 name=tracepoint__raw tag=0de68a30ef7f7a4c jited_len=320 xlated_len=248 nr_jited_ksyms=1 ksym0=0xffff8000835bda08 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 555,
+          "seconds": 188.743589,
+          "message": "native-loader jit-info native fd=182 id=203 type=17 name=tracepoint__raw tag=acce632fa2867084 jited_len=336 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bdc64 ksym1=0x0"
+        },
+        "replacement_line": 556,
+        "replacement_seconds": 188.744258,
+        "end_line": 557,
+        "end_seconds": 188.749814,
+        "inclusive_seconds": 21.561555999999996,
+        "fd": 182,
+        "errno": 0,
+        "kernel_prog_id": 203
+      },
+      {
+        "start_line": 558,
+        "start_seconds": 188.772914,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sys_enter_init",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 528,
+        "captured_bytecode_hash": "d3a20020ffb3610b",
+        "original_info": {
+          "line": 560,
+          "seconds": 211.370476,
+          "message": "native-loader jit-info original fd=5 id=204 type=17 name=sys_enter_init tag=8817aacb3a7ca98d jited_len=2624 xlated_len=4128 nr_jited_ksyms=1 ksym0=0xffff8000835be598 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 561,
+          "seconds": 211.371379,
+          "message": "native-loader jit-info native fd=185 id=205 type=17 name=sys_enter_init tag=acce632fa2867084 jited_len=2032 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835bf24c ksym1=0x0"
+        },
+        "replacement_line": 562,
+        "replacement_seconds": 211.372104,
+        "end_line": 563,
+        "end_seconds": 211.386767,
+        "inclusive_seconds": 22.613853000000006,
+        "fd": 185,
+        "errno": 0,
+        "kernel_prog_id": 205
+      },
+      {
+        "start_line": 564,
+        "start_seconds": 211.390332,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sys_enter_submi",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 3717,
+        "captured_bytecode_hash": "e2671a51ce93dd21",
+        "original_info": {
+          "line": 565,
+          "seconds": 234.069709,
+          "message": "native-loader jit-info original fd=5 id=206 type=17 name=sys_enter_submi tag=8931ccc54fb4edb8 jited_len=17616 xlated_len=29888 nr_jited_ksyms=1 ksym0=0xffff8000835bffd0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 566,
+          "seconds": 234.072275,
+          "message": "native-loader jit-info native fd=189 id=207 type=17 name=sys_enter_submi tag=acce632fa2867084 jited_len=14208 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835c5218 ksym1=0x0"
+        },
+        "replacement_line": 567,
+        "replacement_seconds": 234.072813,
+        "end_line": 568,
+        "end_seconds": 234.095463,
+        "inclusive_seconds": 22.705130999999994,
+        "fd": 189,
+        "errno": 0,
+        "kernel_prog_id": 207
+      },
+      {
+        "start_line": 569,
+        "start_seconds": 234.097153,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "tracepoint__raw",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 36,
+        "captured_bytecode_hash": "d40eced0d029c6be",
+        "original_info": {
+          "line": 570,
+          "seconds": 250.114403,
+          "message": "native-loader jit-info original fd=5 id=208 type=17 name=tracepoint__raw tag=63696dbb67b3069f jited_len=352 xlated_len=304 nr_jited_ksyms=1 ksym0=0xffff8000835ca460 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 571,
+          "seconds": 250.118347,
+          "message": "native-loader jit-info native fd=187 id=209 type=17 name=tracepoint__raw tag=acce632fa2867084 jited_len=368 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835ca620 ksym1=0x0"
+        },
+        "replacement_line": 572,
+        "replacement_seconds": 250.119363,
+        "end_line": 573,
+        "end_seconds": 250.13032,
+        "inclusive_seconds": 16.03316700000002,
+        "fd": 187,
+        "errno": 0,
+        "kernel_prog_id": 209
+      },
+      {
+        "start_line": 574,
+        "start_seconds": 250.133817,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sys_exit_init",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 479,
+        "captured_bytecode_hash": "e366751a445b0527",
+        "original_info": {
+          "line": 575,
+          "seconds": 265.389197,
+          "message": "native-loader jit-info original fd=5 id=210 type=17 name=sys_exit_init tag=33a565d1e5c0b67b jited_len=2424 xlated_len=3760 nr_jited_ksyms=1 ksym0=0xffff8000835ca918 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 576,
+          "seconds": 265.389991,
+          "message": "native-loader jit-info native fd=191 id=211 type=17 name=sys_exit_init tag=acce632fa2867084 jited_len=1976 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835cb4dc ksym1=0x0"
+        },
+        "replacement_line": 577,
+        "replacement_seconds": 265.390602,
+        "end_line": 578,
+        "end_seconds": 265.404578,
+        "inclusive_seconds": 15.270761000000022,
+        "fd": 191,
+        "errno": 0,
+        "kernel_prog_id": 211
+      },
+      {
+        "start_line": 579,
+        "start_seconds": 265.406125,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sys_exit_submit",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 2548,
+        "captured_bytecode_hash": "6c510b24c99e7efe",
+        "original_info": {
+          "line": 580,
+          "seconds": 283.929663,
+          "message": "native-loader jit-info original fd=5 id=212 type=17 name=sys_exit_submit tag=332127ac508172d8 jited_len=12584 xlated_len=20472 nr_jited_ksyms=1 ksym0=0xffff8000835cc1d0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 581,
+          "seconds": 283.930713,
+          "message": "native-loader jit-info native fd=194 id=213 type=17 name=sys_exit_submit tag=acce632fa2867084 jited_len=12160 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835cfa20 ksym1=0x0"
+        },
+        "replacement_line": 582,
+        "replacement_seconds": 283.931313,
+        "end_line": 583,
+        "end_seconds": 283.957306,
+        "inclusive_seconds": 18.551181000000042,
+        "fd": 194,
+        "errno": 0,
+        "kernel_prog_id": 213
+      },
+      {
+        "start_line": 584,
+        "start_seconds": 283.959512,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_sys_enter",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 1698,
+        "captured_bytecode_hash": "cbbfa780e0b81a9b",
+        "original_info": {
+          "line": 585,
+          "seconds": 301.083366,
+          "message": "native-loader jit-info original fd=5 id=214 type=17 name=trace_sys_enter tag=05d409944483a869 jited_len=8208 xlated_len=13688 nr_jited_ksyms=1 ksym0=0xffff8000835d41c8 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 586,
+          "seconds": 301.08421,
+          "message": "native-loader jit-info native fd=196 id=215 type=17 name=trace_sys_enter tag=59f4a931744dcdc6 jited_len=7400 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d6854 ksym1=0x0"
+        },
+        "replacement_line": 587,
+        "replacement_seconds": 301.084653,
+        "end_line": 588,
+        "end_seconds": 301.107944,
+        "inclusive_seconds": 17.148431999999957,
+        "fd": 196,
+        "errno": 0,
+        "kernel_prog_id": 215
+      },
+      {
+        "start_line": 589,
+        "start_seconds": 301.10996,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_sys_exit",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 1705,
+        "captured_bytecode_hash": "8373d883dc90424d",
+        "original_info": {
+          "line": 590,
+          "seconds": 318.09621,
+          "message": "native-loader jit-info original fd=5 id=216 type=17 name=trace_sys_exit tag=69b76d052177f5ff jited_len=8240 xlated_len=13744 nr_jited_ksyms=1 ksym0=0xffff8000835d9708 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 591,
+          "seconds": 318.09709,
+          "message": "native-loader jit-info native fd=198 id=217 type=17 name=trace_sys_exit tag=59f4a931744dcdc6 jited_len=7432 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dbdd8 ksym1=0x0"
+        },
+        "replacement_line": 592,
+        "replacement_seconds": 318.097676,
+        "end_line": 593,
+        "end_seconds": 318.119437,
+        "inclusive_seconds": 17.009477000000004,
+        "fd": 198,
+        "errno": 0,
+        "kernel_prog_id": 217
+      },
+      {
+        "start_line": 594,
+        "start_seconds": 318.121256,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ptrace",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "d6aa0fd08b71432f",
+        "original_info": {
+          "line": 595,
+          "seconds": 335.098723,
+          "message": "native-loader jit-info original fd=5 id=218 type=2 name=trace_ptrace tag=8614363db25e5ddd jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835decc8 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 596,
+          "seconds": 335.099697,
+          "message": "native-loader jit-info native fd=199 id=219 type=2 name=trace_ptrace tag=acce632fa2867084 jited_len=1872 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835df8e4 ksym1=0x0"
+        },
+        "replacement_line": 597,
+        "replacement_seconds": 335.100409,
+        "end_line": 598,
+        "end_seconds": 335.114866,
+        "inclusive_seconds": 16.99360999999999,
+        "fd": 199,
+        "errno": 0,
+        "kernel_prog_id": 219
+      },
+      {
+        "start_line": 599,
+        "start_seconds": 335.116564,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_ptrac",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "5e9d1e06829ca371",
+        "original_info": {
+          "line": 600,
+          "seconds": 355.856476,
+          "message": "native-loader jit-info original fd=5 id=220 type=2 name=trace_ret_ptrac tag=8969e88bb1fd0674 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835e0538 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 601,
+          "seconds": 355.857535,
+          "message": "native-loader jit-info native fd=202 id=221 type=2 name=trace_ret_ptrac tag=acce632fa2867084 jited_len=12136 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835e3c2c ksym1=0x0"
+        },
+        "replacement_line": 602,
+        "replacement_seconds": 355.858087,
+        "end_line": 603,
+        "end_seconds": 355.88795,
+        "inclusive_seconds": 20.771386000000007,
+        "fd": 202,
+        "errno": 0,
+        "kernel_prog_id": 221
+      },
+      {
+        "start_line": 604,
+        "start_seconds": 355.889938,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_process_v",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "9a32b5b507fa4fc3",
+        "original_info": {
+          "line": 605,
+          "seconds": 375.675123,
+          "message": "native-loader jit-info original fd=5 id=222 type=2 name=trace_process_v tag=4d54f339ad872b57 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835e83e8 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 606,
+          "seconds": 375.678977,
+          "message": "native-loader jit-info native fd=203 id=223 type=2 name=trace_process_v tag=acce632fa2867084 jited_len=1872 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835e8fcc ksym1=0x0"
+        },
+        "replacement_line": 607,
+        "replacement_seconds": 375.67997,
+        "end_line": 608,
+        "end_seconds": 375.70069,
+        "inclusive_seconds": 19.810752000000036,
+        "fd": 203,
+        "errno": 0,
+        "kernel_prog_id": 223
+      },
+      {
+        "start_line": 609,
+        "start_seconds": 375.707372,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_proce",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "caa4040c6a198698",
+        "original_info": {
+          "line": 610,
+          "seconds": 395.46718,
+          "message": "native-loader jit-info original fd=5 id=224 type=2 name=trace_ret_proce tag=6229e78eea503fa0 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835e9c10 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 611,
+          "seconds": 395.468339,
+          "message": "native-loader jit-info native fd=206 id=225 type=2 name=trace_ret_proce tag=acce632fa2867084 jited_len=12136 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835ed328 ksym1=0x0"
+        },
+        "replacement_line": 612,
+        "replacement_seconds": 395.468809,
+        "end_line": 613,
+        "end_seconds": 395.495591,
+        "inclusive_seconds": 19.78821899999997,
+        "fd": 206,
+        "errno": 0,
+        "kernel_prog_id": 225
+      },
+      {
+        "start_line": 614,
+        "start_seconds": 395.497629,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_arch_prct",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "1dc55b068da0988f",
+        "original_info": {
+          "line": 615,
+          "seconds": 412.049521,
+          "message": "native-loader jit-info original fd=5 id=226 type=2 name=trace_arch_prct tag=8b050060eba86897 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835f1ae0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 616,
+          "seconds": 412.050504,
+          "message": "native-loader jit-info native fd=207 id=227 type=2 name=trace_arch_prct tag=acce632fa2867084 jited_len=1792 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835f26f0 ksym1=0x0"
+        },
+        "replacement_line": 617,
+        "replacement_seconds": 412.050976,
+        "end_line": 618,
+        "end_seconds": 412.065073,
+        "inclusive_seconds": 16.567443999999966,
+        "fd": 207,
+        "errno": 0,
+        "kernel_prog_id": 227
+      },
+      {
+        "start_line": 619,
+        "start_seconds": 412.06707,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_arch_",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "fd0b4efbe4192d29",
+        "original_info": {
+          "line": 620,
+          "seconds": 433.290471,
+          "message": "native-loader jit-info original fd=5 id=228 type=2 name=trace_ret_arch_ tag=7ad574cea71f7a85 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835f3248 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 621,
+          "seconds": 433.291484,
+          "message": "native-loader jit-info native fd=210 id=229 type=2 name=trace_ret_arch_ tag=acce632fa2867084 jited_len=12064 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835f6954 ksym1=0x0"
+        },
+        "replacement_line": 622,
+        "replacement_seconds": 433.292013,
+        "end_line": 623,
+        "end_seconds": 433.317041,
+        "inclusive_seconds": 21.249971000000016,
+        "fd": 210,
+        "errno": 0,
+        "kernel_prog_id": 229
+      },
+      {
+        "start_line": 624,
+        "start_seconds": 433.318644,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_dup",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "b03a4ff7c54f9167",
+        "original_info": {
+          "line": 625,
+          "seconds": 454.438776,
+          "message": "native-loader jit-info original fd=5 id=230 type=2 name=trace_dup tag=87581e79fe222938 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff8000835fb070 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 626,
+          "seconds": 454.439688,
+          "message": "native-loader jit-info native fd=211 id=231 type=2 name=trace_dup tag=acce632fa2867084 jited_len=1872 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835fbc78 ksym1=0x0"
+        },
+        "replacement_line": 627,
+        "replacement_seconds": 454.44041,
+        "end_line": 628,
+        "end_seconds": 454.456836,
+        "inclusive_seconds": 21.138192000000004,
+        "fd": 211,
+        "errno": 0,
+        "kernel_prog_id": 231
+      },
+      {
+        "start_line": 629,
+        "start_seconds": 454.459475,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_dup",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "81563b0424a1060b",
+        "original_info": {
+          "line": 630,
+          "seconds": 476.075396,
+          "message": "native-loader jit-info original fd=5 id=232 type=2 name=trace_ret_dup tag=41f67cf100302c44 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff8000835fc898 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 631,
+          "seconds": 476.07652,
+          "message": "native-loader jit-info native fd=214 id=233 type=2 name=trace_ret_dup tag=acce632fa2867084 jited_len=12136 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835fffac ksym1=0x0"
+        },
+        "replacement_line": 632,
+        "replacement_seconds": 476.077205,
+        "end_line": 633,
+        "end_seconds": 476.102162,
+        "inclusive_seconds": 21.642687000000024,
+        "fd": 214,
+        "errno": 0,
+        "kernel_prog_id": 233
+      },
+      {
+        "start_line": 634,
+        "start_seconds": 476.103742,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_dup2",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "1dc55b068da0988f",
+        "original_info": {
+          "line": 635,
+          "seconds": 496.660843,
+          "message": "native-loader jit-info original fd=5 id=234 type=2 name=trace_dup2 tag=8b050060eba86897 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff800083604758 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 636,
+          "seconds": 496.665767,
+          "message": "native-loader jit-info native fd=215 id=235 type=2 name=trace_dup2 tag=acce632fa2867084 jited_len=1792 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008360535c ksym1=0x0"
+        },
+        "replacement_line": 637,
+        "replacement_seconds": 496.666448,
+        "end_line": 638,
+        "end_seconds": 496.682753,
+        "inclusive_seconds": 20.57901099999998,
+        "fd": 215,
+        "errno": 0,
+        "kernel_prog_id": 235
+      },
+      {
+        "start_line": 639,
+        "start_seconds": 496.684434,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_dup2",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "fd0b4efbe4192d29",
+        "original_info": {
+          "line": 640,
+          "seconds": 522.631845,
+          "message": "native-loader jit-info original fd=5 id=236 type=2 name=trace_ret_dup2 tag=7ad574cea71f7a85 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff800083605ef0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 641,
+          "seconds": 522.635708,
+          "message": "native-loader jit-info native fd=218 id=237 type=2 name=trace_ret_dup2 tag=acce632fa2867084 jited_len=12064 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836095c8 ksym1=0x0"
+        },
+        "replacement_line": 642,
+        "replacement_seconds": 522.637166,
+        "end_line": 643,
+        "end_seconds": 522.666561,
+        "inclusive_seconds": 25.98212699999999,
+        "fd": 218,
+        "errno": 0,
+        "kernel_prog_id": 237
+      },
+      {
+        "start_line": 644,
+        "start_seconds": 522.671184,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_dup3",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 506,
+        "captured_bytecode_hash": "5bb27a4729be247b",
+        "original_info": {
+          "line": 645,
+          "seconds": 540.227767,
+          "message": "native-loader jit-info original fd=5 id=238 type=2 name=trace_dup3 tag=271d539811c4d620 jited_len=2432 xlated_len=3952 nr_jited_ksyms=1 ksym0=0xffff80008360dce0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 646,
+          "seconds": 540.228622,
+          "message": "native-loader jit-info native fd=219 id=239 type=2 name=trace_dup3 tag=acce632fa2867084 jited_len=1872 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008360e8f0 ksym1=0x0"
+        },
+        "replacement_line": 647,
+        "replacement_seconds": 540.229084,
+        "end_line": 648,
+        "end_seconds": 540.245689,
+        "inclusive_seconds": 17.57450499999993,
+        "fd": 219,
+        "errno": 0,
+        "kernel_prog_id": 239
+      },
+      {
+        "start_line": 649,
+        "start_seconds": 540.247217,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "trace_ret_dup3",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2482,
+        "captured_bytecode_hash": "5f3a81765657d7b0",
+        "original_info": {
+          "line": 650,
+          "seconds": 560.418118,
+          "message": "native-loader jit-info original fd=5 id=240 type=2 name=trace_ret_dup3 tag=768bd92517ec63e0 jited_len=12232 xlated_len=19808 nr_jited_ksyms=1 ksym0=0xffff80008360f530 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 651,
+          "seconds": 560.41907,
+          "message": "native-loader jit-info native fd=222 id=241 type=2 name=trace_ret_dup3 tag=acce632fa2867084 jited_len=12136 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083612c14 ksym1=0x0"
+        },
+        "replacement_line": 652,
+        "replacement_seconds": 560.41957,
+        "end_line": 653,
+        "end_seconds": 560.444539,
+        "inclusive_seconds": 20.197321999999986,
+        "fd": 222,
+        "errno": 0,
+        "kernel_prog_id": 241
+      },
+      {
+        "start_line": 654,
+        "start_seconds": 560.450359,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "syscall__execve",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 4165,
+        "captured_bytecode_hash": "b1fff3840cc9095a",
+        "original_info": {
+          "line": 655,
+          "seconds": 587.135932,
+          "message": "native-loader jit-info original fd=5 id=242 type=17 name=syscall__execve tag=90ed06b17acc9f5e jited_len=21320 xlated_len=33600 nr_jited_ksyms=1 ksym0=0xffff8000836173e8 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 656,
+          "seconds": 587.137139,
+          "message": "native-loader jit-info native fd=224 id=243 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30240 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008361d5d0 ksym1=0x0"
+        },
+        "replacement_line": 657,
+        "replacement_seconds": 587.137812,
+        "end_line": 658,
+        "end_seconds": 587.16059,
+        "inclusive_seconds": 26.710230999999908,
+        "fd": 224,
+        "errno": 0,
+        "kernel_prog_id": 243
+      },
+      {
+        "start_line": 659,
+        "start_seconds": 587.163147,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "syscall__execve",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 4191,
+        "captured_bytecode_hash": "558e60c17bd4eb39",
+        "original_info": {
+          "line": 660,
+          "seconds": 613.756436,
+          "message": "native-loader jit-info original fd=5 id=244 type=17 name=syscall__execve tag=123f7f3c3c28e84e jited_len=21440 xlated_len=33792 nr_jited_ksyms=1 ksym0=0xffff800083627528 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 661,
+          "seconds": 613.757398,
+          "message": "native-loader jit-info native fd=226 id=245 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30688 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008362d790 ksym1=0x0"
+        },
+        "replacement_line": 662,
+        "replacement_seconds": 613.757933,
+        "end_line": 663,
+        "end_seconds": 613.781661,
+        "inclusive_seconds": 26.618514000000005,
+        "fd": 226,
+        "errno": 0,
+        "kernel_prog_id": 245
+      },
+      {
+        "start_line": 664,
+        "start_seconds": 613.783869,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "syscall__execve",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 4219,
+        "captured_bytecode_hash": "73e048cfb3085471",
+        "original_info": {
+          "line": 665,
+          "seconds": 639.607494,
+          "message": "native-loader jit-info original fd=5 id=246 type=17 name=syscall__execve tag=8e5aa497a7d091b2 jited_len=21576 xlated_len=34000 nr_jited_ksyms=1 ksym0=0xffff8000836378d0 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 666,
+          "seconds": 639.60868,
+          "message": "native-loader jit-info native fd=228 id=247 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=31456 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008363dbe8 ksym1=0x0"
+        },
+        "replacement_line": 667,
+        "replacement_seconds": 639.60922,
+        "end_line": 668,
+        "end_seconds": 639.632268,
+        "inclusive_seconds": 25.848398999999972,
+        "fd": 228,
+        "errno": 0,
+        "kernel_prog_id": 247
+      },
+      {
+        "start_line": 669,
+        "start_seconds": 639.635221,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "syscall__execve",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 4245,
+        "captured_bytecode_hash": "6e2cb98307aa4fa0",
+        "original_info": {
+          "line": 670,
+          "seconds": 666.104716,
+          "message": "native-loader jit-info original fd=5 id=248 type=17 name=syscall__execve tag=cd3b905d8ab09ea8 jited_len=21696 xlated_len=34192 nr_jited_ksyms=1 ksym0=0xffff8000836491c8 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 671,
+          "seconds": 666.105699,
+          "message": "native-loader jit-info native fd=230 id=249 type=17 name=syscall__execve tag=59f4a931744dcdc6 jited_len=30976 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008364f578 ksym1=0x0"
+        },
+        "replacement_line": 672,
+        "replacement_seconds": 666.106557,
+        "end_line": 673,
+        "end_seconds": 666.134364,
+        "inclusive_seconds": 26.499143000000004,
+        "fd": 230,
+        "errno": 0,
+        "kernel_prog_id": 249
+      },
+      {
+        "start_line": 674,
+        "start_seconds": 666.136518,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sys_dup_exit_ta",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 2353,
+        "captured_bytecode_hash": "ae2f191869b2ced5",
+        "original_info": {
+          "line": 675,
+          "seconds": 686.167854,
+          "message": "native-loader jit-info original fd=5 id=250 type=2 name=sys_dup_exit_ta tag=5bf010f9201dfac2 jited_len=11192 xlated_len=18640 nr_jited_ksyms=2 ksym0=0xffff800083659858 ksym1=0xffff8000835bd950"
+        },
+        "native_info": {
+          "line": 676,
+          "seconds": 686.173207,
+          "message": "native-loader jit-info native fd=232 id=251 type=2 name=sys_dup_exit_ta tag=59f4a931744dcdc6 jited_len=9168 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008365cc60 ksym1=0x0"
+        },
+        "replacement_line": 677,
+        "replacement_seconds": 686.174286,
+        "end_line": 678,
+        "end_seconds": 686.199752,
+        "inclusive_seconds": 20.063233999999966,
+        "fd": 232,
+        "errno": 0,
+        "kernel_prog_id": 251
+      },
+      {
+        "start_line": 679,
+        "start_seconds": 686.203839,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "tracepoint__sch",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 4263,
+        "captured_bytecode_hash": "4c35b9f88b4e6b81",
+        "original_info": {
+          "line": 680,
+          "seconds": 710.65188,
+          "message": "native-loader jit-info original fd=5 id=252 type=17 name=tracepoint__sch tag=f1e0589340a1d219 jited_len=20144 xlated_len=33552 nr_jited_ksyms=1 ksym0=0xffff800083660558 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 681,
+          "seconds": 710.65325,
+          "message": "native-loader jit-info native fd=234 id=253 type=17 name=tracepoint__sch tag=59f4a931744dcdc6 jited_len=17336 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083666114 ksym1=0x0"
+        },
+        "replacement_line": 682,
+        "replacement_seconds": 710.653798,
+        "end_line": 683,
+        "end_seconds": 710.684619,
+        "inclusive_seconds": 24.48077999999998,
+        "fd": 234,
+        "errno": 0,
+        "kernel_prog_id": 253
+      },
+      {
+        "start_line": 684,
+        "start_seconds": 710.68642,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "sched_process_f",
+        "prog_type": 17,
+        "prog_type_name": "raw_tracepoint",
+        "insn_count": 1036,
+        "captured_bytecode_hash": "3c1c3304dafae05e",
+        "original_info": {
+          "line": 685,
+          "seconds": 731.575607,
+          "message": "native-loader jit-info original fd=5 id=254 type=17 name=sched_process_f tag=52c0950110840922 jited_len=4752 xlated_len=7584 nr_jited_ksyms=1 ksym0=0xffff80008366c930 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 686,
+          "seconds": 731.576687,
+          "message": "native-loader jit-info native fd=231 id=255 type=17 name=sched_process_f tag=59f4a931744dcdc6 jited_len=4544 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008366df10 ksym1=0x0"
+        },
+        "replacement_line": 687,
+        "replacement_seconds": 731.578749,
+        "end_line": 688,
+        "end_seconds": 731.601791,
+        "inclusive_seconds": 20.91537100000005,
+        "fd": 231,
+        "errno": 0,
+        "kernel_prog_id": 255
+      },
+      {
+        "start_line": 689,
+        "start_seconds": 731.605487,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "lkm_seeker_modt",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 13815,
+        "captured_bytecode_hash": "23dc0f59981bec4a",
+        "original_info": {
+          "line": 690,
+          "seconds": 769.687657,
+          "message": "native-loader jit-info original fd=5 id=256 type=2 name=lkm_seeker_modt tag=4c75597a94bbc6be jited_len=60336 xlated_len=103984 nr_jited_ksyms=1 ksym0=0xffff80008366f790 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 691,
+          "seconds": 769.688625,
+          "message": "native-loader jit-info native fd=237 id=257 type=2 name=lkm_seeker_modt tag=acce632fa2867084 jited_len=51288 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff800083681898 ksym1=0x0"
+        },
+        "replacement_line": 692,
+        "replacement_seconds": 769.689257,
+        "end_line": 693,
+        "end_seconds": 769.716,
+        "inclusive_seconds": 38.11051299999997,
+        "fd": 237,
+        "errno": 0,
+        "kernel_prog_id": 257
+      },
+      {
+        "start_line": 694,
+        "start_seconds": 769.717553,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "heartbeat_captu",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 27,
+        "captured_bytecode_hash": "49fe59e5a11a5c3b",
+        "original_info": {
+          "line": 695,
+          "seconds": 786.990382,
+          "message": "native-loader jit-info original fd=5 id=258 type=2 name=heartbeat_captu tag=4e4ceb9beede1026 jited_len=224 xlated_len=248 nr_jited_ksyms=1 ksym0=0xffff8000835bdf20 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 696,
+          "seconds": 786.992182,
+          "message": "native-loader jit-info native fd=236 id=259 type=2 name=heartbeat_captu tag=59f4a931744dcdc6 jited_len=280 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008369435c ksym1=0x0"
+        },
+        "replacement_line": 697,
+        "replacement_seconds": 786.992782,
+        "end_line": 698,
+        "end_seconds": 787.016003,
+        "inclusive_seconds": 17.298450000000003,
+        "fd": 236,
+        "errno": 0,
+        "kernel_prog_id": 259
+      },
+      {
+        "start_line": 699,
+        "start_seconds": 787.01803,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "uprobe_lkm_seek",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 1413,
+        "captured_bytecode_hash": "0839b507c3d7371e",
+        "original_info": {
+          "line": 700,
+          "seconds": 806.442401,
+          "message": "native-loader jit-info original fd=5 id=260 type=2 name=uprobe_lkm_seek tag=bce58f37a4137d08 jited_len=5968 xlated_len=10112 nr_jited_ksyms=1 ksym0=0xffff800083694568 ksym1=0x0"
+        },
+        "native_info": {
+          "line": 701,
+          "seconds": 806.443379,
+          "message": "native-loader jit-info native fd=238 id=261 type=2 name=uprobe_lkm_seek tag=59f4a931744dcdc6 jited_len=5688 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000836961e8 ksym1=0x0"
+        },
+        "replacement_line": 702,
+        "replacement_seconds": 806.443809,
+        "end_line": 703,
+        "end_seconds": 806.467055,
+        "inclusive_seconds": 19.449025000000006,
+        "fd": 238,
+        "errno": 0,
+        "kernel_prog_id": 261
+      }
+    ],
+    "unfinished": [
+      {
+        "start_line": 704,
+        "start_seconds": 806.469082,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "uprobe_lkm_seek",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 1050,
+        "captured_bytecode_hash": "54150b83882b05d1"
+      }
+    ],
+    "replacements": 32,
+    "errors": []
+  },
+  "installed_programs": 32,
+  "load_errors": [],
+  "unfinished_loads": [
+    {
+      "start_line": 704,
+      "start_seconds": 806.469082,
+      "pid": 1436,
+      "tid": 1442,
+      "program": "uprobe_lkm_seek",
+      "prog_type": 2,
+      "prog_type_name": "kprobe",
+      "insn_count": 1050,
+      "captured_bytecode_hash": "54150b83882b05d1"
+    }
+  ],
+  "phase_records": {
+    "baseline": {
+      "bpf": {
+        "18": {
+          "bytes_jited": 320,
+          "bytes_xlated": 248,
+          "id": 18,
+          "name": "tracepoint__raw",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "19": {
+          "bytes_jited": 2624,
+          "bytes_xlated": 4128,
+          "id": 19,
+          "name": "sys_enter_init",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "20": {
+          "bytes_jited": 17616,
+          "bytes_xlated": 29888,
+          "id": 20,
+          "name": "sys_enter_submi",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "21": {
+          "bytes_jited": 352,
+          "bytes_xlated": 304,
+          "id": 21,
+          "name": "tracepoint__raw",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "22": {
+          "bytes_jited": 2416,
+          "bytes_xlated": 3760,
+          "id": 22,
+          "name": "sys_exit_init",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "23": {
+          "bytes_jited": 12576,
+          "bytes_xlated": 20472,
+          "id": 23,
+          "name": "sys_exit_submit",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "24": {
+          "bytes_jited": 8200,
+          "bytes_xlated": 13688,
+          "id": 24,
+          "name": "trace_sys_enter",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "25": {
+          "bytes_jited": 8232,
+          "bytes_xlated": 13744,
+          "id": 25,
+          "name": "trace_sys_exit",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "26": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 26,
+          "name": "trace_ptrace",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "27": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 27,
+          "name": "trace_ret_ptrac",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "28": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 28,
+          "name": "trace_process_v",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "29": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 29,
+          "name": "trace_ret_proce",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "30": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 30,
+          "name": "trace_arch_prct",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "31": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 31,
+          "name": "trace_ret_arch_",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "32": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 32,
+          "name": "trace_dup",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "33": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 33,
+          "name": "trace_ret_dup",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "34": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 34,
+          "name": "trace_dup2",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "35": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 35,
+          "name": "trace_ret_dup2",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "36": {
+          "bytes_jited": 2432,
+          "bytes_xlated": 3952,
+          "id": 36,
+          "name": "trace_dup3",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "37": {
+          "bytes_jited": 12232,
+          "bytes_xlated": 19808,
+          "id": 37,
+          "name": "trace_ret_dup3",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "38": {
+          "bytes_jited": 21312,
+          "bytes_xlated": 33600,
+          "id": 38,
+          "name": "syscall__execve",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "39": {
+          "bytes_jited": 21432,
+          "bytes_xlated": 33792,
+          "id": 39,
+          "name": "syscall__execve",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "40": {
+          "bytes_jited": 21568,
+          "bytes_xlated": 34000,
+          "id": 40,
+          "name": "syscall__execve",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "41": {
+          "bytes_jited": 21688,
+          "bytes_xlated": 34192,
+          "id": 41,
+          "name": "syscall__execve",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "42": {
+          "bytes_jited": 11184,
+          "bytes_xlated": 18640,
+          "id": 42,
+          "name": "sys_dup_exit_ta",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "43": {
+          "bytes_jited": 20160,
+          "bytes_xlated": 33552,
+          "id": 43,
+          "name": "tracepoint__sch",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "44": {
+          "bytes_jited": 4752,
+          "bytes_xlated": 7584,
+          "id": 44,
+          "name": "sched_process_f",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "45": {
+          "bytes_jited": 60168,
+          "bytes_xlated": 103984,
+          "id": 45,
+          "name": "lkm_seeker_modt",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "46": {
+          "bytes_jited": 224,
+          "bytes_xlated": 248,
+          "id": 46,
+          "name": "heartbeat_captu",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "47": {
+          "bytes_jited": 5960,
+          "bytes_xlated": 10112,
+          "id": 47,
+          "name": "uprobe_lkm_seek",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "48": {
+          "bytes_jited": 4672,
+          "bytes_xlated": 7704,
+          "id": 48,
+          "name": "uprobe_lkm_seek",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "49": {
+          "bytes_jited": 62632,
+          "bytes_xlated": 108512,
+          "id": 49,
+          "name": "lkm_seeker_kset",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        },
+        "50": {
+          "bytes_jited": 920,
+          "bytes_xlated": 1048,
+          "id": 50,
+          "name": "lkm_seeker_mod_",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "kprobe"
+        }
+      },
+      "workloads": [
+        {
+          "command": [
+            "/usr/bin/stress-ng",
+            "--cap",
+            "1",
+            "--set",
+            "1",
+            "--sigfd",
+            "1",
+            "--eventfd",
+            "1",
+            "--kill",
+            "1",
+            "--futex",
+            "1",
+            "--prctl",
+            "1",
+            "--timeout",
+            "10s",
+            "--metrics-brief",
+            "--temp-path",
+            "/var/tmp/bpfrejit-runtime/85460cc1"
+          ],
+          "config": {
+            "stressors": [
+              "cap",
+              "set",
+              "sigfd",
+              "eventfd",
+              "kill",
+              "futex",
+              "prctl"
+            ],
+            "tool": "stress-ng"
+          },
+          "duration_s": 10.732648128000001,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "stress-ng: info:  [989] setting to a 10 secs run per stressor\nstress-ng: info:  [989] dispatching hogs: 1 cap, 1 set, 1 sigfd, 1 eventfd, 1 kill, 1 futex, 1 prctl\nstress-ng: info:  [989] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [989] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [989]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [989] cap                5015     10.02      0.83      3.03       500.44        1300.45\nstress-ng: metrc: [989] set                1255     10.01      1.88      2.11       125.42         314.82\nstress-ng: metrc: [989] sigfd             39786     10.02      2.42      4.24      3969.76        5975.66\nstress-ng: metrc: [989] eventfd            6246     10.02      1.29      2.88       623.45        1497.16\nstress-ng: metrc: [989] kill               6665     10.01      1.69      5.25       665.55         960.09\nstress-ng: metrc: [989] futex             30524     20.04      2.77      5.96      1523.16        3494.73\nstress-ng: metrc: [989] prctl               407     10.02      1.95      2.27        40.60          96.59\nstress-ng: info:  [989] skipped: 0\nstress-ng: info:  [989] passed: 7: cap (1) set (1) sigfd (1) eventfd (1) kill (1) futex (1) prctl (1)\nstress-ng: info:  [989] failed: 0\nstress-ng: info:  [989] metrics untrustworthy: 0\nstress-ng: info:  [989] successful run completed in 10.06 secs",
+          "workload_name": "stress_ng_tracee_syscall_hot"
+        }
+      ]
+    },
+    "post_rejit": {
+      "bpf": {
+        "203": {
+          "bytes_jited": 336,
+          "bytes_xlated": 16,
+          "id": 203,
+          "name": "tracepoint__raw",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        },
+        "205": {
+          "bytes_jited": 2032,
+          "bytes_xlated": 16,
+          "id": 205,
+          "name": "sys_enter_init",
+          "run_cnt_delta": 0,
+          "run_time_ns_delta": 0,
+          "type": "raw_tracepoint"
+        }
+      },
+      "workloads": [
+        {
+          "command": [
+            "/usr/bin/stress-ng",
+            "--cap",
+            "1",
+            "--set",
+            "1",
+            "--sigfd",
+            "1",
+            "--eventfd",
+            "1",
+            "--kill",
+            "1",
+            "--futex",
+            "1",
+            "--prctl",
+            "1",
+            "--timeout",
+            "10s",
+            "--metrics-brief",
+            "--temp-path",
+            "/var/tmp/bpfrejit-runtime/85460cc1"
+          ],
+          "config": {
+            "stressors": [
+              "cap",
+              "set",
+              "sigfd",
+              "eventfd",
+              "kill",
+              "futex",
+              "prctl"
+            ],
+            "tool": "stress-ng"
+          },
+          "duration_s": 10.562074064,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "stress-ng: info:  [1981] setting to a 10 secs run per stressor\nstress-ng: info:  [1981] dispatching hogs: 1 cap, 1 set, 1 sigfd, 1 eventfd, 1 kill, 1 futex, 1 prctl\nstress-ng: info:  [1981] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [1981] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1981]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1981] cap                8474     10.00      0.92      3.00       847.15        2164.02\nstress-ng: metrc: [1981] set                1377     10.01      1.65      2.47       137.62         333.82\nstress-ng: metrc: [1981] sigfd             41803     10.02      2.06      4.22      4171.52        6654.33\nstress-ng: metrc: [1981] eventfd            7847     10.00      0.86      3.82       784.33        1677.75\nstress-ng: metrc: [1981] kill               7134     10.01      1.44      5.23       712.97        1069.37\nstress-ng: metrc: [1981] futex             43234     20.03      2.25      6.90      2158.83        4725.05\nstress-ng: metrc: [1981] prctl               381     10.01      2.01      1.41        38.06         111.47\nstress-ng: info:  [1981] skipped: 0\nstress-ng: info:  [1981] passed: 7: cap (1) set (1) sigfd (1) eventfd (1) kill (1) futex (1) prctl (1)\nstress-ng: info:  [1981] failed: 0\nstress-ng: info:  [1981] metrics untrustworthy: 0\nstress-ng: info:  [1981] successful run completed in 10.05 secs",
+          "workload_name": "stress_ng_tracee_syscall_hot"
+        }
+      ]
+    }
+  },
+  "active_rows_without_native_receipt": [],
+  "workers": {
+    "baseline": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sigfd",
+          "1",
+          "--eventfd",
+          "1",
+          "--kill",
+          "1",
+          "--futex",
+          "1",
+          "--prctl",
+          "1",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/85460cc1"
+        ],
+        "config": {
+          "stressors": [
+            "cap",
+            "set",
+            "sigfd",
+            "eventfd",
+            "kill",
+            "futex",
+            "prctl"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 10.732648128000001,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [989] setting to a 10 secs run per stressor\nstress-ng: info:  [989] dispatching hogs: 1 cap, 1 set, 1 sigfd, 1 eventfd, 1 kill, 1 futex, 1 prctl\nstress-ng: info:  [989] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [989] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [989]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [989] cap                5015     10.02      0.83      3.03       500.44        1300.45\nstress-ng: metrc: [989] set                1255     10.01      1.88      2.11       125.42         314.82\nstress-ng: metrc: [989] sigfd             39786     10.02      2.42      4.24      3969.76        5975.66\nstress-ng: metrc: [989] eventfd            6246     10.02      1.29      2.88       623.45        1497.16\nstress-ng: metrc: [989] kill               6665     10.01      1.69      5.25       665.55         960.09\nstress-ng: metrc: [989] futex             30524     20.04      2.77      5.96      1523.16        3494.73\nstress-ng: metrc: [989] prctl               407     10.02      1.95      2.27        40.60          96.59\nstress-ng: info:  [989] skipped: 0\nstress-ng: info:  [989] passed: 7: cap (1) set (1) sigfd (1) eventfd (1) kill (1) futex (1) prctl (1)\nstress-ng: info:  [989] failed: 0\nstress-ng: info:  [989] metrics untrustworthy: 0\nstress-ng: info:  [989] successful run completed in 10.06 secs",
+        "workload_name": "stress_ng_tracee_syscall_hot"
+      }
+    ],
+    "post_rejit": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sigfd",
+          "1",
+          "--eventfd",
+          "1",
+          "--kill",
+          "1",
+          "--futex",
+          "1",
+          "--prctl",
+          "1",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/85460cc1"
+        ],
+        "config": {
+          "stressors": [
+            "cap",
+            "set",
+            "sigfd",
+            "eventfd",
+            "kill",
+            "futex",
+            "prctl"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 10.562074064,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [1981] setting to a 10 secs run per stressor\nstress-ng: info:  [1981] dispatching hogs: 1 cap, 1 set, 1 sigfd, 1 eventfd, 1 kill, 1 futex, 1 prctl\nstress-ng: info:  [1981] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: metrc: [1981] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1981]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1981] cap                8474     10.00      0.92      3.00       847.15        2164.02\nstress-ng: metrc: [1981] set                1377     10.01      1.65      2.47       137.62         333.82\nstress-ng: metrc: [1981] sigfd             41803     10.02      2.06      4.22      4171.52        6654.33\nstress-ng: metrc: [1981] eventfd            7847     10.00      0.86      3.82       784.33        1677.75\nstress-ng: metrc: [1981] kill               7134     10.01      1.44      5.23       712.97        1069.37\nstress-ng: metrc: [1981] futex             43234     20.03      2.25      6.90      2158.83        4725.05\nstress-ng: metrc: [1981] prctl               381     10.01      2.01      1.41        38.06         111.47\nstress-ng: info:  [1981] skipped: 0\nstress-ng: info:  [1981] passed: 7: cap (1) set (1) sigfd (1) eventfd (1) kill (1) futex (1) prctl (1)\nstress-ng: info:  [1981] failed: 0\nstress-ng: info:  [1981] metrics untrustworthy: 0\nstress-ng: info:  [1981] successful run completed in 10.05 secs",
+        "workload_name": "stress_ng_tracee_syscall_hot"
+      }
+    ]
+  },
+  "parsed_case": {
+    "date": "arm-cache-publication-functional",
+    "source": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/apps/tracee__monitor.json",
+    "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000019_895494/details/shim-logs/tracee__monitor.post_rejit.log",
+    "summary_row": {
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000019_895494",
+      "provenance": "explicit recorded case"
+    },
+    "status": "ok",
+    "error": "",
+    "phases": {
+      "baseline": {
+        "rows": [
+          {
+            "bytes_jited": 320,
+            "bytes_xlated": 248,
+            "id": 18,
+            "name": "tracepoint__raw",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 2624,
+            "bytes_xlated": 4128,
+            "id": 19,
+            "name": "sys_enter_init",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 17616,
+            "bytes_xlated": 29888,
+            "id": 20,
+            "name": "sys_enter_submi",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 352,
+            "bytes_xlated": 304,
+            "id": 21,
+            "name": "tracepoint__raw",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 2416,
+            "bytes_xlated": 3760,
+            "id": 22,
+            "name": "sys_exit_init",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 12576,
+            "bytes_xlated": 20472,
+            "id": 23,
+            "name": "sys_exit_submit",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 8200,
+            "bytes_xlated": 13688,
+            "id": 24,
+            "name": "trace_sys_enter",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 8232,
+            "bytes_xlated": 13744,
+            "id": 25,
+            "name": "trace_sys_exit",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 26,
+            "name": "trace_ptrace",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 27,
+            "name": "trace_ret_ptrac",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 28,
+            "name": "trace_process_v",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 29,
+            "name": "trace_ret_proce",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 30,
+            "name": "trace_arch_prct",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 31,
+            "name": "trace_ret_arch_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 32,
+            "name": "trace_dup",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 33,
+            "name": "trace_ret_dup",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 34,
+            "name": "trace_dup2",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 35,
+            "name": "trace_ret_dup2",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 2432,
+            "bytes_xlated": 3952,
+            "id": 36,
+            "name": "trace_dup3",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 12232,
+            "bytes_xlated": 19808,
+            "id": 37,
+            "name": "trace_ret_dup3",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 21312,
+            "bytes_xlated": 33600,
+            "id": 38,
+            "name": "syscall__execve",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 21432,
+            "bytes_xlated": 33792,
+            "id": 39,
+            "name": "syscall__execve",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 21568,
+            "bytes_xlated": 34000,
+            "id": 40,
+            "name": "syscall__execve",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 21688,
+            "bytes_xlated": 34192,
+            "id": 41,
+            "name": "syscall__execve",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 11184,
+            "bytes_xlated": 18640,
+            "id": 42,
+            "name": "sys_dup_exit_ta",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 20160,
+            "bytes_xlated": 33552,
+            "id": 43,
+            "name": "tracepoint__sch",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 4752,
+            "bytes_xlated": 7584,
+            "id": 44,
+            "name": "sched_process_f",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint"
+          },
+          {
+            "bytes_jited": 60168,
+            "bytes_xlated": 103984,
+            "id": 45,
+            "name": "lkm_seeker_modt",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 248,
+            "id": 46,
+            "name": "heartbeat_captu",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 5960,
+            "bytes_xlated": 10112,
+            "id": 47,
+            "name": "uprobe_lkm_seek",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 4672,
+            "bytes_xlated": 7704,
+            "id": 48,
+            "name": "uprobe_lkm_seek",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 62632,
+            "bytes_xlated": 108512,
+            "id": 49,
+            "name": "lkm_seeker_kset",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 920,
+            "bytes_xlated": 1048,
+            "id": 50,
+            "name": "lkm_seeker_mod_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "raw_tracepoint",
+              "tracepoint__raw"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 320,
+                "bytes_xlated": 248,
+                "id": 18,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              },
+              {
+                "bytes_jited": 352,
+                "bytes_xlated": 304,
+                "id": 21,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sys_enter_init"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2624,
+                "bytes_xlated": 4128,
+                "id": 19,
+                "name": "sys_enter_init",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sys_enter_submi"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 17616,
+                "bytes_xlated": 29888,
+                "id": 20,
+                "name": "sys_enter_submi",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sys_exit_init"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2416,
+                "bytes_xlated": 3760,
+                "id": 22,
+                "name": "sys_exit_init",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sys_exit_submit"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12576,
+                "bytes_xlated": 20472,
+                "id": 23,
+                "name": "sys_exit_submit",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "trace_sys_enter"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 8200,
+                "bytes_xlated": 13688,
+                "id": 24,
+                "name": "trace_sys_enter",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "trace_sys_exit"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 8232,
+                "bytes_xlated": 13744,
+                "id": 25,
+                "name": "trace_sys_exit",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ptrace"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 26,
+                "name": "trace_ptrace",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_ptrac"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 27,
+                "name": "trace_ret_ptrac",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_process_v"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 28,
+                "name": "trace_process_v",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_proce"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 29,
+                "name": "trace_ret_proce",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_arch_prct"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 30,
+                "name": "trace_arch_prct",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_arch_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 31,
+                "name": "trace_ret_arch_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_dup"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 32,
+                "name": "trace_dup",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_dup"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 33,
+                "name": "trace_ret_dup",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_dup2"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 34,
+                "name": "trace_dup2",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_dup2"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 35,
+                "name": "trace_ret_dup2",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_dup3"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2432,
+                "bytes_xlated": 3952,
+                "id": 36,
+                "name": "trace_dup3",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "trace_ret_dup3"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 12232,
+                "bytes_xlated": 19808,
+                "id": 37,
+                "name": "trace_ret_dup3",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "syscall__execve"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 21312,
+                "bytes_xlated": 33600,
+                "id": 38,
+                "name": "syscall__execve",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              },
+              {
+                "bytes_jited": 21432,
+                "bytes_xlated": 33792,
+                "id": 39,
+                "name": "syscall__execve",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              },
+              {
+                "bytes_jited": 21568,
+                "bytes_xlated": 34000,
+                "id": 40,
+                "name": "syscall__execve",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              },
+              {
+                "bytes_jited": 21688,
+                "bytes_xlated": 34192,
+                "id": 41,
+                "name": "syscall__execve",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "sys_dup_exit_ta"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 11184,
+                "bytes_xlated": 18640,
+                "id": 42,
+                "name": "sys_dup_exit_ta",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "tracepoint__sch"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 20160,
+                "bytes_xlated": 33552,
+                "id": 43,
+                "name": "tracepoint__sch",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sched_process_f"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 4752,
+                "bytes_xlated": 7584,
+                "id": 44,
+                "name": "sched_process_f",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "lkm_seeker_modt"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 60168,
+                "bytes_xlated": 103984,
+                "id": 45,
+                "name": "lkm_seeker_modt",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "heartbeat_captu"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 248,
+                "id": 46,
+                "name": "heartbeat_captu",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "uprobe_lkm_seek"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 5960,
+                "bytes_xlated": 10112,
+                "id": 47,
+                "name": "uprobe_lkm_seek",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              },
+              {
+                "bytes_jited": 4672,
+                "bytes_xlated": 7704,
+                "id": 48,
+                "name": "uprobe_lkm_seek",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "lkm_seeker_kset"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 62632,
+                "bytes_xlated": 108512,
+                "id": 49,
+                "name": "lkm_seeker_kset",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "kprobe",
+              "lkm_seeker_mod_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 920,
+                "bytes_xlated": 1048,
+                "id": 50,
+                "name": "lkm_seeker_mod_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          }
+        ],
+        "tagged_groups": [],
+        "calls": 0,
+        "time_ns": 0,
+        "ns_per_call": null
+      },
+      "post_rejit": {
+        "rows": [
+          {
+            "bytes_jited": 336,
+            "bytes_xlated": 16,
+            "id": 203,
+            "name": "tracepoint__raw",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 23,
+                "id": 202,
+                "type": 17,
+                "name": "tracepoint__raw",
+                "tag": "0de68a30ef7f7a4c",
+                "jited_bytes": 320,
+                "xlated_bytes": 248,
+                "line": 554,
+                "seconds": 188.742534
+              },
+              "native": {
+                "kind": "native",
+                "fd": 182,
+                "id": 203,
+                "type": 17,
+                "name": "tracepoint__raw",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 336,
+                "xlated_bytes": 16,
+                "line": 555,
+                "seconds": 188.743589
+              },
+              "load_start_line": 552,
+              "pid": 1436
+            }
+          },
+          {
+            "bytes_jited": 2032,
+            "bytes_xlated": 16,
+            "id": 205,
+            "name": "sys_enter_init",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "raw_tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 5,
+                "id": 204,
+                "type": 17,
+                "name": "sys_enter_init",
+                "tag": "8817aacb3a7ca98d",
+                "jited_bytes": 2624,
+                "xlated_bytes": 4128,
+                "line": 560,
+                "seconds": 211.370476
+              },
+              "native": {
+                "kind": "native",
+                "fd": 185,
+                "id": 205,
+                "type": 17,
+                "name": "sys_enter_init",
+                "tag": "acce632fa2867084",
+                "jited_bytes": 2032,
+                "xlated_bytes": 16,
+                "line": 561,
+                "seconds": 211.371379
+              },
+              "load_start_line": 558,
+              "pid": 1436
+            }
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "raw_tracepoint",
+              "tracepoint__raw"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 336,
+                "bytes_xlated": 16,
+                "id": 203,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 202,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "0de68a30ef7f7a4c",
+                    "jited_bytes": 320,
+                    "xlated_bytes": 248,
+                    "line": 554,
+                    "seconds": 188.742534
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 182,
+                    "id": 203,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 336,
+                    "xlated_bytes": 16,
+                    "line": 555,
+                    "seconds": 188.743589
+                  },
+                  "load_start_line": 552,
+                  "pid": 1436
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              "raw_tracepoint",
+              "sys_enter_init"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2032,
+                "bytes_xlated": 16,
+                "id": 205,
+                "name": "sys_enter_init",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 5,
+                    "id": 204,
+                    "type": 17,
+                    "name": "sys_enter_init",
+                    "tag": "8817aacb3a7ca98d",
+                    "jited_bytes": 2624,
+                    "xlated_bytes": 4128,
+                    "line": 560,
+                    "seconds": 211.370476
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 185,
+                    "id": 205,
+                    "type": 17,
+                    "name": "sys_enter_init",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2032,
+                    "xlated_bytes": 16,
+                    "line": 561,
+                    "seconds": 211.371379
+                  },
+                  "load_start_line": 558,
+                  "pid": 1436
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          }
+        ],
+        "tagged_groups": [
+          {
+            "key": [
+              17,
+              "tracepoint__raw",
+              "0de68a30ef7f7a4c",
+              248
+            ],
+            "rows": [
+              {
+                "bytes_jited": 336,
+                "bytes_xlated": 16,
+                "id": 203,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 202,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "0de68a30ef7f7a4c",
+                    "jited_bytes": 320,
+                    "xlated_bytes": 248,
+                    "line": 554,
+                    "seconds": 188.742534
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 182,
+                    "id": 203,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 336,
+                    "xlated_bytes": 16,
+                    "line": 555,
+                    "seconds": 188.743589
+                  },
+                  "load_start_line": 552,
+                  "pid": 1436
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          },
+          {
+            "key": [
+              17,
+              "sys_enter_init",
+              "8817aacb3a7ca98d",
+              4128
+            ],
+            "rows": [
+              {
+                "bytes_jited": 2032,
+                "bytes_xlated": 16,
+                "id": 205,
+                "name": "sys_enter_init",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 5,
+                    "id": 204,
+                    "type": 17,
+                    "name": "sys_enter_init",
+                    "tag": "8817aacb3a7ca98d",
+                    "jited_bytes": 2624,
+                    "xlated_bytes": 4128,
+                    "line": 560,
+                    "seconds": 211.370476
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 185,
+                    "id": 205,
+                    "type": 17,
+                    "name": "sys_enter_init",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 2032,
+                    "xlated_bytes": 16,
+                    "line": 561,
+                    "seconds": 211.371379
+                  },
+                  "load_start_line": 558,
+                  "pid": 1436
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": null,
+            "aggregate_contribution_ns": null
+          }
+        ],
+        "calls": 0,
+        "time_ns": 0,
+        "ns_per_call": null
+      }
+    },
+    "replacements": 32,
+    "installs": [
+      {
+        "original": {
+          "kind": "original",
+          "fd": 115,
+          "id": 192,
+          "type": 2,
+          "name": "security_bpf_kp",
+          "tag": "948e419733b77969",
+          "jited_bytes": 136,
+          "xlated_bytes": 112,
+          "line": 44,
+          "seconds": 152.992883
+        },
+        "native": {
+          "kind": "native",
+          "fd": 119,
+          "id": 193,
+          "type": 2,
+          "name": "security_bpf_kp",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 184,
+          "xlated_bytes": 16,
+          "line": 45,
+          "seconds": 152.993764
+        },
+        "load_start_line": 41,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 115,
+          "id": 197,
+          "type": 29,
+          "name": "lsm_bpf_check",
+          "tag": "948e419733b77969",
+          "jited_bytes": 136,
+          "xlated_bytes": 112,
+          "line": 75,
+          "seconds": 158.723091
+        },
+        "native": {
+          "kind": "native",
+          "fd": 121,
+          "id": 198,
+          "type": 29,
+          "name": "lsm_bpf_check",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 184,
+          "xlated_bytes": 16,
+          "line": 76,
+          "seconds": 158.724003
+        },
+        "load_start_line": 73,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 23,
+          "id": 202,
+          "type": 17,
+          "name": "tracepoint__raw",
+          "tag": "0de68a30ef7f7a4c",
+          "jited_bytes": 320,
+          "xlated_bytes": 248,
+          "line": 554,
+          "seconds": 188.742534
+        },
+        "native": {
+          "kind": "native",
+          "fd": 182,
+          "id": 203,
+          "type": 17,
+          "name": "tracepoint__raw",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 336,
+          "xlated_bytes": 16,
+          "line": 555,
+          "seconds": 188.743589
+        },
+        "load_start_line": 552,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 204,
+          "type": 17,
+          "name": "sys_enter_init",
+          "tag": "8817aacb3a7ca98d",
+          "jited_bytes": 2624,
+          "xlated_bytes": 4128,
+          "line": 560,
+          "seconds": 211.370476
+        },
+        "native": {
+          "kind": "native",
+          "fd": 185,
+          "id": 205,
+          "type": 17,
+          "name": "sys_enter_init",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 2032,
+          "xlated_bytes": 16,
+          "line": 561,
+          "seconds": 211.371379
+        },
+        "load_start_line": 558,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 206,
+          "type": 17,
+          "name": "sys_enter_submi",
+          "tag": "8931ccc54fb4edb8",
+          "jited_bytes": 17616,
+          "xlated_bytes": 29888,
+          "line": 565,
+          "seconds": 234.069709
+        },
+        "native": {
+          "kind": "native",
+          "fd": 189,
+          "id": 207,
+          "type": 17,
+          "name": "sys_enter_submi",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 14208,
+          "xlated_bytes": 16,
+          "line": 566,
+          "seconds": 234.072275
+        },
+        "load_start_line": 564,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 208,
+          "type": 17,
+          "name": "tracepoint__raw",
+          "tag": "63696dbb67b3069f",
+          "jited_bytes": 352,
+          "xlated_bytes": 304,
+          "line": 570,
+          "seconds": 250.114403
+        },
+        "native": {
+          "kind": "native",
+          "fd": 187,
+          "id": 209,
+          "type": 17,
+          "name": "tracepoint__raw",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 368,
+          "xlated_bytes": 16,
+          "line": 571,
+          "seconds": 250.118347
+        },
+        "load_start_line": 569,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 210,
+          "type": 17,
+          "name": "sys_exit_init",
+          "tag": "33a565d1e5c0b67b",
+          "jited_bytes": 2424,
+          "xlated_bytes": 3760,
+          "line": 575,
+          "seconds": 265.389197
+        },
+        "native": {
+          "kind": "native",
+          "fd": 191,
+          "id": 211,
+          "type": 17,
+          "name": "sys_exit_init",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1976,
+          "xlated_bytes": 16,
+          "line": 576,
+          "seconds": 265.389991
+        },
+        "load_start_line": 574,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 212,
+          "type": 17,
+          "name": "sys_exit_submit",
+          "tag": "332127ac508172d8",
+          "jited_bytes": 12584,
+          "xlated_bytes": 20472,
+          "line": 580,
+          "seconds": 283.929663
+        },
+        "native": {
+          "kind": "native",
+          "fd": 194,
+          "id": 213,
+          "type": 17,
+          "name": "sys_exit_submit",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12160,
+          "xlated_bytes": 16,
+          "line": 581,
+          "seconds": 283.930713
+        },
+        "load_start_line": 579,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 214,
+          "type": 17,
+          "name": "trace_sys_enter",
+          "tag": "05d409944483a869",
+          "jited_bytes": 8208,
+          "xlated_bytes": 13688,
+          "line": 585,
+          "seconds": 301.083366
+        },
+        "native": {
+          "kind": "native",
+          "fd": 196,
+          "id": 215,
+          "type": 17,
+          "name": "trace_sys_enter",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 7400,
+          "xlated_bytes": 16,
+          "line": 586,
+          "seconds": 301.08421
+        },
+        "load_start_line": 584,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 216,
+          "type": 17,
+          "name": "trace_sys_exit",
+          "tag": "69b76d052177f5ff",
+          "jited_bytes": 8240,
+          "xlated_bytes": 13744,
+          "line": 590,
+          "seconds": 318.09621
+        },
+        "native": {
+          "kind": "native",
+          "fd": 198,
+          "id": 217,
+          "type": 17,
+          "name": "trace_sys_exit",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 7432,
+          "xlated_bytes": 16,
+          "line": 591,
+          "seconds": 318.09709
+        },
+        "load_start_line": 589,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 218,
+          "type": 2,
+          "name": "trace_ptrace",
+          "tag": "8614363db25e5ddd",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 595,
+          "seconds": 335.098723
+        },
+        "native": {
+          "kind": "native",
+          "fd": 199,
+          "id": 219,
+          "type": 2,
+          "name": "trace_ptrace",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1872,
+          "xlated_bytes": 16,
+          "line": 596,
+          "seconds": 335.099697
+        },
+        "load_start_line": 594,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 220,
+          "type": 2,
+          "name": "trace_ret_ptrac",
+          "tag": "8969e88bb1fd0674",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 600,
+          "seconds": 355.856476
+        },
+        "native": {
+          "kind": "native",
+          "fd": 202,
+          "id": 221,
+          "type": 2,
+          "name": "trace_ret_ptrac",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12136,
+          "xlated_bytes": 16,
+          "line": 601,
+          "seconds": 355.857535
+        },
+        "load_start_line": 599,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 222,
+          "type": 2,
+          "name": "trace_process_v",
+          "tag": "4d54f339ad872b57",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 605,
+          "seconds": 375.675123
+        },
+        "native": {
+          "kind": "native",
+          "fd": 203,
+          "id": 223,
+          "type": 2,
+          "name": "trace_process_v",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1872,
+          "xlated_bytes": 16,
+          "line": 606,
+          "seconds": 375.678977
+        },
+        "load_start_line": 604,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 224,
+          "type": 2,
+          "name": "trace_ret_proce",
+          "tag": "6229e78eea503fa0",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 610,
+          "seconds": 395.46718
+        },
+        "native": {
+          "kind": "native",
+          "fd": 206,
+          "id": 225,
+          "type": 2,
+          "name": "trace_ret_proce",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12136,
+          "xlated_bytes": 16,
+          "line": 611,
+          "seconds": 395.468339
+        },
+        "load_start_line": 609,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 226,
+          "type": 2,
+          "name": "trace_arch_prct",
+          "tag": "8b050060eba86897",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 615,
+          "seconds": 412.049521
+        },
+        "native": {
+          "kind": "native",
+          "fd": 207,
+          "id": 227,
+          "type": 2,
+          "name": "trace_arch_prct",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1792,
+          "xlated_bytes": 16,
+          "line": 616,
+          "seconds": 412.050504
+        },
+        "load_start_line": 614,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 228,
+          "type": 2,
+          "name": "trace_ret_arch_",
+          "tag": "7ad574cea71f7a85",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 620,
+          "seconds": 433.290471
+        },
+        "native": {
+          "kind": "native",
+          "fd": 210,
+          "id": 229,
+          "type": 2,
+          "name": "trace_ret_arch_",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12064,
+          "xlated_bytes": 16,
+          "line": 621,
+          "seconds": 433.291484
+        },
+        "load_start_line": 619,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 230,
+          "type": 2,
+          "name": "trace_dup",
+          "tag": "87581e79fe222938",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 625,
+          "seconds": 454.438776
+        },
+        "native": {
+          "kind": "native",
+          "fd": 211,
+          "id": 231,
+          "type": 2,
+          "name": "trace_dup",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1872,
+          "xlated_bytes": 16,
+          "line": 626,
+          "seconds": 454.439688
+        },
+        "load_start_line": 624,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 232,
+          "type": 2,
+          "name": "trace_ret_dup",
+          "tag": "41f67cf100302c44",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 630,
+          "seconds": 476.075396
+        },
+        "native": {
+          "kind": "native",
+          "fd": 214,
+          "id": 233,
+          "type": 2,
+          "name": "trace_ret_dup",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12136,
+          "xlated_bytes": 16,
+          "line": 631,
+          "seconds": 476.07652
+        },
+        "load_start_line": 629,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 234,
+          "type": 2,
+          "name": "trace_dup2",
+          "tag": "8b050060eba86897",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 635,
+          "seconds": 496.660843
+        },
+        "native": {
+          "kind": "native",
+          "fd": 215,
+          "id": 235,
+          "type": 2,
+          "name": "trace_dup2",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1792,
+          "xlated_bytes": 16,
+          "line": 636,
+          "seconds": 496.665767
+        },
+        "load_start_line": 634,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 236,
+          "type": 2,
+          "name": "trace_ret_dup2",
+          "tag": "7ad574cea71f7a85",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 640,
+          "seconds": 522.631845
+        },
+        "native": {
+          "kind": "native",
+          "fd": 218,
+          "id": 237,
+          "type": 2,
+          "name": "trace_ret_dup2",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12064,
+          "xlated_bytes": 16,
+          "line": 641,
+          "seconds": 522.635708
+        },
+        "load_start_line": 639,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 238,
+          "type": 2,
+          "name": "trace_dup3",
+          "tag": "271d539811c4d620",
+          "jited_bytes": 2432,
+          "xlated_bytes": 3952,
+          "line": 645,
+          "seconds": 540.227767
+        },
+        "native": {
+          "kind": "native",
+          "fd": 219,
+          "id": 239,
+          "type": 2,
+          "name": "trace_dup3",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 1872,
+          "xlated_bytes": 16,
+          "line": 646,
+          "seconds": 540.228622
+        },
+        "load_start_line": 644,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 240,
+          "type": 2,
+          "name": "trace_ret_dup3",
+          "tag": "768bd92517ec63e0",
+          "jited_bytes": 12232,
+          "xlated_bytes": 19808,
+          "line": 650,
+          "seconds": 560.418118
+        },
+        "native": {
+          "kind": "native",
+          "fd": 222,
+          "id": 241,
+          "type": 2,
+          "name": "trace_ret_dup3",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 12136,
+          "xlated_bytes": 16,
+          "line": 651,
+          "seconds": 560.41907
+        },
+        "load_start_line": 649,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 242,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "90ed06b17acc9f5e",
+          "jited_bytes": 21320,
+          "xlated_bytes": 33600,
+          "line": 655,
+          "seconds": 587.135932
+        },
+        "native": {
+          "kind": "native",
+          "fd": 224,
+          "id": 243,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 30240,
+          "xlated_bytes": 16,
+          "line": 656,
+          "seconds": 587.137139
+        },
+        "load_start_line": 654,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 244,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "123f7f3c3c28e84e",
+          "jited_bytes": 21440,
+          "xlated_bytes": 33792,
+          "line": 660,
+          "seconds": 613.756436
+        },
+        "native": {
+          "kind": "native",
+          "fd": 226,
+          "id": 245,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 30688,
+          "xlated_bytes": 16,
+          "line": 661,
+          "seconds": 613.757398
+        },
+        "load_start_line": 659,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 246,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "8e5aa497a7d091b2",
+          "jited_bytes": 21576,
+          "xlated_bytes": 34000,
+          "line": 665,
+          "seconds": 639.607494
+        },
+        "native": {
+          "kind": "native",
+          "fd": 228,
+          "id": 247,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 31456,
+          "xlated_bytes": 16,
+          "line": 666,
+          "seconds": 639.60868
+        },
+        "load_start_line": 664,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 248,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "cd3b905d8ab09ea8",
+          "jited_bytes": 21696,
+          "xlated_bytes": 34192,
+          "line": 670,
+          "seconds": 666.104716
+        },
+        "native": {
+          "kind": "native",
+          "fd": 230,
+          "id": 249,
+          "type": 17,
+          "name": "syscall__execve",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 30976,
+          "xlated_bytes": 16,
+          "line": 671,
+          "seconds": 666.105699
+        },
+        "load_start_line": 669,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 250,
+          "type": 2,
+          "name": "sys_dup_exit_ta",
+          "tag": "5bf010f9201dfac2",
+          "jited_bytes": 11192,
+          "xlated_bytes": 18640,
+          "line": 675,
+          "seconds": 686.167854
+        },
+        "native": {
+          "kind": "native",
+          "fd": 232,
+          "id": 251,
+          "type": 2,
+          "name": "sys_dup_exit_ta",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 9168,
+          "xlated_bytes": 16,
+          "line": 676,
+          "seconds": 686.173207
+        },
+        "load_start_line": 674,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 252,
+          "type": 17,
+          "name": "tracepoint__sch",
+          "tag": "f1e0589340a1d219",
+          "jited_bytes": 20144,
+          "xlated_bytes": 33552,
+          "line": 680,
+          "seconds": 710.65188
+        },
+        "native": {
+          "kind": "native",
+          "fd": 234,
+          "id": 253,
+          "type": 17,
+          "name": "tracepoint__sch",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 17336,
+          "xlated_bytes": 16,
+          "line": 681,
+          "seconds": 710.65325
+        },
+        "load_start_line": 679,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 254,
+          "type": 17,
+          "name": "sched_process_f",
+          "tag": "52c0950110840922",
+          "jited_bytes": 4752,
+          "xlated_bytes": 7584,
+          "line": 685,
+          "seconds": 731.575607
+        },
+        "native": {
+          "kind": "native",
+          "fd": 231,
+          "id": 255,
+          "type": 17,
+          "name": "sched_process_f",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 4544,
+          "xlated_bytes": 16,
+          "line": 686,
+          "seconds": 731.576687
+        },
+        "load_start_line": 684,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 256,
+          "type": 2,
+          "name": "lkm_seeker_modt",
+          "tag": "4c75597a94bbc6be",
+          "jited_bytes": 60336,
+          "xlated_bytes": 103984,
+          "line": 690,
+          "seconds": 769.687657
+        },
+        "native": {
+          "kind": "native",
+          "fd": 237,
+          "id": 257,
+          "type": 2,
+          "name": "lkm_seeker_modt",
+          "tag": "acce632fa2867084",
+          "jited_bytes": 51288,
+          "xlated_bytes": 16,
+          "line": 691,
+          "seconds": 769.688625
+        },
+        "load_start_line": 689,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 258,
+          "type": 2,
+          "name": "heartbeat_captu",
+          "tag": "4e4ceb9beede1026",
+          "jited_bytes": 224,
+          "xlated_bytes": 248,
+          "line": 695,
+          "seconds": 786.990382
+        },
+        "native": {
+          "kind": "native",
+          "fd": 236,
+          "id": 259,
+          "type": 2,
+          "name": "heartbeat_captu",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 280,
+          "xlated_bytes": 16,
+          "line": 696,
+          "seconds": 786.992182
+        },
+        "load_start_line": 694,
+        "pid": 1436
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 5,
+          "id": 260,
+          "type": 2,
+          "name": "uprobe_lkm_seek",
+          "tag": "bce58f37a4137d08",
+          "jited_bytes": 5968,
+          "xlated_bytes": 10112,
+          "line": 700,
+          "seconds": 806.442401
+        },
+        "native": {
+          "kind": "native",
+          "fd": 238,
+          "id": 261,
+          "type": 2,
+          "name": "uprobe_lkm_seek",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 5688,
+          "xlated_bytes": 16,
+          "line": 701,
+          "seconds": 806.443379
+        },
+        "load_start_line": 699,
+        "pid": 1436
+      }
+    ],
+    "load_errors": [],
+    "unfinished_loads": [
+      {
+        "start_line": 704,
+        "start_seconds": 806.469082,
+        "pid": 1436,
+        "tid": 1442,
+        "program": "uprobe_lkm_seek",
+        "prog_type": 2,
+        "prog_type_name": "kprobe",
+        "insn_count": 1050,
+        "captured_bytecode_hash": "54150b83882b05d1"
+      }
+    ],
+    "native_rows_without_install_receipt": []
+  }
+}
