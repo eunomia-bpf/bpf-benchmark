@@ -1,0 +1,204 @@
+{
+  "scope": "original label14 byte-load prefix through actual width1 setup and inline tag6 read",
+  "parent_commit": "04761f829b12590484287cbbf859eaec6f19ee96",
+  "sources": {
+    "Arm64CiliumCallerConfigBytePrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean",
+      "sha256": "a8d72018e7c503ad8cb91867892ea6792a22f39b087a30bcc6a58b4721fe1311"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 83.80771112442017,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePrefix"
+      ],
+      "exit": 0,
+      "seconds": 82.59804773330688,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 5.33555006980896,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2977607250213623,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1836,
+  "root_queries": {
+    "Arm64CiliumCallerConfigBytePrefix": [
+      "source",
+      "width",
+      "tag_read",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "d7baa907d343ee18953b9e1db3a06b5810d68f01e5762767c865813052eba8cd",
+      "exit": 1,
+      "reason": "Ambiguous resultEnv constructors; width call mid target inference and setter reduction; helper defeq recursion; hygienic generated tactic local identifiers."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "c318afab321dd702d1b3dc0b47e1b794f8220410e9c115ab6b3e2401849093b8",
+      "exit": 1,
+      "reason": "Newline .set parsed as separate argument; generic Arm64Program width function is not caller-unit helper; concrete reg-compare evaluation needs typed lemmas."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "257188d84d408536acd2450a1b3919ea293bee4811c6775ccb132155b3af06a3",
+      "exit": 1,
+      "reason": "Actual helper callCont normalization; reserved Lean identifier from in cast lemma caused all dependent simp rules to fail before use."
+    },
+    {
+      "stage": 4,
+      "source_sha256": "714c3640da579025ac49cd15196c1a80e36c4fbeb70501862024d619fdac42b3",
+      "exit": 1,
+      "reason": "Closed imported AST Int.repr constants did not match bit-vector notation simp lemma patterns at actual reg32 comparison; keep actual literal constructors in eval lemmas."
+    },
+    {
+      "stage": 5,
+      "source_sha256": "89eab0d111b3e6178a3661ea64b6f4619b9fcd0e9454e6576d96ea8723b33196",
+      "exit": 1,
+      "reason": "Actual reg32 compare now rewrites to Vint0; conditional doStep result still contains boolVal/typeOf closure, requires typed binop/type and bool-zero/one evaluation lemmas like mature tag reader."
+    },
+    {
+      "stage": 6,
+      "source_sha256": "be82c7d7507a8e40ef7f87401fdf8805d25130360a15c21fa659c379915ff60e",
+      "exit": 1,
+      "reason": "Boolean reduction reached actual if false=true; simplify branch before next doStep pattern matching, using ite_false/ite_true/Bool.false_eq_true."
+    },
+    {
+      "stage": 7,
+      "source_sha256": "69708380649f5bd7ab13bbff96b9f06924109c2e6fe82faf6f74411d0b31ca8f",
+      "exit": 1,
+      "reason": "Reached actual imported noinline statement590; explicitly unfold this source part before doStep can select its statement constructor."
+    },
+    {
+      "stage": 8,
+      "source_sha256": "936cf3c09577e2583bfbb6048e729d06bf928ea21c4cd77ad0096833e9e917c4",
+      "exit": 1,
+      "reason": "Actual imported inline tag-table expression did not match private def pointerExpr in simp; make pointerExpr/tagExpr reducible abbreviations so their typed eval lemmas match actual expressions."
+    },
+    {
+      "stage": 9,
+      "source_sha256": "9a223cc40f31eb3a5477ff853686140b866f1794ae4e656b591ce5a94cb81ec6",
+      "exit": 1,
+      "reason": "Actual unsigned byte6 cast was reached after real pointer/tag reads; generic cast lemma disjunctive type premise does not discharge in simp. Use three typed source casts uchar->uint/uint->uint/uint->uchar."
+    }
+  ],
+  "observations": "Original label14 width1 setup and actual helper6, then inline X8 tag-table slot8 and tag6 byte load on SAME reached current heap;47 actual source steps to original address checks. Current three-unit ge/real FunctionEntry unshadowed width lookup; no supplied reader return/completed LOAD Run/native agreement/heap purity or finalRep. Full byte LOAD/address guard/branch and real invocation-world data bindings remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual byte read/address guards/source X9 write and CBZ both paths remain; real invocation-world/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

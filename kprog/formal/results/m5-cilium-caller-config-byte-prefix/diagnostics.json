@@ -46,5 +46,11 @@
     "source_sha256": "936cf3c09577e2583bfbb6048e729d06bf928ea21c4cd77ad0096833e9e917c4",
     "exit": 1,
     "reason": "Actual imported inline tag-table expression did not match private def pointerExpr in simp; make pointerExpr/tagExpr reducible abbreviations so their typed eval lemmas match actual expressions."
+  },
+  {
+    "stage": 9,
+    "source_sha256": "9a223cc40f31eb3a5477ff853686140b866f1794ae4e656b591ce5a94cb81ec6",
+    "exit": 1,
+    "reason": "Actual unsigned byte6 cast was reached after real pointer/tag reads; generic cast lemma disjunctive type premise does not discharge in simp. Use three typed source casts uchar->uint/uint->uint/uint->uchar."
   }
 ]
