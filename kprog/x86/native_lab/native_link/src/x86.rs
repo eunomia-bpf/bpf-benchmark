@@ -702,8 +702,26 @@ fn x86_local_branch_target_needs_remap(
             return false;
         }
         let target = insn.near_branch_target();
-        target <= sym_size && target != sym_size && !surviving_targets.contains(&target)
+        target <= sym_size && !surviving_targets.contains(&target)
     })
+}
+
+// An explicit end label makes branches to fallthrough follow relaxation too.
+// It is an assembler label only; the emitted image does not retain its NOP.
+fn encode_x86_relaxed_end(local: &[Instruction], end_ip: u64) -> Result<BlockEncoderResult> {
+    let mut labeled = local.to_vec();
+    let mut end = Instruction::with(Code::Nopd);
+    end.set_ip(end_ip);
+    labeled.push(end);
+    let mut encoded = BlockEncoder::encode(64, InstructionBlock::new(&labeled, 0),
+        BlockEncoderOptions::RETURN_NEW_INSTRUCTION_OFFSETS)?;
+    let offset = encoded.new_instruction_offsets.pop()
+        .ok_or_else(|| anyhow!("missing x86 end-label offset"))? as usize;
+    if offset + 1 != encoded.code_buffer.len() || encoded.code_buffer[offset] != 0x90 {
+        bail!("x86 relaxation did not preserve the terminal end label");
+    }
+    encoded.code_buffer.truncate(offset);
+    Ok(encoded)
 }
 
 fn encode_x86_remapped_local_block(
@@ -772,14 +790,16 @@ fn encode_x86_remapped_local_block(
         insn.set_ip(u64::from(off));
     }
 
-    BlockEncoder::encode(64, InstructionBlock::new(&widened, 0), no_fix_opts).map_err(
+    // The fixed near layout supplies stable target identities, not the final
+    // encoding. Let iced relax after remapping, including symbol-end edges.
+    encode_x86_relaxed_end(&widened, dry.code_buffer.len() as u64).map_err(
         |fallback_err| match &first_err {
             Some(first_err) => anyhow!(
                 "iced BlockEncoder failed for {sym_name}: {first_err:?}; \
                  near-branch fallback also failed: {fallback_err:?}"
             ),
             None => anyhow!(
-                "iced BlockEncoder near-branch encode failed for {sym_name}: {fallback_err:?}"
+                "iced BlockEncoder remapped branch encode failed for {sym_name}: {fallback_err:?}"
             ),
         },
     )
@@ -1766,8 +1786,8 @@ pub(super) fn rewrite_x86(
         // Encode this symbol's local stream at IP=0.
         // Normally iced fixes short intra-symbol branches after helper/map
         // rewrites change instruction sizes. If it hits an edge case at the
-        // i8 distance boundary, fall back to a fixed near-branch layout with
-        // manually remapped local targets.
+        // i8 distance boundary, use a fixed near layout to remap targets,
+        // then relax the remapped instruction stream.
         let encoded = encode_x86_local_block(&sym.name, sym.size, &local, &insn_local_ip)?;
 
         let sym_base = blob.len();
@@ -3902,7 +3922,8 @@ fn build_x86_tail_call_inline(
     if let Some(at) = jbe_out { patch_x86_rel32(&mut bytes, at, out)?; }
     patch_x86_rel32(&mut bytes, jae_out, out)?;
     patch_x86_rel32(&mut bytes, je_out, out)?;
-    declared_byte_chunks(&bytes)
+    let instructions: Vec<_> = Decoder::with_ip(64, &bytes, 0, DecoderOptions::NONE).into_iter().collect();
+    declared_byte_chunks(&encode_x86_relaxed_end(&instructions, bytes.len() as u64)?.code_buffer)
 }
 
 fn x86_gpr64_encoding(reg: Register) -> Result<(u8, bool)> {
@@ -4125,6 +4146,7 @@ mod tests {
     #[test]
     fn captured_constant_tail_keys_fold_only_bounds_and_keep_live_slots() -> Result<()> {
         let captured = include_bytes!("../../../../results/code-size-parts-20261129/inventory/x86_kvm_corpus_20261128_222958_136811-prog-282-cil_from_contai.jited.bin");
+        assert_eq!(&captured[493..571], &captured[742..820]);
         let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).into_iter().collect();
         // In this post-link capture these two indirect jumps transfer out of
         // the caller. They are not unresolved intra-function jump tables.
@@ -4163,15 +4185,34 @@ mod tests {
                 let body = build_x86_tail_call_inline(&helpers, 15, &cleanup, saved, saved.is_none(), bounds)?;
                 Ok(BlockEncoder::encode(64, InstructionBlock::new(&body, 0), BlockEncoderOptions::NONE)?.code_buffer)
             };
-            assert_eq!(encode(None)?, old, "captured tail emitter must match before folding");
+            // Compare operands independently of branch widths/locations. The
+            // bounds-only stage retained exact before-byte equality in bounds2.
+            let operations = |bytes: &[u8]| -> Result<Vec<Vec<u8>>> {
+                Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).into_iter().map(|mut insn| {
+                    if insn.flow_control() == FlowControl::ConditionalBranch {
+                        insn.as_near_branch();
+                        insn.set_near_branch64(0);
+                    }
+                    let mut encoder = iced_x86::Encoder::new(64);
+                    encoder.encode(&insn, 0)?;
+                    Ok(encoder.take_buffer())
+                }).collect()
+            };
+            let generic = encode(None)?;
+            assert_eq!(operations(&generic)?, operations(&old)?);
+            assert_eq!(generic.len() + 12, old.len()); // three rel32 -> rel8
             let folded = encode(tail_bounds(Some(&map), Some(keys)))?;
-            assert_eq!(folded.len() + 12, old.len());
+            let mut expected = operations(&old)?;
+            expected.drain(1..3); // map-size compare and its failure branch
+            assert_eq!(operations(&folded)?, expected);
+            assert_eq!(folded.len() + 20, old.len()); // bounds12 + two branches8
             for live in [&[0x48,0x8b,0x8c,0xd6][..], &[0x48,0x85,0xc9], &[0x48,0x83,0x38,33], &[0x48,0x83,0x00,1]] {
                 assert!(folded.windows(live.len()).any(|bytes| bytes == live));
             }
             let branches: Vec<_> = Decoder::with_ip(64, &folded, 0, DecoderOptions::NONE)
                 .into_iter().filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
             assert_eq!(branches.len(), 2);
+            assert!(branches.iter().all(|insn| insn.len() == 2));
             assert!(branches.iter().all(|insn| insn.near_branch_target() == folded.len() as u64));
             assert_eq!(encode(tail_bounds(Some(&map), Some((50, 50))))?, [0x89,0xd2]);
             println!("captured tail bytes {} -> {}", old.len(), folded.len());
@@ -4187,6 +4228,52 @@ mod tests {
         }
         let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).into_iter().collect();
         assert_eq!(x86_key_facts(&insns, &HashSet::from([1]))[&5][2], None);
+        // A larger legitimate cleanup keeps near branches; no new size limit.
+        let long = build_x86_tail_call_inline(&helpers, 15, &[0x90; 200], None, true, None)?;
+        let long = BlockEncoder::encode(64, InstructionBlock::new(&long, 0), BlockEncoderOptions::NONE)?.code_buffer;
+        let branches: Vec<_> = Decoder::with_ip(64, &long, 0, DecoderOptions::NONE).into_iter()
+            .filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
+        assert_eq!(branches.len(), 3);
+        assert!(branches.iter().all(|insn| insn.len() == 6 && insn.near_branch_target() == long.len() as u64));
+        Ok(())
+    }
+
+    #[test]
+    fn remapped_branches_relax_without_losing_deleted_or_end_targets() -> Result<()> {
+        for target in [5, 7] {
+            for end in [20, X86_JMP_END_PLACEHOLDER_TARGET] {
+                let mut local = vec![
+                    Instruction::with_branch(Code::Jne_rel32_64, target)?,
+                    Instruction::with2(Code::Mov_r32_imm32, Register::EAX, 42u32)?,
+                    Instruction::with_branch(Code::Jmp_rel32_64, end)?,
+                    Instruction::with(Code::Retnq),
+                ];
+                for (insn, ip) in local.iter_mut().zip([0, 7, 12, 17]) { insn.set_ip(ip); }
+                let encoded = encode_x86_local_block("relaxed-remap", 20, &local, &[0,7,12,17])?;
+                let decoded: Vec<_> = Decoder::with_ip(64, &encoded.code_buffer, 0, DecoderOptions::NONE).into_iter().collect();
+                assert_eq!(decoded[0].len(), 2);
+                assert_eq!(decoded[0].near_branch_target(), encoded.new_instruction_offsets[1] as u64);
+                if end == 20 {
+                    assert_eq!(decoded[2].len(), 2);
+                    assert_eq!(decoded[2].near_branch_target(), encoded.code_buffer.len() as u64);
+                } else {
+                    assert_eq!(decoded[2].len(), 5); // post-encode return relocation slot
+                    assert_eq!(encoded.code_buffer[encoded.new_instruction_offsets[2] as usize], 0xe9);
+                }
+            }
+        }
+        let mut local = vec![Instruction::with_branch(Code::Jne_rel32_64, 209)?];
+        let mut origins = vec![0];
+        for ip in 7..207 {
+            let mut nop = Instruction::with(Code::Nopd); nop.set_ip(ip);
+            local.push(nop); origins.push(ip);
+        }
+        let mut ret = Instruction::with(Code::Retnq); ret.set_ip(210);
+        local.push(ret); origins.push(210);
+        let encoded = encode_x86_local_block("long-remap", 211, &local, &origins)?;
+        let branch = Decoder::with_ip(64, &encoded.code_buffer, 0, DecoderOptions::NONE).decode();
+        assert_eq!(branch.len(), 6);
+        assert_eq!(branch.near_branch_target(), *encoded.new_instruction_offsets.last().unwrap() as u64);
         Ok(())
     }
 
