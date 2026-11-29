@@ -1,0 +1,55 @@
+{
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "check_pid": 2161493,
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "check_summary": "2026-11-29T10:06:31Z check otelcol-ebpf-profiler/profiling rc=0 run=/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353",
+      "app_status": "ok",
+      "native_installed": 14,
+      "native_failed": 0,
+      "run": "corpus/results/x86_kvm_corpus_20261129_100529_070353",
+      "observer_returncode": 1,
+      "observer_output": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353",
+      "observer_exception": null,
+      "phase_snapshots": {
+        "baseline": 1,
+        "post_rejit": 1
+      },
+      "scope": "Completed app functional result; observer exit1 and any captured read exception retained separately. Capture availability does not establish equal-work or all-policy parity."
+    },
+    {
+      "app": "bcc/set",
+      "check_summary": "2026-11-29T10:09:28Z check bcc/set rc=0 run=/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100756_897932",
+      "app_status": "ok",
+      "native_installed": 25,
+      "native_failed": 0,
+      "run": "corpus/results/x86_kvm_corpus_20261129_100756_897932",
+      "observer_returncode": 1,
+      "observer_output": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932",
+      "observer_exception": null,
+      "phase_snapshots": {
+        "baseline": 3,
+        "post_rejit": 3
+      },
+      "scope": "Completed app functional result; observer exit1 and any captured read exception retained separately. Capture availability does not establish equal-work or all-policy parity."
+    },
+    {
+      "app": "cilium/agent",
+      "check_summary": "2026-11-29T10:12:20Z check cilium/agent rc=0 run=/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_101051_553482",
+      "app_status": "ok",
+      "native_installed": 99,
+      "native_failed": 0,
+      "run": "corpus/results/x86_kvm_corpus_20261129_101051_553482",
+      "observer_returncode": 1,
+      "observer_output": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_101051_553482",
+      "observer_exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py\", line 49, in <module>\n    with path.open() as f:f.seek(offsets.get(phase,0));text=buffers.get(phase,'')+f.read();offsets[phase]=f.tell()\n                                                                                  ^^^^^^^^\nOSError: [Errno 61] No data available\n",
+      "phase_snapshots": {
+        "baseline": 2,
+        "post_rejit": 2
+      },
+      "scope": "Completed app functional result; observer exit1 and any captured read exception retained separately. Capture availability does not establish equal-work or all-policy parity."
+    }
+  ],
+  "scope": "First three completed cases of SAME frozen x86 check. Tetragon remains first for detailed policy/binding review once its phase records finish. Controller/check summary still live; no suite/joint readiness claimed. No retry, benchmark or observer code change."
+}

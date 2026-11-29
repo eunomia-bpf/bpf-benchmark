@@ -1,0 +1,111 @@
+{
+  "uptime": "169.17",
+  "possible_cpus": "0-7",
+  "stress_pids": [],
+  "programs": [
+    {
+      "id": 3,
+      "type": 15,
+      "name": "",
+      "bytes_jited": 45,
+      "run_time_ns": 285545,
+      "run_count": 725
+    },
+    {
+      "id": 10,
+      "type": 26,
+      "name": "dump_bpf_map",
+      "bytes_jited": 171,
+      "run_time_ns": 0,
+      "run_count": 0
+    },
+    {
+      "id": 11,
+      "type": 26,
+      "name": "dump_bpf_prog",
+      "bytes_jited": 744,
+      "run_time_ns": 0,
+      "run_count": 0
+    }
+  ],
+  "maps": [
+    {
+      "id": 6,
+      "name": "iterator.rodata",
+      "type": 2,
+      "key_size": 4,
+      "value_size": 123,
+      "max_entries": 1,
+      "flags": 128,
+      "queries": [
+        {
+          "key": 0,
+          "returncode": 0,
+          "errno": 0,
+          "value": "20206964206e616d65202020202020202020202020206d61785f656e747269657320206375725f656e74726965730a0025347520252d3136732020253130642020202531306c6c640a0020206964206e616d652020202020202020202020202061747461636865640a0025347520252d3136732025732025730a00"
+        }
+      ],
+      "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+    },
+    {
+      "id": 82,
+      "name": "cilium_calls_01",
+      "type": 3,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 50,
+      "flags": 0,
+      "queries": [
+        {
+          "key": 0,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 1,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 2,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 3,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 4,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 5,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 6,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        },
+        {
+          "key": 7,
+          "returncode": -1,
+          "errno": 2,
+          "value": null
+        }
+      ],
+      "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+    }
+  ]
+}

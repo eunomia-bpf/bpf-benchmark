@@ -1,0 +1,120 @@
+{
+  "app": "otelcol-ebpf-profiler/profiling",
+  "started_monotonic": 85.262835334,
+  "scope": "Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.",
+  "phases": {
+    "baseline": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353/details/shim-logs/otelcol-ebpf-profiler__profiling.baseline.log",
+      "start_times": [
+        97.235283
+      ],
+      "finish_times": [
+        108.080991
+      ],
+      "work_snapshot_attempted": 97.469892229,
+      "snapshots": [
+        {
+          "started_monotonic": 97.571137809,
+          "path": "baseline-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353/baseline-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-work/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353/baseline-work/unwind-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-work/unwind-maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            1892,
+            1910
+          ],
+          "ended_monotonic": 107.791498232
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 108.189311919,
+          "already_finished": true
+        },
+        {
+          "label": "late",
+          "monotonic": 108.199211554,
+          "already_finished": true
+        }
+      ]
+    },
+    "post_rejit": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "start_times": [
+        130.640321
+      ],
+      "finish_times": [
+        143.065918
+      ],
+      "work_snapshot_attempted": 131.983246157,
+      "snapshots": [
+        {
+          "started_monotonic": 132.293207048,
+          "path": "post_rejit-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353/post_rejit-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-work/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100529_070353/post_rejit-work/unwind-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-work/unwind-maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            2098,
+            2100
+          ],
+          "ended_monotonic": 143.208644995
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 143.478127071,
+          "already_finished": true
+        },
+        {
+          "label": "late",
+          "monotonic": 143.488284219,
+          "already_finished": true
+        }
+      ]
+    }
+  },
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_100529_070353"
+}
