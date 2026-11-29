@@ -1,0 +1,40 @@
+{
+  "pid": 2830901,
+  "started_utc": "2026-11-29T21:11:18.783218+00:00",
+  "status": "complete",
+  "arch": "x86",
+  "phases": [
+    {
+      "phase": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py",
+        "image-x86-cache-publication-20261129"
+      ],
+      "started_utc": "2026-11-29T21:11:18.784907+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-cache-publication-20261129/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T21:14:49.534604+00:00"
+    },
+    {
+      "phase": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py",
+        "x86-check-cache-publication-20261129",
+        "--verbose",
+        "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-cache-publication-20261129/image-review.json"
+      ],
+      "started_utc": "2026-11-29T21:14:49.536151+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-cache-publication-20261129/check.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T21:36:41.869871+00:00"
+    }
+  ],
+  "source_revision": "f66293cf0be55eb2cfc0799be01c3f11987f0dfe",
+  "fix": "0b73fa47f complete ordinary-loader symbol-cache publication",
+  "order": "todo0 2026-11-28T15:52Z; coordinator2026-11-29T17:17Z common native-path bug fixes",
+  "scope": "Existing component/image/root recipes followed by frozen default functional check. CPU16/18; checks16-19. Child recipes own existing locks and memory policy. Kernel/P/flags/framework retained.",
+  "phase": "finished",
+  "ended_utc": "2026-11-29T21:36:41.870267+00:00"
+}

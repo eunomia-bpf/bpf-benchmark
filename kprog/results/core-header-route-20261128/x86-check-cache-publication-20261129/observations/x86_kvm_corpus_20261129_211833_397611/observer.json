@@ -1,0 +1,273 @@
+{
+  "app": "bcc/set",
+  "started_monotonic": 78.083154179,
+  "scope": "Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.",
+  "phases": {
+    "baseline": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_211833_397611/details/shim-logs/bcc__set.baseline.log",
+      "start_times": [
+        104.704172,
+        104.704952,
+        104.705577,
+        104.706182,
+        104.706853,
+        104.707436,
+        104.708066,
+        104.708648
+      ],
+      "finish_times": [
+        115.447427,
+        115.447872,
+        115.44817,
+        115.448442,
+        115.448786,
+        115.449056,
+        115.449354,
+        115.449629
+      ],
+      "work_snapshot_attempted": 104.948115136,
+      "snapshots": [
+        {
+          "started_monotonic": 104.986850188,
+          "path": "baseline-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/baseline-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-work/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            1932,
+            1933,
+            1934,
+            1935,
+            1936,
+            1945,
+            1950
+          ],
+          "ended_monotonic": 107.300280115
+        },
+        {
+          "started_monotonic": 107.604496202,
+          "path": "baseline-start",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/baseline-start/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-start/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+                "",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/baseline-start/progs"
+              ],
+              "returncode": 0,
+              "log": "baseline-start/progs.log"
+            }
+          ],
+          "linkcache": [
+            {
+              "container": "a99dcc646b7d",
+              "pid": 1809,
+              "source_exists": false
+            }
+          ],
+          "stress_pids": [
+            1932,
+            1933,
+            1934,
+            1935,
+            1936,
+            1945,
+            1950
+          ],
+          "docker_ps_returncode": 0,
+          "ended_monotonic": 112.307376168
+        },
+        {
+          "started_monotonic": 112.930307934,
+          "path": "baseline-late",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/baseline-late/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "baseline-late/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            1932,
+            1933,
+            1934,
+            1935,
+            1936
+          ],
+          "ended_monotonic": 114.901710275
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 107.580380358,
+          "already_finished": false
+        },
+        {
+          "label": "late",
+          "monotonic": 112.882505029,
+          "already_finished": false
+        }
+      ]
+    },
+    "post_rejit": {
+      "shim_log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_211833_397611/details/shim-logs/bcc__set.post_rejit.log",
+      "start_times": [
+        149.402285,
+        149.403234,
+        149.404123,
+        149.405017,
+        149.406029,
+        149.406935,
+        149.407989,
+        149.408845
+      ],
+      "finish_times": [
+        161.152218,
+        161.152503,
+        161.152743,
+        161.152993,
+        161.153273,
+        161.153511,
+        161.153867,
+        161.154161
+      ],
+      "work_snapshot_attempted": 149.552363441,
+      "snapshots": [
+        {
+          "started_monotonic": 149.615109359,
+          "path": "post_rejit-work",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-work/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-work/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [
+            2199,
+            2200,
+            2201,
+            2202,
+            2203,
+            2205,
+            2212
+          ],
+          "ended_monotonic": 152.527441394
+        },
+        {
+          "started_monotonic": 152.976862243,
+          "path": "post_rejit-start",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-start/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/maps.log"
+            },
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/dump_all.py",
+                "",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-start/progs"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-start/progs.log"
+            }
+          ],
+          "linkcache": [
+            {
+              "container": "a99dcc646b7d",
+              "pid": 1809,
+              "source_exists": true,
+              "copied_files": 170
+            }
+          ],
+          "stress_pids": [
+            2199,
+            2200,
+            2201,
+            2202,
+            2203,
+            2205,
+            2212
+          ],
+          "docker_ps_returncode": 0,
+          "ended_monotonic": 162.794835838
+        },
+        {
+          "started_monotonic": 162.812188706,
+          "path": "post_rejit-late",
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "/workspaces/repository/kprog/results/x86-otel-perf-20261127/observe_otel_maps.py",
+                "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-late/maps",
+                "all-maps"
+              ],
+              "returncode": 0,
+              "log": "post_rejit-late/maps.log"
+            }
+          ],
+          "linkcache": [],
+          "stress_pids": [],
+          "ended_monotonic": 163.224671727
+        }
+      ],
+      "work_snapshot_captured": true,
+      "decisions": [
+        {
+          "label": "start",
+          "monotonic": 152.859325963,
+          "already_finished": false
+        },
+        {
+          "label": "late",
+          "monotonic": 162.800725776,
+          "already_finished": false
+        }
+      ]
+    }
+  },
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_211833_397611"
+}
