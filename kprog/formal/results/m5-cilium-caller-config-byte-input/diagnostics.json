@@ -1,0 +1,32 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "13e1d2bb08a34c1f3d3e40bd30a9bac93f9028cb602969fb24786db66dceafe9",
+    "exit": 1,
+    "reason": "Actual return path reaches private imported Guard.setFault; doStep cannot select its constructor. Cache original statement from actual continuation and expose exact statement/continuation source equalities."
+  },
+  {
+    "stage": 2,
+    "source_sha256": "cee013434a0c371db0a87e72a13b5c74fde8410b472904946c51f697882270c1",
+    "exit": 1,
+    "reason": "Actual return assignment now exposed; remaining double-not scalar evaluation retains typeconv tint/tulong and InternalPath needs the same successful expression. Use a small typed double-not evaluation lemma in both execution/path proofs."
+  },
+  {
+    "stage": 3,
+    "source_sha256": "b3f1f841d516c67aa4605f14ba76e65008f4b2f2e809ef6b91be349cc4414935",
+    "exit": 1,
+    "reason": "Typed double-not reduces to negative case with explicit BitVec64 zero and Int.one. Align zero literals with actual 0#64 in local result/case split and normalize Int.one/MI.one; same scalar semantics/defaultlimits."
+  },
+  {
+    "stage": 4,
+    "source_sha256": "e6d3d9a61b0f2c542fd7b9de7d4f8fa6ef470007a9c533866e9157a2113615ed",
+    "exit": 1,
+    "reason": "Typed scalar double-not now proved; bulk steps/InternalPath simp times out at default200k whnf. Replace only leave proof with3 explicit original InternalRun.step transitions and typed final expression; no limits or semantics changes."
+  },
+  {
+    "stage": 5,
+    "source_sha256": "aa78c8a086cc7f5e1894feddff1a42c336ccc8ba99b744df5e42eb867c0783ba",
+    "exit": 1,
+    "reason": "Actual final Sset evaluation has typed double_not already proved, but simp cannot infer its answer parameter from LHS because answer appears only in a premise/RHS. Instantiate exact e/returned/supplied/answer with actual fresh temp readback, then rewrite the expression; same3steps/defaultlimits/trace/postheap."
+  }
+]

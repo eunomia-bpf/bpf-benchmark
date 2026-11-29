@@ -1,0 +1,35 @@
+{
+  "old_parent_pid": 2853341,
+  "old_parent_status": {
+    "utc": "2026-11-29T22:07:57Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T22:07:57Z",
+      "state": "STOP-first-actual-direct6-failure",
+      "returncode": 1
+    }
+  },
+  "unrun_child_pid": 2853342,
+  "unrun_child_status": {
+    "utc": "2026-11-29T22:07:57Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T22:07:57Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-29T22:07:57Z",
+        "state": "STOP-first-actual-direct6-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "new_parent": {
+    "pid": 2853831,
+    "script": "continue-cilium-caller-config-byte-fault-resume4-local.py",
+    "script_sha256": "afd1a9a48e9cdd1bd2cf8c34e3e8eb5c731769dae59fa75e31743b067c5c7b47",
+    "parent_pid": 2853830,
+    "direct_stage": 1
+  },
+  "source_unchanged": true,
+  "checks_not_replayed": true
+}

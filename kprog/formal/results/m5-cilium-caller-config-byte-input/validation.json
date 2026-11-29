@@ -1,0 +1,178 @@
+{
+  "scope": "actual kind6 external outcome and original scalar fault normalization with arbitrary postheap",
+  "parent_commit": "105ecd5a9074fb081fbfcc650e7bb033e9e54c47",
+  "sources": {
+    "Arm64CiliumCallerConfigByteInput": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteInput.lean",
+      "sha256": "7cd3d701a9caa14b6514b24d3097067b1448ac6b648d68247c61081e86e5b665"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-input/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-input/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.067519426345825,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteInput"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteInput"
+      ],
+      "exit": 0,
+      "seconds": 2.3984410762786865,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6988227367401123,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-input/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-input/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4517416954040527,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1838,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteInput": [
+      "leave",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "13e1d2bb08a34c1f3d3e40bd30a9bac93f9028cb602969fb24786db66dceafe9",
+      "exit": 1,
+      "reason": "Actual return path reaches private imported Guard.setFault; doStep cannot select its constructor. Cache original statement from actual continuation and expose exact statement/continuation source equalities."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "cee013434a0c371db0a87e72a13b5c74fde8410b472904946c51f697882270c1",
+      "exit": 1,
+      "reason": "Actual return assignment now exposed; remaining double-not scalar evaluation retains typeconv tint/tulong and InternalPath needs the same successful expression. Use a small typed double-not evaluation lemma in both execution/path proofs."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "b3f1f841d516c67aa4605f14ba76e65008f4b2f2e809ef6b91be349cc4414935",
+      "exit": 1,
+      "reason": "Typed double-not reduces to negative case with explicit BitVec64 zero and Int.one. Align zero literals with actual 0#64 in local result/case split and normalize Int.one/MI.one; same scalar semantics/defaultlimits."
+    },
+    {
+      "stage": 4,
+      "source_sha256": "e6d3d9a61b0f2c542fd7b9de7d4f8fa6ef470007a9c533866e9157a2113615ed",
+      "exit": 1,
+      "reason": "Typed scalar double-not now proved; bulk steps/InternalPath simp times out at default200k whnf. Replace only leave proof with3 explicit original InternalRun.step transitions and typed final expression; no limits or semantics changes."
+    },
+    {
+      "stage": 5,
+      "source_sha256": "aa78c8a086cc7f5e1894feddff1a42c336ccc8ba99b744df5e42eb867c0783ba",
+      "exit": 1,
+      "reason": "Actual final Sset evaluation has typed double_not already proved, but simp cannot infer its answer parameter from LHS because answer appears only in a premise/RHS. Instantiate exact e/returned/supplied/answer with actual fresh temp readback, then rewrite the expression; same3steps/defaultlimits/trace/postheap."
+    }
+  ],
+  "observations": "Original reached kind6 external execution and real caller return/double-negation retain actual externalCall trace and arbitrary supplied postheap; BOTH zero/nonzero64bit answers map to actual fault_result0/1. Source3 internal return steps after actual external call, no runtime-provider availability/purity/local-frame/access identity/fault-free assumption. Current three-unit world/original captured call continuation; actual postFFI frames, byte LOAD/native event/world and CBZ remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI memory frames/fault branch or byte read and CBZ remain; runtime-world availability/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
