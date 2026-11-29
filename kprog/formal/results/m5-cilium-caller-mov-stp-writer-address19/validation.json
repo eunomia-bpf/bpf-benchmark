@@ -1,0 +1,152 @@
+{
+  "scope": "actual original second STP SP+24 stack address and index24",
+  "parent_commit": "0e58cd72acf53f1abe1ad3ef147164a988cb9dda",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWriterAddress19": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress19.lean",
+      "sha256": "afd6dd6d575482c7aec7b759b4c6d76f1c1cec39bbf14cf1e367d6315fe19541"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-address19/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-address19/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.969520092010498,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterAddress19"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterAddress19"
+      ],
+      "exit": 0,
+      "seconds": 3.3082406520843506,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.431644916534424,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-writer-address19/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-writer-address19/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.449561357498169,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1798,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWriterAddress19": [
+      "source",
+      "body_source",
+      "inner_source",
+      "execute",
+      "temp_frame",
+      "values",
+      "index24"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual original S496/S573 split/directSP19.after body and distinctloss__2/stw__4 independently sourcechecked. Actualoff24/width8/reachedSP/arbitrarymwg_value__1 derive loss_off=SP+24/index32+(SP+24)/width/value in18internalsteps/SAMEheap/five-tempframe/exactcontinuation. Actualdelta=-32 derivesindex24 bykernel arithmetic. l_width__1 staysunchanged; resultEnv argument is derivedloss, not bareSP. Complete original mask/action/rest retained, no firstslot offset16 substitution/oldworld execution/nativeagreement/purity/Runoracle.",
+  "axiom_scope": "7 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actual q[index24>>3]=q[3]/selected wordStore24 and disjoint priorword0 ANDword16 frames/tag3/nativeSTP/fullregisters/32byteRegion/realFFI/heaplink/ADRP_GOT/MOV/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
