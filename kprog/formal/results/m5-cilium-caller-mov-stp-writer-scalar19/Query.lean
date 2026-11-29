@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.from_mask
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterScalar19.from_mask
