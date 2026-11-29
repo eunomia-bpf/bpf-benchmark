@@ -1,0 +1,75 @@
+
+/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_213005_325314/post_rejit-start/progs/prog-209-tracepoint__raw.jited.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	0f 1f 44 00 00                               	nop    DWORD PTR [rax+rax*1+0x0]
+   5:	48 31 c0                                     	xor    rax,rax
+   8:	55                                           	push   rbp
+   9:	48 89 e5                                     	mov    rbp,rsp
+   c:	48 83 f8 21                                  	cmp    rax,0x21
+  10:	77 06                                        	ja     0x18
+  12:	50                                           	push   rax
+  13:	48 89 e0                                     	mov    rax,rsp
+  16:	eb 01                                        	jmp    0x19
+  18:	50                                           	push   rax
+  19:	50                                           	push   rax
+  1a:	53                                           	push   rbx
+  1b:	41 56                                        	push   r14
+  1d:	50                                           	push   rax
+  1e:	48 89 fb                                     	mov    rbx,rdi
+  21:	48 8b 07                                     	mov    rax,QWORD PTR [rdi]
+  24:	48 83 c0 78                                  	add    rax,0x78
+  28:	45 31 f6                                     	xor    r14d,r14d
+  2b:	48 85 c0                                     	test   rax,rax
+  2e:	79 03                                        	jns    0x33
+  30:	4c 8b 30                                     	mov    r14,QWORD PTR [rax]
+  33:	44 89 74 24 04                               	mov    DWORD PTR [rsp+0x4],r14d
+  38:	48 c7 c0 18 00 2b 94                         	mov    rax,0xffffffff942b0018
+  3f:	65 48 03 04 25 28 00 2b 94                   	add    rax,QWORD PTR gs:0xffffffff942b0028
+  48:	48 8b 00                                     	mov    rax,QWORD PTR [rax]
+  4b:	48 83 c0 10                                  	add    rax,0x10
+  4f:	48 85 c0                                     	test   rax,rax
+  52:	79 30                                        	jns    0x84
+  54:	8b 00                                        	mov    eax,DWORD PTR [rax]
+  56:	a8 02                                        	test   al,0x2
+  58:	74 2a                                        	je     0x84
+  5a:	48 bf 00 80 23 07 f2 88 ff ff                	movabs rdi,0xffff88f207238000
+  64:	48 8d 74 24 04                               	lea    rsi,[rsp+0x4]
+  69:	e8 fe 3f f7 ff                               	call   0xfffffffffff7406c
+  6e:	48 85 c0                                     	test   rax,rax
+  71:	74 04                                        	je     0x77
+  73:	48 83 c0 38                                  	add    rax,0x38
+  77:	48 85 c0                                     	test   rax,rax
+  7a:	74 56                                        	je     0xd2
+  7c:	44 8b 30                                     	mov    r14d,DWORD PTR [rax]
+  7f:	44 89 74 24 04                               	mov    DWORD PTR [rsp+0x4],r14d
+  84:	48 be 00 e0 21 bc f2 88 ff ff                	movabs rsi,0xffff88f2bc21e000
+  8e:	48 89 df                                     	mov    rdi,rbx
+  91:	44 89 f2                                     	mov    edx,r14d
+  94:	89 d2                                        	mov    edx,edx
+  96:	39 96 44 00 00 00                            	cmp    DWORD PTR [rsi+0x44],edx
+  9c:	76 34                                        	jbe    0xd2
+  9e:	48 8b 85 f0 ff ff ff                         	mov    rax,QWORD PTR [rbp-0x10]
+  a5:	48 83 38 21                                  	cmp    QWORD PTR [rax],0x21
+  a9:	73 27                                        	jae    0xd2
+  ab:	48 8b 8c d6 30 01 00 00                      	mov    rcx,QWORD PTR [rsi+rdx*8+0x130]
+  b3:	48 85 c9                                     	test   rcx,rcx
+  b6:	74 1a                                        	je     0xd2
+  b8:	48 83 00 01                                  	add    QWORD PTR [rax],0x1
+  bc:	48 83 c4 08                                  	add    rsp,0x8
+  c0:	41 5e                                        	pop    r14
+  c2:	5b                                           	pop    rbx
+  c3:	58                                           	pop    rax
+  c4:	58                                           	pop    rax
+  c5:	48 8b 89 48 00 00 00                         	mov    rcx,QWORD PTR [rcx+0x48]
+  cc:	48 83 c1 0c                                  	add    rcx,0xc
+  d0:	ff e1                                        	jmp    rcx
+  d2:	31 c0                                        	xor    eax,eax
+  d4:	48 83 c4 08                                  	add    rsp,0x8
+  d8:	41 5e                                        	pop    r14
+  da:	5b                                           	pop    rbx
+  db:	c9                                           	leave
+  dc:	e9 ab 65 c0 d1                               	jmp    0xffffffffd1c0668c

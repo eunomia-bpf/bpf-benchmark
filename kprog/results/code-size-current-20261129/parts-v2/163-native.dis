@@ -1,0 +1,25 @@
+
+/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-start/progs/prog-163-sys_enter.jited.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	0f 1f 44 00 00                               	nop    DWORD PTR [rax+rax*1+0x0]
+   5:	0f 1f 00                                     	nop    DWORD PTR [rax]
+   8:	55                                           	push   rbp
+   9:	48 89 e5                                     	mov    rbp,rsp
+   c:	48 83 ec 18                                  	sub    rsp,0x18
+  10:	e8 8f 3c 0b cd                               	call   0xffffffffcd0b3ca4
+  15:	89 44 24 0c                                  	mov    DWORD PTR [rsp+0xc],eax
+  19:	e8 d6 42 fb cc                               	call   0xffffffffccfb42f4
+  1e:	48 89 44 24 10                               	mov    QWORD PTR [rsp+0x10],rax
+  23:	48 bf 00 a4 db 04 16 8d ff ff                	movabs rdi,0xffff8d1604dba400
+  2d:	48 8d 74 24 0c                               	lea    rsi,[rsp+0xc]
+  32:	48 8d 54 24 10                               	lea    rdx,[rsp+0x10]
+  37:	31 c9                                        	xor    ecx,ecx
+  39:	e8 f6 41 0c cd                               	call   0xffffffffcd0c4234
+  3e:	31 c0                                        	xor    eax,eax
+  40:	48 83 c4 18                                  	add    rsp,0x18
+  44:	c9                                           	leave
+  45:	e9 9a e7 c0 cd                               	jmp    0xffffffffcdc0e7e4

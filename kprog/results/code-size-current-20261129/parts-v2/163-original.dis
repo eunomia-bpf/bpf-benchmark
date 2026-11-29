@@ -1,0 +1,33 @@
+
+/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-cache-publication-20261129/observations/x86_kvm_corpus_20261129_211833_397611/post_rejit-start/progs/prog-125-sys_enter.jited.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	0f 1f 44 00 00                               	nop    DWORD PTR [rax+rax*1+0x0]
+   5:	0f 1f 00                                     	nop    DWORD PTR [rax]
+   8:	55                                           	push   rbp
+   9:	48 89 e5                                     	mov    rbp,rsp
+   c:	48 81 ec 10 00 00 00                         	sub    rsp,0x10
+  13:	53                                           	push   rbx
+  14:	e8 a7 71 0b cd                               	call   0xffffffffcd0b71c0
+  19:	48 89 c3                                     	mov    rbx,rax
+  1c:	89 5d fc                                     	mov    DWORD PTR [rbp-0x4],ebx
+  1f:	48 bf 00 e0 e2 c0 dc ce ff ff                	movabs rdi,0xffffcedcc0e2e000
+  29:	48 0f b6 7f 00                               	movzx  rdi,BYTE PTR [rdi+0x0]
+  2e:	48 bf 08 e0 e2 c0 dc ce ff ff                	movabs rdi,0xffffcedcc0e2e008
+  38:	8b 77 00                                     	mov    esi,DWORD PTR [rdi+0x0]
+  3b:	e8 70 72 0b cd                               	call   0xffffffffcd0b72b0
+  40:	48 89 45 f0                                  	mov    QWORD PTR [rbp-0x10],rax
+  44:	48 89 ee                                     	mov    rsi,rbp
+  47:	48 83 c6 fc                                  	add    rsi,0xfffffffffffffffc
+  4b:	48 89 ea                                     	mov    rdx,rbp
+  4e:	48 83 c2 f0                                  	add    rdx,0xfffffffffffffff0
+  52:	48 bf 00 a4 db 04 16 8d ff ff                	movabs rdi,0xffff8d1604dba400
+  5c:	31 c9                                        	xor    ecx,ecx
+  5e:	e8 ed 76 0c cd                               	call   0xffffffffcd0c7750
+  63:	31 c0                                        	xor    eax,eax
+  65:	5b                                           	pop    rbx
+  66:	c9                                           	leave
+  67:	e9 94 1c c1 cd                               	jmp    0xffffffffcdc11d00
