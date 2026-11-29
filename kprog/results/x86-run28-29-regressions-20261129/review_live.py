@@ -49,14 +49,27 @@ def main():
     ai={x['offset']:i for i,x in enumerate(before)};bi={x['offset']:i for i,x in enumerate(keep)}
     ai[old['blob_bytes']]=len(before);bi[new['bytes']]=len(keep)
     jumps=0
+    bound_operands=[]
+    def operand(args,plan):
+        def replace(match):
+            address=int(match[0],16)
+            helpers=sorted({x['name'] for x in plan['helpers'] if x['addr']==address})
+            if helpers:
+                return '<helper-binding:'+','.join(helpers)+'>'
+            if any(x['percpu_base_addr']==address for x in plan['lookup_maps']):
+                return '<percpu-base-binding>'
+            return match[0]
+        return re.sub(r'0xffffffff[0-9a-f]{8}',replace,args)
     for x,y in zip(before,keep):
         assert x['op']==y['op'],(x,y)
         if x['op'].startswith('j') and re.fullmatch(r'0x[0-9a-f]+',x['args']):
             assert ai[int(x['args'],16)]==bi[int(y['args'],16)],(x,y)
             jumps+=1
         elif x['op']!='call':
-            assert x['args']==y['args'],(x,y)
-    result=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),earlier_image='6b88c0ba4c22',fresh_image='518695727325',relocation_count=len(aa),changed_relocations=changes,added_postprocessing_instructions=len(removed),remaining_instruction_count=len(before),mapped_direct_branch_targets_checked=jumps,other_instructions_and_mapped_branch_destinations_equal=True,captured_constants_equal=new['constants_equal'],capture_guest_status=comparison['guest']['status'],capture_guest_exception=comparison['guest'].get('exception'),scope='Offline review of retained usable first cache capture. Guest duplicate-intermediate-proof error is retained; transport rc0 alone was insufficient and reader corrected7826a6f4d. Current-image evidence is separate from rotate4ac; raw binding state and runtime timing attribution remain separate.')
+            assert operand(x['args'],old['plan'])==operand(y['args'],new['plans'][0]),(x,y)
+            if x['args']!=y['args']:
+                bound_operands.append(dict(old=x,new=y,normalized=operand(x['args'],old['plan'])))
+    result=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),earlier_image='6b88c0ba4c22',fresh_image='518695727325',relocation_count=len(aa),changed_relocations=changes,added_postprocessing_instructions=len(removed),remaining_instruction_count=len(before),mapped_direct_branch_targets_checked=jumps,plan_bound_operands=bound_operands,other_instructions_and_mapped_branch_destinations_equal=True,captured_constants_equal=new['constants_equal'],capture_guest_status=comparison['guest']['status'],capture_guest_exception=comparison['guest'].get('exception'),scope='Offline review of retained usable first cache capture. Guest duplicate-intermediate-proof error is retained; transport rc0 alone was insufficient and reader corrected7826a6f4d. Current-image evidence is separate from rotate4ac; raw binding state and runtime timing attribution remain separate.')
     (HERE/'live-tracepoint-review.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 
