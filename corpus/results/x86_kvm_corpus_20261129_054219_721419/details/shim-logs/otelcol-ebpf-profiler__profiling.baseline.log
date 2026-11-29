@@ -1,0 +1,505 @@
+[85.884617 pid=1831 tid=1831] shim_init pid=1831 exe=/usr/local/bin/otelcol-ebpf-profiler
+[85.910214 pid=1831 tid=1831] kinsnprober exit=0 target=/tmp/target.json
+[85.910566 pid=1831 tid=1836] socket: listening on /var/run/bpfrejit/shim-1831.sock
+[86.014522 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=feature_test
+[86.015086 pid=1831 tid=1843]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=2
+[86.015340 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=.test
+[86.015654 pid=1831 tid=1843]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=3
+[86.015847 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=144 max_entries=1 name=system_analysis
+[86.015995 pid=1831 tid=1843]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=4
+[86.016294 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=44 max_entries=1 name=.rodata.var
+[86.016542 pid=1831 tid=1843]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=5
+[86.044048 pid=1831 tid=1843] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=MIT expected_attach=0 attach_btf_id=0 prog_btf_fd=4294967295 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.044514 pid=1831 tid=1843]   PROG_LOAD -> fd=-1 errno=9 kernel_prog_id=0
+[86.045243 pid=1831 tid=1843] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.045522 pid=1831 tid=1843]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=4
+[86.045734 pid=1831 tid=1843] BPF_PROG_LOAD type=17 (raw_tracepoint) name=read_task_struc insn_cnt=56 hash=6b2dc94f90220b82 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.049549 pid=1831 tid=1843]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=5
+[86.049784 pid=1831 tid=1843] BPF_RAW_TRACEPOINT_OPEN name=sys_enter prog_fd=13
+[86.050640 pid=1831 tid=1843]   RAW_TRACEPOINT_OPEN -> fd=10 errno=0
+[86.050826 pid=1831 tid=1843] BPF_LINK_CREATE prog_fd=4294967295 target_fd=4294967295 attach_type=0 flags=0
+[86.050966 pid=1831 tid=1843]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[86.052398 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=exe_id_to_12_st
+[86.052645 pid=1831 tid=1843]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=6
+[86.052835 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_12_st
+[86.053879 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.054125 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_12_st
+[86.055086 pid=1831 tid=1843]   MAP_CREATE -> fd=14 errno=0 kernel_map_id=7
+[86.055383 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=40 max_entries=1024 name=perl_procs
+[86.055564 pid=1831 tid=1843]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=8
+[86.055756 pid=1831 tid=1843] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=10 name=perf_progs
+[86.055912 pid=1831 tid=1843]   MAP_CREATE -> fd=15 errno=0 kernel_map_id=9
+[86.056111 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=40 max_entries=256 name=hotspot_procs
+[86.056281 pid=1831 tid=1843]   MAP_CREATE -> fd=16 errno=0 kernel_map_id=10
+[86.056459 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=exe_id_to_9_sta
+[86.056610 pid=1831 tid=1843]   MAP_CREATE -> fd=17 errno=0 kernel_map_id=11
+[86.056777 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_9_sta
+[86.057886 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.058242 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_9_sta
+[86.059211 pid=1831 tid=1843]   MAP_CREATE -> fd=18 errno=0 kernel_map_id=12
+[86.059538 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=44 max_entries=1 name=.rodata.var
+[86.059693 pid=1831 tid=1843]   MAP_CREATE -> fd=17 errno=0 kernel_map_id=13
+[86.059816 pid=1831 tid=1843] BPF_MAP_CREATE type=11 key_size=16 value_size=16 max_entries=1048576 name=pid_page_to_map
+[86.059980 pid=1831 tid=1843]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=14
+[86.060154 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4194304 name=exe_id_to_22_st
+[86.064277 pid=1831 tid=1843]   MAP_CREATE -> fd=20 errno=0 kernel_map_id=15
+[86.064678 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_22_st
+[86.065774 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.065988 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_22_st
+[86.067155 pid=1831 tid=1843]   MAP_CREATE -> fd=21 errno=0 kernel_map_id=16
+[86.067471 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=8388608 name=exe_id_to_23_st
+[86.075079 pid=1831 tid=1843]   MAP_CREATE -> fd=20 errno=0 kernel_map_id=17
+[86.075364 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_23_st
+[86.076454 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.076648 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_23_st
+[86.077581 pid=1831 tid=1843]   MAP_CREATE -> fd=22 errno=0 kernel_map_id=18
+[86.077850 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=40 max_entries=1024 name=py_procs
+[86.079090 pid=1831 tid=1843]   MAP_CREATE -> fd=20 errno=0 kernel_map_id=19
+[86.079403 pid=1831 tid=1843] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=8 name=report_events
+[86.079553 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.079711 pid=1831 tid=1843] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=8 name=report_events
+[86.079874 pid=1831 tid=1843]   MAP_CREATE -> fd=23 errno=0 kernel_map_id=20
+[86.080119 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1048576 name=exe_id_to_20_st
+[86.080952 pid=1831 tid=1843]   MAP_CREATE -> fd=24 errno=0 kernel_map_id=21
+[86.081184 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_20_st
+[86.082166 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.082359 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_20_st
+[86.083191 pid=1831 tid=1843]   MAP_CREATE -> fd=25 errno=0 kernel_map_id=22
+[86.083524 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[86.084002 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=8192 name=exe_id_to_13_st
+[86.084387 pid=1831 tid=1843]   MAP_CREATE -> fd=24 errno=0 kernel_map_id=23
+[86.084553 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_13_st
+[86.085547 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.086254 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_13_st
+[86.087187 pid=1831 tid=1843]   MAP_CREATE -> fd=26 errno=0 kernel_map_id=24
+[86.087445 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2097152 name=exe_id_to_21_st
+[86.089037 pid=1831 tid=1843]   MAP_CREATE -> fd=24 errno=0 kernel_map_id=25
+[86.089252 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_21_st
+[86.090313 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.090789 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_21_st
+[86.091746 pid=1831 tid=1843]   MAP_CREATE -> fd=27 errno=0 kernel_map_id=26
+[86.091978 pid=1831 tid=1843] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=10 name=kprobe_progs
+[86.092452 pid=1831 tid=1843]   MAP_CREATE -> fd=24 errno=0 kernel_map_id=27
+[86.092696 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=524288 name=exe_id_to_19_st
+[86.093184 pid=1831 tid=1843]   MAP_CREATE -> fd=28 errno=0 kernel_map_id=28
+[86.093501 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_19_st
+[86.094765 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.095200 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_19_st
+[86.096188 pid=1831 tid=1843]   MAP_CREATE -> fd=29 errno=0 kernel_map_id=29
+[86.096409 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=1024 name=dotnet_procs
+[86.096560 pid=1831 tid=1843]   MAP_CREATE -> fd=28 errno=0 kernel_map_id=30
+[86.096697 pid=1831 tid=1843] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=8 name=trace_events
+[86.096954 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.097107 pid=1831 tid=1843] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=8 name=trace_events
+[86.097264 pid=1831 tid=1843]   MAP_CREATE -> fd=30 errno=0 kernel_map_id=31
+[86.097431 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=1 max_entries=2 name=inhibit_events
+[86.097635 pid=1831 tid=1843]   MAP_CREATE -> fd=31 errno=0 kernel_map_id=32
+[86.097882 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=28 max_entries=128 name=go_labels_procs
+[86.098017 pid=1831 tid=1843]   MAP_CREATE -> fd=32 errno=0 kernel_map_id=33
+[86.098215 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=24 max_entries=1024 name=php_procs
+[86.098378 pid=1831 tid=1843]   MAP_CREATE -> fd=33 errno=0 kernel_map_id=34
+[86.098569 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=8 value_size=1 max_entries=65536 name=pid_events
+[86.099382 pid=1831 tid=1843]   MAP_CREATE -> fd=34 errno=0 kernel_map_id=35
+[86.099932 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=8 max_entries=128 name=apm_int_procs
+[86.100156 pid=1831 tid=1843]   MAP_CREATE -> fd=35 errno=0 kernel_map_id=36
+[86.100351 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=40 max_entries=1024 name=ruby_procs
+[86.100540 pid=1831 tid=1843]   MAP_CREATE -> fd=36 errno=0 kernel_map_id=37
+[86.100699 pid=1831 tid=1843] BPF_MAP_CREATE type=9 key_size=4 value_size=8 max_entries=65536 name=reported_pids
+[86.101816 pid=1831 tid=1843]   MAP_CREATE -> fd=37 errno=0 kernel_map_id=38
+[86.102004 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=262144 name=exe_id_to_18_st
+[86.102397 pid=1831 tid=1843]   MAP_CREATE -> fd=38 errno=0 kernel_map_id=39
+[86.102720 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_18_st
+[86.103801 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.104114 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_18_st
+[86.105222 pid=1831 tid=1843]   MAP_CREATE -> fd=39 errno=0 kernel_map_id=40
+[86.105646 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=144 max_entries=1 name=system_analysis
+[86.105820 pid=1831 tid=1843]   MAP_CREATE -> fd=38 errno=0 kernel_map_id=41
+[86.106087 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=exe_id_to_11_st
+[86.106532 pid=1831 tid=1843]   MAP_CREATE -> fd=40 errno=0 kernel_map_id=42
+[86.106732 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_11_st
+[86.108106 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.108239 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_11_st
+[86.109226 pid=1831 tid=1843]   MAP_CREATE -> fd=41 errno=0 kernel_map_id=43
+[86.109430 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=131072 name=exe_id_to_17_st
+[86.109656 pid=1831 tid=1843]   MAP_CREATE -> fd=40 errno=0 kernel_map_id=44
+[86.109787 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_17_st
+[86.111069 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.111222 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_17_st
+[86.112197 pid=1831 tid=1843]   MAP_CREATE -> fd=42 errno=0 kernel_map_id=45
+[86.112377 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=16 value_size=8 max_entries=65536 name=stack_delta_pag
+[86.113632 pid=1831 tid=1843]   MAP_CREATE -> fd=40 errno=0 kernel_map_id=46
+[86.113757 pid=1831 tid=1843] BPF_MAP_CREATE type=6 key_size=4 value_size=8 max_entries=1 name=custom_context_
+[86.113863 pid=1831 tid=1843]   MAP_CREATE -> fd=43 errno=0 kernel_map_id=47
+[86.114075 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=exe_id_to_10_st
+[86.114241 pid=1831 tid=1843]   MAP_CREATE -> fd=44 errno=0 kernel_map_id=48
+[86.115079 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_10_st
+[86.116174 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.116311 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_10_st
+[86.117368 pid=1831 tid=1843]   MAP_CREATE -> fd=45 errno=0 kernel_map_id=49
+[86.117555 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=12 max_entries=16384 name=unwind_info_arr
+[86.117746 pid=1831 tid=1843]   MAP_CREATE -> fd=44 errno=0 kernel_map_id=50
+[86.117910 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=4 value_size=28 max_entries=1024 name=v8_procs
+[86.118073 pid=1831 tid=1843]   MAP_CREATE -> fd=46 errno=0 kernel_map_id=51
+[86.119468 pid=1831 tid=1843] BPF_MAP_CREATE type=7 key_size=4 value_size=1016 max_entries=16384 name=kernel_stackmap
+[86.122257 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.122585 pid=1831 tid=1843] BPF_MAP_CREATE type=7 key_size=4 value_size=1016 max_entries=16384 name=kernel_stackmap
+[86.125196 pid=1831 tid=1843]   MAP_CREATE -> fd=47 errno=0 kernel_map_id=52
+[86.125585 pid=1831 tid=1843] BPF_MAP_CREATE type=6 key_size=4 value_size=5000 max_entries=1 name=per_cpu_records
+[86.125713 pid=1831 tid=1843]   MAP_CREATE -> fd=48 errno=0 kernel_map_id=53
+[86.125831 pid=1831 tid=1843] BPF_MAP_CREATE type=6 key_size=4 value_size=8 max_entries=99 name=metrics
+[86.125974 pid=1831 tid=1843]   MAP_CREATE -> fd=49 errno=0 kernel_map_id=54
+[86.126374 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=exe_id_to_14_st
+[86.126557 pid=1831 tid=1843]   MAP_CREATE -> fd=50 errno=0 kernel_map_id=55
+[86.126790 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_14_st
+[86.127934 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.128096 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_14_st
+[86.129292 pid=1831 tid=1843]   MAP_CREATE -> fd=51 errno=0 kernel_map_id=56
+[86.129467 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=exe_id_to_15_st
+[86.129650 pid=1831 tid=1843]   MAP_CREATE -> fd=50 errno=0 kernel_map_id=57
+[86.129929 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_15_st
+[86.131164 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.131339 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_15_st
+[86.132370 pid=1831 tid=1843]   MAP_CREATE -> fd=52 errno=0 kernel_map_id=58
+[86.132575 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=8 value_size=40 max_entries=32 name=interpreter_off
+[86.132721 pid=1831 tid=1843]   MAP_CREATE -> fd=50 errno=0 kernel_map_id=59
+[86.132876 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=exe_id_to_8_sta
+[86.133042 pid=1831 tid=1843]   MAP_CREATE -> fd=53 errno=0 kernel_map_id=60
+[86.133219 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_8_sta
+[86.134515 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.134749 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_8_sta
+[86.135682 pid=1831 tid=1843]   MAP_CREATE -> fd=54 errno=0 kernel_map_id=61
+[86.136025 pid=1831 tid=1843] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=65536 name=exe_id_to_16_st
+[86.136283 pid=1831 tid=1843]   MAP_CREATE -> fd=53 errno=0 kernel_map_id=62
+[86.136513 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_16_st
+[86.138004 pid=1831 tid=1843]   MAP_CREATE -> fd=-1 errno=524 kernel_map_id=0
+[86.138178 pid=1831 tid=1843] BPF_MAP_CREATE type=13 key_size=8 value_size=4 max_entries=65536 name=exe_id_to_16_st
+[86.139102 pid=1831 tid=1843]   MAP_CREATE -> fd=55 errno=0 kernel_map_id=63
+[86.157054 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_sto insn_cnt=1631 hash=cf7aa28a9592b8d0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.159103 pid=1831 tid=1843]   PROG_LOAD -> fd=53 errno=0 kernel_prog_id=6
+[86.159240 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=0 prog_fd=53 prog_id=6 flags=0 ret=0 errno=0
+[86.159366 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=53 id=6 type=7 name=perf_unwind_sto tag=d09a8823a8b5cbd9 jited_len=3650 xlated_len=6144 nr_jited_ksyms=1 ksym0=0xffffffffc0601858 ksym1=0x0
+[86.160775 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_nat insn_cnt=6972 hash=34d670bc5ed2f98f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.225541 pid=1831 tid=1843]   PROG_LOAD -> fd=56 errno=0 kernel_prog_id=7
+[86.225714 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=1 prog_fd=56 prog_id=7 flags=0 ret=0 errno=0
+[86.225832 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=56 id=7 type=7 name=perf_unwind_nat tag=1600221a15411be1 jited_len=21868 xlated_len=37024 nr_jited_ksyms=1 ksym0=0xffffffffc06026c8 ksym1=0x0
+[86.227439 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_hot insn_cnt=7593 hash=844f1a8d6803286e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.248414 pid=1831 tid=1843]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=8
+[86.248541 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=2 prog_fd=57 prog_id=8 flags=0 ret=0 errno=0
+[86.248630 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=57 id=8 type=7 name=perf_unwind_hot tag=01bbc1bc0b8db8ac jited_len=18424 xlated_len=28080 nr_jited_ksyms=1 ksym0=0xffffffffc0607c90 ksym1=0x0
+[86.250128 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_per insn_cnt=7475 hash=50f7eefac83a1709 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.264823 pid=1831 tid=1843]   PROG_LOAD -> fd=58 errno=0 kernel_prog_id=9
+[86.265037 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=3 prog_fd=58 prog_id=9 flags=0 ret=0 errno=0
+[86.265182 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=58 id=9 type=7 name=perf_unwind_per tag=69e1bd538f5df53f jited_len=18264 xlated_len=29640 nr_jited_ksyms=1 ksym0=0xffffffffc060c4e0 ksym1=0x0
+[86.266530 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_php insn_cnt=6899 hash=811b8c8bee1da13d license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.277924 pid=1831 tid=1843]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=10
+[86.278117 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=5 prog_fd=59 prog_id=10 flags=0 ret=0 errno=0
+[86.278269 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=59 id=10 type=7 name=perf_unwind_php tag=cb8c6977d70b42f3 jited_len=14983 xlated_len=24736 nr_jited_ksyms=1 ksym0=0xffffffffc0610c4c ksym1=0x0
+[86.279546 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_pyt insn_cnt=5894 hash=ae3dbb56497b6e6e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.284382 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[86.288649 pid=1831 tid=1843]   PROG_LOAD -> fd=60 errno=0 kernel_prog_id=11
+[86.288817 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=4 prog_fd=60 prog_id=11 flags=0 ret=0 errno=0
+[86.288939 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=60 id=11 type=7 name=perf_unwind_pyt tag=25e9c6cfd51576de jited_len=19605 xlated_len=33208 nr_jited_ksyms=1 ksym0=0xffffffffc0614714 ksym1=0x0
+[86.290163 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_rub insn_cnt=5458 hash=477c129e5176ba29 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.303032 pid=1831 tid=1843]   PROG_LOAD -> fd=61 errno=0 kernel_prog_id=12
+[86.303141 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=6 prog_fd=61 prog_id=12 flags=0 ret=0 errno=0
+[86.303276 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=61 id=12 type=7 name=perf_unwind_rub tag=742a9f07f8d80c04 jited_len=17840 xlated_len=30280 nr_jited_ksyms=1 ksym0=0xffffffffc06193e0 ksym1=0x0
+[86.304905 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_v8 insn_cnt=7817 hash=91325dbd18f1b666 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.321635 pid=1831 tid=1843]   PROG_LOAD -> fd=62 errno=0 kernel_prog_id=13
+[86.321802 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=7 prog_fd=62 prog_id=13 flags=0 ret=0 errno=0
+[86.322001 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=62 id=13 type=7 name=perf_unwind_v8 tag=ee37ab900524f2f1 jited_len=20215 xlated_len=33448 nr_jited_ksyms=1 ksym0=0xffffffffc061d9ec ksym1=0x0
+[86.323600 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_unwind_dot insn_cnt=7974 hash=d7a109ff2b2f329b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.390447 pid=1831 tid=1843]   PROG_LOAD -> fd=63 errno=0 kernel_prog_id=14
+[86.390610 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=8 prog_fd=63 prog_id=14 flags=0 ret=0 errno=0
+[86.390785 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=63 id=14 type=7 name=perf_unwind_dot tag=fed97753b6f3d6ed jited_len=22797 xlated_len=37440 nr_jited_ksyms=1 ksym0=0xffffffffc0622924 ksym1=0x0
+[86.391302 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=perf_go_labels insn_cnt=683 hash=a8c0043b0f9ec604 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.414383 pid=1831 tid=1843]   PROG_LOAD -> fd=64 errno=0 kernel_prog_id=15
+[86.414499 pid=1831 tid=1843] BPF_MAP_UPDATE_ELEM prog_array name=perf_progs map_fd=15 key=9 prog_fd=64 prog_id=15 flags=0 ret=0 errno=0
+[86.414585 pid=1831 tid=1843] native-loader jit-info prog_array-target fd=64 id=15 type=7 name=perf_go_labels tag=7b78cdb1fdbb08b1 jited_len=1572 xlated_len=2504 nr_jited_ksyms=1 ksym0=0xffffffffc0628254 ksym1=0x0
+[86.414934 pid=1831 tid=1843] BPF_PROG_LOAD type=5 (tracepoint) name=tracepoint__sch insn_cnt=283 hash=68ffe30412cd7398 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.415564 pid=1831 tid=1843]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=16
+[86.415992 pid=1831 tid=1843] BPF_PROG_LOAD type=7 (perf_event) name=native_tracer_e insn_cnt=1322 hash=f1f9791991542b89 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.418000 pid=1831 tid=1843]   PROG_LOAD -> fd=66 errno=0 kernel_prog_id=17
+[86.418775 pid=1831 tid=1843] BPF_PROG_LOAD type=2 (kprobe) name=custom__generic insn_cnt=1253 hash=8dba245c81b74a1c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=10 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.422274 pid=1831 tid=1843]   PROG_LOAD -> fd=67 errno=0 kernel_prog_id=18
+[86.422524 pid=1831 tid=1843] BPF_MAP_CREATE type=1 key_size=8 value_size=8 max_entries=5 name=
+[86.422672 pid=1831 tid=1843]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=64
+[86.422884 pid=1831 tid=1843] BPF_MAP_CREATE type=11 key_size=8 value_size=8 max_entries=5 name=
+[86.423061 pid=1831 tid=1843]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=65
+[86.425945 pid=1831 tid=1843] BPF_PROG_LOAD type=2 (kprobe) name=probe_bpf_perf_ insn_cnt=2 hash=58255400910d7827 license=MIT expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[86.426553 pid=1831 tid=1843]   PROG_LOAD -> fd=73 errno=0 kernel_prog_id=19
+[86.427052 pid=1831 tid=1843] BPF_LINK_CREATE prog_fd=73 target_fd=0 attach_type=41 flags=0
+[86.427445 pid=1831 tid=1843]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[86.427995 pid=1831 tid=1843] BPF_LINK_CREATE prog_fd=65 target_fd=72 attach_type=41 flags=0
+[86.428413 pid=1831 tid=1843] BPF_TASK_FD_QUERY target_fd=72 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=16 probe_offset=0 probe_addr=0 symbol=sched_process_free
+[86.428634 pid=1831 tid=1843]   LINK_CREATE -> fd=73 errno=0 kernel_link_id=2
+[86.485279 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[86.687159 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[86.888828 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[87.090369 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[87.293100 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[87.494469 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[87.695613 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[87.896849 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[88.098075 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[88.299318 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[88.326941 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.327459 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=66
+[88.355000 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.355496 pid=1831 tid=1845]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=67
+[88.362356 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[88.362592 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=68
+[88.369592 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[88.369821 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=69
+[88.443159 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[88.443529 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=70
+[88.455030 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.455526 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=71
+[88.476669 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[88.477078 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=72
+[88.486081 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[88.486450 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=73
+[88.491701 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.492071 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=74
+[88.496943 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.497251 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=75
+[88.500764 pid=1831 tid=1836] socket: cmd=list_progs len=22
+[88.505898 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[88.510837 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=76
+[88.639120 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[88.650053 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=77
+[88.669084 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[88.672282 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=78
+[88.707905 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[88.712316 pid=1831 tid=1853]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=79
+[88.722265 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[88.728190 pid=1831 tid=1853]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=80
+[88.732268 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[88.740087 pid=1831 tid=1853]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=81
+[88.746538 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[88.746748 pid=1831 tid=1853]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=82
+[88.752271 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[88.756079 pid=1831 tid=1831]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=83
+[88.763679 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[88.770080 pid=1831 tid=1831]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=84
+[88.775771 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[88.781190 pid=1831 tid=1831]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=85
+[88.880409 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[88.882077 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=86
+[95.953964 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[95.962798 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=87
+[95.994923 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[95.999052 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=88
+[96.012773 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[96.017852 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=89
+[96.114473 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=8192 name=
+[96.122864 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=90
+[96.222201 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[96.225332 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=91
+[96.285663 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[96.293432 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=92
+[96.357203 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=8192 name=
+[96.366944 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=93
+[96.812211 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[96.815308 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=94
+[96.848953 pid=1831 tid=1855] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[96.872382 pid=1831 tid=1855]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=95
+[97.443485 pid=1831 tid=1886] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=262144 name=
+[97.448906 pid=1831 tid=1886]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=96
+[97.649253 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[97.658309 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=97
+[97.706881 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[97.707380 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=98
+[97.712820 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.730961 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=99
+[97.735790 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[97.738417 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=100
+[97.740069 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[97.740357 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=101
+[97.741169 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.741406 pid=1831 tid=1852]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=102
+[97.773161 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.776019 pid=1831 tid=1840]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=103
+[97.777069 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[97.780139 pid=1831 tid=1840]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=104
+[97.783069 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[97.786200 pid=1831 tid=1840]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=105
+[97.799129 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[97.810369 pid=1831 tid=1840]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=106
+[97.836250 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[97.840110 pid=1831 tid=1840]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=107
+[97.864398 pid=1831 tid=1840] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[97.864727 pid=1831 tid=1840]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=108
+[97.871219 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.872531 pid=1831 tid=1853]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=109
+[97.882791 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[97.885792 pid=1831 tid=1853]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=110
+[97.890153 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.892293 pid=1831 tid=1853]   MAP_CREATE -> fd=105 errno=0 kernel_map_id=111
+[97.893241 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.896633 pid=1831 tid=1853]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=112
+[97.898522 pid=1831 tid=1853] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.898942 pid=1831 tid=1853]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=113
+[97.931236 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[97.934365 pid=1831 tid=1854]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=114
+[97.976581 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[97.978891 pid=1831 tid=1854]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=115
+[98.006850 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[98.010280 pid=1831 tid=1854]   MAP_CREATE -> fd=104 errno=0 kernel_map_id=116
+[98.023221 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=8192 name=
+[98.026432 pid=1831 tid=1854]   MAP_CREATE -> fd=105 errno=0 kernel_map_id=117
+[98.047500 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.047841 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=118
+[98.062919 pid=1831 tid=1854] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.063330 pid=1831 tid=1854]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=119
+[98.151986 pid=1831 tid=1886] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=65536 name=
+[98.158055 pid=1831 tid=1886]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=120
+[98.244929 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[98.245619 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=121
+[98.250310 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.260129 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=122
+[98.261260 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.261508 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=123
+[98.262198 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.262389 pid=1831 tid=1884]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=124
+[98.272822 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.282571 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=125
+[98.295483 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.299248 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=126
+[98.300858 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.310129 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=127
+[98.335408 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.352000 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=128
+[98.368488 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.368778 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=129
+[98.373020 pid=1831 tid=1845] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.373550 pid=1831 tid=1845]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=130
+[98.392937 pid=1831 tid=1886] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.398765 pid=1831 tid=1886]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=131
+[98.409477 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.411526 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=132
+[98.421590 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[98.430110 pid=1831 tid=1887]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=133
+[98.436110 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.441942 pid=1831 tid=1887]   MAP_CREATE -> fd=105 errno=0 kernel_map_id=134
+[98.461041 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.466740 pid=1831 tid=1887]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=135
+[98.471301 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[98.475891 pid=1831 tid=1887]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=136
+[98.483101 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.487761 pid=1831 tid=1887]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=137
+[98.502461 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.507249 pid=1831 tid=1887]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=138
+[98.530723 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.535530 pid=1831 tid=1831]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=139
+[98.543038 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[98.546139 pid=1831 tid=1831]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=140
+[98.548659 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.551928 pid=1831 tid=1831]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=141
+[98.554827 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.557900 pid=1831 tid=1831]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=142
+[98.569738 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[98.570298 pid=1831 tid=1831]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=143
+[98.571528 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[98.581328 pid=1831 tid=1831]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=144
+[98.601024 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.604805 pid=1831 tid=1852]   MAP_CREATE -> fd=105 errno=0 kernel_map_id=145
+[98.606845 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[98.610067 pid=1831 tid=1852]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=146
+[98.611535 pid=1831 tid=1852] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[98.615484 pid=1831 tid=1852]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=147
+[99.989944 pid=1831 tid=1836] socket: cmd=measure_start len=25
+[102.640427 pid=1831 tid=1855] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[102.659394 pid=1831 tid=1855]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=148
+[102.726646 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.737805 pid=1831 tid=1884]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=149
+[102.745535 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.748554 pid=1831 tid=1885]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=150
+[102.754725 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[102.783680 pid=1831 tid=1885]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=151
+[102.785700 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=4096 name=
+[102.793000 pid=1831 tid=1885]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=152
+[102.794650 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[102.794851 pid=1831 tid=1885]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=153
+[102.800691 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[102.820120 pid=1831 tid=1885]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=154
+[102.824455 pid=1831 tid=1884] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.826546 pid=1831 tid=1884]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=155
+[102.850165 pid=1831 tid=1927] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[102.853325 pid=1831 tid=1927]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=156
+[102.873697 pid=1831 tid=1927] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[102.877586 pid=1831 tid=1927]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=157
+[102.943624 pid=1831 tid=1926] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[102.948675 pid=1831 tid=1926]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=158
+[102.953286 pid=1831 tid=1926] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.954626 pid=1831 tid=1926]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=159
+[102.961605 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.966787 pid=1831 tid=1887]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=160
+[102.989572 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[102.995090 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=161
+[103.011442 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[103.014772 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=162
+[103.017990 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[103.020502 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=163
+[103.032442 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=512 name=
+[103.035770 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=164
+[103.041491 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.041861 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=165
+[103.064382 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[103.067792 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=166
+[103.100582 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.101111 pid=1831 tid=1842]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=167
+[103.108572 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[103.109070 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=168
+[103.110069 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.110922 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=169
+[103.113330 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.122201 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=170
+[103.123112 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.130872 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=171
+[103.137970 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[103.150131 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=172
+[103.153761 pid=1831 tid=1924] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.154149 pid=1831 tid=1924]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=173
+[103.188322 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[103.194749 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=174
+[103.201159 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.201581 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=175
+[103.208851 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.209179 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=176
+[103.224082 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16384 name=
+[103.243220 pid=1831 tid=1885]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=177
+[103.307219 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.316688 pid=1831 tid=1885]   MAP_CREATE -> fd=100 errno=0 kernel_map_id=178
+[103.359634 pid=1831 tid=1926] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.363752 pid=1831 tid=1926]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=179
+[103.376612 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.378100 pid=1831 tid=1885]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=180
+[103.389860 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.391771 pid=1831 tid=1885]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=181
+[103.459070 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[103.472911 pid=1831 tid=1885]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=182
+[103.510900 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.514940 pid=1831 tid=1885]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=183
+[103.517930 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.518240 pid=1831 tid=1885]   MAP_CREATE -> fd=104 errno=0 kernel_map_id=184
+[103.524881 pid=1831 tid=1885] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[103.529240 pid=1831 tid=1885]   MAP_CREATE -> fd=104 errno=0 kernel_map_id=185
+[103.531004 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[103.533072 pid=1831 tid=1842]   MAP_CREATE -> fd=104 errno=0 kernel_map_id=186
+[103.535233 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[103.535672 pid=1831 tid=1842]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=187
+[103.536912 pid=1831 tid=1842] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=2048 name=
+[103.537789 pid=1831 tid=1842]   MAP_CREATE -> fd=103 errno=0 kernel_map_id=188
+[103.957756 pid=1831 tid=1831] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=262144 name=
+[103.961317 pid=1831 tid=1831]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=189
+[104.071259 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=32768 name=
+[104.074758 pid=1831 tid=1887]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=190
+[104.097518 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=256 name=
+[104.104578 pid=1831 tid=1887]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=191
+[104.109717 pid=1831 tid=1887] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[104.112437 pid=1831 tid=1887]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=192
+[108.255432 pid=1831 tid=1925] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[108.260141 pid=1831 tid=1925]   MAP_CREATE -> fd=99 errno=0 kernel_map_id=193
+[111.941791 pid=1831 tid=1836] socket: cmd=measure_finish len=26
+[112.264049 pid=1831 tid=1926] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1024 name=
+[112.264218 pid=1831 tid=1926]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=194
