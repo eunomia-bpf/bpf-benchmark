@@ -1056,7 +1056,7 @@ fn a64_adr(rd: u32, word_index: usize, target_byte_offset: usize) -> Result<u32>
 }
 
 fn a64_is_uncond_b(insn: u32) -> bool {
-    (insn & 0x7c00_0000) == 0x1400_0000
+    (insn & 0xfc00_0000) == 0x1400_0000
 }
 
 fn a64_is_bl(insn: u32) -> bool {
@@ -2974,6 +2974,16 @@ fn disasm_arm64_words(blob: &[u8]) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn arm64_call_has_a_continuation_instead_of_a_branch_successor() {
+        let call = 0x94000001;
+        assert!(a64_is_bl(call));
+        assert!(!a64_is_uncond_b(call));
+        assert_eq!(a64_branch_target(0x1000, 0, call), None);
+        assert_eq!(a64_bl_target(0x1000, 0, call), Some(0x1004));
+        assert_eq!(a64_branch_target(0x1000, 0, 0x14000001), Some(0x1004));
+    }
+
     #[test]
     fn arm64_atomic_status_and_result_writes_destroy_pointer_identity() {
         // Architectural result/status operands differ from the usual Rt field.
