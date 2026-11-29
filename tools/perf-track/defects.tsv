@@ -1,0 +1,9 @@
+# Documented defect windows for full timing runs (receipts: kprog/results/timing-history-20261127/README.md).
+# A row inside a window whose ratio is at least min_ratio (empty: any ratio) carries the reason and stays out of the latest and 11-27 values.
+arch	app	from	to	min_ratio	reason
+x86	OTel	2026-05-01	2026-11-16	2	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)
+x86	Cilium	2026-11-10	2026-11-19	2	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)
+x86	Cilium	2026-11-22	2026-11-22		x86 linker dropped the jiffies_64 GOT read (fixed in dcf4a1aef)
+x86	Katran	2026-05-01	2026-11-14	1.15	old linker bound three LRU lookups by call order
+x86	Tetragon	2026-11-11	2026-11-27		filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)
+arm64	Tracee	2026-11-26	2026-11-26		run 8 native read task_struct at wrong offsets (arm64-spark-run9-20261129)
