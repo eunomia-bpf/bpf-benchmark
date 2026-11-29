@@ -1,0 +1,1219 @@
+{
+  "utc": "2026-11-29T01:36:14.628680+00:00",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "observer_scope": "Existing frozencheck only; readonly map/prog-array/RO+programstats at1/8s after first actual shimstart, actualJIT/cache once at1s. Common schedule allapps; OTel additionally records its existing unwindmetrics/trie/percpurecord probes. Not throughputacceptance.",
+  "observer_exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/native-ebpf-alignment-20261128/current-six-app-check/observe_phases.py\", line 49, in <module>\n    with path.open() as f:f.seek(offsets.get(phase,0));text=buffers.get(phase,'')+f.read();offsets[phase]=f.tell()\n                                                                                  ^^^^^^^^\nOSError: [Errno 61] No data available\n",
+  "phases": {
+    "baseline": {
+      "start_times": [
+        92.807363
+      ],
+      "finish_times": [
+        102.910759
+      ],
+      "work_snapshot_attempted": 93.014270585
+    },
+    "post_rejit": {
+      "start_times": [
+        146.742207
+      ],
+      "finish_times": [
+        307.957271
+      ],
+      "work_snapshot_attempted": 298.115946066
+    }
+  },
+  "actions": {
+    "POLICY_INVALID_ACT_": 0,
+    "POLICY_POST": 1,
+    "POLICY_SIGNAL": 2,
+    "POLICY_MONITOR_SIGNAL": 3,
+    "POLICY_OVERRIDE": 4,
+    "POLICY_MONITOR_OVERRIDE": 5,
+    "POLICY_NOTIFY_ENFORCER": 6,
+    "POLICY_MONITOR_NOTIFY_ENFORCER": 7,
+    "POLICY_SET": 8,
+    "POLICY_MONITOR_SET": 9
+  },
+  "snapshots": [
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/baseline-work/maps/snapshot.json",
+      "uptime": 94.5,
+      "stress_pids": [
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920
+      ],
+      "policy_stats": [
+        {
+          "id": 257,
+          "action_counters": [
+            0,
+            826,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 514,
+          "action_counters": [
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 813,
+          "action_counters": [
+            0,
+            1237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1338,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1416,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1831,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2272,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2381,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2457,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2537,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2580,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 18,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    },
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/baseline-start/maps/snapshot.json",
+      "uptime": 97.76,
+      "stress_pids": [
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920
+      ],
+      "policy_stats": [
+        {
+          "id": 257,
+          "action_counters": [
+            0,
+            826,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 514,
+          "action_counters": [
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 813,
+          "action_counters": [
+            0,
+            1237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1338,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1416,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1831,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2272,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2381,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2457,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2537,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2580,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2657,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2770,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 18,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    },
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/baseline-late/maps/snapshot.json",
+      "uptime": 103.83,
+      "stress_pids": [],
+      "policy_stats": [
+        {
+          "id": 257,
+          "action_counters": [
+            0,
+            826,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 514,
+          "action_counters": [
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 813,
+          "action_counters": [
+            0,
+            1237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1338,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1416,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1831,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2272,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2381,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2457,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2537,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2580,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2657,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2770,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 3286,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 3475,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 18,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    },
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/post_rejit-start/maps/snapshot.json",
+      "uptime": 148.39,
+      "stress_pids": [],
+      "policy_stats": [
+        {
+          "id": 3800,
+          "action_counters": [
+            0,
+            934,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4075,
+          "action_counters": [
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4395,
+          "action_counters": [
+            0,
+            784,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4959,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5043,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 3559,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    },
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/post_rejit-late/maps/snapshot.json",
+      "uptime": 155.2,
+      "stress_pids": [],
+      "policy_stats": [
+        {
+          "id": 3800,
+          "action_counters": [
+            0,
+            934,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4075,
+          "action_counters": [
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4395,
+          "action_counters": [
+            0,
+            784,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4959,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5043,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5485,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 3559,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    },
+    {
+      "member": "kprog/results/core-header-route-20261128/x86-check-usage-retry/observations/x86_kvm_corpus_20261128_223243_174151/post_rejit-work/maps/snapshot.json",
+      "uptime": 299.33,
+      "stress_pids": [
+        2311,
+        2312,
+        2313,
+        2314,
+        2315,
+        2316,
+        2317,
+        2318,
+        2319,
+        2320,
+        2321,
+        2322,
+        2323,
+        2324
+      ],
+      "policy_stats": [
+        {
+          "id": 3800,
+          "action_counters": [
+            0,
+            934,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4075,
+          "action_counters": [
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4395,
+          "action_counters": [
+            0,
+            784,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 4959,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5043,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5485,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 5956,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6071,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6152,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6238,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6287,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6370,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 6489,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 7041,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 7248,
+          "action_counters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "event_output_error_maps": [
+        {
+          "id": 3559,
+          "type": 6,
+          "value_size": 14336,
+          "possible_cpus": "0-7",
+          "lookup_bytes": 114688,
+          "queries_captured": 0
+        }
+      ],
+      "program_record_fields": [
+        "bytes_jited",
+        "id",
+        "name",
+        "run_count",
+        "run_time_ns",
+        "type"
+      ]
+    }
+  ],
+  "findings": [
+    "All ten policy-action counters decoded, not just POST. The existing review records zero POST growth for every map with repeated observations.",
+    "Native phase has start/finish 146.742207/307.957271 but its first observed stress snapshot is299.33; early snapshots148.39/155.20 have no stress PIDs. Do not equate the entire shim-command interval with worker execution.",
+    "The collector has no native post-worker policy snapshot and ended with ENODATA while reading a shim log.",
+    "Every tg_stats_map metadata row has no captured lookup. The collector only queries arrays with total lookup bytes<=65536; the per-CPU sent_failed[256][7] value exceeds that bound.",
+    "Existing program records omit map IDs and policy names, so policy_stats IDs cannot be assigned to individual policy hooks from these records alone.",
+    "POLICY_POST increments after successful perf/ringbuf output; output failures return before that increment and update tg_stats_map instead. Neither equal work nor a native-only defect follows from static POST counts."
+  ],
+  "next_capture": "Same unchanged image and frozen Tetragon functional subset outside CPUs0-7; read-only policy_stats plus full tg_stats_map, program map IDs/policy identity and snapshots spanning observed workers before/after. No framework/settings/image change or new runtime gate."
+}
