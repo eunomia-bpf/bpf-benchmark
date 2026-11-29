@@ -3,6 +3,7 @@ from pathlib import Path
 import collections
 import importlib.util
 import json
+import os
 import re
 import subprocess
 
@@ -13,6 +14,7 @@ spec.loader.exec_module(analysis)
 
 
 def main():
+    os.sched_setaffinity(0, {16, 18})
     report = json.loads((HERE / 'pmu-analysis.json').read_text())
     low, high = report['windows']['post_rejit']['inferred_worker']
     off = (report['clock_offsets']['host_realtime_minus_monotonic'] -
@@ -29,6 +31,7 @@ def main():
                          r'(\d+)/(\d+): 0x([0-9a-f]+) period: (\d+)')
     counts = collections.Counter()
     chain_sizes = collections.defaultdict(collections.Counter)
+    frame_counts = collections.defaultdict(collections.Counter)
     examples = {}
     current = None
 
@@ -37,9 +40,12 @@ def main():
             return
         label, lines = current
         counts[label] += 1
-        match = re.search(r'callchain:\s*nr:\s*(\d+)', ''.join(lines))
+        match = re.search(r'(?:callchain|FP chain):\s*nr:\s*(\d+)', ''.join(lines))
         size = int(match[1]) if match else 'not printed'
         chain_sizes[label][str(size)] += 1
+        frames = [line for line in lines if re.match(r'^\.{5}\s+\d+:\s+[0-9a-f]+', line)
+                  and 'PERF_CONTEXT_' not in line]
+        frame_counts[label][str(len(frames))] += 1
         if label not in examples:
             examples[label] = lines
 
@@ -67,11 +73,13 @@ def main():
         raise RuntimeError(('perf report failed', code))
     result = dict(command=command, returncode=code, window=[low, high],
         selected_sample_counts=dict(counts), callchain_lengths={k: dict(v) for k, v in chain_sizes.items()},
+        non_context_frame_counts={k: dict(v) for k, v in frame_counts.items()},
         first_record_examples=examples,
         scope='All selected native-worker samples counted, first raw record retained per symbol. Unknown/host-context frames are not claimed to be guest BPF callers. No runtime or benchmark change.')
-    with (HERE / 'callchain-records.json').open('x') as stream:
+    with (HERE / 'callchain-records-v2.json').open('x') as stream:
         stream.write(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({k: result[k] for k in ('selected_sample_counts', 'callchain_lengths')}))
+    print(json.dumps({k: result[k] for k in ('selected_sample_counts', 'callchain_lengths',
+                                           'non_context_frame_counts')}))
 
 
 if __name__ == '__main__':
