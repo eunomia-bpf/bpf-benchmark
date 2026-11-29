@@ -1,0 +1,32 @@
+{
+  "old_parent_pid": 2853340,
+  "old_parent_status": {
+    "utc": "2026-11-29T22:07:57Z",
+    "state": "STOP-first-actual-direct6-failure",
+    "returncode": 1
+  },
+  "unrun_child_pid": 2853341,
+  "unrun_child_status": {
+    "utc": "2026-11-29T22:07:57Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-29T22:07:57Z",
+      "state": "STOP-first-actual-direct6-failure",
+      "returncode": 1
+    }
+  },
+  "new_parent": {
+    "pid": 2853830,
+    "script": "continue-cilium-caller-config-byte-prefix-stage7-local.py",
+    "script_sha256": "10d33c98d9e194430c9998fdfbd4d8ca64cec0cc2be3f31f402bbaa544c30850",
+    "source": {
+      "Arm64CiliumCallerConfigBytePrefix": {
+        "path": "results/m5-cilium-caller-config-byte-prefix/Proof.lean",
+        "sha256": "69708380649f5bd7ab13bbff96b9f06924109c2e6fe82faf6f74411d0b31ca8f"
+      }
+    },
+    "direct_stage": 7
+  },
+  "source_unchanged": true,
+  "checks_not_replayed": true
+}
