@@ -1,0 +1,33 @@
+{
+  "source_revision": "34c3b0a5cd276f42561b622e9f91536cd6b8eb64",
+  "commands": [
+    {
+      "arch": "x86",
+      "command": [
+        "make",
+        "-C",
+        "kprog/results/x86-d295-tetragon-regression-20261129",
+        "cache-publication-x86-refresh",
+        "REFRESH_ARGS=--dry-run"
+      ],
+      "started_utc": "2026-11-29T21:08:16.612323+00:00",
+      "seconds": 0.03911767801037058,
+      "returncode": 0
+    },
+    {
+      "arch": "arm64",
+      "command": [
+        "make",
+        "-C",
+        "kprog/results/x86-d295-tetragon-regression-20261129",
+        "cache-publication-arm-refresh",
+        "REFRESH_ARGS=--dry-run",
+        "PRESERVATION_REVISION=HEAD"
+      ],
+      "started_utc": "2026-11-29T21:08:16.651613+00:00",
+      "seconds": 0.03764939203392714,
+      "returncode": 0
+    }
+  ],
+  "scope": "Source/argument/recipe-path preflight only. HEAD is an ARM dry-run placeholder; actual activation requires the new preservation commit. No component build, image/root replacement or guest launched."
+}
