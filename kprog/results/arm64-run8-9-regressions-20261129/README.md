@@ -46,3 +46,22 @@ The concrete source entry is BCC `runqlat.native.o`: `sched_switch` calls local 
 The focused regression constructs an actual two-function AArch64 ELF and passes it through ordinary reachability discovery and kernel rewriting. It checks the emitted call-target instructions against distinct generic/typed addresses. Before the fix, the typed-target assertion fails and the existing sixteen tests pass (`callee-before.json/stdout/stderr`, 23.901 seconds including compilation). The extended fixture also checks an ARRAY_OF_MAPS result followed by the inner hash lookup in the same local function. After the fix, all seventeen tests pass (`callee-after.json/stdout/stderr`, 23.158 seconds including compilation). These are link-selection regressions; native kernel execution and corpus performance remain pending.
 
 `check_callee.py` executes the existing Make `native-link-tests` target with its ordinary release/j1 settings, on CPUs16/18 under imageSH and the established 48GiB cap. Both runs report the canonical 2,791,768-byte production linker byte-equal before/after. The two-line production fix plus one focused ELF test remain source-only; the existing images and baseline measurement stay as recorded. The full diff from before this step adds 54 test lines and changes two production conditions. The fixture covers both changed conditions through real ELF relocation/rewrite behavior using the existing object library. Image/component publication follows the coordinator's explicit rotate release, then applicable runtime checks.
+
+The written-global follow-up (`global_audit.py`, `a300ec8a7`/`340ae78c8`) decodes the existing embedded LLVM IR in place. `global-audit.json` preserves the first pass; `global-audit-v2.json` adds module-wide references and store candidates for local mutable data. Both passes execute successfully with empty LLVM stderr. This is textual IR/source analysis; pointer escapes and indirect/tail targets retain their separate scope.
+
+| Selected current ARM entry | Direct named-function closure | Referenced local data |
+|---|---:|---|
+| Tracee raw syscall exit | 5 functions | — |
+| Tracee `sys_exit_init` | 21 | — |
+| Tracee `sys_exit_submit` | 48 | `type_size_table`, read by `save_args_to_submit_buf` |
+| Tracee `trace_sys_enter` | 43 | — |
+| Tracee `trace_sys_exit` | 43 | — |
+| BCC `sched_switch` / `handle_switch` | 11 / 9 | `zero`, passed to map initialization |
+| Cilium `cil_from_container` | 38 | — |
+| BCC syscount `sys_exit` | 5 | — |
+
+Each of these nine selected entry closures has zero direct store/atomic-update candidates to local mutable globals in the captured frontend IR. Module-wide, Tracee's actual store to `alerted_find_vma_unsupported` occurs in `find_vma` (IR line33792), outside the selected direct closures. This is the flag identified by the earlier writable-storage fault in `native-local-data-20261128/README.md`; that repair retains its independent correctness evidence.
+
+Source review matches the remaining local references: `common/buffer.h:574–614` defines and reads `type_size_table`; `runqlat.bpf.c` supplies the zero-value histogram template, and `maps.bpf.h:10–23` passes its `const void *init` to `bpf_map_update_elem`. The module's other local initializer, Cilium `device_mac.__zero_mac`, is used by `device_mac`, outside `cil_from_container`'s direct closure. A mutable LLVM declaration alone therefore supplies insufficient evidence to attribute the hot-entry slowdown to the written-global binding change `9c45af5ce`.
+
+The next decisive comparison remains the old/new specialized instructions, runtime binding plans and tail targets. This report narrows one candidate through actual current IR and source; it establishes neither machine-code equality across images nor a timing effect. Production source, products, images, compiler flags, frozen benchmark and prior raw runs stay as recorded in this follow-up. The common local-map dispatch repair `976e15e94` remains source-only with seventeen passing tests, ready for the released batch build.
