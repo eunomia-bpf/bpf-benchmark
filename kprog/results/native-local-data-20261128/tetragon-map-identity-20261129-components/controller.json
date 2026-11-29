@@ -1,0 +1,79 @@
+{
+  "pid": 2140005,
+  "started_utc": "2026-11-29T08:32:47.273688+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository/vendor/bpf",
+        "ARCH=arm64",
+        "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+        "JOBS=2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/tetragon-map-identity-20261129-components/build-0.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--target",
+        "aarch64-unknown-linux-gnu",
+        "--manifest-path",
+        "/workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml",
+        "-j2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/tetragon-map-identity-20261129-components/build-1.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "/workspaces/repository/runner/build-arm64-llvmbpf",
+        "--target",
+        "native_loader_shared",
+        "-j2"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/tetragon-map-identity-20261129-components/build-2.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-strip",
+        "--strip-unneeded",
+        "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/tetragon-map-identity-20261129-components/build-3.log",
+      "returncode": 0
+    }
+  ],
+  "scope": "Existing ARM compiler, cross linker and loader only; CPU16/18,48GiB,max2,imageEX. No P/kernel/image/root/guest/framework changes.",
+  "source_revision": "a60f42d102f94b7cf21dbec1dd2ccb761e6bba7b",
+  "x86_image_before": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "phase": "image-refresh-pending",
+  "products": [
+    {
+      "path": "vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+      "bytes": 994880,
+      "elf_machine": 183
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2692960,
+      "elf_machine": 183
+    },
+    {
+      "path": "runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+      "bytes": 1057368,
+      "elf_machine": 183
+    }
+  ],
+  "x86_image_after": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "ended_utc": "2026-11-29T08:33:20.181745+00:00"
+}

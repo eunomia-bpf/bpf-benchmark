@@ -7,11 +7,14 @@ import json
 import os
 import resource
 import subprocess
+import sys
 import tarfile
 
 ROOT=Path(__file__).resolve().parents[3]
 BASE=ROOT/'.cache/qemu-arm64-root'
-OUT=Path(__file__).resolve().parent/'arm-root-before-regression'
+if len(sys.argv) != 2:
+    raise SystemExit('usage: preserve_arm_root.py OUTPUT_LABEL')
+OUT=Path(__file__).resolve().parent/sys.argv[1]
 LOCATIONS=['root','home','tmp','var/tmp','var/log','run','mnt','media','srv','opt','workspaces','perf-observe']
 
 
