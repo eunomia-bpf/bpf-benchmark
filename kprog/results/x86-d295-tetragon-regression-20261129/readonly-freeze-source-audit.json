@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-29T21:55:02Z",
+  "order": "todo0 2026-11-28T15:52Z alignment; coordinator2026-11-29T17:17Z native-variation diagnosis",
+  "source_revision": "749ad9fdae7e3422de88da4ef0508457655e7acd",
+  "kernel_revision": "83e0fabe355d6cf682ba9ce2bb575f1ee1214a16",
+  "sources": [
+    {
+      "path": "kprog/libnativeloader/src/native_loader.cpp",
+      "sha256": "85c3d9be8df30a44b765fd1d21cf4354b67eec7c36f3a113bb9df9c05a55d94d"
+    },
+    {
+      "path": "kprog/libnativeloader/src/native_loader_link_schema.hpp",
+      "sha256": "0a7d574136d22d8269ca6ff4fe007876c22543e9be3a06594821c6dba5b34c34"
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/src/main.rs",
+      "sha256": "ccc70907b6e985f6bb5a18295150ce96d0bd355080765ffa2998833b994e39d2"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/verifier.c",
+      "sha256": "ea961b4809639863b30aada6502d053c7e1062e64b26f854fa011e7610df1f48"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf"
+    }
+  ],
+  "question": "Does ordinary constant collection require program-read-only maps, or use frozen state alone?",
+  "ordinary": {
+    "path": "kprog/libnativeloader/src/native_loader.cpp",
+    "function": "add_frozen_const_value",
+    "line": 2363,
+    "read_only_and_frozen_condition_line": 2377,
+    "conditions": [
+      "BPF_F_RDONLY_PROG",
+      "map_fd_frozen(fd)"
+    ],
+    "fdinfo_reader_line": 2351,
+    "bytes_collected_line": 2392
+  },
+  "stock": {
+    "path": "vendor/linux-framework/kernel/bpf/verifier.c",
+    "function": "bpf_map_is_rdonly",
+    "line": 7178,
+    "conditions": [
+      "BPF_F_RDONLY_PROG",
+      "READ_ONCE(map->frozen)",
+      "!bpf_map_write_active(map)"
+    ],
+    "freeze_path": {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "function": "map_freeze",
+      "line": 2234
+    },
+    "update_path": {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "function": "map_update_elem",
+      "line": 1776
+    }
+  },
+  "consumption": {
+    "common_schema": "kprog/libnativeloader/src/native_loader_link_schema.hpp:262",
+    "linker": "kprog/x86/native_lab/native_link/src/main.rs:441",
+    "x86_consumer_line": 489,
+    "arm64_consumer_line": 525
+  },
+  "findings": [
+    "Ordinary constant bytes require both the program-read-only flag and frozen state; this addresses the frozen-only hypothesis for maps writable by BPF.",
+    "The common const_values vector reaches the shared LTO entry and both architecture consumers.",
+    "The verifier additionally checks pending writers. Ordinary userspace collection reads flags and fdinfo frozen state; equivalence of the pending-writer condition in the recorded loads remains open."
+  ],
+  "scope": "Static source audit only. Source, compiler flags, runtime code, benchmark settings and measured records retained. Runtime writer overlap and old timing causality require evidence; this audit adds neither a runtime predicate nor an admission rule."
+}
