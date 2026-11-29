@@ -1,0 +1,148 @@
+{
+  "scope": "actual original MOV execution from its two current selected write permissions",
+  "parent_commit": "515165a51b3eb2a6f7e4bd335c58089be47f0417",
+  "sources": {
+    "Arm64CiliumCallerMOVSelectedWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSelectedWrite.lean",
+      "sha256": "ca4a42dc6490c977be4874097f798302d6f7440f89b9fc7f0d7727ef1522eca6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-selected-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-selected-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.89998459815979,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSelectedWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSelectedWrite"
+      ],
+      "exit": 0,
+      "seconds": 2.2410831451416016,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6337320804595947,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-selected-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-selected-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.460707902908325,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1833,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSelectedWrite": [
+      "write",
+      "execute",
+      "caller"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "ActualCURRENTMOVpointerwriter derivesSAMEword19/tag19StoresfromONLYcurrentselectedMint64/Mint8rights andrealFunctionEntry allocatorbindings, actual53helper/Effect/readbacks/caller-bound-access-frontierframes. Reusespublished110readerinvocation+actualwriter53+originalreturn3=166, realcaller2+1=169 withactualnativeMOVstep/PendingCopytransfer; no reproof110body/fullaccessmap-equality/providerpurity/finalRep/Run/nativeagreementoracle. NeededforSAMEheapADRPMOVGOTcomposition; currentinitialselectedpermissions/runtimebindings/realFFIheap/wholeP remain.",
+  "axiom_scope": "3 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
