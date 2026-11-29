@@ -29,3 +29,4 @@ arm64	*	run10			镜像 43f4b317480f → f4324f7fb6b4：本地被调函数里的�
 arm64	*	run11			镜像 f4324f7fb6b4 → 83f826c39859（efda1c107）：Tetragon 两段跑通；OTel、BCC、Tracee raw_exit 的原生上升，安装的原生长度两次相同，原因待查（perf 逐程序对比）。	arm64-spark-run11-20261129；arm64-run10-11-regressions-20261129
 arm64	Tetragon	run11			efda1c107 修好截断名字碰撞造成的内核崩溃，Tetragon 两段跑通；和 run 9 比 1.444 → 1.389x，原生 294.3 → 299.3 ns。	efda1c107；arm64-spark-run11-20261129
 x86	Tetragon	x86-tetragon-repeat-20261129			同一镜像 d29537538491 的重跑（协调者 16:17Z，冻结入口 ORDER=tetragon/observer STATS=1）：1.299x，和 4ac11a36f634 的 1.240x、11-28 的 1.262x 同一带；对 rotate 那一段 0.738x 的上升是运行间的波动。	x86-tetragon-repeat-20261129
+x86	*	x86-rotate-20261129-6e60			镜像 d29537538491 → 6e60b13603fd：loader 的符号缓存在初始化完成之后才发布（0b73fa47f）、链接绑定保留 map 类型的 update / delete 符号（350a52e23）、常量键 tail call 在链接时折掉边界比较（e37d79a6a）、原生条件跳转做 relaxation（28eea096d）；各应用的逐项归因待写。	kprog/results/x86-rotate-20261129-6e60/chain.sh；858ab183b
