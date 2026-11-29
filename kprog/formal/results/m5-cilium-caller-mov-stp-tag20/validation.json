@@ -1,0 +1,162 @@
+{
+  "scope": "actual current original STP GPR20 arbitrary-byte tag reader",
+  "parent_commit": "fc0f9af7b35763b7deffac55d43f5925e5fc9fe6",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPTag20": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag20.lean",
+      "sha256": "f2498cebcfd10e9ee97a32e19b56fd7a4d29b522f49aaa77ea7815bcd29c5fac"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-tag20/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-tag20/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 98.14416766166687,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20"
+      ],
+      "exit": 0,
+      "seconds": 95.92804312705994,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 7.404194593429565,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-tag20/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-tag20/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.358919858932495,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1775,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPTag20": [
+      "source",
+      "reader_source",
+      "pointer_value",
+      "tag_value",
+      "execute",
+      "temp_frame",
+      "values",
+      "advance"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c5bdec9ed701c6a023f0448930c1bd24d015ef1b8c08708343116ba7bcd47c4f",
+      "failure": "Only cast_tag change tactic uses ambiguous dotted Vint with no inferred option type; qualify CC.Val.Vint in that equality. Full source/control/eval proofs otherwise checked; defaultlimits.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Fresh CURRENTge proof of original tag20 slot160 pointer/Mint8unsigned read with arbitrary actualbyte tag8 and actualcurrentbindings/selectedreachedloads. Original SP/other/materialization alternatives retained. Actualuchar-to-uint/uintcopy/finaluint-to-uchar checked with explicit world-independent tagmask.21reader/23groupsteps preserve SAMEwholeheap/exactcontinuation/fivetempframe and arbitrary priorword. No fixedRETURN10/oldworldexecution/callbackpurity/sourceRunoracle.",
+  "axiom_scope": "actual8queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original GPR20materialization/cache/provider alternatives and sourcefirstslot16writer then GPR19slot24; selectedsameStores/frames/nativeSTPbothgranularities/fullregisters/32byteRegion. ActualreachedFFI/native-sourceheaplink/ADRP_GOTlabel8/MOVlabelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

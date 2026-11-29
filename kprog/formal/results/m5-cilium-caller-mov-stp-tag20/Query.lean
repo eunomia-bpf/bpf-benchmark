@@ -1,0 +1,17 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.reader_source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.reader_source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.pointer_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.pointer_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.tag_value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.tag_value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.temp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.advance
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPTag20.advance
