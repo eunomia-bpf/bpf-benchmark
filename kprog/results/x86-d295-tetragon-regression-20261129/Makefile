@@ -95,3 +95,7 @@ cache-publication-arm-refresh:
 .PHONY: arm-final
 arm-final:
 	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_final.py
+
+.PHONY: cache-publication-policy
+cache-publication-policy:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 ../core-header-route-20261128/review_policy_work.py x86-check-cache-publication-20261129 x86-cache-publication-policy-20261129
