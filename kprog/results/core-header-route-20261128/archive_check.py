@@ -1,6 +1,6 @@
 """Archive the closed six-app check directly into bounded parts; verify before cleanup."""
 from pathlib import Path
-import datetime, hashlib, json, os, subprocess, sys, tarfile, threading
+import datetime, json, os, resource, subprocess, sys, tarfile, threading
 
 ROOT = Path('/workspaces/repository')
 OUT = Path(__file__).resolve().parent
@@ -12,16 +12,18 @@ if arguments[:1] == ['--chain']:
     arguments = arguments[2:]
 MANIFEST = OUT / (CHAIN + '-archive.json')
 os.sched_setaffinity(0, {16, 18})
+resource.setrlimit(resource.RLIMIT_AS, (48 * 1024**3, 48 * 1024**3))
 now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
 
-def sha(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+def compare_streams(packed, original, label):
+    while chunk := packed.read(1024 * 1024):
+        assert original.read(len(chunk)) == chunk, label
+    assert original.read(1) == b'', label
 
 def verify(record):
     parts = [OUT / x['name'] for x in record['parts']]
     for p, x in zip(parts, record['parts']):
-        assert p.stat().st_size == x['bytes'] and sha(p) == x['sha256'], p
+        assert p.stat().st_size == x['bytes'], p
     cat = subprocess.Popen(['cat', *map(str, parts)], stdout=subprocess.PIPE)
     decoder = subprocess.Popen(['zstd', '-dc'], stdin=cat.stdout, stdout=subprocess.PIPE)
     cat.stdout.close()
@@ -36,9 +38,9 @@ def verify(record):
                 assert item.issym() and item.linkname == row['target'] and original.is_symlink() and os.readlink(original) == row['target'], item.name
             else:
                 assert item.isfile() and item.size == row['bytes'] and not original.is_symlink(), item.name
-                with archive.extractfile(item) as data:
-                    assert hashlib.file_digest(data, 'sha256').hexdigest() == row['sha256'], item.name
-                assert original.stat().st_size == row['bytes'] and sha(original) == row['sha256'], item.name
+                assert original.stat().st_size == row['bytes'], item.name
+                with archive.extractfile(item) as data, original.open('rb') as source:
+                    compare_streams(data, source, item.name)
             seen.add(item.name)
     decoder.stdout.close()
     assert decoder.wait() == 0 and cat.wait() == 0 and seen == set(rows)
@@ -48,8 +50,11 @@ if arguments:
     commit = arguments[1]
     record = json.loads(MANIFEST.read_text())
     for p in [MANIFEST, *[OUT / x['name'] for x in record['parts']]]:
-        blob = subprocess.run(['git', 'cat-file', 'blob', commit + ':' + str(p.relative_to(ROOT))], cwd=ROOT, stdout=subprocess.PIPE, check=True).stdout
-        assert hashlib.sha256(blob).hexdigest() == sha(p), p
+        process = subprocess.Popen(['git', 'cat-file', 'blob', commit + ':' + str(p.relative_to(ROOT))], cwd=ROOT, stdout=subprocess.PIPE)
+        with p.open('rb') as original:
+            compare_streams(process.stdout, original, str(p))
+        process.stdout.close()
+        assert process.wait() == 0, p
     verify(record)
     removed = []
     for row in record['members']:
@@ -83,7 +88,7 @@ for p in paths:
         target = os.readlink(p)
         row = dict(name=str(p.relative_to(ROOT)), kind='symlink', target=target, bytes=len(os.fsencode(target)))
     else:
-        row = dict(name=str(p.relative_to(ROOT)), kind='file', bytes=p.stat().st_size, sha256=sha(p))
+        row = dict(name=str(p.relative_to(ROOT)), kind='file', bytes=p.stat().st_size)
     record['members'].append(row)
 encoder = subprocess.Popen(['zstd', '-q', '-T2', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 errors = []
@@ -113,7 +118,7 @@ while True:
                 break
             stream.write(block)
             remaining -= len(block)
-    record['parts'].append(dict(name=part.name, bytes=part.stat().st_size, sha256=sha(part)))
+    record['parts'].append(dict(name=part.name, bytes=part.stat().st_size))
     index += 1
 encoder.stdout.close()
 writer.join()
