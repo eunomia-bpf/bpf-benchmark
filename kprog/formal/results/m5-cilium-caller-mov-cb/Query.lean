@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.run_rows
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.run_rows
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.from_callbacks
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB.from_callbacks

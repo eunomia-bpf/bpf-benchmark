@@ -1,0 +1,149 @@
+{
+  "scope": "current-world original five CB initializer stores on actual two-callback output",
+  "parent_commit": "1c0cef96090cc65cf19c51fa6bac770bd6ce9eef",
+  "sources": {
+    "Arm64CiliumCallerMOVCB": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVCB.lean",
+      "sha256": "4c70196027c84d01d0ab3b2d7682067848b450017759ef81ba456bd66873a77a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-cb/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-cb/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 83.37956023216248,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVCB"
+      ],
+      "exit": 0,
+      "seconds": 84.2995011806488,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4168620109558105,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-cb/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-cb/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.205792188644409,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1715,
+  "root_queries": {
+    "Arm64CiliumCallerMOVCB": [
+      "store_row",
+      "run_rows",
+      "execute",
+      "from_callbacks"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original CB array/cast/address and five Mint32 stores at offsets16+4i execute under current three-unit ge/current ABI.cb16 layout. Only actual starting heap local write permissions are required, not equality with initial allocator access. Upstream validAccess_store_eq transports remaining rights through each actual store. Five rows15internalsteps preserve earlier CB stores, ABI bytes below16, other blocks and raw old-block frame. Compose on SAME current callback Final.after/temps/trace; ABI0 retains actual suppliedSecond value and ABI8 actual second pointer.",
+  "axiom_scope": "actual4queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual local write permissions explicit; no provider existence/purity/wholeheap access equality/precall frame/native agreement. Frames refer to actual supplied/postcallback heap. Current defaults/header/ABI/helper/register/source instruction paths and source-native guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
