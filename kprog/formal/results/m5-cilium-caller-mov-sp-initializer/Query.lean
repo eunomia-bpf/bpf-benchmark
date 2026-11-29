@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.temp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.after_vectors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPInitializer.after_vectors
