@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-29T03:28:36Z",
+  "utc": "2026-11-29T04:03:27Z",
   "scope": "negative proof-check evidence only; no native first STR theorem accepted",
   "last_accepted_proof": "80ed590beb286497f94fed9f3df3c843a4530776",
   "checks": [
@@ -190,10 +190,167 @@
         "address_space_bytes": 34359738368,
         "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
       }
+    },
+    {
+      "stage": 9,
+      "status": "complete-check-failed",
+      "source_sha256": "c627bfc1a127efa537bc06d5c18190c9d799b55f21675178dad7ac12fb2fd20b",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage9-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage9.log",
+      "retained_log_bytes": 3726,
+      "retained_log_sha256": "fd271bd0e3f529b01d363dca3535d9fb8888d63f95933d2283ce80708d5ec1fa",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 353.75158882141113,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "347s kernel; let zeta rewrite and concrete after metadata/history recursion"
+    },
+    {
+      "stage": 10,
+      "status": "complete-check-failed",
+      "source_sha256": "f04376e5146b3846f9ab1c29394e81ebf0ae49647599279500d82c8d4491174f",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage10-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage10.log",
+      "retained_log_bytes": 2246,
+      "retained_log_sha256": "b34dcea30bdbc6a3c7a09b21da2a71b17bef04ff70e34b17c49f8f5310cc7f36",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 154.11550498008728,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "150s kernel; only final observations deep recursion; all other declarations checked"
+    },
+    {
+      "stage": 11,
+      "status": "complete-check-failed",
+      "source_sha256": "36d03326fdaf6c99c848a1b55201bdb72780160a7dfdf049b6746645eaf69421",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage11-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage11.log",
+      "retained_log_bytes": 2247,
+      "retained_log_sha256": "f99d9dc6d290295e533c9635733c086ae5f91281b2c6904dcaf289bde3c1d73a",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 156.76787281036377,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "152s kernel; only observations deep recursion; generic finite bound did not fix concrete projection conversion"
+    },
+    {
+      "stage": 12,
+      "status": "complete-check-failed",
+      "source_sha256": "a6c85f8a635d6fa37b94c7aa850670c7b7c2433b7123541ce1376aa71c2fe2f8",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage12-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage12.log",
+      "retained_log_bytes": 2244,
+      "retained_log_sha256": "b5ae42f4b9ede686b0af29e1568ecaac2fe22b62b37f6a166766aa5e69b0c848",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 154.40251922607422,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "single observations deep recursion persisted despite value certificate"
+    },
+    {
+      "stage": 13,
+      "status": "complete-check-failed",
+      "source_sha256": "9f6c7d6d9cc85d6e8e1ebc1b4337a9039dbf9f3207b660cd08f4f00895a5495f",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage13-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage13.log",
+      "retained_log_bytes": 2428,
+      "retained_log_sha256": "1fe0c4bdecba4dbc1ea72168fdb339a95bac17960e3e4278c1eef402c45f9fec",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 154.08013916015625,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "profile": "localized kernel recursion to SP writeback conversion; congrArg\u2082 unavailable in this environment"
     }
   ],
-  "current_check": "stage9 active; actual read lemmas/closed write body/let delimiter/dispatch zeta; proof draft excluded until checks pass",
+  "current_check": "Native14 direct/canonical/focus and Pair1 direct passed; fullroot/public axioms/publication pending",
   "limits": "CPU17/j1/nice0/32GiB/default200kheartbeat/512recursion/no timinglock",
   "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z",
-  "previous_diagnostics_publication": "10304de0f3c0dcf6b7b0c6a1050e1c9604ecc8be"
+  "previous_diagnostics_publication": "10304de0f3c0dcf6b7b0c6a1050e1c9604ecc8be",
+  "resolved_by": {
+    "stage": 14,
+    "source_sha256": "bf3e627bb153667e0d47ef37cdc54fab79742a838a69bebc83ff5f05a4fa6062",
+    "direct_exit": 0,
+    "direct_seconds": 2.0101685523986816,
+    "kernel_typechecking_ms": 33.3,
+    "reason": "explicit setWidth_eq at SP writeback instead of expensive definitional conversion; no limits or theorem premises changed",
+    "canonical_focused_exit": 0,
+    "focused_jobs": 344
+  }
 }

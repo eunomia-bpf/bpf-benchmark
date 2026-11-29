@@ -1,0 +1,133 @@
+{
+  "scope": "actual retained Cilium first STR native execution and source RETURN10/word/SP/PC pairing",
+  "parent_commit": "80ed590beb286497f94fed9f3df3c843a4530776",
+  "source_sha256": {
+    "Arm64CiliumCallerNativeFirstSTR": "bf3e627bb153667e0d47ef37cdc54fab79742a838a69bebc83ff5f05a4fa6062",
+    "Arm64CiliumCallerFirstSTRPair": "05fa1c6fbce17d296431c4dcca73055ebc79d1a99a57dcadd0ad422dabdf77bf"
+  },
+  "receipts": {
+    "cilium-caller-native-first-str-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-native-first-str/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0101685523986816,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-native-first-str-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR"
+      ],
+      "exit": 0,
+      "seconds": 2.4626259803771973,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-first-str-pair-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-first-str-pair/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.65989089012146,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-first-str-pair-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRPair"
+      ],
+      "exit": 0,
+      "seconds": 2.1647093296051025,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.873152256011963,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-first-str-pair/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.03798508644104,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerNativeFirstSTR": 344,
+    "Arm64CiliumCallerFirstSTRPair": 518
+  },
+  "full_jobs": 1675,
+  "root_queries": {
+    "Arm64CiliumCallerNativeFirstSTR": [
+      "decoded",
+      "write",
+      "fetched",
+      "reference_step",
+      "observations"
+    ],
+    "Arm64CiliumCallerFirstSTRPair": [
+      "entry_values",
+      "paired"
+    ]
+  },
+  "reuse": "retained NativeCode.instruction0 0xf81e0ffe; mature LNSym checked Reg_imm_pre_indexed, MemoryMode.write and register frame; original entry Reads/CodeRegisters and SAME cache/word/payload/tag Store records",
+  "observations": "real checked8bytewrite derives from current byte permissions; alignment/error/fetch explicit; exact memory event/history/SPwriteback/PC+4; all31GPR/32vectors/NZCV/program/exclusive/atomic/threadpointer preserved; actual RETURN10 raw0 derives nativeR30=returnAddress and SP=stack; explicit kind3base binding pairs finalsourceword with nativeR30/write bytes and finalSP/PC",
+  "boundary": "no successful native step/write or final native relation premise, no provider purity/emptytrace/identitylabels; stackbyte Region8written+24framed remains, plus suppliedheap/environmentbinding/aliases/helperGOT/fullmemory/wholeP/O1O2O4/recount; no current-runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,15 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.decoded
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.decoded
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.write
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.write
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.fetched
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.fetched
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.reference_step
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.reference_step
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.observations
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR.observations
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRPair.entry_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRPair.entry_values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRPair.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRPair.paired

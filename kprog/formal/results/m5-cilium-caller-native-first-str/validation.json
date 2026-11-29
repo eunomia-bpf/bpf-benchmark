@@ -1,0 +1,42 @@
+{
+  "parent_commit": "80ed590beb286497f94fed9f3df3c843a4530776",
+  "source_sha256": "bf3e627bb153667e0d47ef37cdc54fab79742a838a69bebc83ff5f05a4fa6062",
+  "direct": {
+    "command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--profile",
+      "results/m5-cilium-caller-native-first-str/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.0101685523986816,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeFirstSTR"
+    ],
+    "exit": 0,
+    "seconds": 2.4626259803771973,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1675,
+  "batch": "../m5-cilium-caller-first-str-pair",
+  "scope": "actual retained Cilium first STR native execution and source RETURN10/word/SP/PC pairing",
+  "boundary": "no successful native step/write or final native relation premise, no provider purity/emptytrace/identitylabels; stackbyte Region8written+24framed remains, plus suppliedheap/environmentbinding/aliases/helperGOT/fullmemory/wholeP/O1O2O4/recount; no current-runtime fidelity claim"
+}
