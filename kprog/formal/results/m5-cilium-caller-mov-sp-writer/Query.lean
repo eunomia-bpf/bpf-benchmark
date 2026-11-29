@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.callee_lookup
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.callee_lookup
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.call_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.write
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.write
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.resume
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSPWriter.resume
