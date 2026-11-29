@@ -1,0 +1,150 @@
+{
+  "scope": "current-world original nine typed default stores on same actual callback/CB heap",
+  "parent_commit": "3468b9ae004c3bc8054da6b0ec77c43e4cd4f817",
+  "sources": {
+    "Arm64CiliumCallerMOVDefaults": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVDefaults.lean",
+      "sha256": "1b8120f565b9a09fca7297fe5d87cd3c9ea874d841b290eba62fa4ad420b1b46"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-defaults/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-defaults/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7276039123535156,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVDefaults"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVDefaults"
+      ],
+      "exit": 0,
+      "seconds": 2.0180490016937256,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5253286361694336,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-defaults/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-defaults/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2301292419433594,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1716,
+  "root_queries": {
+    "Arm64CiliumCallerMOVDefaults": [
+      "local_storage",
+      "store_row",
+      "run_rows",
+      "execute",
+      "from_callbacks"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Current795allocator derives actual nine local bindings/fresh/distinct blocks. Original constant expressions/casts and typed stores execute under current three-unit ge from actual local chunk write permissions. Upstream validAccess_store_eq preserves remaining rights; nine original rows27internalsteps preserve earlier local writes and all ABI40B. Actual CB access equality transports rights from SAME callback output to SAME CB heap; combined source traces retain ABI0 actual suppliedSecond value, ABI8 actual second pointer and all five CB zeros.",
+  "axiom_scope": "actual5queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual local write permissions explicit; no wholeheap equality to initial allocation/provider purity/existence/precall frame/native value agreement/alias exclusion. Frames relative to actual supplied/current heaps. Current remaining register/header/ABI/helper/source paths and source-native guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
