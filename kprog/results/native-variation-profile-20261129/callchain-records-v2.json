@@ -1,0 +1,123 @@
+{
+  "command": [
+    "/workspaces/.agent-state/kprog-ck/perf-tool/perf",
+    "report",
+    "-D",
+    "-i",
+    "/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-work-fixed/host-perf.data"
+  ],
+  "returncode": 0,
+  "window": [
+    325.25417430400006,
+    335.332281
+  ],
+  "selected_sample_counts": {
+    "core:resilient_queued_spin_lock_slowpath": 11486,
+    "core:asm_exc_page_fault": 4236,
+    "core:bpf_ksym_find": 1600,
+    "native:710:generic_tracepo:d9601a7cf35a5c65": 440
+  },
+  "callchain_lengths": {
+    "core:resilient_queued_spin_lock_slowpath": {
+      "2": 11486
+    },
+    "core:asm_exc_page_fault": {
+      "2": 4236
+    },
+    "core:bpf_ksym_find": {
+      "2": 1600
+    },
+    "native:710:generic_tracepo:d9601a7cf35a5c65": {
+      "2": 440
+    }
+  },
+  "non_context_frame_counts": {
+    "core:resilient_queued_spin_lock_slowpath": {
+      "0": 11486
+    },
+    "core:asm_exc_page_fault": {
+      "0": 4236
+    },
+    "core:bpf_ksym_find": {
+      "0": 1600
+    },
+    "native:710:generic_tracepo:d9601a7cf35a5c65": {
+      "0": 440
+    }
+  },
+  "first_record_examples": {
+    "core:resilient_queued_spin_lock_slowpath": [
+      "16 372436238593299 0x5d0eab0 [0x50]: PERF_RECORD_SAMPLE(IP, 0x4): 2751165/2751172: 0xffffffffad012a9c period: 629304 addr: 0\n",
+      "... FP chain: nr:2\n",
+      ".....  0: ffffffffffffff80 (PERF_CONTEXT_KERNEL)\n",
+      ".....  1: fffffffffffffe00 (PERF_CONTEXT_USER)\n",
+      " ... thread: qemu-system-x86:2751172\n",
+      " ...... dso: [hypervisor]\n",
+      "\n",
+      "0x5d60350@/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-work-fixed/host-perf.data [0x50]: event: 9\n",
+      ".\n",
+      ". ... raw event: size 80 bytes\n",
+      ".  0000:  09 00 00 00 04 00 50 00 44 03 00 00 00 00 00 00  ......P.D.......\n",
+      ".  0010:  9c 2a 01 ad ff ff ff ff bd fa 29 00 c6 fa 29 00  .*........)...).\n",
+      ".  0020:  32 54 b6 91 ba 52 01 00 12 00 00 00 00 00 00 00  2T...R..........\n",
+      ".  0030:  f6 54 07 00 00 00 00 00 02 00 00 00 00 00 00 00  .T..............\n",
+      ".  0040:  80 ff ff ff ff ff ff ff 00 fe ff ff ff ff ff ff  ................\n",
+      "\n"
+    ],
+    "core:asm_exc_page_fault": [
+      "16 372436241205244 0x5d0ec90 [0x50]: PERF_RECORD_SAMPLE(IP, 0x4): 2751165/2751169: 0xffffffffac000b90 period: 819660 addr: 0\n",
+      "... FP chain: nr:2\n",
+      ".....  0: ffffffffffffff80 (PERF_CONTEXT_KERNEL)\n",
+      ".....  1: fffffffffffffe00 (PERF_CONTEXT_USER)\n",
+      " ... thread: qemu-system-x86:2751169\n",
+      " ...... dso: [hypervisor]\n",
+      "\n",
+      "0x5d60520@/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-work-fixed/host-perf.data [0x50]: event: 9\n",
+      ".\n",
+      ". ... raw event: size 80 bytes\n",
+      ".  0000:  09 00 00 00 04 00 50 00 44 03 00 00 00 00 00 00  ......P.D.......\n",
+      ".  0010:  9c 2a 01 ad ff ff ff ff bd fa 29 00 c3 fa 29 00  .*........)...).\n",
+      ".  0020:  0c f4 dd 91 ba 52 01 00 12 00 00 00 00 00 00 00  .....R..........\n",
+      ".  0030:  45 f7 06 00 00 00 00 00 02 00 00 00 00 00 00 00  E...............\n",
+      ".  0040:  80 ff ff ff ff ff ff ff 00 fe ff ff ff ff ff ff  ................\n",
+      "\n"
+    ],
+    "core:bpf_ksym_find": [
+      "16 372436241854345 0x5d0ece0 [0x50]: PERF_RECORD_SAMPLE(IP, 0x4): 2751165/2751169: 0xffffffffac47a6f8 period: 832908 addr: 0\n",
+      "... FP chain: nr:2\n",
+      ".....  0: ffffffffffffff80 (PERF_CONTEXT_KERNEL)\n",
+      ".....  1: fffffffffffffe00 (PERF_CONTEXT_USER)\n",
+      " ... thread: qemu-system-x86:2751169\n",
+      " ...... dso: [hypervisor]\n",
+      "\n",
+      "0x5d60570@/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-work-fixed/host-perf.data [0x50]: event: 9\n",
+      ".\n",
+      ". ... raw event: size 80 bytes\n",
+      ".  0000:  09 00 00 00 04 00 50 00 44 03 00 00 00 00 00 00  ......P.D.......\n",
+      ".  0010:  9c 2a 01 ad ff ff ff ff bd fa 29 00 c6 fa 29 00  .*........)...).\n",
+      ".  0020:  fa 1e e6 91 ba 52 01 00 12 00 00 00 00 00 00 00  .....R..........\n",
+      ".  0030:  1b 00 07 00 00 00 00 00 02 00 00 00 00 00 00 00  ................\n",
+      ".  0040:  80 ff ff ff ff ff ff ff 00 fe ff ff ff ff ff ff  ................\n",
+      "\n"
+    ],
+    "native:710:generic_tracepo:d9601a7cf35a5c65": [
+      "17 372436258915320 0x5d37cc0 [0x50]: PERF_RECORD_SAMPLE(IP, 0x4): 2751165/2751170: 0xffffffffc0d8327a period: 523828 addr: 0\n",
+      "... FP chain: nr:2\n",
+      ".....  0: ffffffffffffff80 (PERF_CONTEXT_KERNEL)\n",
+      ".....  1: fffffffffffffe00 (PERF_CONTEXT_USER)\n",
+      " ... thread: qemu-system-x86:2751170\n",
+      " ...... dso: [hypervisor]\n",
+      "\n",
+      "0x5d61050@/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-work-fixed/host-perf.data [0x50]: event: 9\n",
+      ".\n",
+      ". ... raw event: size 80 bytes\n",
+      ".  0000:  09 00 00 00 04 00 50 00 44 03 00 00 00 00 00 00  ......P.D.......\n",
+      ".  0010:  ae e9 eb ac ff ff ff ff bd fa 29 00 c6 fa 29 00  ..........)...).\n",
+      ".  0020:  12 c7 ea 92 ba 52 01 00 12 00 00 00 00 00 00 00  .....R..........\n",
+      ".  0030:  25 3c 07 00 00 00 00 00 02 00 00 00 00 00 00 00  %<..............\n",
+      ".  0040:  80 ff ff ff ff ff ff ff 00 fe ff ff ff ff ff ff  ................\n",
+      "\n"
+    ]
+  },
+  "scope": "All selected native-worker samples counted, first raw record retained per symbol. Unknown/host-context frames are not claimed to be guest BPF callers. No runtime or benchmark change."
+}

@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-29T18:27:59.303983+00:00",
+  "original_tag": "d9601a7cf35a5c65",
+  "cases": [
+    {
+      "case": "x86-4ac",
+      "native_ids": [
+        708
+      ],
+      "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_031935_123087/details/shim-logs/tetragon__observer.post_rejit.log",
+      "sha256": "e33e53274f00784389d16fa3c1bcab600553f206cd57950fdda65f94aa776c4e",
+      "attachment_records": [
+        {
+          "line": 8253,
+          "text": "[887.635378 pid=2022 tid=2028] BPF_TASK_FD_QUERY target_fd=1011 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=708 probe_offset=0 probe_addr=0 symbol=sys_enter"
+        }
+      ]
+    },
+    {
+      "case": "x86-d295",
+      "native_ids": [
+        708
+      ],
+      "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_142751_966728/details/shim-logs/tetragon__observer.post_rejit.log",
+      "sha256": "6f46720078ce43ff4a5e5670edae017b9f76715afb2c18468ac161370263a503",
+      "attachment_records": [
+        {
+          "line": 8255,
+          "text": "[892.714324 pid=2032 tid=2046] BPF_TASK_FD_QUERY target_fd=1011 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=708 probe_offset=0 probe_addr=0 symbol=sys_enter"
+        }
+      ]
+    },
+    {
+      "case": "x86-repeat",
+      "native_ids": [
+        704
+      ],
+      "log": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_161924_845761/details/shim-logs/tetragon__observer.post_rejit.log",
+      "sha256": "74e83bb36607b67ce735ad8b078c02118bcaf7817011556e97d0da87621448c2",
+      "attachment_records": [
+        {
+          "line": 8251,
+          "text": "[884.980526 pid=2012 tid=2018] BPF_TASK_FD_QUERY target_fd=1011 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=704 probe_offset=0 probe_addr=0 symbol=sys_enter"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual three P-core timed-run logs. All recorded hot-root tracepoint queries identify sys_enter. Same attachment name is not equal map contents, policy configuration, tail targets or runtime work. Next compare recorded program-array updates; deletions and other writers may not be logged."
+}
