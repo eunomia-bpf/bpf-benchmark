@@ -1,0 +1,121 @@
+{
+  "scope": "same actual linked entry/SPStore/provider/cache through original memory word-payload-tag writer and postindex/loop exit",
+  "parent_commit": "6e7799e66ca7bb12496c5dc1919fce8a83689c76",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedMemoryWriterSuffix": "8d6cde2e40523eb61264002f8566700b7167d2fad57f21f9401bdb5f6301d204",
+    "Arm64CiliumCallerLinkedStackStoreEntry": "294129fbc7f6563326914e73c035c8ce738fc14ecf35bc9a45030c8b8c499028"
+  },
+  "receipts": {
+    "cilium-caller-linked-memory-writer-suffix-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-memory-writer-suffix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6432323455810547,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-memory-writer-suffix-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedMemoryWriterSuffix"
+      ],
+      "exit": 0,
+      "seconds": 1.7937312126159668,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-stack-store-entry-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-store-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 19.035058975219727,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-stack-store-entry-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackStoreEntry"
+      ],
+      "exit": 0,
+      "seconds": 19.344077348709106,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.628403902053833,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-stack-store-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.240466833114624,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedMemoryWriterSuffix": 390,
+    "Arm64CiliumCallerLinkedStackStoreEntry": 391
+  },
+  "full_jobs": 1673,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedMemoryWriterSuffix": [
+      "resume"
+    ],
+    "Arm64CiliumCallerLinkedStackStoreEntry": [
+      "entry"
+    ]
+  },
+  "reuse": "LinkedStackReturnOutcomes.entry ONCE; its SAME actual kind3 outcome/cache Store and trace; MemoryWriterTail.advance on definitionally matching environments/continuations with actual helper width8, plus StoreSuccessor.finish16; no new SPStore/provider/cache",
+  "observations": "complete original beforeInstruction/postSP packet and unrestricted kind3 outcomes retained; for each SAME returned cache, current SUPPLIED SP/ABI/tag-slot/tag/tagword reads admit actual word/payload/tag Store records, exact original WidthPrefix.rest endpoint, full actual entry/provider trace, final word=base/payload0/updatedtag/SPdelta readbacks",
+  "boundary": "conditional on explicit SUPPLIED-heap observations; no provider existence/purity/preCallframe/emptytrace, final native-memory relation or successful-store oracle; matching native firstSTR/initialbytes/aliases/loadedPC/helperGOT/fullmemory/wholeP/O1O2O4/recount remain; no current-runtime fidelity claim",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

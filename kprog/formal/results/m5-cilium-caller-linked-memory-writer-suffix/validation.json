@@ -1,0 +1,38 @@
+{
+  "parent_commit": "6e7799e66ca7bb12496c5dc1919fce8a83689c76",
+  "source_sha256": "8d6cde2e40523eb61264002f8566700b7167d2fad57f21f9401bdb5f6301d204",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-memory-writer-suffix/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.6432323455810547,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedMemoryWriterSuffix"
+    ],
+    "exit": 0,
+    "seconds": 1.7937312126159668,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1673,
+  "batch": "../m5-cilium-caller-linked-stack-store-entry",
+  "scope": "same actual linked entry/SPStore/provider/cache through original memory word-payload-tag writer and postindex/loop exit",
+  "boundary": "conditional on explicit SUPPLIED-heap observations; no provider existence/purity/preCallframe/emptytrace, final native-memory relation or successful-store oracle; matching native firstSTR/initialbytes/aliases/loadedPC/helperGOT/fullmemory/wholeP/O1O2O4/recount remain; no current-runtime fidelity claim"
+}
