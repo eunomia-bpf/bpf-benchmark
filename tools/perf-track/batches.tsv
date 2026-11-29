@@ -1,0 +1,17 @@
+# What each timing batch ran. source = the code commit the image was built from (for images built from a live tree: the last commit before the build).
+arch	batch	image	source	note
+x86	rotate-3b5fa4b40-20261120T210836Z	3b5fa4b40	3b5fa4b40	11-20 完整计时（rotate-3b5fa4b40-20261120）
+x86	rerun3-after-os-20261121T085828Z	3b5fa4b40	3b5fa4b40	11-21 主机设置调整之后同一镜像的重跑（tune-os-20261121）
+x86	trie-20261123	trie	30e401e37	11-23 LPM trie 那一轮，OTel stats 关之后停（STOP）
+x86	inner-20261123	30e401e37	30e401e37	11-23 用 30e401e37 重建 x86 镜像后的完整计时（inner-20261123/chain.sh）
+x86	rerun-20261124	30e401e37	30e401e37	11-24 同一镜像的完整计时；之后 x86 完整计时按运营者的话冻结到 11-28
+x86	x86-rotate-20261128	6b88c0ba4c22	417a72442	含 e6d02b380、2d006f5d8、cff33039a、404dd3a1d（x86-rotate-20261128）
+x86	x86-rotate-20261129	4ac11a36f634	acc3e880a	含 Tetragon 汇合修复 f4c989f4c、CO-RE 头文件路线、数据 map 绑定 9c45af5ce、只读初始值折叠 989b76dd6（173e56b24 六个应用检查通过）
+x86	x86-rotate-20261129-d295	d29537538491	2861f14c3	含 efda1c107（按完整身份和形状绑定 map，修截断名字的碰撞）；perf 六个应用检查通过后由协调者计时
+arm64	run5	dcf4a1aef	dcf4a1aef	Spark run 5（arm64-spark-run5-20261123）
+arm64	run6	30e401e37	30e401e37	Spark run 6（arm64-spark-run6-20261124）
+arm64	run7	30e401e37	30e401e37	Spark run 7（arm64-spark-run7-20261124），只跑了四个应用
+arm64	run8	7a11cb60285a	4ce03654f	Spark run 8（11-26）
+arm64	run9	43f4b317480f	eb4a16a9e	Spark run 9：CO-RE 头文件路线和到 989b76dd6 的共同修复
+arm64	run10	f4324f7fb6b4	6637b897d	Spark run 10：976e15e94 本地被调函数里的查找按名字绑定；Tetragon 内核崩溃
+arm64	run11	83f826c39859	2861f14c3	Spark run 11：efda1c107 按完整身份和形状绑定 map

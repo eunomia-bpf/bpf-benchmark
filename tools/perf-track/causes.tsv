@@ -1,0 +1,30 @@
+# Why a value changed from the run before (coordinator). The most specific matching row wins: batch > app > date range.
+# A change with no matching row shows "原因待写" on the board and counts in its header.
+arch	app	batch	from	to	cause	receipt
+x86	*		2026-05-01	2026-11-09	11-10 之前的运行：05-29 一代和更早的镜像，两次之间是不同镜像的重建；这一段的结论是 05-29 表，各应用的缺陷另见缺陷标注。	kprog/docs/archive/native_eval_20260529.py；kprog/results/timing-history-20261127/README.md
+x86	OTel		2026-05-01	2026-11-16	原生一侧读公开的 perf-event 布局，展开栈之前就返回；这一段的高值和其间的起落都来自这个缺陷和各次重建。	perf-history-review-20261120；timing-history-20261127“消失的好数字”
+x86	OTel		2026-11-17	2026-11-24	修好 perf-event 布局之后两边做同样的展开工作，比值在 0.94–0.98x 一带；之间是镜像重建和运行间波动。	timing-history-20261127
+x86	Cilium		2026-11-10	2026-11-19	原生按 Cilium 的示例配置编译，替换了 agent 用自己的常量编出的程序；11-19 原生的包还走了 cil_to_host（缺陷）。	best-numbers-20261121
+x86	Cilium		2026-11-20	2026-11-21	按 agent 的常量编译之后量到的真实比值（约 1.11x）。	best-numbers-20261121；timing-history-20261127
+x86	Cilium		2026-11-22	2026-11-22	x86 链接器丢了 jiffies_64 的 GOT 读，时钟读到旧寄存器（缺陷）。	dcf4a1aef；timing-history-20261127
+x86	Cilium		2026-11-23	2026-11-24	dcf4a1aef 补回 jiffies_64 的 GOT 读，回到 1.16–1.25x；之间是镜像重建。	dcf4a1aef；timing-history-20261127
+x86	Katran		2026-05-01	2026-11-14	旧链接器按调用顺序给查找点配目标，三处 LRU 查找绑错，原生少做工作（缺陷）。	timing-history-20261127“消失的好数字”
+x86	Katran		2026-11-15	2026-11-24	按 map 绑定查找之后原生做同样的 LRU 工作，1.00–1.12x；之间是镜像重建。	timing-history-20261127
+x86	Tetragon		2026-11-11	2026-11-27	过滤程序遇到 PFILTER_CONTINUE 时直接跳到返回，跳过展开后的 tail call（缺陷，2d006f5d8 修好）；其间 eBPF 一段的样本逐次下降属于这个负载本身。	aaba957ee；timing-history-20261127 更正
+x86	BCC		2026-11-10	2026-11-24	0.98–1.02x 一带；之间是镜像重建和运行间波动。	timing-history-20261127
+x86	*		2026-11-10	2026-11-19	11-10 到 11-19：各 lane 的单次完整计时，每次用的镜像都换过，两次之间是镜像的重建；各应用这一段的缺陷见缺陷标注，逐次归因待核对。	timing-history-20261127
+x86	Tracee		2026-11-20	2026-11-21	11-20 起 Tracee 到 2.0x 一带（rotate-3b5fa4b40 2.036x）；这一步的归因待核对。	rotate-3b5fa4b40-20261120；timing-history-20261127
+x86	Tracee		2026-11-22	2026-11-24	2.0x 一带（1.79–2.11x）；之间是镜像重建和运行间波动。	timing-history-20261127
+arm64	*	run6			镜像 dcf4a1aef → 30e401e37：7 个代码提交见清单；各应用的比值变化在 0–3% 之间，逐项归因待核对。	arm64-spark-run6-20261124
+arm64	*	run8			镜像 30e401e37 → 7a11cb60285a（4ce03654f）：24 个代码提交见清单；逐项归因待核对。	arm64-spark-run8-20261126
+x86	*	x86-rotate-20261128			镜像 30e401e37 → 6b88c0ba4c22（417a72442）：其间的共同路径提交见这一行下面的清单，其中 2d006f5d8 修 tail call；各应用的逐项归因待写。	x86-rotate-20261128/README.md
+x86	Tetragon	x86-rotate-20261128			2d006f5d8 修好跳过 tail call 的链接器缺陷：原生现在做之前跳过的工作，比值从缺陷的 2.33x 回到真实的 1.26x（eBPF 732.2 / 原生 580.0 ns）。	aaba957ee；2d006f5d8；timing-history-20261127 更正
+x86	*	x86-rotate-20261129			镜像 6b88c0ba4c22 → 4ac11a36f634：Tetragon 汇合处保留一致的 map 身份（f4c989f4c）、CO-RE 头文件路线、被写的全局量进数据 map（9c45af5ce）、只有初始值的全局量折叠（989b76dd6）。	x86-rotate-20261129/README.md；173e56b24
+x86	*	x86-rotate-20261129-d295			镜像 4ac11a36f634 → d29537538491：按完整身份和 manifest 形状绑定 map（efda1c107，修截断到 15 字节的名字碰撞）。	efda1c107；COORDINATION 2026-11-29T10:26Z
+x86	Tetragon	x86-rotate-20261129-d295			原生 641.0 → 997.8 ns，eBPF 一侧持平：回退，原因在查。perf 15:21Z 起逐程序比两次运行，第一个候选是 efda1c107 的形状绑定把直调的查找推到通用 helper。	x86_kvm_corpus_20261129_031935_123087 对 x86_kvm_corpus_20261129_142751_966728；perf/resume-msg 15:21Z
+arm64	Tracee	run8			run 8 的原生按错误的 task_struct 偏移读（缺陷）；1.645x 里有少做的工作。	arm64-spark-run9-20261129
+arm64	*	run9			镜像 7a11cb60285a → 43f4b317480f：CO-RE 头文件路线和到 989b76dd6 的共同修复；这一次起 eBPF 一侧的绝对时间也一起上升（OTel 253.6 → 291.3 ns），属于 Spark 主机条件的变化，具体待核对。	arm64-spark-run9-20261129
+arm64	Tracee	run9			CO-RE 头文件路线给出正确的 task_struct 偏移，原生做完整的工作；run 8 的 1.645x 是读错偏移的缺陷数。	arm64-spark-run9-20261129
+arm64	*	run10			镜像 43f4b317480f → f4324f7fb6b4：本地被调函数里的查找按名字绑定（976e15e94），之前走通用 helper；Cilium 0.822 → 0.970x 来自这一项。Tetragon 这一次内核崩溃（截断名字碰撞）。	arm64-spark-run10-20261129；976e15e94
+arm64	*	run11			镜像 f4324f7fb6b4 → 83f826c39859（efda1c107）：Tetragon 两段跑通；OTel、BCC、Tracee raw_exit 的原生上升，安装的原生长度两次相同，原因待查（perf 逐程序对比）。	arm64-spark-run11-20261129；arm64-run10-11-regressions-20261129
+arm64	Tetragon	run11			efda1c107 修好截断名字碰撞造成的内核崩溃，Tetragon 两段跑通；和 run 9 比 1.444 → 1.389x，原生 294.3 → 299.3 ns。	efda1c107；arm64-spark-run11-20261129
