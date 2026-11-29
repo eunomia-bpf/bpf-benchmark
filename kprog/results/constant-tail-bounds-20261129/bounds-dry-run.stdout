@@ -1,0 +1,5 @@
+make: Entering directory '/workspaces/repository/kprog/results/constant-tail-bounds-20261129'
+cargo test --manifest-path /workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml --release -j 1 -- --nocapture
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 -fsyntax-only /workspaces/repository/kprog/libnativeloader/src/native_loader.cpp
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 -fsyntax-only /workspaces/repository/kprog/libnativeloader/src/native_loader_trusted.cpp
+make: Leaving directory '/workspaces/repository/kprog/results/constant-tail-bounds-20261129'
