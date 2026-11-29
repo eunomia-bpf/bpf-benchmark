@@ -1,0 +1,545 @@
+{
+  "app": "bcc/set",
+  "baseline": {
+    "bpf": {
+      "31": {
+        "bytes_jited": 141,
+        "bytes_xlated": 240,
+        "id": 31,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "36": {
+        "bytes_jited": 121,
+        "bytes_xlated": 200,
+        "id": 36,
+        "name": "blk_account_io_",
+        "run_cnt_delta": 54,
+        "run_time_ns_delta": 16096,
+        "type": "kprobe"
+      },
+      "37": {
+        "bytes_jited": 1501,
+        "bytes_xlated": 2240,
+        "id": 37,
+        "name": "inet_sock_set_s",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "43": {
+        "bytes_jited": 141,
+        "bytes_xlated": 240,
+        "id": 43,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 733370,
+        "run_time_ns_delta": 106324011,
+        "type": "tracepoint"
+      },
+      "45": {
+        "bytes_jited": 110,
+        "bytes_xlated": 184,
+        "id": 45,
+        "name": "tcp_v4_connect",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "47": {
+        "bytes_jited": 602,
+        "bytes_xlated": 792,
+        "id": 47,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "48": {
+        "bytes_jited": 354,
+        "bytes_xlated": 648,
+        "id": 48,
+        "name": "block_rq_insert",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracing"
+      },
+      "49": {
+        "bytes_jited": 602,
+        "bytes_xlated": 792,
+        "id": 49,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 733370,
+        "run_time_ns_delta": 2822796563,
+        "type": "tracepoint"
+      },
+      "50": {
+        "bytes_jited": 143,
+        "bytes_xlated": 232,
+        "id": 50,
+        "name": "kprobe__cap_cap",
+        "run_cnt_delta": 1541459,
+        "run_time_ns_delta": 179427113,
+        "type": "kprobe"
+      },
+      "52": {
+        "bytes_jited": 40,
+        "bytes_xlated": 48,
+        "id": 52,
+        "name": "fentry_vfs_read",
+        "run_cnt_delta": 29815,
+        "run_time_ns_delta": 1650008,
+        "type": "tracing"
+      },
+      "53": {
+        "bytes_jited": 440,
+        "bytes_xlated": 824,
+        "id": 53,
+        "name": "block_rq_issue",
+        "run_cnt_delta": 91,
+        "run_time_ns_delta": 102056,
+        "type": "tracing"
+      },
+      "56": {
+        "bytes_jited": 40,
+        "bytes_xlated": 48,
+        "id": 56,
+        "name": "fentry_vfs_writ",
+        "run_cnt_delta": 23830,
+        "run_time_ns_delta": 1175121,
+        "type": "tracing"
+      },
+      "58": {
+        "bytes_jited": 493,
+        "bytes_xlated": 752,
+        "id": 58,
+        "name": "tcp_v4_connect_",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "60": {
+        "bytes_jited": 437,
+        "bytes_xlated": 712,
+        "id": 60,
+        "name": "block_rq_comple",
+        "run_cnt_delta": 103,
+        "run_time_ns_delta": 925526,
+        "type": "tracing"
+      },
+      "61": {
+        "bytes_jited": 110,
+        "bytes_xlated": 184,
+        "id": 61,
+        "name": "tcp_v6_connect",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "62": {
+        "bytes_jited": 40,
+        "bytes_xlated": 48,
+        "id": 62,
+        "name": "fentry_vfs_fsyn",
+        "run_cnt_delta": 14,
+        "run_time_ns_delta": 2302,
+        "type": "tracing"
+      },
+      "63": {
+        "bytes_jited": 496,
+        "bytes_xlated": 752,
+        "id": 63,
+        "name": "tcp_v6_connect_",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "65": {
+        "bytes_jited": 383,
+        "bytes_xlated": 616,
+        "id": 65,
+        "name": "kprobe__cap_cap",
+        "run_cnt_delta": 1541456,
+        "run_time_ns_delta": 870556897,
+        "type": "kprobe"
+      },
+      "66": {
+        "bytes_jited": 40,
+        "bytes_xlated": 48,
+        "id": 66,
+        "name": "fentry_vfs_open",
+        "run_cnt_delta": 733621,
+        "run_time_ns_delta": 37359978,
+        "type": "tracing"
+      },
+      "67": {
+        "bytes_jited": 40,
+        "bytes_xlated": 48,
+        "id": 67,
+        "name": "fentry_vfs_crea",
+        "run_cnt_delta": 14,
+        "run_time_ns_delta": 1042,
+        "type": "tracing"
+      },
+      "69": {
+        "bytes_jited": 108,
+        "bytes_xlated": 168,
+        "id": 69,
+        "name": "sys_enter",
+        "run_cnt_delta": 32421681,
+        "run_time_ns_delta": 4669091687,
+        "type": "tracepoint"
+      },
+      "72": {
+        "bytes_jited": 121,
+        "bytes_xlated": 184,
+        "id": 72,
+        "name": "sched_wakeup",
+        "run_cnt_delta": 141468,
+        "run_time_ns_delta": 59793484,
+        "type": "tracing"
+      },
+      "74": {
+        "bytes_jited": 406,
+        "bytes_xlated": 656,
+        "id": 74,
+        "name": "sys_exit",
+        "run_cnt_delta": 32421702,
+        "run_time_ns_delta": 3129936891,
+        "type": "tracepoint"
+      },
+      "76": {
+        "bytes_jited": 121,
+        "bytes_xlated": 184,
+        "id": 76,
+        "name": "sched_wakeup_ne",
+        "run_cnt_delta": 64,
+        "run_time_ns_delta": 24178,
+        "type": "tracing"
+      },
+      "78": {
+        "bytes_jited": 935,
+        "bytes_xlated": 1632,
+        "id": 78,
+        "name": "sched_switch",
+        "run_cnt_delta": 277785,
+        "run_time_ns_delta": 97225390,
+        "type": "tracing"
+      }
+    },
+    "workloads": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--syscall",
+          "1",
+          "--syscall-method",
+          "fast75",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sockfd",
+          "1",
+          "--sockfd-port",
+          "14711",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/5b6a8508"
+        ],
+        "config": {
+          "stressors": [
+            "syscall",
+            "cap",
+            "set",
+            "sockfd"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 10.952562599000004,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [1920] setting to a 10 secs run per stressor\nstress-ng: info:  [1920] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [1920] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [1921] syscall: using method 'fast75'\nstress-ng: info:  [1921] syscall: 294 system call tests, 220 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [1921] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [1921] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [1921] syscall:                  pkey_set       95.0         93\nstress-ng: info:  [1921] syscall:              gettimeofday      100.5         70\nstress-ng: info:  [1921] syscall:                  pkey_get      134.0         69\nstress-ng: info:  [1921] syscall:                      time      150.0         64\nstress-ng: info:  [1921] syscall:                    getcpu      508.5        336\nstress-ng: info:  [1921] syscall:                 pkey_free      532.5        526\nstress-ng: info:  [1921] syscall:              timer_delete      679.0        654\nstress-ng: info:  [1921] syscall:           set_robust_list      693.5        570\nstress-ng: info:  [1921] syscall:                mq_setattr      695.0        667\nstress-ng: info:  [1921] syscall:                 setrlimit      732.5        721\nstress-ng: metrc: [1920] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [1920]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [1920] syscall             514     10.93      0.01      0.04        47.02       11067.33\nstress-ng: metrc: [1920] cap             1644523     10.00      0.99      7.10    164451.97      203420.79\nstress-ng: metrc: [1920] set              138793     10.00      1.05      8.03     13879.27       15285.07\nstress-ng: metrc: [1920] sockfd           721476     10.00      0.33      6.28     72139.47      109112.89\nstress-ng: info:  [1920] skipped: 0\nstress-ng: info:  [1920] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [1920] failed: 0\nstress-ng: info:  [1920] metrics untrustworthy: 0\nstress-ng: info:  [1920] successful run completed in 10.94 secs",
+        "workload_name": "stress_ng_bcc_hook_hot"
+      }
+    ]
+  },
+  "error": "",
+  "post_rejit": {
+    "bpf": {
+      "128": {
+        "bytes_jited": 94,
+        "bytes_xlated": 16,
+        "id": 128,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "131": {
+        "bytes_jited": 34,
+        "bytes_xlated": 16,
+        "id": 131,
+        "name": "fentry_vfs_read",
+        "run_cnt_delta": 27007,
+        "run_time_ns_delta": 2970346,
+        "type": "tracing"
+      },
+      "133": {
+        "bytes_jited": 35,
+        "bytes_xlated": 16,
+        "id": 133,
+        "name": "fentry_vfs_writ",
+        "run_cnt_delta": 23784,
+        "run_time_ns_delta": 1346162,
+        "type": "tracing"
+      },
+      "135": {
+        "bytes_jited": 35,
+        "bytes_xlated": 16,
+        "id": 135,
+        "name": "fentry_vfs_fsyn",
+        "run_cnt_delta": 15,
+        "run_time_ns_delta": 1355,
+        "type": "tracing"
+      },
+      "137": {
+        "bytes_jited": 35,
+        "bytes_xlated": 16,
+        "id": 137,
+        "name": "fentry_vfs_open",
+        "run_cnt_delta": 738317,
+        "run_time_ns_delta": 34757083,
+        "type": "tracing"
+      },
+      "139": {
+        "bytes_jited": 35,
+        "bytes_xlated": 16,
+        "id": 139,
+        "name": "fentry_vfs_crea",
+        "run_cnt_delta": 15,
+        "run_time_ns_delta": 977,
+        "type": "tracing"
+      },
+      "140": {
+        "bytes_jited": 78,
+        "bytes_xlated": 16,
+        "id": 140,
+        "name": "tcp_v4_connect",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "143": {
+        "bytes_jited": 110,
+        "bytes_xlated": 16,
+        "id": 143,
+        "name": "blk_account_io_",
+        "run_cnt_delta": 82,
+        "run_time_ns_delta": 19175,
+        "type": "kprobe"
+      },
+      "146": {
+        "bytes_jited": 94,
+        "bytes_xlated": 16,
+        "id": 146,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 738184,
+        "run_time_ns_delta": 105968310,
+        "type": "tracepoint"
+      },
+      "148": {
+        "bytes_jited": 82,
+        "bytes_xlated": 16,
+        "id": 148,
+        "name": "sched_wakeup",
+        "run_cnt_delta": 141104,
+        "run_time_ns_delta": 58649461,
+        "type": "tracing"
+      },
+      "151": {
+        "bytes_jited": 1062,
+        "bytes_xlated": 16,
+        "id": 151,
+        "name": "inet_sock_set_s",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "154": {
+        "bytes_jited": 99,
+        "bytes_xlated": 16,
+        "id": 154,
+        "name": "kprobe__cap_cap",
+        "run_cnt_delta": 1566958,
+        "run_time_ns_delta": 189424044,
+        "type": "kprobe"
+      },
+      "157": {
+        "bytes_jited": 74,
+        "bytes_xlated": 16,
+        "id": 157,
+        "name": "sys_enter",
+        "run_cnt_delta": 33001329,
+        "run_time_ns_delta": 4615372128,
+        "type": "tracepoint"
+      },
+      "160": {
+        "bytes_jited": 362,
+        "bytes_xlated": 16,
+        "id": 160,
+        "name": "tcp_v4_connect_",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "162": {
+        "bytes_jited": 424,
+        "bytes_xlated": 16,
+        "id": 162,
+        "name": "block_rq_insert",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracing"
+      },
+      "164": {
+        "bytes_jited": 283,
+        "bytes_xlated": 16,
+        "id": 164,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "tracepoint"
+      },
+      "166": {
+        "bytes_jited": 82,
+        "bytes_xlated": 16,
+        "id": 166,
+        "name": "sched_wakeup_ne",
+        "run_cnt_delta": 63,
+        "run_time_ns_delta": 26761,
+        "type": "tracing"
+      },
+      "168": {
+        "bytes_jited": 281,
+        "bytes_xlated": 16,
+        "id": 168,
+        "name": "kprobe__cap_cap",
+        "run_cnt_delta": 1566954,
+        "run_time_ns_delta": 866714086,
+        "type": "kprobe"
+      },
+      "169": {
+        "bytes_jited": 272,
+        "bytes_xlated": 16,
+        "id": 169,
+        "name": "sys_exit",
+        "run_cnt_delta": 33001350,
+        "run_time_ns_delta": 2817764566,
+        "type": "tracepoint"
+      },
+      "172": {
+        "bytes_jited": 78,
+        "bytes_xlated": 16,
+        "id": 172,
+        "name": "tcp_v6_connect",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "174": {
+        "bytes_jited": 337,
+        "bytes_xlated": 16,
+        "id": 174,
+        "name": "block_rq_issue",
+        "run_cnt_delta": 104,
+        "run_time_ns_delta": 110701,
+        "type": "tracing"
+      },
+      "176": {
+        "bytes_jited": 283,
+        "bytes_xlated": 16,
+        "id": 176,
+        "name": "tracepoint__sys",
+        "run_cnt_delta": 738183,
+        "run_time_ns_delta": 2765266731,
+        "type": "tracepoint"
+      },
+      "178": {
+        "bytes_jited": 878,
+        "bytes_xlated": 16,
+        "id": 178,
+        "name": "sched_switch",
+        "run_cnt_delta": 277645,
+        "run_time_ns_delta": 67592986,
+        "type": "tracing"
+      },
+      "179": {
+        "bytes_jited": 456,
+        "bytes_xlated": 16,
+        "id": 179,
+        "name": "tcp_v6_connect_",
+        "run_cnt_delta": 0,
+        "run_time_ns_delta": 0,
+        "type": "kprobe"
+      },
+      "181": {
+        "bytes_jited": 365,
+        "bytes_xlated": 16,
+        "id": 181,
+        "name": "block_rq_comple",
+        "run_cnt_delta": 112,
+        "run_time_ns_delta": 932022,
+        "type": "tracing"
+      }
+    },
+    "workloads": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--syscall",
+          "1",
+          "--syscall-method",
+          "fast75",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sockfd",
+          "1",
+          "--sockfd-port",
+          "15735",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/5b6a8508"
+        ],
+        "config": {
+          "stressors": [
+            "syscall",
+            "cap",
+            "set",
+            "sockfd"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 11.048465377000014,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [2189] setting to a 10 secs run per stressor\nstress-ng: info:  [2189] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [2189] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [2190] syscall: using method 'fast75'\nstress-ng: info:  [2190] syscall: 294 system call tests, 220 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [2190] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [2190] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [2190] syscall:                  pkey_get       72.0         70\nstress-ng: info:  [2190] syscall:                      time       77.0         67\nstress-ng: info:  [2190] syscall:                  pkey_set      100.0         90\nstress-ng: info:  [2190] syscall:              gettimeofday      114.5         81\nstress-ng: info:  [2190] syscall:                    getcpu      367.5        353\nstress-ng: info:  [2190] syscall:                 pkey_free      526.0        524\nstress-ng: info:  [2190] syscall:           set_robust_list      589.0        567\nstress-ng: info:  [2190] syscall:              timer_delete      649.5        643\nstress-ng: info:  [2190] syscall:                epoll_wait      681.0        677\nstress-ng: info:  [2190] syscall:                 getgroups      697.0        658\nstress-ng: metrc: [2189] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [2189]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [2189] syscall             514     11.03      0.02      0.02        46.61       13680.04\nstress-ng: metrc: [2189] cap             1693517     10.00      1.11      7.04    169340.92      207617.57\nstress-ng: metrc: [2189] set              141029     10.00      1.07      8.06     14102.85       15461.93\nstress-ng: metrc: [2189] sockfd           726117     10.00      0.23      6.39     72605.50      109621.51\nstress-ng: info:  [2189] skipped: 0\nstress-ng: info:  [2189] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [2189] failed: 0\nstress-ng: info:  [2189] metrics untrustworthy: 0\nstress-ng: info:  [2189] successful run completed in 11.03 secs",
+        "workload_name": "stress_ng_bcc_hook_hot"
+      }
+    ]
+  },
+  "rejit_result": {
+    "mode": "loadtime",
+    "status": "skipped"
+  },
+  "runner": "bcc_set",
+  "selected_workload": "stress_ng_bcc_hook_hot",
+  "status": "ok"
+}

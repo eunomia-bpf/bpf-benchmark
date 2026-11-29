@@ -1,0 +1,114 @@
+{
+  "utc": "2026-11-29T19:36:53.632066+00:00",
+  "source_commit": "7595fdeb38c9c65afdeca58728df3037e5de7ee0",
+  "input": "corpus/results/x86_kvm_corpus_20261129_155140_665650/details/shim-logs/tetragon__observer.post_rejit.log",
+  "result": {
+    "root": {
+      "original": {
+        "seconds": 192.015213,
+        "pid": 1974,
+        "tid": 1986,
+        "fields": {
+          "fd": "1011",
+          "id": "707",
+          "type": "5",
+          "name": "generic_tracepo",
+          "tag": "d9601a7cf35a5c65",
+          "jited_len": "14942",
+          "xlated_len": "26568",
+          "nr_jited_ksyms": "1",
+          "ksym0": "0xffffffffc0d7f9d0",
+          "ksym1": "0x0"
+        },
+        "text": "[192.015213 pid=1974 tid=1986] native-loader jit-info original fd=1011 id=707 type=5 name=generic_tracepo tag=d9601a7cf35a5c65 jited_len=14942 xlated_len=26568 nr_jited_ksyms=1 ksym0=0xffffffffc0d7f9d0 ksym1=0x0"
+      },
+      "native": {
+        "seconds": 192.015374,
+        "pid": 1974,
+        "tid": 1986,
+        "fields": {
+          "fd": "1082",
+          "id": "708",
+          "type": "5",
+          "name": "generic_tracepo",
+          "tag": "acce632fa2867084",
+          "jited_len": "13643",
+          "xlated_len": "16",
+          "nr_jited_ksyms": "1",
+          "ksym0": "0xffffffffc0d83454",
+          "ksym1": "0x0"
+        },
+        "text": "[192.015374 pid=1974 tid=1986] native-loader jit-info native fd=1082 id=708 type=5 name=generic_tracepo tag=acce632fa2867084 jited_len=13643 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffffffffc0d83454 ksym1=0x0"
+      },
+      "installed": {
+        "seconds": 192.015491,
+        "pid": 1974,
+        "tid": 1986,
+        "fields": {
+          "prog": "generic_tracepo",
+          "original_fd": "1011",
+          "native_fd": "1082",
+          "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+          "source": "/tmp/bpfrejit_1974_2ed8efd0aa81bc04.bpf"
+        },
+        "text": "[192.015491 pid=1974 tid=1986] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1082 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_1974_2ed8efd0aa81bc04.bpf"
+      }
+    },
+    "arg": {
+      "original": {
+        "seconds": 193.977691,
+        "pid": 1974,
+        "tid": 1984,
+        "fields": {
+          "fd": "1011",
+          "id": "713",
+          "type": "5",
+          "name": "generic_tracepo",
+          "tag": "4251bef566d8ab30",
+          "jited_len": "17665",
+          "xlated_len": "28816",
+          "nr_jited_ksyms": "26",
+          "ksym0": "0xffffffffc0d8b3f4",
+          "ksym1": "0xffffffffc0d8bc4c"
+        },
+        "text": "[193.977691 pid=1974 tid=1984] native-loader jit-info original fd=1011 id=713 type=5 name=generic_tracepo tag=4251bef566d8ab30 jited_len=17665 xlated_len=28816 nr_jited_ksyms=26 ksym0=0xffffffffc0d8b3f4 ksym1=0xffffffffc0d8bc4c"
+      },
+      "native": {
+        "seconds": 193.977937,
+        "pid": 1974,
+        "tid": 1984,
+        "fields": {
+          "fd": "1088",
+          "id": "714",
+          "type": "5",
+          "name": "generic_tracepo",
+          "tag": "acce632fa2867084",
+          "jited_len": "10538",
+          "xlated_len": "16",
+          "nr_jited_ksyms": "1",
+          "ksym0": "0xffffffffc0d8fd88",
+          "ksym1": "0x0"
+        },
+        "text": "[193.977937 pid=1974 tid=1984] native-loader jit-info native fd=1088 id=714 type=5 name=generic_tracepo tag=acce632fa2867084 jited_len=10538 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffffffffc0d8fd88 ksym1=0x0"
+      },
+      "installed": {
+        "seconds": 193.97814,
+        "pid": 1974,
+        "tid": 1984,
+        "fields": {
+          "prog": "generic_tracepo",
+          "original_fd": "1011",
+          "native_fd": "1088",
+          "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+          "source": "/tmp/bpfrejit_1974_a2571ff59109dfd8.bpf"
+        },
+        "text": "[193.978140 pid=1974 tid=1984] native-loader replaced prog=generic_tracepo original_fd=1011 native_fd=1088 manifest=/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json source=/tmp/bpfrejit_1974_a2571ff59109dfd8.bpf"
+      }
+    }
+  },
+  "expected_native_ids_from_retained_dumps": {
+    "root": 708,
+    "arg": 714
+  },
+  "passed": true
+}
