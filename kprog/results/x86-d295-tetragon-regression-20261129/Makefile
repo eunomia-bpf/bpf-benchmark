@@ -77,3 +77,7 @@ aggregate-composition:
 .PHONY: arm-case
 arm-case:
 	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_case.py $(CASE)
+
+.PHONY: arm-shapes
+arm-shapes:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 review_arm_shapes.py
