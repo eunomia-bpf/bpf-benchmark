@@ -1,0 +1,4 @@
+make: Entering directory '/workspaces/repository/kprog/results/arm64-tetragon-panic-20261129'
+install -d /var/tmp/kprog-tmp/perf
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 map_alias_test.cpp /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a -lbpf -lelf -lz -lpthread -o /var/tmp/kprog-tmp/perf/map-alias-test
+make: Leaving directory '/workspaces/repository/kprog/results/arm64-tetragon-panic-20261129'

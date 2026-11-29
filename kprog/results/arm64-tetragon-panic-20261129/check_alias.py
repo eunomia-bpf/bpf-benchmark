@@ -9,7 +9,7 @@ import sys
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[2]
 stage = sys.argv[1]
-if stage not in ('before', 'after') or (OUT / ('loader-' + stage + '.json')).exists():
+if stage not in ('before', 'before-linked', 'after') or (OUT / ('loader-' + stage + '.json')).exists():
     raise ValueError(stage)
 os.sched_setaffinity(0, {16, 18})
 command = ['make', '-C', str(OUT), 'map-alias-test']

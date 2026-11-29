@@ -1,0 +1,4 @@
+/usr/bin/ld: /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a(native_loader_trusted.cpp.o): in function `native_kfunc_type_id(btf const*, btf const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)':
+native_loader_trusted.cpp:(.text._Z20native_kfunc_type_idPK3btfS1_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb[_Z20native_kfunc_type_idPK3btfS1_RKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb]+0x2cb): undefined reference to `bpf_core_types_are_compat'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:6: map-alias-test] Error 1
