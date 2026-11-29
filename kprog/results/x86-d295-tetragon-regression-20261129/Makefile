@@ -91,3 +91,7 @@ cache-publication-x86-refresh:
 
 cache-publication-arm-refresh:
 	python3 cache_publication_refresh.py arm64 --preservation-revision $(PRESERVATION_REVISION) $(REFRESH_ARGS)
+
+.PHONY: arm-final
+arm-final:
+	taskset -c 16,18 prlimit --as=51539607552 -- python3 collect_arm_final.py
