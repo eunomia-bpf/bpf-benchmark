@@ -47,3 +47,7 @@ map-ops-capture:
 .PHONY: map-ops-installed-review
 map-ops-installed-review:
 	python3 review_map_ops_installed.py
+
+.PHONY: map-ops-policy
+map-ops-policy:
+	python3 ../core-header-route-20261128/review_policy_work.py x86-check-map-ops-20261129 x86-map-ops-policy-20261129
