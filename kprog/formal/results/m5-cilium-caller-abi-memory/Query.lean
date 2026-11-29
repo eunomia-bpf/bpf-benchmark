@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_checked
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_checked
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_reads
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_reads
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.bound_word
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.bound_word
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_words
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory.abi_words

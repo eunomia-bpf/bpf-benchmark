@@ -1,0 +1,95 @@
+{
+  "scope": "fresh allocated ABI current load/frame and two pointer-word bindings through SAME first-STR source stores",
+  "parent_commit": "0a2c8eba82b08d042a3d5b3bc043d8093bf272e6",
+  "sources": {
+    "Arm64CiliumCallerABIMemory": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerABIMemory.lean",
+      "snapshot": "cilium-caller-abi-memory-stage1-source.lean",
+      "sha256": "a9d32295802f20b16c7cf870144cf4255e2c57102f93d3d05561d51190ac1b46",
+      "lines": 106
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-abi-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0615131855010986,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory"
+      ],
+      "exit": 0,
+      "seconds": 2.8207154273986816,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.857966184616089,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-abi-memory/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.464324474334717,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1683,
+  "root_queries": {
+    "Arm64CiliumCallerABIMemory": [
+      "abi_frame",
+      "abi_checked",
+      "abi_reads",
+      "bound_word",
+      "abi_words"
+    ]
+  },
+  "observations": "allocator-derived fresh ABI frame for ALL chunks/offsets including failed/undef/pointerfragment loads; current frontier-tested reads retained; BOTH current data/data_end source pointer readbacks at offsets0/8; generic bound-word correspondence for actual unwritten allocated local via source allocator separation and INITIAL native write separation; ABI slots instantiated with actual allocator binding, current reads and existing location/value ValueRep",
+  "boundary": "INITIAL current supplied ABI readbacks and actual physical/value bindings/separation remain required; arbitrary provider may mutate previous reads; no prior-to-provider purity; source ABI0/8 not equated context input0/4; fresh implementation ABI is not automatically a40-byte guest region; actual context/native mapping, complete guest coverage/aliases/permissions/helperGOT/FFI/controlhistory/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
