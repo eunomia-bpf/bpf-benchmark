@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.allocated_unshadowed
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.allocated_unshadowed
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.entered_unshadowed
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.entered_unshadowed
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead.execute

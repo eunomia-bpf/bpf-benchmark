@@ -1,0 +1,106 @@
+{
+  "scope": "SAME actual selected XDP body through pointer/helper prefix, real dynamic field effect/return and outer-loop exit; original reader-entry allocation derives callee visibility",
+  "parent_commit": "c4162dd3625cadcd860c7e63abdddbc814949e83",
+  "sources": {
+    "Arm64CiliumCallerXDPSelectedRead": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPSelectedRead.lean",
+      "snapshot": "cilium-caller-xdp-selected-read-stage2-source.lean",
+      "sha256": "356996fde466ad2f8a93b8487a9f9c31e1917ec75dc7ad1c9ebde54137adeac4",
+      "lines": 107
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-selected-read/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.230570077896118,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPSelectedRead"
+      ],
+      "exit": 0,
+      "seconds": 2.722932815551758,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.728325843811035,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-selected-read/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2536165714263916,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1688,
+  "root_queries": {
+    "Arm64CiliumCallerXDPSelectedRead": [
+      "allocated_unshadowed",
+      "entered_unshadowed",
+      "execute"
+    ]
+  },
+  "diagnostics": {
+    "stage1": {
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-selected-read-stage1.json",
+      "source": "cilium-caller-xdp-selected-read-stage1-source.lean",
+      "source_sha256": "09d53039b82db5eb6419c35bc7c95e9cedc6a476f641f01e5b8b35e76a8b939d",
+      "diagnostics": "allocation/entry unshadowing and actual temp forms/observations pass; local identifier prefix is reserved Lean notation keyword; no limit or domain change"
+    },
+    "stage2": {
+      "repair": "rename local prefix to preparedRun; unchanged statements and actual source composition"
+    }
+  },
+  "observations": "actual AllocVariables/current recorded FunctionEntry2 witness ->globalcallee unshadowed; exact temp forms/observations derive currentctx/0or8displacement/width8 from SAME42step sourceprefix and same-origin pointer; compose actualfieldguard/call/dynamicexternaloutcome/trace/suppliedheap/9stepreturn with SAMEprefix, complete realouterloop2step exit; source memory_value Vptr block/offset readback derived",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 allowed; no new/native-evaluation axioms",
+  "boundary": "selected sourcebody component, not whole reader call/caller invocation/nativepair execution; actual prior reader entry witness/e and currentR19/table/helperinputs needed; priorMOV/controlhistory/actualnativeprofile/FFI-effect-memory correspondence/guestcoverage/aliases/helperGOT/wholeP/O1O2O4/recount remain open; no independently rerunentry/chosenoutcome/providerpurity/finalrelation oracle",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
