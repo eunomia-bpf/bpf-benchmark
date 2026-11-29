@@ -1,0 +1,18 @@
+{
+  "order": "todo0 2026-11-28T15:52Z; coordinator2026-11-29T17:17Z common native-only defect hunt",
+  "test_revision": "5e881f08f2bffaeebf6364cbb74670828758d600",
+  "production_before": "350a52e23281f518cf2aac0967d9fa393c22f996",
+  "command": ["prlimit", "--as=51539607552", "--", "taskset", "-c", "16,18", "make", "-C", "kprog/results/x86-d295-tetragon-regression-20261129", "symbol-cache-publication"],
+  "make_returncode": 2,
+  "test_returncode": 1,
+  "stdout": "symbol-cache-before.stdout",
+  "stderr": "symbol-cache-before.stderr",
+  "observed_utc": "2026-11-29T20:22:50Z",
+  "target": "htab_map_update_elem",
+  "anchor": "bpf_map_lookup_elem",
+  "returned_before_reader_finished": true,
+  "first": "ffffffff9d4c92f0",
+  "second": "0",
+  "expected_from_captured_kernel_symbols": "ffffffff9d4c92f0",
+  "scope": "Actual ordinary loader reader with only fopen/fgets interposition for retained input and a controlled partial-read pause. No writes to its table run concurrently with the second lookup. No mock map-operation implementation, new guest, image or benchmark change. The 200ms wait only arranges test contention; it adds no production timeout. Timing-variation causality and runtime incidence remain unproved."
+}

@@ -1,0 +1,6 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+install -d /var/tmp/kprog-tmp/perf
+g++  -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/micro/programs/build-x86 -I/artifacts/kernel -isystem /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include -isystem /workspaces/repository/vendor/libbpf/include -isystem /workspaces/repository/vendor/libbpf/include/uapi -std=gnu++20 symbol_cache_publication_test.cpp /workspaces/repository/kprog/libnativeloader/build/libnative_loader.a /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=fopen -Wl,--wrap=fgets -lelf -lz -lpthread -o /var/tmp/kprog-tmp/perf/symbol-cache-publication-test
+/var/tmp/kprog-tmp/perf/symbol-cache-publication-test late-d295-hot/capture/kallsyms.txt
+returned_before_reader_finished=1 first=ffffffff9d4c92f0 second=0 expected=ffffffff9d4c92f0
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'

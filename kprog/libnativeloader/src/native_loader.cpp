@@ -1221,12 +1221,9 @@ const char *native_arch_name()
 
 const char *helper_symbol_for_id(int helper_id);
 
-const std::unordered_map<std::string, uint64_t> &kallsyms_table()
+std::unordered_map<std::string, uint64_t> read_kallsyms_table()
 {
-    static std::unordered_map<std::string, uint64_t> table;
-    if (!table.empty()) {
-        return table;
-    }
+    std::unordered_map<std::string, uint64_t> table;
 
     std::vector<const char *> wanted;
 #if defined(__x86_64__)
@@ -1275,6 +1272,13 @@ const std::unordered_map<std::string, uint64_t> &kallsyms_table()
         }
     }
     std::fclose(f);
+    return table;
+}
+
+const std::unordered_map<std::string, uint64_t> &kallsyms_table()
+{
+    // Publish the complete table once, including to concurrent program loads.
+    static const auto table = read_kallsyms_table();
     return table;
 }
 
