@@ -1,0 +1,183 @@
+{
+  "scope": "original post-kind6 loop exits retain both zero and nonzero fault paths",
+  "parent_commit": "bada217a54764d050cf4b87aeca2c47a53a3a92c",
+  "sources": {
+    "Arm64CiliumCallerConfigByteFaultExit": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFaultExit.lean",
+      "sha256": "c4517e3197ae54a9b1d94e1cfc243ee08e654955c5c140ba7b9be2d4821e465d"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-fault-exit/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-fault-exit/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3028807640075684,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteFaultExit"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteFaultExit"
+      ],
+      "exit": 0,
+      "seconds": 2.680588722229004,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5891261100769043,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-fault-exit/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-fault-exit/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2846858501434326,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1839,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteFaultExit": [
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "8153995f0641c9793b01c59b5154a2817e1c8233573fd203952a3e8ef4d35778",
+      "exit": 1,
+      "reason": "Generated tactic quote used standalone Lean.Ident antiquotation for zero as simpLemma; parenthesize the term antiquotation, no semantic/limit change."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "1cf2fd011a8be53b7b07578895b81c57e8b342038a8737ea5fb7df98f36ad509",
+      "exit": 1,
+      "reason": "Actual nonzero exit path still contains if answer=0#64 while local case split used numeral0; InternalState cannot select branch. Align explicit64bit zero constructors and add typed BoolVal tint0/1 normalization, same8source steps/bothpaths/defaultlimits."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "58c62e122a5586847abaf0b6f27af4c68b72a07a707d5198db203c1c435c42b7",
+      "exit": 1,
+      "reason": "Default200k heartbeat timeout at final bulk-run refl; use actual cached continuation/statement equations and explicitly typed six-plus-two original transitions, unchanged eight-step statement and arbitrary heap."
+    },
+    {
+      "stage": 4,
+      "source_sha256": "dffd158094ad83308df73254e54f7ba9045df36781f7326d5915a15291f223e4",
+      "exit": 1,
+      "reason": "Explicit six-step prefix removes bulk normalization; actual stage4 only output-only answer prevents simp matching and trans successor count inference. Instantiate expression theorem and m=2 explicitly; same statement/defaults."
+    },
+    {
+      "stage": 5,
+      "source_sha256": "f49228c72c3d7d33916f77de3f048ce7922fa9dbe95b3d7788d654893843be99",
+      "exit": 1,
+      "reason": "Actual stage5 shows local start blocks expression matching plus final structural-step metavariable normalization timeout; unfold ONLY local start, instantiate answer, and use generic typed structural one-step lemmas, unchanged original eight-step source/heap/defaultlimits."
+    },
+    {
+      "stage": 6,
+      "source_sha256": "4ccce68b9dbd0d6b88e2394f0b0fc228b809d093caa032ca8339b04ef9d85919",
+      "exit": 1,
+      "reason": "Actual stage6 reach6 proven; broad simp zero rewrites answer inside both environments before typed read lemma can match and triggers large whnf. Reduce ONLY outer result conditional with if_pos/if_neg, derive typed read per branch without substituting environment; defaults and source-eight unchanged."
+    }
+  ],
+  "observations": "Original post-kind6 fault bit copied by actual loop exits;8 source steps reach either unchanged byte-load body for answer0 or original fault writer for nonzero64bit answer. SAME arbitrary supplied heap, actual original continuations and derived fault result, no provider purity/frame/access identity/runtime availability/faultfree or completed byte LOAD assumption. Both branches explicit, actual source/native load and invocation-world/wholeP remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual fault writer or byte-read body, real postFFI memory frames and CBZ remain; runtime-world/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
