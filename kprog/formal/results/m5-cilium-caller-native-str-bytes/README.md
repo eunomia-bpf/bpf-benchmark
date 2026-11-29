@@ -1,0 +1,1 @@
+Actual native first STR byte effects use mature LNSym write/read theorems and wrapping interval separation. Full32-byte source/native Region composition and acceptance receipts: ../m5-cilium-caller-stack-bytes/validation.json.

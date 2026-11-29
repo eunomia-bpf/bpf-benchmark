@@ -1,0 +1,21 @@
+{
+  "command": [
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "--profile",
+    "-Dtrace.Elab.command=true",
+    "results/m5-cilium-caller-native-str-bytes/Proof.lean"
+  ],
+  "exit": 143,
+  "seconds": 65.92613983154297,
+  "cpu": 17,
+  "workers": 1,
+  "nice": 0,
+  "address_space_bytes": 34359738368,
+  "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+}

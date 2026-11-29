@@ -1,0 +1,14 @@
+{
+  "scope": "first32-byte batch build and public-query checks, not accepted",
+  "full_build_exit": 0,
+  "public_query_exit": 0,
+  "publication_started": false,
+  "reason": "public axiom audit exposes three inherited native evaluation axioms from LNSym memory proof dependencies",
+  "axioms": [
+    "mem_separate_starting_addresses_neq._native.bv_decide.ax_1_5",
+    "mem_subset_one_addr_neq._native.bv_decide.ax_1_6",
+    "Memory.read_write_bytes_different._native.bv_decide.ax_1_9"
+  ],
+  "raw_public": "cilium-caller-stack-bytes-public1.log",
+  "raw_full": "cilium-caller-stack-bytes-root1.log"
+}

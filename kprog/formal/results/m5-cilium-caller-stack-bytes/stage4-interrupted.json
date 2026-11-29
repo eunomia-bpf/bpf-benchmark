@@ -1,0 +1,14 @@
+{
+  "pid": 1956870,
+  "argv": [
+    "lean",
+    "-j1",
+    "--profile",
+    "-Dtrace.Elab.command=true",
+    "results/m5-cilium-caller-stack-bytes/Proof.lean"
+  ],
+  "status": "Name:\tlean\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1956870\nNgid:\t0\nPid:\t1956870\nPPid:\t1956830\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t1956870\nNSpid:\t1956870\nNSpgid:\t1956829\nNSsid:\t1956829\nKthread:\t0\nVmPeak:\t27544948 kB\nVmSize:\t27544948 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t23928244 kB\nVmRSS:\t23533324 kB\nRssAnon:\t21814744 kB\nRssFile:\t 1718580 kB\nRssShmem:\t       0 kB\nVmData:\t27243344 kB\nVmStk:\t     140 kB\nVmExe:\t       4 kB\nVmLib:\t  103252 kB\nVmPTE:\t   91120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t5\nSigQ:\t6/476275\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000200001005\nSigCgt:\t0000000100000440\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffffffff\nCapEff:\t000001ffffffffff\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t020000\nCpus_allowed_list:\t17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t1\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+  "classification": "interrupted incomplete attempt; not a complete failed check",
+  "reason": "split native byte effects from source-region composition to localize long elaboration; same32-byte obligation/defaultcaps",
+  "utc": "2026-11-29T04:33:05Z"
+}

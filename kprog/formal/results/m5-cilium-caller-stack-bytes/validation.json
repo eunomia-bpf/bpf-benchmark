@@ -1,0 +1,144 @@
+{
+  "scope": "same supplied32-byte stack Region through actual cache/word/payload/tag stores and retained native first STR",
+  "parent_commit": "dc7ecd6cb650d7187a736fa3fbbd0f0029b8c3c5",
+  "sources": {
+    "Arm64CiliumCallerNativeSTRBytes": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTRBytes.lean",
+      "snapshot": "cilium-caller-native-str-bytes-stage5-source.lean",
+      "sha256": "832425c99abbecd10f4ea985e5692f769a5db73384c1671ecc793d6d5baaf487",
+      "lines": 79
+    },
+    "Arm64CiliumCallerStackBytes": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerStackBytes.lean",
+      "snapshot": "cilium-caller-stack-bytes-stage8-source.lean",
+      "sha256": "3776b7088c512ff6733d023a312760e034f0fa09dbf9cfcd6fb7b9fde5b8246d",
+      "lines": 106
+    }
+  },
+  "library_kernel_proofs": {
+    "commit": "58aa3d428d25a79fb3b88c9dd938f0e059ba7db8",
+    "parent": "d8cb51933327ca3dbe05fc7c816d9a700a29b8f7",
+    "sources": {
+      "Arm/Memory/SeparateProofs.lean": "5d8bbbe51a8217829c6b258ad0a88dab91459fb04a1f3d5d1350c489002b0a4d",
+      "Arm/Memory/MemoryProofs.lean": "52abdcb63f881ae4e4152e1c2f1ff6795fcdb1190705e91e160f4904980b09cd",
+      "lakefile.lean": "a0e8526b329243d90a72eddd64709eec80d86edf9f0942366b1147a7e6b67e57"
+    },
+    "checks": [
+      "lnsym-byte-memory-kernel-focus2",
+      "lnsym-byte-memory-kernel-public1"
+    ],
+    "public_queries": 5,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "peer_staging_equal": true
+  },
+  "receipts": {
+    "native-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-native-str-bytes/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.5914838314056396,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "stack-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-stack-bytes/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9492130279541016,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "kernel-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes"
+      ],
+      "exit": 0,
+      "seconds": 3.306854486465454,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 41.7996392250061,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-stack-bytes/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2161285877227783,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1678,
+  "root_queries": {
+    "Arm64CiliumCallerNativeSTRBytes": [
+      "distance",
+      "written_byte",
+      "unwritten_byte"
+    ],
+    "Arm64CiliumCallerStackBytes": [
+      "word_region",
+      "stores",
+      "refines"
+    ]
+  },
+  "observations": "actual Mint64 little endian encoding = LNSym bit extraction;8 byte loads/permissions derived from store;24 exact framed observations retain undefined/refused loads; native after memory/profile derived from checked first STR; wrapping32-byte addresses; same cache and sourceword/payload/tag records; actual allocator separation",
+  "boundary": "current supplied heap and explicit base=nativeR30 binding required; no provider purity or final-memory oracle; whole memory/alias mapping/environment/all-register relation/helperGOT/controlhistory/wholeP/O1O2O4/recount still open",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timinglock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

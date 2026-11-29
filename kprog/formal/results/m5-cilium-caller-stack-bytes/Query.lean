@@ -1,0 +1,13 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.distance
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.distance
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.written_byte
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.written_byte
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.unwritten_byte
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes.unwritten_byte
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.word_region
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.word_region
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.stores
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.stores
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.refines
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerStackBytes.refines

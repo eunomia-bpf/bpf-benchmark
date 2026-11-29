@@ -1,0 +1,11 @@
+import Arm.Memory.MemoryProofs
+#check mem_separate_starting_addresses_neq
+#print axioms mem_separate_starting_addresses_neq
+#check mem_subset_one_addr_neq
+#print axioms mem_subset_one_addr_neq
+#check Memory.read_write_bytes_different
+#print axioms Memory.read_write_bytes_different
+#check read_mem_of_write_mem_bytes_subset
+#print axioms read_mem_of_write_mem_bytes_subset
+#check read_mem_of_write_mem_bytes_different
+#print axioms read_mem_of_write_mem_bytes_different
