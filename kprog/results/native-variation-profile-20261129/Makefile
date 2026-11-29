@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: preflight profile retry-otel chain profile-fixed
+.PHONY: preflight profile retry-otel chain profile-fixed analyse
 preflight:
 	/workspaces/.agent-state/kprog-ck/perf-tool/perf stat -a -C 16-19 -e cpu_atom/cycles/ -- sleep 0.1
 
@@ -25,3 +25,6 @@ chain:
 
 profile-fixed:
 	python3 profile.py tetragon-work-fixed
+
+analyse:
+	python3 analyse.py
