@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-29T02:58:22Z",
+  "scope": "negative proof-check evidence only; no native first STR theorem accepted",
+  "last_accepted_proof": "80ed590beb286497f94fed9f3df3c843a4530776",
+  "checks": [
+    {
+      "stage": 1,
+      "source_sha256": "18e9b12c2b4e7575e32d61eef8d1c42f5fb1a7a91d22a8d8ded82eeb5fde95df",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage1-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage1.log",
+      "retained_log_bytes": 16952,
+      "retained_log_sha256": "b768e836f5b617a9f17ae4a38ca25cfea8f4e4b959e8d318043808ea0d955de1",
+      "status": "complete-check-failed",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 12.4778413772583,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
+    },
+    {
+      "stage": 2,
+      "source_sha256": "04788b059fd7a3de62adc2ce1e97f39bdb7ad95da936b149abca00832e41952c",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage2-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage2.log",
+      "retained_log_bytes": 69708,
+      "retained_log_sha256": "05abc1d4dbb55f9c17e778d4a71c447c6a33752f4fcb6f0b5e41348b52ac9139",
+      "status": "complete-check-failed",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 23.730207204818726,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
+    },
+    {
+      "stage": 3,
+      "source_sha256": "d713ce4e6139f1af0ca2fb9b5204ae8d8c91b9baf29b44d8ecd8724817db5551",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage3-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage3.log",
+      "retained_log_bytes": 24576,
+      "retained_log_sha256": "6c4086e898af73636ba8df5887e7e891c41893e91c527930afa8373830051406",
+      "status": "interrupted-no-terminal-receipt"
+    },
+    {
+      "stage": 4,
+      "source_sha256": "874ec3acdf22ba57440891c2c350a65bc67a6181864efde92027e243c2f86ca4",
+      "raw_source": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage4-source.lean",
+      "raw_log": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-caller-native-first-str-stage4.log",
+      "retained_log_bytes": 4096,
+      "retained_log_sha256": "12d1104b719fd8fcd3a58e127b8cb22a0f72587b0c1b41abb14024d9772faa5e",
+      "status": "terminated-after-reported-errors",
+      "receipt": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "results/m5-cilium-caller-native-first-str/Proof.lean"
+        ],
+        "exit": 143,
+        "seconds": 205.23440194129944,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      }
+    }
+  ],
+  "current_check": "stage5 active; uncommitted Proof.lean is excluded from this records publication",
+  "limits": "CPU17/j1/nice0/32GiB/default200kheartbeat/512recursion/no timinglock",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
