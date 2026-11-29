@@ -60,7 +60,7 @@ def main():
         record['phase'] = 'profile'
         previous = {p.name for p in (ROOT / 'corpus/results').iterdir()}
         perf_command = [str(PERF), 'kvm', '--guest', 'record', '-g', '-a', '-C', '16-19',
-                        '-e', 'cpu_core/cycles/', '-F', '1999', '-o', str(RAW / 'host-perf.data')]
+                        '-e', 'cpu_atom/cycles/', '-F', '1999', '-o', str(RAW / 'host-perf.data')]
         record['perf_command'] = perf_command
         stream = (RAW / 'perf.log').open('wb')
         streams.append(stream)
