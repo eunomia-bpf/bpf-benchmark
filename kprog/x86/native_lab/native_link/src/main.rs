@@ -55,7 +55,7 @@ use object::{
     RelocationTarget, SectionKind, SymbolFlags, SymbolKind, SymbolScope,
 };
 use serde::Deserialize;
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs;
 use std::path::PathBuf;
 
@@ -1264,6 +1264,22 @@ fn a64_written_regs(insn: u32) -> Vec<usize> {
     if (insn >> 26) & 0x7 == 0b101 {
         return Vec::new();
     }
+    let rs = ((insn >> 16) & 31) as usize;
+    if insn & 0x3fa0_7c00 == 0x08a0_7c00 {
+        return vec![rs]; // CAS returns the observed value through Rs.
+    }
+    if insn & 0xbfa0_7c00 == 0x0820_7c00 {
+        let mut out = vec![rs]; // CASP writes the compare-register pair.
+        if rs < 31 { out.push(rs + 1); }
+        return out;
+    }
+    if insn & 0x3f80_0000 == 0x0800_0000 {
+        if insn & (1 << 22) == 0 { return vec![rs]; } // STXR/STXP status
+        return if insn & (1 << 21) != 0 { vec![rd, rt2] } else { vec![rd] };
+    }
+    if insn & 0x3b20_0c00 == 0x3820_0000 {
+        return vec![rd]; // LSE read/modify/write result, including XZR aliases.
+    }
     if (insn >> 25) & 0b0101 == 0b0100 {
         let mut out = Vec::new();
         if (insn >> 27) & 0x7 == 0b101 {
@@ -2005,6 +2021,69 @@ fn arm64_call_clobber_map_regs(reg_map_names: &mut [Option<String>; 32]) {
     reg_map_names[30] = None; // BL/BLR overwrite LR with the return PC.
 }
 
+/// Register identities are valid only when every incoming path agrees.
+fn arm64_map_facts(
+    bytes: &[u8],
+    map_loads: &HashMap<usize, String>,
+    lookup_calls: &HashSet<usize>,
+    lookup_maps: &HashMap<String, LookupSiteSpec>,
+) -> Vec<Option<[Option<String>; 32]>> {
+    let words: Vec<_> = bytes.chunks_exact(4)
+        .map(|word| u32::from_le_bytes(word.try_into().unwrap())).collect();
+    let mut incoming: Vec<Option<[Option<String>; 32]>> = vec![None; words.len()];
+    if words.is_empty() { return incoming; }
+    incoming[0] = Some(std::array::from_fn(|_| None));
+    let mut queue = VecDeque::from([0]);
+    while let Some(index) = queue.pop_front() {
+        let insn = words[index];
+        let before = incoming[index].as_ref().unwrap();
+        let mut after = before.clone();
+        let copied = a64_mov_reg64(insn).map(|(dst, src)| (dst, before[src].clone()));
+        let inner = if lookup_calls.contains(&index) {
+            before[0].as_ref().map(|name| format!("{name}#inner"))
+                .filter(|name| lookup_maps.contains_key(name))
+        } else { None };
+        for reg in a64_written_regs(insn) { after[reg] = None; }
+        if a64_is_bl(insn) || insn & 0xffff_fc1f == 0xd63f_0000 {
+            arm64_call_clobber_map_regs(&mut after);
+            after[0] = inner;
+        } else if let Some((dst, name)) = copied {
+            after[dst] = name;
+        }
+        if let Some(name) = map_loads.get(&index) {
+            after[(insn & 31) as usize] = Some(name.clone());
+        }
+        after[31] = None; // XZR never carries a map pointer.
+        let mut successors = Vec::new();
+        if insn & 0xffff_fc1f == 0xd61f_0000 {
+            // Without a resolved jump table, an indirect branch can land anywhere.
+            after = std::array::from_fn(|_| None);
+            successors.extend(0..words.len());
+        } else if !a64_is_ret(insn) {
+            if !a64_is_uncond_b(insn) && index + 1 < words.len() {
+                successors.push(index + 1);
+            }
+            if let Some(target) = a64_branch_target(0, index, insn) {
+                if target % 4 == 0 && target / 4 < words.len() as u64 {
+                    successors.push((target / 4) as usize);
+                }
+            }
+        }
+        for target in successors {
+            let merged = if let Some(old) = &incoming[target] {
+                std::array::from_fn(|reg| {
+                    if old[reg] == after[reg] { old[reg].clone() } else { None }
+                })
+            } else { after.clone() };
+            if incoming[target].as_ref() != Some(&merged) {
+                incoming[target] = Some(merged);
+                queue.push_back(target);
+            }
+        }
+    }
+    incoming
+}
+
 /// The word indices a direct branch of the function lands on, and whether an indirect
 /// branch (a jump table) may land anywhere.
 fn arm64_branch_targets(bytes: &[u8]) -> (HashSet<usize>, bool) {
@@ -2182,13 +2261,33 @@ fn rewrite_arm64_pass(
 
         let end = sym.address + sym.size;
         sym_start_word_offset.insert((sym.section_index, sym.address), blob.len() / 4);
-        // The map a register holds is known only along straight-line code: at a branch
-        // target another path may bring another map (a jump table may land anywhere).
+        // At joins retain only identities agreed by all incoming paths.
         let (join_words, any_join) = arm64_branch_targets(&bytes);
+        let mut map_loads = HashMap::new();
+        let mut lookup_calls = HashSet::new();
+        if !proof_mode {
+            for word_index in 0..bytes.len() / 4 {
+                if let Some(reloc) = relocs.get(&(sym.section_index, sym.address, (word_index * 4) as u64)) {
+                    if reloc.r_type == R_AARCH64_LD64_GOT_LO12_NC && map_addrs.contains_key(&reloc.target_name) {
+                        map_loads.insert(word_index, reloc.target_name.clone());
+                    }
+                    if reloc.r_type == R_AARCH64_CALL26 && reloc.text_target.is_none()
+                        && reloc.target_name == "bpf_map_lookup_elem" {
+                        lookup_calls.insert(word_index);
+                    }
+                }
+            }
+        }
+        let map_facts = if proof_mode { Vec::new() }
+            else { arm64_map_facts(&bytes, &map_loads, &lookup_calls, lookup_maps) };
         let mut reg_map_names: [Option<String>; 32] = std::array::from_fn(|_| None);
         for (local_word_index, word) in bytes.chunks_exact(4).enumerate() {
             if any_join || join_words.contains(&local_word_index) {
-                reg_map_names = std::array::from_fn(|_| None);
+                if let Some(Some(facts)) = map_facts.get(local_word_index) {
+                    reg_map_names.clone_from(facts);
+                } else {
+                    reg_map_names = std::array::from_fn(|_| None);
+                }
             }
             let off = local_word_index * 4;
             let mut insn = u32::from_le_bytes(word.try_into().unwrap());
@@ -2206,7 +2305,7 @@ fn rewrite_arm64_pass(
                     reg_map_names[reg] = None;
                 }
                 if let Some((dst, name)) = copied {
-                    reg_map_names[dst] = name;
+                    if dst != 31 { reg_map_names[dst] = name; }
                 }
                 if reloc.is_none() {
                     if let Some(words) = a64_fold_frozen_load(insn, &reg_map_names, const_values)? {
@@ -2462,7 +2561,7 @@ fn rewrite_arm64_pass(
                             kind: Arm64PatchKind::Nop,
                         });
                         let rt = (insn & 0x1f) as usize;
-                        reg_map_names[rt] = Some(reloc.target_name.clone());
+                        if rt != 31 { reg_map_names[rt] = Some(reloc.target_name.clone()); }
                         blob.extend_from_slice(&insn.to_le_bytes());
                         continue;
                     }
@@ -2875,6 +2974,55 @@ fn disasm_arm64_words(blob: &[u8]) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn arm64_atomic_status_and_result_writes_destroy_pointer_identity() {
+        // Architectural result/status operands differ from the usual Rt field.
+        // Encodings are retained from llvm-mc in arm64-map-joins-20261129.
+        for (word, expected) in [
+            (0xc8b97c20u32, vec![25]),      // cas x25,x0,[x1]
+            (0x48387c40, vec![24, 25]),     // casp x24,x25,x0,x1,[x2]
+            (0xc8197c20, vec![25]),         // stxr w25,x0,[x1]
+            (0xc8390820, vec![25]),         // stxp w25,x0,x2,[x1]
+            (0xc87f6819, vec![25, 26]),     // ldxp x25,x26,[x0]
+            (0xf8280039, vec![25]),         // ldadd x8,x25,[x1]
+        ] {
+            assert_eq!(a64_written_regs(word), expected);
+        }
+    }
+
+    #[test]
+    fn arm64_map_join_revisits_backedge_and_ignores_unreachable_load() {
+        for overwrite in [0xd503201fu32, 0x2a0803f9] {
+            let words = [0xf9400019u32, 0x14000002, 0xf9400019,
+                         0xb4000082, 0xaa1903e0, overwrite, 0x17fffffd, 0xd65f03c0];
+            let bytes = words.iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+            let facts = arm64_map_facts(&bytes,
+                &HashMap::from([(0, "agreed".into()), (2, "unreachable".into())]),
+                &HashSet::new(), &HashMap::new());
+            assert!(facts[2].is_none(), "unreachable map load must not enter the join");
+            let expected = if overwrite == 0xd503201f { Some("agreed") } else { None };
+            assert_eq!(facts[3].as_ref().unwrap()[25].as_deref(), expected,
+                "a conflicting loop backedge must invalidate the first-iteration identity");
+            assert_eq!(facts[4].as_ref().unwrap()[25].as_deref(), expected);
+        }
+    }
+
+    #[test]
+    fn arm64_unknown_jump_and_zero_register_do_not_authorize_map_identity() {
+        let words = [0xf9400000u32, 0xd61f0040, 0xf9400000, 0x94000000, 0xd65f03c0];
+        let bytes = words.iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+        let facts = arm64_map_facts(&bytes,
+            &HashMap::from([(0, "first".into()), (2, "second".into())]),
+            &HashSet::from([3]), &HashMap::new());
+        assert!(facts[3].as_ref().unwrap()[0].is_none(),
+            "an unresolved indirect jump may reach the call without its map load");
+        let words = [0xf940001fu32, 0xaa1f03e0, 0x94000000, 0xd65f03c0];
+        let bytes = words.iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+        let facts = arm64_map_facts(&bytes, &HashMap::from([(0, "discarded".into())]),
+            &HashSet::from([2]), &HashMap::new());
+        assert!(facts[2].as_ref().unwrap()[0].is_none(), "XZR is not the discarded loaded pointer");
+    }
+
     #[test]
     fn arm64_inner_map_identity_survives_only_agreeing_join_paths() {
         // Detect needless generic dispatch after agreeing paths preserve an
