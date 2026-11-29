@@ -1,0 +1,3 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPBytes.region
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPBytes.region

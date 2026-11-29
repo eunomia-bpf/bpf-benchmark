@@ -1,0 +1,26 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "19db622fb7daf5876c02c18a0448d334db50d7e4424330a11e44e271796e2619",
+    "failure": "Actual byte-region goal has sourceoffset0+i; Int.zero_add is not definitional so two change tactics failed. Normalize ONLY Int.zero_add immediately after byte-case introduction. Statement/actualsource-nativebytes/Stores/limits unchanged.",
+    "source": "stage1-source.lean",
+    "log": "stage1.log.gz",
+    "receipt": "stage1-failure.json"
+  },
+  {
+    "stage": 2,
+    "source_sha256": "e2ec08fb1a5f1ad1a85d325e455e29e2d739af3b63f7d7294c9e6e15e675fa55",
+    "failure": "Actual line70 Bool-to-Prop if becomes (true=true); ite_true expects literal True and doesnotmatch. Replace ONLY second rewrite with if_pos rfl after initialized=true. Source/nativeops/Stores/defaultlimits unchanged.",
+    "source": "stage2-source.lean",
+    "log": "stage2.log.gz",
+    "receipt": "stage2-failure.json"
+  },
+  {
+    "stage": 3,
+    "source_sha256": "6264ffbc2aa2b3b46126f7c844f71448d6847d22fd1d3ab098ccffbbcbd5f8d8",
+    "failure": "Actual high-byte coordinate rewrite associated wrong nested addition, so literal16+8 no longer appeared. Afteractualindex/ofNat_add/address expansion discharge ONLY that modular coordinate with kernel bv_omega instead of associative rewrite order. Sameactualaddresses/Stores/statement/limits.",
+    "source": "stage3-source.lean",
+    "log": "stage3.log.gz",
+    "receipt": "stage3-failure.json"
+  }
+]
