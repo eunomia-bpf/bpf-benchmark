@@ -1,0 +1,166 @@
+{
+  "scope": "actual original XDP and ABI dispatch into default source-pointer case",
+  "parent_commit": "cbdcaa2b39031e403c8f51cfb8a784afa48bf402",
+  "sources": {
+    "Arm64CiliumCallerConfigByteDataSelect": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataSelect.lean",
+      "sha256": "21e4ec8b7f9cf3a76d257df98718a51b5bc4d688263393084ccd5e782373dc71"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-select/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-select/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.737028360366821,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataSelect"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataSelect"
+      ],
+      "exit": 0,
+      "seconds": 5.224678039550781,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5414986610412598,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-select/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-select/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.294496774673462,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1845,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteDataSelect": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "3da2c544bf1271489c3bdfbf32b3e1cbcebcd645da8d5fb8a5c7ae8937b0e4fc",
+      "exit": 1,
+      "reason": "Actual first check reports byte decidability theorem still contains free memory binder, and nested current.change action requires do lambda. Expose actual integer-only bool/comparison after ignored memory reduction before finite kernel checking; add missing do, same source/21stepstatement/heap/defaults."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "6782359258afd825d0ec9e8d7e79437a3b718b3436bbf2e432a14195e92ac040",
+      "exit": 1,
+      "reason": "Actual second check proves finite scalar lemmas; ABI evaluator misses original literal repr0 vs normalized0 environment and generic tag-evaluator premise does not discharge post-read temp frames. Normalize ONLY literal0 and instantiate two exact current-environment tag read/eval facts from actual gso+tag observation. Same21steps/allruntimebytes/heap/defaults."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "223ab9a2d1e110a19319d3ee1b10781c8e384bc01083a65b2f510b6ab2e3f1bb",
+      "exit": 1,
+      "reason": "Actual stage3 TRUE-XDP cases now pass; remaining FALSE-XDP cases expose syntactic BitVec OfNat0 vs explicit0#32 in actual set687 environment and ABI specialized evaluator. Align only local pure evaluator/resultEnv/bool zero constructors to explicit0#32, all definitionally same values; source21steps/arbitraryruntimebytes/heap/defaults unchanged."
+    }
+  ],
+  "observations": "Actual original670 XDP and ABI dispatch on every defined runtime byte, preserving BOTH guard outcomes and all original switch cases. Current tag6 excludes both context branches through original expressions; source3 selects actual default source-pointer branch in21 internal transitions, current3unitge/SAMEarbitrarypostFFIheap. ActualXDP/ABIbyte loads and current tag/source temps explicit, no provider purity/frame/accessidentity/completed reader Run/nativeagreement. Current pointertable/readpermissions/localmemcpy setup/W9/nativeevent/world/CBZ/wholeP remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
