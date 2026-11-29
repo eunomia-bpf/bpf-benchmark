@@ -1,0 +1,151 @@
+{
+  "scope": "current original return-origin materialization and actual kind3 external call",
+  "parent_commit": "c9c87295096e24e025142143da6b2c6bf732eecd",
+  "sources": {
+    "Arm64CiliumCallerMOVReturnProvider": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnProvider.lean",
+      "sha256": "b7b962ce5154bace2f6339f8d185d2419412d5d8a403b6e9d0a57d412ff387d1"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-return-provider/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-return-provider/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 384.22019958496094,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnProvider"
+      ],
+      "exit": 0,
+      "seconds": 329.52082800865173,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.8540525436401367,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-return-provider/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-return-provider/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6035561561584473,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1745,
+  "root_queries": {
+    "Arm64CiliumCallerMOVReturnProvider": [
+      "valid_frame",
+      "temp_frame",
+      "execute",
+      "callee_lookup",
+      "call_ready",
+      "prepared"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "OriginalRETURNmaterialization actualsource/controlbranches extractedunchanged and19steps re-provedinCURRENTge fromactualreachednumeric_return_valid0byte/word0-tag10temps. Currentallocatorbindingseparation+actualSPStore.otherBlocks transportsactualPREwriterbyte0 only; no callbackpreservation/purity. CURRENTnative_lab_entry_input symbol/fundef independentlykernelchecked andcurrent795allocatorunshadowing derivesactualkind3uintargument/call1. Actual20step preparedprefix stopsatrealexternalCallstate; no externaloutcome/purity/sourcerunoracle introduced.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "ComposeCURRENTword25/tag23/materialization19/call1 withactualpostcallbackobservations; thenactualexternaloutcome/suppliedheap/selectedcachewritepermissions/realcache/materializationsuffix/firstSTRspill/STP/code-awareMOV_l_c. RealFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6. LocalLR0 isnotnativecodeaddress andsourceSP0 isnotphysicalorigin.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
