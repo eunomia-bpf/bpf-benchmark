@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnSuffix.resume
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnSuffix.resume
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackReturnEntry.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackReturnEntry.entry

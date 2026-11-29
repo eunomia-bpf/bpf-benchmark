@@ -1,0 +1,38 @@
+{
+  "parent_commit": "08d7e9893e405f29c54cf1720d714dc14fd1eacd",
+  "source_sha256": "709088f5506f36bbae3c3fe21e90ee689ea6bcfee8fb0219f312bd5781496449",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-return-suffix/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.453840732574463,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnSuffix"
+    ],
+    "exit": 0,
+    "seconds": 2.830998182296753,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1669,
+  "batch": "../m5-cilium-caller-linked-stack-return-entry",
+  "scope": "same actual whole linked entry and SAME SPStore through143 read-only suffix steps to original RETURN kind3 provider Callstate",
+  "boundary": "stops BEFORE external provider execution; no provider existence/return/purity/heap-preservation, successful reader oracle or nativebyteidentity assumed; materialization cache/stackwordtagpayload store andnativefirstSTR binding/loadedPC/wholememory/wholeP/O1O2O4/recount remain; no currentruntimefidelity claim"
+}
