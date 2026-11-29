@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.callbacks
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.callbacks
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.context_temp
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.context_temp
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers.entry

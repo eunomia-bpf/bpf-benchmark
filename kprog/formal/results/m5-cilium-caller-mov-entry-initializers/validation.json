@@ -1,0 +1,157 @@
+{
+  "scope": "current linked originalCallstate through actualtwooutcomes/GPR-table-flag-vectorchains toinitializerlabel",
+  "parent_commit": "ff8e1dc143229745ccb4658d50a91840f406dbb7",
+  "sources": {
+    "Arm64CiliumCallerMOVEntryInitializers": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryInitializers.lean",
+      "sha256": "089cb889f7ff96d0233e7b1e6bc7412830d86a8e7eb454a00e420a761c32f7fb"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-entry-initializers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-entry-initializers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6786270141601562,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryInitializers"
+      ],
+      "exit": 0,
+      "seconds": 1.9445035457611084,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.543205976486206,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-entry-initializers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-entry-initializers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3199992179870605,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1737,
+  "root_queries": {
+    "Arm64CiliumCallerMOVEntryInitializers": [
+      "callbacks",
+      "context_temp",
+      "entry"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "01becea701efc3f3299ca22fea07d9f763f870787c96359f49ed6c62041045c4",
+      "failure": "store_right false branch simplified stored to none=some after without eliminating contradiction",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Callbacks data contains only actualcurrentexternaloutcomes andgenuinefirst/secondStoreequations, no sourcerun field. Writable rights derivefromrealStoreequations; acceptedcurrentcallbackinvocations are reconstructed andexactheaps identified bystoredeterminism. Originalctxparameter survivesactualtwotempupdates. SAMEcurrentCallstate\u21922callbacks/CB/defaults\u2192actualGPRChain\u219262tables\u2192actualflag/LR\u2192actualvectorChain\u2192reachedRights/683suffix, exactheaps/temps/fulltraces toactualcallerlabel. Actualheader/tail/vectorpointerviews derivewrites; no providerpurity/forallavailability/initialwholeaccess/Initializedendpointoracle or earlierresourcepreservation througharbitrarycallbacks.",
+  "axiom_scope": "actual3queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual_l_0 initializerlabel reached; codeaware_l_c/MOV path/resourceReads, finalearlierGPR-flag-table-ABI observations orrealFFIeffects/nativeguestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain. No universal/nativeagreement claim.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
