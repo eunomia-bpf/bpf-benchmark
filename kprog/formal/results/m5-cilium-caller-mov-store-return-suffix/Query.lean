@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReturnSuffix.incoming_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReturnSuffix.incoming_values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReturnSuffix.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreReturnSuffix.execute
