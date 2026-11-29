@@ -59,7 +59,7 @@ try:
   kernel=BASE/'arch/x86/boot/bzImage';cmd=['make','-C',str(ROOT),'-o',str(kernel)]
   for name in ['host-kinsn-x86','host-rust-x86','host-shim-x86','host-source-apps-x86','host-runner-x86','host-micro-programs-x86','host-stage2-programs-x86','host-x86-sim-proofs','host-bpfopt-llvm-x86','host-native-bpf-x86','host-kernel-x86']:cmd+=['-o',name]
   cmd+=['x86-runner-runtime-image-tar','HOST_KERNEL_BUILD_DIR_X86='+str(BASE),'X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current','X86_RUNTIME_KERNEL_IMAGE='+str(kernel),'JOBS=2','IMAGE_BUILD_JOBS=2']
-  r['phase']='image';save();run(cmd,'image');r['new_image']=current();r['phase']='payload';save()
+  r['phase']='image';save();run(cmd[:1]+['-n']+cmd[1:],'image-dry-run');run(cmd,'image');r['new_image']=current();r['phase']='payload';save()
   cid=output(['docker','create',r['new_image']]);r['inspection_container']=cid;save()
   try:
    r['payload']=[verify_copy(cid,'/artifacts/user/native-bpf/x86_64',{str(p.relative_to(stage)):p for p in stage.rglob('*') if p.is_file() or p.is_symlink()},True)]
