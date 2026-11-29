@@ -43,3 +43,19 @@ Full counters and worker outputs are in `arm-tetragon-result.json`;
 each compared directly to its original. These are functional diagnostics,
 without an exact dynamic-event parity or performance claim. Tracee and Katran
 continue in the same check; the earlier Cilium failure remains recorded.
+
+Tracee completed at 2026-11-29T00:08:20Z: case exit 0, application status
+`ok`, 34 native replacements and zero logged load failures. Both stress-ng
+workers return 0 with identical commands/configuration: cap, set, sigfd,
+eventfd, kill, futex and prctl; actual durations are 10.466834592 and
+10.594453744 seconds. Both phases have **zero measured BPF calls**: the
+baseline snapshot contains 33 programs and the native snapshot contains two,
+all with zero counters. The native shim measurement window is
+174.211139–195.314023 guest monotonic seconds; native loading continues to
+793.286539 seconds. Application success and completed loading do not show
+BPF workload execution in these windows. This case provides no equal-work
+or performance conclusion. `arm-tracee-result.json` retains counters,
+workers and the measurement/loading timeline; `arm-tracee-raw.tar.gz`
+retains all seven original case/console records, each byte-compared to its
+original. The result is kept as recorded; benchmark settings are unchanged.
+Katran is the remaining case; Cilium's earlier failure remains recorded.
