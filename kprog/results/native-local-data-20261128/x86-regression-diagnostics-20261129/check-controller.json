@@ -1,0 +1,31 @@
+{
+  "pid": 2005758,
+  "started_utc": "2026-11-29T05:40:08.523728+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "/opt/virtme-ng/bin/python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py",
+        "image-x86-regression-diagnostics-20261129"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/x86-regression-diagnostics-20261129/image-job.log",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/opt/virtme-ng/bin/python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py",
+        "x86-check-x86-regression-diagnostics-20261129",
+        "--verbose",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/x86-regression-diagnostics-20261129/image-review.json"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/x86-regression-diagnostics-20261129/check-job.log",
+      "returncode": 0
+    }
+  ],
+  "source_revision": "681091a51c4f5d863064e3a98fce3d8650ad159b",
+  "phase": "finished",
+  "image": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "ended_utc": "2026-11-29T06:04:00.935189+00:00"
+}

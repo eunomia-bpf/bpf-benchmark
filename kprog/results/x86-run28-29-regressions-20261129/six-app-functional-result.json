@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-29T06:04:52Z",
+  "image": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "source_revision": "681091a51c4f5d863064e3a98fce3d8650ad159b",
+  "ended_utc": "2026-11-29T06:04:00.922929+00:00",
+  "make_returncode": 0,
+  "functional_pass": true,
+  "image_unchanged": true,
+  "cases": [
+    {
+      "app": "otelcol-ebpf-profiler/profiling",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_054219_721419",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 14,
+      "failed_events": 0
+    },
+    {
+      "app": "bcc/set",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_054450_264066",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 25,
+      "failed_events": 0
+    },
+    {
+      "app": "cilium/agent",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_054750_239330",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 99,
+      "failed_events": 0
+    },
+    {
+      "app": "tetragon/observer",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_055044_393161",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 288,
+      "failed_events": 0
+    },
+    {
+      "app": "tracee/monitor",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_055658_179368",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 169,
+      "failed_events": 0
+    },
+    {
+      "app": "katran",
+      "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_060255_462434",
+      "returncode": 0,
+      "app_status": "ok",
+      "installed_events": 1,
+      "failed_events": 0
+    }
+  ],
+  "scope": "Frozen make check defaults, diagnostic functional result. Workload/code/map evidence retains each observation scope; all-six exit/native-load success alone is separate from a whole-application equal-work proof."
+}
