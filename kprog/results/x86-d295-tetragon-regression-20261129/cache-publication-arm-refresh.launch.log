@@ -1,0 +1,12 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+python3 cache_publication_refresh.py arm64 --preservation-revision 7a2bbe2e17e3752b258fe84b89788582691dfe2c 
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/cache_publication_refresh.py", line 107, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/cache_publication_refresh.py", line 77, in main
+    proc.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py', 'arm-cache-publication-20261129-check', 'kprog/results/native-local-data-20261128/arm-cache-publication-20261129-root/controller.json']' returned non-zero exit status 1.
+make: *** [Makefile:93: cache-publication-arm-refresh] Error 1
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'

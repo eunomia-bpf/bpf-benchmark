@@ -1,0 +1,67 @@
+{
+  "pid": 2836205,
+  "started_utc": "2026-11-29T21:19:11.610973+00:00",
+  "status": "failed",
+  "arch": "arm64",
+  "phases": [
+    {
+      "phase": "components",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/rebuild_arm_components.py",
+        "arm-cache-publication-20261129-components"
+      ],
+      "started_utc": "2026-11-29T21:19:11.615611+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm64-cache-publication-20261129/components.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T21:36:50.497972+00:00"
+    },
+    {
+      "phase": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/refresh_arm_image.py",
+        "arm-cache-publication-20261129-image"
+      ],
+      "started_utc": "2026-11-29T21:36:50.498183+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm64-cache-publication-20261129/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T21:37:07.807399+00:00"
+    },
+    {
+      "phase": "root",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/activate_arm_root.py",
+        "arm-cache-publication-20261129-root",
+        "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-image/controller.json",
+        "kprog/results/loader-phase-diagnostics-20261129/arm-root-before-cache-publication/preservation.json",
+        "7a2bbe2e17e3752b258fe84b89788582691dfe2c"
+      ],
+      "started_utc": "2026-11-29T21:37:07.807830+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm64-cache-publication-20261129/root.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T21:37:13.468830+00:00"
+    },
+    {
+      "phase": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py",
+        "arm-cache-publication-20261129-check",
+        "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-root/controller.json"
+      ],
+      "started_utc": "2026-11-29T21:37:13.469185+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm64-cache-publication-20261129/check.log",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T22:43:29.166976+00:00"
+    }
+  ],
+  "source_revision": "7a2bbe2e17e3752b258fe84b89788582691dfe2c",
+  "fix": "0b73fa47f complete ordinary-loader symbol-cache publication",
+  "order": "todo0 2026-11-28T15:52Z; coordinator2026-11-29T17:17Z common native-path bug fixes",
+  "scope": "Existing component/image/root recipes followed by frozen default functional check. CPU16/18; checks16-19. Child recipes own existing locks and memory policy. Kernel/P/flags/framework retained.",
+  "phase": "check",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/cache_publication_refresh.py\", line 77, in main\n    proc.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py', 'arm-cache-publication-20261129-check', 'kprog/results/native-local-data-20261128/arm-cache-publication-20261129-root/controller.json']' returned non-zero exit status 1.\n",
+  "ended_utc": "2026-11-29T22:43:29.170619+00:00"
+}
