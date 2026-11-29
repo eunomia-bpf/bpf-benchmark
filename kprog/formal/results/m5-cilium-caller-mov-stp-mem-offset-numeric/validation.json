@@ -1,0 +1,159 @@
+{
+  "scope": "actual current original STP numeric effective offset16 through next GPR20 reader",
+  "parent_commit": "10247267da66e0261b7bc57feddbd192e582586f",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPMemOffsetNumeric": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean",
+      "sha256": "fcd4abaf04d462ba3b2bdbf03de373a92c645398ad945bb9ebf3f4310a1b65c6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-mem-offset-numeric/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-mem-offset-numeric/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.643110036849976,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPMemOffsetNumeric"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPMemOffsetNumeric"
+      ],
+      "exit": 0,
+      "seconds": 7.201888799667358,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.050373077392578,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-mem-offset-numeric/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-mem-offset-numeric/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6906306743621826,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1773,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPMemOffsetNumeric": [
+      "source",
+      "execute",
+      "advance",
+      "from_alignment",
+      "values"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "4b620e4f70d67b89b6323f3f173a0c438818d1739fbd2c17431fa2915737a563",
+      "failure": "Missing body_source closing parenthesis; execute and values broad map simplification hit default512recursion. Fix only syntax and explicit flat read/key rewrites/defaultlimits.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Original distinct__8numericbody encodedpre/postBOTH0 derives t4650/t4660/prepost0/hasindex0; actuals371castimmediate16 selects base/result/effective16, with originalyes/no/prepost/index alternatives kept.44internalsteps then originalouterloopexits3 and originaloffset+0assignment3 reach actualGPR20reader; compose currentfirststore/inputprefix29 for79steps on SAMEheap/exactcontinuation. No callback/purity/oldworldexecution/sourceRunoracle; earlierflag1/offset0 resultEnv not reused.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next original gpr20word/tag/materialize/writer slot16 then gpr19slot24, selectedsameStorewrites/frames/nativeSTPbothgranularities/fullregisters/32byteRegion. ActualreachedFFI/native-sourceheaplink/ADRP_GOTlabel8/MOVlabelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
