@@ -1,0 +1,16 @@
+make: Entering directory '/workspaces/repository/kprog/results/code-size-current-20261129'
+taskset -c 16,18 prlimit --as=51539607552 -- python3 measure.py final-census --census-only
+x86 otelcol-ebpf-profiler/profiling 14 167706 138316 0.8247528412817668
+x86 bcc/set 25 7965 5968 0.749278091650973
+x86 cilium/agent 99 424727 338101 0.7960431053358982
+x86 tetragon/observer 288 2472912 2091670 0.8458327671991563
+x86 tracee/monitor 169 2068918 1745702 0.8437753453737654
+x86 katran 1 13641 10117 0.741661168536031
+arm64 otelcol-ebpf-profiler/profiling 13 141736 103304 0.7288479990969126
+arm64 bcc/set 23 8944 9016 1.0080500894454383
+arm64 cilium/agent 34 145248 104168 0.717173386208416
+arm64 tetragon/observer 91 810016 673368 0.831302097736341
+arm64 tracee/monitor 32 329272 341688 1.037707427294152
+arm64 katran 1 14456 9952 0.6884338682899834
+RANK []
+make: Leaving directory '/workspaces/repository/kprog/results/code-size-current-20261129'
