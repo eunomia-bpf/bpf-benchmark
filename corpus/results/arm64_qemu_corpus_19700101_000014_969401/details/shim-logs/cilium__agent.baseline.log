@@ -1,0 +1,1446 @@
+[21.520230 pid=599 tid=599] shim_init pid=599 exe=/usr/local/bin/cilium-agent
+[21.885235 pid=599 tid=599] kinsnprober exit=0 target=/tmp/target.json
+[21.911527 pid=599 tid=604] socket: listening on /var/run/bpfrejit/shim-599.sock
+[22.108490 pid=599 tid=604] socket: cmd=list_progs len=22
+[22.326527 pid=599 tid=604] socket: cmd=list_progs len=22
+[22.534331 pid=599 tid=604] socket: cmd=list_progs len=22
+[22.742224 pid=599 tid=604] socket: cmd=list_progs len=22
+[22.950476 pid=599 tid=604] socket: cmd=list_progs len=22
+[23.159841 pid=599 tid=604] socket: cmd=list_progs len=22
+[23.369453 pid=599 tid=604] socket: cmd=list_progs len=22
+[23.577940 pid=599 tid=604] socket: cmd=list_progs len=22
+[23.605690 pid=599 tid=599] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[23.607180 pid=599 tid=599]   MAP_CREATE -> fd=6 errno=0 kernel_map_id=3
+[23.786882 pid=599 tid=604] socket: cmd=list_progs len=22
+[23.994898 pid=599 tid=604] socket: cmd=list_progs len=22
+[24.205759 pid=599 tid=604] socket: cmd=list_progs len=22
+[24.416215 pid=599 tid=604] socket: cmd=list_progs len=22
+[24.625021 pid=599 tid=604] socket: cmd=list_progs len=22
+[24.834537 pid=599 tid=604] socket: cmd=list_progs len=22
+[25.043220 pid=599 tid=604] socket: cmd=list_progs len=22
+[25.253905 pid=599 tid=604] socket: cmd=list_progs len=22
+[25.462297 pid=599 tid=604] socket: cmd=list_progs len=22
+[25.671293 pid=599 tid=604] socket: cmd=list_progs len=22
+[25.879187 pid=599 tid=604] socket: cmd=list_progs len=22
+[26.087742 pid=599 tid=604] socket: cmd=list_progs len=22
+[26.296661 pid=599 tid=604] socket: cmd=list_progs len=22
+[26.506302 pid=599 tid=604] socket: cmd=list_progs len=22
+[26.714345 pid=599 tid=604] socket: cmd=list_progs len=22
+[26.923010 pid=599 tid=604] socket: cmd=list_progs len=22
+[27.132281 pid=599 tid=604] socket: cmd=list_progs len=22
+[27.340990 pid=599 tid=604] socket: cmd=list_progs len=22
+[27.548734 pid=599 tid=604] socket: cmd=list_progs len=22
+[27.760058 pid=599 tid=604] socket: cmd=list_progs len=22
+[27.974163 pid=599 tid=604] socket: cmd=list_progs len=22
+[28.183936 pid=599 tid=604] socket: cmd=list_progs len=22
+[28.391895 pid=599 tid=604] socket: cmd=list_progs len=22
+[28.604293 pid=599 tid=604] socket: cmd=list_progs len=22
+[28.812668 pid=599 tid=604] socket: cmd=list_progs len=22
+[29.020520 pid=599 tid=604] socket: cmd=list_progs len=22
+[29.228390 pid=599 tid=604] socket: cmd=list_progs len=22
+[29.437953 pid=599 tid=604] socket: cmd=list_progs len=22
+[29.645401 pid=599 tid=604] socket: cmd=list_progs len=22
+[29.854192 pid=599 tid=604] socket: cmd=list_progs len=22
+[30.028991 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=feature_test
+[30.029817 pid=599 tid=608]   MAP_CREATE -> fd=6 errno=0 kernel_map_id=4
+[30.031083 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=.test
+[30.031709 pid=599 tid=608]   MAP_CREATE -> fd=6 errno=0 kernel_map_id=5
+[30.037822 pid=599 tid=608] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=MIT expected_attach=0 attach_btf_id=0 prog_btf_fd=4294967295 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.039937 pid=599 tid=608]   PROG_LOAD -> fd=-1 errno=9 kernel_prog_id=0
+[30.046378 pid=599 tid=608] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=3 hash=145b4e38542e17e8 license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.049071 pid=599 tid=608]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=4
+[30.051039 pid=599 tid=608] BPF_PROG_LOAD type=2 (kprobe) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.052737 pid=599 tid=608]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=5
+[30.054246 pid=599 tid=608] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=4 hash=abbd4ff4f3b12a46 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.057551 pid=599 tid=608]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=6
+[30.058749 pid=599 tid=608] BPF_PROG_LOAD type=6 (xdp) name= insn_cnt=3 hash=145b4e38542e17e8 license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.061219 pid=599 tid=608]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=7
+[30.062626 pid=599 tid=608] BPF_PROG_LOAD type=6 (xdp) name= insn_cnt=4 hash=583a5affa0a94171 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.064036 pid=599 tid=604] socket: cmd=list_progs len=22
+[30.067210 pid=599 tid=608]   PROG_LOAD -> fd=9 errno=0 kernel_prog_id=8
+[30.091390 pid=599 tid=608] BPF_PROG_LOAD type=6 (xdp) name= insn_cnt=4 hash=66a217e60750b220 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.093254 pid=599 tid=608]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[30.097130 pid=599 tid=608] BPF_PROG_LOAD type=6 (xdp) name= insn_cnt=4 hash=00836d4eea575c53 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[30.098581 pid=599 tid=608]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[30.274030 pid=599 tid=604] socket: cmd=list_progs len=22
+[30.483790 pid=599 tid=604] socket: cmd=list_progs len=22
+[30.695227 pid=599 tid=604] socket: cmd=list_progs len=22
+[30.904083 pid=599 tid=604] socket: cmd=list_progs len=22
+[31.115893 pid=599 tid=604] socket: cmd=list_progs len=22
+[31.324374 pid=599 tid=604] socket: cmd=list_progs len=22
+[31.533397 pid=599 tid=604] socket: cmd=list_progs len=22
+[31.742931 pid=599 tid=604] socket: cmd=list_progs len=22
+[31.952844 pid=599 tid=604] socket: cmd=list_progs len=22
+[32.161831 pid=599 tid=604] socket: cmd=list_progs len=22
+[33.894850 pid=599 tid=607] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=cilium_events
+[33.895720 pid=599 tid=607]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=6
+[33.912835 pid=599 tid=607] BPF_MAP_CREATE type=11 key_size=24 value_size=24 max_entries=512000 name=cilium_ipcache_
+[33.913988 pid=599 tid=607]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=7
+[34.107050 pid=628 tid=628] shim_init pid=628 exe=/usr/sbin/ipset
+[34.132501 pid=628 tid=630] socket: listening on /var/run/bpfrejit/shim-628.sock
+[34.460083 pid=599 tid=610] BPF_MAP_CREATE type=5 key_size=8 value_size=16 max_entries=1024 name=cilium_metrics
+[34.465459 pid=599 tid=610]   MAP_CREATE -> fd=18 errno=0 kernel_map_id=8
+[34.475056 pid=599 tid=610] BPF_MAP_CREATE type=1 key_size=4 value_size=8 max_entries=64 name=cilium_ratelimi
+[34.476628 pid=599 tid=610]   MAP_CREATE -> fd=20 errno=0 kernel_map_id=9
+[34.825704 pid=632 tid=632] shim_init pid=632 exe=/usr/sbin/xtables-nft-multi
+[34.843113 pid=632 tid=636] socket: listening on /var/run/bpfrejit/shim-632.sock
+[34.885723 pid=634 tid=634] shim_init pid=634 exe=/usr/sbin/ipset
+[34.905759 pid=634 tid=639] socket: listening on /var/run/bpfrejit/shim-634.sock
+[34.985597 pid=637 tid=637] shim_init pid=637 exe=/usr/sbin/xtables-nft-multi
+[34.997946 pid=637 tid=641] socket: listening on /var/run/bpfrejit/shim-637.sock
+[35.108841 pid=642 tid=642] shim_init pid=642 exe=/usr/sbin/xtables-nft-multi
+[35.121242 pid=642 tid=644] socket: listening on /var/run/bpfrejit/shim-642.sock
+[35.417266 pid=647 tid=647] shim_init pid=647 exe=/usr/sbin/xtables-nft-multi
+[35.436308 pid=647 tid=649] socket: listening on /var/run/bpfrejit/shim-647.sock
+[35.553665 pid=650 tid=650] shim_init pid=650 exe=/usr/sbin/xtables-nft-multi
+[35.564713 pid=650 tid=652] socket: listening on /var/run/bpfrejit/shim-650.sock
+[35.693100 pid=653 tid=653] shim_init pid=653 exe=/usr/sbin/xtables-nft-multi
+[35.707016 pid=653 tid=655] socket: listening on /var/run/bpfrejit/shim-653.sock
+[35.829223 pid=656 tid=656] shim_init pid=656 exe=/usr/sbin/xtables-nft-multi
+[35.843524 pid=656 tid=658] socket: listening on /var/run/bpfrejit/shim-656.sock
+[35.972082 pid=659 tid=659] shim_init pid=659 exe=/usr/sbin/xtables-nft-multi
+[35.987195 pid=659 tid=661] socket: listening on /var/run/bpfrejit/shim-659.sock
+[36.125877 pid=662 tid=662] shim_init pid=662 exe=/usr/sbin/xtables-nft-multi
+[36.137395 pid=662 tid=664] socket: listening on /var/run/bpfrejit/shim-662.sock
+[36.268286 pid=665 tid=665] shim_init pid=665 exe=/usr/sbin/xtables-nft-multi
+[36.280152 pid=665 tid=667] socket: listening on /var/run/bpfrejit/shim-665.sock
+[36.778332 pid=599 tid=626] BPF_MAP_CREATE type=1 key_size=20 value_size=48 max_entries=65535 name=cilium_lxc
+[36.785592 pid=599 tid=626]   MAP_CREATE -> fd=24 errno=0 kernel_map_id=10
+[36.792848 pid=599 tid=626] BPF_MAP_CREATE type=11 key_size=8 value_size=1 max_entries=65536 name=cilium_cidr_v4_
+[36.793653 pid=599 tid=626]   MAP_CREATE -> fd=25 errno=0 kernel_map_id=11
+[36.795248 pid=599 tid=626] BPF_MAP_CREATE type=1 key_size=8 value_size=1 max_entries=20971520 name=cilium_cidr_v4_
+[37.258895 pid=599 tid=626]   MAP_CREATE -> fd=26 errno=0 kernel_map_id=12
+[37.277344 pid=599 tid=626] BPF_MAP_CREATE type=11 key_size=20 value_size=1 max_entries=65536 name=cilium_cidr_v6_
+[37.278527 pid=599 tid=626]   MAP_CREATE -> fd=27 errno=0 kernel_map_id=13
+[37.280481 pid=599 tid=626] BPF_MAP_CREATE type=1 key_size=20 value_size=1 max_entries=20971520 name=cilium_cidr_v6_
+[37.741287 pid=599 tid=626]   MAP_CREATE -> fd=28 errno=0 kernel_map_id=14
+[37.745400 pid=599 tid=599] BPF_MAP_CREATE type=1 key_size=20 value_size=4 max_entries=16384 name=cilium_node_map
+[37.751314 pid=599 tid=599]   MAP_CREATE -> fd=29 errno=0 kernel_map_id=15
+[37.754097 pid=599 tid=599] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=65535 name=cilium_call_pol
+[37.755206 pid=599 tid=599]   MAP_CREATE -> fd=30 errno=0 kernel_map_id=16
+[37.757558 pid=599 tid=626] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=65535 name=cilium_egressca
+[37.759636 pid=599 tid=626]   MAP_CREATE -> fd=30 errno=0 kernel_map_id=17
+[37.762030 pid=599 tid=626] BPF_MAP_CREATE type=10 key_size=12 value_size=16 max_entries=65536 name=cilium_policyst
+[37.944668 pid=599 tid=626]   MAP_CREATE -> fd=30 errno=0 kernel_map_id=18
+[37.984674 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=8 max_entries=1 name=cilium_percpu_t
+[37.985584 pid=599 tid=608]   MAP_CREATE -> fd=31 errno=0 kernel_map_id=19
+[37.987780 pid=599 tid=608] BPF_MAP_CREATE type=9 key_size=8 value_size=16 max_entries=1024 name=cilium_ratelimi
+[37.988973 pid=599 tid=608]   MAP_CREATE -> fd=32 errno=0 kernel_map_id=20
+[37.991893 pid=599 tid=608] BPF_MAP_CREATE type=1 key_size=8 value_size=1 max_entries=65536 name=cilium_lb_affin
+[37.996301 pid=599 tid=608]   MAP_CREATE -> fd=33 errno=0 kernel_map_id=21
+[38.013233 pid=599 tid=608] BPF_MAP_CREATE type=11 key_size=12 value_size=1 max_entries=65536 name=cilium_lb4_sour
+[38.014189 pid=599 tid=608]   MAP_CREATE -> fd=34 errno=0 kernel_map_id=22
+[38.015898 pid=599 tid=608] BPF_MAP_CREATE type=1 key_size=12 value_size=12 max_entries=65536 name=cilium_lb4_serv
+[38.021432 pid=599 tid=608]   MAP_CREATE -> fd=35 errno=0 kernel_map_id=23
+[38.022981 pid=599 tid=608] BPF_MAP_CREATE type=1 key_size=4 value_size=12 max_entries=65536 name=cilium_lb4_back
+[38.027697 pid=599 tid=608]   MAP_CREATE -> fd=36 errno=0 kernel_map_id=24
+[38.029273 pid=599 tid=608] BPF_MAP_CREATE type=1 key_size=2 value_size=6 max_entries=65536 name=cilium_lb4_reve
+[38.033862 pid=599 tid=608]   MAP_CREATE -> fd=37 errno=0 kernel_map_id=25
+[38.037040 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=65524 max_entries=1 name=cilium_maglev_i
+[38.038467 pid=599 tid=608]   MAP_CREATE -> fd=38 errno=0 kernel_map_id=26
+[38.039547 pid=599 tid=608] BPF_MAP_CREATE type=13 key_size=2 value_size=4 max_entries=65536 name=cilium_lb4_magl
+[38.045725 pid=599 tid=608]   MAP_CREATE -> fd=39 errno=0 kernel_map_id=27
+[38.047855 pid=599 tid=608] BPF_MAP_CREATE type=9 key_size=16 value_size=8 max_entries=65536 name=cilium_lb4_reve
+[38.055143 pid=599 tid=608]   MAP_CREATE -> fd=38 errno=0 kernel_map_id=28
+[38.056925 pid=599 tid=608] BPF_MAP_CREATE type=9 key_size=16 value_size=16 max_entries=65536 name=cilium_lb4_affi
+[38.064069 pid=599 tid=608]   MAP_CREATE -> fd=40 errno=0 kernel_map_id=29
+[38.070982 pid=599 tid=610] BPF_MAP_CREATE type=1 key_size=16 value_size=1 max_entries=100 name=cilium_skip_lb4
+[38.071732 pid=599 tid=610]   MAP_CREATE -> fd=41 errno=0 kernel_map_id=30
+[38.092288 pid=599 tid=610] BPF_MAP_CREATE type=1 key_size=12 value_size=8 max_entries=524288 name=cilium_auth_map
+[38.101163 pid=599 tid=610]   MAP_CREATE -> fd=43 errno=0 kernel_map_id=31
+[38.105606 pid=599 tid=610] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=256 name=cilium_runtime_
+[38.106369 pid=599 tid=610]   MAP_CREATE -> fd=44 errno=0 kernel_map_id=32
+[38.107940 pid=599 tid=610] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=512 name=cilium_devices
+[38.108722 pid=599 tid=610]   MAP_CREATE -> fd=42 errno=0 kernel_map_id=33
+[38.110805 pid=599 tid=610] BPF_MAP_CREATE type=9 key_size=14 value_size=40 max_entries=131072 name=cilium_snat_v4_
+[38.125790 pid=599 tid=610]   MAP_CREATE -> fd=45 errno=0 kernel_map_id=34
+[38.130254 pid=599 tid=608] BPF_MAP_CREATE type=9 key_size=14 value_size=56 max_entries=131072 name=cilium_ct4_glob
+[38.147371 pid=599 tid=608]   MAP_CREATE -> fd=46 errno=0 kernel_map_id=35
+[38.153388 pid=599 tid=608] BPF_MAP_CREATE type=9 key_size=14 value_size=56 max_entries=65536 name=cilium_ct_any4_
+[38.162489 pid=599 tid=608]   MAP_CREATE -> fd=47 errno=0 kernel_map_id=36
+[38.165444 pid=599 tid=611] BPF_MAP_CREATE type=9 key_size=12 value_size=4 max_entries=8192 name=cilium_ipv4_fra
+[38.167403 pid=599 tid=611]   MAP_CREATE -> fd=48 errno=0 kernel_map_id=37
+[38.169520 pid=599 tid=611] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=cilium_signals
+[38.170343 pid=599 tid=611]   MAP_CREATE -> fd=48 errno=0 kernel_map_id=38
+[38.173356 pid=599 tid=611] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=33 name=cilium_snat_v4_
+[38.174124 pid=599 tid=611]   MAP_CREATE -> fd=49 errno=0 kernel_map_id=39
+[38.710135 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=2 hash=58255400910d7827 license=Apache-2.0 expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.717105 pid=599 tid=626] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=Apache-2.0 expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.723637 pid=599 tid=626]   PROG_LOAD -> fd=62 errno=0 kernel_prog_id=10
+[38.727936 pid=599 tid=599]   PROG_LOAD -> fd=61 errno=0 kernel_prog_id=9
+[38.752337 pid=599 tid=626] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=Apache-2.0 expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.761873 pid=599 tid=626]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=11
+[38.800620 pid=599 tid=599] BPF_LINK_CREATE prog_fd=61 target_fd=1 attach_type=46 flags=16
+[38.815855 pid=599 tid=712] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=3 hash=145b4e38542e17e8 license=MIT expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.819745 pid=599 tid=712]   PROG_LOAD -> fd=69 errno=0 kernel_prog_id=12
+[38.833695 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=2 hash=58255400910d7827 license=Apache-2.0 expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[38.836328 pid=707 tid=707] shim_init pid=707 exe=/usr/sbin/xtables-nft-multi
+[38.842718 pid=599 tid=599]   LINK_CREATE -> fd=70 errno=0 kernel_link_id=3
+[38.845047 pid=599 tid=608]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=13
+[38.878901 pid=707 tid=714] socket: listening on /var/run/bpfrejit/shim-707.sock
+[38.935292 pid=599 tid=611] BPF_MAP_CREATE type=1 key_size=4 value_size=4 max_entries=2 name=
+[38.937781 pid=599 tid=611]   MAP_CREATE -> fd=70 errno=0 kernel_map_id=40
+[39.042121 pid=599 tid=607] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=4 hash=6347640e785726be license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[39.046105 pid=599 tid=607]   PROG_LOAD -> fd=58 errno=0 kernel_prog_id=14
+[39.340731 pid=721 tid=721] shim_init pid=721 exe=/usr/sbin/xtables-nft-multi
+[39.366875 pid=721 tid=723] socket: listening on /var/run/bpfrejit/shim-721.sock
+[39.718725 pid=725 tid=725] shim_init pid=725 exe=/usr/sbin/xtables-nft-multi
+[39.748404 pid=725 tid=729] socket: listening on /var/run/bpfrejit/shim-725.sock
+[40.068351 pid=731 tid=731] shim_init pid=731 exe=/usr/sbin/xtables-nft-multi
+[40.093252 pid=731 tid=733] socket: listening on /var/run/bpfrejit/shim-731.sock
+[40.167542 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=3 hash=145b4e38542e17e8 license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.173263 pid=599 tid=608]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=15
+[40.178104 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=9f0429436c98cc4b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.182714 pid=599 tid=608]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.186750 pid=599 tid=608] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=3 hash=145b4e38542e17e8 license= expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.191485 pid=599 tid=608]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=16
+[40.193527 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=efcab18e103fecc3 license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.207635 pid=599 tid=709]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=17
+[40.216362 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=9262fd513c27b01d license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.230466 pid=599 tid=709]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=18
+[40.252293 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=a24c03fedda8ec78 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.254713 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.257659 pid=599 tid=709] BPF_PROG_LOAD type=6 (xdp) name=test insn_cnt=6 hash=f2c52b5b17d11f48 license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.268613 pid=599 tid=709]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=19
+[40.277707 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=66fd9578da1bab9c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.285682 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=20
+[40.356688 pid=599 tid=709] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=4097 hash=dad2efe83d9579b0 license= expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.370763 pid=599 tid=709]   PROG_LOAD -> fd=72 errno=0 kernel_prog_id=21
+[40.374995 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name=adjust_mac_room insn_cnt=5 hash=708e759c87fe3b92 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.383338 pid=599 tid=709]   PROG_LOAD -> fd=72 errno=0 kernel_prog_id=22
+[40.396175 pid=599 tid=709] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=3 hash=145b4e38542e17e8 license=MIT expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.399670 pid=599 tid=709]   PROG_LOAD -> fd=73 errno=0 kernel_prog_id=23
+[40.408156 pid=599 tid=709] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=4 hash=caf24c904d99ae9b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.426920 pid=599 tid=709]   PROG_LOAD -> fd=72 errno=0 kernel_prog_id=24
+[40.437852 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=caf24c904d99ae9b license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.447000 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=25
+[40.463090 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=caf24c904d99ae9b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.473574 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=26
+[40.476770 pid=599 tid=709] BPF_PROG_LOAD type=6 (xdp) name= insn_cnt=4 hash=caf24c904d99ae9b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.490510 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=27
+[40.493491 pid=599 tid=709] BPF_MAP_CREATE type=9 key_size=1 value_size=1 max_entries=2 name=
+[40.495459 pid=599 tid=709]   MAP_CREATE -> fd=59 errno=0 kernel_map_id=41
+[40.500854 pid=599 tid=709] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=4 hash=b35203a5833d4d57 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.506401 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=28
+[40.509065 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=b35203a5833d4d57 license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.521584 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=29
+[40.523389 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=68fdd4a18626f631 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.527016 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.529258 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=f08991ac564fe48c license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.535405 pid=599 tid=709]   PROG_LOAD -> fd=59 errno=0 kernel_prog_id=30
+[40.543923 pid=599 tid=709] BPF_PROG_LOAD type=18 (socket_filter) name= insn_cnt=4 hash=36de2c0cd88b4704 license=GPL expected_attach=10 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.546671 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.549868 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=3f0a93a1528f319a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.554273 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.556806 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=aa9310926a3bcbb6 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.559108 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.562005 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=cd2d1504e99b3cd5 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.563675 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.568815 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name= insn_cnt=4 hash=83dde43a99f0c866 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.571989 pid=599 tid=709]   PROG_LOAD -> fd=-1 errno=13 kernel_prog_id=0
+[40.684964 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=f436d54fbd8c7ea7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.685109 pid=735 tid=735] shim_init pid=735 exe=/usr/sbin/xtables-nft-multi
+[40.694213 pid=599 tid=709]   PROG_LOAD -> fd=63 errno=0 kernel_prog_id=31
+[40.697324 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=ca5c856e97173b3b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.700575 pid=599 tid=709]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=32
+[40.706946 pid=599 tid=709] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=b81a739a980c3e63 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.715942 pid=599 tid=709]   PROG_LOAD -> fd=67 errno=0 kernel_prog_id=33
+[40.722705 pid=735 tid=738] socket: listening on /var/run/bpfrejit/shim-735.sock
+[40.729755 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=f436d54fbd8c7ea7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.732858 pid=599 tid=708]   PROG_LOAD -> fd=63 errno=0 kernel_prog_id=34
+[40.736980 pid=599 tid=715] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=ca5c856e97173b3b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.743261 pid=599 tid=715]   PROG_LOAD -> fd=65 errno=0 kernel_prog_id=35
+[40.747224 pid=599 tid=715] BPF_PROG_LOAD type=3 (sched_cls) name=probe_fib_looku insn_cnt=23 hash=b81a739a980c3e63 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=59 attach_btf_obj_fd=0 attach_prog_fd=0
+[40.750900 pid=599 tid=715]   PROG_LOAD -> fd=67 errno=0 kernel_prog_id=36
+[40.762213 pid=599 tid=708] BPF_MAP_CREATE type=1 key_size=8 value_size=8 max_entries=4096 name=cilium_l2_respo
+[40.768886 pid=599 tid=708]   MAP_CREATE -> fd=59 errno=0 kernel_map_id=42
+[40.773234 pid=599 tid=708] BPF_MAP_CREATE type=1 key_size=24 value_size=8 max_entries=4096 name=cilium_l2_respo
+[40.774719 pid=599 tid=708]   MAP_CREATE -> fd=63 errno=0 kernel_map_id=43
+[41.075916 pid=739 tid=739] shim_init pid=739 exe=/usr/sbin/xtables-nft-multi
+[41.093454 pid=739 tid=742] socket: listening on /var/run/bpfrejit/shim-739.sock
+[41.365332 pid=743 tid=743] shim_init pid=743 exe=/usr/sbin/xtables-nft-multi
+[41.385493 pid=743 tid=748] socket: listening on /var/run/bpfrejit/shim-743.sock
+[41.665902 pid=779 tid=779] shim_init pid=779 exe=/usr/sbin/xtables-nft-multi
+[41.682571 pid=779 tid=782] socket: listening on /var/run/bpfrejit/shim-779.sock
+[41.926059 pid=783 tid=783] shim_init pid=783 exe=/usr/sbin/xtables-nft-multi
+[41.951745 pid=783 tid=787] socket: listening on /var/run/bpfrejit/shim-783.sock
+[42.202295 pid=788 tid=788] shim_init pid=788 exe=/usr/sbin/xtables-nft-multi
+[42.227645 pid=788 tid=792] socket: listening on /var/run/bpfrejit/shim-788.sock
+[42.538104 pid=793 tid=793] shim_init pid=793 exe=/usr/sbin/xtables-nft-multi
+[42.563633 pid=793 tid=796] socket: listening on /var/run/bpfrejit/shim-793.sock
+[42.845591 pid=797 tid=797] shim_init pid=797 exe=/usr/sbin/xtables-nft-multi
+[42.876271 pid=797 tid=799] socket: listening on /var/run/bpfrejit/shim-797.sock
+[43.143689 pid=801 tid=801] shim_init pid=801 exe=/usr/sbin/xtables-nft-multi
+[43.172806 pid=801 tid=803] socket: listening on /var/run/bpfrejit/shim-801.sock
+[43.388217 pid=804 tid=804] shim_init pid=804 exe=/usr/sbin/xtables-nft-multi
+[43.416400 pid=804 tid=807] socket: listening on /var/run/bpfrejit/shim-804.sock
+[43.667084 pid=808 tid=808] shim_init pid=808 exe=/usr/sbin/xtables-nft-multi
+[43.690226 pid=808 tid=811] socket: listening on /var/run/bpfrejit/shim-808.sock
+[43.993317 pid=812 tid=812] shim_init pid=812 exe=/usr/sbin/xtables-nft-multi
+[44.021790 pid=812 tid=815] socket: listening on /var/run/bpfrejit/shim-812.sock
+[44.320622 pid=816 tid=816] shim_init pid=816 exe=/usr/sbin/xtables-nft-multi
+[44.345228 pid=816 tid=819] socket: listening on /var/run/bpfrejit/shim-816.sock
+[44.612412 pid=821 tid=821] shim_init pid=821 exe=/usr/sbin/xtables-nft-multi
+[44.659102 pid=821 tid=823] socket: listening on /var/run/bpfrejit/shim-821.sock
+[44.917018 pid=825 tid=825] shim_init pid=825 exe=/usr/sbin/xtables-nft-multi
+[44.942206 pid=825 tid=827] socket: listening on /var/run/bpfrejit/shim-825.sock
+[45.220399 pid=829 tid=829] shim_init pid=829 exe=/usr/sbin/xtables-nft-multi
+[45.265994 pid=829 tid=831] socket: listening on /var/run/bpfrejit/shim-829.sock
+[45.560333 pid=832 tid=832] shim_init pid=832 exe=/usr/sbin/xtables-nft-multi
+[45.585656 pid=832 tid=835] socket: listening on /var/run/bpfrejit/shim-832.sock
+[45.864288 pid=836 tid=836] shim_init pid=836 exe=/usr/sbin/xtables-nft-multi
+[45.901218 pid=836 tid=838] socket: listening on /var/run/bpfrejit/shim-836.sock
+[46.090711 pid=839 tid=839] shim_init pid=839 exe=/usr/sbin/xtables-nft-multi
+[46.110565 pid=839 tid=841] socket: listening on /var/run/bpfrejit/shim-839.sock
+[46.284735 pid=842 tid=842] shim_init pid=842 exe=/usr/sbin/xtables-nft-multi
+[46.299339 pid=842 tid=844] socket: listening on /var/run/bpfrejit/shim-842.sock
+[46.468224 pid=845 tid=845] shim_init pid=845 exe=/usr/sbin/xtables-nft-multi
+[46.485589 pid=845 tid=847] socket: listening on /var/run/bpfrejit/shim-845.sock
+[46.654726 pid=848 tid=848] shim_init pid=848 exe=/usr/sbin/xtables-nft-multi
+[46.668997 pid=848 tid=850] socket: listening on /var/run/bpfrejit/shim-848.sock
+[46.862489 pid=851 tid=851] shim_init pid=851 exe=/usr/sbin/xtables-nft-multi
+[46.881038 pid=851 tid=853] socket: listening on /var/run/bpfrejit/shim-851.sock
+[47.084593 pid=854 tid=854] shim_init pid=854 exe=/usr/sbin/xtables-nft-multi
+[47.108349 pid=854 tid=856] socket: listening on /var/run/bpfrejit/shim-854.sock
+[47.303971 pid=857 tid=857] shim_init pid=857 exe=/usr/sbin/xtables-nft-multi
+[47.320770 pid=857 tid=859] socket: listening on /var/run/bpfrejit/shim-857.sock
+[47.512187 pid=860 tid=860] shim_init pid=860 exe=/usr/sbin/xtables-nft-multi
+[47.531684 pid=860 tid=862] socket: listening on /var/run/bpfrejit/shim-860.sock
+[47.617878 pid=720 tid=720] shim_init pid=720 exe=/usr/lib/llvm-18/bin/clang
+[47.633626 pid=720 tid=864] socket: listening on /var/run/bpfrejit/shim-720.sock
+[47.731365 pid=865 tid=865] shim_init pid=865 exe=/usr/sbin/xtables-nft-multi
+[47.755803 pid=865 tid=867] socket: listening on /var/run/bpfrejit/shim-865.sock
+[47.950856 pid=868 tid=868] shim_init pid=868 exe=/usr/sbin/xtables-nft-multi
+[47.964906 pid=868 tid=870] socket: listening on /var/run/bpfrejit/shim-868.sock
+[48.164310 pid=871 tid=871] shim_init pid=871 exe=/usr/sbin/xtables-nft-multi
+[48.182974 pid=871 tid=873] socket: listening on /var/run/bpfrejit/shim-871.sock
+[48.382129 pid=874 tid=874] shim_init pid=874 exe=/usr/sbin/xtables-nft-multi
+[48.403421 pid=874 tid=876] socket: listening on /var/run/bpfrejit/shim-874.sock
+[48.603814 pid=877 tid=877] shim_init pid=877 exe=/usr/sbin/xtables-nft-multi
+[48.619003 pid=877 tid=879] socket: listening on /var/run/bpfrejit/shim-877.sock
+[48.807966 pid=880 tid=880] shim_init pid=880 exe=/usr/sbin/xtables-nft-multi
+[48.822873 pid=880 tid=882] socket: listening on /var/run/bpfrejit/shim-880.sock
+[49.009348 pid=883 tid=883] shim_init pid=883 exe=/usr/sbin/xtables-nft-multi
+[49.025527 pid=883 tid=885] socket: listening on /var/run/bpfrejit/shim-883.sock
+[49.234862 pid=886 tid=886] shim_init pid=886 exe=/usr/sbin/xtables-nft-multi
+[49.252291 pid=886 tid=888] socket: listening on /var/run/bpfrejit/shim-886.sock
+[49.481559 pid=889 tid=889] shim_init pid=889 exe=/usr/sbin/xtables-nft-multi
+[49.524633 pid=889 tid=891] socket: listening on /var/run/bpfrejit/shim-889.sock
+[49.842252 pid=892 tid=892] shim_init pid=892 exe=/usr/sbin/xtables-nft-multi
+[49.865952 pid=892 tid=894] socket: listening on /var/run/bpfrejit/shim-892.sock
+[50.221830 pid=895 tid=895] shim_init pid=895 exe=/usr/sbin/xtables-nft-multi
+[50.243947 pid=895 tid=897] socket: listening on /var/run/bpfrejit/shim-895.sock
+[50.425308 pid=898 tid=898] shim_init pid=898 exe=/usr/sbin/xtables-nft-multi
+[50.442542 pid=898 tid=900] socket: listening on /var/run/bpfrejit/shim-898.sock
+[50.659581 pid=901 tid=901] shim_init pid=901 exe=/usr/sbin/xtables-nft-multi
+[50.675531 pid=901 tid=903] socket: listening on /var/run/bpfrejit/shim-901.sock
+[50.871966 pid=904 tid=904] shim_init pid=904 exe=/usr/sbin/xtables-nft-multi
+[50.893269 pid=904 tid=906] socket: listening on /var/run/bpfrejit/shim-904.sock
+[51.070143 pid=907 tid=907] shim_init pid=907 exe=/usr/sbin/xtables-nft-multi
+[51.097017 pid=907 tid=909] socket: listening on /var/run/bpfrejit/shim-907.sock
+[51.312446 pid=910 tid=910] shim_init pid=910 exe=/usr/sbin/xtables-nft-multi
+[51.332260 pid=910 tid=912] socket: listening on /var/run/bpfrejit/shim-910.sock
+[51.512684 pid=913 tid=913] shim_init pid=913 exe=/usr/sbin/xtables-nft-multi
+[51.541722 pid=913 tid=915] socket: listening on /var/run/bpfrejit/shim-913.sock
+[51.752380 pid=916 tid=916] shim_init pid=916 exe=/usr/sbin/xtables-nft-multi
+[51.768041 pid=916 tid=918] socket: listening on /var/run/bpfrejit/shim-916.sock
+[51.966273 pid=919 tid=919] shim_init pid=919 exe=/usr/sbin/xtables-nft-multi
+[51.985244 pid=919 tid=921] socket: listening on /var/run/bpfrejit/shim-919.sock
+[52.172168 pid=922 tid=922] shim_init pid=922 exe=/usr/sbin/xtables-nft-multi
+[52.186301 pid=922 tid=924] socket: listening on /var/run/bpfrejit/shim-922.sock
+[52.391373 pid=925 tid=925] shim_init pid=925 exe=/usr/sbin/xtables-nft-multi
+[52.428963 pid=925 tid=927] socket: listening on /var/run/bpfrejit/shim-925.sock
+[52.638259 pid=928 tid=928] shim_init pid=928 exe=/usr/sbin/xtables-nft-multi
+[52.664314 pid=928 tid=930] socket: listening on /var/run/bpfrejit/shim-928.sock
+[52.857408 pid=931 tid=931] shim_init pid=931 exe=/usr/sbin/xtables-nft-multi
+[52.883170 pid=931 tid=933] socket: listening on /var/run/bpfrejit/shim-931.sock
+[53.943626 pid=941 tid=941] shim_init pid=941 exe=/usr/sbin/xtables-nft-multi
+[53.965553 pid=941 tid=943] socket: listening on /var/run/bpfrejit/shim-941.sock
+[54.218406 pid=944 tid=944] shim_init pid=944 exe=/usr/sbin/xtables-nft-multi
+[54.235126 pid=944 tid=946] socket: listening on /var/run/bpfrejit/shim-944.sock
+[54.482942 pid=947 tid=947] shim_init pid=947 exe=/usr/sbin/xtables-nft-multi
+[54.502065 pid=947 tid=949] socket: listening on /var/run/bpfrejit/shim-947.sock
+[54.744905 pid=950 tid=950] shim_init pid=950 exe=/usr/sbin/xtables-nft-multi
+[54.770254 pid=950 tid=952] socket: listening on /var/run/bpfrejit/shim-950.sock
+[55.011950 pid=953 tid=953] shim_init pid=953 exe=/usr/sbin/xtables-nft-multi
+[55.033673 pid=953 tid=955] socket: listening on /var/run/bpfrejit/shim-953.sock
+[55.333517 pid=956 tid=956] shim_init pid=956 exe=/usr/sbin/xtables-nft-multi
+[55.363926 pid=956 tid=958] socket: listening on /var/run/bpfrejit/shim-956.sock
+[55.674339 pid=959 tid=959] shim_init pid=959 exe=/usr/sbin/xtables-nft-multi
+[55.694326 pid=959 tid=961] socket: listening on /var/run/bpfrejit/shim-959.sock
+[55.912587 pid=962 tid=962] shim_init pid=962 exe=/usr/sbin/xtables-nft-multi
+[55.929193 pid=962 tid=964] socket: listening on /var/run/bpfrejit/shim-962.sock
+[56.194350 pid=965 tid=965] shim_init pid=965 exe=/usr/sbin/xtables-nft-multi
+[56.220424 pid=965 tid=967] socket: listening on /var/run/bpfrejit/shim-965.sock
+[56.439419 pid=968 tid=968] shim_init pid=968 exe=/usr/sbin/xtables-nft-multi
+[56.453818 pid=968 tid=970] socket: listening on /var/run/bpfrejit/shim-968.sock
+[56.685407 pid=971 tid=971] shim_init pid=971 exe=/usr/sbin/xtables-nft-multi
+[56.714122 pid=971 tid=973] socket: listening on /var/run/bpfrejit/shim-971.sock
+[56.983573 pid=974 tid=974] shim_init pid=974 exe=/usr/sbin/xtables-nft-multi
+[57.014299 pid=974 tid=976] socket: listening on /var/run/bpfrejit/shim-974.sock
+[57.294421 pid=977 tid=977] shim_init pid=977 exe=/usr/sbin/xtables-nft-multi
+[57.314991 pid=977 tid=979] socket: listening on /var/run/bpfrejit/shim-977.sock
+[57.561397 pid=980 tid=980] shim_init pid=980 exe=/usr/sbin/xtables-nft-multi
+[57.577195 pid=980 tid=982] socket: listening on /var/run/bpfrejit/shim-980.sock
+[57.801380 pid=983 tid=983] shim_init pid=983 exe=/usr/sbin/xtables-nft-multi
+[57.824700 pid=983 tid=985] socket: listening on /var/run/bpfrejit/shim-983.sock
+[58.424449 pid=989 tid=989] shim_init pid=989 exe=/usr/sbin/xtables-nft-multi
+[58.451104 pid=989 tid=991] socket: listening on /var/run/bpfrejit/shim-989.sock
+[58.719892 pid=992 tid=992] shim_init pid=992 exe=/usr/sbin/xtables-nft-multi
+[58.736225 pid=992 tid=994] socket: listening on /var/run/bpfrejit/shim-992.sock
+[58.953296 pid=995 tid=995] shim_init pid=995 exe=/usr/sbin/xtables-nft-multi
+[58.972716 pid=995 tid=997] socket: listening on /var/run/bpfrejit/shim-995.sock
+[59.203693 pid=998 tid=998] shim_init pid=998 exe=/usr/sbin/xtables-nft-multi
+[59.225295 pid=998 tid=1000] socket: listening on /var/run/bpfrejit/shim-998.sock
+[59.468829 pid=1001 tid=1001] shim_init pid=1001 exe=/usr/sbin/xtables-nft-multi
+[59.483333 pid=1001 tid=1003] socket: listening on /var/run/bpfrejit/shim-1001.sock
+[59.709164 pid=1004 tid=1004] shim_init pid=1004 exe=/usr/sbin/xtables-nft-multi
+[59.730890 pid=1004 tid=1006] socket: listening on /var/run/bpfrejit/shim-1004.sock
+[59.991546 pid=1007 tid=1007] shim_init pid=1007 exe=/usr/sbin/xtables-nft-multi
+[60.015611 pid=1007 tid=1009] socket: listening on /var/run/bpfrejit/shim-1007.sock
+[60.305166 pid=1010 tid=1010] shim_init pid=1010 exe=/usr/sbin/xtables-nft-multi
+[60.332758 pid=1010 tid=1012] socket: listening on /var/run/bpfrejit/shim-1010.sock
+[60.576362 pid=1013 tid=1013] shim_init pid=1013 exe=/usr/sbin/xtables-nft-multi
+[60.602866 pid=1013 tid=1015] socket: listening on /var/run/bpfrejit/shim-1013.sock
+[60.795123 pid=1016 tid=1016] shim_init pid=1016 exe=/usr/sbin/xtables-nft-multi
+[60.823040 pid=1016 tid=1018] socket: listening on /var/run/bpfrejit/shim-1016.sock
+[61.112033 pid=1019 tid=1019] shim_init pid=1019 exe=/usr/sbin/xtables-nft-multi
+[61.124758 pid=1019 tid=1021] socket: listening on /var/run/bpfrejit/shim-1019.sock
+[61.337071 pid=1022 tid=1022] shim_init pid=1022 exe=/usr/sbin/xtables-nft-multi
+[61.370808 pid=1022 tid=1024] socket: listening on /var/run/bpfrejit/shim-1022.sock
+[61.638787 pid=1025 tid=1025] shim_init pid=1025 exe=/usr/sbin/xtables-nft-multi
+[61.672924 pid=1025 tid=1027] socket: listening on /var/run/bpfrejit/shim-1025.sock
+[61.853061 pid=1028 tid=1028] shim_init pid=1028 exe=/usr/sbin/xtables-nft-multi
+[61.874145 pid=1028 tid=1030] socket: listening on /var/run/bpfrejit/shim-1028.sock
+[62.138150 pid=1031 tid=1031] shim_init pid=1031 exe=/usr/sbin/xtables-nft-multi
+[62.157999 pid=1031 tid=1033] socket: listening on /var/run/bpfrejit/shim-1031.sock
+[62.389702 pid=1034 tid=1034] shim_init pid=1034 exe=/usr/sbin/xtables-nft-multi
+[62.411153 pid=1034 tid=1036] socket: listening on /var/run/bpfrejit/shim-1034.sock
+[62.622574 pid=1037 tid=1037] shim_init pid=1037 exe=/usr/sbin/xtables-nft-multi
+[62.638650 pid=1037 tid=1039] socket: listening on /var/run/bpfrejit/shim-1037.sock
+[62.858818 pid=1040 tid=1040] shim_init pid=1040 exe=/usr/sbin/xtables-nft-multi
+[62.876684 pid=1040 tid=1042] socket: listening on /var/run/bpfrejit/shim-1040.sock
+[63.075239 pid=1043 tid=1043] shim_init pid=1043 exe=/usr/sbin/xtables-nft-multi
+[63.094017 pid=1043 tid=1045] socket: listening on /var/run/bpfrejit/shim-1043.sock
+[63.290952 pid=1046 tid=1046] shim_init pid=1046 exe=/usr/sbin/xtables-nft-multi
+[63.313180 pid=1046 tid=1048] socket: listening on /var/run/bpfrejit/shim-1046.sock
+[63.520520 pid=1049 tid=1049] shim_init pid=1049 exe=/usr/sbin/xtables-nft-multi
+[63.541944 pid=1049 tid=1051] socket: listening on /var/run/bpfrejit/shim-1049.sock
+[63.764345 pid=1052 tid=1052] shim_init pid=1052 exe=/usr/sbin/xtables-nft-multi
+[63.797613 pid=1052 tid=1054] socket: listening on /var/run/bpfrejit/shim-1052.sock
+[63.974548 pid=1055 tid=1055] shim_init pid=1055 exe=/usr/sbin/xtables-nft-multi
+[63.998200 pid=1055 tid=1057] socket: listening on /var/run/bpfrejit/shim-1055.sock
+[64.174278 pid=1058 tid=1058] shim_init pid=1058 exe=/usr/sbin/xtables-nft-multi
+[64.198076 pid=1058 tid=1060] socket: listening on /var/run/bpfrejit/shim-1058.sock
+[64.424067 pid=1061 tid=1061] shim_init pid=1061 exe=/usr/sbin/xtables-nft-multi
+[64.446755 pid=1061 tid=1063] socket: listening on /var/run/bpfrejit/shim-1061.sock
+[64.665075 pid=1064 tid=1064] shim_init pid=1064 exe=/usr/sbin/xtables-nft-multi
+[64.683852 pid=1064 tid=1066] socket: listening on /var/run/bpfrejit/shim-1064.sock
+[64.922612 pid=1067 tid=1067] shim_init pid=1067 exe=/usr/sbin/xtables-nft-multi
+[64.948406 pid=1067 tid=1069] socket: listening on /var/run/bpfrejit/shim-1067.sock
+[65.146051 pid=1070 tid=1070] shim_init pid=1070 exe=/usr/sbin/xtables-nft-multi
+[65.165082 pid=1070 tid=1072] socket: listening on /var/run/bpfrejit/shim-1070.sock
+[65.367797 pid=1073 tid=1073] shim_init pid=1073 exe=/usr/sbin/xtables-nft-multi
+[65.386814 pid=1073 tid=1075] socket: listening on /var/run/bpfrejit/shim-1073.sock
+[65.595952 pid=1076 tid=1076] shim_init pid=1076 exe=/usr/sbin/xtables-nft-multi
+[65.617459 pid=1076 tid=1078] socket: listening on /var/run/bpfrejit/shim-1076.sock
+[65.787552 pid=1079 tid=1079] shim_init pid=1079 exe=/usr/sbin/xtables-nft-multi
+[65.808831 pid=1079 tid=1081] socket: listening on /var/run/bpfrejit/shim-1079.sock
+[66.035908 pid=1082 tid=1082] shim_init pid=1082 exe=/usr/sbin/xtables-nft-multi
+[66.055844 pid=1082 tid=1084] socket: listening on /var/run/bpfrejit/shim-1082.sock
+[66.311790 pid=1085 tid=1085] shim_init pid=1085 exe=/usr/sbin/xtables-nft-multi
+[66.329753 pid=1085 tid=1087] socket: listening on /var/run/bpfrejit/shim-1085.sock
+[66.569935 pid=1088 tid=1088] shim_init pid=1088 exe=/usr/sbin/xtables-nft-multi
+[66.589397 pid=1088 tid=1090] socket: listening on /var/run/bpfrejit/shim-1088.sock
+[66.768350 pid=1091 tid=1091] shim_init pid=1091 exe=/usr/sbin/xtables-nft-multi
+[66.787445 pid=1091 tid=1093] socket: listening on /var/run/bpfrejit/shim-1091.sock
+[67.054334 pid=1094 tid=1094] shim_init pid=1094 exe=/usr/sbin/xtables-nft-multi
+[67.073715 pid=1094 tid=1096] socket: listening on /var/run/bpfrejit/shim-1094.sock
+[67.262825 pid=1097 tid=1097] shim_init pid=1097 exe=/usr/sbin/xtables-nft-multi
+[67.279984 pid=1097 tid=1099] socket: listening on /var/run/bpfrejit/shim-1097.sock
+[67.621198 pid=1100 tid=1100] shim_init pid=1100 exe=/usr/sbin/xtables-nft-multi
+[67.642428 pid=1100 tid=1102] socket: listening on /var/run/bpfrejit/shim-1100.sock
+[67.844653 pid=1103 tid=1103] shim_init pid=1103 exe=/usr/sbin/xtables-nft-multi
+[67.861801 pid=1103 tid=1105] socket: listening on /var/run/bpfrejit/shim-1103.sock
+[68.130267 pid=1106 tid=1106] shim_init pid=1106 exe=/usr/sbin/xtables-nft-multi
+[68.150749 pid=1106 tid=1108] socket: listening on /var/run/bpfrejit/shim-1106.sock
+[68.372959 pid=1109 tid=1109] shim_init pid=1109 exe=/usr/sbin/xtables-nft-multi
+[68.396170 pid=1109 tid=1111] socket: listening on /var/run/bpfrejit/shim-1109.sock
+[68.594639 pid=1112 tid=1112] shim_init pid=1112 exe=/usr/sbin/xtables-nft-multi
+[68.628890 pid=1112 tid=1114] socket: listening on /var/run/bpfrejit/shim-1112.sock
+[68.863661 pid=1115 tid=1115] shim_init pid=1115 exe=/usr/sbin/xtables-nft-multi
+[68.882027 pid=1115 tid=1117] socket: listening on /var/run/bpfrejit/shim-1115.sock
+[69.129477 pid=1118 tid=1118] shim_init pid=1118 exe=/usr/sbin/xtables-nft-multi
+[69.149441 pid=1118 tid=1120] socket: listening on /var/run/bpfrejit/shim-1118.sock
+[69.252099 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=
+[69.253734 pid=599 tid=608]   MAP_CREATE -> fd=78 errno=0 kernel_map_id=44
+[69.259659 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=186 max_entries=1 name=.rodata.config
+[69.260854 pid=599 tid=608]   MAP_CREATE -> fd=79 errno=0 kernel_map_id=45
+[69.265900 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=28 max_entries=1 name=cilium_xdp_scra
+[69.266937 pid=599 tid=608]   MAP_CREATE -> fd=64 errno=0 kernel_map_id=46
+[69.269619 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[69.270590 pid=599 tid=608]   MAP_CREATE -> fd=76 errno=0 kernel_map_id=47
+[69.277168 pid=599 tid=599] BPF_PROG_LOAD type=6 (xdp) name=cil_xdp_entry insn_cnt=280 hash=463954d6a019264b license=Dual BSD/GPL expected_attach=37 attach_btf_id=0 prog_btf_fd=75 attach_btf_obj_fd=0 attach_prog_fd=0
+[69.312309 pid=599 tid=599]   PROG_LOAD -> fd=78 errno=0 kernel_prog_id=37
+[69.322675 pid=599 tid=715] BPF_LINK_CREATE prog_fd=4294967295 target_fd=4294967295 attach_type=0 flags=0
+[69.323261 pid=599 tid=715]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[69.323861 pid=599 tid=715] BPF_LINK_CREATE prog_fd=78 target_fd=3 attach_type=37 flags=4
+[69.327577 pid=599 tid=715]   LINK_CREATE -> fd=75 errno=0 kernel_link_id=4
+[69.353961 pid=1121 tid=1121] shim_init pid=1121 exe=/usr/sbin/xtables-nft-multi
+[69.371668 pid=1121 tid=1124] socket: listening on /var/run/bpfrejit/shim-1121.sock
+[69.570978 pid=1125 tid=1125] shim_init pid=1125 exe=/usr/sbin/xtables-nft-multi
+[69.586235 pid=1125 tid=1127] socket: listening on /var/run/bpfrejit/shim-1125.sock
+[69.766738 pid=1128 tid=1128] shim_init pid=1128 exe=/usr/sbin/xtables-nft-multi
+[69.789044 pid=1128 tid=1130] socket: listening on /var/run/bpfrejit/shim-1128.sock
+[69.996383 pid=1131 tid=1131] shim_init pid=1131 exe=/usr/sbin/xtables-nft-multi
+[70.020755 pid=1131 tid=1133] socket: listening on /var/run/bpfrejit/shim-1131.sock
+[70.195294 pid=1134 tid=1134] shim_init pid=1134 exe=/usr/sbin/xtables-nft-multi
+[70.217017 pid=1134 tid=1136] socket: listening on /var/run/bpfrejit/shim-1134.sock
+[70.414029 pid=1137 tid=1137] shim_init pid=1137 exe=/usr/sbin/xtables-nft-multi
+[70.429609 pid=1137 tid=1139] socket: listening on /var/run/bpfrejit/shim-1137.sock
+[70.644391 pid=1140 tid=1140] shim_init pid=1140 exe=/usr/sbin/xtables-nft-multi
+[70.669951 pid=1140 tid=1142] socket: listening on /var/run/bpfrejit/shim-1140.sock
+[70.891052 pid=1143 tid=1143] shim_init pid=1143 exe=/usr/sbin/xtables-nft-multi
+[70.907869 pid=1143 tid=1145] socket: listening on /var/run/bpfrejit/shim-1143.sock
+[71.104926 pid=1146 tid=1146] shim_init pid=1146 exe=/usr/sbin/xtables-nft-multi
+[71.119970 pid=1146 tid=1148] socket: listening on /var/run/bpfrejit/shim-1146.sock
+[71.315062 pid=1149 tid=1149] shim_init pid=1149 exe=/usr/sbin/xtables-nft-multi
+[71.335977 pid=1149 tid=1151] socket: listening on /var/run/bpfrejit/shim-1149.sock
+[71.572125 pid=1152 tid=1152] shim_init pid=1152 exe=/usr/sbin/xtables-nft-multi
+[71.602760 pid=1152 tid=1154] socket: listening on /var/run/bpfrejit/shim-1152.sock
+[71.777002 pid=1155 tid=1155] shim_init pid=1155 exe=/usr/sbin/xtables-nft-multi
+[71.804926 pid=1155 tid=1157] socket: listening on /var/run/bpfrejit/shim-1155.sock
+[72.014102 pid=1158 tid=1158] shim_init pid=1158 exe=/usr/sbin/xtables-nft-multi
+[72.032235 pid=1158 tid=1160] socket: listening on /var/run/bpfrejit/shim-1158.sock
+[72.199957 pid=1161 tid=1161] shim_init pid=1161 exe=/usr/sbin/xtables-nft-multi
+[72.216729 pid=1161 tid=1163] socket: listening on /var/run/bpfrejit/shim-1161.sock
+[72.516972 pid=1164 tid=1164] shim_init pid=1164 exe=/usr/sbin/xtables-nft-multi
+[72.535120 pid=1164 tid=1166] socket: listening on /var/run/bpfrejit/shim-1164.sock
+[72.808613 pid=1167 tid=1167] shim_init pid=1167 exe=/usr/sbin/xtables-nft-multi
+[72.832244 pid=1167 tid=1169] socket: listening on /var/run/bpfrejit/shim-1167.sock
+[73.023852 pid=1170 tid=1170] shim_init pid=1170 exe=/usr/sbin/xtables-nft-multi
+[73.043736 pid=1170 tid=1172] socket: listening on /var/run/bpfrejit/shim-1170.sock
+[73.336127 pid=1173 tid=1173] shim_init pid=1173 exe=/usr/sbin/xtables-nft-multi
+[73.353994 pid=1173 tid=1175] socket: listening on /var/run/bpfrejit/shim-1173.sock
+[73.630348 pid=1176 tid=1176] shim_init pid=1176 exe=/usr/sbin/xtables-nft-multi
+[73.650379 pid=1176 tid=1178] socket: listening on /var/run/bpfrejit/shim-1176.sock
+[73.878045 pid=1179 tid=1179] shim_init pid=1179 exe=/usr/sbin/xtables-nft-multi
+[73.896120 pid=1179 tid=1181] socket: listening on /var/run/bpfrejit/shim-1179.sock
+[74.165740 pid=1182 tid=1182] shim_init pid=1182 exe=/usr/sbin/xtables-nft-multi
+[74.179693 pid=1182 tid=1184] socket: listening on /var/run/bpfrejit/shim-1182.sock
+[74.399645 pid=1185 tid=1185] shim_init pid=1185 exe=/usr/sbin/xtables-nft-multi
+[74.418926 pid=1185 tid=1187] socket: listening on /var/run/bpfrejit/shim-1185.sock
+[74.629060 pid=1188 tid=1188] shim_init pid=1188 exe=/usr/sbin/xtables-nft-multi
+[74.653119 pid=1188 tid=1190] socket: listening on /var/run/bpfrejit/shim-1188.sock
+[74.876530 pid=1191 tid=1191] shim_init pid=1191 exe=/usr/sbin/xtables-nft-multi
+[74.891314 pid=1191 tid=1193] socket: listening on /var/run/bpfrejit/shim-1191.sock
+[75.146627 pid=1194 tid=1194] shim_init pid=1194 exe=/usr/sbin/xtables-nft-multi
+[75.165469 pid=1194 tid=1196] socket: listening on /var/run/bpfrejit/shim-1194.sock
+[75.396434 pid=1197 tid=1197] shim_init pid=1197 exe=/usr/sbin/xtables-nft-multi
+[75.413800 pid=1197 tid=1199] socket: listening on /var/run/bpfrejit/shim-1197.sock
+[75.543596 pid=1122 tid=1122] shim_init pid=1122 exe=/usr/lib/llvm-18/bin/clang
+[75.570718 pid=1122 tid=1202] socket: listening on /var/run/bpfrejit/shim-1122.sock
+[75.665402 pid=1200 tid=1200] shim_init pid=1200 exe=/usr/sbin/xtables-nft-multi
+[75.688763 pid=1200 tid=1204] socket: listening on /var/run/bpfrejit/shim-1200.sock
+[75.951170 pid=1205 tid=1205] shim_init pid=1205 exe=/usr/sbin/xtables-nft-multi
+[75.970471 pid=1205 tid=1207] socket: listening on /var/run/bpfrejit/shim-1205.sock
+[76.160338 pid=1208 tid=1208] shim_init pid=1208 exe=/usr/sbin/xtables-nft-multi
+[76.177831 pid=1208 tid=1210] socket: listening on /var/run/bpfrejit/shim-1208.sock
+[76.441358 pid=1211 tid=1211] shim_init pid=1211 exe=/usr/sbin/xtables-nft-multi
+[76.460981 pid=1211 tid=1213] socket: listening on /var/run/bpfrejit/shim-1211.sock
+[76.650766 pid=1214 tid=1214] shim_init pid=1214 exe=/usr/sbin/xtables-nft-multi
+[76.674431 pid=1214 tid=1216] socket: listening on /var/run/bpfrejit/shim-1214.sock
+[76.947098 pid=1217 tid=1217] shim_init pid=1217 exe=/usr/sbin/xtables-nft-multi
+[76.964063 pid=1217 tid=1219] socket: listening on /var/run/bpfrejit/shim-1217.sock
+[77.252680 pid=1220 tid=1220] shim_init pid=1220 exe=/usr/sbin/xtables-nft-multi
+[77.269252 pid=1220 tid=1222] socket: listening on /var/run/bpfrejit/shim-1220.sock
+[77.751096 pid=1223 tid=1223] shim_init pid=1223 exe=/usr/sbin/xtables-nft-multi
+[77.793398 pid=1223 tid=1225] socket: listening on /var/run/bpfrejit/shim-1223.sock
+[77.997339 pid=1226 tid=1226] shim_init pid=1226 exe=/usr/sbin/xtables-nft-multi
+[78.018662 pid=1226 tid=1228] socket: listening on /var/run/bpfrejit/shim-1226.sock
+[78.291428 pid=1229 tid=1229] shim_init pid=1229 exe=/usr/sbin/xtables-nft-multi
+[78.323423 pid=1229 tid=1231] socket: listening on /var/run/bpfrejit/shim-1229.sock
+[78.581683 pid=1232 tid=1232] shim_init pid=1232 exe=/usr/sbin/xtables-nft-multi
+[78.604993 pid=1232 tid=1234] socket: listening on /var/run/bpfrejit/shim-1232.sock
+[78.821666 pid=1235 tid=1235] shim_init pid=1235 exe=/usr/sbin/xtables-nft-multi
+[78.847989 pid=1235 tid=1237] socket: listening on /var/run/bpfrejit/shim-1235.sock
+[79.090782 pid=1238 tid=1238] shim_init pid=1238 exe=/usr/sbin/xtables-nft-multi
+[79.114062 pid=1238 tid=1240] socket: listening on /var/run/bpfrejit/shim-1238.sock
+[79.342871 pid=1241 tid=1241] shim_init pid=1241 exe=/usr/sbin/xtables-nft-multi
+[79.356081 pid=1241 tid=1243] socket: listening on /var/run/bpfrejit/shim-1241.sock
+[79.536554 pid=1244 tid=1244] shim_init pid=1244 exe=/usr/sbin/xtables-nft-multi
+[79.564854 pid=1244 tid=1246] socket: listening on /var/run/bpfrejit/shim-1244.sock
+[79.741199 pid=1247 tid=1247] shim_init pid=1247 exe=/usr/sbin/xtables-nft-multi
+[79.760448 pid=1247 tid=1249] socket: listening on /var/run/bpfrejit/shim-1247.sock
+[79.960851 pid=1250 tid=1250] shim_init pid=1250 exe=/usr/sbin/xtables-nft-multi
+[79.982930 pid=1250 tid=1252] socket: listening on /var/run/bpfrejit/shim-1250.sock
+[80.232707 pid=1253 tid=1253] shim_init pid=1253 exe=/usr/sbin/xtables-nft-multi
+[80.269998 pid=1253 tid=1255] socket: listening on /var/run/bpfrejit/shim-1253.sock
+[80.489905 pid=1256 tid=1256] shim_init pid=1256 exe=/usr/sbin/xtables-nft-multi
+[80.514970 pid=1256 tid=1258] socket: listening on /var/run/bpfrejit/shim-1256.sock
+[80.738385 pid=1259 tid=1259] shim_init pid=1259 exe=/usr/sbin/xtables-nft-multi
+[80.754619 pid=1259 tid=1261] socket: listening on /var/run/bpfrejit/shim-1259.sock
+[80.957744 pid=1262 tid=1262] shim_init pid=1262 exe=/usr/sbin/xtables-nft-multi
+[80.987704 pid=1262 tid=1264] socket: listening on /var/run/bpfrejit/shim-1262.sock
+[81.176953 pid=1265 tid=1265] shim_init pid=1265 exe=/usr/sbin/xtables-nft-multi
+[81.198628 pid=1265 tid=1267] socket: listening on /var/run/bpfrejit/shim-1265.sock
+[81.405906 pid=1268 tid=1268] shim_init pid=1268 exe=/usr/sbin/xtables-nft-multi
+[81.419721 pid=1268 tid=1270] socket: listening on /var/run/bpfrejit/shim-1268.sock
+[81.620786 pid=1271 tid=1271] shim_init pid=1271 exe=/usr/sbin/xtables-nft-multi
+[81.638773 pid=1271 tid=1273] socket: listening on /var/run/bpfrejit/shim-1271.sock
+[81.856162 pid=1274 tid=1274] shim_init pid=1274 exe=/usr/sbin/xtables-nft-multi
+[81.884333 pid=1274 tid=1276] socket: listening on /var/run/bpfrejit/shim-1274.sock
+[82.168877 pid=1277 tid=1277] shim_init pid=1277 exe=/usr/sbin/xtables-nft-multi
+[82.204805 pid=1277 tid=1279] socket: listening on /var/run/bpfrejit/shim-1277.sock
+[82.484123 pid=1280 tid=1280] shim_init pid=1280 exe=/usr/sbin/xtables-nft-multi
+[82.511711 pid=1280 tid=1282] socket: listening on /var/run/bpfrejit/shim-1280.sock
+[82.786737 pid=1283 tid=1283] shim_init pid=1283 exe=/usr/sbin/xtables-nft-multi
+[82.803488 pid=1283 tid=1285] socket: listening on /var/run/bpfrejit/shim-1283.sock
+[83.071349 pid=1286 tid=1286] shim_init pid=1286 exe=/usr/sbin/xtables-nft-multi
+[83.086306 pid=1286 tid=1288] socket: listening on /var/run/bpfrejit/shim-1286.sock
+[83.302109 pid=1289 tid=1289] shim_init pid=1289 exe=/usr/sbin/xtables-nft-multi
+[83.314607 pid=1289 tid=1291] socket: listening on /var/run/bpfrejit/shim-1289.sock
+[83.562115 pid=1292 tid=1292] shim_init pid=1292 exe=/usr/sbin/xtables-nft-multi
+[83.580762 pid=1292 tid=1294] socket: listening on /var/run/bpfrejit/shim-1292.sock
+[83.862312 pid=1295 tid=1295] shim_init pid=1295 exe=/usr/sbin/xtables-nft-multi
+[83.884520 pid=1295 tid=1297] socket: listening on /var/run/bpfrejit/shim-1295.sock
+[84.113583 pid=1298 tid=1298] shim_init pid=1298 exe=/usr/sbin/xtables-nft-multi
+[84.127231 pid=1298 tid=1300] socket: listening on /var/run/bpfrejit/shim-1298.sock
+[84.390366 pid=1301 tid=1301] shim_init pid=1301 exe=/usr/sbin/xtables-nft-multi
+[84.410580 pid=1301 tid=1303] socket: listening on /var/run/bpfrejit/shim-1301.sock
+[84.633962 pid=1304 tid=1304] shim_init pid=1304 exe=/usr/sbin/xtables-nft-multi
+[84.660961 pid=1304 tid=1306] socket: listening on /var/run/bpfrejit/shim-1304.sock
+[84.883458 pid=1307 tid=1307] shim_init pid=1307 exe=/usr/sbin/xtables-nft-multi
+[84.901206 pid=1307 tid=1309] socket: listening on /var/run/bpfrejit/shim-1307.sock
+[85.171064 pid=1310 tid=1310] shim_init pid=1310 exe=/usr/sbin/xtables-nft-multi
+[85.206704 pid=1310 tid=1312] socket: listening on /var/run/bpfrejit/shim-1310.sock
+[85.448154 pid=1313 tid=1313] shim_init pid=1313 exe=/usr/sbin/xtables-nft-multi
+[85.472083 pid=1313 tid=1315] socket: listening on /var/run/bpfrejit/shim-1313.sock
+[85.846207 pid=1316 tid=1316] shim_init pid=1316 exe=/usr/sbin/xtables-nft-multi
+[85.885591 pid=1316 tid=1318] socket: listening on /var/run/bpfrejit/shim-1316.sock
+[86.138239 pid=1319 tid=1319] shim_init pid=1319 exe=/usr/sbin/xtables-nft-multi
+[86.169052 pid=1319 tid=1321] socket: listening on /var/run/bpfrejit/shim-1319.sock
+[86.428400 pid=1322 tid=1322] shim_init pid=1322 exe=/usr/sbin/xtables-nft-multi
+[86.448996 pid=1322 tid=1324] socket: listening on /var/run/bpfrejit/shim-1322.sock
+[86.689374 pid=1325 tid=1325] shim_init pid=1325 exe=/usr/sbin/xtables-nft-multi
+[86.708474 pid=1325 tid=1327] socket: listening on /var/run/bpfrejit/shim-1325.sock
+[86.929835 pid=1328 tid=1328] shim_init pid=1328 exe=/usr/sbin/xtables-nft-multi
+[86.960927 pid=1328 tid=1330] socket: listening on /var/run/bpfrejit/shim-1328.sock
+[87.220725 pid=1331 tid=1331] shim_init pid=1331 exe=/usr/sbin/xtables-nft-multi
+[87.240112 pid=1331 tid=1333] socket: listening on /var/run/bpfrejit/shim-1331.sock
+[87.485062 pid=1334 tid=1334] shim_init pid=1334 exe=/usr/sbin/xtables-nft-multi
+[87.504931 pid=1334 tid=1336] socket: listening on /var/run/bpfrejit/shim-1334.sock
+[87.755409 pid=1337 tid=1337] shim_init pid=1337 exe=/usr/sbin/xtables-nft-multi
+[87.780610 pid=1337 tid=1339] socket: listening on /var/run/bpfrejit/shim-1337.sock
+[87.984015 pid=1340 tid=1340] shim_init pid=1340 exe=/usr/sbin/xtables-nft-multi
+[88.008154 pid=1340 tid=1342] socket: listening on /var/run/bpfrejit/shim-1340.sock
+[88.296683 pid=1343 tid=1343] shim_init pid=1343 exe=/usr/sbin/xtables-nft-multi
+[88.314737 pid=1343 tid=1345] socket: listening on /var/run/bpfrejit/shim-1343.sock
+[88.557947 pid=599 tid=715] BPF_MAP_CREATE type=11 key_size=12 value_size=12 max_entries=16384 name=cilium_policy_v
+[88.561416 pid=599 tid=607] BPF_MAP_CREATE type=11 key_size=12 value_size=12 max_entries=16384 name=cilium_policy_v
+[88.563448 pid=599 tid=715]   MAP_CREATE -> fd=60 errno=0 kernel_map_id=48
+[88.568456 pid=599 tid=607]   MAP_CREATE -> fd=75 errno=0 kernel_map_id=49
+[88.663742 pid=1346 tid=1346] shim_init pid=1346 exe=/usr/sbin/xtables-nft-multi
+[88.686243 pid=1346 tid=1350] socket: listening on /var/run/bpfrejit/shim-1346.sock
+[88.974058 pid=1351 tid=1351] shim_init pid=1351 exe=/usr/sbin/xtables-nft-multi
+[89.008705 pid=1351 tid=1353] socket: listening on /var/run/bpfrejit/shim-1351.sock
+[89.321969 pid=1354 tid=1354] shim_init pid=1354 exe=/usr/sbin/xtables-nft-multi
+[89.338004 pid=1354 tid=1356] socket: listening on /var/run/bpfrejit/shim-1354.sock
+[89.526409 pid=1357 tid=1357] shim_init pid=1357 exe=/usr/sbin/xtables-nft-multi
+[89.549824 pid=1357 tid=1359] socket: listening on /var/run/bpfrejit/shim-1357.sock
+[89.841983 pid=1360 tid=1360] shim_init pid=1360 exe=/usr/sbin/xtables-nft-multi
+[89.858410 pid=1360 tid=1362] socket: listening on /var/run/bpfrejit/shim-1360.sock
+[90.140575 pid=1363 tid=1363] shim_init pid=1363 exe=/usr/sbin/xtables-nft-multi
+[90.160480 pid=1363 tid=1365] socket: listening on /var/run/bpfrejit/shim-1363.sock
+[90.413881 pid=1366 tid=1366] shim_init pid=1366 exe=/usr/sbin/xtables-nft-multi
+[90.438830 pid=1366 tid=1368] socket: listening on /var/run/bpfrejit/shim-1366.sock
+[90.630086 pid=1369 tid=1369] shim_init pid=1369 exe=/usr/sbin/xtables-nft-multi
+[90.669275 pid=1369 tid=1371] socket: listening on /var/run/bpfrejit/shim-1369.sock
+[90.969763 pid=1372 tid=1372] shim_init pid=1372 exe=/usr/sbin/xtables-nft-multi
+[90.994032 pid=1372 tid=1374] socket: listening on /var/run/bpfrejit/shim-1372.sock
+[91.269940 pid=1375 tid=1375] shim_init pid=1375 exe=/usr/sbin/xtables-nft-multi
+[91.290844 pid=1375 tid=1377] socket: listening on /var/run/bpfrejit/shim-1375.sock
+[91.592022 pid=1378 tid=1378] shim_init pid=1378 exe=/usr/sbin/xtables-nft-multi
+[91.615969 pid=1378 tid=1380] socket: listening on /var/run/bpfrejit/shim-1378.sock
+[91.833748 pid=1381 tid=1381] shim_init pid=1381 exe=/usr/sbin/xtables-nft-multi
+[91.851563 pid=1381 tid=1383] socket: listening on /var/run/bpfrejit/shim-1381.sock
+[92.153607 pid=1384 tid=1384] shim_init pid=1384 exe=/usr/sbin/xtables-nft-multi
+[92.179689 pid=1384 tid=1386] socket: listening on /var/run/bpfrejit/shim-1384.sock
+[92.466286 pid=1387 tid=1387] shim_init pid=1387 exe=/usr/sbin/xtables-nft-multi
+[92.492465 pid=1387 tid=1389] socket: listening on /var/run/bpfrejit/shim-1387.sock
+[92.791581 pid=1390 tid=1390] shim_init pid=1390 exe=/usr/sbin/xtables-nft-multi
+[92.810351 pid=1390 tid=1392] socket: listening on /var/run/bpfrejit/shim-1390.sock
+[93.122201 pid=1393 tid=1393] shim_init pid=1393 exe=/usr/sbin/xtables-nft-multi
+[93.139284 pid=1393 tid=1395] socket: listening on /var/run/bpfrejit/shim-1393.sock
+[93.351956 pid=1396 tid=1396] shim_init pid=1396 exe=/usr/sbin/xtables-nft-multi
+[93.372336 pid=1396 tid=1398] socket: listening on /var/run/bpfrejit/shim-1396.sock
+[93.644550 pid=1399 tid=1399] shim_init pid=1399 exe=/usr/sbin/xtables-nft-multi
+[93.659849 pid=1399 tid=1401] socket: listening on /var/run/bpfrejit/shim-1399.sock
+[93.940316 pid=1402 tid=1402] shim_init pid=1402 exe=/usr/sbin/xtables-nft-multi
+[93.961848 pid=1402 tid=1404] socket: listening on /var/run/bpfrejit/shim-1402.sock
+[94.268862 pid=1405 tid=1405] shim_init pid=1405 exe=/usr/sbin/xtables-nft-multi
+[94.290207 pid=1405 tid=1407] socket: listening on /var/run/bpfrejit/shim-1405.sock
+[94.596460 pid=1408 tid=1408] shim_init pid=1408 exe=/usr/sbin/xtables-nft-multi
+[94.623284 pid=1408 tid=1410] socket: listening on /var/run/bpfrejit/shim-1408.sock
+[95.008249 pid=1411 tid=1411] shim_init pid=1411 exe=/usr/sbin/xtables-nft-multi
+[95.032326 pid=1411 tid=1413] socket: listening on /var/run/bpfrejit/shim-1411.sock
+[95.173515 pid=1347 tid=1347] shim_init pid=1347 exe=/usr/lib/llvm-18/bin/clang
+[95.173476 pid=1348 tid=1348] shim_init pid=1348 exe=/usr/lib/llvm-18/bin/clang
+[95.195980 pid=1347 tid=1416] socket: listening on /var/run/bpfrejit/shim-1347.sock
+[95.209185 pid=1348 tid=1418] socket: listening on /var/run/bpfrejit/shim-1348.sock
+[95.325191 pid=1414 tid=1414] shim_init pid=1414 exe=/usr/sbin/xtables-nft-multi
+[95.345931 pid=1414 tid=1420] socket: listening on /var/run/bpfrejit/shim-1414.sock
+[95.606386 pid=1421 tid=1421] shim_init pid=1421 exe=/usr/sbin/xtables-nft-multi
+[95.630459 pid=1421 tid=1423] socket: listening on /var/run/bpfrejit/shim-1421.sock
+[95.882907 pid=1424 tid=1424] shim_init pid=1424 exe=/usr/sbin/xtables-nft-multi
+[95.914937 pid=1424 tid=1426] socket: listening on /var/run/bpfrejit/shim-1424.sock
+[96.266561 pid=1429 tid=1429] shim_init pid=1429 exe=/usr/sbin/xtables-nft-multi
+[96.289775 pid=1429 tid=1431] socket: listening on /var/run/bpfrejit/shim-1429.sock
+[96.554904 pid=1432 tid=1432] shim_init pid=1432 exe=/usr/sbin/xtables-nft-multi
+[96.573738 pid=1432 tid=1434] socket: listening on /var/run/bpfrejit/shim-1432.sock
+[96.829686 pid=1435 tid=1435] shim_init pid=1435 exe=/usr/sbin/xtables-nft-multi
+[96.846739 pid=1435 tid=1437] socket: listening on /var/run/bpfrejit/shim-1435.sock
+[97.041907 pid=1438 tid=1438] shim_init pid=1438 exe=/usr/sbin/xtables-nft-multi
+[97.061488 pid=1438 tid=1440] socket: listening on /var/run/bpfrejit/shim-1438.sock
+[97.279524 pid=1441 tid=1441] shim_init pid=1441 exe=/usr/sbin/xtables-nft-multi
+[97.303158 pid=1441 tid=1443] socket: listening on /var/run/bpfrejit/shim-1441.sock
+[97.527614 pid=1444 tid=1444] shim_init pid=1444 exe=/usr/sbin/xtables-nft-multi
+[97.544518 pid=1444 tid=1446] socket: listening on /var/run/bpfrejit/shim-1444.sock
+[97.767734 pid=1447 tid=1447] shim_init pid=1447 exe=/usr/sbin/xtables-nft-multi
+[97.791946 pid=1447 tid=1449] socket: listening on /var/run/bpfrejit/shim-1447.sock
+[97.977750 pid=1450 tid=1450] shim_init pid=1450 exe=/usr/sbin/xtables-nft-multi
+[98.001325 pid=1450 tid=1452] socket: listening on /var/run/bpfrejit/shim-1450.sock
+[98.224634 pid=1453 tid=1453] shim_init pid=1453 exe=/usr/sbin/xtables-nft-multi
+[98.247295 pid=1453 tid=1455] socket: listening on /var/run/bpfrejit/shim-1453.sock
+[98.466772 pid=1456 tid=1456] shim_init pid=1456 exe=/usr/sbin/xtables-nft-multi
+[98.506227 pid=1456 tid=1458] socket: listening on /var/run/bpfrejit/shim-1456.sock
+[98.752533 pid=1459 tid=1459] shim_init pid=1459 exe=/usr/sbin/xtables-nft-multi
+[98.777111 pid=1459 tid=1461] socket: listening on /var/run/bpfrejit/shim-1459.sock
+[98.989321 pid=1462 tid=1462] shim_init pid=1462 exe=/usr/sbin/xtables-nft-multi
+[99.011939 pid=1462 tid=1464] socket: listening on /var/run/bpfrejit/shim-1462.sock
+[99.224273 pid=1465 tid=1465] shim_init pid=1465 exe=/usr/sbin/xtables-nft-multi
+[99.242520 pid=1465 tid=1467] socket: listening on /var/run/bpfrejit/shim-1465.sock
+[99.501484 pid=1468 tid=1468] shim_init pid=1468 exe=/usr/sbin/xtables-nft-multi
+[99.519936 pid=1468 tid=1470] socket: listening on /var/run/bpfrejit/shim-1468.sock
+[99.728788 pid=1471 tid=1471] shim_init pid=1471 exe=/usr/sbin/xtables-nft-multi
+[99.747000 pid=1471 tid=1473] socket: listening on /var/run/bpfrejit/shim-1471.sock
+[99.978588 pid=1474 tid=1474] shim_init pid=1474 exe=/usr/sbin/xtables-nft-multi
+[100.005237 pid=1474 tid=1476] socket: listening on /var/run/bpfrejit/shim-1474.sock
+[100.255946 pid=1477 tid=1477] shim_init pid=1477 exe=/usr/sbin/xtables-nft-multi
+[100.280502 pid=1477 tid=1479] socket: listening on /var/run/bpfrejit/shim-1477.sock
+[100.565117 pid=1480 tid=1480] shim_init pid=1480 exe=/usr/sbin/xtables-nft-multi
+[100.587319 pid=1480 tid=1482] socket: listening on /var/run/bpfrejit/shim-1480.sock
+[100.825386 pid=1483 tid=1483] shim_init pid=1483 exe=/usr/sbin/xtables-nft-multi
+[100.841841 pid=1483 tid=1485] socket: listening on /var/run/bpfrejit/shim-1483.sock
+[101.058307 pid=1486 tid=1486] shim_init pid=1486 exe=/usr/sbin/xtables-nft-multi
+[101.073670 pid=1486 tid=1488] socket: listening on /var/run/bpfrejit/shim-1486.sock
+[101.267460 pid=1489 tid=1489] shim_init pid=1489 exe=/usr/sbin/xtables-nft-multi
+[101.280757 pid=1489 tid=1491] socket: listening on /var/run/bpfrejit/shim-1489.sock
+[101.621783 pid=1492 tid=1492] shim_init pid=1492 exe=/usr/sbin/xtables-nft-multi
+[101.647819 pid=1492 tid=1494] socket: listening on /var/run/bpfrejit/shim-1492.sock
+[101.924177 pid=1495 tid=1495] shim_init pid=1495 exe=/usr/sbin/xtables-nft-multi
+[101.953253 pid=1495 tid=1497] socket: listening on /var/run/bpfrejit/shim-1495.sock
+[102.232945 pid=1498 tid=1498] shim_init pid=1498 exe=/usr/sbin/xtables-nft-multi
+[102.253650 pid=1498 tid=1500] socket: listening on /var/run/bpfrejit/shim-1498.sock
+[102.405582 pid=1428 tid=1428] shim_init pid=1428 exe=/usr/lib/llvm-18/bin/clang
+[102.405636 pid=1427 tid=1427] shim_init pid=1427 exe=/usr/lib/llvm-18/bin/clang
+[102.424334 pid=1428 tid=1505] socket: listening on /var/run/bpfrejit/shim-1428.sock
+[102.425424 pid=1427 tid=1504] socket: listening on /var/run/bpfrejit/shim-1427.sock
+[102.499912 pid=1501 tid=1501] shim_init pid=1501 exe=/usr/sbin/xtables-nft-multi
+[102.524143 pid=1501 tid=1507] socket: listening on /var/run/bpfrejit/shim-1501.sock
+[102.837525 pid=1508 tid=1508] shim_init pid=1508 exe=/usr/sbin/xtables-nft-multi
+[102.853480 pid=1508 tid=1510] socket: listening on /var/run/bpfrejit/shim-1508.sock
+[103.134633 pid=1511 tid=1511] shim_init pid=1511 exe=/usr/sbin/xtables-nft-multi
+[103.153612 pid=1511 tid=1513] socket: listening on /var/run/bpfrejit/shim-1511.sock
+[103.442010 pid=1514 tid=1514] shim_init pid=1514 exe=/usr/sbin/xtables-nft-multi
+[103.471869 pid=1514 tid=1516] socket: listening on /var/run/bpfrejit/shim-1514.sock
+[133.142779 pid=599 tid=708] BPF_MAP_CREATE type=9 key_size=4 value_size=8 max_entries=131072 name=cilium_nodeport
+[133.156484 pid=599 tid=708]   MAP_CREATE -> fd=86 errno=0 kernel_map_id=50
+[133.163683 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[133.165626 pid=599 tid=708]   MAP_CREATE -> fd=89 errno=0 kernel_map_id=51
+[133.170378 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ho
+[133.171424 pid=599 tid=611]   MAP_CREATE -> fd=94 errno=0 kernel_map_id=52
+[133.198915 pid=599 tid=611] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=512 name=cilium_devices
+[133.200361 pid=599 tid=611]   MAP_CREATE -> fd=84 errno=0 kernel_map_id=53
+[133.208385 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[133.209265 pid=599 tid=611]   MAP_CREATE -> fd=86 errno=0 kernel_map_id=54
+[133.221005 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[133.222470 pid=599 tid=611]   MAP_CREATE -> fd=101 errno=0 kernel_map_id=55
+[133.225996 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ho
+[133.227982 pid=599 tid=611]   MAP_CREATE -> fd=104 errno=0 kernel_map_id=56
+[133.236595 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=105 attach_btf_obj_fd=0 attach_prog_fd=0
+[133.253749 pid=599 tid=708]   PROG_LOAD -> fd=106 errno=0 kernel_prog_id=38
+[133.268848 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=137cce2cc48676fa license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=105 attach_btf_obj_fd=0 attach_prog_fd=0
+[133.502143 pid=599 tid=708]   PROG_LOAD -> fd=107 errno=0 kernel_prog_id=39
+[133.510665 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=dfc1629402a18e6c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=105 attach_btf_obj_fd=0 attach_prog_fd=0
+[133.552387 pid=599 tid=708]   PROG_LOAD -> fd=108 errno=0 kernel_prog_id=40
+[133.560297 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=c5ddbc6ac95feb70 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=105 attach_btf_obj_fd=0 attach_prog_fd=0
+[133.592382 pid=599 tid=708]   PROG_LOAD -> fd=109 errno=0 kernel_prog_id=41
+[133.615419 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=59e8de058eaceb66 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=105 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.133950 pid=599 tid=708]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=42
+[134.142458 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=e0372f558ab874d1 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=70 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.186532 pid=599 tid=708]   PROG_LOAD -> fd=58 errno=0 kernel_prog_id=43
+[134.187405 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[134.188198 pid=599 tid=608]   MAP_CREATE -> fd=64 errno=0 kernel_map_id=57
+[134.193029 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=249 max_entries=1 name=.rodata.config
+[134.194534 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=803725d627be9f61 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=70 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.195233 pid=599 tid=608]   MAP_CREATE -> fd=79 errno=0 kernel_map_id=58
+[134.198957 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=60 max_entries=1 name=cilium_tail_cal
+[134.200052 pid=599 tid=608]   MAP_CREATE -> fd=96 errno=0 kernel_map_id=59
+[134.203952 pid=599 tid=608] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_00
+[134.204810 pid=599 tid=608]   MAP_CREATE -> fd=112 errno=0 kernel_map_id=60
+[134.208538 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=18 max_entries=1 name=cilium_nodeport
+[134.209636 pid=599 tid=608]   MAP_CREATE -> fd=117 errno=0 kernel_map_id=61
+[134.235431 pid=599 tid=712] BPF_MAP_CREATE type=6 key_size=4 value_size=60 max_entries=1 name=cilium_tail_cal
+[134.237711 pid=599 tid=712]   MAP_CREATE -> fd=80 errno=0 kernel_map_id=62
+[134.241329 pid=599 tid=712] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_00
+[134.242226 pid=599 tid=712]   MAP_CREATE -> fd=111 errno=0 kernel_map_id=63
+[134.248480 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=18 max_entries=1 name=cilium_nodeport
+[134.249540 pid=599 tid=608]   MAP_CREATE -> fd=116 errno=0 kernel_map_id=64
+[134.253310 pid=599 tid=608] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=512 name=cilium_devices
+[134.254113 pid=599 tid=608]   MAP_CREATE -> fd=120 errno=0 kernel_map_id=65
+[134.257431 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[134.258494 pid=599 tid=608]   MAP_CREATE -> fd=124 errno=0 kernel_map_id=66
+[134.260168 pid=599 tid=708]   PROG_LOAD -> fd=90 errno=0 kernel_prog_id=44
+[134.262248 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=249 max_entries=1 name=.rodata.config
+[134.263279 pid=599 tid=608]   MAP_CREATE -> fd=92 errno=0 kernel_map_id=67
+[134.264467 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=d0c5fc9b84dccd54 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=123 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.269273 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_r insn_cnt=788 hash=6ffbbf462083169c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.288462 pid=599 tid=708]   PROG_LOAD -> fd=126 errno=0 kernel_prog_id=45
+[134.294240 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=5adc3f3be5e0f740 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=123 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.356444 pid=599 tid=599]   PROG_LOAD -> fd=127 errno=0 kernel_prog_id=46
+[134.364304 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_polic insn_cnt=1681 hash=1f328d58546bdbd3 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.374550 pid=599 tid=708]   PROG_LOAD -> fd=129 errno=0 kernel_prog_id=47
+[134.378213 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=a5ea26c9d2304611 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=123 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.409634 pid=599 tid=708]   PROG_LOAD -> fd=128 errno=0 kernel_prog_id=48
+[134.433724 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=1a503189c2aa1fd2 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=123 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.454306 pid=599 tid=608]   PROG_LOAD -> fd=130 errno=0 kernel_prog_id=49
+[134.456661 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy_ insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.460761 pid=599 tid=608]   PROG_LOAD -> fd=131 errno=0 kernel_prog_id=50
+[134.467148 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_containe insn_cnt=686 hash=beca789cc4915cea license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.501429 pid=599 tid=608]   PROG_LOAD -> fd=132 errno=0 kernel_prog_id=51
+[134.514256 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_eg insn_cnt=1238 hash=eef2b80baa6e127e license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.588476 pid=599 tid=599]   PROG_LOAD -> fd=133 errno=0 kernel_prog_id=52
+[134.595665 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1404 hash=546151811a489b65 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=125 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.679992 pid=599 tid=708]   PROG_LOAD -> fd=134 errno=0 kernel_prog_id=53
+[134.684907 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=1 prog_fd=126 prog_id=45 flags=0 ret=0 errno=0
+[134.686207 pid=599 tid=708] native-loader jit-info prog_array-target fd=126 id=45 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835bdc90 ksym1=0x0
+[134.688008 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=15 prog_fd=129 prog_id=47 flags=0 ret=0 errno=0
+[134.688692 pid=599 tid=708] native-loader jit-info prog_array-target fd=129 id=47 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835ca8d0 ksym1=0x0
+[134.689279 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=23 prog_fd=128 prog_id=48 flags=0 ret=0 errno=0
+[134.689861 pid=599 tid=708] native-loader jit-info prog_array-target fd=128 id=48 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835cc648 ksym1=0x0
+[134.691199 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=7 prog_fd=134 prog_id=53 flags=0 ret=0 errno=0
+[134.692047 pid=599 tid=708] native-loader jit-info prog_array-target fd=134 id=53 type=3 name=tail_handle_ipv tag=1abd822672e38a11 jited_len=9360 xlated_len=14392 nr_jited_ksyms=1 ksym0=0xffff8000835d09d0 ksym1=0x0
+[134.692883 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=36 prog_fd=107 prog_id=39 flags=0 ret=0 errno=0
+[134.693441 pid=599 tid=708] native-loader jit-info prog_array-target fd=107 id=39 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835bf5a8 ksym1=0x0
+[134.695877 pid=599 tid=708] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=104 key=38 prog_fd=57 prog_id=42 flags=0 ret=0 errno=0
+[134.696708 pid=599 tid=708] native-loader jit-info prog_array-target fd=57 id=42 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13400 xlated_len=21584 nr_jited_ksyms=1 ksym0=0xffff8000835c3318 ksym1=0x0
+[134.703254 pid=599 tid=626] BPF_LINK_CREATE prog_fd=109 target_fd=5 attach_type=46 flags=16
+[134.736030 pid=599 tid=626]   LINK_CREATE -> fd=123 errno=0 kernel_link_id=5
+[134.764608 pid=599 tid=626] BPF_LINK_CREATE prog_fd=58 target_fd=5 attach_type=47 flags=16
+[134.794079 pid=599 tid=626]   LINK_CREATE -> fd=123 errno=0 kernel_link_id=6
+[134.865184 pid=599 tid=599]   PROG_LOAD -> fd=91 errno=0 kernel_prog_id=54
+[134.878698 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=2022 hash=54c1fa2884cb3027 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.911276 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[134.912363 pid=599 tid=611]   MAP_CREATE -> fd=141 errno=0 kernel_map_id=68
+[134.921790 pid=599 tid=712] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[134.922910 pid=599 tid=712]   MAP_CREATE -> fd=149 errno=0 kernel_map_id=69
+[134.928484 pid=599 tid=712] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[134.929459 pid=599 tid=712]   MAP_CREATE -> fd=153 errno=0 kernel_map_id=70
+[134.935679 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=b59930903d5ad299 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=152 attach_btf_obj_fd=0 attach_prog_fd=0
+[134.996095 pid=599 tid=712]   PROG_LOAD -> fd=154 errno=0 kernel_prog_id=55
+[135.005807 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=d4ed5f950368fa24 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=152 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.009180 pid=599 tid=626]   PROG_LOAD -> fd=156 errno=0 kernel_prog_id=56
+[135.016650 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_contai insn_cnt=510 hash=af1131a39aacbc2f license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.049773 pid=599 tid=626]   PROG_LOAD -> fd=155 errno=0 kernel_prog_id=57
+[135.056349 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_arp insn_cnt=197 hash=ac11172d44e44aec license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.091695 pid=599 tid=611]   PROG_LOAD -> fd=157 errno=0 kernel_prog_id=58
+[135.098420 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy insn_cnt=1301 hash=1c4f5de675adcaca license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.167412 pid=599 tid=626]   PROG_LOAD -> fd=158 errno=0 kernel_prog_id=59
+[135.176023 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_in insn_cnt=1195 hash=3054943245d36c36 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.242257 pid=599 tid=626]   PROG_LOAD -> fd=159 errno=0 kernel_prog_id=60
+[135.257301 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_to_en insn_cnt=1568 hash=2270f04742e0122e license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.371094 pid=599 tid=611]   PROG_LOAD -> fd=160 errno=0 kernel_prog_id=61
+[135.375666 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=601 hash=255dec85f81abe8f license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.387929 pid=599 tid=712]   PROG_LOAD -> fd=162 errno=0 kernel_prog_id=62
+[135.395359 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=23648c0e8a950df3 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=152 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.415164 pid=599 tid=611]   PROG_LOAD -> fd=161 errno=0 kernel_prog_id=63
+[135.419968 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=178 hash=ee39db6a10d7e87a license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.442698 pid=599 tid=712]   PROG_LOAD -> fd=164 errno=0 kernel_prog_id=64
+[135.445014 pid=599 tid=611]   PROG_LOAD -> fd=163 errno=0 kernel_prog_id=65
+[135.446094 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=152 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.448032 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=13 prog_fd=160 prog_id=61 flags=0 ret=0 errno=0
+[135.449141 pid=599 tid=599] native-loader jit-info prog_array-target fd=160 id=61 type=3 name=tail_ipv4_to_en tag=27ca8e01b35b0dd7 jited_len=6472 xlated_len=10368 nr_jited_ksyms=1 ksym0=0xffff8000835dbd50 ksym1=0x0
+[135.450600 pid=599 tid=608]   PROG_LOAD -> fd=58 errno=0 kernel_prog_id=66
+[135.451302 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=45 prog_fd=161 prog_id=63 flags=0 ret=0 errno=0
+[135.451969 pid=599 tid=599] native-loader jit-info prog_array-target fd=161 id=63 type=3 name=tail_no_service tag=9c2de255a63b2f76 jited_len=3200 xlated_len=4920 nr_jited_ksyms=1 ksym0=0xffff8000835dff70 ksym1=0x0
+[135.452597 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=1 prog_fd=163 prog_id=65 flags=0 ret=0 errno=0
+[135.453403 pid=599 tid=599] native-loader jit-info prog_array-target fd=163 id=65 type=3 name=tail_drop_notif tag=17493b5dfc831c38 jited_len=472 xlated_len=696 nr_jited_ksyms=1 ksym0=0xffff8000835e10d0 ksym1=0x0
+[135.454049 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=17 prog_fd=127 prog_id=46 flags=0 ret=0 errno=0
+[135.454861 pid=599 tid=599] native-loader jit-info prog_array-target fd=127 id=46 type=3 name=tail_nodeport_r tag=d6d2e172087596dd jited_len=4176 xlated_len=6368 nr_jited_ksyms=1 ksym0=0xffff8000835c9718 ksym1=0x0
+[135.457112 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=11 prog_fd=130 prog_id=49 flags=0 ret=0 errno=0
+[135.457953 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=e98ae8a908116722 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=152 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.460270 pid=599 tid=599] native-loader jit-info prog_array-target fd=130 id=49 type=3 name=tail_ipv4_polic tag=5cc8eaf564b252b1 jited_len=6128 xlated_len=9904 nr_jited_ksyms=1 ksym0=0xffff8000835ccd28 ksym1=0x0
+[135.461092 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=30 prog_fd=133 prog_id=52 flags=0 ret=0 errno=0
+[135.461812 pid=599 tid=599] native-loader jit-info prog_array-target fd=133 id=52 type=3 name=tail_ipv4_ct_eg tag=4c9130241f09acf5 jited_len=6424 xlated_len=9592 nr_jited_ksyms=1 ksym0=0xffff8000835cef88 ksym1=0x0
+[135.462466 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=7 prog_fd=91 prog_id=54 flags=0 ret=0 errno=0
+[135.463076 pid=599 tid=599] native-loader jit-info prog_array-target fd=91 id=54 type=3 name=tail_handle_ipv tag=0481c3c74a1a5681 jited_len=7184 xlated_len=10984 nr_jited_ksyms=1 ksym0=0xffff8000835d3098 ksym1=0x0
+[135.463728 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=26 prog_fd=156 prog_id=56 flags=0 ret=0 errno=0
+[135.464304 pid=599 tid=599] native-loader jit-info prog_array-target fd=156 id=56 type=3 name=tail_handle_ipv tag=0c4d509e86c07e4b jited_len=6992 xlated_len=11104 nr_jited_ksyms=1 ksym0=0xffff8000835d5fb8 ksym1=0x0
+[135.464887 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=6 prog_fd=157 prog_id=58 flags=0 ret=0 errno=0
+[135.467769 pid=599 tid=599] native-loader jit-info prog_array-target fd=157 id=58 type=3 name=tail_handle_arp tag=b765989f1c3ad949 jited_len=1128 xlated_len=1616 nr_jited_ksyms=1 ksym0=0xffff8000835d8288 ksym1=0x0
+[135.469944 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=111 key=28 prog_fd=159 prog_id=60 flags=0 ret=0 errno=0
+[135.470914 pid=599 tid=599] native-loader jit-info prog_array-target fd=159 id=60 type=3 name=tail_ipv4_ct_in tag=efbd688ee1f0f73a jited_len=6240 xlated_len=9224 nr_jited_ksyms=1 ksym0=0xffff8000835da3c8 ksym1=0x0
+[135.478891 pid=599 tid=599] BPF_LINK_CREATE prog_fd=155 target_fd=7 attach_type=46 flags=16
+[135.510581 pid=599 tid=599]   LINK_CREATE -> fd=165 errno=0 kernel_link_id=7
+[135.535121 pid=599 tid=626]   PROG_LOAD -> fd=166 errno=0 kernel_prog_id=67
+[135.539525 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=4cdffae03654b3cb license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=70 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.600870 pid=599 tid=626]   PROG_LOAD -> fd=119 errno=0 kernel_prog_id=68
+[135.617687 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=3ad33cb4f7d584b5 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.689910 pid=599 tid=599] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[135.691174 pid=599 tid=599]   MAP_CREATE -> fd=169 errno=0 kernel_map_id=71
+[135.692121 pid=599 tid=599] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_00
+[135.693214 pid=599 tid=599]   MAP_CREATE -> fd=168 errno=0 kernel_map_id=72
+[135.698351 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=18 max_entries=1 name=cilium_nodeport
+[135.700589 pid=599 tid=608]   MAP_CREATE -> fd=175 errno=0 kernel_map_id=73
+[135.709869 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=249 max_entries=1 name=.rodata.config
+[135.711524 pid=599 tid=608]   MAP_CREATE -> fd=178 errno=0 kernel_map_id=74
+[135.715015 pid=599 tid=608] BPF_MAP_CREATE type=6 key_size=4 value_size=60 max_entries=1 name=cilium_tail_cal
+[135.715850 pid=599 tid=608]   MAP_CREATE -> fd=181 errno=0 kernel_map_id=75
+[135.739016 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_eg insn_cnt=1238 hash=333467c2da1042e2 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.827460 pid=599 tid=608]   PROG_LOAD -> fd=183 errno=0 kernel_prog_id=69
+[135.839080 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=2022 hash=029bdf2899e73e8d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.907593 pid=599 tid=626]   PROG_LOAD -> fd=184 errno=0 kernel_prog_id=70
+[135.937905 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=cd044ad8ce035b47 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[135.978160 pid=599 tid=608]   PROG_LOAD -> fd=186 errno=0 kernel_prog_id=71
+[135.986738 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_containe insn_cnt=686 hash=49fc9735e17fd358 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.001244 pid=599 tid=626]   PROG_LOAD -> fd=185 errno=0 kernel_prog_id=72
+[136.012324 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=5fb8b16a6631bebb license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.040348 pid=599 tid=608]   PROG_LOAD -> fd=187 errno=0 kernel_prog_id=73
+[136.042986 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy_ insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.046889 pid=599 tid=608]   PROG_LOAD -> fd=188 errno=0 kernel_prog_id=74
+[136.051076 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=178 hash=bca2ff53aad27c48 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.093876 pid=599 tid=608]   PROG_LOAD -> fd=189 errno=0 kernel_prog_id=75
+[136.103954 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1404 hash=63abc1e6d54cb04c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.244474 pid=599 tid=712]   PROG_LOAD -> fd=190 errno=0 kernel_prog_id=76
+[136.251958 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=857be5f981fec6ba license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.346884 pid=599 tid=712]   PROG_LOAD -> fd=191 errno=0 kernel_prog_id=77
+[136.354204 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=f09e4ca372b37161 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.379307 pid=599 tid=608]   PROG_LOAD -> fd=193 errno=0 kernel_prog_id=78
+[136.386019 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_contai insn_cnt=510 hash=8e0aa8f066788db8 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.398066 pid=599 tid=712]   PROG_LOAD -> fd=192 errno=0 kernel_prog_id=79
+[136.406948 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=2da3bfd2a355b566 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.433575 pid=599 tid=599]   PROG_LOAD -> fd=194 errno=0 kernel_prog_id=80
+[136.441483 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy insn_cnt=1301 hash=a470324bab53fafb license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.466786 pid=599 tid=611]   PROG_LOAD -> fd=195 errno=0 kernel_prog_id=81
+[136.470860 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=15 prog_fd=191 prog_id=77 flags=0 ret=0 errno=0
+[136.471710 pid=599 tid=611] native-loader jit-info prog_array-target fd=191 id=77 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835edf08 ksym1=0x0
+[136.472638 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=1 prog_fd=192 prog_id=79 flags=0 ret=0 errno=0
+[136.473526 pid=599 tid=611] native-loader jit-info prog_array-target fd=192 id=79 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835f1a98 ksym1=0x0
+[136.474534 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=45 prog_fd=195 prog_id=81 flags=0 ret=0 errno=0
+[136.475365 pid=599 tid=611] native-loader jit-info prog_array-target fd=195 id=81 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff8000835f22d0 ksym1=0x0
+[136.480262 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=7 prog_fd=162 prog_id=62 flags=0 ret=0 errno=0
+[136.482158 pid=599 tid=611] native-loader jit-info prog_array-target fd=162 id=62 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff8000835dd860 ksym1=0x0
+[136.483807 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=23 prog_fd=119 prog_id=68 flags=0 ret=0 errno=0
+[136.484798 pid=599 tid=611] native-loader jit-info prog_array-target fd=119 id=68 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835e2ae0 ksym1=0x0
+[136.485728 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=38 prog_fd=184 prog_id=70 flags=0 ret=0 errno=0
+[136.486627 pid=599 tid=611] native-loader jit-info prog_array-target fd=184 id=70 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff8000835e4bc8 ksym1=0x0
+[136.487537 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=149 key=36 prog_fd=190 prog_id=76 flags=0 ret=0 errno=0
+[136.488103 pid=599 tid=611] native-loader jit-info prog_array-target fd=190 id=76 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835eb6e8 ksym1=0x0
+[136.492165 pid=599 tid=712] BPF_LINK_CREATE prog_fd=164 target_fd=4 attach_type=46 flags=16
+[136.524517 pid=599 tid=626]   PROG_LOAD -> fd=131 errno=0 kernel_prog_id=82
+[136.531258 pid=599 tid=712]   LINK_CREATE -> fd=197 errno=0 kernel_link_id=8
+[136.539078 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_in insn_cnt=1195 hash=f1ff97e51052f7ee license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=182 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.624150 pid=599 tid=626]   PROG_LOAD -> fd=197 errno=0 kernel_prog_id=83
+[136.664229 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_to_en insn_cnt=1568 hash=bd53d8178cb00093 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=164 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.674500 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[136.676335 pid=599 tid=611]   MAP_CREATE -> fd=198 errno=0 kernel_map_id=76
+[136.680374 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[136.681337 pid=599 tid=611]   MAP_CREATE -> fd=203 errno=0 kernel_map_id=77
+[136.696410 pid=599 tid=599] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[136.697742 pid=599 tid=599]   MAP_CREATE -> fd=216 errno=0 kernel_map_id=78
+[136.702322 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=7980c100d58defda license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=218 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.755290 pid=599 tid=599]   PROG_LOAD -> fd=219 errno=0 kernel_prog_id=84
+[136.760418 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=917abc54886efb85 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=218 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.802581 pid=599 tid=626]   PROG_LOAD -> fd=221 errno=0 kernel_prog_id=85
+[136.815335 pid=599 tid=599]   PROG_LOAD -> fd=222 errno=0 kernel_prog_id=86
+[136.817268 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=220 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.818143 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_r insn_cnt=788 hash=9a38be4f444c9bae license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=164 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.820239 pid=599 tid=599]   PROG_LOAD -> fd=218 errno=0 kernel_prog_id=87
+[136.828427 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=d42e916d1b7a2fa4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=220 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.886625 pid=599 tid=599]   PROG_LOAD -> fd=223 errno=0 kernel_prog_id=88
+[136.887628 pid=599 tid=626]   PROG_LOAD -> fd=225 errno=0 kernel_prog_id=89
+[136.893525 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=601 hash=24590ba5129a1714 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=164 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.895372 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=098c1139e75127c1 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=220 attach_btf_obj_fd=0 attach_prog_fd=0
+[136.948967 pid=599 tid=626]   PROG_LOAD -> fd=224 errno=0 kernel_prog_id=90
+[136.953447 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_arp insn_cnt=197 hash=2b390f446ac0ffd7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=164 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.001937 pid=599 tid=626]   PROG_LOAD -> fd=226 errno=0 kernel_prog_id=91
+[137.014976 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_polic insn_cnt=1681 hash=1216d53fcb3a8715 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=227 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.131045 pid=599 tid=712]   PROG_LOAD -> fd=164 errno=0 kernel_prog_id=92
+[137.135340 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=11 prog_fd=164 prog_id=92 flags=0 ret=0 errno=0
+[137.136217 pid=599 tid=712] native-loader jit-info prog_array-target fd=164 id=92 type=3 name=tail_ipv4_polic tag=5cc8eaf564b252b1 jited_len=6128 xlated_len=9904 nr_jited_ksyms=1 ksym0=0xffff8000835fbb38 ksym1=0x0
+[137.137552 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=30 prog_fd=183 prog_id=69 flags=0 ret=0 errno=0
+[137.138326 pid=599 tid=712] native-loader jit-info prog_array-target fd=183 id=69 type=3 name=tail_ipv4_ct_eg tag=4c9130241f09acf5 jited_len=6424 xlated_len=9592 nr_jited_ksyms=1 ksym0=0xffff8000835e31a0 ksym1=0x0
+[137.138920 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=26 prog_fd=186 prog_id=71 flags=0 ret=0 errno=0
+[137.139620 pid=599 tid=712] native-loader jit-info prog_array-target fd=186 id=71 type=3 name=tail_handle_ipv tag=0c4d509e86c07e4b jited_len=6992 xlated_len=11104 nr_jited_ksyms=1 ksym0=0xffff8000835e8520 ksym1=0x0
+[137.140488 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=1 prog_fd=189 prog_id=75 flags=0 ret=0 errno=0
+[137.141387 pid=599 tid=712] native-loader jit-info prog_array-target fd=189 id=75 type=3 name=tail_drop_notif tag=17493b5dfc831c38 jited_len=472 xlated_len=696 nr_jited_ksyms=1 ksym0=0xffff8000835eb4d0 ksym1=0x0
+[137.141954 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=7 prog_fd=193 prog_id=78 flags=0 ret=0 errno=0
+[137.142965 pid=599 tid=712] native-loader jit-info prog_array-target fd=193 id=78 type=3 name=tail_handle_ipv tag=0481c3c74a1a5681 jited_len=7184 xlated_len=10984 nr_jited_ksyms=1 ksym0=0xffff8000835efc88 ksym1=0x0
+[137.144041 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=28 prog_fd=197 prog_id=83 flags=0 ret=0 errno=0
+[137.144897 pid=599 tid=712] native-loader jit-info prog_array-target fd=197 id=83 type=3 name=tail_ipv4_ct_in tag=efbd688ee1f0f73a jited_len=6240 xlated_len=9224 nr_jited_ksyms=1 ksym0=0xffff8000835f4c50 ksym1=0x0
+[137.145898 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=13 prog_fd=221 prog_id=85 flags=0 ret=0 errno=0
+[137.147174 pid=599 tid=712] native-loader jit-info prog_array-target fd=221 id=85 type=3 name=tail_ipv4_to_en tag=27ca8e01b35b0dd7 jited_len=6472 xlated_len=10368 nr_jited_ksyms=1 ksym0=0xffff8000835f6808 ksym1=0x0
+[137.148535 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=17 prog_fd=225 prog_id=89 flags=0 ret=0 errno=0
+[137.149203 pid=599 tid=611] native-loader jit-info prog_array-target fd=225 id=89 type=3 name=tail_nodeport_r tag=d6d2e172087596dd jited_len=4176 xlated_len=6368 nr_jited_ksyms=1 ksym0=0xffff8000835f9728 ksym1=0x0
+[137.149642 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=45 prog_fd=224 prog_id=90 flags=0 ret=0 errno=0
+[137.150376 pid=599 tid=611] native-loader jit-info prog_array-target fd=224 id=90 type=3 name=tail_no_service tag=9c2de255a63b2f76 jited_len=3200 xlated_len=4920 nr_jited_ksyms=1 ksym0=0xffff8000835fa8d8 ksym1=0x0
+[137.151110 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=168 key=6 prog_fd=226 prog_id=91 flags=0 ret=0 errno=0
+[137.152176 pid=599 tid=611] native-loader jit-info prog_array-target fd=226 id=91 type=3 name=tail_handle_arp tag=b765989f1c3ad949 jited_len=1128 xlated_len=1616 nr_jited_ksyms=1 ksym0=0xffff8000835fb608 ksym1=0x0
+[137.156438 pid=599 tid=611] BPF_LINK_UPDATE link_fd=227 new_prog_fd=194 flags=0 old_prog_fd=0
+[137.157549 pid=599 tid=611]   LINK_UPDATE -> ret=0 errno=0
+[137.172814 pid=599 tid=708]   PROG_LOAD -> fd=229 errno=0 kernel_prog_id=93
+[137.181975 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=b896f12bbeaea27a license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.288446 pid=599 tid=712]   PROG_LOAD -> fd=172 errno=0 kernel_prog_id=94
+[137.299922 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=2307035c78da3779 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.538463 pid=599 tid=712]   PROG_LOAD -> fd=170 errno=0 kernel_prog_id=95
+[137.548934 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=fcdc4e830b2887e4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.622344 pid=599 tid=712]   PROG_LOAD -> fd=187 errno=0 kernel_prog_id=96
+[137.631241 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=470e22ef782ca20e license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[137.689755 pid=599 tid=708]   PROG_LOAD -> fd=188 errno=0 kernel_prog_id=97
+[137.704387 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=a3da281426fa4856 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.014272 pid=599 tid=708]   PROG_LOAD -> fd=194 errno=0 kernel_prog_id=98
+[138.026083 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=5a38efc8cf6cda47 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.100965 pid=599 tid=708]   PROG_LOAD -> fd=220 errno=0 kernel_prog_id=99
+[138.111734 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=4a6d739aa9198802 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=131 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.204754 pid=599 tid=712]   PROG_LOAD -> fd=227 errno=0 kernel_prog_id=100
+[138.207240 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=36 prog_fd=170 prog_id=95 flags=0 ret=0 errno=0
+[138.208113 pid=599 tid=712] native-loader jit-info prog_array-target fd=170 id=95 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff800083601920 ksym1=0x0
+[138.209643 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=38 prog_fd=194 prog_id=98 flags=0 ret=0 errno=0
+[138.211172 pid=599 tid=712] native-loader jit-info prog_array-target fd=194 id=98 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff800083604158 ksym1=0x0
+[138.211947 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=1 prog_fd=219 prog_id=84 flags=0 ret=0 errno=0
+[138.212601 pid=599 tid=712] native-loader jit-info prog_array-target fd=219 id=84 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835f65d8 ksym1=0x0
+[138.213359 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=23 prog_fd=222 prog_id=86 flags=0 ret=0 errno=0
+[138.214630 pid=599 tid=712] native-loader jit-info prog_array-target fd=222 id=86 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835f8320 ksym1=0x0
+[138.215471 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=45 prog_fd=223 prog_id=88 flags=0 ret=0 errno=0
+[138.216498 pid=599 tid=712] native-loader jit-info prog_array-target fd=223 id=88 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff8000835f89c8 ksym1=0x0
+[138.217354 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=7 prog_fd=229 prog_id=93 flags=0 ret=0 errno=0
+[138.218178 pid=599 tid=712] native-loader jit-info prog_array-target fd=229 id=93 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff8000835fd490 ksym1=0x0
+[138.218899 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=198 key=15 prog_fd=172 prog_id=94 flags=0 ret=0 errno=0
+[138.219496 pid=599 tid=712] native-loader jit-info prog_array-target fd=172 id=94 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835ffb90 ksym1=0x0
+[138.222470 pid=599 tid=712] BPF_LINK_CREATE prog_fd=187 target_fd=3 attach_type=46 flags=16
+[138.250519 pid=599 tid=712]   LINK_CREATE -> fd=131 errno=0 kernel_link_id=9
+[138.256295 pid=599 tid=712] BPF_LINK_CREATE prog_fd=227 target_fd=3 attach_type=47 flags=16
+[138.290682 pid=599 tid=712]   LINK_CREATE -> fd=131 errno=0 kernel_link_id=10
+[138.447380 pid=599 tid=712] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ho
+[138.449434 pid=599 tid=712]   MAP_CREATE -> fd=237 errno=0 kernel_map_id=79
+[138.460002 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[138.462345 pid=599 tid=708]   MAP_CREATE -> fd=243 errno=0 kernel_map_id=80
+[138.468917 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[138.469846 pid=599 tid=708]   MAP_CREATE -> fd=244 errno=0 kernel_map_id=81
+[138.480842 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=04e7fa61408ac542 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.542972 pid=599 tid=708]   PROG_LOAD -> fd=249 errno=0 kernel_prog_id=101
+[138.556419 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=56e199150dd32492 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.886581 pid=599 tid=708]   PROG_LOAD -> fd=250 errno=0 kernel_prog_id=102
+[138.893851 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=765dc53d6da99b93 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[138.997913 pid=599 tid=708]   PROG_LOAD -> fd=251 errno=0 kernel_prog_id=103
+[139.007151 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=da01cafb781ef785 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.075648 pid=599 tid=626]   PROG_LOAD -> fd=252 errno=0 kernel_prog_id=104
+[139.087595 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=cb8b275506147b23 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.163674 pid=599 tid=599]   PROG_LOAD -> fd=253 errno=0 kernel_prog_id=105
+[139.172068 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=5b9c73abb7d580ec license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.248525 pid=599 tid=599]   PROG_LOAD -> fd=254 errno=0 kernel_prog_id=106
+[139.256521 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=375ef77690a5438e license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.419843 pid=599 tid=626]   PROG_LOAD -> fd=255 errno=0 kernel_prog_id=107
+[139.426275 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=1a5d8b0b057cfbfc license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.484037 pid=599 tid=626]   PROG_LOAD -> fd=256 errno=0 kernel_prog_id=108
+[139.493864 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=e1fab8794ceed333 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[139.748016 pid=599 tid=626]   PROG_LOAD -> fd=257 errno=0 kernel_prog_id=109
+[139.757350 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=95baa3bcfa979bab license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[140.081620 pid=599 tid=712]   PROG_LOAD -> fd=258 errno=0 kernel_prog_id=110
+[140.086102 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=248 attach_btf_obj_fd=0 attach_prog_fd=0
+[140.090971 pid=599 tid=712]   PROG_LOAD -> fd=259 errno=0 kernel_prog_id=111
+[140.093007 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=15 prog_fd=255 prog_id=107 flags=0 ret=0 errno=0
+[140.093897 pid=599 tid=712] native-loader jit-info prog_array-target fd=255 id=107 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff800083611a50 ksym1=0x0
+[140.095028 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=23 prog_fd=256 prog_id=108 flags=0 ret=0 errno=0
+[140.095983 pid=599 tid=712] native-loader jit-info prog_array-target fd=256 id=108 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835d98a0 ksym1=0x0
+[140.096637 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=36 prog_fd=257 prog_id=109 flags=0 ret=0 errno=0
+[140.098659 pid=599 tid=712] native-loader jit-info prog_array-target fd=257 id=109 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000836137d0 ksym1=0x0
+[140.099599 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=7 prog_fd=258 prog_id=110 flags=0 ret=0 errno=0
+[140.100293 pid=599 tid=712] native-loader jit-info prog_array-target fd=258 id=110 type=3 name=tail_handle_ipv tag=1abd822672e38a11 jited_len=9360 xlated_len=14392 nr_jited_ksyms=1 ksym0=0xffff800083616010 ksym1=0x0
+[140.101104 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=38 prog_fd=250 prog_id=102 flags=0 ret=0 errno=0
+[140.101715 pid=599 tid=712] native-loader jit-info prog_array-target fd=250 id=102 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13400 xlated_len=21584 nr_jited_ksyms=1 ksym0=0xffff80008360a558 ksym1=0x0
+[140.103192 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=237 key=1 prog_fd=252 prog_id=104 flags=0 ret=0 errno=0
+[140.104097 pid=599 tid=712] native-loader jit-info prog_array-target fd=252 id=104 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835d7c88 ksym1=0x0
+[140.106472 pid=599 tid=599] BPF_LINK_UPDATE link_fd=248 new_prog_fd=249 flags=0 old_prog_fd=0
+[140.107327 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[140.110442 pid=599 tid=599] BPF_LINK_UPDATE link_fd=248 new_prog_fd=254 flags=0 old_prog_fd=0
+[140.111282 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[140.223310 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[140.224466 pid=599 tid=708]   MAP_CREATE -> fd=254 errno=0 kernel_map_id=82
+[140.229674 pid=599 tid=712] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[140.230440 pid=599 tid=712]   MAP_CREATE -> fd=263 errno=0 kernel_map_id=83
+[140.232611 pid=599 tid=712] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[140.233757 pid=599 tid=712]   MAP_CREATE -> fd=266 errno=0 kernel_map_id=84
+[140.254991 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=40f71b429d0ceeda license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[140.502816 pid=599 tid=708]   PROG_LOAD -> fd=278 errno=0 kernel_prog_id=112
+[140.514847 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=ca54cca8755feb15 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[140.793639 pid=599 tid=708]   PROG_LOAD -> fd=279 errno=0 kernel_prog_id=113
+[140.811994 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=3ac3290e71dc0484 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.123629 pid=599 tid=611]   PROG_LOAD -> fd=280 errno=0 kernel_prog_id=114
+[141.133037 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=2819b58f90b7503c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.223595 pid=599 tid=611]   PROG_LOAD -> fd=281 errno=0 kernel_prog_id=115
+[141.229017 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=a7fe326730514ddb license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.289702 pid=599 tid=611]   PROG_LOAD -> fd=282 errno=0 kernel_prog_id=116
+[141.299827 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=11b0720cb95a9a59 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.416057 pid=599 tid=611]   PROG_LOAD -> fd=283 errno=0 kernel_prog_id=117
+[141.420969 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=4ffeabc1b4a2e0c7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.485027 pid=599 tid=611]   PROG_LOAD -> fd=284 errno=0 kernel_prog_id=118
+[141.491865 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=b6d16d06ff2e449b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.558463 pid=599 tid=611]   PROG_LOAD -> fd=285 errno=0 kernel_prog_id=119
+[141.567320 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=5e1413949d2b2dfa license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.667705 pid=599 tid=611]   PROG_LOAD -> fd=286 errno=0 kernel_prog_id=120
+[141.671826 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.675883 pid=599 tid=611]   PROG_LOAD -> fd=287 errno=0 kernel_prog_id=121
+[141.681738 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=04f5b12365c13cb0 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.755006 pid=599 tid=611]   PROG_LOAD -> fd=288 errno=0 kernel_prog_id=122
+[141.768767 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=2fc12ac7c7d84da5 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=277 attach_btf_obj_fd=0 attach_prog_fd=0
+[141.831646 pid=599 tid=599] BPF_MAP_CREATE type=11 key_size=12 value_size=12 max_entries=16384 name=cilium_policy_v
+[141.832682 pid=599 tid=599]   MAP_CREATE -> fd=292 errno=0 kernel_map_id=85
+[141.858854 pid=599 tid=611]   PROG_LOAD -> fd=289 errno=0 kernel_prog_id=123
+[141.861021 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=23 prog_fd=284 prog_id=118 flags=0 ret=0 errno=0
+[141.862041 pid=599 tid=611] native-loader jit-info prog_array-target fd=284 id=118 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff800083622ce0 ksym1=0x0
+[141.863001 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=45 prog_fd=288 prog_id=122 flags=0 ret=0 errno=0
+[141.863986 pid=599 tid=611] native-loader jit-info prog_array-target fd=288 id=122 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff800083624ba8 ksym1=0x0
+[141.865164 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=36 prog_fd=278 prog_id=112 flags=0 ret=0 errno=0
+[141.868385 pid=599 tid=611] native-loader jit-info prog_array-target fd=278 id=112 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000836186e8 ksym1=0x0
+[141.870419 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=7 prog_fd=279 prog_id=113 flags=0 ret=0 errno=0
+[141.873010 pid=599 tid=611] native-loader jit-info prog_array-target fd=279 id=113 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff80008361af10 ksym1=0x0
+[141.873839 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=38 prog_fd=280 prog_id=114 flags=0 ret=0 errno=0
+[141.874504 pid=599 tid=611] native-loader jit-info prog_array-target fd=280 id=114 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff80008361d618 ksym1=0x0
+[141.875047 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=1 prog_fd=282 prog_id=116 flags=0 ret=0 errno=0
+[141.875845 pid=599 tid=611] native-loader jit-info prog_array-target fd=282 id=116 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835c2ee0 ksym1=0x0
+[141.876534 pid=599 tid=611] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=263 key=15 prog_fd=283 prog_id=117 flags=0 ret=0 errno=0
+[141.878152 pid=599 tid=611] native-loader jit-info prog_array-target fd=283 id=117 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff800083620f48 ksym1=0x0
+[141.879984 pid=599 tid=708] BPF_LINK_UPDATE link_fd=277 new_prog_fd=285 flags=0 old_prog_fd=0
+[141.882276 pid=599 tid=708]   LINK_UPDATE -> ret=0 errno=0
+[141.990952 pid=599 tid=599] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[141.992274 pid=599 tid=599]   MAP_CREATE -> fd=294 errno=0 kernel_map_id=86
+[141.993472 pid=599 tid=712] BPF_MAP_CREATE type=6 key_size=4 value_size=18 max_entries=1 name=cilium_nodeport
+[141.994242 pid=599 tid=712]   MAP_CREATE -> fd=296 errno=0 kernel_map_id=87
+[142.000668 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[142.001571 pid=599 tid=611]   MAP_CREATE -> fd=310 errno=0 kernel_map_id=88
+[142.006111 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[142.007243 pid=599 tid=611]   MAP_CREATE -> fd=320 errno=0 kernel_map_id=89
+[142.012458 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=249 max_entries=1 name=.rodata.config
+[142.013397 pid=599 tid=708]   MAP_CREATE -> fd=327 errno=0 kernel_map_id=90
+[142.014551 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=325 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.016250 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[142.017353 pid=599 tid=599]   PROG_LOAD -> fd=329 errno=0 kernel_prog_id=124
+[142.018079 pid=599 tid=708]   MAP_CREATE -> fd=330 errno=0 kernel_map_id=91
+[142.024282 pid=599 tid=611] BPF_MAP_CREATE type=6 key_size=4 value_size=60 max_entries=1 name=cilium_tail_cal
+[142.025526 pid=599 tid=611]   MAP_CREATE -> fd=334 errno=0 kernel_map_id=92
+[142.027655 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=578eaa5b46a1b494 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.028468 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_01
+[142.029347 pid=599 tid=611]   MAP_CREATE -> fd=333 errno=0 kernel_map_id=93
+[142.064035 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1404 hash=db5eccf2235a53e1 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.315784 pid=599 tid=708]   PROG_LOAD -> fd=337 errno=0 kernel_prog_id=125
+[142.326530 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=088d0e92ce7e091d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.370203 pid=599 tid=611]   PROG_LOAD -> fd=339 errno=0 kernel_prog_id=126
+[142.375987 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=601 hash=6c8075dfc98f3d66 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.413678 pid=599 tid=708]   PROG_LOAD -> fd=338 errno=0 kernel_prog_id=127
+[142.440831 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=e1ee25768a54dee3 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.465551 pid=599 tid=611]   PROG_LOAD -> fd=340 errno=0 kernel_prog_id=128
+[142.475209 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_containe insn_cnt=686 hash=08117bf98561ae5e license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.524297 pid=599 tid=626]   PROG_LOAD -> fd=341 errno=0 kernel_prog_id=129
+[142.543303 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=dda1b06b4224f8dc license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.565096 pid=599 tid=611]   PROG_LOAD -> fd=342 errno=0 kernel_prog_id=130
+[142.576104 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_to_en insn_cnt=1568 hash=acf9cb711b88d575 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.736353 pid=599 tid=611]   PROG_LOAD -> fd=343 errno=0 kernel_prog_id=131
+[142.744567 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_eg insn_cnt=1238 hash=0300772da2266795 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.852976 pid=599 tid=626]   PROG_LOAD -> fd=344 errno=0 kernel_prog_id=132
+[142.858169 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=644b3a100c078d13 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.866163 pid=599 tid=611]   PROG_LOAD -> fd=346 errno=0 kernel_prog_id=133
+[142.869899 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_arp insn_cnt=197 hash=24df91aacde66215 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=336 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.930602 pid=599 tid=626]   PROG_LOAD -> fd=345 errno=0 kernel_prog_id=134
+[142.938407 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=33cd276075edd48a license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[142.951145 pid=599 tid=611]   PROG_LOAD -> fd=347 errno=0 kernel_prog_id=135
+[142.957963 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=178 hash=5e14e21ca6e0e8ea license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=348 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.023634 pid=599 tid=708]   PROG_LOAD -> fd=336 errno=0 kernel_prog_id=136
+[143.033006 pid=599 tid=611]   PROG_LOAD -> fd=350 errno=0 kernel_prog_id=137
+[143.038195 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=eefb454bc3fcb1e7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.043572 pid=599 tid=715] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy insn_cnt=1301 hash=7e2b1dd15024c914 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=348 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.149590 pid=599 tid=712]   PROG_LOAD -> fd=352 errno=0 kernel_prog_id=139
+[143.153360 pid=599 tid=715]   PROG_LOAD -> fd=349 errno=0 kernel_prog_id=138
+[143.154904 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=cd59fb1db17d83e6 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.201024 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=2022 hash=3e66464fb9d17ef1 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=353 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.245211 pid=599 tid=712]   PROG_LOAD -> fd=348 errno=0 kernel_prog_id=140
+[143.283021 pid=599 tid=715] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=069079f5c518fe37 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=332 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.380132 pid=599 tid=626]   PROG_LOAD -> fd=64 errno=0 kernel_prog_id=142
+[143.386008 pid=599 tid=715]   PROG_LOAD -> fd=57 errno=0 kernel_prog_id=141
+[143.387130 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_contai insn_cnt=510 hash=118d9334b229b91a license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.398635 pid=599 tid=715] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=4cb1b2b803eeaa25 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=70 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.430287 pid=599 tid=626]   PROG_LOAD -> fd=71 errno=0 kernel_prog_id=143
+[143.435789 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_r insn_cnt=788 hash=065b968a17d08613 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.492030 pid=599 tid=626]   PROG_LOAD -> fd=76 errno=0 kernel_prog_id=144
+[143.499742 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_in insn_cnt=1195 hash=ce968c37e180df0d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.565115 pid=599 tid=712]   PROG_LOAD -> fd=77 errno=0 kernel_prog_id=145
+[143.567474 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy_ insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.571985 pid=599 tid=712]   PROG_LOAD -> fd=78 errno=0 kernel_prog_id=146
+[143.583908 pid=599 tid=712] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_polic insn_cnt=1681 hash=586c732f1d898d73 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=58 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.607628 pid=599 tid=715]   PROG_LOAD -> fd=79 errno=0 kernel_prog_id=147
+[143.615714 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=832e4d168274cd60 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=70 attach_btf_obj_fd=0 attach_prog_fd=0
+[143.653787 pid=599 tid=626]   PROG_LOAD -> fd=80 errno=0 kernel_prog_id=148
+[143.656294 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=38 prog_fd=344 prog_id=132 flags=0 ret=0 errno=0
+[143.657235 pid=599 tid=626] native-loader jit-info prog_array-target fd=344 id=132 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff8000836303d0 ksym1=0x0
+[143.657906 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=23 prog_fd=345 prog_id=134 flags=0 ret=0 errno=0
+[143.658512 pid=599 tid=626] native-loader jit-info prog_array-target fd=345 id=134 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff800083635748 ksym1=0x0
+[143.659195 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=45 prog_fd=336 prog_id=136 flags=0 ret=0 errno=0
+[143.660049 pid=599 tid=626] native-loader jit-info prog_array-target fd=336 id=136 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff800083636328 ksym1=0x0
+[143.661631 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=1 prog_fd=348 prog_id=140 flags=0 ret=0 errno=0
+[143.662289 pid=599 tid=626] native-loader jit-info prog_array-target fd=348 id=140 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835e0c90 ksym1=0x0
+[143.662936 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=15 prog_fd=57 prog_id=141 flags=0 ret=0 errno=0
+[143.663733 pid=599 tid=626] native-loader jit-info prog_array-target fd=57 id=141 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff80008363a488 ksym1=0x0
+[143.664338 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=36 prog_fd=79 prog_id=147 flags=0 ret=0 errno=0
+[143.664839 pid=599 tid=626] native-loader jit-info prog_array-target fd=79 id=147 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835c3190 ksym1=0x0
+[143.665370 pid=599 tid=626] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=310 key=7 prog_fd=337 prog_id=125 flags=0 ret=0 errno=0
+[143.665940 pid=599 tid=626] native-loader jit-info prog_array-target fd=337 id=125 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff8000836269f0 ksym1=0x0
+[143.667879 pid=599 tid=611] BPF_LINK_UPDATE link_fd=70 new_prog_fd=341 flags=0 old_prog_fd=0
+[143.668994 pid=599 tid=611]   LINK_UPDATE -> ret=0 errno=0
+[143.672374 pid=599 tid=611] BPF_LINK_UPDATE link_fd=70 new_prog_fd=352 flags=0 old_prog_fd=0
+[143.673138 pid=599 tid=611]   LINK_UPDATE -> ret=0 errno=0
+[143.682512 pid=599 tid=712]   PROG_LOAD -> fd=82 errno=0 kernel_prog_id=149
+[143.684430 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=30 prog_fd=346 prog_id=133 flags=0 ret=0 errno=0
+[143.685145 pid=599 tid=712] native-loader jit-info prog_array-target fd=346 id=133 type=3 name=tail_ipv4_ct_eg tag=4c9130241f09acf5 jited_len=6424 xlated_len=9592 nr_jited_ksyms=1 ksym0=0xffff800083633d18 ksym1=0x0
+[143.685951 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=6 prog_fd=347 prog_id=135 flags=0 ret=0 errno=0
+[143.686700 pid=599 tid=712] native-loader jit-info prog_array-target fd=347 id=135 type=3 name=tail_handle_arp tag=b765989f1c3ad949 jited_len=1128 xlated_len=1616 nr_jited_ksyms=1 ksym0=0xffff800083635e10 ksym1=0x0
+[143.687456 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=1 prog_fd=350 prog_id=137 flags=0 ret=0 errno=0
+[143.688247 pid=599 tid=712] native-loader jit-info prog_array-target fd=350 id=137 type=3 name=tail_drop_notif tag=17493b5dfc831c38 jited_len=472 xlated_len=696 nr_jited_ksyms=1 ksym0=0xffff8000835d7ed0 ksym1=0x0
+[143.688875 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=26 prog_fd=64 prog_id=142 flags=0 ret=0 errno=0
+[143.689913 pid=599 tid=712] native-loader jit-info prog_array-target fd=64 id=142 type=3 name=tail_handle_ipv tag=0c4d509e86c07e4b jited_len=6976 xlated_len=11104 nr_jited_ksyms=1 ksym0=0xffff80008363c210 ksym1=0x0
+[143.690623 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=17 prog_fd=76 prog_id=144 flags=0 ret=0 errno=0
+[143.691279 pid=599 tid=712] native-loader jit-info prog_array-target fd=76 id=144 type=3 name=tail_nodeport_r tag=d6d2e172087596dd jited_len=4176 xlated_len=6368 nr_jited_ksyms=1 ksym0=0xffff8000835bfbb8 ksym1=0x0
+[143.692201 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=28 prog_fd=77 prog_id=145 flags=0 ret=0 errno=0
+[143.692941 pid=599 tid=712] native-loader jit-info prog_array-target fd=77 id=145 type=3 name=tail_ipv4_ct_in tag=efbd688ee1f0f73a jited_len=6240 xlated_len=9224 nr_jited_ksyms=1 ksym0=0xffff8000835c0d50 ksym1=0x0
+[143.693623 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=11 prog_fd=82 prog_id=149 flags=0 ret=0 errno=0
+[143.694492 pid=599 tid=712] native-loader jit-info prog_array-target fd=82 id=149 type=3 name=tail_ipv4_polic tag=5cc8eaf564b252b1 jited_len=6112 xlated_len=9904 nr_jited_ksyms=1 ksym0=0xffff8000835c59c8 ksym1=0x0
+[143.695244 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=7 prog_fd=339 prog_id=126 flags=0 ret=0 errno=0
+[143.696078 pid=599 tid=712] native-loader jit-info prog_array-target fd=339 id=126 type=3 name=tail_handle_ipv tag=0481c3c74a1a5681 jited_len=7184 xlated_len=10984 nr_jited_ksyms=1 ksym0=0xffff8000836290c8 ksym1=0x0
+[143.696687 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=45 prog_fd=340 prog_id=128 flags=0 ret=0 errno=0
+[143.697260 pid=599 tid=712] native-loader jit-info prog_array-target fd=340 id=128 type=3 name=tail_no_service tag=9c2de255a63b2f76 jited_len=3200 xlated_len=4920 nr_jited_ksyms=1 ksym0=0xffff80008362c1b0 ksym1=0x0
+[143.698922 pid=599 tid=712] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_01 map_fd=333 key=13 prog_fd=343 prog_id=131 flags=0 ret=0 errno=0
+[143.699630 pid=599 tid=712] native-loader jit-info prog_array-target fd=343 id=131 type=3 name=tail_ipv4_to_en tag=27ca8e01b35b0dd7 jited_len=6464 xlated_len=10368 nr_jited_ksyms=1 ksym0=0xffff80008362e8d0 ksym1=0x0
+[143.706522 pid=599 tid=608] BPF_LINK_CREATE prog_fd=71 target_fd=9 attach_type=46 flags=16
+[143.741282 pid=599 tid=608]   LINK_CREATE -> fd=58 errno=0 kernel_link_id=11
+[149.281476 pid=1571 tid=1571] shim_init pid=1571 exe=/usr/lib/llvm-18/bin/clang
+[149.298940 pid=1571 tid=1630] socket: listening on /var/run/bpfrejit/shim-1571.sock
+[164.782326 pid=599 tid=604] socket: cmd=measure_start len=25
+[184.276919 pid=599 tid=604] socket: cmd=measure_finish len=26
+[184.541060 pid=599 tid=715] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[184.544692 pid=599 tid=715]   MAP_CREATE -> fd=81 errno=0 kernel_map_id=94
+[184.554756 pid=599 tid=715] BPF_MAP_CREATE type=2 key_size=4 value_size=186 max_entries=1 name=.rodata.config
+[184.556185 pid=599 tid=715]   MAP_CREATE -> fd=83 errno=0 kernel_map_id=95
+[184.572387 pid=599 tid=599] BPF_PROG_LOAD type=6 (xdp) name=cil_xdp_entry insn_cnt=280 hash=318404c165228609 license=Dual BSD/GPL expected_attach=37 attach_btf_id=0 prog_btf_fd=84 attach_btf_obj_fd=0 attach_prog_fd=0
+[184.664353 pid=599 tid=599]   PROG_LOAD -> fd=85 errno=0 kernel_prog_id=150
+[184.674676 pid=599 tid=599] BPF_LINK_UPDATE link_fd=84 new_prog_fd=85 flags=0 old_prog_fd=0
+[184.677252 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[191.707173 pid=1725 tid=1725] shim_init pid=1725 exe=/usr/lib/llvm-18/bin/clang
+[191.730592 pid=1725 tid=1727] socket: listening on /var/run/bpfrejit/shim-1725.sock
+[205.793242 pid=599 tid=608] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[205.801260 pid=599 tid=608]   MAP_CREATE -> fd=58 errno=0 kernel_map_id=96
+[205.807226 pid=599 tid=715] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[205.809042 pid=599 tid=715]   MAP_CREATE -> fd=77 errno=0 kernel_map_id=97
+[205.820022 pid=599 tid=610] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ho
+[205.821483 pid=599 tid=610]   MAP_CREATE -> fd=85 errno=0 kernel_map_id=98
+[205.825845 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[205.830280 pid=599 tid=708]   MAP_CREATE -> fd=102 errno=0 kernel_map_id=99
+[205.833461 pid=599 tid=708] BPF_MAP_CREATE type=6 key_size=4 value_size=60 max_entries=1 name=cilium_tail_cal
+[205.834852 pid=599 tid=708]   MAP_CREATE -> fd=105 errno=0 kernel_map_id=100
+[205.838455 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=ff1ce75205177ff9 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[205.841517 pid=599 tid=708] BPF_MAP_CREATE type=2 key_size=4 value_size=249 max_entries=1 name=.rodata.config
+[205.844107 pid=599 tid=708]   MAP_CREATE -> fd=108 errno=0 kernel_map_id=101
+[205.848364 pid=599 tid=708] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_00
+[205.849695 pid=599 tid=708]   MAP_CREATE -> fd=107 errno=0 kernel_map_id=102
+[205.857585 pid=599 tid=708] BPF_MAP_CREATE type=6 key_size=4 value_size=18 max_entries=1 name=cilium_nodeport
+[205.858764 pid=599 tid=708]   MAP_CREATE -> fd=117 errno=0 kernel_map_id=103
+[205.864479 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_r insn_cnt=788 hash=55774bde08ba2d1a license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[205.918616 pid=599 tid=608]   PROG_LOAD -> fd=118 errno=0 kernel_prog_id=151
+[205.927619 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=f31d776d22670fa6 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[205.930342 pid=599 tid=708]   PROG_LOAD -> fd=120 errno=0 kernel_prog_id=152
+[205.949097 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_containe insn_cnt=686 hash=5a26a41c0357ac59 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[205.994386 pid=599 tid=708]   PROG_LOAD -> fd=119 errno=0 kernel_prog_id=153
+[206.000435 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_arp insn_cnt=197 hash=5d6537361e9b6268 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.038224 pid=599 tid=610]   PROG_LOAD -> fd=121 errno=0 kernel_prog_id=154
+[206.045725 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=178 hash=c2007b6375887aa9 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.086692 pid=599 tid=610]   PROG_LOAD -> fd=122 errno=0 kernel_prog_id=155
+[206.094203 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_eg insn_cnt=1238 hash=35da727ea1df488d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.162905 pid=599 tid=611]   PROG_LOAD -> fd=123 errno=0 kernel_prog_id=156
+[206.179552 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=8ba348649d8abb69 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.180985 pid=599 tid=610]   PROG_LOAD -> fd=125 errno=0 kernel_prog_id=157
+[206.187354 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_to_en insn_cnt=1568 hash=21176801fff2b2c0 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.308832 pid=599 tid=610]   PROG_LOAD -> fd=124 errno=0 kernel_prog_id=158
+[206.316074 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy insn_cnt=1301 hash=bcc230b8fb34e345 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.392370 pid=599 tid=610]   PROG_LOAD -> fd=126 errno=0 kernel_prog_id=159
+[206.396485 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=cil_lxc_policy_ insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.406410 pid=599 tid=610]   PROG_LOAD -> fd=127 errno=0 kernel_prog_id=160
+[206.419687 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=2022 hash=e2a6433ee1ab383b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.501511 pid=599 tid=708]   PROG_LOAD -> fd=128 errno=0 kernel_prog_id=161
+[206.513051 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=98f5bcf3d651400c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.553005 pid=599 tid=610]   PROG_LOAD -> fd=129 errno=0 kernel_prog_id=162
+[206.564265 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_polic insn_cnt=1681 hash=e2d188068eb5db1d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.600963 pid=599 tid=611]   PROG_LOAD -> fd=130 errno=0 kernel_prog_id=163
+[206.610102 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=17debfd85ef4cb2d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.651151 pid=599 tid=611]   PROG_LOAD -> fd=131 errno=0 kernel_prog_id=164
+[206.659939 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=5dbd4ab25b7b75da license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.662878 pid=599 tid=610]   PROG_LOAD -> fd=133 errno=0 kernel_prog_id=165
+[206.669127 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_ipv4_ct_in insn_cnt=1195 hash=1035cf5b0ac50f89 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.714155 pid=599 tid=626]   PROG_LOAD -> fd=132 errno=0 kernel_prog_id=166
+[206.729158 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=125782389b2155e0 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.737571 pid=599 tid=610]   PROG_LOAD -> fd=135 errno=0 kernel_prog_id=167
+[206.742550 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_contai insn_cnt=510 hash=868281e983056698 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.783193 pid=599 tid=610]   PROG_LOAD -> fd=134 errno=0 kernel_prog_id=168
+[206.790560 pid=599 tid=708]   PROG_LOAD -> fd=137 errno=0 kernel_prog_id=169
+[206.793615 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1404 hash=fb732731b20ae9ff license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.802130 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=212a0b986a4bb36b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.827586 pid=599 tid=708]   PROG_LOAD -> fd=136 errno=0 kernel_prog_id=170
+[206.830564 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[206.837100 pid=599 tid=708]   PROG_LOAD -> fd=138 errno=0 kernel_prog_id=171
+[206.846714 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=4cf7b1b5797793d4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.077489 pid=599 tid=610]   PROG_LOAD -> fd=139 errno=0 kernel_prog_id=172
+[207.083648 pid=599 tid=610] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=601 hash=a3d3d4ff19d85c1b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=116 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.121466 pid=599 tid=599]   PROG_LOAD -> fd=140 errno=0 kernel_prog_id=173
+[207.126974 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=e269482440fb1990 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=104 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.129322 pid=599 tid=610]   PROG_LOAD -> fd=142 errno=0 kernel_prog_id=174
+[207.132943 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=26 prog_fd=129 prog_id=162 flags=0 ret=0 errno=0
+[207.135738 pid=599 tid=610] native-loader jit-info prog_array-target fd=129 id=162 type=3 name=tail_handle_ipv tag=0c4d509e86c07e4b jited_len=6992 xlated_len=11104 nr_jited_ksyms=1 ksym0=0xffff8000835d2870 ksym1=0x0
+[207.138589 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=11 prog_fd=133 prog_id=165 flags=0 ret=0 errno=0
+[207.139833 pid=599 tid=610] native-loader jit-info prog_array-target fd=133 id=165 type=3 name=tail_ipv4_polic tag=5cc8eaf564b252b1 jited_len=6128 xlated_len=9904 nr_jited_ksyms=1 ksym0=0xffff8000835d62e8 ksym1=0x0
+[207.141756 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=28 prog_fd=135 prog_id=167 flags=0 ret=0 errno=0
+[207.143216 pid=599 tid=610] native-loader jit-info prog_array-target fd=135 id=167 type=3 name=tail_ipv4_ct_in tag=efbd688ee1f0f73a jited_len=6240 xlated_len=9224 nr_jited_ksyms=1 ksym0=0xffff8000835d7ed8 ksym1=0x0
+[207.144252 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=7 prog_fd=139 prog_id=172 flags=0 ret=0 errno=0
+[207.145366 pid=599 tid=610] native-loader jit-info prog_array-target fd=139 id=172 type=3 name=tail_handle_ipv tag=0481c3c74a1a5681 jited_len=7184 xlated_len=10984 nr_jited_ksyms=1 ksym0=0xffff8000835dbe98 ksym1=0x0
+[207.147289 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=45 prog_fd=142 prog_id=174 flags=0 ret=0 errno=0
+[207.151008 pid=599 tid=610] native-loader jit-info prog_array-target fd=142 id=174 type=3 name=tail_no_service tag=9c2de255a63b2f76 jited_len=3200 xlated_len=4920 nr_jited_ksyms=1 ksym0=0xffff8000835e0ef8 ksym1=0x0
+[207.152471 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=17 prog_fd=120 prog_id=152 flags=0 ret=0 errno=0
+[207.153368 pid=599 tid=610] native-loader jit-info prog_array-target fd=120 id=152 type=3 name=tail_nodeport_r tag=d6d2e172087596dd jited_len=4176 xlated_len=6368 nr_jited_ksyms=1 ksym0=0xffff8000835c10a0 ksym1=0x0
+[207.154395 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=6 prog_fd=121 prog_id=154 flags=0 ret=0 errno=0
+[207.155475 pid=599 tid=610] native-loader jit-info prog_array-target fd=121 id=154 type=3 name=tail_handle_arp tag=b765989f1c3ad949 jited_len=1128 xlated_len=1616 nr_jited_ksyms=1 ksym0=0xffff8000835bd988 ksym1=0x0
+[207.156608 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=1 prog_fd=122 prog_id=155 flags=0 ret=0 errno=0
+[207.157428 pid=599 tid=610] native-loader jit-info prog_array-target fd=122 id=155 type=3 name=tail_drop_notif tag=17493b5dfc831c38 jited_len=472 xlated_len=696 nr_jited_ksyms=1 ksym0=0xffff8000835c2b48 ksym1=0x0
+[207.158235 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=30 prog_fd=125 prog_id=157 flags=0 ret=0 errno=0
+[207.159506 pid=599 tid=610] native-loader jit-info prog_array-target fd=125 id=157 type=3 name=tail_ipv4_ct_eg tag=4c9130241f09acf5 jited_len=6424 xlated_len=9592 nr_jited_ksyms=1 ksym0=0xffff8000835c8220 ksym1=0x0
+[207.166870 pid=599 tid=610] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_00 map_fd=107 key=13 prog_fd=124 prog_id=158 flags=0 ret=0 errno=0
+[207.167531 pid=599 tid=599]   PROG_LOAD -> fd=116 errno=0 kernel_prog_id=175
+[207.171158 pid=599 tid=610] native-loader jit-info prog_array-target fd=124 id=158 type=3 name=tail_ipv4_to_en tag=27ca8e01b35b0dd7 jited_len=6472 xlated_len=10368 nr_jited_ksyms=1 ksym0=0xffff8000835c9c58 ksym1=0x0
+[207.173755 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=1 prog_fd=136 prog_id=170 flags=0 ret=0 errno=0
+[207.176291 pid=599 tid=599] native-loader jit-info prog_array-target fd=136 id=170 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835dbc50 ksym1=0x0
+[207.178751 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=7 prog_fd=140 prog_id=173 flags=0 ret=0 errno=0
+[207.180854 pid=599 tid=599] native-loader jit-info prog_array-target fd=140 id=173 type=3 name=tail_handle_ipv tag=1abd822672e38a11 jited_len=9360 xlated_len=14392 nr_jited_ksyms=1 ksym0=0xffff8000835ddc90 ksym1=0x0
+[207.181562 pid=599 tid=610] BPF_LINK_UPDATE link_fd=104 new_prog_fd=134 flags=0 old_prog_fd=0
+[207.182471 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=23 prog_fd=116 prog_id=175 flags=0 ret=0 errno=0
+[207.183384 pid=599 tid=599] native-loader jit-info prog_array-target fd=116 id=175 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835e0358 ksym1=0x0
+[207.184293 pid=599 tid=610]   LINK_UPDATE -> ret=0 errno=0
+[207.188048 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=36 prog_fd=123 prog_id=156 flags=0 ret=0 errno=0
+[207.189967 pid=599 tid=599] native-loader jit-info prog_array-target fd=123 id=156 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835c59c8 ksym1=0x0
+[207.191622 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=38 prog_fd=128 prog_id=161 flags=0 ret=0 errno=0
+[207.194658 pid=599 tid=599] native-loader jit-info prog_array-target fd=128 id=161 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13400 xlated_len=21584 nr_jited_ksyms=1 ksym0=0xffff8000835cef28 ksym1=0x0
+[207.196914 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ho map_fd=85 key=15 prog_fd=130 prog_id=163 flags=0 ret=0 errno=0
+[207.197758 pid=599 tid=599] native-loader jit-info prog_array-target fd=130 id=163 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835d4550 ksym1=0x0
+[207.201933 pid=599 tid=599] BPF_LINK_UPDATE link_fd=96 new_prog_fd=131 flags=0 old_prog_fd=0
+[207.203189 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[207.208256 pid=599 tid=599] BPF_LINK_UPDATE link_fd=96 new_prog_fd=137 flags=0 old_prog_fd=0
+[207.211286 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[207.336394 pid=599 tid=626] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[207.337669 pid=599 tid=626]   MAP_CREATE -> fd=137 errno=0 kernel_map_id=104
+[207.340855 pid=599 tid=626] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[207.341802 pid=599 tid=626]   MAP_CREATE -> fd=143 errno=0 kernel_map_id=105
+[207.345624 pid=599 tid=626] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[207.346296 pid=599 tid=626]   MAP_CREATE -> fd=147 errno=0 kernel_map_id=106
+[207.353453 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=a81222b5a29ac31c license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.398106 pid=599 tid=626]   PROG_LOAD -> fd=154 errno=0 kernel_prog_id=176
+[207.405880 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=ebd65cfed4097220 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.459931 pid=599 tid=611]   PROG_LOAD -> fd=155 errno=0 kernel_prog_id=177
+[207.467748 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=9b4e4571a2667501 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.544970 pid=599 tid=611]   PROG_LOAD -> fd=156 errno=0 kernel_prog_id=178
+[207.550263 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=f8fffbdc89e9cccc license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.598960 pid=599 tid=611]   PROG_LOAD -> fd=157 errno=0 kernel_prog_id=179
+[207.604564 pid=599 tid=611] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=51e7bfe7a6cc9b74 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.640252 pid=599 tid=611]   PROG_LOAD -> fd=158 errno=0 kernel_prog_id=180
+[207.647109 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=4ba9e2f066f113be license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.734782 pid=599 tid=608]   PROG_LOAD -> fd=159 errno=0 kernel_prog_id=181
+[207.737543 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.742497 pid=599 tid=608]   PROG_LOAD -> fd=160 errno=0 kernel_prog_id=182
+[207.748336 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=1020c9886a318d52 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[207.804549 pid=599 tid=608]   PROG_LOAD -> fd=161 errno=0 kernel_prog_id=183
+[207.812796 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=161ed46ca105756d license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.053861 pid=599 tid=599]   PROG_LOAD -> fd=162 errno=0 kernel_prog_id=184
+[208.065611 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=1b96cdfd51f0ff77 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.326458 pid=599 tid=599]   PROG_LOAD -> fd=163 errno=0 kernel_prog_id=185
+[208.346184 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=7d86478eb2a6c047 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.618037 pid=599 tid=608]   PROG_LOAD -> fd=164 errno=0 kernel_prog_id=186
+[208.621907 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=1dcb23d989c52282 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=153 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.663267 pid=599 tid=608]   PROG_LOAD -> fd=165 errno=0 kernel_prog_id=187
+[208.665640 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=1 prog_fd=158 prog_id=180 flags=0 ret=0 errno=0
+[208.666410 pid=599 tid=608] native-loader jit-info prog_array-target fd=158 id=180 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835c26a8 ksym1=0x0
+[208.667533 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=15 prog_fd=159 prog_id=181 flags=0 ret=0 errno=0
+[208.668327 pid=599 tid=608] native-loader jit-info prog_array-target fd=159 id=181 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835e5408 ksym1=0x0
+[208.669096 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=36 prog_fd=162 prog_id=184 flags=0 ret=0 errno=0
+[208.669896 pid=599 tid=608] native-loader jit-info prog_array-target fd=162 id=184 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835e82b0 ksym1=0x0
+[208.670723 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=7 prog_fd=163 prog_id=185 flags=0 ret=0 errno=0
+[208.671713 pid=599 tid=608] native-loader jit-info prog_array-target fd=163 id=185 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff8000835eaae0 ksym1=0x0
+[208.672277 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=38 prog_fd=164 prog_id=186 flags=0 ret=0 errno=0
+[208.672798 pid=599 tid=608] native-loader jit-info prog_array-target fd=164 id=186 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff8000835ed1d8 ksym1=0x0
+[208.673312 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=23 prog_fd=165 prog_id=187 flags=0 ret=0 errno=0
+[208.673986 pid=599 tid=608] native-loader jit-info prog_array-target fd=165 id=187 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835d9860 ksym1=0x0
+[208.674626 pid=599 tid=608] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=147 key=45 prog_fd=154 prog_id=176 flags=0 ret=0 errno=0
+[208.676773 pid=599 tid=608] native-loader jit-info prog_array-target fd=154 id=176 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff8000835e1c18 ksym1=0x0
+[208.679216 pid=599 tid=608] BPF_LINK_UPDATE link_fd=153 new_prog_fd=157 flags=0 old_prog_fd=0
+[208.679861 pid=599 tid=608]   LINK_UPDATE -> ret=0 errno=0
+[208.785755 pid=599 tid=611] BPF_MAP_CREATE type=3 key_size=4 value_size=4 max_entries=50 name=cilium_calls_ne
+[208.787904 pid=599 tid=611]   MAP_CREATE -> fd=166 errno=0 kernel_map_id=107
+[208.791895 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=221 max_entries=1 name=.rodata.config
+[208.793135 pid=599 tid=611]   MAP_CREATE -> fd=168 errno=0 kernel_map_id=108
+[208.797682 pid=599 tid=611] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=.rodata.aux
+[208.798500 pid=599 tid=611]   MAP_CREATE -> fd=173 errno=0 kernel_map_id=109
+[208.816109 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_netdev insn_cnt=1463 hash=7f99fa895262c161 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.895535 pid=599 tid=626]   PROG_LOAD -> fd=187 errno=0 kernel_prog_id=188
+[208.902526 pid=599 tid=626] BPF_PROG_LOAD type=3 (sched_cls) name=tail_no_service insn_cnt=605 hash=61f36f554cf70774 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[208.956928 pid=599 tid=626]   PROG_LOAD -> fd=188 errno=0 kernel_prog_id=189
+[208.964627 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=1800 hash=cf16d8f25ced235b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.219589 pid=599 tid=708]   PROG_LOAD -> fd=189 errno=0 kernel_prog_id=190
+[209.231568 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_sna insn_cnt=2793 hash=360e87a058fb9870 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.510337 pid=599 tid=708]   PROG_LOAD -> fd=190 errno=0 kernel_prog_id=191
+[209.514385 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_handle_ipv insn_cnt=249 hash=bb41bd7215f9b681 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.565914 pid=599 tid=708]   PROG_LOAD -> fd=191 errno=0 kernel_prog_id=192
+[209.568415 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_host_policy insn_cnt=2 hash=cb31b0266819cba4 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.573687 pid=599 tid=708]   PROG_LOAD -> fd=192 errno=0 kernel_prog_id=193
+[209.579959 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_host insn_cnt=1668 hash=9e6d6ec53354dbf3 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.637849 pid=599 tid=708]   PROG_LOAD -> fd=193 errno=0 kernel_prog_id=194
+[209.643784 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_drop_notif insn_cnt=185 hash=6ee4a05b020b17f7 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.684912 pid=599 tid=708]   PROG_LOAD -> fd=194 errno=0 kernel_prog_id=195
+[209.691421 pid=599 tid=708] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1399 hash=3807d3cbec091649 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.791254 pid=599 tid=708]   PROG_LOAD -> fd=195 errno=0 kernel_prog_id=196
+[209.798894 pid=599 tid=608] BPF_PROG_LOAD type=3 (sched_cls) name=cil_from_netdev insn_cnt=1521 hash=46b195b932356cc0 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[209.857803 pid=599 tid=608]   PROG_LOAD -> fd=196 errno=0 kernel_prog_id=197
+[209.866151 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=tail_nodeport_n insn_cnt=1897 hash=d40d7585b2957b8b license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[210.098701 pid=599 tid=599]   PROG_LOAD -> fd=197 errno=0 kernel_prog_id=198
+[210.104858 pid=599 tid=599] BPF_PROG_LOAD type=3 (sched_cls) name=cil_to_host insn_cnt=871 hash=92a9a4ef10ba11d3 license=Dual BSD/GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=186 attach_btf_obj_fd=0 attach_prog_fd=0
+[210.157948 pid=599 tid=599]   PROG_LOAD -> fd=198 errno=0 kernel_prog_id=199
+[210.160544 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=45 prog_fd=188 prog_id=189 flags=0 ret=0 errno=0
+[210.161175 pid=599 tid=599] native-loader jit-info prog_array-target fd=188 id=189 type=3 name=tail_no_service tag=705fe169db33280d jited_len=3216 xlated_len=4952 nr_jited_ksyms=1 ksym0=0xffff8000835f2318 ksym1=0x0
+[210.161763 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=7 prog_fd=189 prog_id=190 flags=0 ret=0 errno=0
+[210.162732 pid=599 tid=599] native-loader jit-info prog_array-target fd=189 id=190 type=3 name=tail_handle_ipv tag=ff5c3d2ea3cfdd26 jited_len=9400 xlated_len=14312 nr_jited_ksyms=1 ksym0=0xffff8000835f3068 ksym1=0x0
+[210.163511 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=38 prog_fd=190 prog_id=191 flags=0 ret=0 errno=0
+[210.164130 pid=599 tid=599] native-loader jit-info prog_array-target fd=190 id=191 type=3 name=tail_handle_sna tag=ae490db4c8a04446 jited_len=13424 xlated_len=21632 nr_jited_ksyms=1 ksym0=0xffff8000835f5748 ksym1=0x0
+[210.164869 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=23 prog_fd=191 prog_id=192 flags=0 ret=0 errno=0
+[210.165749 pid=599 tid=599] native-loader jit-info prog_array-target fd=191 id=192 type=3 name=tail_handle_ipv tag=854ce87f335884f1 jited_len=1544 xlated_len=2112 nr_jited_ksyms=1 ksym0=0xffff8000835f90a0 ksym1=0x0
+[210.166508 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=1 prog_fd=194 prog_id=195 flags=0 ret=0 errno=0
+[210.167014 pid=599 tid=599] native-loader jit-info prog_array-target fd=194 id=195 type=3 name=tail_drop_notif tag=8e7438330e74e062 jited_len=504 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835c28e8 ksym1=0x0
+[210.170710 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=15 prog_fd=195 prog_id=196 flags=0 ret=0 errno=0
+[210.171343 pid=599 tid=599] native-loader jit-info prog_array-target fd=195 id=196 type=3 name=tail_nodeport_n tag=895bc75433df429c jited_len=6792 xlated_len=11024 nr_jited_ksyms=1 ksym0=0xffff8000835faa08 ksym1=0x0
+[210.173646 pid=599 tid=599] BPF_MAP_UPDATE_ELEM prog_array name=cilium_calls_ne map_fd=166 key=36 prog_fd=197 prog_id=198 flags=0 ret=0 errno=0
+[210.174572 pid=599 tid=599] native-loader jit-info prog_array-target fd=197 id=198 type=3 name=tail_nodeport_n tag=115c9faa5d66d7f4 jited_len=9600 xlated_len=15112 nr_jited_ksyms=1 ksym0=0xffff8000835fd8a8 ksym1=0x0
+[210.177662 pid=599 tid=599] BPF_LINK_UPDATE link_fd=186 new_prog_fd=196 flags=0 old_prog_fd=0
+[210.179347 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
+[210.182843 pid=599 tid=599] BPF_LINK_UPDATE link_fd=186 new_prog_fd=187 flags=0 old_prog_fd=0
+[210.183463 pid=599 tid=599]   LINK_UPDATE -> ret=0 errno=0
