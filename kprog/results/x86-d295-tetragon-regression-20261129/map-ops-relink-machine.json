@@ -1,0 +1,2382 @@
+{
+  "utc": "2026-11-29T19:21:07.426232+00:00",
+  "cases": [
+    {
+      "label": "root",
+      "entry": "generic_tracepoint_event",
+      "key": "dd0148e30f9dec21",
+      "records": [
+        {
+          "phase": "before",
+          "command": [
+            "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root.machine.proof.o",
+            "--symbol",
+            "generic_tracepoint_event",
+            "--mode",
+            "kernel",
+            "--link-plan",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-before.plan.json",
+            "--output",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-before.blob.bin",
+            "--output-relocs",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-before.relocs.bin",
+            "--output-map-patches",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-before.map-patches.tsv"
+          ],
+          "returncode": 0,
+          "blob_bytes": 13550,
+          "relocations": [
+            {
+              "offset": 160,
+              "kind": 1,
+              "target": "0xffffffffc0382280",
+              "symbol": "kprog_htab_elem_k4"
+            },
+            {
+              "offset": 251,
+              "kind": 1,
+              "target": "0xffffffff9d4ba3b0",
+              "symbol": "bpf_get_current_cgroup_id"
+            },
+            {
+              "offset": 287,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 526,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 954,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1087,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 1133,
+              "kind": 1,
+              "target": "0xffffffffc0382280",
+              "symbol": "kprog_htab_elem_k4"
+            },
+            {
+              "offset": 1167,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 1252,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 1334,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 1400,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1440,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1469,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1498,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1727,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1802,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 1925,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1954,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1983,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2012,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2041,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2070,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2099,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2128,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2157,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2204,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 2274,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2442,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2566,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2691,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2733,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 3127,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3296,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 3378,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 3444,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3484,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3513,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3542,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3771,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3846,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 3969,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3998,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4027,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4056,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4085,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4114,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4143,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4172,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4201,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4248,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 4318,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4486,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4610,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4736,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4819,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4869,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 4941,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4983,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 5377,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5546,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 5628,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 5694,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5734,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5763,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5792,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6021,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6096,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6219,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6248,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6277,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6306,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6335,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6364,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6393,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6422,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6451,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6498,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 6568,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6736,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6860,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6986,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7069,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7119,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 7191,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7233,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 7627,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 7796,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7878,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 7944,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 7984,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8013,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8042,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8271,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8346,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 8469,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8498,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8527,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8556,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8585,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8614,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8643,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8672,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8701,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8748,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 8818,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 8986,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9110,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9236,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9319,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9369,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 9441,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9483,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 9911,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10084,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 10167,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 10234,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10274,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10303,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10332,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10561,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10636,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 10759,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10788,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10817,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10846,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10875,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10904,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10933,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10962,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10991,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 11038,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 11108,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11276,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11400,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11526,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11609,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11659,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 11731,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11773,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 11813,
+              "kind": 1,
+              "target": "0xffffffff9d4b8e70",
+              "symbol": "bpf_ktime_get_boot_ns"
+            },
+            {
+              "offset": 11841,
+              "kind": 1,
+              "target": "0xffffffff9d4b8d60",
+              "symbol": "bpf_get_current_pid_tgid"
+            },
+            {
+              "offset": 12522,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 12605,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 12655,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12698,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12742,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12786,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12830,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12874,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12918,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 12962,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13006,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13050,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13094,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13138,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13182,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13226,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13270,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13314,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13358,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13402,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13446,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13490,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            },
+            {
+              "offset": 13534,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a50",
+              "symbol": "bpf_map_update_elem"
+            }
+          ],
+          "call_sites": {
+            "kprog_htab_elem_k4": 2,
+            "bpf_get_current_cgroup_id": 1,
+            "kprog_htab_elem_k8": 4,
+            "bpf_probe_read_user": 75,
+            "htab_lru_percpu_map_lookup_elem": 40,
+            "bpf_map_update_elem": 40,
+            "bpf_ktime_get_boot_ns": 1,
+            "bpf_get_current_pid_tgid": 1
+          }
+        },
+        {
+          "phase": "after",
+          "command": [
+            "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root.machine.proof.o",
+            "--symbol",
+            "generic_tracepoint_event",
+            "--mode",
+            "kernel",
+            "--link-plan",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-after.plan.json",
+            "--output",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-after.blob.bin",
+            "--output-relocs",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-after.relocs.bin",
+            "--output-map-patches",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root-after.map-patches.tsv"
+          ],
+          "returncode": 0,
+          "blob_bytes": 13550,
+          "relocations": [
+            {
+              "offset": 160,
+              "kind": 1,
+              "target": "0xffffffffc0382280",
+              "symbol": "kprog_htab_elem_k4"
+            },
+            {
+              "offset": 251,
+              "kind": 1,
+              "target": "0xffffffff9d4ba3b0",
+              "symbol": "bpf_get_current_cgroup_id"
+            },
+            {
+              "offset": 287,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 526,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 954,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1087,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 1133,
+              "kind": 1,
+              "target": "0xffffffffc0382280",
+              "symbol": "kprog_htab_elem_k4"
+            },
+            {
+              "offset": 1167,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 1252,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 1334,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 1400,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1440,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1469,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1498,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1727,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1802,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 1925,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1954,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 1983,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2012,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2041,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2070,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2099,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2128,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2157,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 2204,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 2274,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2442,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2566,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2691,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 2733,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 3127,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3296,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 3378,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 3444,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3484,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3513,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3542,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3771,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3846,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 3969,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 3998,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4027,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4056,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4085,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4114,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4143,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4172,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4201,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4248,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 4318,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4486,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4610,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4736,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4819,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4869,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 4941,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 4983,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 5377,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5546,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 5628,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 5694,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5734,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5763,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5792,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6021,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6096,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6219,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6248,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6277,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6306,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6335,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6364,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6393,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6422,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6451,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 6498,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 6568,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6736,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6860,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 6986,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7069,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7119,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 7191,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7233,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 7627,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 7796,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 7878,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 7944,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 7984,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8013,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8042,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8271,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8346,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 8469,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8498,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8527,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8556,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8585,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8614,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8643,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8672,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8701,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 8748,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 8818,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 8986,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9110,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9236,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9319,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9369,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 9441,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 9483,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 9911,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10084,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 10167,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 10234,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10274,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10303,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10332,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10561,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10636,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 10759,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10788,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10817,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10846,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10875,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10904,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10933,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10962,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 10991,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 11038,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 11108,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11276,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11400,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11526,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11609,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11659,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 11731,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 11773,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 11813,
+              "kind": 1,
+              "target": "0xffffffff9d4b8e70",
+              "symbol": "bpf_ktime_get_boot_ns"
+            },
+            {
+              "offset": 11841,
+              "kind": 1,
+              "target": "0xffffffff9d4b8d60",
+              "symbol": "bpf_get_current_pid_tgid"
+            },
+            {
+              "offset": 12522,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 12605,
+              "kind": 1,
+              "target": "0xffffffff9d4c8470",
+              "symbol": "htab_lru_percpu_map_lookup_elem"
+            },
+            {
+              "offset": 12655,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12698,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12742,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12786,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12830,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12874,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12918,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 12962,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13006,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13050,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13094,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13138,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13182,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13226,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13270,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13314,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13358,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13402,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13446,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13490,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            },
+            {
+              "offset": 13534,
+              "kind": 1,
+              "target": "0xffffffff9d4c99a0",
+              "symbol": "htab_lru_percpu_map_update_elem"
+            }
+          ],
+          "call_sites": {
+            "kprog_htab_elem_k4": 2,
+            "bpf_get_current_cgroup_id": 1,
+            "kprog_htab_elem_k8": 4,
+            "bpf_probe_read_user": 75,
+            "htab_lru_percpu_map_lookup_elem": 40,
+            "htab_lru_percpu_map_update_elem": 40,
+            "bpf_ktime_get_boot_ns": 1,
+            "bpf_get_current_pid_tgid": 1
+          }
+        }
+      ],
+      "machine_fixture": {
+        "command": [
+          "llvm-objcopy-18",
+          "--remove-section=.llvmbc",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295-hot/capture/cache/713a1e996e16/dd0148e30f9dec21.proof.o",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/root.machine.proof.o"
+        ],
+        "returncode": 0,
+        "source": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295-hot/capture/cache/713a1e996e16/dd0148e30f9dec21.proof.o",
+        "allocated_sections_equal": true
+      },
+      "blob_bytes_equal": true
+    },
+    {
+      "label": "arg",
+      "entry": "generic_tracepoint_arg",
+      "key": "b65a50cc17fe42df",
+      "records": [
+        {
+          "phase": "before",
+          "command": [
+            "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg.machine.proof.o",
+            "--symbol",
+            "generic_tracepoint_arg",
+            "--mode",
+            "kernel",
+            "--link-plan",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-before.plan.json",
+            "--output",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-before.blob.bin",
+            "--output-relocs",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-before.relocs.bin",
+            "--output-map-patches",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-before.map-patches.tsv"
+          ],
+          "returncode": 0,
+          "blob_bytes": 10628,
+          "relocations": [
+            {
+              "offset": 1384,
+              "kind": 1,
+              "target": "0xffffffff9d4b8d60",
+              "symbol": "bpf_get_current_pid_tgid"
+            },
+            {
+              "offset": 1414,
+              "kind": 1,
+              "target": "0xffffffffc0382e80",
+              "symbol": "kprog_htab_elem_k16"
+            },
+            {
+              "offset": 1452,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a80",
+              "symbol": "bpf_map_delete_elem"
+            },
+            {
+              "offset": 2484,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 4274,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 4682,
+              "kind": 1,
+              "target": "0xffffffff9d4ced00",
+              "symbol": "trie_lookup_elem"
+            },
+            {
+              "offset": 4950,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4964,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 5025,
+              "kind": 1,
+              "target": "0xffffffff9d4ced00",
+              "symbol": "trie_lookup_elem"
+            },
+            {
+              "offset": 5628,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5642,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 5854,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5865,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 6113,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 6129,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 8099,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 9227,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 10364,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 10514,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            }
+          ],
+          "call_sites": {
+            "bpf_get_current_pid_tgid": 1,
+            "kprog_htab_elem_k16": 1,
+            "bpf_map_delete_elem": 1,
+            "bpf_map_lookup_elem": 3,
+            "kprog_htab_elem_k8": 4,
+            "trie_lookup_elem": 2,
+            "bpf_probe_read_user": 4,
+            "__pi_memset": 3
+          }
+        },
+        {
+          "phase": "after",
+          "command": [
+            "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg.machine.proof.o",
+            "--symbol",
+            "generic_tracepoint_arg",
+            "--mode",
+            "kernel",
+            "--link-plan",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-after.plan.json",
+            "--output",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-after.blob.bin",
+            "--output-relocs",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-after.relocs.bin",
+            "--output-map-patches",
+            "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg-after.map-patches.tsv"
+          ],
+          "returncode": 0,
+          "blob_bytes": 10628,
+          "relocations": [
+            {
+              "offset": 1384,
+              "kind": 1,
+              "target": "0xffffffff9d4b8d60",
+              "symbol": "bpf_get_current_pid_tgid"
+            },
+            {
+              "offset": 1414,
+              "kind": 1,
+              "target": "0xffffffffc0382e80",
+              "symbol": "kprog_htab_elem_k16"
+            },
+            {
+              "offset": 1452,
+              "kind": 1,
+              "target": "0xffffffff9d4c88b0",
+              "symbol": "htab_map_delete_elem"
+            },
+            {
+              "offset": 2484,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 4274,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 4682,
+              "kind": 1,
+              "target": "0xffffffff9d4ced00",
+              "symbol": "trie_lookup_elem"
+            },
+            {
+              "offset": 4950,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 4964,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 5025,
+              "kind": 1,
+              "target": "0xffffffff9d4ced00",
+              "symbol": "trie_lookup_elem"
+            },
+            {
+              "offset": 5628,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5642,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 5854,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            },
+            {
+              "offset": 5865,
+              "kind": 1,
+              "target": "0xffffffff9e0052a0",
+              "symbol": "__pi_memset"
+            },
+            {
+              "offset": 6113,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 6129,
+              "kind": 1,
+              "target": "0xffffffff9d4b8a20",
+              "symbol": "bpf_map_lookup_elem"
+            },
+            {
+              "offset": 8099,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 9227,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 10364,
+              "kind": 1,
+              "target": "0xffffffffc0382610",
+              "symbol": "kprog_htab_elem_k8"
+            },
+            {
+              "offset": 10514,
+              "kind": 1,
+              "target": "0xffffffff9d4638f0",
+              "symbol": "bpf_probe_read_user"
+            }
+          ],
+          "call_sites": {
+            "bpf_get_current_pid_tgid": 1,
+            "kprog_htab_elem_k16": 1,
+            "htab_map_delete_elem": 1,
+            "bpf_map_lookup_elem": 3,
+            "kprog_htab_elem_k8": 4,
+            "trie_lookup_elem": 2,
+            "bpf_probe_read_user": 4,
+            "__pi_memset": 3
+          }
+        }
+      ],
+      "machine_fixture": {
+        "command": [
+          "llvm-objcopy-18",
+          "--remove-section=.llvmbc",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295-hot/capture/cache/713a1e996e16/b65a50cc17fe42df.proof.o",
+          "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map-ops-relink-machine/arg.machine.proof.o"
+        ],
+        "returncode": 0,
+        "source": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/late-d295-hot/capture/cache/713a1e996e16/b65a50cc17fe42df.proof.o",
+        "allocated_sections_equal": true
+      },
+      "blob_bytes_equal": true
+    }
+  ],
+  "source_bindings": "map-op-schema.stdout: actual loader cache and build_native_link_args",
+  "scope": "Same canonical linker, machine-only captured P proof fixtures and original plans; only map-op helpers differ between paired relinks.",
+  "limits": [
+    "No guest, image rebuild, timing result or claim of dynamic call counts.",
+    "Only non-allocated .llvmbc removed; every allocated section compared equal. This isolates linker dispatch, not runtime frozen-IR compilation.",
+    "Both relinks use the current linker; before is not claimed byte-identical to the older installed image."
+  ]
+}

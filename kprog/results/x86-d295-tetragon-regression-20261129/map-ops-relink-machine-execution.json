@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-29T19:22:10.202150+00:00",
+  "source_commit": "904c4ede125b55c1b310330e04202f66489df368",
+  "command": "taskset -c 16,18 prlimit --as=51539607552 -- make -C kprog/results/x86-d295-tetragon-regression-20261129 map-ops-relink",
+  "make_returncode": 0,
+  "production_fix": "350a52e23281f518cf2aac0967d9fa393c22f996",
+  "root": {
+    "bytes_before": 13550,
+    "bytes_after": 13550,
+    "generic_update_sites_before": 40,
+    "generic_update_sites_after": 0,
+    "direct_lru_percpu_update_sites_after": 40
+  },
+  "arg": {
+    "bytes_before": 10628,
+    "bytes_after": 10628,
+    "generic_delete_sites_before": 1,
+    "generic_delete_sites_after": 0,
+    "direct_htab_delete_sites_after": 1
+  },
+  "both_paired_blob_bytes_equal": true,
+  "allocated_sections_preserved_in_machine_fixtures": true,
+  "shared_image_rebuilt": false,
+  "runtime_check_performed": false,
+  "timing_claim": null
+}
