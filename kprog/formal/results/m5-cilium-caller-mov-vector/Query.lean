@@ -1,0 +1,17 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.layout_data
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.layout_data
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.array_size
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.array_size
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.store
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.store
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.call_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.writeback
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.writeback
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.input_returns
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector.input_returns

@@ -1,0 +1,160 @@
+{
+  "scope": "current linked vector layout and actual64 indexed callback/store paths",
+  "parent_commit": "7722192eaf25257b1dd5ca5e9f27f26b1a6549a3",
+  "sources": {
+    "Arm64CiliumCallerMOVVector": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVector.lean",
+      "sha256": "ffb7aa59a8b237c2d469eb821c9bb5fd0479c2beaf39d9ab306f7912d549302d"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-vector/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 129.11052060127258,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVVector"
+      ],
+      "exit": 0,
+      "seconds": 128.05802178382874,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4188971519470215,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-vector/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-vector/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2462656497955322,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1723,
+  "root_queries": {
+    "Arm64CiliumCallerMOVVector": [
+      "layout_data",
+      "layout",
+      "array_size",
+      "resources",
+      "store",
+      "call_ready",
+      "writeback",
+      "input_returns"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c9896b62dd721717b9fa7b6d76c2000cfdc1b438ea579f9a97f2588641d38f5e",
+      "diagnosis": "default200k heartbeat timeout at composite Option.get nested proof; consequent free variable/unknown composite errors only",
+      "repair": "extract existing source composite DATA expression from original layout_data type, following accepted current ABI witness strategy; current lookup/size/field assertions still checked independently. No globalenv equality/execution transport or proof-limit change."
+    }
+  ],
+  "observations": "Current3unit vectorTag __5189 layout16B/fields0and8/array512B kernel checked. Current795allocator derives actual vector storage data. Actual supplied local Mint64 slot right derives Store/readback/other63half loads and otherblocks/rawframe/access/frontier. Currentcallee/unshadowing and mature vector bodies derive3call4RETURNsteps with actual input6 trace/value/suppliedheap. No old globalenv or source execution transported.",
+  "axiom_scope": "actual8queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Individual actual64 indexed callback/store paths, not yet whole64visit chain/native correspondence. No provider availability/purity/precall frame/wholeheap initial access identity/native agreement. Source vectorStart is callback0 directly; no _i initialization. Header/ABI/helper/sourcepaths/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
