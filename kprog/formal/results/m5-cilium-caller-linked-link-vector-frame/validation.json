@@ -1,0 +1,125 @@
+{
+  "scope": "same actual linked LINK51 Result, complete borrowed SP/NZCV and all32 vector consumer preservation",
+  "parent_commit": "6eeed192c0c859fd616522f3c4e0148090f00f9c",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedLinkScalarFrame": "aa910af406020b7e5d4f6776ae92b4658cbd8db923dcfcad52be0946646acfb2",
+    "Arm64CiliumCallerLinkedLinkVectorFrame": "068a17d2ad1c29a99f1e3d1a84e69294c7e10aec384e254fff86460f27787e11"
+  },
+  "receipts": {
+    "cilium-caller-linked-link-scalar-frame-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-scalar-frame/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9353749752044678,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-scalar-frame-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkScalarFrame"
+      ],
+      "exit": 0,
+      "seconds": 2.643951892852783,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-vector-frame-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-vector-frame/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6725575923919678,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-vector-frame-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkVectorFrame"
+      ],
+      "exit": 0,
+      "seconds": 2.125434398651123,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.729090690612793,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-vector-frame/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2477941513061523,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedLinkScalarFrame": 681,
+    "Arm64CiliumCallerLinkedLinkVectorFrame": 682
+  },
+  "full_jobs": 1664,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedLinkScalarFrame": [
+      "borrowed",
+      "sp",
+      "flags"
+    ],
+    "Arm64CiliumCallerLinkedLinkVectorFrame": [
+      "pointers",
+      "checked_data",
+      "vectors"
+    ]
+  },
+  "reuse": "accepted Result whole-header frame/frontier, actual allocator-derived bound_frame, real Sources and512-byte VectorSource.Storage bindings and current initialized vectorpointer arrays; original checked borrowed/vector readers",
+  "observations": "all original borrowed scalar fields exceptLR preserve full checked Option result; actualSP andNZCVconsumer equality includingnone/undef/pointers/arbitraryflagbytes; wholeheaderframe preserves both embedded32-slot vectorpointerarrays; vector512Bbinding derives unchanged checkeddata atalloffsets; all32 fullvectorOption observations identical",
+  "boundary": "conditional local preservation for same Result, not yet whole CodeRegisters correspondence/entry-to-site/native load admission/initialbytes/helper-GOT binding/controlhistory/fullstate/wholeP/O1O2O4/recount or runtime fidelity; actual initializedvectorpointer resources supplied as already output by actualentry, no successfuldataread/finalstate/purity/aliasoracle",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,38 @@
+{
+  "parent_commit": "6eeed192c0c859fd616522f3c4e0148090f00f9c",
+  "source_sha256": "aa910af406020b7e5d4f6776ae92b4658cbd8db923dcfcad52be0946646acfb2",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-link-scalar-frame/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.9353749752044678,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkScalarFrame"
+    ],
+    "exit": 0,
+    "seconds": 2.643951892852783,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1664,
+  "batch": "../m5-cilium-caller-linked-link-vector-frame",
+  "scope": "same actual linked LINK51 Result, complete borrowed SP/NZCV and all32 vector consumer preservation",
+  "boundary": "conditional local preservation for same Result, not yet whole CodeRegisters correspondence/entry-to-site/native load admission/initialbytes/helper-GOT binding/controlhistory/fullstate/wholeP/O1O2O4/recount or runtime fidelity; actual initializedvectorpointer resources supplied as already output by actualentry, no successfuldataread/finalstate/purity/aliasoracle"
+}
