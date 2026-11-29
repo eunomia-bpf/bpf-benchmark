@@ -3152,7 +3152,10 @@ mod tests {
     fn arm64_named_lookup_in_local_function_uses_map_target() {
         // Detect generic dispatch replacing a known map lookup merely because
         // the compiler outlined the source body into a local function.
-        for (inner, collision) in [(false, false), (true, false), (false, true)] {
+        for (inner, collision, full_hash) in [
+            (false, false, false), (true, false, false),
+            (false, true, false), (false, false, true),
+        ] {
             let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
             let text = object.section_id(StandardSection::Text);
             let mut words = vec![0x94000000u32, 0xd65f03c0, // entry: bl local; ret
@@ -3189,6 +3192,13 @@ mod tests {
                 template.map_name = Some("known_map#inner".into());
                 maps.insert("known_map#inner".into(), template);
                 spec.kind = LookupKind::ArrayOfMaps;
+            }
+            if full_hash {
+                // A full descriptor must keep a known hash lookup direct even
+                // when a matching callsite supplies only generic dispatch.
+                maps.insert(map_name.into(), spec.clone());
+                spec.kind = LookupKind::Call;
+                spec.target_addr = 0x1111;
             }
             let mut expected_array = None;
             if collision {

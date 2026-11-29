@@ -4133,6 +4133,19 @@ mod tests {
             &mut [false], 0, Some(name), "local", 0x1111)?;
         assert!(matches!(selected.kind, LookupKind::PerCpuArray));
         assert_eq!(selected.elem_size, 264);
+        let direct = LookupSiteSpec {
+            kind: LookupKind::Hash, target_addr: 0x2222,
+            map_name: Some("data".into()), ..selected
+        };
+        let generic = LookupSiteSpec {
+            kind: LookupKind::Call, target_addr: 0x1111, ..direct.clone()
+        };
+        let (_, site, selected) = select_lookup_site(
+            &[generic], &HashMap::from([("data".into(), direct)]),
+            &mut [false], 0, Some("data"), "local", 0x1111)?;
+        assert_eq!(site, None);
+        assert!(matches!(selected.kind, LookupKind::Hash));
+        assert_eq!(selected.target_addr, 0x2222);
         Ok(())
     }
 
