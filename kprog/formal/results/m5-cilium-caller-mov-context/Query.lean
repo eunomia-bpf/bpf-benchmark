@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.observation
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.observation
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.register
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.register
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext.paired

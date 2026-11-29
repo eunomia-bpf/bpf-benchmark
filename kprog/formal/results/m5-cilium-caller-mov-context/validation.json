@@ -1,0 +1,148 @@
+{
+  "scope": "same original166 source MOV run and its derived current R19 borrowed consumer paired with actual native MOV X19,X0 and existing R19 code-aware coordinate clause",
+  "parent_commit": "199636fad16a0f96a694b945df0ac7824784ec0f",
+  "sources": {
+    "Arm64CiliumCallerMOVContext": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContext.lean",
+      "sha256": "ebf90d15122a63afcef9fff51745d94f0ef86857384d97aaf8abf4d67fff27ec"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-context/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.736100673675537,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVContext"
+      ],
+      "exit": 0,
+      "seconds": 1.9973711967468262,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4212374687194824,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-context/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-context/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.197037696838379,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1698,
+  "root_queries": {
+    "Arm64CiliumCallerMOVContext": [
+      "observation",
+      "register",
+      "paired"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "preserve actual header and both borrowed slot19 table loads through SAME two-store effect using original caller local frames; explicit BEFORE actual word-table environment binding, not alternate producer allocation. Successful imported loads derive current reader frontier checks; derive pointer block/full offset/tag1 gpr19 observation. CURRENT X0 ValueRep plus mature actual native word3 fetch/checked step supplies R19 code-aware register clause for arbitrary labels and origins. SAMEsource166 run and full effect retained",
+  "axiom_scope": "actual3queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "R19 clause only; whole31GPR/SP/vector/flags relation remains open. Before resources and actual word-table allocation binding are explicit. No post-consumer, final-register or repeated-provider oracle. Earlier caller/native history and guest physical memory/FFI/GOT/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
