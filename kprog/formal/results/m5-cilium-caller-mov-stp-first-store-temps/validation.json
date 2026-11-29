@@ -1,0 +1,159 @@
+{
+  "scope": "actual first STP numeric-reader-writer temporary frames for second offset",
+  "parent_commit": "318dfe0d8a9762ba88f14185156a7599cc753559",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPFirstStoreTemps": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreTemps.lean",
+      "sha256": "511b2e1ea06d801fff861140fe6fe623b34b53bf067f96d885be1391a46b523f"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-first-store-temps/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-first-store-temps/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.827581405639648,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStoreTemps"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStoreTemps"
+      ],
+      "exit": 0,
+      "seconds": 5.9045729637146,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4202468395233154,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-first-store-temps/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-first-store-temps/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.247150182723999,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1808,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPFirstStoreTemps": [
+      "writer_frame",
+      "reader_frame",
+      "numeric_frame",
+      "combined_frame",
+      "values"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "5639d0fbccf7ddcb16ae6088042bb1ce4a43d30c1f4c182d573ffa3d04e69421",
+      "failure": "Actual line11 key definition depends on actual noncomputable exported identifiers. Mark ONLY key as noncomputable; no definitions/AST/key identities/proof/control/defaultlimits changed.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Actual original offset16 numeric finalEnv, GPR20 word/tag reads, scalar materialization/source-tag reread and full first writer resultEnv preserve caller slots/hi/width. Each source component uses its actual temp_frame and small tagEnv uses explicitPTree.gso; numeric keys framed onebyone/defaultlimits. Exact slots2/hi8/width8 reach second offset computation, preserving arbitrary incomingvalues; no sourceRun/nativeagreement/heapidentity/purity/finalRep premise.",
+  "axiom_scope": "5 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next compose actual complete first and second STP source executions using these exacttempframes and SAMEword16/tag2/word24/tag3Stores/memoryframes. Nativepairbothgranularities/fullregisters/32byteRegion/currentheapworld/realFFI/ADRP_GOT/MOV/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
