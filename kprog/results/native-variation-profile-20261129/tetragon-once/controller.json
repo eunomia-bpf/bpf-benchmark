@@ -1,0 +1,60 @@
+{
+  "pid": 2748129,
+  "started_utc": "2026-11-29T17:52:31.994113+00:00",
+  "status": "complete",
+  "phase": "profile",
+  "source_revision": "fc0f9af7b35763b7deffac55d43f5925e5fc9fe6",
+  "expected_image": "sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2",
+  "raw": "/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-once",
+  "scope": "One frozen check/default1x10s/stats-on/8vCPU64G; CPU16-19,imageSH,batchEX, no timinglock. External guest PMU and actual-stress read-only capture; diagnostic, not official timing. No settings, flags, kernel, image or app changes.",
+  "image": "sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2",
+  "host_clock": {
+    "realtime": 1795974752.096665,
+    "monotonic": 371511.095379276
+  },
+  "perf_command": [
+    "/workspaces/.agent-state/kprog-ck/perf-tool/perf",
+    "kvm",
+    "--guest",
+    "record",
+    "-g",
+    "-a",
+    "-C",
+    "16-19",
+    "-e",
+    "cpu_atom/cycles/",
+    "-F",
+    "1999",
+    "-o",
+    "/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-once/host-perf.data"
+  ],
+  "perf_pid": 2748144,
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/repository/kprog/perf/one-image/Makefile",
+    "check",
+    "ORDER=tetragon/observer",
+    "CPUS=16-19",
+    "LOGS=/workspaces/repository/kprog/results/native-variation-profile-20261129/tetragon-once/logs",
+    "VNG_FLAGS=--console 65062 --verbose"
+  ],
+  "make_pid": 2748146,
+  "heartbeat_utc": "2026-11-29T17:59:03.063700+00:00",
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_175424_994625",
+  "observer_pid": 2748629,
+  "observer_command": [
+    "vng",
+    "--console-client",
+    "65062",
+    "--remote-cmd",
+    "python3 /workspaces/repository/kprog/results/native-variation-profile-20261129/observe_work.py /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_175424_994625 /workspaces/repository/kprog/results/native-variation-profile-20261129/tetragon-once/observations"
+  ],
+  "make_returncode": 0,
+  "image_after": "sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2",
+  "observer_returncode": 0,
+  "perf_stop_requested": "SIGINT after guest completion",
+  "perf_returncode": -2,
+  "ended_utc": "2026-11-29T17:59:07.248927+00:00",
+  "diagnostic_complete": true
+}

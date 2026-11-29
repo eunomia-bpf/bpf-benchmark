@@ -7,13 +7,15 @@ import os
 import shlex
 import signal
 import subprocess
+import sys
 import time
 import traceback
 
 ROOT = Path('/workspaces/repository')
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'tetragon-once'
-RAW = Path('/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-once')
+TOKEN = sys.argv[1] if len(sys.argv) == 2 else 'tetragon-once'
+OUT = HERE / TOKEN
+RAW = Path('/workspaces/kprog-raw/perf/native-variation-20261129') / TOKEN
 LOCKS = Path('/workspaces/.agent-state/kprog-lanes/locks')
 PERF = Path('/workspaces/.agent-state/kprog-ck/perf-tool/perf')
 EXPECTED = 'sha256:b26e1128bcd402acd18d63946be5e76a02458ba9950b5febe26d7bf30f1e12d2'
@@ -133,8 +135,21 @@ def main():
         save()
     expected_perf_exit = record.get('perf_returncode') == 0 or (
         record.get('perf_stop_requested') and record.get('perf_returncode') in (130, -signal.SIGINT))
+    observation = OUT / 'observations/observer.json'
+    try:
+        capture = json.loads(observation.read_text())
+        record['capture_status'] = capture['status']
+        capture_ok = (capture['status'] == 'complete' and
+                      set(capture['phases']) == {'baseline', 'post_rejit'} and
+                      all(c['returncode'] == 0 for phase in capture['phases'].values()
+                          for c in phase['commands']))
+        if not capture_ok:
+            record['capture_error'] = capture['exception'] if 'exception' in capture else 'Incomplete phase capture'
+    except (OSError, ValueError, KeyError) as error:
+        capture_ok = False
+        record['capture_error'] = str(error)
     diagnostic_ok = bool(record['status'] == 'complete' and expected_perf_exit and
-                         record.get('observer_returncode') == 0)
+                         record.get('observer_returncode') == 0 and capture_ok)
     record['diagnostic_complete'] = diagnostic_ok
     save()
     print(json.dumps(record), flush=True)

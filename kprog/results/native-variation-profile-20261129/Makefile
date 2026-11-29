@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: preflight profile retry-otel chain recover-native
+.PHONY: preflight profile retry-otel chain profile-fixed
 preflight:
 	/workspaces/.agent-state/kprog-ck/perf-tool/perf stat -a -C 16-19 -e cpu_atom/cycles/ -- sleep 0.1
 
@@ -23,5 +23,5 @@ chain:
 	$(MAKE) retry-otel
 	$(MAKE) profile
 
-recover-native:
-	vng --console-client 65062 --remote-cmd 'python3 /workspaces/repository/kprog/results/native-variation-profile-20261129/observe_work.py /workspaces/repository/corpus/results/x86_kvm_corpus_20261129_175424_994625 /workspaces/repository/kprog/results/native-variation-profile-20261129/tetragon-once/native-recovery post_rejit'
+profile-fixed:
+	python3 profile.py tetragon-work-fixed
