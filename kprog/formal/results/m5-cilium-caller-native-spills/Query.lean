@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.alignment
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.alignment
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.effects
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.effects
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.steps
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.steps
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSpills.frame
