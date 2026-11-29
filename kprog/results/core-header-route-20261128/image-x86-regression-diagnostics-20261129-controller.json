@@ -1,0 +1,179 @@
+{
+  "pid": 2005766,
+  "started_utc": "2026-11-29T05:40:08.557040+00:00",
+  "status": "complete",
+  "phase": "finished",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-j2",
+        "--manifest-path",
+        "/workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml"
+      ],
+      "started_utc": "2026-11-29T05:40:08.602393+00:00",
+      "log": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-regression-diagnostics-20261129/linker.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T05:40:27.072338+00:00"
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "/workspaces/repository/runner/build-llvmbpf",
+        "--target",
+        "native_loader_shared",
+        "-j2"
+      ],
+      "started_utc": "2026-11-29T05:40:27.072607+00:00",
+      "log": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-regression-diagnostics-20261129/loader.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T05:40:34.732150+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository/vendor/bpf",
+        "ARCH=x86",
+        "KERNEL_RELEASE=7.0.0-rc2+",
+        "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+        "/workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto",
+        "JOBS=2"
+      ],
+      "started_utc": "2026-11-29T05:40:34.732539+00:00",
+      "log": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-regression-diagnostics-20261129/context.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T05:40:34.735827+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository",
+        "-o",
+        "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage",
+        "-o",
+        "host-kinsn-x86",
+        "-o",
+        "host-rust-x86",
+        "-o",
+        "host-shim-x86",
+        "-o",
+        "host-source-apps-x86",
+        "-o",
+        "host-runner-x86",
+        "-o",
+        "host-micro-programs-x86",
+        "-o",
+        "host-stage2-programs-x86",
+        "-o",
+        "host-x86-sim-proofs",
+        "-o",
+        "host-bpfopt-llvm-x86",
+        "-o",
+        "host-native-bpf-x86",
+        "-o",
+        "host-kernel-x86",
+        "x86-runner-runtime-image-tar",
+        "HOST_KERNEL_BUILD_DIR_X86=/workspaces/.agent-state/kprog-ck/build-x86",
+        "X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current",
+        "X86_RUNTIME_KERNEL_IMAGE=/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage",
+        "JOBS=2",
+        "IMAGE_BUILD_JOBS=2"
+      ],
+      "started_utc": "2026-11-29T05:40:34.736833+00:00",
+      "log": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-regression-diagnostics-20261129/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T05:40:52.993216+00:00"
+    },
+    {
+      "command": [
+        "docker",
+        "rm",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4"
+      ],
+      "started_utc": "2026-11-29T05:40:53.854825+00:00",
+      "log": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-regression-diagnostics-20261129/inspection-container-removal.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T05:40:53.909760+00:00"
+    }
+  ],
+  "scope": "15:52Z item3 single x86 image; existing kernel/app/framework, current canonical native P, common linker/loader. No guest or timing.",
+  "producer": {
+    "pid": 1608473,
+    "ended_utc": "2026-11-28T19:33:46.305101+00:00"
+  },
+  "app_revision": "2689a430a04318cb69f79f76adcba10dd40bb218",
+  "source_revision": "681091a51c4f5d863064e3a98fce3d8650ad159b",
+  "old_image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "new_image": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "inspection_container": "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4",
+  "payload": [
+    {
+      "command": [
+        "docker",
+        "cp",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4:/artifacts/user/native-bpf/x86_64",
+        "-"
+      ],
+      "files": 119,
+      "bytes": 301070229,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4:/usr/local/bin/native-link",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 2802352,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4:/usr/local/lib/bpfrejit/libnative_loader.so",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 1253752,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4:/artifacts/kernel/bzImage",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 15200768,
+      "all_payload_bytes_equal": true
+    },
+    {
+      "command": [
+        "docker",
+        "cp",
+        "0016db90f1549c90e6c4f73edb3f1e923bdf130b229de57c3bb569334e2a01d4:/artifacts/kinsn/bpf_x86_native_lab.ko",
+        "-"
+      ],
+      "files": 1,
+      "bytes": 5555112,
+      "all_payload_bytes_equal": true
+    }
+  ],
+  "old_image_retirement": "already absent",
+  "runtime_tar": {
+    "path": "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar",
+    "bytes": 769612800
+  },
+  "next": "Collect image/build/payload records, then frozen make check with read-only evidence. Image build is not guest or same-work acceptance.",
+  "ended_utc": "2026-11-29T05:40:54.010773+00:00"
+}
