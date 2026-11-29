@@ -1,0 +1,1 @@
+SAMEactualpointerwordrewrite/tag6stores deriveallocatorbound/caller/access/frontierframes, actual12header/all31tablepointers/other30GPRwalks/SP/all32vectors/NZCV; actualX8pointer/tag6checkedreadback. Allfailed/undef/pointerloadsretained/no finalRep/nativeagreement/purityoracle. RealnativeGOTread/currentfullendpoint/currentFFIheap/wholeP remain. See validation.json.

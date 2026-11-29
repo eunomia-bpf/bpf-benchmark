@@ -1,0 +1,35 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.frontier
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.frontier
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.access
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.access
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.caller
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.caller
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.bound_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.bound_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.checked_bound
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.checked_bound
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.header_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.header_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.header
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.header
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.table_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.table_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.table_slots
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.table_slots
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.other_gpr
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.other_gpr
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.gpr8
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.gpr8
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.pointers
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.pointers
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.checked_vector
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.checked_vector
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.vectors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.vectors
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.borrowed
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.borrowed
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.sp
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.sp
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.flags
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerGOTFrames.flags
