@@ -1,0 +1,152 @@
+{
+  "scope": "actual current original STP second-slot GPR19 arbitrary current word read",
+  "parent_commit": "425d4a1bbed6f8bdfde61724aca116fc9ef0ee73",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWord19": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean",
+      "sha256": "f830fb04709754b2b34a03e2ee7780f362a80ecb4e4ac1073c5ec6cca5c1bcee"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-word19/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-word19/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 162.74235343933105,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWord19"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWord19"
+      ],
+      "exit": 0,
+      "seconds": 158.45446157455444,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7388503551483154,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-word19/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-word19/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4204325675964355,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1791,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWord19": [
+      "source",
+      "reader_source",
+      "pointer_value",
+      "word_value",
+      "execute",
+      "temp_frame",
+      "advance"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual original GPR19 selector l_reg__68/read_value__12/t13608 pointer/t13609 word/t539 independently checked after original effectiveoffset24. Current actual cells table binding/offset152/selected cell19 and current3unit ge composite layout derive pointer/field read. Arbitrary actualword/reachedcurrenttable-slot/read explicit; original21reader steps/25groupsteps preserve SAMEwholeheap/5tempframe/exact group-loop continuation and complete SP/other branches. No old-world execution/globaladdress transport/callbackpurity/sourceRun/nativeagreement oracle.",
+  "axiom_scope": "7 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual current GPR19 arbitrarybyte tagread/materialization/secondwriter store24/sameblock priorword0-word16 frames/nativeSTPbothgranularities/fullregisters/32byteRegion; realFFI/reachedscalar0/native-sourceheapworld/ADRP_GOTlabel8/MOVlabelc/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
