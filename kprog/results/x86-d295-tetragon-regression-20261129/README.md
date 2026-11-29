@@ -69,3 +69,21 @@ Coordinator17:17Z closes the x86 Tetragon item as run variation: the same-image 
 Tracee, the fifth ARM case, ended17:18:10Z: rc0/app`ok`,35native installations,0native load failures. `arm-tracee-collection.json`, corpus case `arm64_qemu_corpus_19700101_000019_448465` and its case log retain the raw outcome. Katran remains pending; Cilium remains app`error`. The same queued x86 refresh2726828 remains in place.
 
 The same ARM check ended17:21:44Z (Make0, collector functional_pass=false): OTel13/BCC23/Tetragon91/Tracee35/Katran1 native installations, all0native load failures and app`ok`; Cilium33/0 remains app`error` at the existing endpoint deadline. Katran ended17:21:41Z. `arm-check-collection.json`, closed controllers/logs and corpus case `arm64_qemu_corpus_19700101_000013_971078` preserve the final outcome. Coordinator17:17Z explicitly runs Spark12 after this check ends, with Cilium on hardware; this record does not relabel the TCG failure. The existing queued x86 refresh has acquired the resource and entered its image phase.
+
+`placement.py` (published c121084f2 before execution, Make0) joins the recorded JIT addresses by installation ID and retains all native groups in `placement.json`. Its symmetric arithmetic split separates per-group cost, invocation mix and active-support changes; it is not cycle or source attribution. Input paths and SHA256 receipts are retained.
+
+| Native comparison | Total delta ns/call | Within-group cost | Invocation mix | Support/unmatched |
+|---|---:|---:|---:|---:|
+| x86 4ac -> d295 | +356.8506 | +357.0568 | -0.2063 | 0 |
+| x86 d295 -> same-image repeat | -406.2224 | -407.0575 | +0.8351 | 0 |
+| ARM10 -> 11 OTel | +12.5490 | +12.5495 | -0.0005 | 0 |
+| ARM10 -> 11 BCC | +3.6783 | +3.4948 | +0.1834 | 0 |
+| ARM10 -> 11 Tracee | +29.7220 | +29.9129 | -0.1909 | 0 |
+
+The x86 tracepoint d9601a7cf35a5c65 contributed+291.232ns then-334.622ns to the aggregate; kprobe93c5f592a9cdde6a contributed+65.446ns then-71.541ns. The tracepoint entries were0xffffffffc0ba8ccc / 0xffffffffc093dccc / 0xffffffffc095d7c8. The first two have identical offset3276 within4KiB, offset12 within64B and equal installed length13643B, despite778.079 ->1429.574ns per call. The repeat has offset1992/8 and679.255ns. Entry alignment within a page therefore does not distinguish the first slowdown. This does not establish identical instruction bytes, loop offsets or physical cache placement from lengths alone.
+
+ARM OTel's hot native entry changed64B offset12->16 (277.934->290.482ns); BCC sys_exit16->28 (84.889->93.463ns). Tracee raw_exit12->52 (316.579->562.353ns), while trace_sys_exit60->12 became faster (364.949->263.259ns); raw_exit contributes+51.445ns and trace_sys_exit-21.755ns. These are placement observations, not a causal alignment result. All original JIT addresses in this report belong to the native startup, not the separate baseline startup.
+
+Source inspection: both architecture `bpf_native_jit` functions already call the same `bpf_jit_binary_pack_alloc` used by their normal JIT, in `vendor/linux-framework/arch/{x86,arm64}/net/bpf_jit_comp.c`. `kernel/bpf/core.c` chooses an aligned randomized start inside that packed allocation. The premise of a separate, unpacked native allocator is false for this kernel. Native wrappers and requested allocation lengths can still differ from JIT. No kernel, allocator, linker or loader change follows from this observation.
+
+What remains open: installed loop offsets/branches and data references, per-CPU/map virtual and physical placement, and the cost of the executed paths. Retained JIT-info logs do not include per-CPU/map addresses or loop counts. The existing image/code captures and binding plans must be checked for those facts before attributing the run variation to a common-path defect. No speculative alignment padding, flags or runtime tuning is introduced.
