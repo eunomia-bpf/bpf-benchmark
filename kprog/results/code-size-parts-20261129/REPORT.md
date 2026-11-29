@@ -70,3 +70,11 @@ For an exact ARM table the missing evidence is the installed original/native ins
 ## Reproduction and evidence
 
 Published inventory.py/decode_x86.py/parts_x86.py read retained files on CPUs16/18. parts-v1-result.json records the actual successful command; parts-v1.json retains every instruction label and helper/local-function range. inventory.json retains original/native ID pairing, all post counters, archive members and raw SHA256. The complete initial table is parts-v1.md. No production rule, selection, tuning or byte trimming was introduced.
+
+## Retained ARM P follow-up
+
+The corrected source audit (arm-source-audit-v2.json/.md) records exact instruction offsets and hashes. Tracee raw-exit P is132B: its two X20/X19 stack-pair sites at offsets4/116 become8B of NOPs under the common strip rule. Tetragon tracepoint P is11116B: four X22/X21 or X20/X19 sites at12/16/10116/10128 predict16B of NOPs. Its X24/X23 pair at8/10132 remains8B of P save/restore instructions, in addition to the wrapper's fixed preservation. These name concrete padding/duplicate-preservation candidates in the common path; they are not installed post-LTO byte counts.
+
+The common decoder's candidate mask also admits some non-pair instructions. The initial audit's retained-pair/mention counts were therefore superseded; its raw output remains. The corrected audit distinguishes architectural pairs and finds no non-pair selected for stripping in either object. It does not establish semantic mis-stripping in these captures.
+
+The wrapper's80B save-area layout is directly consumed by native tail-call lowering: SP is reset to X26-80 and all five register pairs are restored. Thus the40B preservation count cannot be treated as independently removable overhead. ABI, tail transfer and the selected optimized body must be considered together. No production or tuning change is made.
