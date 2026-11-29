@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnOutcomes.resume
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnOutcomes.resume
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnOutcomes.cache_region
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnOutcomes.cache_region
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackReturnOutcomes.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackReturnOutcomes.entry

@@ -1,0 +1,38 @@
+{
+  "parent_commit": "270746063be8b57f4c7206d7cb6d1a1311019bb3",
+  "source_sha256": "822b678cfacea0d4162b96911ed60bfacde9e62f318a87223d72d17a2d48ab89",
+  "direct": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "results/m5-cilium-caller-linked-return-outcomes/Proof.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.580568552017212,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "focused": {
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedReturnOutcomes"
+    ],
+    "exit": 0,
+    "seconds": 2.0234036445617676,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "full_jobs": 1671,
+  "batch": "../m5-cilium-caller-linked-stack-return-outcomes",
+  "scope": "same actual linked entry/SPStore and every actual kind3 external outcome through original cache stores and materialization",
+  "boundary": "quantifies over actual external outcomes and supplied access; no provider existence/determinism/purity/empty trace or pre-call heap frame; subsequent SP/header/table/stack observations require supplied-heap evidence; memory word/tag/payload/nativeSTR/initialbytebinding/wholeP/O1O2O4/recount remain; no current-runtime fidelity claim"
+}

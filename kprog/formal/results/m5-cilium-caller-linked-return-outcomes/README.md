@@ -1,0 +1,1 @@
+Resumes each actual kind-3 provider outcome from the exact linked caller continuation, retaining its trace and supplied heap. Reuses the original return/cache/materialization executors and exposes both materialized values. Cache-region transport starts from a region on the supplied heap; it makes no pre-call preservation claim.
