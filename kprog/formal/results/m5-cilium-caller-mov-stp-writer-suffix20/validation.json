@@ -1,0 +1,151 @@
+{
+  "scope": "actual current original STP complete first-slot scalar writer composition",
+  "parent_commit": "b4535ed28ae154af0f0bb93d625be7fed58888af",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWriterSuffix20": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix20.lean",
+      "sha256": "b82f782cd13a634e615cf4e9d83cbb7b34bb75f36ae0283a0289475cc03f9218"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-suffix20/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-suffix20/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.557799816131592,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterSuffix20"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterSuffix20"
+      ],
+      "exit": 0,
+      "seconds": 3.9119675159454346,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.425748348236084,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-writer-suffix20/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-writer-suffix20/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2563281059265137,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1788,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWriterSuffix20": [
+      "source_values",
+      "word_values",
+      "scalar_values",
+      "prefix_run",
+      "execute",
+      "reads"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Compose actual direct WriterPrefix/ABI/SP50, Address/Mask/wordStore52 and ScalarSkip7 into109 internal steps; original tagindex/RMW/exits/tail30 completes first-slot writer with SAME actual word16 then tagwordStore. Actual off16/width8/arbitrarymwg_value/reachedmwg_tag0 and ABI1/SP=-32/currenttagword/selectedwrite16+tag0 rights explicit. Actual sourceEnv/value/temp frames derive index16/loss-16/tag0. Transfer only selected tag right through actual word.access and frame actualSP/tagread; no payload write/wholeinitialaccess/callbackpurity/nativeagreement/Run/finalRep premise. Exact original continuation/resultEnv; SAMEstores preserve priorSTRword0 and exposeword16.",
+  "axiom_scope": "6 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Original second GPR19slot24 reader/store and actual STP continuation/nativeSTPbothgranularities/fullregisters/32byteRegion; realFFI/reachedscalar0/native-sourceheapworld/ADRP_GOTlabel8/MOVlabelc/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
