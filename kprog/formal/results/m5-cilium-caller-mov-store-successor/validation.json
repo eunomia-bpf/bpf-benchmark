@@ -1,0 +1,151 @@
+{
+  "scope": "current original postindex and enclosing first STR loop exits",
+  "parent_commit": "86ef95687ab4dfb9ba67c2cf536a68e1570895ca",
+  "sources": {
+    "Arm64CiliumCallerMOVStoreSuccessor": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreSuccessor.lean",
+      "sha256": "468821e6ff76d579c176ba390d67ff7153c29bfe0e396d9b187a668214984027"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-successor/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-successor/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.868778944015503,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreSuccessor"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreSuccessor"
+      ],
+      "exit": 0,
+      "seconds": 2.129929542541504,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4121897220611572,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-store-successor/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-store-successor/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2191736698150635,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1761,
+  "root_queries": {
+    "Arm64CiliumCallerMOVStoreSuccessor": [
+      "condition_value",
+      "execute",
+      "temp_frame",
+      "leave",
+      "finish",
+      "from_tail"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Re-prove CURRENTge original postindex condition from actual encoded preindex flags; select t210=0/pp0 and skip both preserved update branches. Original11 internalsteps retain complete sameheap/exactcontinuation/two-tempframe. Original two enclosing loop exits5 yield finish16 to actual WidthPrefix.rest. Current writer tail12 plus finish16 compose28 on SAMEactualheap from reached SP read and actual loss_off=SP temp; old WidthPrefix/continuation DATA only, no oldexecution/outcomes transport.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual source suffix now reaches following instruction statement but whole firstSTR source/native refinement needs complete current store suffix, current CodeRegisters/Region/realFFI/native-source heap-world linkage. Actual STP/code-aware MOV_l_c/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6. No callback purity/native LR zero assumptions.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
