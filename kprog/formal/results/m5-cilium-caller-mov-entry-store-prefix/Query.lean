@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.source_stages
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.source_stages
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.after_vectors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.after_vectors
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVEntryStorePrefix.entry
