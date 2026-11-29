@@ -1,0 +1,19 @@
+{
+  "revision": "b993404db",
+  "scope": "Read-only source provenance for the run8 ordinary ARM loader, compared with the supplied P instructions; no historical binary rebuild or guest execution.",
+  "ordinary_path": [
+    {"path": "kprog/libnativeloader/src/native_loader.cpp", "line": 3473, "code": "LinkedBlob linked = load_or_link_native_blob(options.native_link_path, native_object_path, symbol_name, companion);"},
+    {"path": "kprog/libnativeloader/src/native_loader.cpp", "line": 3204, "code": "LinkerOutput tmp = invoke_native_link(elf_path, symbol_name, link_args, tmp_base);"},
+    {"path": "kprog/x86/native_lab/native_link/src/main.rs", "line": 2552, "code": "if (entry return) emit return patch; else blob.extend_from_slice(&insn.to_le_bytes());", "note": "Paraphrase of the final ordinary instruction/RET branch; full historical source remains in Git."}
+  ],
+  "context_converter_definition": "kprog/libnativeloader/src/native_loader_context_lto.hpp:5",
+  "context_converter_call_sites_in_loader_sources": ["kprog/libnativeloader/src/native_loader_trusted.cpp:3245"],
+  "ordinary_converter_call_present": false,
+  "selected_static_add_offsets": [392, 420, 440, 460, 484],
+  "selected_adds_have_relocations": false,
+  "inference": "The ordinary source path passes P directly to the ARM rewriter. These non-relocated task-field ADD instructions are regular copied instructions, with no ordinary context-converter stage repairing their constants. The supplied run8 P offsets differ from the actual kernel layout; run9/current offsets match it.",
+  "limits": [
+    "Source revision follows the retained run8 image record; this is not a dump of the installed run8 blob or proof of its cache contents.",
+    "Tail-slot contents, path frequency, task/map state and the causal share of the measured timing change remain separate."
+  ]
+}
