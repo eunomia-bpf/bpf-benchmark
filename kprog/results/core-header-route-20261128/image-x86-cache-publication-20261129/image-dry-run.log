@@ -1,0 +1,27 @@
+make[1]: Entering directory '/workspaces/repository'
+install -d "/workspaces/repository/.cache/container-images"
+docker build --platform linux/amd64 \
+	--target runner-runtime \
+	--build-context runner-runtime-host-runner-build="/workspaces/repository/runner/build-llvmbpf" \
+	--build-context runner-runtime-host-micro-programs="/workspaces/repository/micro/programs/build-x86" \
+	--build-context runner-runtime-host-stage2-programs="/workspaces/repository/kprog/test/build-x86" \
+	--build-context runner-runtime-host-negative="/workspaces/repository/tests/negative/build" \
+	--build-context runner-runtime-host-kernel-image="/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot" \
+	--build-context runner-runtime-host-kernel-offsets="/workspaces/repository/micro/programs/build-x86" \
+	--build-context runner-runtime-host-kernel-modules="/workspaces/.agent-state/kprog-ck/build-x86/modules-install/lib/modules" \
+		--build-context runner-runtime-host-kinsn-artifacts="/workspaces/repository/kinsn/module/x86/build" \
+		--build-context runner-runtime-host-shim="/workspaces/repository/bpfopt/shim/build-x86" \
+		--build-context runner-runtime-host-native-bpf="/workspaces/repository/vendor/build/native-bpf/x86/stage" \
+	--build-arg IMAGE_WORKSPACE="/workspaces/repository" \
+	--build-arg RUN_TARGET_ARCH=x86_64 \
+	--build-arg VENDOR_BUILD_ARCH=x86 \
+	--build-arg RUNNER_BUILD_DIR_NAME=build-llvmbpf \
+	--build-arg TEST_BUILD_DIR=build \
+	--build-arg KERNEL_IMAGE_NAME=bzImage \
+	--build-arg KERNEL_MANIFEST_JSON="$(printf '{"kernel_release":"%s","target_arch":"x86_64","kernel_image":"bzImage"}' "$(cat "/workspaces/.agent-state/kprog-ck/build-x86/include/config/kernel.release")")" \
+	--build-arg BPFOPT_HOST_BIN="bpfopt/llvm/build-kinsn/bpfopt" \
+	--build-arg KINSNPROBER_HOST_BIN="bpfopt/target/release/kinsnprober" \
+	-t "bpf-benchmark/kprog:current" -f "/workspaces/repository/runner/containers/runner-runtime.Dockerfile" "/workspaces/repository"
+docker save -o "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar.tmp" "bpf-benchmark/kprog:current"
+mv -f "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar.tmp" "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar"
+make[1]: Leaving directory '/workspaces/repository'

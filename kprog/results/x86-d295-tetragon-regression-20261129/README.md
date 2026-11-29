@@ -214,3 +214,8 @@ Final ledger source70a0cc01a published before make arm-final0/empty stderr/0.131
 
 
 PERF 2026-11-29T21:17:57.438282+00:00: Same preservation Make2834597 completed:37files+2links=39archive members207095B,153byte-equalhostfiles, allarchive members byte-equal, activeARMguests0. All36files belonging to the six just-finished ARM cases appear in the preserved/host-matching ledger. Archive, manifest, closed launch log and collection receipt published BEFORE future root retirement. Existing b70root stays in place. The next existing activate_arm_root.py call pins this exact preservation commit and rechecks archive/host records before replacing the sole root.
+
+
+PERF 2026-11-29T21:19:44Z: Actual x86cache-publication image child2830903 finished21:14:49.528Z after ARMbatch released imageSH. All6commands0;123payload entries325917933B byte-equal to canonical nativeP/linker/loader/kernel/module. Soleimage2f22→6e60b13603fdd7c0e53576c24b480e795a4262a06c7fa9fea46c6e9eb93844fa, inspectioncontainer removed/oldimagealreadyabsent, cleanuprecord appended. Closedbuild/payload/controller logs and collection published; frozenx86check is running separately, so runtime acceptance remains pending.
+
+ARMcache-publication refresh queued as setsidnohupMake2836203 at2026-11-29T21:19:11.576188+00:00 after publishing preservation7a2bbe2e17e3752b258fe84b89788582691dfe2c. Existing componentimageEX waits for currentx86check imageSH. Existing activation pins that exact39member/153host-file preservation and rechecks it before retiring soleb70root; existing frozenTCG six-app check follows. Actual component/image/root/check outcomes await the same controller. Source0b73 is in x86image6e60 and remains pending ARM packaging. P/kernel/flags/framework/settings stay as recorded.
