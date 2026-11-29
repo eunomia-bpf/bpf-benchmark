@@ -1,0 +1,62 @@
+{
+  "pid": 2023157,
+  "started_utc": "2026-11-29T06:07:52.956357+00:00",
+  "status": "complete",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspaces/repository",
+        "arm64-qemu-root",
+        "PLATFORM=qemu",
+        "ARCH=arm64",
+        "HOST_KERNEL_BUILD_DIR_ARM64=/workspaces/.agent-state/kprog-ck/build-arm64",
+        "NATIVE_BPF_ARTIFACTS_ARM64=/workspaces/repository/vendor/build/native-bpf/arm64/stage",
+        "JOBS=2",
+        "-W",
+        "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+        "-o",
+        "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar"
+      ],
+      "log": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-root/root-export.log",
+      "returncode": 0
+    }
+  ],
+  "scope": "Existing ARM root replacement from the refreshed image; published old-root records retained. CPU16/18,48GiB,imageEX. No image/kernel/P/guest/benchmark changes.",
+  "source_revision": "6637b897d3bb83b9c9d27fcc4c7e23a9bdc559c4",
+  "arm_image_before": "sha256:f4324f7fb6b47795d7ac8f60214dc835ed53cd5a61adfb0858a8e5a1b90b828c",
+  "x86_image_before": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "preservation_revision": "b012dfdd0",
+  "phase": "functional-check-pending",
+  "preserved_members_rechecked": 39,
+  "host_matching_files_rechecked": 117,
+  "image_controller": "/workspaces/repository/kprog/results/native-local-data-20261128/arm-regression-diagnostics-20261129-image/controller.json",
+  "preservation": "/workspaces/repository/kprog/results/loader-phase-diagnostics-20261129/arm-root-before-regression/preservation.json",
+  "old_root_retired_utc": "2026-11-29T06:07:53.390058+00:00",
+  "payload": [
+    {
+      "path": "/artifacts/user/native-bpf/arm64/kprog-perf-context-lto",
+      "bytes": 994880,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/usr/local/bin/native-link",
+      "bytes": 2692960,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/usr/local/lib/bpfrejit/libnative_loader.so",
+      "bytes": 1057368,
+      "all_bytes_equal": true
+    },
+    {
+      "path": "/qemu-init",
+      "bytes": 1205,
+      "all_bytes_equal": true
+    }
+  ],
+  "arm_image_after": "sha256:f4324f7fb6b47795d7ac8f60214dc835ed53cd5a61adfb0858a8e5a1b90b828c",
+  "x86_image_after": "sha256:51869572732520e972771c314be4b9d57e13864d91255eab1343fd41691c90d8",
+  "ended_utc": "2026-11-29T06:08:00.767981+00:00"
+}
