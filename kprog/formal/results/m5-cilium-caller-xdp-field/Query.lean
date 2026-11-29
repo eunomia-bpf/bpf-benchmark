@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.displacement_self
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.displacement_self
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.call_ready
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.adapter
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.adapter
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.suffix
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.suffix
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField.execute

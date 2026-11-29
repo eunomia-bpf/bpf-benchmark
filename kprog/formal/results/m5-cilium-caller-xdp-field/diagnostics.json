@@ -1,0 +1,20 @@
+{
+  "stage1": {
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-field-stage1.json",
+    "source": "cilium-caller-xdp-field-stage1-source.lean",
+    "source_sha256": "98e8937664b0714cbe9e0205dfa5c5a4f0eff4afb61c21a452d6762a6c0a0ead",
+    "diagnostics": "unnecessary noncomputable call propagated to continuations; same-pointer subtraction needs explicit rewrite; bool guard normalization missing tbool/equality definitions; no signal sent"
+  },
+  "stage2": {
+    "repair": "computable actual call/continuations; explicit imported sub_self rewrite and bool defs; actual callback return/pointer-cast/64bit suffix and full effect composition",
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-field-stage2.json",
+    "source": "cilium-caller-xdp-field-stage2-source.lean",
+    "source_sha256": "a7303defb6822980c3121702c530814e63a158057a7fbd64b9304ff32a0df6d2",
+    "diagnostics": "guards/displacement/return-width suffix pass; call-step InternalState needs Boolean split; speculative rfl on EvalExpr premise hit default recursion"
+  },
+  "stage3": {
+    "repair": "split actual Boolean sourcecall before InternalRun constructor; discharge five CC.Step.call premises explicitly with actual evaluator/callee certificates, no speculative evaluator rfl; same statement/defaultcaps"
+  }
+}

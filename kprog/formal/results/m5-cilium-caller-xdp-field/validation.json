@@ -1,0 +1,116 @@
+{
+  "scope": "actual selected XDP data/data_end64 guarded source effects from afterContext, preserving original dynamic adapter trace and supplied heap",
+  "parent_commit": "09f008f129524dfa6533d0c2b3d5b787b19c12cb",
+  "sources": {
+    "Arm64CiliumCallerXDPField": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPField.lean",
+      "snapshot": "cilium-caller-xdp-field-stage3-source.lean",
+      "sha256": "a3cd7362154ca9565052bc30a282ca728b37ce06e0df6664f4f51d793fedeb4a",
+      "lines": 239
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-field/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 40.50040340423584,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPField"
+      ],
+      "exit": 0,
+      "seconds": 41.508644104003906,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.884164333343506,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-field/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.463125228881836,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1687,
+  "root_queries": {
+    "Arm64CiliumCallerXDPField": [
+      "displacement_self",
+      "call_ready",
+      "adapter",
+      "suffix",
+      "execute"
+    ]
+  },
+  "diagnostics": {
+    "stage1": {
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-field-stage1.json",
+      "source": "cilium-caller-xdp-field-stage1-source.lean",
+      "source_sha256": "98e8937664b0714cbe9e0205dfa5c5a4f0eff4afb61c21a452d6762a6c0a0ead",
+      "diagnostics": "unnecessary noncomputable call propagated to continuations; same-pointer subtraction needs explicit rewrite; bool guard normalization missing tbool/equality definitions; no signal sent"
+    },
+    "stage2": {
+      "repair": "computable actual call/continuations; explicit imported sub_self rewrite and bool defs; actual callback return/pointer-cast/64bit suffix and full effect composition",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-field-stage2.json",
+      "source": "cilium-caller-xdp-field-stage2-source.lean",
+      "source_sha256": "a7303defb6822980c3121702c530814e63a158057a7fbd64b9304ff32a0df6d2",
+      "diagnostics": "guards/displacement/return-width suffix pass; call-step InternalState needs Boolean split; speculative rfl on EvalExpr premise hit default recursion"
+    },
+    "stage3": {
+      "repair": "split actual Boolean sourcecall before InternalRun constructor; discharge five CC.Step.call premises explicitly with actual evaluator/callee certificates, no speculative evaluator rfl; same statement/defaultcaps"
+    }
+  },
+  "observations": "actual original offset0/8/width8 range/shortcircuit/fieldguards reach real calls in15/16internal transitions; actual linked externalcallee and original argumentcasts to inputoffset0/4; SAME externalCall effect/outcome/trace/suppliedheap retained;9internal callback-return/pointercasts/64bitwidthskip/valuecopy steps retain Vptr block+offset and suppliedheap; source same-origin displacement certificate",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 allowed; no new/native-evaluation axioms",
+  "boundary": "local afterContext sourcepoint with current context/offset/width and unshadowedcallee env inputs; real CURRENT adapter outcome not earlier ABI return; no providerpurity/emptytrace/finalreadoracle; composition with same selected42prefix/static reader allocation/nativepair execution/profile/FFI-effect matching/wholeguestmapping/aliases/helperGOT/control/wholeP/O1O2O4/recount remain open; otherwidth/field paths separate",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
