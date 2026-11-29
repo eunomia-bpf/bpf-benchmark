@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCopy.incoming
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCopy.incoming
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCopy.copy
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPendingCopy.copy
