@@ -43,3 +43,7 @@ map-ops-refresh:
 .PHONY: map-ops-capture
 map-ops-capture:
 	python3 capture_map_ops.py
+
+.PHONY: map-ops-installed-review
+map-ops-installed-review:
+	python3 review_map_ops_installed.py
