@@ -83,9 +83,14 @@ def host():
                         command=['vng','--console-client','65061','--remote-cmd',shlex.join(['python3',str(Path(__file__).resolve()),'--guest'])]
                         state['command']=command;save()
                         with (HERE/'live-tracepoint-console.log').open('wb') as stream:
-                            result=subprocess.run(command,stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT)
-                        state.update(returncode=result.returncode,status='complete' if result.returncode==0 else 'failed')
-                        result.check_returncode()
+                            client=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=stream,stderr=subprocess.STDOUT)
+                            try:
+                                returncode=client.wait()
+                            finally:
+                                client.stdin.close()
+                        state.update(returncode=returncode,status='complete' if returncode==0 else 'failed')
+                        if returncode:
+                            raise subprocess.CalledProcessError(returncode,command)
                         break
             if check['status']!='running':
                 raise RuntimeError('Existing check ended before the tracepoint replacement was captured')
