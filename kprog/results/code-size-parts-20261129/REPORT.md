@@ -30,18 +30,17 @@ Counts reconcile exactly to each installed total. Inline figures count identifie
 | App / capture | Side | Total | Frame/control | Stack ops | Inline identified | Local subprograms | NOP/reserved | Remaining |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | otelcol-ebpf-profiler/profiling / 4ac11a36f634 | native | 3665 | 55 | 429 | 545 | 0 | 5 | 2631 |
-| otelcol-ebpf-profiler/profiling / 4ac11a36f634 | jit | 3815 | 64 | 256 | 546 | 0 | 10 | 2939 |
+| otelcol-ebpf-profiler/profiling / 4ac11a36f634 | jit | 3815 | 48 | 249 | 609 | 0 | 5 | 2904 |
 | bcc/set / 4ac11a36f634 | native | 74 | 18 | 19 | 0 | 0 | 8 | 29 |
 | bcc/set / 4ac11a36f634 | jit | 108 | 19 | 7 | 0 | 0 | 8 | 74 |
 | cilium/agent / 4ac11a36f634 | native | 842 | 49 | 132 | 177 | 0 | 5 | 479 |
-| cilium/agent / 4ac11a36f634 | jit | 1093 | 86 | 114 | 0 | 0 | 20 | 873 |
+| cilium/agent / 4ac11a36f634 | jit | 1093 | 44 | 93 | 123 | 0 | 5 | 828 |
 | tracee/monitor / 4ac11a36f634 | native | 237 | 38 | 15 | 102 | 0 | 5 | 77 |
-| tracee/monitor / 4ac11a36f634 | jit | 269 | 40 | 15 | 62 | 0 | 5 | 147 |
+| tracee/monitor / 4ac11a36f634 | jit | 269 | 40 | 15 | 82 | 0 | 5 | 127 |
 | katran / 4ac11a36f634 | native | 10117 | 44 | 2265 | 1764 | 272 | 8 | 5764 |
-| katran / 4ac11a36f634 | jit | 13641 | 35 | 1810 | 2286 | 776 | 8 | 8726 |
+| katran / 4ac11a36f634 | jit | 13641 | 35 | 1810 | 2324 | 776 | 8 | 8688 |
 | tetragon/observer / 518695727325 | native | 13643 | 55 | 3448 | 367 | 0 | 5 | 9768 |
-| tetragon/observer / 518695727325 | jit | 14942 | 64 | 2232 | 97 | 0 | 10 | 12539 |
-
+| tetragon/observer / 518695727325 | jit | 14942 | 48 | 2225 | 280 | 0 | 5 | 12384 |
 
 | Additional requested part | Native x86 observation | JIT x86 observation |
 |---|---|---|
@@ -57,7 +56,7 @@ Counts reconcile exactly to each installed total. Inline figures count identifie
 
 - Katran has actual local calls to native offsets9832 and10016: jhash184B and jhash_2words88B, together272B. Its original JIT has two subprograms of510B and266B (776B). The same-source call sites in vendor/bpf/katran/katran/lib/bpf/balancer.c:29–34 call these hash functions. This is a shared-operation counterpart, not evidence of a native-only map-lookup copy. Exact source names are absent from the JIT function-address capture, so the source correspondence is not a machine-code equivalence proof.
 
-- Native stack-relative instruction bytes exceed the JIT observations by173B for OTel,1216B for Tetragon and455B for Katran. The native totals still fall. These excess instruction bytes identify compiler/frame traffic to inspect; they do not show that the accessed state or spills are dead.
+- Native stack-relative instruction bytes exceed the JIT observations by180B for OTel,1223B for Tetragon and455B for Katran. The native totals still fall. These excess instruction bytes identify compiler/frame traffic to inspect; they do not show that the accessed state or spills are dead.
 
 - Source-level ARM candidate: arch/arm64/net/bpf_jit_comp.c push_callee_regs/pop_callee_regs take the ctx->native branch unconditionally and emit five STP plus five LDP instructions for X19–X28:40B of callee preservation in every native wrapper. The ordinary JIT uses its used-register set unless it is an exception boundary/callback. The native branch also forces fp_used. Native entry stripping in native_link/src/main.rs models only X19–X22; other AAPCS saves remain in P, and selected stripped pairs become four-byte NOPs rather than disappearing. This exposes potential redundant preservation and dead padding in the common ARM path. Which saves are actually redundant depends on native body use, tail cleanup, private stack and ABI obligations; no kernel/loader/linker change is made here. The40B is a source-contract count, not a replacement for missing per-app ARM dumps.
 
@@ -78,3 +77,24 @@ The corrected source audit (arm-source-audit-v2.json/.md) records exact instruct
 The common decoder's candidate mask also admits some non-pair instructions. The initial audit's retained-pair/mention counts were therefore superseded; its raw output remains. The corrected audit distinguishes architectural pairs and finds no non-pair selected for stripping in either object. It does not establish semantic mis-stripping in these captures.
 
 The wrapper's80B save-area layout is directly consumed by native tail-call lowering: SP is reset to X26-80 and all five register pairs are restored. Thus the40B preservation count cannot be treated as independently removable overhead. ABI, tail transfer and the selected optimized body must be considered together. No production or tuning change is made.
+
+## Identified helper counterparts
+
+The refined parts-v2 table reclassifies the same installed bytes using helper-calls-v2.json. Direct-tail cleanup and current-task/CPU sequences now count in the JIT inline category. All totals still reconcile; parts-v1 remains as the initial lower-bound partition. The stack-traffic comparison changes by7B for OTel/Tetragon because the tail-counter load is now inside its identified helper region, not because code changed.
+
+| App / image | JIT direct tail sites / B | Native indirect tail sites / B | JIT current-task/CPU sites / B | Native current-task/CPU sites / B |
+|---|---:|---:|---:|---:|
+| otelcol-ebpf-profiler/profiling / 4ac11a36f634 | 1 / 43 | 1 / 89 | 1 / 20 | 1 / 19 |
+| bcc/set / 4ac11a36f634 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| cilium/agent / 4ac11a36f634 | 3 / 123 | 2 / 156 | 0 / 0 | 0 / 0 |
+| tracee/monitor / 4ac11a36f634 | 0 / 0 | 1 / 74 | 1 / 20 | 1 / 19 |
+| katran / 4ac11a36f634 | 0 / 0 | 0 / 0 | 2 / 38 | 2 / 38 |
+| tetragon/observer / 518695727325 | 1 / 43 | 1 / 89 | 7 / 140 | 7 / 133 |
+
+Cilium's JIT contains three direct, live-patched tail sites at offsets672/783/1036 for immediate keys7/6/1,41B each. Native code has two78B indirect bodies at493/742; its first body merges the6/7 paths. Each native body reads max_entries, bounds-checks the index, loads the indexed program slot and tests it for null. The JIT direct path uses live kernel poke slots and omits those bounds/slot/null operations. The native key1 path also uses the generic body despite a preceding constant index. This is a concrete common-lowering extra-work candidate, measured as code/mechanism rather than an isolated runtime regression. The physical tail totals are156native versus123JIT bytes; shared site layout prevents treating the33B difference as a per-call saving.
+
+The separate518Tetragon capture has one43B direct JIT tail site for key2 versus one89B native indirect body. OTel also has a43B direct site, in addition to its previously identified66B indirect site; its native code has one89B indirect site. Those static site sets are retained rather than equated as equal dynamic path counts.
+
+Current-task access has an inline counterpart on both sides:19B native versus20B JIT per identified site. Tetragon has7sites(133/140B); OTel and Tracee have1each(19/20B). Katran's two CPU-number sequences occupy38B on each side. These are not native-only duplicated helper bodies. CALL-target matching resolves same-capture helper addresses and retains unresolved targets; absence from CALL matches is not absence of inline work.
+
+Every identified generic native tail body contains three6B conditional branches(18B); the retained generic JIT tails have three2B branches(6B). Tracee's74B native versus62B generic JIT region has exactly that12B conditional-branch-size difference in aggregate; other instruction encodings/layouts remain separately visible. This identifies common emitted-code width overhead without changing branch encoding or trimming bytes. Runtime costs and a safe common repair are not measured here. Production remains unchanged.
