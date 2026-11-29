@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-29T17:38:10.437602+00:00",
+  "previous_source": "kprog/results/native-local-data-20261128/tracee-shutdown/diagnosis.json",
+  "previous_published_commit": "e278bc76e",
+  "previous_image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "previous_panic": {
+    "uptime": 338.232455,
+    "return_site": "netfs_unbuffered_write+0x2a7",
+    "call_site": "netfs_unbuffered_write+0x2a2",
+    "instruction": "call __x86_indirect_thunk_array after mov 0xb0(%rbx),%rax",
+    "callback": "stream->prepare_write(subreq)",
+    "source": "vendor/linux-framework/fs/netfs/direct_write.c:189",
+    "registers": {
+      "rax": "0",
+      "rdi": "ffff8c9300df5000",
+      "rbp": "ffff8c9300df5000",
+      "rbx": "ffff8c930863fc00",
+      "r12": "ffff8c930863fc90",
+      "r13": "ffff8c9300df5088"
+    },
+    "stack": [
+      "netfs_unbuffered_write",
+      "netfs_unbuffered_write_iter_locked",
+      "netfs_unbuffered_write_iter",
+      "lo_rw_aio.isra.0",
+      "loop_process_work",
+      "process_one_work",
+      "worker_thread",
+      "kthread"
+    ],
+    "scope": "The immediate NULL target belongs to the kernel netfs retry callback, after the recorded workload windows. No native code frame is present. Earlier memory corruption is not ruled out solely by the stack."
+  },
+  "current_source": "kprog/results/x86-d295-tetragon-regression-20261129/x86-first-cases.json",
+  "current_callback": "stream->prepare_write(subreq)",
+  "matching_return_site": "netfs_unbuffered_write+0x2a7",
+  "matching_call_site": "netfs_unbuffered_write+0x2a2",
+  "matching_pointer_operand": "0xb0(%rbx)",
+  "matching_null_target": true,
+  "current_stream_register_relation": "R12=RBX+0x90",
+  "source_location_command": [
+    "addr2line",
+    "-f",
+    "-e",
+    "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+    "ffffffff81741e92"
+  ],
+  "source_location_returncode": 0,
+  "source_location_file": "kprog/results/x86-d295-tetragon-regression-20261129/netfs-source-location.txt",
+  "limit": "Same netfs retry callback NULL signature already occurred on image4ac before the bounds/branch changes. Does not establish why the callback is NULL, rule out earlier corruption, discard measured phases, or repair the kernel. Frozen kernel/framework unchanged."
+}
