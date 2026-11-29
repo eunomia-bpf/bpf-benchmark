@@ -1,0 +1,150 @@
+{
+  "scope": "actual loaded config GOT LDR X8,[X8,#scaledimm12] atoffset16, derived checked8-byte read/value/frame/history",
+  "parent_commit": "93cb3bfdc87081968fd142766134477b951f2936",
+  "sources": {
+    "Arm64CiliumCallerNativeConfigGOT": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigGOT.lean",
+      "sha256": "e8d47b56dda7a5d79e5739e7ff755441027db0a0bcdfb71e623b0a58477a9666"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-config-got/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-config-got/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7156853675842285,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigGOT"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigGOT"
+      ],
+      "exit": 0,
+      "seconds": 2.0130984783172607,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.436762571334839,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-config-got/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-native-config-got/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2148947715759277,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1706,
+  "root_queries": {
+    "Arm64CiliumCallerNativeConfigGOT": [
+      "reference_step",
+      "at_site",
+      "frame",
+      "value",
+      "context"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Current8-byte readable permission/profile derives actual checked read of raw current native GOTword, real initialized flag/event and PC+4/X8value. Explicit loaded decoder-valid shape/fetch/imm12/page-slot base retained, not ET_RELzeroimmediate. Full non-PC/X8 fields/physicalmemory/profile/code/monitor frames; actual incoming R19context pointer provenance retained. Optional rawslotword binding identifies configaddress, not a sourceFFI result.",
+  "axiom_scope": "actual5queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Scoped loaded native GOT step startingoffset16. Loadedshape/fetch/slotbinding/currentpermissions/rawword inputs do not prove runtime R312resolution or source3unit/GOT/FFI/guestmapping. Nativebyte loads/CBZ/source entry/resources/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
