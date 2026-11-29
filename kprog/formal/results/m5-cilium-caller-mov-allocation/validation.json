@@ -1,0 +1,153 @@
+{
+  "scope": "current three-unit original caller allocation and function entry",
+  "parent_commit": "658af3e17441af42bd76b456dc74c4701c3bdb51",
+  "sources": {
+    "Arm64CiliumCallerMOVAllocation": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean",
+      "sha256": "6e6fdcc6736f181bd215067f49cb6afeb4309c2cfde0a13bcd658e02d81577af"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-allocation/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-allocation/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 46.77540683746338,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVAllocation"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVAllocation"
+      ],
+      "exit": 0,
+      "seconds": 47.37412643432617,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.419642686843872,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-allocation/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-allocation/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.281250238418579,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1711,
+  "root_queries": {
+    "Arm64CiliumCallerMOVAllocation": [
+      "local_layouts",
+      "current_allocation",
+      "allocated",
+      "entry_valid",
+      "entry_step",
+      "storage",
+      "caller_frame",
+      "unshadowed"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Kernel-check every original caller local size/alignment in current LinkedMOVProgram.ge. Derive current allocator equality by generic sizeof induction and actual AllocVariables using upstream soundness. Rebuild actual FunctionEntry2 using original syntactic distinctness/binding only; real entry step for arbitrary context/continuation. Current allocator derives all fresh/distinct owned Freeable ranges, complete old-byte/Cur-Max-permission frame, and unshadowed globals.",
+  "axiom_scope": "actual8queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Allocator equivalence only; no equality/transport of globalenv symbols, external providers, old two-unit executions or source/native heaps. Current source entry prefix/resources and config-FFI/guestmapping/wholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
