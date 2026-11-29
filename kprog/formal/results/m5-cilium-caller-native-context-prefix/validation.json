@@ -1,0 +1,149 @@
+{
+  "scope": "same actual loaded config ADRP and fetched MOV native two-step prefix, currentX0 intoR19 atPCorigin+16",
+  "parent_commit": "fced0f9a7d65cf014c57cb5f9c189b5b2552c04e",
+  "sources": {
+    "Arm64CiliumCallerNativeContextPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPrefix.lean",
+      "sha256": "c43cefe608cd96881d1b8d03a98d8f578f5b12740dbde66de15cf52e9b3d94d6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-context-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-context-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6657688617706299,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextPrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextPrefix"
+      ],
+      "exit": 0,
+      "seconds": 2.1227166652679443,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.927595615386963,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-context-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-native-context-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.0113332271575928,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1703,
+  "root_queries": {
+    "Arm64CiliumCallerNativeContextPrefix": [
+      "steps",
+      "values",
+      "frame",
+      "context"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "ADRP actual output derives following MOV PCorigin+12/error/code binding. Two real checked steps retain SAME intermediate native memory/profile. FinalPCorigin+16/R19=currentoriginalX0/X8=explicitloadedGOTpage. All other fields/memory/profile/history/program/monitor metadata preserved; incoming pointer ValueRep reaches actualR19.",
+  "axiom_scope": "actual4queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Loaded instruction/ADRPshape/fetch and GOTpage binding explicit, not loaderR311proof. Starts atPCorigin+8, not composed prior spills/entryABI/source caller refinement. Native4-7/GOT-CBZ/current source resources/FFI-guestmemory/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
