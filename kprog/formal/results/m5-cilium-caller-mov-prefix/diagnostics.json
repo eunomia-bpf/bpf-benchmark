@@ -1,0 +1,51 @@
+{
+  "classification": "complete failure, no signal/interruption",
+  "receipt": {
+    "command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--profile",
+      "results/m5-cilium-caller-mov-prefix/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 60.5816125869751,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "source_sha256": "66e15edac3f5f8fd83e0c9e60d7f860394a2a1930b4539ef40fef7af533183bf",
+  "diagnostic": "three callee resolutions need explicit zero pointer offset normalization; width and selector return steps need setOpttemp unfolded before saved temporary get",
+  "composition_diagnostic": "same complete stage1 also reached deterministic200000heartbeat isDefEq timeout in final composed execute theorem; keep default limits and factor static visibility facts/opaque run boundaries if repeated",
+  "stage2": {
+    "classification": "complete failure under unchanged default limits; no signal/interruption",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-mov-prefix/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 60.804863691329956,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "4795a52c95e467a29188ed6e05a90f98a7b91ec936ea0350d895c6819e73300f",
+    "diagnostic": "all three callee-zero/saved-temp local goals fixed; execute hits deterministic200000heartbeat isDefEq limit at path_ready plus second inline795-local helper-name nonmembership proof"
+  }
+}

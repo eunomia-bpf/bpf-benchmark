@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix.execute

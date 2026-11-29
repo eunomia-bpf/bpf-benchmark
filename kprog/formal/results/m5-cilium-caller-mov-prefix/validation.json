@@ -1,0 +1,142 @@
+{
+  "scope": "original inline source MOV0xc width8 and realNumeric MOVselector2/8 execution through originalR0pointer-reader call",
+  "parent_commit": "7449048bd94046a59917e1fcd52971ad5e3fe328",
+  "sources": {
+    "Arm64CiliumCallerMOVPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPrefix.lean",
+      "sha256": "b205b8fc1d0398bc3f6554d7f3a7fb72973babc40cded2bc9af06f559a8451f6"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-mov-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 89.11076045036316,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix"
+      ],
+      "exit": 0,
+      "seconds": 90.79022765159607,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7120628356933594,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2089405059814453,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1695,
+  "root_queries": {
+    "Arm64CiliumCallerMOVPrefix": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": {
+    "classification": "complete failure, no signal/interruption",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-mov-prefix/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 60.5816125869751,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "66e15edac3f5f8fd83e0c9e60d7f860394a2a1930b4539ef40fef7af533183bf",
+    "diagnostic": "three callee resolutions need explicit zero pointer offset normalization; width and selector return steps need setOpttemp unfolded before saved temporary get",
+    "composition_diagnostic": "same complete stage1 also reached deterministic200000heartbeat isDefEq timeout in final composed execute theorem; keep default limits and factor static visibility facts/opaque run boundaries if repeated",
+    "stage2": {
+      "classification": "complete failure under unchanged default limits; no signal/interruption",
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-mov-prefix/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 60.804863691329956,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "source_sha256": "4795a52c95e467a29188ed6e05a90f98a7b91ec936ea0350d895c6819e73300f",
+      "diagnostic": "all three callee-zero/saved-temp local goals fixed; execute hits deterministic200000heartbeat isDefEq limit at path_ready plus second inline795-local helper-name nonmembership proof"
+    }
+  },
+  "observations": "original completecaller label0xc findLabel/sourcepart certificate, exact s586/s587 and original savedcontinuations; derive helperunshadowing from SAMEactual recordedFunctionEntry2 allocation of795locals; true originalwidthhelper6 and Numericselector26 internalsteps, exact real call casts/symbols/returns/widthtemp/MOVpointerbranch;48real transitions fromMOVloop to originalprogram_pointer(entry,0)Callstate with actualcallerheaderallocationbinding and identicalcurrentheap",
+  "axiom_scope": "existing base3/importedCompCert5 whitelist only, actualpublicqueries retained; no new/native-evaluation axioms",
+  "boundary": "reaches originalR0pointer-reader Callstate, not its completedread/tag/writer effects or entireMOV. Currentnewthree-unitcaller FunctionEntry2/env/headerbinding are explicit resources; no independently rerunentry, externally supplied numericselector result or completedreader oracle. Actualpointer/tag/writer effects/currentR0context/nativepair/priorcaller/history/FFI-memory/GOT/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
