@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-29T16:07:03.519688+00:00",
+  "command": [
+    "make",
+    "-n",
+    "-C",
+    "/workspaces/repository/vendor/bpf",
+    "ARCH=arm64",
+    "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+    "/workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-perf-context-lto",
+    "JOBS=2"
+  ],
+  "returncode": 0,
+  "seconds": 0.006787795980926603,
+  "driver": "kprog/results/native-local-data-20261128/rebuild_arm_components.py",
+  "driver_published_bytes_equal": true,
+  "driver_ast_pass": true
+}
