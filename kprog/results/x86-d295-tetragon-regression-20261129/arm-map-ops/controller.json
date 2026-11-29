@@ -1,0 +1,71 @@
+{
+  "pid": 2805221,
+  "started_utc": "2026-11-29T20:08:13.512510+00:00",
+  "status": "failed",
+  "phases": [
+    {
+      "name": "components",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/rebuild_arm_components.py",
+        "arm-map-ops-components-20261129"
+      ],
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-components-20261129/controller.json",
+      "started_utc": "2026-11-29T20:08:13.514111+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/components.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T20:08:23.337616+00:00"
+    },
+    {
+      "name": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/refresh_arm_image.py",
+        "arm-map-ops-image-20261129"
+      ],
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-image-20261129/controller.json",
+      "started_utc": "2026-11-29T20:08:23.337967+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T20:08:42.980372+00:00"
+    },
+    {
+      "name": "root",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/activate_arm_root.py",
+        "arm-map-ops-root-20261129",
+        "kprog/results/native-local-data-20261128/arm-map-ops-image-20261129/controller.json",
+        "kprog/results/loader-phase-diagnostics-20261129/arm-root-before-map-ops/preservation.json",
+        "b908a447fff5038073bfd28d4b2efdc9cfddee8a"
+      ],
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-root-20261129/controller.json",
+      "started_utc": "2026-11-29T20:08:42.980749+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/root.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T20:08:51.501554+00:00"
+    },
+    {
+      "name": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py",
+        "arm-map-ops-check-20261129",
+        "kprog/results/native-local-data-20261128/arm-map-ops-root-20261129/controller.json"
+      ],
+      "controller": "kprog/results/native-local-data-20261128/arm-map-ops-check-20261129/controller.json",
+      "started_utc": "2026-11-29T20:08:51.501911+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm-map-ops/check.log",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T21:14:22.124632+00:00"
+    }
+  ],
+  "source_revision": "4c1059b22c068f9ca34a9dbeccfa864316a7ae4a",
+  "preservation_revision": "b908a447fff5038073bfd28d4b2efdc9cfddee8a",
+  "fix": "350a52e23 common ordinary map-operation symbol cache",
+  "order": "todo0 2026-11-28T15:52Z item5 + coordinator17:17Z common native-path defect hunt",
+  "scope": "Existing canonical ARM products/image/root, then frozen default six-app TCG check. CPU16/18,48GiB/jobs2; check places guest16-19. No kernel/P/compiler-flag/benchmark changes.",
+  "phase": "check",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm_map_ops_refresh.py\", line 85, in main\n    proc.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py', 'arm-map-ops-check-20261129', 'kprog/results/native-local-data-20261128/arm-map-ops-root-20261129/controller.json']' returned non-zero exit status 1.\n",
+  "ended_utc": "2026-11-29T21:14:22.127944+00:00"
+}

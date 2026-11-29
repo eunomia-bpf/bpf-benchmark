@@ -1,0 +1,12 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+python3 arm_map_ops_refresh.py
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm_map_ops_refresh.py", line 96, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/arm_map_ops_refresh.py", line 85, in main
+    proc.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/native-local-data-20261128/check_arm_apps.py', 'arm-map-ops-check-20261129', 'kprog/results/native-local-data-20261128/arm-map-ops-root-20261129/controller.json']' returned non-zero exit status 1.
+make: *** [Makefile:65: map-ops-arm-refresh] Error 1
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
