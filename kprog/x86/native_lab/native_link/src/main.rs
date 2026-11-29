@@ -2975,6 +2975,70 @@ fn disasm_arm64_words(blob: &[u8]) {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn arm64_captured_tracee_exit_keeps_both_pid_inner_lookups_typed() {
+        // Exercise the full captured function, including nested joins and calls,
+        // rather than assuming a small diamond represents its control flow.
+        // Addresses below are distinct symbolic bindings, never kernel targets.
+        let fixture: serde_json::Value = serde_json::from_str(
+            include_str!("testdata/tracee-exit-arm64.json")).unwrap();
+        let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
+        let text = object.section_id(StandardSection::Text);
+        let words = fixture["words"].as_array().unwrap();
+        for word in words {
+            object.append_section_data(text, &(word.as_u64().unwrap() as u32).to_le_bytes(), 4);
+        }
+        object.add_symbol(WriteSymbol {
+            name: b"entry".to_vec(), value: 0, size: (words.len() * 4) as u64,
+            kind: SymbolKind::Text, scope: SymbolScope::Linkage, weak: false,
+            section: WriteSymbolSection::Section(text), flags: SymbolFlags::None,
+        });
+        let mut symbols = HashMap::new();
+        let mut helpers = HashMap::new();
+        let mut maps = HashMap::new();
+        let mut lookup_maps = HashMap::new();
+        for reloc in fixture["relocations"].as_array().unwrap() {
+            let name = reloc["name"].as_str().unwrap();
+            let r_type = reloc["type"].as_u64().unwrap() as u32;
+            let call = r_type == R_AARCH64_CALL26;
+            let symbol = *symbols.entry(name.to_string()).or_insert_with(|| object.add_symbol(WriteSymbol {
+                name: name.as_bytes().to_vec(), value: 0, size: 0,
+                kind: if call { SymbolKind::Text } else { SymbolKind::Data },
+                scope: SymbolScope::Linkage, weak: false,
+                section: WriteSymbolSection::Undefined, flags: SymbolFlags::None,
+            }));
+            object.add_relocation(text, WriteRelocation {
+                offset: reloc["offset"].as_u64().unwrap(), symbol,
+                addend: reloc["addend"].as_i64().unwrap(), flags: RelocationFlags::Elf { r_type },
+            }).unwrap();
+            if call {
+                helpers.insert(name.to_string(), 0x1111);
+            } else {
+                maps.insert(name.to_string(), 0x3333);
+                lookup_maps.insert(name.to_string(), LookupSiteSpec {
+                    kind: LookupKind::Call, target_addr: 0x4444, key_offset: 0,
+                    max_entries: 1, elem_size: 8, index_mask: 0, value_offset: 0,
+                    percpu_base_addr: 0, map_name: Some(name.to_string()),
+                });
+            }
+        }
+        lookup_maps.insert("pid_filter_version#inner".into(), LookupSiteSpec {
+            kind: LookupKind::Hash, target_addr: 0x2222, key_offset: 0,
+            max_entries: 1, elem_size: 8, index_mask: 0, value_offset: 0,
+            percpu_base_addr: 0, map_name: Some("pid_filter_version#inner".into()),
+        });
+        let bytes = object.write().unwrap();
+        let elf = object::File::parse(bytes.as_slice()).unwrap();
+        let entry = find_symbol_by_name(&elf, "entry").unwrap();
+        let included = discover_reachable_arm64(&elf, &entry).unwrap();
+        let linked = rewrite_arm64(&elf, &entry, &included, &helpers, &maps,
+            &HashMap::new(), &[], &lookup_maps, false, true, false).unwrap();
+        let typed = arm64_helper_call_sequence(0x2222).unwrap().iter()
+            .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+        assert_eq!(linked.blob.windows(typed.len()).filter(|bytes| *bytes == typed).count(), 2,
+            "both captured PID-filter inner lookups must use their known map shape");
+    }
+
+    #[test]
     fn arm64_call_has_a_continuation_instead_of_a_branch_successor() {
         let call = 0x94000001;
         assert!(a64_is_bl(call));
