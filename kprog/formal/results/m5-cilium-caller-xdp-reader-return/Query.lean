@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.suffix
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.suffix
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.free
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.free
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.exit
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.exit
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn.execute

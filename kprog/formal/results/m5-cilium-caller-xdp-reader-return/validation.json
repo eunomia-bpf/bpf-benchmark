@@ -1,0 +1,119 @@
+{
+  "scope": "actual selected Cilium XDP read body through real reader result-copy, original return and recorded-entry thirteen-local deallocation",
+  "parent_commit": "41b89beffe6c342a5ed244fcfc65cc00a73ecef5",
+  "sources": {
+    "Arm64CiliumCallerXDPReaderReturn": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderReturn.lean",
+      "sha256": "0a8e497dac2539856f46ae627cff716ee2228ee5b42262147448fc8d3b111ef9"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-return/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6732113361358643,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn"
+      ],
+      "exit": 0,
+      "seconds": 2.1258175373077393,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.714031457901001,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-reader-return/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.233968496322632,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1690,
+  "root_queries": {
+    "Arm64CiliumCallerXDPReaderReturn": [
+      "source",
+      "suffix",
+      "free",
+      "exit",
+      "execute"
+    ]
+  },
+  "diagnostics": {
+    "classification": "complete failure, no signal, unchanged default limits",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-reader-return/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 1.6901445388793945,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "0bc49bf8e630cda29a19e0862502d685a93a93636f297f8cdb0b644bcbb74299",
+    "diagnostic": "result-copy transition requires its explicit actual mid-state; implicit synthesis did not determine it"
+  },
+  "observations": "SAME original FunctionEntry2 witness yields actual allocation; current callback heap only needs actual local Freeable ranges, not global permission equality; derive real freeList, caller FrameBelow, unchanged contents/frontier and all local released permissions; preserve actual Vptr through original ulong result/return; compose SAME selected body and actual trace/suppliedheap with six real suffix/free transitions to true Returnstate",
+  "axiom_scope": "existing imported CompCert externalFunctionsSem/inlineAssemblySem plus base3 only; no new/native-evaluation axioms",
+  "boundary": "selected body to true reader return, not complete invocation from Callstate; original reader prefix, currentR19/MOV/controlhistory and actual context-FFI/native values/effects/memory-profile/guest aliases/helperGOT/wholeP/O1O2O4/recount remain open; Freeable local ranges on actual supplied heap are explicit required resources, no provider purity, second allocation or completed-return oracle",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
