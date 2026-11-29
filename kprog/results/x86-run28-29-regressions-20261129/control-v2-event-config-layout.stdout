@@ -1,0 +1,24 @@
+struct event_config {
+	__u32                      func_id;              /*     0     4 */
+	__s32                      arg[5];               /*     4    20 */
+	__u32                      arm[5];               /*    24    20 */
+	__u32                      off[5];               /*    44    20 */
+	/* --- cacheline 1 boundary (64 bytes) --- */
+	__s32                      idx[5];               /*    64    20 */
+	__u32                      syscall;              /*    84     4 */
+	__s32                      argreturncopy;        /*    88     4 */
+	__s32                      argreturn;            /*    92     4 */
+	__u32                      argreturnaction;      /*    96     4 */
+	__u32                      policy_id;            /*   100     4 */
+	__u32                      flags;                /*   104     4 */
+	__u32                      pad;                  /*   108     4 */
+	struct config_btf_arg      btf_arg[5][10];       /*   112   400 */
+	/* --- cacheline 8 boundary (512 bytes) --- */
+	struct config_usdt_arg     usdt_arg[8];          /*   512   192 */
+	/* --- cacheline 11 boundary (704 bytes) --- */
+	struct config_reg_arg      reg_arg[8];           /*   704    32 */
+
+	/* size: 736, cachelines: 12, members: 15 */
+	/* last cacheline: 32 bytes */
+};
+
