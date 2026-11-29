@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.kept
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.kept
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.after_stores
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute.after_stores

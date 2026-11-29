@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-29T05:56:11Z",
+  "classification": "publication metadata check failed after all proof checks passed",
+  "reason": "batch script used pure-base3 whitelist; InternalRun/Step2 in actual linked world references imported CompCert externalFunctionsSem and inlineAssemblySem",
+  "resolution": "use same established imported CompCert5 whitelist; no new axiom or source change; reuse passed direct/focus/full/public receipts",
+  "actual_axiom_sets": [
+    [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    [
+      "propext"
+    ],
+    [
+      "CC.externalFunctionsSem",
+      "CC.inlineAssemblySem",
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    [
+      "CC.externalFunctionsSem",
+      "CC.inlineAssemblySem",
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  ],
+  "public_receipt": "cilium-caller-xdp-route-public1.json",
+  "public_log_sha256": "d33c081a5225b292940b3de5fdffefda6a7f5b27ea307813293b4d1d70335f4a",
+  "rejected_driver_log": "continue-cilium-caller-xdp-route-stage7-detached.log"
+}

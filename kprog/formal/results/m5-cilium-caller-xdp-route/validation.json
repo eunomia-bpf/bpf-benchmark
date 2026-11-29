@@ -1,0 +1,175 @@
+{
+  "scope": "actual XDP/tag1 selected Clight memory-reader branch in SAME caller linked environment after first-STR source stores",
+  "parent_commit": "1a57af5661fefd6ee827a96c32ac5b2124c4194b",
+  "sources": {
+    "Arm64CiliumCallerXDPReadRoute": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReadRoute.lean",
+      "snapshot": "cilium-caller-xdp-route-stage7-source.lean",
+      "sha256": "785d6a020ca5aef87631656a2bedd42ec48f22d6a13edfcacd570ed652359a7b",
+      "lines": 214
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-xdp-route/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 37.20297646522522,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute"
+      ],
+      "exit": 0,
+      "seconds": 39.399152994155884,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.296365976333618,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-xdp-route/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6155858039855957,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1684,
+  "root_queries": {
+    "Arm64CiliumCallerXDPReadRoute": [
+      "source",
+      "kept",
+      "execute",
+      "after_stores"
+    ]
+  },
+  "axiom_dependencies": [
+    [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    [
+      "propext"
+    ],
+    [
+      "CC.externalFunctionsSem",
+      "CC.inlineAssemblySem",
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    [
+      "CC.externalFunctionsSem",
+      "CC.inlineAssemblySem",
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  ],
+  "axiom_scope": "existing imported CompCert external/inline assembly semantics plus base3; no native evaluation axioms/newaxioms",
+  "diagnostics": {
+    "stage1": {
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-route-stage1.json",
+      "source": "cilium-caller-xdp-route-stage1-source.lean",
+      "source_sha256": "e9c97f368f6d66c2a19fe5d9806934bd33f85483299eafbaf973e5fa821fb1d0",
+      "diagnostics": "default200k heartbeat during nested composite lookup; dependent errors; bool typeconv normalization; no limit increase",
+      "termination": "none; leaf finished before attempted process inspection, no signal sent"
+    },
+    "stage2": {
+      "source": "cilium-caller-xdp-route-stage2-source.lean",
+      "repair": "reuse actual original caller composite certificate; small actual linked lookup and field-offset proofs; explicit bool typeconv",
+      "classification": "interrupted known-failing leaf, partial output",
+      "receipt": "cilium-caller-xdp-route-stage2.json",
+      "source_sha256": "c55aca50ee735ce4ef5603a456a609cdfbd0949f5805fdc4c742c75da8ad2fd7",
+      "termination": "cilium-caller-xdp-route-stage2-terminated.json",
+      "diagnostics": "kernel recursion at linked field offset; exact leaf SIGTERM collected exit143; lookup itself had no error at snapshot"
+    },
+    "stage3": {
+      "source": "cilium-caller-xdp-route-stage3-source.lean",
+      "repair": "actual exported member list and generic composite-env field-offset lemma; unchanged statement/limits/inputs",
+      "classification": "interrupted known-failing leaf, partial output",
+      "receipt": "cilium-caller-xdp-route-stage3.json",
+      "source_sha256": "dfbbed94b828033819f37d47c0cfbba58c684c0788e6e2925dfbb7de98fe3410",
+      "termination": "cilium-caller-xdp-route-stage3-terminated.json",
+      "diagnostics": "generic symbolic-environment field offset still hits kernel recursion across thirty members; exact leaf SIGTERM/receipt143 retained"
+    },
+    "stage4": {
+      "source": "cilium-caller-xdp-route-stage4-source.lean",
+      "repair": "directly reuse existing LinkedHeaderTailSource.layout certificate for actual site12; existing offset proof already handles thirty-member fold; unchanged statement/defaultlimits/inputs",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-route-stage4.json",
+      "source_sha256": "fa9eaa588ed19632b2f15fd39e45606fb4019dcd1fe8a22865db78536e49c558",
+      "diagnostics": "linked layout and source frames pass; bool typeconv exposes CC.tint, still needs explicit unfolding"
+    },
+    "stage5": {
+      "source": "cilium-caller-xdp-route-stage5-source.lean",
+      "repair": "explicit CC.tint normalization in actual nonzero-flag gate; unchanged domain/defaultlimits",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-route-stage5.json",
+      "source_sha256": "bb81c173e3671a1cdc9c53396c7a1ab605bc09aadd4c958dc9a68cb058e83ffe",
+      "diagnostics": "actual nonzero flag test reduced; simp-only did not match polymorphic zero to explicit BitVec literal for nz rewrite"
+    },
+    "stage6": {
+      "source": "cilium-caller-xdp-route-stage6-source.lean",
+      "repair": "explicit change to actual bool branch with zero#32, then rw nz; same statement/defaultlimits",
+      "classification": "complete failed Lean check",
+      "receipt": "cilium-caller-xdp-route-stage6.json",
+      "source_sha256": "2a6c537bd924e18a2b597a772f320d7a2b88bf466bc858ce426d1a98c9df73a3",
+      "diagnostics": "explicit change tuple lacks expected State type for dotted .State; syntax elaboration error, no semantic weakening"
+    },
+    "stage7": {
+      "source": "cilium-caller-xdp-route-stage7-source.lean",
+      "repair": "fully qualify CC.State.State in explicit normalized condition; same statement/defaultcaps"
+    }
+  },
+  "observations": "actual exported memory-reader branch source extraction; actual linked environment composite/header layout; CURRENT nonzero is_xdp flag plus ABI tag1 selects real XDP source body in12internal steps; same heap/no external calls; same5source stores preserve actual current header696 flag pointer and storage.block5 flag value using allocator separation; unrelated reader inputs kept",
+  "boundary": "current header/flag/tag inputs required; zero flag/tag alternatives are not this theorem; selected XDP body itself, context adapter effects, actual native context fields/mapping/permissions, complete guest coverage/aliases/helperGOT/FFI/controlhistory/wholeP/O1O2O4/recount remain open; no borrowed memory final read/success oracle/providerpurity",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
