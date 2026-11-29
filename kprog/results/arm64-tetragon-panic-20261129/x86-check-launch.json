@@ -1,0 +1,22 @@
+{
+  "pid": 2161493,
+  "started_utc": "2026-11-29T10:04:04.579187+00:00",
+  "command": [
+    "setsid",
+    "nohup",
+    "/opt/virtme-ng/bin/python3",
+    "/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py",
+    "x86-check-map-identity-20261129",
+    "--verbose",
+    "/workspaces/repository/kprog/results/arm64-tetragon-panic-20261129/x86-image-review.json"
+  ],
+  "log": "/workspaces/repository/kprog/results/arm64-tetragon-panic-20261129/x86-check-launch.log",
+  "controller": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-identity-20261129-controller.json",
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "source_revision": "76e969d417d54013bc6f52441bb50e44acf0b09b",
+  "parent_address_space_limit": [
+    -1,
+    -1
+  ],
+  "scope": "Coordinator09:17Z after ARM batch and sole x86 image refresh. Existing frozen make check defaults, host16-19,imageSH/batchlock,no timinglock; existing read-only observers. Review Tetragon first without changing app execution order. Functional/equal-work evidence collection; no rotate."
+}
