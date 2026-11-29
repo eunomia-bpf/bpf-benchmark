@@ -1,0 +1,33 @@
+
+/workspaces/repository/kprog/results/code-size-parts-20261129/inventory/x86_kvm_corpus_20261128_222714_723147-prog-114-sys_enter.jited.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	0f 1f 44 00 00                               	nop    DWORD PTR [rax+rax*1+0x0]
+   5:	0f 1f 00                                     	nop    DWORD PTR [rax]
+   8:	55                                           	push   rbp
+   9:	48 89 e5                                     	mov    rbp,rsp
+   c:	48 81 ec 10 00 00 00                         	sub    rsp,0x10
+  13:	53                                           	push   rbx
+  14:	e8 1f 67 0b e7                               	call   0xffffffffe70b6738
+  19:	48 89 c3                                     	mov    rbx,rax
+  1c:	89 5d fc                                     	mov    DWORD PTR [rbp-0x4],ebx
+  1f:	48 bf 00 30 b5 00 32 d0 ff ff                	movabs rdi,0xffffd03200b53000
+  29:	48 0f b6 7f 00                               	movzx  rdi,BYTE PTR [rdi+0x0]
+  2e:	48 bf 08 30 b5 00 32 d0 ff ff                	movabs rdi,0xffffd03200b53008
+  38:	8b 77 00                                     	mov    esi,DWORD PTR [rdi+0x0]
+  3b:	e8 e8 67 0b e7                               	call   0xffffffffe70b6828
+  40:	48 89 45 f0                                  	mov    QWORD PTR [rbp-0x10],rax
+  44:	48 89 ee                                     	mov    rsi,rbp
+  47:	48 83 c6 fc                                  	add    rsi,0xfffffffffffffffc
+  4b:	48 89 ea                                     	mov    rdx,rbp
+  4e:	48 83 c2 f0                                  	add    rdx,0xfffffffffffffff0
+  52:	48 bf 00 58 fb c7 17 8d ff ff                	movabs rdi,0xffff8d17c7fb5800
+  5c:	31 c9                                        	xor    ecx,ecx
+  5e:	e8 65 6c 0c e7                               	call   0xffffffffe70c6cc8
+  63:	31 c0                                        	xor    eax,eax
+  65:	5b                                           	pop    rbx
+  66:	c9                                           	leave
+  67:	e9 0c 12 c1 e7                               	jmp    0xffffffffe7c11278

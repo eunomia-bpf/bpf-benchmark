@@ -1,0 +1,25 @@
+
+/workspaces/repository/kprog/results/code-size-parts-20261129/inventory/x86_kvm_corpus_20261128_222714_723147-prog-140-sys_enter.jited.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	0f 1f 44 00 00                               	nop    DWORD PTR [rax+rax*1+0x0]
+   5:	0f 1f 00                                     	nop    DWORD PTR [rax]
+   8:	55                                           	push   rbp
+   9:	48 89 e5                                     	mov    rbp,rsp
+   c:	48 83 ec 18                                  	sub    rsp,0x18
+  10:	e8 77 5d 0b e7                               	call   0xffffffffe70b5d8c
+  15:	89 44 24 0c                                  	mov    DWORD PTR [rsp+0xc],eax
+  19:	e8 be 63 fb e6                               	call   0xffffffffe6fb63dc
+  1e:	48 89 44 24 10                               	mov    QWORD PTR [rsp+0x10],rax
+  23:	48 bf 00 58 fb c7 17 8d ff ff                	movabs rdi,0xffff8d17c7fb5800
+  2d:	48 8d 74 24 0c                               	lea    rsi,[rsp+0xc]
+  32:	48 8d 54 24 10                               	lea    rdx,[rsp+0x10]
+  37:	31 c9                                        	xor    ecx,ecx
+  39:	e8 3e 5a 0b e7                               	call   0xffffffffe70b5a7c
+  3e:	31 c0                                        	xor    eax,eax
+  40:	48 83 c4 18                                  	add    rsp,0x18
+  44:	c9                                           	leave
+  45:	e9 82 08 c1 e7                               	jmp    0xffffffffe7c108cc
