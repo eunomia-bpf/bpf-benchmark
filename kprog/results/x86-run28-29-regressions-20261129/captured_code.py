@@ -17,7 +17,7 @@ ENTRIES = {'native_tracer_entry', 'generic_tracepoint_event', 'generic_kprobe_ev
 
 
 def archive(label, parts, predicate):
-    cache, selected, origins, errors = {}, {}, [], []
+    cache, selected, origins, errors, inventory = {}, {}, [], [], []
     cat = subprocess.Popen(['cat', *map(str, parts)], stdout=subprocess.PIPE)
     with (HERE / (label+'-archive.stderr')).open('wb') as error:
         decode = subprocess.Popen(['zstd', '-dc'], stdin=cat.stdout, stdout=subprocess.PIPE, stderr=error)
@@ -37,6 +37,9 @@ def archive(label, parts, predicate):
                     try:
                         elf = ELFFile(io.BytesIO(raw))
                         symbols = elf.get_section_by_name('.symtab')
+                        inventory.append(dict(member=member.name, entries=[dict(name=s.name, bytes=s['st_size'])
+                            for s in symbols.iter_symbols() if s['st_info']['type'] == 'STT_FUNC'
+                            and s['st_value'] == 0 and s['st_info']['bind'] in ('STB_GLOBAL', 'STB_WEAK')]))
                         entries = [s for s in symbols.iter_symbols() if s.name in ENTRIES
                             and s['st_info']['type'] == 'STT_FUNC' and s['st_value'] == 0
                             and s['st_info']['bind'] in ('STB_GLOBAL', 'STB_WEAK')]
@@ -78,7 +81,7 @@ def archive(label, parts, predicate):
             item['plan'] = json.loads(captured['plan'][1])
         origins.append(item)
     return dict(label=label, archive_parts=list(map(str, parts)), selected=origins,
-                proof_capture_parse_errors=errors)
+                proof_capture_parse_errors=errors, proof_entry_inventory=inventory)
 
 
 def main():
@@ -90,7 +93,7 @@ def main():
             if line.endswith(('/details/apps/tetragon__observer.json',
                               '/details/apps/otelcol-ebpf-profiler__profiling.json'))]
     parts = sorted(folder.glob('check.tar.zst.part-*'))
-    later = archive('later-all-4ac', parts, lambda name: '/linkcache/' in name
+    later = archive('later-inventory-4ac', parts, lambda name: '/linkcache/' in name
                     and any('/'+run+'/' in name for run in runs))
     comparisons = []
     for entry in sorted(ENTRIES):
@@ -124,7 +127,7 @@ def main():
             'Plans and relocation/map-patch records retain the address/context differences.',
             'Earlier image association must follow its source receipt; later retry is image4ac11a36f634.',
             'Instruction-shape comparison masks kernel address literals and direct branch/call destinations; it is not byte equality or a control-flow equivalence proof.'])
-    (HERE / 'captured-code-v2.json').write_text(json.dumps(result, indent=2)+'\n')
+    (HERE / 'captured-code-v3.json').write_text(json.dumps(result, indent=2)+'\n')
     for capture in result['captures']:
         print(capture['label'], [(r['entry'], r.get('blob_bytes')) for r in capture['selected']], flush=True)
 

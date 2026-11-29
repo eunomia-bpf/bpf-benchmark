@@ -1,0 +1,26 @@
+--- 
+
++++ 
+
+@@ -123,6 +123,9 @@
+
+ lea    0x10(%rsp),%rsi
+ mov    %r15,%rdi
+ call <target>
++test   %rax,%rax
++je <target>
++add    $0x38,%rax
+ test   %rax,%rax
+ mov    %r13,%rax
+ je <target>
+@@ -272,6 +275,9 @@
+
+ call <target>
+ test   %rax,%rax
+ je <target>
++add    $0x38,%rax
++test   %rax,%rax
++je <target>
+ movl   $0x1,0x4(%rsp)
+ movabs $0x0,%rdi
+ lea    0x4(%rsp),%rsi
