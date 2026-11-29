@@ -1,0 +1,168 @@
+{
+  "scope": "actual retained CBZ W9 atoffset24 and SAME preceding actual LDRB-derived byte/control conditions",
+  "parent_commit": "c8b416301ab215d32c0891e6ec17c037579d3684",
+  "sources": {
+    "Arm64CiliumCallerNativeConfigCBZ": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigCBZ.lean",
+      "sha256": "4e4c87ede7ff355a540499ddecdb343bf94dea0033f009467eb7d20786885fdb"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-config-cbz/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-config-cbz/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6976711750030518,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigCBZ"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigCBZ"
+      ],
+      "exit": 0,
+      "seconds": 1.906203269958496,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.406872510910034,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-config-cbz/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-native-config-cbz/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.279034376144409,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1708,
+  "root_queries": {
+    "Arm64CiliumCallerNativeConfigCBZ": [
+      "decoded",
+      "reference_step",
+      "at_site",
+      "frame",
+      "targets",
+      "after_byte",
+      "context"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "56262248766e64cbe05d6768b92ccd42ccb25d0d0d6aa9b3775de35e85c5cf2f",
+      "repair": "Only remaining execute goal was closed Fin31 register9 coercion vs9#5. Add explicit kernel-checked register-index certificate and rewrite it; no opcode/outcome/input/limit change."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "e99f589d8db12de5ff2a48c0167d7909e6ac90314a79d8cd3e219174a38ed069",
+      "repair": "Post-simp rw could not transport the custom Decidable zero instance under the changed register index. Move sourceReg certificate before simp, normalize the instance and index inside congruence-aware simp; public semantics/inputs unchanged."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "394c2e2d18ce9b6161d95f0bf2df70d5209f3f9dd34410660c8ca946d3be9d51",
+      "repair": "simp did not traverse dependent irreducible r index, so sourceReg stayed unused. Lift its equality by congrArg to a whole Reference.gpr9 getter equation; rewrite that nondependent getter before unfolding the native operation. No semantics/domain/limit change."
+    }
+  ],
+  "observations": "Kernel-decode actualword0x34000249 (sf0/op0/imm19=18/Rt9), real fetched checked step. Actual low32 W9 zero selectsPCorigin+96, otherwiseorigin+28. Full non-PC register/flag/memory/profile/history/code/monitor frame. SAMEactual firstLDRB derives currentW9zeroextendedbyte/PC24/code/noError for this CBZ; both steps and PCchoice depend on actualrawbyte, not an assumed branch/provider result. CurrentR19context provenance retained.",
+  "axiom_scope": "actual7queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Scoped native byte+CBZ control, not source3unit branch refinement or wholecfgprefix. Optionalword7 read requires actualnonzero fallthrough; no runtime R312binding/sourceFFI/guestmapping proof. WholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
