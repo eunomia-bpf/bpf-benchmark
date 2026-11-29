@@ -55,3 +55,7 @@ map-ops-policy:
 .PHONY: map-ops-final
 map-ops-final:
 	python3 collect_map_ops_final.py
+
+.PHONY: map-ops-arm-preserve
+map-ops-arm-preserve:
+	python3 ../loader-phase-diagnostics-20261129/preserve_arm_root.py arm-root-before-map-ops
