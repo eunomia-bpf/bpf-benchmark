@@ -1,0 +1,108 @@
+{
+  "revision": "f02f5d7d2431c71c64f4749fa33d94192ad0ce74",
+  "references": [
+    {
+      "name": "binary_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "cgroup_id_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "comm_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "config_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "containers_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "event_data_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "events",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "events_map_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "mnt_ns_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "pid_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "pid_ns_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "proc_info_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "process_tree_map_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "scratch_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "stack_addresses",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "sys_32_to_64_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "task_info_map",
+      "section": ".maps",
+      "bytes": 32
+    },
+    {
+      "name": "uid_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    },
+    {
+      "name": "uts_ns_filter_version",
+      "section": ".maps",
+      "bytes": 24
+    }
+  ],
+  "pipeline": {
+    "ordinary_loader": "native_loader.cpp native_loader_load passes original native_object_path to load_or_link_native_blob; source frontend is not the installed result.",
+    "linker": "native_link/src/main.rs invokes frozen_ir::specialize before final architecture rewrite.",
+    "conditional_reemission": "frozen_ir.rs can re-emit .llvmbc in kernel mode for frozen scalar facts, LPM shapes or perf-event type. Actual run9/run10 plans/frozen proofs for this program are absent from these inputs.",
+    "global_fixes": "9c45af5ce and989b76dd6 alter perf_context_lto.cpp handling of writable local globals and initializer-only storage, not the retained P bytes.",
+    "local_lookup_fix": "976e15e94 removes is_entry guards on named map/inner lookup selection. The original P closure for trace_sys_exit has only the entry and external calls; any re-emitted closure still requires its own evidence."
+  },
+  "scope": "Static symbol sections and source flow only; do not infer executed code or exclude a conditional re-emission effect from static equality."
+}
