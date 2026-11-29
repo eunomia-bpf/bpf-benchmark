@@ -21,6 +21,7 @@ def outer_files(folder):
     with tarfile.open(fileobj=decoder.stdout, mode='r|') as archive:
         for member in archive:
             if member.isfile() and (member.name.endswith('/service.tar.gz') or
+                                    member.name.endswith('/corpus.tar.gz') or
                                     member.name.endswith('/guest.log')):
                 selected[member.name] = archive.extractfile(member).read()
     while decoder.stdout.read(1 << 20):
@@ -78,13 +79,46 @@ def case(token, app, symbol):
             result['request_inventory'] = [dict(member=m.name, bytes=m.size, mtime=m.mtime)
                                            for m in request.getmembers() if m.isfile()]
             result['request_records'] = {}
-            wanted = {'error.json', 'artifacts.json', 'kernel.metadata.json',
+            wanted = {'error.json', 'artifacts.json', 'kernel.metadata.json', 'kernel.facts.json',
                       'generation.metadata.json', 'simulator-failure.json',
                       'load-direct.stderr', 'load-direct.stdout', 'kernel.entry',
                       'commands.jsonl', 'native-commands.jsonl'}
             for m in request.getmembers():
-                if m.isfile() and Path(m.name).name in wanted:
+                if m.isfile() and (Path(m.name).name in wanted or
+                                   m.name.endswith(('.map-patches.tsv', '.link-plan.json'))):
                     result['request_records'][m.name] = request.extractfile(m).read().decode()
+            result['linker_relocations'] = []
+            import struct
+            for m in request.getmembers():
+                if m.isfile() and m.name.endswith('.relocs.bin'):
+                    data = request.extractfile(m).read()
+                    if len(data) % 16:
+                        raise ValueError(('Relocation wire size', m.name, len(data)))
+                    result['linker_relocations'].append(dict(member=m.name, bytes=len(data),
+                        records=[dict(offset=o, kind=k, target=t)
+                                 for o, k, t in struct.iter_unpack('<IIQ', data)]))
+    result['corpus_records'], result['shim_events'] = {}, {}
+    import re
+    for name, data in raw.items():
+        if not name.endswith('/corpus.tar.gz'):
+            continue
+        with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as corpus:
+            for m in corpus.getmembers():
+                if not m.isfile():
+                    continue
+                if Path(m.name).name in ('metadata.json', 'result.json', 'progress.json'):
+                    result['corpus_records'][m.name] = json.load(corpus.extractfile(m))
+                if '/shim-logs/' in m.name and m.name.endswith('.log'):
+                    events = []
+                    for line_number, line in enumerate(corpus.extractfile(m).read().decode().splitlines(), 1):
+                        if any(x in line for x in ('shim_init', 'cmd=measure_', 'BPF_PROG_LOAD ',
+                                'PROG_LOAD ->', 'native-loader ', 'BPF_RAW_TRACEPOINT_OPEN ')):
+                            stamp = re.match(r'^\[([\d.]+) pid=(\d+) tid=(\d+)\] (.*)$', line)
+                            if not stamp:
+                                raise ValueError(('Unrecognized shim event', m.name, line_number, line))
+                            events.append(dict(line=line_number, seconds=float(stamp[1]),
+                                               pid=int(stamp[2]), tid=int(stamp[3]), message=stamp[4]))
+                    result['shim_events'][m.name] = events
     return result
 
 
