@@ -24,3 +24,14 @@ The peer veth forwarding path supplies a concrete pre-XDP loss mechanism. [veth_
 The observations match this distinction: measured XDP invocations track successful pktgen packets to within one invocation, not successful packets plus millions of errors. The extra one is retained as observed. This supports transmitter-side loss before XDP entry under the frozen offered load, with substantial loss present on the eBPF control as well. The counter is not evidence of native loader or Katran execution failures. Native processing time can still affect receiver queue pressure; neither equal drop rates nor complete behavioral parity is inferred.
 
 No retained per-drop-site trace separates full-ring/noqueue drops from the other pre-XDP forwarding/backlog causes. The attribution stops at that boundary. No application-specific native bug or common-path repair is established here, and no workload reduction, zero-error requirement, new gate, or image change is introduced. All original results remain retained.
+
+The same offline audit now includes retained Spark hardware runs 8 and 9 (`spark.py`, recipe `54997e151`, full counters in `spark-run8-9.json`). All four cases are app ok, each has one native installation and no recorded native-load failure; both phases use identical worker configurations and retain all twelve workers (three samples × four).
+
+| Run / stats | Successful packets eBPF / native | Transmit errors eBPF / native |
+|---|---:|---:|
+| 8 / 0 | 1,707,683,518 / 1,730,633,928 | 3,477,757,139 / 3,560,399,361 |
+| 8 / 1 | 1,153,208,119 / 1,447,464,271 | 4,414,470,364 / 3,763,496,498 |
+| 9 / 1 | 448,389,683 / 774,398,240 | 5,229,545,234 / 4,673,978,833 |
+| 9 / 0 | 1,504,958,049 / 1,547,116,285 | 3,666,889,093 / 3,751,761,266 |
+
+For stats on, XDP invocations differ from successful packets by 0/+1 in run 8 and 0/0 in run 9 (eBPF/native). Stats off provides no execution-count comparison. These hardware cases reinforce the transmitter-side distinction above; they do not establish an exact drop site or equal queue pressure. The frozen offered load remains unchanged.
