@@ -1,0 +1,156 @@
+{
+  "scope": "same original MOV two-store effect preserves other30actual GPR consumers and establishes all31existing code-aware GPR clauses from before relation",
+  "parent_commit": "8af96d3624bc31dadbcce9036f915eb718f2411c",
+  "sources": {
+    "Arm64CiliumCallerMOVGPRFrame": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrame.lean",
+      "sha256": "3dc937790265f38b3ef5d30a647ae7a0b40b76bcdbbed5d6f3fac0ecdfa1fb78"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-frame/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr-frame/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.1795191764831543,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame"
+      ],
+      "exit": 0,
+      "seconds": 3.403961420059204,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.398366689682007,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-gpr-frame/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-gpr-frame/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2260961532592773,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1699,
+  "root_queries": {
+    "Arm64CiliumCallerMOVGPRFrame": [
+      "checked_bound",
+      "other_gpr",
+      "incoming",
+      "gprs"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "classification": "complete failure; no signal/interruption",
+      "source_sha256": "ed26b396f7cb17f7db08223b153471140eec3d9df1cf40250037b6f776e307a2",
+      "diagnostic": "only reported error: inferred congrArg Prod.fst equality retains a syntactic pair projection, so rw does not match bare source value in incoming ValueRep; make equality type explicit. Other goals have no reported errors; no public-domain or limit change"
+    }
+  ],
+  "observations": "actual original Initializers.name metadata and THIS caller typed cell bindings/31current table slots; same Effect.other and unchanged frontier preserve complete other30GPR Option observations including failure/undef/pointers. Before CodeRegisters.gpr0 plus actual R0 observation derives current nativeX0 ValueRep, not an extra ABI result equality. SelectedR19 uses accepted currentconsumer clause; all other native fields/program frame transport CODE9 coordinates for arbitrary labels/origins. Derive all31GPR clauses from before relation and same source effect",
+  "axiom_scope": "actual4queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "GPR clauses only; SP/vector/NZCV observation frames and full after CodeRegisters construction remain next. Actual before typed cells/slots/before relation explicit; no final-register relation or successful cell reader oracle. No old allocation records or old-world executions transported. Earlier caller/native history/FFI-guest memory/GOT/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

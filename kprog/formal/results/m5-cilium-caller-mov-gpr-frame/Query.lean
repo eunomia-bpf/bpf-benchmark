@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.checked_bound
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.checked_bound
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.other_gpr
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.other_gpr
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.incoming
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.incoming
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.gprs
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPRFrame.gprs
