@@ -42,7 +42,8 @@ def case(path, run):
             if native['id'] != call['kernel_prog_id'] or native['fd'] != call['fd']:
                 raise ValueError(('Replacement/return identity mismatch', call))
             pairs.append(dict(load=call, original=original, native=native))
-    if len(pairs) != calls['replacements'] or len({p['native']['id'] for p in pairs}) != len(pairs):
+    unreturned = [r for r in calls['unfinished'] if 'replacement_line' in r]
+    if len(pairs)+len(unreturned) != calls['replacements'] or len({p['native']['id'] for p in pairs}) != len(pairs):
         raise ValueError('Completed replacement ledger differs from native identities')
     events = []
     for number, line in enumerate(text.splitlines(), 1):
@@ -86,6 +87,7 @@ def case(path, run):
                 workload_seconds=suite['workload_seconds'], warmups=suite['warmups'],
                 baseline_programs=app['baseline']['bpf'], post_programs=measured,
                 captured_calls=calls, installed_pairs=pairs, tag_groups=list(groups.values()),
+                unreturned_replacements=unreturned,
                 installed_load_union=loader.interval_union(intervals),
                 first_installed_pair=first,
                 inclusive_load_range_seconds=[min(b-a for a, b in intervals), max(b-a for a, b in intervals)],
@@ -149,6 +151,7 @@ def main():
             union_seconds=c['installed_load_union']['seconds'], median=c['median_inclusive_load_seconds'],
             load_range=c['inclusive_load_range_seconds'], before=c['completed_before_measure_request'],
             overlap=c['overlap_measure_command_interval'], after=c['start_after_measure_finish_request'],
+            native_load_errors=len(c['captured_calls']['errors']),
             active_unmatched=len(c['active_post_without_install_receipt']))))
     ranked = sorted((c for c in comparison if c['native_ns_per_call_change'] is not None),
                     key=lambda c: c['run9']['run_time_ns_delta'], reverse=True)

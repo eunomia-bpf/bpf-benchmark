@@ -17,13 +17,22 @@ END = re.compile(r'  PROG_LOAD -> fd=(-?\d+) errno=(\d+) kernel_prog_id=(\d+)')
 
 def calls(text):
     pending, completed, replacements = {}, [], 0
+    errors, error_block = [], None
     for number, line in enumerate(text.splitlines(), 1):
         stamp = STAMP.match(line)
         if not stamp:
-            raise ValueError(('Unrecognized shim line', number, line))
+            if error_block is None:
+                raise ValueError(('Unrecognized shim line', number, line))
+            error_block['continuation_lines'].append(dict(line=number, text=line))
+            continue
         seconds, pid, tid, message = stamp.groups()
         seconds, pid, tid = float(seconds), int(pid), int(tid)
         key = pid, tid
+        error_block = None
+        if message.startswith('native-loader failed '):
+            error_block = dict(line=number, seconds=seconds, pid=pid, tid=tid,
+                               message=message, continuation_lines=[])
+            errors.append(error_block)
         start = START.match(message)
         if start:
             if key in pending:
@@ -52,7 +61,7 @@ def calls(text):
                               fd=fd, errno=errno, kernel_prog_id=ident)
                 completed.append(record)
     return dict(completed=completed, unfinished=list(pending.values()),
-                replacements=replacements)
+                replacements=replacements, errors=errors)
 
 
 def interval_union(intervals):

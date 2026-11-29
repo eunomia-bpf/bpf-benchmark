@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-29T04:25:37.437266+00:00",
+  "recipe_revision": "966256516",
+  "returncode": 1,
+  "error": "ValueError: ('Unrecognized shim line', 1557, 'stderr:')",
+  "source": "/workspaces/kprog-raw/arm64-spark-run8/spark-9773/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_474574/details/shim-logs/cilium__agent.post_rejit.log",
+  "cause": "A timestamped native-loader failed message continues with unprefixed stderr/command lines through EOF; original log retained.",
+  "repair": "Retain the native error header and each actual continuation line with original line number, while other unrecognized framing still raises. Preserve unfinished loads and partial replacements."
+}
