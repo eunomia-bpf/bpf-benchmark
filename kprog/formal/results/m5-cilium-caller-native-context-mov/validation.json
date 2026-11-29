@@ -1,0 +1,119 @@
+{
+  "scope": "actual retained Cilium instruction3 MOV X19 X0 before context LDP; currentX0 transfer and native pointer representation",
+  "parent_commit": "77b59b92b0e054e6abab2c85c453ad790a52a335",
+  "sources": {
+    "Arm64CiliumCallerNativeContextMOV": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextMOV.lean",
+      "sha256": "55d359dc889208113779c7cf4e47fde37dce730afb3945f4601baf186b254481"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-native-context-mov/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.4395995140075684,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV"
+      ],
+      "exit": 0,
+      "seconds": 1.931551218032837,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6018893718719482,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-context-mov/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1863272190093994,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1693,
+  "root_queries": {
+    "Arm64CiliumCallerNativeContextMOV": [
+      "decoded",
+      "reference_step",
+      "at_site",
+      "frame",
+      "context"
+    ]
+  },
+  "diagnostics": {
+    "classification": "complete failure under unchanged default limits",
+    "receipt": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-native-context-mov/Proof.lean"
+      ],
+      "exit": 1,
+      "seconds": 3.386876106262207,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "source_sha256": "bac697a4452c159a303a58ba204b347ea3cf8f7d5b0282694601bcd2579f736f",
+    "diagnostic": "executor simp already closed goal, extra rfl; explicit metadata normalization needed for final threadPointerInputs frame"
+  },
+  "observations": "kerneldecode retained0xaa0003f3 as ORR64 X19 XZR X0; actual matureDPR execution and fetchedcheckedstep with currentPCorigin+12/loadedunaffectedcode/noError; R19=currentX0/PC+4/noevents; allotherStateFields inclSP/vectors/NZCV/extraFlags and allmemory/profile/history/program/monitor/metadata framed; incoming defined contextPointer ValueRep in currentX0 derived in outputR19 with sameboundblockorigin/fulloffset",
+  "axiom_scope": "existing base3/importedCompCert5 whitelist only, actualnativepublicqueries retained; no new/native-evaluation axioms",
+  "boundary": "actual native MOV single instruction, not source MOV/caller execution or full intervening history to LDP; priorX0 contextbinding and realinstructions4-7/control/GOT/memory/currentFFI-nativevalues/effects/guestmapping/wholeP/O1O2O4/recount remain open; no initialR19 scalar substituted for laterpointer, no finalrelation/nativecontextword assumed",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

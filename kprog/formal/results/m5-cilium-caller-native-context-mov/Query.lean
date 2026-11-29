@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.decoded
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.decoded
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.reference_step
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.reference_step
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.at_site
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.at_site
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.context
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextMOV.context

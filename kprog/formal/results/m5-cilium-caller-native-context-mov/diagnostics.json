@@ -1,0 +1,25 @@
+{
+  "classification": "complete failure under unchanged default limits",
+  "receipt": {
+    "command": [
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--profile",
+      "results/m5-cilium-caller-native-context-mov/Proof.lean"
+    ],
+    "exit": 1,
+    "seconds": 3.386876106262207,
+    "cpu": 17,
+    "workers": 1,
+    "nice": 0,
+    "address_space_bytes": 34359738368,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+  },
+  "source_sha256": "bac697a4452c159a303a58ba204b347ea3cf8f7d5b0282694601bcd2579f736f",
+  "diagnostic": "executor simp already closed goal, extra rfl; explicit metadata normalization needed for final threadPointerInputs frame"
+}
