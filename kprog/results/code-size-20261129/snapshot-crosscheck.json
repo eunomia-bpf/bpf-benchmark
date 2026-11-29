@@ -1,0 +1,100 @@
+{
+  "utc": "2026-11-29T01:31:46.744765+00:00",
+  "scope": "Compare existing post-phase kernel bytes_jited snapshots against load-log native lengths by program ID; no new run or runtime gate.",
+  "checks": [
+    {
+      "architecture": "x86_64",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "post_snapshot_programs": 13,
+      "matched_pair_ids": 13,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "x86_64",
+      "app": "bcc/set",
+      "post_snapshot_programs": 25,
+      "matched_pair_ids": 25,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "x86_64",
+      "app": "cilium/agent",
+      "post_snapshot_programs": 64,
+      "matched_pair_ids": 64,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "x86_64",
+      "app": "tetragon/observer",
+      "post_snapshot_programs": 287,
+      "matched_pair_ids": 287,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "x86_64",
+      "app": "tracee/monitor",
+      "post_snapshot_programs": 167,
+      "matched_pair_ids": 167,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "x86_64",
+      "app": "katran",
+      "post_snapshot_programs": 1,
+      "matched_pair_ids": 1,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "aarch64",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "post_snapshot_programs": 12,
+      "matched_pair_ids": 12,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "aarch64",
+      "app": "bcc/set",
+      "post_snapshot_programs": 23,
+      "matched_pair_ids": 23,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "aarch64",
+      "app": "cilium/agent",
+      "post_snapshot": null,
+      "reason": "Application startup failed; no post workload snapshot."
+    },
+    {
+      "architecture": "aarch64",
+      "app": "tetragon/observer",
+      "post_snapshot_programs": 81,
+      "matched_pair_ids": 81,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "aarch64",
+      "app": "tracee/monitor",
+      "post_snapshot_programs": 2,
+      "matched_pair_ids": 2,
+      "unmatched": [],
+      "length_differences": []
+    },
+    {
+      "architecture": "aarch64",
+      "app": "katran",
+      "post_snapshot_programs": 1,
+      "matched_pair_ids": 1,
+      "unmatched": [],
+      "length_differences": []
+    }
+  ]
+}
