@@ -54,6 +54,7 @@
        c. arm64 Cilium 的装载时间：TCG 里超过启动期限、Spark 上以前停在 900 秒，查时间花在哪一步（装载时编译、链接还是别的），是 bug 就在共同路径上修。
        d. Katran 的发送错误计数：两边相近（27.9M / 27.6M），查明是冻结负载本身的性质还是原生一侧的问题。
        e. 验证路径上的装载失败：Tracee trace_ptrace、Cilium tail_ipv4_ct_ingress。
+       - perf 2026-11-29T02:18Z，(c) 已有记录归因：arm64-cilium-loadtime-20261129/review.json 保留逐线程原始装载；当前 TCG 33 次替换的占用区间并集 362.464321 s，首尾 417.316184 s，末尾 cil_to_host 未完成。Cilium 自己的两次 BPF 模板编译 37.830/38.689 s，不是原生 LTO；普通 C 入口丢弃详细 timings，native_link_exec 本身也混合 LTO 排队、编译和链接，当前细分仍开放，没有据此认定或修复编译器/链接器 bug。已定位的 900 s 是旧 checked controller962047/x86 TCG，host B frontend 643.838/655.417 s，早于 decoder-const 修复；不能写成 Spark 或当前普通路径。保留的 Spark run5–8 八个 Cilium 均 app ok/post 有；协调者提到的更早 Spark 900 s 原记录仍待定位，run9 未收取。镜像、框架、参数均不动；(d-e) 可继续查已有数据，(b) 同步缺陷及 (c) 当前细分未关闭。
    - 协调者 2026-11-28T03:24Z（运营者 11-28：“还有没有可能别的配置不对齐的问题? 我觉得 perf 不需要继续花时间调性能, 重点是看看有么有 bug, 不需要继续优化了”；“otel 发现了 native 和传统 ebpf 配置不对齐的问题? 是不是别的也有类似的?”；“我们就应该考虑直接在编译 C 的时候就把这个东西变成宏常量.”）：perf 从现在起停掉调性能（OTel 的 PMU 调优、Cilium/Katran/BCC 按机器码提速、arm64 tune 试验都停），改成找 bug，先找原生和 eBPF 之间的对齐问题。顺序：
      1. 把 LPM 绑定的修复做完：map 名字在内核里截到 15 字节，原生一侧按名字找不到就退回通用调用，这是绑定的 bug（verifier 按 map 本身绑定）；验证通过后提交。
      2. 当前镜像上六个应用各跑一次 10 秒检查，每个应用都拿出两边做同样工作的证据（OTel 那次原生跳过栈展开就是靠这个查出来的）；数字只作诊断。
