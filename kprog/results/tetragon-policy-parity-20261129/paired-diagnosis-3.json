@@ -1,0 +1,1926 @@
+{
+  "utc": "2026-11-29T02:01:55.401137+00:00",
+  "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "image_after": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+  "image_unchanged": true,
+  "run": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261129_015209_941511",
+  "app_status": "ok",
+  "measurement_commands": {
+    "post_rejit": {
+      "measure_start": [
+        155.731259
+      ],
+      "measure_finish": [
+        325.245196
+      ]
+    },
+    "baseline": {
+      "measure_start": [
+        91.672805
+      ],
+      "measure_finish": [
+        101.801608
+      ]
+    }
+  },
+  "recorded_worker_durations": {
+    "baseline": [
+      10.124889702000004
+    ],
+    "post_rejit": [
+      10.087502590000042
+    ]
+  },
+  "program_counts": {
+    "baseline": {
+      "snapshot_programs": 182,
+      "active_programs": 20
+    },
+    "post_rejit": {
+      "snapshot_programs": 287,
+      "active_programs": 32
+    }
+  },
+  "policy_table": [
+    {
+      "policy": "accept",
+      "baseline": null,
+      "native": {
+        "name": "accept",
+        "map_id": 6489,
+        "observations": 4,
+        "first_time": 315.873216087,
+        "last_time": 324.303410012,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 408060,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "bpf",
+      "baseline": {
+        "name": "bpf",
+        "map_id": 257,
+        "observations": 2,
+        "first_time": 96.256388008,
+        "last_time": 100.253264804,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "bpf",
+        "map_id": 3800,
+        "observations": 4,
+        "first_time": 315.635511616,
+        "last_time": 324.124623325,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "connect",
+      "baseline": null,
+      "native": {
+        "name": "connect",
+        "map_id": 7041,
+        "observations": 4,
+        "first_time": 315.878896021,
+        "last_time": 324.329259176,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 1168519,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "datagram",
+      "baseline": {
+        "name": "datagram",
+        "map_id": 514,
+        "observations": 2,
+        "first_time": 96.501769275,
+        "last_time": 100.280200643,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "datagram",
+        "map_id": 4075,
+        "observations": 4,
+        "first_time": 315.652393297,
+        "last_time": 324.132252495,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 411898,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "datagram-518",
+      "baseline": {
+        "name": "datagram-518",
+        "map_id": 813,
+        "observations": 2,
+        "first_time": 96.583471501,
+        "last_time": 100.417547044,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "datagram-518",
+        "map_id": 4395,
+        "observations": 4,
+        "first_time": 315.669168919,
+        "last_time": 324.139967951,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 1831211,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "fd-install",
+      "baseline": {
+        "name": "fd-install",
+        "map_id": 1338,
+        "observations": 2,
+        "first_time": 96.816150529,
+        "last_time": 100.618267357,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "fd-install",
+        "map_id": 4959,
+        "observations": 4,
+        "first_time": 315.676914703,
+        "last_time": 324.147542336,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "file-monitoring",
+      "baseline": {
+        "name": "file-monitoring",
+        "map_id": 1416,
+        "observations": 2,
+        "first_time": 97.044159822,
+        "last_time": 100.777620192,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "file-monitoring",
+        "map_id": 5043,
+        "observations": 4,
+        "first_time": 315.684223775,
+        "last_time": 324.163040907,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 44,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "follow-symlink",
+      "baseline": null,
+      "native": {
+        "name": "follow-symlink",
+        "map_id": 6287,
+        "observations": 4,
+        "first_time": 315.801294585,
+        "last_time": 324.264294124,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 16467,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "monitor-kernel-modules",
+      "baseline": {
+        "name": "monitor-kernel-modules",
+        "map_id": 1831,
+        "observations": 2,
+        "first_time": 97.310887934,
+        "last_time": 100.841623999,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      },
+      "native": {
+        "name": "monitor-kernel-modules",
+        "map_id": 5485,
+        "observations": 4,
+        "first_time": 315.700369901,
+        "last_time": 324.180875885,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "process-exec-elf-begin",
+      "baseline": {
+        "name": "process-exec-elf-begin",
+        "map_id": 2272,
+        "observations": 1,
+        "first_time": 100.89417029,
+        "last_time": 100.89417029,
+        "deltas": null
+      },
+      "native": {
+        "name": "process-exec-elf-begin",
+        "map_id": 5956,
+        "observations": 4,
+        "first_time": 315.706043658,
+        "last_time": 324.196517237,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 12,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "raw-syscalls",
+      "baseline": null,
+      "native": {
+        "name": "raw-syscalls",
+        "map_id": 6071,
+        "observations": 4,
+        "first_time": 315.720492343,
+        "last_time": 324.212231924,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 13215750,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "rawtp",
+      "baseline": null,
+      "native": {
+        "name": "rawtp",
+        "map_id": 6152,
+        "observations": 4,
+        "first_time": 315.73405821,
+        "last_time": 324.228402672,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 12,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "security-socket-connect",
+      "baseline": null,
+      "native": {
+        "name": "security-socket-connect",
+        "map_id": 6238,
+        "observations": 4,
+        "first_time": 315.781367495,
+        "last_time": 324.244464083,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "syscalls",
+      "baseline": null,
+      "native": {
+        "name": "syscalls",
+        "map_id": 6370,
+        "observations": 4,
+        "first_time": 315.826669829,
+        "last_time": 324.284003856,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    },
+    {
+      "policy": "tty",
+      "baseline": null,
+      "native": {
+        "name": "tty",
+        "map_id": 7248,
+        "observations": 4,
+        "first_time": 315.884163895,
+        "last_time": 324.351631664,
+        "deltas": {
+          "POLICY_INVALID_ACT_": 0,
+          "POLICY_POST": 0,
+          "POLICY_SIGNAL": 0,
+          "POLICY_MONITOR_SIGNAL": 0,
+          "POLICY_OVERRIDE": 0,
+          "POLICY_MONITOR_OVERRIDE": 0,
+          "POLICY_NOTIFY_ENFORCER": 0,
+          "POLICY_MONITOR_NOTIFY_ENFORCER": 0,
+          "POLICY_SET": 0,
+          "POLICY_MONITOR_SET": 0
+        }
+      }
+    }
+  ],
+  "policy_modes": [
+    {
+      "snapshot": "snapshot-0001",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 81.702873686,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0001",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 81.74053199,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0001",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 81.782096585,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0002",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 84.179705462,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0002",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 84.191110594,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0002",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 84.208839968,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0002",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 84.215288877,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0003",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 86.765036006,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0003",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 86.786817548,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0003",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 86.804180653,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0003",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 86.819692985,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0003",
+      "phase": "baseline",
+      "map_id": 1415,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 86.835561957,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 90.406971743,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 90.510774882,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 90.900510119,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 91.127662012,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 1415,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 91.427581994,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0004",
+      "phase": "baseline",
+      "map_id": 1830,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 91.57530435,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 96.137306267,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 96.402181135,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 96.541466957,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 96.707154671,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 1415,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 96.932487336,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0005",
+      "phase": "baseline",
+      "map_id": 1830,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 97.113231679,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 100.240239977,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 100.266626456,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 100.310200536,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 100.576864715,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 1415,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 100.67184408,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 1830,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 100.812992986,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0006",
+      "phase": "baseline",
+      "map_id": 2271,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 100.871498747,
+      "mode": 0
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 256,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 102.041185912,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 513,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 102.05674497,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 812,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 102.138352066,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 1337,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 102.182980335,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 1415,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 102.196436878,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 1830,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 102.235612863,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 2271,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 102.247868659,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0007",
+      "phase": "baseline",
+      "map_id": 2380,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 102.259811475,
+      "mode": 0
+    },
+    {
+      "snapshot": "snapshot-0009",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 145.829991474,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0009",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 145.841603151,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0009",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 145.852592113,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0010",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 148.095137397,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0010",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 148.109072838,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0010",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 148.123652845,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0011",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 150.607334178,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0011",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 150.612372306,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0011",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 150.616996947,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0011",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 150.621808313,
+      "mode": 0
+    },
+    {
+      "snapshot": "snapshot-0012",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 153.00460654,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0012",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 153.012282697,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0012",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 153.019701358,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0012",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 153.027223448,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0012",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 153.034897246,
+      "mode": 0
+    },
+    {
+      "snapshot": "snapshot-0013",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 155.277902723,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0013",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 155.285566359,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0013",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 155.293084312,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0013",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 155.303347763,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0013",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 155.325894078,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0014",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 155.88786581,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0014",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 155.892891423,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0014",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 155.897888239,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0014",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 155.902941056,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0014",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 155.908355174,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 315.628578637,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 315.644557511,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 315.664091597,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 315.672952815,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 315.680644292,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 5484,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 315.691009799,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 5955,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 315.703173768,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6070,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 315.708448403,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6151,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/rawtp/policy_conf"
+      ],
+      "time": 315.731439618,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6237,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/security-socket-connect/policy_conf"
+      ],
+      "time": 315.751126623,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6286,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/follow-symlink/policy_conf"
+      ],
+      "time": 315.790496038,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6369,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/syscalls/policy_conf"
+      ],
+      "time": 315.815441005,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 6488,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/accept/policy_conf"
+      ],
+      "time": 315.862530712,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 7040,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/connect/policy_conf"
+      ],
+      "time": 315.87595822,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0015",
+      "phase": "post_rejit",
+      "map_id": 7247,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/tty/policy_conf"
+      ],
+      "time": 315.881843011,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 318.567441645,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 318.6002726,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 318.632670859,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 318.6556132,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 318.670812955,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 5484,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 318.677741736,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 5955,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 318.683750586,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6070,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 318.689106137,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6151,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/rawtp/policy_conf"
+      ],
+      "time": 318.697228327,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6237,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/security-socket-connect/policy_conf"
+      ],
+      "time": 318.705051617,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6286,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/follow-symlink/policy_conf"
+      ],
+      "time": 318.710497879,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6369,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/syscalls/policy_conf"
+      ],
+      "time": 318.725349047,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 6488,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/accept/policy_conf"
+      ],
+      "time": 318.738328494,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 7040,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/connect/policy_conf"
+      ],
+      "time": 318.748572484,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0016",
+      "phase": "post_rejit",
+      "map_id": 7247,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/tty/policy_conf"
+      ],
+      "time": 318.761772507,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 321.218854718,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 321.235886211,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 321.256363067,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 321.275365863,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 321.290335946,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 5484,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 321.308262308,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 5955,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 321.324322164,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6070,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 321.3402853,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6151,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/rawtp/policy_conf"
+      ],
+      "time": 321.355244454,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6237,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/security-socket-connect/policy_conf"
+      ],
+      "time": 321.371322646,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6286,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/follow-symlink/policy_conf"
+      ],
+      "time": 321.389388705,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6369,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/syscalls/policy_conf"
+      ],
+      "time": 321.40431256,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 6488,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/accept/policy_conf"
+      ],
+      "time": 321.418316728,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 7040,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/connect/policy_conf"
+      ],
+      "time": 321.433310227,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0017",
+      "phase": "post_rejit",
+      "map_id": 7247,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/tty/policy_conf"
+      ],
+      "time": 321.443012102,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 324.12074415,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 324.12845169,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 324.136113169,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 324.143798131,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 324.154246662,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 5484,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 324.172174486,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 5955,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 324.188544939,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6070,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 324.204916848,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6151,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/rawtp/policy_conf"
+      ],
+      "time": 324.220687354,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6237,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/security-socket-connect/policy_conf"
+      ],
+      "time": 324.236504619,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6286,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/follow-symlink/policy_conf"
+      ],
+      "time": 324.254268924,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6369,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/syscalls/policy_conf"
+      ],
+      "time": 324.275551426,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 6488,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/accept/policy_conf"
+      ],
+      "time": 324.293159841,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 7040,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/connect/policy_conf"
+      ],
+      "time": 324.315857743,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0018",
+      "phase": "post_rejit",
+      "map_id": 7247,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/tty/policy_conf"
+      ],
+      "time": 324.338689094,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 3799,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/bpf/policy_conf"
+      ],
+      "time": 325.545219553,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 4074,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram/policy_conf"
+      ],
+      "time": 325.551111216,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 4394,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/datagram-518/policy_conf"
+      ],
+      "time": 325.556508606,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 4958,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/fd-install/policy_conf"
+      ],
+      "time": 325.561196539,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 5042,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/file-monitoring/policy_conf"
+      ],
+      "time": 325.565983787,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 5484,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/monitor-kernel-modules/policy_conf"
+      ],
+      "time": 325.570850249,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 5955,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/process-exec-elf-begin/policy_conf"
+      ],
+      "time": 325.575601774,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6070,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/raw-syscalls/policy_conf"
+      ],
+      "time": 325.580367447,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6151,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/rawtp/policy_conf"
+      ],
+      "time": 325.58512593,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6237,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/security-socket-connect/policy_conf"
+      ],
+      "time": 325.589964087,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6286,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/follow-symlink/policy_conf"
+      ],
+      "time": 325.59482361,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6369,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/syscalls/policy_conf"
+      ],
+      "time": 325.599635714,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 6488,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/accept/policy_conf"
+      ],
+      "time": 325.604677051,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 7040,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/connect/policy_conf"
+      ],
+      "time": 325.610101489,
+      "mode": 2
+    },
+    {
+      "snapshot": "snapshot-0019",
+      "phase": "post_rejit",
+      "map_id": 7247,
+      "pins": [
+        "/run/cilium/bpffs/tetragon/tty/policy_conf"
+      ],
+      "time": 325.615826327,
+      "mode": 2
+    }
+  ],
+  "source_findings": [
+    {
+      "path": "runner/libs/app_runners/tetragon.py:31",
+      "fact": "Readiness returns after100 tracked programs with zero stability wait; it does not require the full policy set."
+    },
+    {
+      "path": "runner/libs/rejit.py:459",
+      "fact": "Frozen warmup precedes shim measure_start; measured workers start only after the shim response."
+    },
+    {
+      "path": "bpfopt/shim/libbpfrejit_shim.c:479",
+      "fact": "Load-scope lock/timestamps are maintained only if shim_native_loader_enabled(), excluding the eBPF baseline."
+    },
+    {
+      "path": "bpfopt/shim/shim_measure.h:50",
+      "fact": "measure_start waits for native-load quiet then takes the load write lock; baseline has no tracked native-load end timestamp and starts immediately."
+    },
+    {
+      "path": "bpfopt/shim/shim_native_loader.h:23",
+      "fact": "Existing wait uses2s native-load quiet/180s maximum; added by fd7b7d5d7, whose message explicitly says eBPF starts immediately."
+    },
+    {
+      "path": "vendor/bpf/tetragon/bpf/lib/process.h:632",
+      "fact": "POLICY_POST counts successful event output; error paths update tg_stats_map and return without POST."
+    }
+  ],
+  "conclusion": "Measured policy work differs: baseline samples expose only7 policies (6 repeated) with no observed POST growth, while native exposes15 with positive growth in9. Warmup is excluded. Source and timestamps identify asymmetric measurement synchronization: original BPF loading continues during baseline measurement; native measurement response waits through native loading. This is not evidence of equal policy work or an app-specific compiler/config defect.",
+  "scope": "Bug finding and existing-protocol measurement only. No benchmark/framework/settings/image change or new gate. All observations including failed/error counters retained; full rotate is not discarded or stopped. Common synchronization repair is a follow-up, not deployed under the current image freeze."
+}
