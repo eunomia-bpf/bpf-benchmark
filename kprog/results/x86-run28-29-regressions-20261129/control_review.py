@@ -48,13 +48,13 @@ def main():
         apps[app]=dict(groups=rows,whole_app={side:{phase:cases[side]['phases'][phase]['ns_per_call'] for phase in ['baseline','post_rejit']} for side in ['run8','run9']})
     layout_cmd=['pahole','-C','event_config',str(ROOT/'vendor/build/x86/tetragon/bpf_alignchecker.o')]
     layout=subprocess.run(layout_cmd,text=True,capture_output=True)
-    (HERE/'control-event-config-layout.stdout').write_text(layout.stdout);(HERE/'control-event-config-layout.stderr').write_text(layout.stderr);layout.check_returncode()
+    (HERE/'control-v2-event-config-layout.stdout').write_text(layout.stdout);(HERE/'control-v2-event-config-layout.stderr').write_text(layout.stderr);layout.check_returncode()
     field=re.search(r'policy_id;\s*/\*\s*(\d+)\s+(\d+)',layout.stdout);assert field and int(field[2])==4
     offset=int(field[1])
     manifest_path=ROOT/'kprog/results/core-header-route-20261128/x86-check-x86-regression-diagnostics-20261129-archive.json'
     manifest=json.loads(manifest_path.read_text());wanted={r['name'] for r in manifest['members'] if '/x86_kvm_corpus_20261129_055044_393161/' in r['name'] and r['name'].endswith('/maps/snapshot.json')}
     cat=subprocess.Popen(['cat',*[str(manifest_path.parent/p['name']) for p in manifest['parts']]],stdout=subprocess.PIPE)
-    with (HERE/'control-archive.stderr').open('wb') as error:
+    with (HERE/'control-v2-archive.stderr').open('wb') as error:
         decode=subprocess.Popen(['zstd','-dc'],stdin=cat.stdout,stdout=subprocess.PIPE,stderr=error);cat.stdout.close();snapshots=[]
         with tarfile.open(fileobj=decode.stdout,mode='r|') as archive:
             for member in archive:
@@ -71,11 +71,14 @@ def main():
                             raw=bytes.fromhex(q['value']);entry.update(func_id=struct.unpack_from('<I',raw,0)[0],policy_id=struct.unpack_from('<I',raw,offset)[0],flags=struct.unpack_from('<I',raw,offset+4)[0])
                         row['queries'].append(entry)
                     configs.append(row)
-                snapshots.append(dict(member=member.name,uptime=data['uptime'],stress_pids=data['stress_pids'],tracepoint_programs=[p for p in data['programs'] if p['name']=='generic_tracepo'],config_maps=configs,policy_map_metadata=[{k:m[k] for k in ['id','name','type','key_size','value_size','max_entries','flags']} for m in data['maps'] if m['name'].startswith('policy_filter_m')],capture_scope='Original observer retained metadata for every map, first8 entries for selected array/prog-array kinds; hash contents, seeds and chains were not captured.'))
+                evaluations=[dict(map_id=m['id'],key=q['key'],policy_id=q['policy_id'],guard_bypasses_policy_lookup=q['policy_id']==0) for m in configs for q in m['queries'] if q['returncode']==0]
+                snapshots.append(dict(policy_guard_inputs=evaluations,hash_key8_value1_maps=[{k:m[k] for k in ['id','name','type','key_size','value_size','max_entries','flags']} for m in data['maps'] if m['type']==1 and m['key_size']==8 and m['value_size']==1],member=member.name,uptime=data['uptime'],stress_pids=data['stress_pids'],tracepoint_programs=[p for p in data['programs'] if p['name']=='generic_tracepo'],config_maps=configs,policy_map_metadata=[{k:m[k] for k in ['id','name','type','key_size','value_size','max_entries','flags']} for m in data['maps'] if m['name'].startswith('policy_filter_m')],capture_scope='Original observer retained metadata for every map, first8 entries for selected array/prog-array kinds; hash contents, seeds and chains were not captured.'))
         decode.stdout.close();assert cat.wait()==decode.wait()==0
     assert {x['member'] for x in snapshots}==wanted
-    result=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),order='Coordinator2026-11-29T06:17Z, eBPF controls and actual captured map work',apps=apps,map_capture=dict(image='518695727325',archive=str(manifest_path),policy_id_offset=offset,layout_command=layout_cmd,snapshots=snapshots),limits=['Baseline groups pair type/truncated name/translated length with native original receipts; baseline tags were not directly captured. All native tag candidates and all zero-count groups remain.','Ratios of changes describe shared versus relative shifts; two aggregate phases cannot identify host variation, common map state or sampling uncertainty separately.','Fresh image518 functional snapshots are a separate execution from both6b88/4ac rotates; captured configuration and lookup activity claims retain that scope.'])
-    (HERE/'control-review.json').write_text(json.dumps(result,indent=2)+'\n')
+    disassembly=(HERE/'live-compare-7a88a1c55248ad2d.dis').read_text().splitlines()
+    guard_lines=[line for line in disassembly if (m:=re.match(r'^\s*([0-9a-f]+):',line)) and int(m[1],16) in [0x7f,0x82,0x85,0x89,0x8b,0x91,0x20e,0x43f]]
+    result=dict(native_policy_guard_assembly=guard_lines,changed_lookup_offsets=[526,1087],captured_hash_state=dict(keys=False,seed=False,bucket_links=False,lookup_probe_keys=False),utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),order='Coordinator2026-11-29T06:17Z, eBPF controls and actual captured map work',apps=apps,map_capture=dict(image='518695727325',archive=str(manifest_path),policy_id_offset=offset,layout_command=layout_cmd,snapshots=snapshots),limits=['Baseline groups pair type/truncated name/translated length with native original receipts; baseline tags were not directly captured. All native tag candidates and all zero-count groups remain.','Ratios of changes describe shared versus relative shifts; two aggregate phases cannot identify host variation, common map state or sampling uncertainty separately.','Fresh image518 functional snapshots are a separate execution from both6b88/4ac rotates; captured configuration and lookup activity claims retain that scope.'])
+    (HERE/'control-review-v2.json').write_text(json.dumps(result,indent=2)+'\n')
     for app,case in apps.items():
         for row in case['groups']:
             if row['key'][1] in ['generic_tracepo','generic_kprobe_','native_tracer_e'] and any((p or {}).get('calls',0) for s in ['earlier','later'] for p in row[s].values()):
