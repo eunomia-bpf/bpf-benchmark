@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.width
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.width
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.tags
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.tags
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.symbol_lookup
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.symbol_lookup
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource.call_ready

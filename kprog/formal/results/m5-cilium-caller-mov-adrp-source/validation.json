@@ -1,0 +1,166 @@
+{
+  "scope": "actual ADRP_GOT label8 source prefix and current global pointer writer arguments",
+  "parent_commit": "fca7c91d6158714c263771c41484695b7739ca64",
+  "sources": {
+    "Arm64CiliumCallerMOVADRPSource": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "sha256": "a33ec35da6ad24e41e440169215d46960b913157b6c3864a81c53fbb618ae12f"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-adrp-source/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-adrp-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 255.6449830532074,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVADRPSource"
+      ],
+      "exit": 0,
+      "seconds": 255.22146201133728,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4072396755218506,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-adrp-source/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-adrp-source/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.308553695678711,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1821,
+  "root_queries": {
+    "Arm64CiliumCallerMOVADRPSource": [
+      "source",
+      "width",
+      "tags",
+      "symbol_lookup",
+      "call_ready"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c9a91467b4703cdf5ebe0ea7ac71d18533212f340b98f8e21c1263380edd4837",
+      "failure": "Originalliteral8mask; tagcasts/switch closednormalization; symbolBlock directwhnf recursiondepth and dependent lookup; actualcallgoal as fullavailablelog. Fullimmutable/log/terminal preserved. Repaironly normalization/proof decomposition, same original source/defaultlimits."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "795b6d5ac2426a3bd0742b56b6799c2122d9eed48a983130c2913ade24bd77f8",
+      "failure": "Actualtags-step simp rec512; unshadowed inference200k synthesize pendingMVars then dependentfn/args rec512. Symbolfound/lookup andwidthcorrect. FULL source/log/terminal retained; onlyproof decomposition/explicitcalleeidentifiers and exacttagTempEnv repaired, defaultsunchanged."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "12f81f6bfb8507111c3cfdc710a5cfc602d266e4bd85fac8b9853bb8668466b4",
+      "failure": "Actualtag step10 switchlookup requires gso aftertagtempwrite, notrfl; writer-unshadowed200k certificate synthesis inducesfn/argsrec512. ReuseALREADYpublishedMOVSPWriter.unshadowed forSAMEcurrentcallee; typedPTree.gso onlyneededlookup; fullsource/log/terminal retained/defaultlimits unchanged."
+    }
+  ],
+  "observations": "OriginalSTPsuccessorlabel8 ADRP_GOT actualwidthhelper/currentopcode38switch/tag7 ->actualcurrentpointerwriter Callstate [entry,X8,currentglobalpointer,tag7], SAMEheap/current3unitge/noexternalresult. ActualglobalblockderivedcurrentfindSymbol; no oldworld-globaladdress equality/nativeGOTpage/fetch/Run/finalRep/purityoracle. Fulloriginalswitch preserved; no C/header/runtime edits. This proves call-entry only; actualwriter stores/helperreturn/nativeADRP-GOT-loadgeometry/wholeP remain.",
+  "axiom_scope": "5 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual pointerwriter X8/tag7 stores and return; native relocated ADRP/GOTload geometry with intervening original MOVlabelc; currentFFIheapworld/wholeP/recount beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
