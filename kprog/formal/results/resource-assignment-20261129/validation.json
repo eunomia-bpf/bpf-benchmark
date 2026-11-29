@@ -1,0 +1,126 @@
+{
+  "utc": "2026-11-29T09:22:39Z",
+  "instruction": "COORDINATOR 2026-11-29T09:17Z: next builds CPUs20-23, four workers,48GiB; leave current build unchanged",
+  "legacy_runner_archived": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run-cpu17-no-timing-before-0917.py",
+  "legacy_runner_sha256": "7f5a767af437e2bc571b8755ebdd74b8a3c28fe99814876b108513425734c36d",
+  "compatibility_dispatch": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run-cpu17-no-timing.py",
+  "next_runner": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/run-cpus20-23-no-timing.py",
+  "canonical_tool": "kprog/formal/tools/run_lean_resources.py",
+  "orchestrators_moved": [
+    {
+      "pid": 2135511,
+      "before": [
+        17
+      ],
+      "after": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "pid": 2135613,
+      "before": [
+        17
+      ],
+      "after": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "pid": 2137774,
+      "before": [
+        17
+      ],
+      "after": [
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  ],
+  "current_build_not_changed": [
+    {
+      "pid": 2135961,
+      "cpus": [
+        17
+      ]
+    },
+    {
+      "pid": 2135962,
+      "cpus": [
+        17
+      ]
+    },
+    {
+      "pid": 2135963,
+      "cpus": [
+        17
+      ]
+    }
+  ],
+  "resource_receipts": "requested/effective command both retained; direct -j1 requests become -j4, LEAN_NUM_THREADS4 controls future Lake jobs; existing weakLeanArgs module-j1 unchanged",
+  "checks": {
+    "resource-0917-probe": {
+      "requested_command": [
+        "python3",
+        "-c",
+        "import os,resource,json; print(json.dumps({\"cpus\":sorted(os.sched_getaffinity(0)),\"threads\":os.environ[\"LEAN_NUM_THREADS\"],\"address_space\":resource.getrlimit(resource.RLIMIT_AS)}))"
+      ],
+      "command": [
+        "python3",
+        "-c",
+        "import os,resource,json; print(json.dumps({\"cpus\":sorted(os.sched_getaffinity(0)),\"threads\":os.environ[\"LEAN_NUM_THREADS\"],\"address_space\":resource.getrlimit(resource.RLIMIT_AS)}))"
+      ],
+      "exit": 0,
+      "seconds": 0.020437002182006836,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "resource-0917-lean-version": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--version"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.5304486751556396,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "canonical_tool_sha256": "dcb9092bde8461d15feee6968ec12d83a6a0ac9faa6e3faa22b88ed81676b5ac",
+  "future_mov_finisher_sha256": "d93dce08d14c4f604441d2fee45ef1b268334fc7b34bc8da14532130be12fd00"
+}
