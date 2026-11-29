@@ -35,3 +35,7 @@ map-op-symbols:
 .PHONY: map-ops-relink
 map-ops-relink:
 	python3 map_ops_relink.py
+
+.PHONY: map-ops-refresh
+map-ops-refresh:
+	python3 map_ops_refresh.py
