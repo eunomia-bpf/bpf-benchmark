@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.exit
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.exit
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.offset_zero
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.offset_zero
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.initialized
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset.initialized

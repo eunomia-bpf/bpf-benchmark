@@ -1,0 +1,158 @@
+{
+  "scope": "current original preindex/alignment exits and numeric firstSTR memory offset",
+  "parent_commit": "e9dc6583a97d11090f1beefe50cea2915aa5ec2e",
+  "sources": {
+    "Arm64CiliumCallerMOVMemOffset": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemOffset.lean",
+      "sha256": "2e848318a8ea5b2ef8c22d6a8d0fecedd899068cc54a5973ad7befef920f983f"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-mem-offset/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-mem-offset/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1399881839752197,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemOffset"
+      ],
+      "exit": 0,
+      "seconds": 2.3255529403686523,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.518442392349243,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-mem-offset/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-mem-offset/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.8429887294769287,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1742,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemOffset": [
+      "exit",
+      "execute",
+      "offset_zero",
+      "initialized"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "60d424bd9bbdbc2073c33480464a16b9d747b79dc9566dc049a2ff747dfddf3e",
+      "failure": "Lean parser reserves prefix keyword; local have prefix and its reference fail parsing, leaving the same execute goal unsolved",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "ActualcurrentSPwriter return exits exactpreindex/alignmentloops in5source steps. Instantiate genuinelyworld-polymorphic MemOffsetPrefix.execute25 andMemOffset.execute44 inCURRENTge; actual3stepsexitnumericloop gives77steps/SAMEcompleteheap andoriginalfollowingfirstSTRsource. Effectiveoffset0 followsactualnumericassignments. Sameconstructive786suffix/writer yields863total, currentheader12/SP=-32/frame/access/frontier preserved. No oldge Step transport/poststateoracle/providerpurity/nativeagreement.",
+  "axiom_scope": "actual4queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actualR30/source/tag reads, nativeorigin callback and firstSTRspill/currentcallee-selectedrights/storeframes, thenSTP/code-awareMOV_l_c. Earliercallbackresourceobservations need actualpostcallbackreads or realFFIeffect proof. RealFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
