@@ -1,0 +1,42 @@
+{
+  "pid": 2785402,
+  "started_utc": "2026-11-29T19:27:58.576911+00:00",
+  "status": "failed",
+  "phases": [
+    {
+      "phase": "image",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/refresh_x86.py",
+        "image-x86-map-ops-20261129"
+      ],
+      "controller": "/workspaces/repository/kprog/results/core-header-route-20261128/image-x86-map-ops-20261129-controller.json",
+      "started_utc": "2026-11-29T19:27:58.578649+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-map-ops/image.log",
+      "returncode": 0,
+      "ended_utc": "2026-11-29T19:28:27.018202+00:00"
+    },
+    {
+      "phase": "check",
+      "command": [
+        "python3",
+        "/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py",
+        "x86-check-map-ops-20261129",
+        "--verbose",
+        "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-map-ops/image-review.json"
+      ],
+      "controller": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129-controller.json",
+      "started_utc": "2026-11-29T19:28:27.019633+00:00",
+      "log": "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-map-ops/check.log",
+      "returncode": 1,
+      "ended_utc": "2026-11-29T19:50:56.443979+00:00"
+    }
+  ],
+  "source_revision": "4a074d278d98dc22b5a260f36eebe4dbe046f620",
+  "order": "todo0 2026-11-28T15:52Z block + coordinator17:17Z common-native-path bug fix",
+  "fix": "350a52e23 ordinary map-operation symbol cache; no kernel/P/flags/framework/app changes",
+  "scope": "Sole x86 image replacement using existing recipe, then frozen default six-app functional check. Image child48GiB/jobs2; check retains its64GiB/8vCPU/1x10s defaults, host16-19. No timing lock or official timing.",
+  "phase": "check",
+  "exception": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_refresh.py\", line 79, in main\n    run('check', commands[1], RECIPES / (CHECK_NAME + '-controller.json'))\n  File \"/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_refresh.py\", line 59, in run\n    proc.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py', 'x86-check-map-ops-20261129', '--verbose', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-map-ops/image-review.json']' returned non-zero exit status 1.\n",
+  "ended_utc": "2026-11-29T19:50:56.447414+00:00"
+}

@@ -1,0 +1,14 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+python3 map_ops_refresh.py
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_refresh.py", line 90, in <module>
+    main()
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_refresh.py", line 79, in main
+    run('check', commands[1], RECIPES / (CHECK_NAME + '-controller.json'))
+  File "/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/map_ops_refresh.py", line 59, in run
+    proc.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/repository/kprog/results/core-header-route-20261128/check_x86.py', 'x86-check-map-ops-20261129', '--verbose', '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129/x86-map-ops/image-review.json']' returned non-zero exit status 1.
+make: *** [Makefile:41: map-ops-refresh] Error 1
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'

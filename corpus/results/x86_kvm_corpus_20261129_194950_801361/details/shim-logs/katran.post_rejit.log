@@ -1,0 +1,73 @@
+[112.096871 pid=2798 tid=2798] shim_init pid=2798 exe=/artifacts/user/repo-artifacts/x86_64/katran/bin/katran_server_grpc
+[112.097601 pid=2798 tid=2802] socket: listening on /var/run/bpfrejit/shim-2798.sock
+[112.098794 pid=2798 tid=2798] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.099066 pid=2798 tid=2798] native-loader skipped feature probe program name= insn_cnt=2
+[112.099206 pid=2798 tid=2798]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=10
+[112.099540 pid=2798 tid=2798] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.099688 pid=2798 tid=2798] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[112.099800 pid=2798 tid=2798]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=11
+[112.099870 pid=2798 tid=2798] BPF_MAP_CREATE type=9 key_size=40 value_size=16 max_entries=1024 name=katran_lru0
+[112.099970 pid=2798 tid=2798]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=21
+[112.100268 pid=2798 tid=2798] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.100435 pid=2798 tid=2798] native-loader skipped feature probe program name= insn_cnt=2
+[112.100555 pid=2798 tid=2798]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=12
+[112.100728 pid=2798 tid=2798] BPF_PROG_LOAD type=2 (kprobe) name=det_arg_ctx insn_cnt=4 hash=3ae725ddb7d69e19 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=13 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.100856 pid=2798 tid=2798] native-loader skipped feature probe program name=det_arg_ctx insn_cnt=4
+[112.100930 pid=2798 tid=2798]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=13
+[112.101071 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=1024 name=stats
+[112.101855 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=22
+[112.101944 pid=2798 tid=2798] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=16 name=ctl_array
+[112.102025 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=23
+[112.102095 pid=2798 tid=2798] BPF_MAP_CREATE type=1 key_size=20 value_size=8 max_entries=512 name=vip_map
+[112.102180 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=24
+[112.102254 pid=2798 tid=2798] BPF_MAP_CREATE type=9 key_size=40 value_size=16 max_entries=1000 name=fallback_cache
+[112.102344 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=25
+[112.102421 pid=2798 tid=2798] BPF_MAP_CREATE type=12 key_size=4 value_size=4 max_entries=128 name=lru_mapping
+[112.102534 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=26
+[112.102613 pid=2798 tid=2798] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=33554944 name=ch_rings
+[112.124503 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=27
+[112.124882 pid=2798 tid=2798] BPF_MAP_CREATE type=2 key_size=4 value_size=20 max_entries=4096 name=reals
+[112.125030 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=28
+[112.125111 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=4096 name=reals_stats
+[112.126531 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=29
+[112.126882 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=4 max_entries=4096 name=lru_miss_stats
+[112.128299 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=30
+[112.128485 pid=2798 tid=2798] BPF_MAP_CREATE type=2 key_size=4 value_size=20 max_entries=1 name=vip_miss_stats
+[112.128567 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=31
+[112.128640 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=104 max_entries=1 name=quic_stats_map
+[112.128714 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=32
+[112.128788 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=40 max_entries=1 name=stable_rt_stats
+[112.128862 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=33
+[112.128936 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=512 name=decap_vip_stats
+[112.129234 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=34
+[112.129312 pid=2798 tid=2798] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=16777214 name=server_id_map
+[112.140605 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=35
+[112.140888 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=32 max_entries=1 name=tpr_stats_map
+[112.141008 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=36
+[112.141307 pid=2798 tid=2798] BPF_MAP_CREATE type=6 key_size=4 value_size=16 max_entries=512 name=server_id_stats
+[112.141753 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=37
+[112.141987 pid=2798 tid=2798] BPF_MAP_CREATE type=1 key_size=4 value_size=1 max_entries=4096 name=vip_to_down_rea
+[112.142147 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=38
+[112.142322 pid=2798 tid=2798] BPF_MAP_CREATE type=13 key_size=20 value_size=4 max_entries=512 name=vip_to_down_rea
+[112.142435 pid=2798 tid=2798]   MAP_CREATE -> fd=19 errno=0 kernel_map_id=39
+[112.142663 pid=2798 tid=2798] BPF_PROG_LOAD type=9 (cgroup_sock) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.142816 pid=2798 tid=2798] native-loader skipped feature probe program name= insn_cnt=2
+[112.142921 pid=2798 tid=2798]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=14
+[112.143143 pid=2798 tid=2798] BPF_PROG_LOAD type=6 (xdp) name=balancer_ingres insn_cnt=2542 hash=0325eddd38cf33c9 license=GPL expected_attach=37 attach_btf_id=0 prog_btf_fd=13 attach_btf_obj_fd=0 attach_prog_fd=0
+[112.285117 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[112.678703 pid=2798 tid=2798] native-loader jit-info original fd=19 id=15 type=6 name=balancer_ingres tag=90e1a12c30a4bce5 jited_len=13641 xlated_len=23840 nr_jited_ksyms=3 ksym0=0xffffffffc0601778 ksym1=0xffffffffc06049fc
+[112.679081 pid=2798 tid=2798] native-loader jit-info native fd=50 id=16 type=6 name=balancer_ingres tag=59f4a931744dcdc6 jited_len=10117 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffffffffc0605e58 ksym1=0x0
+[112.679371 pid=2798 tid=2798] native-loader replaced prog=balancer_ingres original_fd=19 native_fd=50 manifest=/opt/bpf-benchmark/native-bpf/x86_64/katran/manifest.json source=/tmp/bpfrejit_2798_0325eddd38cf33c9.bpf
+[112.679704 pid=2798 tid=2798]   PROG_LOAD -> fd=50 errno=0 kernel_prog_id=16
+[112.880603 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[113.081545 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[113.282656 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[113.483520 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[113.684656 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[113.887775 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[114.088915 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[114.289763 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[114.490509 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[114.691382 pid=2798 tid=2802] socket: cmd=list_progs len=22
+[127.648098 pid=2798 tid=2802] socket: cmd=measure_start len=25
+[138.507840 pid=2798 tid=2802] socket: cmd=measure_finish len=26

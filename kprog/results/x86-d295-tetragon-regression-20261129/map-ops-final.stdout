@@ -1,0 +1,11 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+python3 collect_map_ops_final.py
+original_collector {'status': 'complete', 'make_returncode': 0, 'functional_pass': False, 'image_unchanged': True, 'ended_utc': '2026-11-29T19:50:56.435084+00:00'}
+otelcol-ebpf-profiler/profiling ok 0 14 load_errors 0 active_unbacked 0 recovered_run False
+bcc/set ok 0 25 load_errors 0 active_unbacked 0 recovered_run False
+cilium/agent ok 0 99 load_errors 0 active_unbacked 0 recovered_run False
+tetragon/observer ok 0 288 load_errors 0 active_unbacked 0 recovered_run False
+tracee/monitor ok 0 169 load_errors 0 active_unbacked 0 recovered_run False
+katran ok 0 1 load_errors 0 active_unbacked 0 recovered_run True
+policy_windows {"baseline": {"request_window": [100.46066, 110.565275], "raw_worker_duration": 10.101730309999994, "inferred_worker_window": [100.46354469, 110.565275]}, "post_rejit": {"request_window": [167.047956, 310.762469], "raw_worker_duration": 10.086293418999958, "inferred_worker_window": [300.67617558100005, 310.762469]}}
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
