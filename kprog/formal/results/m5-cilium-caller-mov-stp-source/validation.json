@@ -1,0 +1,158 @@
+{
+  "scope": "actual original label4 STP source execution through original successor",
+  "parent_commit": "e2609f4cc0f89a3737358e8518aacd3b7ebd1988",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPSource": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSource.lean",
+      "sha256": "a70bd691e86c83b1534e14626a0354df5e6c4e337c8dfe8719178d50c2bb259f"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-source/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-source/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.643038034439087,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPSource"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPSource"
+      ],
+      "exit": 0,
+      "seconds": 3.1988422870635986,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.8362858295440674,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-source/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-source/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5852956771850586,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1812,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPSource": [
+      "incoming_values",
+      "prefix_run",
+      "loop_exit",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "e2d7e1e181cb4db077c2da73377d6fe495f7e68324853ad6c8f7d782830d6f85",
+      "failure": "Actual line110 local binder prefix is Lean syntax keyword, causing parser error and consequent unsolved execute goal. Rename ONLY local binder prefix to prefixRun and its use; sourceAST/proofstatements/Stores/control/defaultlimits unchanged.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Actual original label4 STP source from WidthPrefix.rest to actualMOVSTPPrefix.rest successor with SAMEfourWord16-Tag2-Word24-Tag3Stores/exactEnv/callercontinuation. Originalwidthhelper+dispatch43/guards38/alignment29 compose110/SAMEheap; actualcontrolvaluesload0-slots2-hi8-width8 derivedwithoutinputcontroloracles. CompleteoriginalstorebranchCC.Star and actualdispatch-widthloopexits5 composeactualsourceexecution. InitialcurrentGPR20/19scalar0observations/ABI1/SPdelta/currenttagword/selectedwrite16-write24-tag0 remainexplicituntilrealFFI. No Run/nativeagreement/purity/finalRep premise; no universalcoverage/wholeP claim. Candidatearithmetic737+5=742 only, completeexecutiontheoremCC.Star.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actualnativeSTP bothpairSingleAccess16orsplit8+8/permitted16/SPalignment/noerror/fullCodeRegisters/32byteRegion/originalfetchorigin+4 andactualheapworld/source-readworld. OriginalsuccessorADRP_GOTlabel8 beforeMOVlabelc/realFFI/reachedobservations/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
