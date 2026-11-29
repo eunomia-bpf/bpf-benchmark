@@ -97,7 +97,7 @@ def case(token, app, symbol):
                     result['linker_relocations'].append(dict(member=m.name, bytes=len(data),
                         records=[dict(offset=o, kind=k, target=t)
                                  for o, k, t in struct.iter_unpack('<IIQ', data)]))
-    result['corpus_records'], result['shim_events'] = {}, {}
+    result['corpus_records'], result['corpus_record_mtimes'], result['shim_events'] = {}, {}, {}
     import re
     for name, data in raw.items():
         if not name.endswith('/corpus.tar.gz'):
@@ -108,6 +108,7 @@ def case(token, app, symbol):
                     continue
                 if Path(m.name).name in ('metadata.json', 'result.json', 'progress.json'):
                     result['corpus_records'][m.name] = json.load(corpus.extractfile(m))
+                    result['corpus_record_mtimes'][m.name] = m.mtime
                 if '/shim-logs/' in m.name and m.name.endswith('.log'):
                     events = []
                     for line_number, line in enumerate(corpus.extractfile(m).read().decode().splitlines(), 1):
@@ -119,6 +120,42 @@ def case(token, app, symbol):
                             events.append(dict(line=line_number, seconds=float(stamp[1]),
                                                pid=int(stamp[2]), tid=int(stamp[3]), message=stamp[4]))
                     result['shim_events'][m.name] = events
+    metadata = json.loads(result['request_records']['request/kernel.metadata.json'])
+    bindings = {m['name']: m for m in metadata['maps']}
+    result['reconstructed_map_references'] = []
+    for name, text in result['request_records'].items():
+        if name.endswith('.map-patches.tsv'):
+            for line in text.splitlines():
+                symbol, offset = line.split('\t')
+                bound = bindings[symbol]
+                value_offset = bound['value_offset']
+                result['reconstructed_map_references'].append(dict(
+                    symbol=symbol, blob_offset=int(offset), map_id=bound['map_id'],
+                    value_offset=value_offset, wire_kind=5 if value_offset is None else 6,
+                    wire_target=bound['map_id'] | ((value_offset or 0) << 32)))
+    status_name = next(n for n in result['corpus_records'] if n.endswith('/metadata.json'))
+    status = result['corpus_records'][status_name]
+    status_mtime = result['corpus_record_mtimes'][status_name]
+    last = result['receipts'][-1]
+    final_record = json.loads(result['request_records']['request/error.json'])
+    if last['request_id'] != target['request_id'] or final_record['request_id'] != target['request_id']:
+        raise ValueError('Target differs from final service request')
+    files = {Path(m['member']).name: m for m in result['request_inventory']}
+    def clock(text):
+        return datetime.datetime.fromisoformat(text)
+    result['ordering'] = dict(
+        status_member=status_name, corpus_final_status=status['status'],
+        corpus_final_wall_time=status['last_updated_at'],
+        final_request_start_wall_time=last['started'],
+        final_request_finish_wall_time=last['finished'],
+        request_finish_after_corpus_final_seconds=(clock(last['finished'])-
+                                                   clock(status['last_updated_at'])).total_seconds(),
+        corpus_metadata_host_mtime=status_mtime,
+        linked_blob_host_mtimes=[m for m in result['request_inventory'] if m['member'].endswith('.blob.bin')],
+        native_error_host_mtime=files['load-direct.stderr']['mtime'],
+        native_error_after_corpus_metadata_mtime_seconds=files['load-direct.stderr']['mtime']-status_mtime,
+        linked_blob_after_corpus_metadata_mtime_seconds=[m['mtime']-status_mtime
+            for m in result['request_inventory'] if m['member'].endswith('.blob.bin')])
     return result
 
 
@@ -133,10 +170,11 @@ def main():
                   cases=cases)
     (HERE / 'review.json').write_text(json.dumps(report, indent=2)+'\n')
     for c in cases:
-        print(c['target']['symbol'], 'target', c['target'],
-              'last receipts', c['receipts'][-2:],
-              'service controls', c['service_control_records'],
-              'request members', len(c['request_inventory']))
+        print(json.dumps(dict(symbol=c['target']['symbol'], status=c['target']['status'],
+                              ordering=c['ordering'],
+                              map_ids=sorted({m['map_id'] for m in c['reconstructed_map_references']}),
+                              raw_linker_relocation_counts=[len(r['records']) for r in c['linker_relocations']]),
+                         indent=2))
 
 
 if __name__ == '__main__':
