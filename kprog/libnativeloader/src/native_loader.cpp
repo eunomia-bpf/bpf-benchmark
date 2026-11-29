@@ -1,5 +1,6 @@
 #include "native_loader.hpp"
 #include "native_loader_internal.hpp"
+#include "native_loader_timings.hpp"
 
 namespace native_loader::trusted {
 std::vector<std::pair<std::string, uint64_t>> query_program_helper_targets(int program_fd,
@@ -3438,6 +3439,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     if (!source_insns.empty() && !options.source_fd_array.empty()) {
         canonicalize_source_fd_array(source_insns, options.source_fd_array);
     }
+    const auto source_context_end = std::chrono::steady_clock::now();
     std::filesystem::path native_object_path = options.native_object_path;
     std::string symbol_name = options.symbol_name;
     std::vector<NativeMapRule> map_rules;
@@ -3460,6 +3462,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     if (symbol_name.empty()) {
         symbol_name = load_prog_btf_symbol_name(options.original_prog_fd, prog_info);
     }
+    const auto manifest_end = std::chrono::steady_clock::now();
     CompanionLoad companion =
         load_from_loaded_program_fd(
             options.original_prog_fd,
@@ -3467,8 +3470,9 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
             source_insns.empty() ? nullptr : source_insns.data(),
             source_insns.size(),
             std::move(map_rules));
-    add_native_data_symbol_addrs(native_object_path, companion);
     const auto companion_load_end = std::chrono::steady_clock::now();
+    add_native_data_symbol_addrs(native_object_path, companion);
+    const auto data_symbols_end = std::chrono::steady_clock::now();
 
     LinkedBlob linked = load_or_link_native_blob(
         options.native_link_path,
@@ -3532,6 +3536,10 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     out.replaced = true;
     out.bpf_bytecode_bytes = companion.source_bytecode_bytes;
     out.native_code_bytes = linked.blob.size();
+    out.timings.source_context_ns = elapsed_ns(companion_load_start, source_context_end);
+    out.timings.manifest_ns = elapsed_ns(source_context_end, manifest_end);
+    out.timings.companion_total_ns = elapsed_ns(manifest_end, companion_load_end);
+    out.timings.data_symbols_ns = elapsed_ns(companion_load_end, data_symbols_end);
     out.timings.companion_map_ptr_extract_ns = companion.map_ptr_extract_ns;
     out.timings.companion_lookup_spec_ns = companion.lookup_spec_ns;
     out.timings.cache_lookup_ns = linked.cache_lookup_ns;
@@ -3602,6 +3610,12 @@ extern "C" int native_loader_load_from_fd_with_manifest_path_and_attach(
 
     try {
         native_loader::FdLoadOptions options{};
+        const char *timing_path = std::getenv("BPFREJIT_NATIVE_LOADER_TIMING_LOG");
+        native_loader::LoadDiagnostics diagnostics{
+            timing_path ? timing_path : "", std::chrono::steady_clock::now()};
+        const bool record_ordinary = !diagnostics.log_path.empty() &&
+            !native_loader::internal::requires_bound_proof();
+        if (record_ordinary) options.diagnostics = &diagnostics;
         options.original_prog_fd = original_prog_fd;
         options.manifest_path = manifest_path;
         options.source_bpf_path = source_bpf_path;
@@ -3617,6 +3631,18 @@ extern "C" int native_loader_load_from_fd_with_manifest_path_and_attach(
         options.attach_btf_obj_id = attach_btf_obj_id;
         options.attach_prog_id = attach_prog_id;
         native_loader::LoadedProgram loaded = native_loader::load_from_fd(options);
+        if (record_ordinary) {
+            try {
+                const auto end = std::chrono::steady_clock::now();
+                native_loader_detail::append_timing_record(diagnostics.log_path,
+                    original_prog_fd, loaded,
+                    std::chrono::duration_cast<std::chrono::nanoseconds>(diagnostics.started.time_since_epoch()).count(),
+                    std::chrono::duration_cast<std::chrono::nanoseconds>(end.time_since_epoch()).count());
+            } catch (...) {
+                native_loader::close_loaded_program(&loaded);
+                throw;
+            }
+        }
         transfer_loaded_program_to_c_result(loaded, out);
         return 0;
     } catch (const std::exception &e) {

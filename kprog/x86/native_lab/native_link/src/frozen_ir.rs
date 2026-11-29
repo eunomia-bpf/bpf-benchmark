@@ -3,6 +3,22 @@
 //! existing instruction-level folding; no application names select this pass.
 use super::*;
 use std::process::{Command, Stdio};
+use std::io::Write;
+use std::os::unix::fs::OpenOptionsExt;
+use std::time::Instant;
+
+fn timing_record(path: &std::ffi::OsStr, record: serde_json::Value) -> Result<()> {
+    let mut stage_path = path.to_os_string();
+    stage_path.push(".native-link.jsonl");
+    let mut file = fs::OpenOptions::new().create(true).append(true).mode(0o600).open(stage_path)
+        .context("open native-link timing log")?;
+    let mut bytes = serde_json::to_vec(&record)?;
+    bytes.push(b'\n');
+    file.lock().context("lock native-link timing log")?;
+    file.write_all(&bytes).context("write native-link timing log")?;
+    file.unlock().context("unlock native-link timing log")?;
+    Ok(())
+}
 
 pub(super) fn specialize(
     args: &Args,
@@ -39,6 +55,8 @@ pub(super) fn specialize(
     // project compilation can use the second slot. This runs during native
     // loading, before measurement, with the required 48 GiB address-space cap.
     let mut command = Command::new("flock");
+    let timing = std::env::var_os("BPFREJIT_NATIVE_LOADER_TIMING_LOG").filter(|v| !v.is_empty());
+    if timing.is_some() { command.arg("--verbose"); }
     command.args(["--exclusive", "/tmp/kprog-native-frozen-ir.compile"])
         .args(["prlimit", "--as=51539607552", "--"])
         .arg(compiler);
@@ -54,8 +72,18 @@ pub(super) fn specialize(
         fs::write(&types, serde_json::to_vec(&map_types)?)?;
         command.arg("--map-types").arg(&types);
     }
+    let compile_start = Instant::now();
     let output = command.stdin(Stdio::null()).output().context("run frozen-scalar LTO")?;
+    let compile_ns = compile_start.elapsed().as_nanos();
     fs::write(prefix.join("compiler.stderr"), &output.stderr)?;
+    if let Some(path) = &timing {
+        timing_record(path, serde_json::json!({
+            "record": "native_link_stage", "phase": "frozen_compile",
+            "pid": std::process::id(), "symbol": args.symbol, "output": args.output,
+            "duration_ns": compile_ns, "status": output.status.code(),
+            "flock_stdout": std::str::from_utf8(&output.stdout).context("decode flock timing output")?
+        }))?;
+    }
     if !output.status.success() {
         bail!("frozen-scalar LTO failed ({}): {} (inputs retained in {})",
             output.status, String::from_utf8_lossy(&output.stderr), prefix.display());
@@ -69,8 +97,17 @@ pub(super) fn specialize(
         .arg("--mode").arg("proof").arg("--output").arg(&proof);
     if args.preserve_entry_abi { command.arg("--preserve-entry-abi"); }
     if let Some(plan) = &args.link_plan { command.arg("--link-plan").arg(plan); }
+    let proof_start = Instant::now();
     let output = command.stdin(Stdio::null()).output().context("extract frozen-scalar proof")?;
+    let proof_ns = proof_start.elapsed().as_nanos();
     fs::write(prefix.join("proof.stderr"), &output.stderr)?;
+    if let Some(path) = &timing {
+        timing_record(path, serde_json::json!({
+            "record": "native_link_stage", "phase": "frozen_proof",
+            "pid": std::process::id(), "symbol": args.symbol, "output": args.output,
+            "duration_ns": proof_ns, "status": output.status.code()
+        }))?;
+    }
     if !output.status.success() {
         bail!("frozen-scalar proof extraction failed ({}): {}", output.status,
             String::from_utf8_lossy(&output.stderr));
