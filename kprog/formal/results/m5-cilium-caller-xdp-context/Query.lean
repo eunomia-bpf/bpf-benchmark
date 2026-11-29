@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.enter
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.enter
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.after_pointer
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.after_pointer
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.after_stores
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerXDPContext.after_stores

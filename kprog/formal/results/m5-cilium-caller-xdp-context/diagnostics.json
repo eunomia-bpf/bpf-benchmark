@@ -1,0 +1,28 @@
+{
+  "stage1": {
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-context-stage1.json",
+    "source": "cilium-caller-xdp-context-stage1-source.lean",
+    "source_sha256": "2d3c160c5d30f70a80c2d6fb41a4a912ca52a12217ae0e6ad3bd95da52433976",
+    "diagnostics": "ptrWordsize/64 HAdd mismatch; load needs final rfl; overbroad simp unfolded temps before current ptr/off rewriting; no signal sent"
+  },
+  "stage2": {
+    "repair": "actual imported Ptrofs.to_int64 conversion; explicit current reads before structural arithmetic; real context source prefix/public assembly",
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-context-stage2.json",
+    "source": "cilium-caller-xdp-context-stage2-source.lean",
+    "source_sha256": "4610e0f3960d340edfe3e62816eba9be1ca5adb162066149aff5c81691d0d6fc",
+    "diagnostics": "closed one-byte pointer-subtraction max_signed bound needs explicit proof; context load unsigned zero needs explicit change before actual read rewrite; no signal sent"
+  },
+  "stage3": {
+    "repair": "kernel-decided fixed64 max_signed bound and explicit typed zero in actual context load; unchanged inputs/semantics/defaultlimits",
+    "classification": "complete failed Lean check",
+    "receipt": "cilium-caller-xdp-context-stage3.json",
+    "source": "cilium-caller-xdp-context-stage3-source.lean",
+    "source_sha256": "60e377add9e667c2470071905c5aca43b1cf9f435e3bcadf094c28fc39db1786",
+    "diagnostics": "pointer arithmetic now passes; explicit second-load change had ambiguous dotted .Vptr constructor"
+  },
+  "stage4": {
+    "repair": "fully qualify CC.Val.Vptr in explicit second-load equality; unchanged theorem/domain/defaultcaps"
+  }
+}
