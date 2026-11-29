@@ -15,10 +15,13 @@ reader = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reader)
 
 
-def case(date, app):
-    summary = ROOT / f'kprog/results/x86-rotate-{date}/summary.tsv'
-    rows = [r for r in csv.DictReader(summary.open(), delimiter='\t')
-            if r['app'] == app and r['stats'] == '1']
+def case(date, app, run=None):
+    if run is None:
+        summary = ROOT / f'kprog/results/x86-rotate-{date}/summary.tsv'
+        rows = [r for r in csv.DictReader(summary.open(), delimiter='\t')
+                if r['app'] == app and r['stats'] == '1']
+    else:
+        rows = [dict(run=run, provenance='explicit recorded case')]
     if len(rows) != 1:
         raise ValueError(('Stats-on case count', date, app, rows))
     folder = ROOT / rows[0]['run'] / 'details'
