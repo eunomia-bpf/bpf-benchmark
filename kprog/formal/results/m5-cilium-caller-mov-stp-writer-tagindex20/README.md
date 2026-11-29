@@ -1,0 +1,1 @@
+Original STP tag-loop derives ti__8=2/ts__6=16 from actualindex16 in7internalsteps/SAMEheap/two-tempframe/exactloopcontinuation to original Ssequence394395. Scalar skip7 composes14 retaining full tagged branch. Actual volatile tagword RMW, slot24, nativepair and wholeP/recount remain open. See validation.json.
