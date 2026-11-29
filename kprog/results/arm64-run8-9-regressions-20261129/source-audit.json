@@ -1,0 +1,5594 @@
+{
+  "utc": "2026-11-29T04:49:51.271190+00:00",
+  "revision": "4b583f0ac7274faa921184bad9f7ac52d42d2c8e",
+  "static_entries": [
+    {
+      "app": "tracee",
+      "module": "tracee",
+      "symbol": "tracepoint__raw_syscalls__sys_exit",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o",
+      "static_symbol_bytes": 132,
+      "references": [
+        {
+          "offset": 32,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 52,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 68,
+          "type": 311,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 76,
+          "type": 312,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 80,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 96,
+          "type": 311,
+          "symbol": "sys_exit_init_tail",
+          "target_section": 6,
+          "target_value": 224,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 108,
+          "type": 312,
+          "symbol": "sys_exit_init_tail",
+          "target_section": 6,
+          "target_value": 224,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 112,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=tracepoint__raw_syscalls__sys_exit",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-tracee-tracepoint__raw_syscalls__sys_exit.stdout"
+    },
+    {
+      "app": "tracee",
+      "module": "tracee",
+      "symbol": "sys_exit_init",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o",
+      "static_symbol_bytes": 1448,
+      "references": [
+        {
+          "offset": 24,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 32,
+          "type": 283,
+          "symbol": "bpf_get_current_pid_tgid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 40,
+          "type": 311,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 48,
+          "type": 312,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 52,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 108,
+          "type": 311,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 120,
+          "type": 312,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 128,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 168,
+          "type": 311,
+          "symbol": "sys_exit_submit_tail",
+          "target_section": 6,
+          "target_value": 256,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 176,
+          "type": 312,
+          "symbol": "sys_exit_submit_tail",
+          "target_section": 6,
+          "target_value": 256,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 180,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 184,
+          "type": 311,
+          "symbol": "sys_exit_tails",
+          "target_section": 6,
+          "target_value": 288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 196,
+          "type": 312,
+          "symbol": "sys_exit_tails",
+          "target_section": 6,
+          "target_value": 288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 200,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 236,
+          "type": 311,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 248,
+          "type": 312,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 252,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 268,
+          "type": 311,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 336,
+          "type": 312,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 344,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 356,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 372,
+          "type": 311,
+          "symbol": "config_map",
+          "target_section": 6,
+          "target_value": 96,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 380,
+          "type": 312,
+          "symbol": "config_map",
+          "target_section": 6,
+          "target_value": 96,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 384,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 952,
+          "type": 283,
+          "symbol": "bpf_get_current_uid_gid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1080,
+          "type": 283,
+          "symbol": "bpf_get_current_comm",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=sys_exit_init",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-tracee-sys_exit_init.stdout"
+    },
+    {
+      "app": "tracee",
+      "module": "tracee",
+      "symbol": "sys_exit_submit",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o",
+      "static_symbol_bytes": 10368,
+      "references": [
+        {
+          "offset": 36,
+          "type": 311,
+          "symbol": "event_data_map",
+          "target_section": 6,
+          "target_value": 1288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 44,
+          "type": 312,
+          "symbol": "event_data_map",
+          "target_section": 6,
+          "target_value": 1288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 48,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 60,
+          "type": 311,
+          "symbol": "config_map",
+          "target_section": 6,
+          "target_value": 96,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 68,
+          "type": 312,
+          "symbol": "config_map",
+          "target_section": 6,
+          "target_value": 96,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 72,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 124,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 164,
+          "type": 283,
+          "symbol": "bpf_get_current_pid_tgid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 192,
+          "type": 283,
+          "symbol": "bpf_ktime_get_boot_ns",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 200,
+          "type": 283,
+          "symbol": "bpf_get_smp_processor_id",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 208,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 232,
+          "type": 283,
+          "symbol": "bpf_get_current_task_btf",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 236,
+          "type": 283,
+          "symbol": "bpf_task_pt_regs",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 292,
+          "type": 311,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 300,
+          "type": 312,
+          "symbol": "sys_32_to_64_map",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 304,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 332,
+          "type": 311,
+          "symbol": "proc_info_map",
+          "target_section": 6,
+          "target_value": 384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 344,
+          "type": 312,
+          "symbol": "proc_info_map",
+          "target_section": 6,
+          "target_value": 384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 348,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 364,
+          "type": 311,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 376,
+          "type": 312,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 380,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 400,
+          "type": 283,
+          "symbol": "bpf_get_current_cgroup_id",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 524,
+          "type": 311,
+          "symbol": "containers_map",
+          "target_section": 6,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 528,
+          "type": 312,
+          "symbol": "containers_map",
+          "target_section": 6,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 532,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 592,
+          "type": 311,
+          "symbol": "events_map_version",
+          "target_section": 6,
+          "target_value": 2232,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 648,
+          "type": 312,
+          "symbol": "events_map_version",
+          "target_section": 6,
+          "target_value": 2232,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 652,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 664,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 948,
+          "type": 311,
+          "symbol": "pid_filter_version",
+          "target_section": 6,
+          "target_value": 1656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 968,
+          "type": 312,
+          "symbol": "pid_filter_version",
+          "target_section": 6,
+          "target_value": 1656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 972,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1004,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1112,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1224,
+          "type": 283,
+          "symbol": "bpf_get_current_uid_gid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1236,
+          "type": 311,
+          "symbol": "uid_filter_version",
+          "target_section": 6,
+          "target_value": 1600,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1260,
+          "type": 312,
+          "symbol": "uid_filter_version",
+          "target_section": 6,
+          "target_value": 1600,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1264,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1284,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1544,
+          "type": 311,
+          "symbol": "mnt_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1712,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1572,
+          "type": 312,
+          "symbol": "mnt_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1712,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1580,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1592,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1760,
+          "type": 311,
+          "symbol": "pid_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1768,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1780,
+          "type": 312,
+          "symbol": "pid_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1768,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1788,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1800,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2256,
+          "type": 311,
+          "symbol": "uts_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1824,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2276,
+          "type": 312,
+          "symbol": "uts_ns_filter_version",
+          "target_section": 6,
+          "target_value": 1824,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2280,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2292,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2352,
+          "type": 283,
+          "symbol": "bpf_get_current_comm",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2360,
+          "type": 311,
+          "symbol": "comm_filter_version",
+          "target_section": 6,
+          "target_value": 2064,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2380,
+          "type": 312,
+          "symbol": "comm_filter_version",
+          "target_section": 6,
+          "target_value": 2064,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2384,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2396,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2456,
+          "type": 311,
+          "symbol": "cgroup_id_filter_version",
+          "target_section": 6,
+          "target_value": 2120,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2476,
+          "type": 312,
+          "symbol": "cgroup_id_filter_version",
+          "target_section": 6,
+          "target_value": 2120,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2480,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2492,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2548,
+          "type": 311,
+          "symbol": "process_tree_map_version",
+          "target_section": 6,
+          "target_value": 448,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2564,
+          "type": 312,
+          "symbol": "process_tree_map_version",
+          "target_section": 6,
+          "target_value": 448,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2568,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2580,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2636,
+          "type": 311,
+          "symbol": "binary_filter_version",
+          "target_section": 6,
+          "target_value": 2176,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2652,
+          "type": 312,
+          "symbol": "binary_filter_version",
+          "target_section": 6,
+          "target_value": 2176,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2656,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2680,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2700,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 2836,
+          "type": 275,
+          "symbol": "",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 8
+        },
+        {
+          "offset": 2840,
+          "type": 277,
+          "symbol": "",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 8
+        },
+        {
+          "offset": 3228,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3260,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3280,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3436,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3476,
+          "type": 311,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3492,
+          "type": 312,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3496,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3524,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3528,
+          "type": 311,
+          "symbol": "proc_info_map",
+          "target_section": 6,
+          "target_value": 384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3540,
+          "type": 312,
+          "symbol": "proc_info_map",
+          "target_section": 6,
+          "target_value": 384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3552,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3564,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3592,
+          "type": 311,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3608,
+          "type": 312,
+          "symbol": "scratch_map",
+          "target_section": 6,
+          "target_value": 1384,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3612,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3628,
+          "type": 311,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3700,
+          "type": 312,
+          "symbol": "task_info_map",
+          "target_section": 6,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3708,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 3720,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 4040,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 4872,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5024,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5044,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5164,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5216,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5548,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5700,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5720,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5840,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 5892,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6220,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6372,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6392,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6512,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6564,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 6892,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7044,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7064,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7184,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7236,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7564,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7716,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7736,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7856,
+          "type": 283,
+          "symbol": "bpf_probe_read_user_str",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 7908,
+          "type": 283,
+          "symbol": "memset",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 8116,
+          "type": 283,
+          "symbol": "bpf_probe_read_user",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 8468,
+          "type": 283,
+          "symbol": "bpf_get_current_uid_gid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 8916,
+          "type": 283,
+          "symbol": "bpf_get_current_uid_gid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9016,
+          "type": 283,
+          "symbol": "bpf_get_current_comm",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9544,
+          "type": 311,
+          "symbol": "stack_addresses",
+          "target_section": 6,
+          "target_value": 1160,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9556,
+          "type": 312,
+          "symbol": "stack_addresses",
+          "target_section": 6,
+          "target_value": 1160,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9560,
+          "type": 283,
+          "symbol": "bpf_get_stackid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9576,
+          "type": 311,
+          "symbol": "events",
+          "target_section": 6,
+          "target_value": 2288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9588,
+          "type": 312,
+          "symbol": "events",
+          "target_section": 6,
+          "target_value": 2288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9612,
+          "type": 283,
+          "symbol": "bpf_perf_event_output",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9620,
+          "type": 311,
+          "symbol": "sys_exit_tails",
+          "target_section": 6,
+          "target_value": 288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9628,
+          "type": 312,
+          "symbol": "sys_exit_tails",
+          "target_section": 6,
+          "target_value": 288,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9632,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9804,
+          "type": 283,
+          "symbol": "bpf_get_current_uid_gid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 9932,
+          "type": 283,
+          "symbol": "bpf_get_current_comm",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=sys_exit_submit",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-tracee-sys_exit_submit.stdout"
+    },
+    {
+      "app": "bcc",
+      "module": "syscount",
+      "symbol": "sys_exit",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/syscount.native.o",
+      "static_symbol_bytes": 748,
+      "references": [
+        {
+          "offset": 12,
+          "type": 311,
+          "symbol": "filter_cg",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 20,
+          "type": 312,
+          "symbol": "filter_cg",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 32,
+          "type": 311,
+          "symbol": "cgroup_map",
+          "target_section": 4,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 40,
+          "type": 312,
+          "symbol": "cgroup_map",
+          "target_section": 4,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 44,
+          "type": 283,
+          "symbol": "bpf_current_task_under_cgroup",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 52,
+          "type": 283,
+          "symbol": "bpf_get_current_pid_tgid",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 72,
+          "type": 311,
+          "symbol": "filter_pid",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 76,
+          "type": 312,
+          "symbol": "filter_pid",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 104,
+          "type": 311,
+          "symbol": "filter_failed",
+          "target_section": 3,
+          "target_value": 3,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 108,
+          "type": 312,
+          "symbol": "filter_failed",
+          "target_section": 3,
+          "target_value": 3,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 128,
+          "type": 311,
+          "symbol": "filter_errno",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 132,
+          "type": 312,
+          "symbol": "filter_errno",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 160,
+          "type": 311,
+          "symbol": "measure_latency",
+          "target_section": 3,
+          "target_value": 2,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 164,
+          "type": 312,
+          "symbol": "measure_latency",
+          "target_section": 3,
+          "target_value": 2,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 176,
+          "type": 311,
+          "symbol": "start",
+          "target_section": 4,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 188,
+          "type": 312,
+          "symbol": "start",
+          "target_section": 4,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 196,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 208,
+          "type": 283,
+          "symbol": "bpf_ktime_get_ns",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 228,
+          "type": 311,
+          "symbol": "count_by_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 232,
+          "type": 312,
+          "symbol": "count_by_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 256,
+          "type": 311,
+          "symbol": "count_by_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 260,
+          "type": 312,
+          "symbol": "count_by_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 280,
+          "type": 311,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 288,
+          "type": 312,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 292,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 344,
+          "type": 283,
+          "symbol": "bpf_get_current_task",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 376,
+          "type": 311,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 380,
+          "type": 275,
+          "symbol": "",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 16
+        },
+        {
+          "offset": 384,
+          "type": 277,
+          "symbol": "",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 16
+        },
+        {
+          "offset": 388,
+          "type": 312,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 400,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 416,
+          "type": 311,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 424,
+          "type": 312,
+          "symbol": "data",
+          "target_section": 4,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 428,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=sys_exit",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/syscount.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-bcc-sys_exit.stdout"
+    },
+    {
+      "app": "bcc",
+      "module": "runqlat",
+      "symbol": "sched_switch",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/runqlat.native.o",
+      "static_symbol_bytes": 28,
+      "references": [
+        {
+          "offset": 12,
+          "type": 283,
+          "symbol": "",
+          "target_section": 1,
+          "target_value": 0,
+          "direct_callee_candidates": [
+            "handle_switch"
+          ],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=sched_switch",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/runqlat.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-bcc-sched_switch.stdout"
+    },
+    {
+      "app": "bcc",
+      "module": "runqlat",
+      "symbol": "handle_switch",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/runqlat.native.o",
+      "static_symbol_bytes": 1084,
+      "references": [
+        {
+          "offset": 12,
+          "type": 311,
+          "symbol": "filter_cg",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 24,
+          "type": 312,
+          "symbol": "filter_cg",
+          "target_section": 3,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 36,
+          "type": 311,
+          "symbol": "cgroup_map",
+          "target_section": 5,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 44,
+          "type": 312,
+          "symbol": "cgroup_map",
+          "target_section": 5,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 48,
+          "type": 283,
+          "symbol": "bpf_current_task_under_cgroup",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 120,
+          "type": 311,
+          "symbol": "targ_tgid",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 124,
+          "type": 312,
+          "symbol": "targ_tgid",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 148,
+          "type": 283,
+          "symbol": "bpf_ktime_get_ns",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 156,
+          "type": 311,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 168,
+          "type": 312,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 176,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 196,
+          "type": 311,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 204,
+          "type": 312,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 208,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 220,
+          "type": 283,
+          "symbol": "bpf_ktime_get_ns",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 236,
+          "type": 311,
+          "symbol": "targ_per_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 240,
+          "type": 312,
+          "symbol": "targ_per_process",
+          "target_section": 3,
+          "target_value": 1,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 272,
+          "type": 311,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 280,
+          "type": 312,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 284,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 308,
+          "type": 311,
+          "symbol": "targ_per_thread",
+          "target_section": 3,
+          "target_value": 2,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 312,
+          "type": 312,
+          "symbol": "targ_per_thread",
+          "target_section": 3,
+          "target_value": 2,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 332,
+          "type": 311,
+          "symbol": "targ_per_pidns",
+          "target_section": 3,
+          "target_value": 3,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 336,
+          "type": 312,
+          "symbol": "targ_per_pidns",
+          "target_section": 3,
+          "target_value": 3,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 452,
+          "type": 311,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 460,
+          "type": 312,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 464,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 740,
+          "type": 311,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 744,
+          "type": 275,
+          "symbol": "",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 748,
+          "type": 277,
+          "symbol": "",
+          "target_section": 6,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 752,
+          "type": 312,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 764,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 780,
+          "type": 311,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 788,
+          "type": 312,
+          "symbol": "hists",
+          "target_section": 5,
+          "target_value": 64,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 792,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 808,
+          "type": 311,
+          "symbol": "targ_ms",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 816,
+          "type": 312,
+          "symbol": "targ_ms",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1052,
+          "type": 311,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1060,
+          "type": 312,
+          "symbol": "start",
+          "target_section": 5,
+          "target_value": 32,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1064,
+          "type": 283,
+          "symbol": "bpf_map_delete_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=handle_switch",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/bcc/runqlat.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-bcc-handle_switch.stdout"
+    },
+    {
+      "app": "cilium",
+      "module": "bpf_lxc",
+      "symbol": "cil_from_container",
+      "source": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o",
+      "static_symbol_bytes": 1712,
+      "references": [
+        {
+          "offset": 28,
+          "type": 311,
+          "symbol": "__config_security_label",
+          "target_section": 3,
+          "target_value": 24,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 36,
+          "type": 312,
+          "symbol": "__config_security_label",
+          "target_section": 3,
+          "target_value": 24,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 92,
+          "type": 311,
+          "symbol": "__config_tracing_ip_option_type",
+          "target_section": 3,
+          "target_value": 126,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 112,
+          "type": 312,
+          "symbol": "__config_tracing_ip_option_type",
+          "target_section": 3,
+          "target_value": 126,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 148,
+          "type": 311,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 156,
+          "type": 312,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 160,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 176,
+          "type": 311,
+          "symbol": "__config_endpoint_id",
+          "target_section": 3,
+          "target_value": 12,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 180,
+          "type": 311,
+          "symbol": "__config_trace_payload_len",
+          "target_section": 3,
+          "target_value": 16,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 184,
+          "type": 312,
+          "symbol": "__config_endpoint_id",
+          "target_section": 3,
+          "target_value": 12,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 192,
+          "type": 312,
+          "symbol": "__config_trace_payload_len",
+          "target_section": 3,
+          "target_value": 16,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 212,
+          "type": 311,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 220,
+          "type": 312,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 224,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 248,
+          "type": 311,
+          "symbol": "__config_events_map_rate_limit",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 260,
+          "type": 312,
+          "symbol": "__config_events_map_rate_limit",
+          "target_section": 3,
+          "target_value": 4,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 276,
+          "type": 311,
+          "symbol": "__config_events_map_burst_limit",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 288,
+          "type": 312,
+          "symbol": "__config_events_map_burst_limit",
+          "target_section": 3,
+          "target_value": 8,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 304,
+          "type": 283,
+          "symbol": "bpf_ktime_get_ns",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 316,
+          "type": 311,
+          "symbol": "cilium_ratelimit_metrics",
+          "target_section": 5,
+          "target_value": 608,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 324,
+          "type": 312,
+          "symbol": "cilium_ratelimit_metrics",
+          "target_section": 5,
+          "target_value": 608,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 328,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 344,
+          "type": 311,
+          "symbol": "cilium_ratelimit_metrics",
+          "target_section": 5,
+          "target_value": 608,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 356,
+          "type": 312,
+          "symbol": "cilium_ratelimit_metrics",
+          "target_section": 5,
+          "target_value": 608,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 368,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 376,
+          "type": 311,
+          "symbol": "cilium_ratelimit",
+          "target_section": 5,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 384,
+          "type": 312,
+          "symbol": "cilium_ratelimit",
+          "target_section": 5,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 388,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 548,
+          "type": 311,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 556,
+          "type": 312,
+          "symbol": "cilium_percpu_trace_id",
+          "target_section": 5,
+          "target_value": 656,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 560,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 580,
+          "type": 311,
+          "symbol": "cilium_ratelimit",
+          "target_section": 5,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 600,
+          "type": 312,
+          "symbol": "cilium_ratelimit",
+          "target_section": 5,
+          "target_value": 560,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 604,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 648,
+          "type": 311,
+          "symbol": "__config_endpoint_id",
+          "target_section": 3,
+          "target_value": 12,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 656,
+          "type": 312,
+          "symbol": "__config_endpoint_id",
+          "target_section": 3,
+          "target_value": 12,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 660,
+          "type": 311,
+          "symbol": "__config_trace_payload_len",
+          "target_section": 3,
+          "target_value": 16,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 664,
+          "type": 312,
+          "symbol": "__config_trace_payload_len",
+          "target_section": 3,
+          "target_value": 16,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 752,
+          "type": 311,
+          "symbol": "cilium_events",
+          "target_section": 5,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 844,
+          "type": 312,
+          "symbol": "cilium_events",
+          "target_section": 5,
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 848,
+          "type": 283,
+          "symbol": "bpf_perf_event_output",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 884,
+          "type": 283,
+          "symbol": "bpf_skb_pull_data",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 924,
+          "type": 283,
+          "symbol": "bpf_skb_pull_data",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 960,
+          "type": 311,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 972,
+          "type": 312,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 976,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 980,
+          "type": 311,
+          "symbol": "__config_security_label",
+          "target_section": 3,
+          "target_value": 24,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 988,
+          "type": 312,
+          "symbol": "__config_security_label",
+          "target_section": 3,
+          "target_value": 24,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1048,
+          "type": 311,
+          "symbol": "cilium_metrics",
+          "target_section": 5,
+          "target_value": 192,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1096,
+          "type": 312,
+          "symbol": "cilium_metrics",
+          "target_section": 5,
+          "target_value": 192,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1100,
+          "type": 283,
+          "symbol": "bpf_map_lookup_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1132,
+          "type": 311,
+          "symbol": "cilium_metrics",
+          "target_section": 5,
+          "target_value": 192,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1152,
+          "type": 312,
+          "symbol": "cilium_metrics",
+          "target_section": 5,
+          "target_value": 192,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1156,
+          "type": 283,
+          "symbol": "bpf_map_update_elem",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1160,
+          "type": 311,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1172,
+          "type": 312,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1176,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1216,
+          "type": 311,
+          "symbol": "__config_enable_arp_responder",
+          "target_section": 3,
+          "target_value": 44,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1220,
+          "type": 312,
+          "symbol": "__config_enable_arp_responder",
+          "target_section": 3,
+          "target_value": 44,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1232,
+          "type": 311,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1244,
+          "type": 312,
+          "symbol": "cilium_calls",
+          "target_section": 5,
+          "target_value": 432,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1248,
+          "type": 283,
+          "symbol": "bpf_tail_call",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1292,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1348,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1416,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1476,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1516,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1568,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1604,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1644,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        },
+        {
+          "offset": 1684,
+          "type": 283,
+          "symbol": "bpf_skb_load_bytes",
+          "target_section": "SHN_UNDEF",
+          "target_value": 0,
+          "direct_callee_candidates": [],
+          "addend": 0
+        }
+      ],
+      "command": [
+        "llvm-objdump",
+        "-dr",
+        "--no-show-raw-insn",
+        "--disassemble-symbols=cil_from_container",
+        "/workspaces/repository/vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o"
+      ],
+      "returncode": 0,
+      "disassembly": "current-static-cilium-cil_from_container.stdout"
+    }
+  ],
+  "baseline_shape_comparisons": [
+    {
+      "app": "cilium__agent",
+      "original_key": [
+        3,
+        "cil_from_contai",
+        "5aab4cb104333426",
+        1720
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 969.4394628780253,
+          "native_calls": 584590642,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 161,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 303370839,
+              "run_time_ns_delta": 295058641536,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 162,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 303372107,
+              "run_time_ns_delta": 304669799824,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 988.4390833280492
+        },
+        "run9": {
+          "native_ns_per_call": 1314.7065284835041,
+          "native_calls": 402920387,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 158,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 209688506,
+              "run_time_ns_delta": 230208690192,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 1392,
+              "bytes_xlated": 1720,
+              "id": 170,
+              "name": "cil_from_contai",
+              "run_cnt_delta": 209361124,
+              "run_time_ns_delta": 222893243424,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 1081.2607891241903
+        }
+      }
+    },
+    {
+      "app": "cilium__agent",
+      "original_key": [
+        3,
+        "cil_from_host",
+        "9b28ec2d81652ae1",
+        7040
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1536.0,
+          "native_calls": 1,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 149,
+              "name": "cil_from_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 2656,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 181,
+              "name": "cil_from_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 190,
+              "name": "cil_from_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 1328.0
+        },
+        "run9": {
+          "native_ns_per_call": 7968.0,
+          "native_calls": 1,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 129,
+              "name": "cil_from_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 8656,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 178,
+              "name": "cil_from_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 4496,
+              "bytes_xlated": 7040,
+              "id": 192,
+              "name": "cil_from_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 4328.0
+        }
+      }
+    },
+    {
+      "app": "cilium__agent",
+      "original_key": [
+        3,
+        "cil_to_host",
+        "71e82f0009f3a76b",
+        1512
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1600.0,
+          "native_calls": 2,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 123,
+              "name": "cil_to_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 2368,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 187,
+              "name": "cil_to_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 1776,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 199,
+              "name": "cil_to_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 1036.0
+        },
+        "run9": {
+          "native_ns_per_call": 3320.0,
+          "native_calls": 2,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 152,
+              "name": "cil_to_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 7824,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 167,
+              "name": "cil_to_host",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 3472,
+              "type": "sched_cls"
+            },
+            {
+              "bytes_jited": 984,
+              "bytes_xlated": 1512,
+              "id": 188,
+              "name": "cil_to_host",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "sched_cls"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2824.0
+        }
+      }
+    },
+    {
+      "app": "cilium__agent",
+      "original_key": [
+        6,
+        "cil_xdp_entry",
+        "b40241fdea6aac68",
+        880
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1072.0,
+          "native_calls": 2,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 640,
+              "bytes_xlated": 880,
+              "id": 122,
+              "name": "cil_xdp_entry",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 1296,
+              "type": "xdp"
+            }
+          ],
+          "baseline_shape_ns_per_call": 648.0
+        },
+        "run9": {
+          "native_ns_per_call": 2400.0,
+          "native_calls": 2,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 640,
+              "bytes_xlated": 880,
+              "id": 122,
+              "name": "cil_xdp_entry",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 2768,
+              "type": "xdp"
+            }
+          ],
+          "baseline_shape_ns_per_call": 1384.0
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__raw",
+        "63696dbb67b3069f",
+        304
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 256.5434208965755,
+          "native_calls": 882467971,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 352,
+              "bytes_xlated": 304,
+              "id": 21,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 710978784,
+              "run_time_ns_delta": 314170501088,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 441.8844952312951
+        },
+        "run9": {
+          "native_ns_per_call": 580.3929129997846,
+          "native_calls": 596222248,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 352,
+              "bytes_xlated": 304,
+              "id": 21,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 523634286,
+              "run_time_ns_delta": 247654058000,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 472.95233452303006
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "trace_sys_enter",
+        "05d409944483a869",
+        13688
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 218.05496444673213,
+          "native_calls": 882941481,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 334.56612692459026,
+          "native_calls": 596560618,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 8208,
+              "bytes_xlated": 13688,
+              "id": 24,
+              "name": "trace_sys_enter",
+              "run_cnt_delta": 523952775,
+              "run_time_ns_delta": 243336739424,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 464.42494635895383
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "trace_sys_exit",
+        "69b76d052177f5ff",
+        13744
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 211.80057312562047,
+          "native_calls": 882467965,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 282.14225252218455,
+          "native_calls": 596222230,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 8240,
+              "bytes_xlated": 13744,
+              "id": 25,
+              "name": "trace_sys_exit",
+              "run_cnt_delta": 523634285,
+              "run_time_ns_delta": 289820763808,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 553.4793502071775
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__sch",
+        "6adf12726ae8f38c",
+        14928
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 227.58319286111097,
+          "native_calls": 116282183,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 300.5050972223641,
+          "native_calls": 84187420,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 9000,
+              "bytes_xlated": 14928,
+              "id": 60,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 75798307,
+              "run_time_ns_delta": 35460669744,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 467.82931106891346
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_vfs_w",
+        "cac0074d4b63feae",
+        31440
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 330.98431789726214,
+          "native_calls": 18274080,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 616.2914915406769,
+          "native_calls": 11234055,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__raw",
+        "0de68a30ef7f7a4c",
+        248
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 138.9937762908208,
+          "native_calls": 882941481,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 320,
+              "bytes_xlated": 248,
+              "id": 18,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 711406110,
+              "run_time_ns_delta": 127487191312,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 179.2045211869209
+        },
+        "run9": {
+          "native_ns_per_call": 141.28827837962683,
+          "native_calls": 596560610,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 320,
+              "bytes_xlated": 248,
+              "id": 18,
+              "name": "tracepoint__raw",
+              "run_cnt_delta": 523952759,
+              "run_time_ns_delta": 92389566208,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 176.33186317089323
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_cap_capab",
+        "f99d18e30dbcfba1",
+        13768
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 137.1687187653766,
+          "native_calls": 43910006,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 162.78692744340967,
+          "native_calls": 30605490,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "0018d691f3db0352",
+        14440
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 204.172013724415,
+          "native_calls": 21455195,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 10304,
+              "bytes_xlated": 14440,
+              "id": 162,
+              "name": "trace_security_",
+              "run_cnt_delta": 17089043,
+              "run_time_ns_delta": 6500159520,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 380.370013698251
+        },
+        "run9": {
+          "native_ns_per_call": 274.7127044125231,
+          "native_calls": 14052527,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_fd_instal",
+        "9028f58b94ee2606",
+        26832
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 109.03032559804865,
+          "native_calls": 8937400,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 239.20885177258012,
+          "native_calls": 5652382,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__sch",
+        "f1e0589340a1d219",
+        33552
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1428.7385744726232,
+          "native_calls": 473523,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 2768.054184557283,
+          "native_calls": 338399,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "ac681c2e7c701bfe",
+        36352
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 247.92837394730674,
+          "native_calls": 8937195,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 323.3529169380223,
+          "native_calls": 5652177,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 21216,
+              "bytes_xlated": 36352,
+              "id": 73,
+              "name": "trace_security_",
+              "run_cnt_delta": 5153578,
+              "run_time_ns_delta": 3327080064,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 645.5864380048192
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__sch",
+        "05e068a1376abf30",
+        440
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 91.58625350304213,
+          "native_calls": 473517,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 360,
+              "bytes_xlated": 440,
+              "id": 58,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 427327,
+              "run_time_ns_delta": 252765248,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 591.5031065202994
+        },
+        "run9": {
+          "native_ns_per_call": 1053.3069494190102,
+          "native_calls": 338388,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 360,
+              "bytes_xlated": 440,
+              "id": 58,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 318510,
+              "run_time_ns_delta": 319809696,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 1004.0805500612225
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        29,
+        "lsm_file_open_t",
+        "136753c1d717c341",
+        13376
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 222.92742901995535,
+          "native_calls": 8937195,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 9528,
+              "bytes_xlated": 13376,
+              "id": 181,
+              "name": "lsm_file_open_t",
+              "run_cnt_delta": 7223656,
+              "run_time_ns_delta": 2823878144,
+              "type": "lsm"
+            }
+          ],
+          "baseline_shape_ns_per_call": 390.9209054251753
+        },
+        "run9": {
+          "native_ns_per_call": 283.73530411379545,
+          "native_calls": 5652177,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_filp_clos",
+        "8d158d5f3061a0fe",
+        26672
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 421.0351717831703,
+          "native_calls": 1420599,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 604.9819804379304,
+          "native_calls": 1015230,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "sched_process_e",
+        "8fb39962b1795fcc",
+        2024
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 2345.5365986032534,
+          "native_calls": 473529,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1352,
+              "bytes_xlated": 2024,
+              "id": 57,
+              "name": "sched_process_e",
+              "run_cnt_delta": 427327,
+              "run_time_ns_delta": 1017480128,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2381.034027805404
+        },
+        "run9": {
+          "native_ns_per_call": 2509.702472207611,
+          "native_calls": 338402,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1352,
+              "bytes_xlated": 2024,
+              "id": 57,
+              "name": "sched_process_e",
+              "run_cnt_delta": 318499,
+              "run_time_ns_delta": 816801968,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2564.5354239730736
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "sched_process_f",
+        "52c0950110840922",
+        7584
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 2182.676795002566,
+          "native_calls": 473523,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 4752,
+              "bytes_xlated": 7584,
+              "id": 44,
+              "name": "sched_process_f",
+              "run_cnt_delta": 427324,
+              "run_time_ns_delta": 1019489536,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2385.753049208563
+        },
+        "run9": {
+          "native_ns_per_call": 2325.100771574384,
+          "native_calls": 338399,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 4752,
+              "bytes_xlated": 7584,
+              "id": 44,
+              "name": "sched_process_f",
+              "run_cnt_delta": 318495,
+              "run_time_ns_delta": 870404960,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2732.8685222687955
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__sch",
+        "372852a7d278b20b",
+        14552
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 598.7614866248952,
+          "native_calls": 473529,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 816.5635427686598,
+          "native_calls": 338402,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 8720,
+              "bytes_xlated": 14552,
+              "id": 56,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 318499,
+              "run_time_ns_delta": 249290656,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 782.7046741120066
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_do_exit",
+        "9f6ec56a3a683dbf",
+        13568
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 372.61447556538246,
+          "native_calls": 473529,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 8128,
+              "bytes_xlated": 13568,
+              "id": 63,
+              "name": "trace_do_exit",
+              "run_cnt_delta": 427327,
+              "run_time_ns_delta": 252477168,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 590.8289623637168
+        },
+        "run9": {
+          "native_ns_per_call": 474.7017334412917,
+          "native_calls": 338402,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "heartbeat_captu",
+        "4e4ceb9beede1026",
+        248
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 4393.333333333333,
+          "native_calls": 540,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 248,
+              "id": 46,
+              "name": "heartbeat_captu",
+              "run_cnt_delta": 540,
+              "run_time_ns_delta": 2254256,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 4174.548148148148
+        },
+        "run9": {
+          "native_ns_per_call": 6071.097966728281,
+          "native_calls": 541,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 248,
+              "id": 46,
+              "name": "heartbeat_captu",
+              "run_cnt_delta": 540,
+              "run_time_ns_delta": 2997456,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 5550.844444444445
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__tas",
+        "76fe6433af3154c1",
+        14176
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 510.4209008354676,
+          "native_calls": 473627,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 486.29834802542956,
+          "native_calls": 338504,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "185ad6f99a242cc9",
+        58032
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 519.7669902912621,
+          "native_calls": 206,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 2312.3971631205673,
+          "native_calls": 141,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_file_",
+        "508023efb096bec5",
+        30768
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 132.40174672489084,
+          "native_calls": 229,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1155.0308370044054,
+          "native_calls": 227,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "cda8318eb841b24e",
+        59856
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 477.8877887788779,
+          "native_calls": 303,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1028.3139931740614,
+          "native_calls": 293,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_do_mm",
+        "763d640c14812a62",
+        31376
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 551.6567656765676,
+          "native_calls": 303,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 947.6587030716723,
+          "native_calls": 293,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_file_upda",
+        "f7c4aa72e2d5494e",
+        784
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 59.94759825327511,
+          "native_calls": 229,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 456.2466960352423,
+          "native_calls": 227,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "bfd05bab656d39c6",
+        15568
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 272.2874251497006,
+          "native_calls": 167,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 668.8383233532934,
+          "native_calls": 167,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_do_mmap",
+        "be3b947624b2495a",
+        232
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 210.37623762376236,
+          "native_calls": 303,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 386.94880546075086,
+          "native_calls": 293,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "uprobe_lkm_seek",
+        "4f4fb64e097321ba",
+        7704
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 912.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 11981.333333333334,
+          "native_calls": 6,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_do_sigact",
+        "692ae55ac7bf90c8",
+        16312
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 790.3030303030303,
+          "native_calls": 330,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 712.4848484848485,
+          "native_calls": 330,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_mmap_aler",
+        "eaebc023b9622cd4",
+        31928
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 241.84615384615384,
+          "native_calls": 312,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 349.72185430463577,
+          "native_calls": 302,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "uprobe_syscall_",
+        "ab8df536def1ce95",
+        96568
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1000.0,
+          "native_calls": 4,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 25264.0,
+          "native_calls": 2,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "0cd3e656d60afda8",
+        27136
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 122.32402234636872,
+          "native_calls": 358,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 170.0710659898477,
+          "native_calls": 394,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "c6b2dbf05fc9fe88",
+        53640
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 4944.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 12224.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 32856,
+              "bytes_xlated": 53640,
+              "id": 72,
+              "name": "trace_security_",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 40176,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 13392.0
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "0e9d6b1702a5347b",
+        18480
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 903.1111111111111,
+          "native_calls": 9,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 3480.8888888888887,
+          "native_calls": 9,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 11072,
+              "bytes_xlated": 18480,
+              "id": 67,
+              "name": "trace_security_",
+              "run_cnt_delta": 9,
+              "run_time_ns_delta": 35024,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 3891.5555555555557
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "74443d4d0c2ffd9d",
+        14192
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 974.0,
+          "native_calls": 16,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 2060.0,
+          "native_calls": 16,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_dup3",
+        "768bd92517ec63e0",
+        19808
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 2330.6666666666665,
+          "native_calls": 6,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 12232,
+              "bytes_xlated": 19808,
+              "id": 37,
+              "name": "trace_ret_dup3",
+              "run_cnt_delta": 6,
+              "run_time_ns_delta": 18544,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 3090.6666666666665
+        },
+        "run9": {
+          "native_ns_per_call": 5085.333333333333,
+          "native_calls": 6,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 12232,
+              "bytes_xlated": 19808,
+              "id": 37,
+              "name": "trace_ret_dup3",
+              "run_cnt_delta": 6,
+              "run_time_ns_delta": 33536,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 5589.333333333333
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "a4a6c24392d492de",
+        28600
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 6624.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 11061.333333333334,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_sock_",
+        "15c4235d8e75ae68",
+        13488
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 633.4117647058823,
+          "native_calls": 17,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1493.6470588235295,
+          "native_calls": 17,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 9600,
+              "bytes_xlated": 13488,
+              "id": 169,
+              "name": "trace_ret_sock_",
+              "run_cnt_delta": 17,
+              "run_time_ns_delta": 40320,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2371.764705882353
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "adb3f615c20affdf",
+        15344
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1021.0,
+          "native_calls": 16,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1712.0,
+          "native_calls": 16,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_dup3",
+        "271d539811c4d620",
+        3952
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 728.0,
+          "native_calls": 6,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 2432,
+              "bytes_xlated": 3952,
+              "id": 36,
+              "name": "trace_dup3",
+              "run_cnt_delta": 6,
+              "run_time_ns_delta": 5392,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 898.6666666666666
+        },
+        "run9": {
+          "native_ns_per_call": 2741.3333333333335,
+          "native_calls": 6,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 2432,
+              "bytes_xlated": 3952,
+              "id": 36,
+              "name": "trace_dup3",
+              "run_cnt_delta": 6,
+              "run_time_ns_delta": 12768,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2128.0
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_set_fs_pw",
+        "e107539cfdc42e7b",
+        29528
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1184.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 4832.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 20696,
+              "bytes_xlated": 29528,
+              "id": 161,
+              "name": "trace_set_fs_pw",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 24976,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 8325.333333333334
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_load_elf_",
+        "982ad9b134940a9b",
+        29880
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1672.0,
+          "native_calls": 6,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 3000.0,
+          "native_calls": 6,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__sch",
+        "6021daad6e2799f6",
+        34856
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 6272.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 7845.333333333333,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 20808,
+              "bytes_xlated": 34856,
+              "id": 53,
+              "name": "tracepoint__sch",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 78128,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 26042.666666666668
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "sched_process_e",
+        "0b6f271498127019",
+        40136
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 8010.666666666667,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 23568,
+              "bytes_xlated": 40136,
+              "id": 54,
+              "name": "sched_process_e",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 18848,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 6282.666666666667
+        },
+        "run9": {
+          "native_ns_per_call": 8149.333333333333,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 23568,
+              "bytes_xlated": 40136,
+              "id": 54,
+              "name": "sched_process_e",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 61760,
+              "type": "raw_tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 20586.666666666668
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_sock_allo",
+        "80da14bdfbeaa369",
+        528
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 225.88235294117646,
+          "native_calls": 17,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 573.1764705882352,
+          "native_calls": 17,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_execute_f",
+        "48eab7798e129098",
+        39032
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 2837.3333333333335,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 4293.333333333333,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "26f2669b107fcdc0",
+        13728
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 488.0,
+          "native_calls": 4,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1928.0,
+          "native_calls": 4,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 9768,
+              "bytes_xlated": 13728,
+              "id": 171,
+              "name": "trace_security_",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 1232,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 9768,
+              "bytes_xlated": 13728,
+              "id": 172,
+              "name": "trace_security_",
+              "run_cnt_delta": 2,
+              "run_time_ns_delta": 1360,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 648.0
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "empty_kprobe",
+        "59f4a931744dcdc6",
+        16
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 528.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 64,
+              "bytes_xlated": 16,
+              "id": 179,
+              "name": "empty_kprobe",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 976,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 325.3333333333333
+        },
+        "run9": {
+          "native_ns_per_call": 1066.6666666666667,
+          "native_calls": 3,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 64,
+              "bytes_xlated": 16,
+              "id": 179,
+              "name": "empty_kprobe",
+              "run_cnt_delta": 3,
+              "run_time_ns_delta": 7024,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 2341.3333333333335
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        17,
+        "tracepoint__exe",
+        "157d83795ec07613",
+        96256
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 890.6666666666666,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1280.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_exec_binp",
+        "811279f6426d1e87",
+        28432
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 629.3333333333334,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 832.0,
+          "native_calls": 3,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "17b55f2d419507b8",
+        16824
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 1296.0,
+          "native_calls": 1,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 1632.0,
+          "native_calls": 1,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_filldir64",
+        "e2b37cab0311ca0b",
+        13800
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 24.393169745579836,
+          "native_calls": 28243516,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 8272,
+              "bytes_xlated": 13800,
+              "id": 61,
+              "name": "trace_filldir64",
+              "run_cnt_delta": 22785317,
+              "run_time_ns_delta": 553930320,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 24.310845444897694
+        },
+        "run9": {
+          "native_ns_per_call": 24.603468427711725,
+          "native_calls": 17423745,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_vfs_read",
+        "a256780796706d4a",
+        232
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 87.89455799843935,
+          "native_calls": 84611975,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 88.94968339275243,
+          "native_calls": 55988453,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "vfs_write_magic",
+        "8a472d9bc2c98b0e",
+        36368
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 35.66395331529686,
+          "native_calls": 18274080,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 35.330897703456145,
+          "native_calls": 11234055,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "vfs_write_magic",
+        "b2b2266544df6d33",
+        432
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 31.791294336021295,
+          "native_calls": 18274080,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 336,
+              "bytes_xlated": 432,
+              "id": 92,
+              "name": "vfs_write_magic",
+              "run_cnt_delta": 14352448,
+              "run_time_ns_delta": 505510992,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 35.22123835599335
+        },
+        "run9": {
+          "native_ns_per_call": 30.178086897384784,
+          "native_calls": 11234055,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 336,
+              "bytes_xlated": 432,
+              "id": 92,
+              "name": "vfs_write_magic",
+              "run_cnt_delta": 10241370,
+              "run_time_ns_delta": 365095568,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 35.64909460355402
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_ret_vfs_r",
+        "eb328c7ebe378197",
+        31440
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 345.97394952664797,
+          "native_calls": 84611975,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 344.93210805449473,
+          "native_calls": 55988453,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "42139ee6fe7c7bd5",
+        14608
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 46.42869403788468,
+          "native_calls": 103279267,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 41.29506431498952,
+          "native_calls": 67465610,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_commit_cr",
+        "e9bd3ceaeff8c3dc",
+        16976
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 229.56622174372657,
+          "native_calls": 12817950,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 10040,
+              "bytes_xlated": 16976,
+              "id": 76,
+              "name": "trace_commit_cr",
+              "run_cnt_delta": 10411398,
+              "run_time_ns_delta": 2801642528,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 269.09378817330776
+        },
+        "run9": {
+          "native_ns_per_call": 143.65159929429993,
+          "native_calls": 8501062,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_vfs_write",
+        "20aacea47e3daef2",
+        232
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 183.6823855428016,
+          "native_calls": 18274080,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 208,
+              "bytes_xlated": 232,
+              "id": 91,
+              "name": "trace_vfs_write",
+              "run_cnt_delta": 14352448,
+              "run_time_ns_delta": 1286710352,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 208,
+              "bytes_xlated": 232,
+              "id": 96,
+              "name": "trace_vfs_write",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 89.65093285828313
+        },
+        "run9": {
+          "native_ns_per_call": 91.11910952901691,
+          "native_calls": 11234055,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 208,
+              "bytes_xlated": 232,
+              "id": 91,
+              "name": "trace_vfs_write",
+              "run_cnt_delta": 10241370,
+              "run_time_ns_delta": 939179024,
+              "type": "kprobe"
+            },
+            {
+              "bytes_jited": 208,
+              "bytes_xlated": 232,
+              "id": 96,
+              "name": "trace_vfs_write",
+              "run_cnt_delta": 0,
+              "run_time_ns_delta": 0,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 91.70443251244707
+        }
+      }
+    },
+    {
+      "app": "tracee__monitor",
+      "original_key": [
+        2,
+        "trace_security_",
+        "52c5fcc5bbb60053",
+        74464
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 390.810614072557,
+          "native_calls": 45454824,
+          "baseline_shape_candidates": [],
+          "baseline_shape_ns_per_call": null
+        },
+        "run9": {
+          "native_ns_per_call": 324.9340172107171,
+          "native_calls": 32483016,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 51912,
+              "bytes_xlated": 74464,
+              "id": 165,
+              "name": "trace_security_",
+              "run_cnt_delta": 30572136,
+              "run_time_ns_delta": 14343740208,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 469.17690697176016
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        5,
+        "sys_exit",
+        "0704c0b615b10245",
+        656
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 84.79968036194163,
+          "native_calls": 2418375346,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 544,
+              "bytes_xlated": 656,
+              "id": 71,
+              "name": "sys_exit",
+              "run_cnt_delta": 2590972131,
+              "run_time_ns_delta": 194502870848,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 75.0694569504808
+        },
+        "run9": {
+          "native_ns_per_call": 98.13458194117936,
+          "native_calls": 1410653958,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 544,
+              "bytes_xlated": 656,
+              "id": 65,
+              "name": "sys_exit",
+              "run_cnt_delta": 1756804377,
+              "run_time_ns_delta": 134900243168,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 76.78728772201823
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "sched_switch",
+        "045c6cb182381f25",
+        1632
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 104.85445106311728,
+          "native_calls": 133159626,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1160,
+              "bytes_xlated": 1632,
+              "id": 51,
+              "name": "sched_switch",
+              "run_cnt_delta": 145501517,
+              "run_time_ns_delta": 17804147040,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 122.3639959712585
+        },
+        "run9": {
+          "native_ns_per_call": 141.02834896050152,
+          "native_calls": 93266418,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 1160,
+              "bytes_xlated": 1632,
+              "id": 77,
+              "name": "sched_switch",
+              "run_cnt_delta": 101121537,
+              "run_time_ns_delta": 14826577488,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 146.6213620546531
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        2,
+        "kprobe__cap_cap",
+        "9c4de5389bc4f20c",
+        616
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 190.0366255489847,
+          "native_calls": 70353512,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 464,
+              "bytes_xlated": 616,
+              "id": 56,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 74662059,
+              "run_time_ns_delta": 14069193376,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 188.43832549541662
+        },
+        "run9": {
+          "native_ns_per_call": 188.4888259794209,
+          "native_calls": 49450956,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 464,
+              "bytes_xlated": 616,
+              "id": 33,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 57676997,
+              "run_time_ns_delta": 10901596640,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 189.01116921881354
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "sched_wakeup",
+        "ee6ac51a86a93ae8",
+        184
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 118.75327214997418,
+          "native_calls": 73947558,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 192,
+              "bytes_xlated": 184,
+              "id": 43,
+              "name": "sched_wakeup",
+              "run_cnt_delta": 81292065,
+              "run_time_ns_delta": 9814282976,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 120.72867107017149
+        },
+        "run9": {
+          "native_ns_per_call": 120.23614251377414,
+          "native_calls": 51280152,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 192,
+              "bytes_xlated": 184,
+              "id": 74,
+              "name": "sched_wakeup",
+              "run_cnt_delta": 54367014,
+              "run_time_ns_delta": 6190081264,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 113.85729707355273
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        2,
+        "kprobe__cap_cap",
+        "847f8f82e396f0ac",
+        232
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 83.81498481817106,
+          "native_calls": 70353513,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 232,
+              "id": 54,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 74662062,
+              "run_time_ns_delta": 6299100352,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 84.36815409678881
+        },
+        "run9": {
+          "native_ns_per_call": 84.8451168592076,
+          "native_calls": 49450960,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 232,
+              "id": 26,
+              "name": "kprobe__cap_cap",
+              "run_cnt_delta": 57677000,
+              "run_time_ns_delta": 4887230480,
+              "type": "kprobe"
+            }
+          ],
+          "baseline_shape_ns_per_call": 84.73447786812768
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        5,
+        "sys_enter",
+        "b384d88950b7bbb9",
+        168
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 102.89992934004569,
+          "native_calls": 2418375467,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 184,
+              "bytes_xlated": 168,
+              "id": 69,
+              "name": "sys_enter",
+              "run_cnt_delta": 2590972243,
+              "run_time_ns_delta": 271494941520,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 104.784967208157
+        },
+        "run9": {
+          "native_ns_per_call": 103.32234978206453,
+          "native_calls": 1410654073,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 184,
+              "bytes_xlated": 168,
+              "id": 63,
+              "name": "sys_enter",
+              "run_cnt_delta": 1756804487,
+              "run_time_ns_delta": 181744994208,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 103.45203211448765
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "fentry_vfs_writ",
+        "ce6b1d10515738d0",
+        48
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 72.33024930188742,
+          "native_calls": 29723,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 40,
+              "name": "fentry_vfs_writ",
+              "run_cnt_delta": 46637,
+              "run_time_ns_delta": 1698560,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 36.42086755151489
+        },
+        "run9": {
+          "native_ns_per_call": 78.26227738801943,
+          "native_calls": 22236,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 21,
+              "name": "fentry_vfs_writ",
+              "run_cnt_delta": 21553,
+              "run_time_ns_delta": 1482160,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 68.76815292534683
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "fentry_vfs_read",
+        "8aac7fd4c2e97bf7",
+        48
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 43.07190808590227,
+          "native_calls": 29941,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 80,
+              "bytes_xlated": 48,
+              "id": 32,
+              "name": "fentry_vfs_read",
+              "run_cnt_delta": 46864,
+              "run_time_ns_delta": 1319360,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 28.15295322635712
+        },
+        "run9": {
+          "native_ns_per_call": 53.86338943806216,
+          "native_calls": 22458,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 80,
+              "bytes_xlated": 48,
+              "id": 17,
+              "name": "fentry_vfs_read",
+              "run_cnt_delta": 21779,
+              "run_time_ns_delta": 777824,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 35.71440378346113
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "sched_wakeup_ne",
+        "ee6ac51a86a93ae8",
+        184
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 302.0,
+          "native_calls": 136,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 192,
+              "bytes_xlated": 184,
+              "id": 47,
+              "name": "sched_wakeup_ne",
+              "run_cnt_delta": 131,
+              "run_time_ns_delta": 38400,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 293.1297709923664
+        },
+        "run9": {
+          "native_ns_per_call": 492.4878048780488,
+          "native_calls": 123,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 192,
+              "bytes_xlated": 184,
+              "id": 76,
+              "name": "sched_wakeup_ne",
+              "run_cnt_delta": 134,
+              "run_time_ns_delta": 59120,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 441.1940298507463
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "fentry_vfs_crea",
+        "31fa7fcc5d9b6166",
+        48
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 52.57142857142857,
+          "native_calls": 14,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 60,
+              "name": "fentry_vfs_crea",
+              "run_cnt_delta": 5640,
+              "run_time_ns_delta": 170256,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 30.187234042553193
+        },
+        "run9": {
+          "native_ns_per_call": 53.333333333333336,
+          "native_calls": 6,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 27,
+              "name": "fentry_vfs_crea",
+              "run_cnt_delta": 22,
+              "run_time_ns_delta": 656,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 29.818181818181817
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        26,
+        "fentry_vfs_open",
+        "88848b4f70304f6c",
+        48
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 32.08642906653107,
+          "native_calls": 114490002,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 57,
+              "name": "fentry_vfs_open",
+              "run_cnt_delta": 116193400,
+              "run_time_ns_delta": 3173874432,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 27.315445042489504
+        },
+        "run9": {
+          "native_ns_per_call": 33.004557633967,
+          "native_calls": 56159183,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 88,
+              "bytes_xlated": 48,
+              "id": 23,
+              "name": "fentry_vfs_open",
+              "run_cnt_delta": 64590493,
+              "run_time_ns_delta": 1705674208,
+              "type": "tracing"
+            }
+          ],
+          "baseline_shape_ns_per_call": 26.407511829953055
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        5,
+        "tracepoint__sys",
+        "faeb442ee60dc635",
+        240
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 90.98138421094608,
+          "native_calls": 114489963,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 240,
+              "id": 33,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 116170863,
+              "run_time_ns_delta": 10883783232,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 93.68771954461593
+        },
+        "run9": {
+          "native_ns_per_call": 94.14899613730074,
+          "native_calls": 56159174,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 224,
+              "bytes_xlated": 240,
+              "id": 25,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 64590425,
+              "run_time_ns_delta": 5988406848,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 92.71353839210688
+        }
+      }
+    },
+    {
+      "app": "bcc__set",
+      "original_key": [
+        5,
+        "tracepoint__sys",
+        "ae739a47b4daed15",
+        792
+      ],
+      "runs": {
+        "run8": {
+          "native_ns_per_call": 250.8641123763836,
+          "native_calls": 114489963,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 552,
+              "bytes_xlated": 792,
+              "id": 36,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 116170863,
+              "run_time_ns_delta": 30698171456,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 264.250179978434
+        },
+        "run9": {
+          "native_ns_per_call": 282.4489619452024,
+          "native_calls": 56159174,
+          "baseline_shape_candidates": [
+            {
+              "bytes_jited": 552,
+              "bytes_xlated": 792,
+              "id": 30,
+              "name": "tracepoint__sys",
+              "run_cnt_delta": 64590425,
+              "run_time_ns_delta": 17406176784,
+              "type": "tracepoint"
+            }
+          ],
+          "baseline_shape_ns_per_call": 269.4854041291724
+        }
+      }
+    }
+  ],
+  "context_sources": [
+    "kprog/results/arm64-spark-run8-20261126/README.md",
+    "kprog/results/arm64-spark-run9-20261129/README.md"
+  ],
+  "context": "Run8 records DeepSeek paused; run9 records DeepSeek kept serving.",
+  "limits": [
+    "Current static P code precedes frozen-scalar LTO, entry rewrite and installed relocation.",
+    "Baseline candidates match name/JIT length/translated length only; original baseline tags remain uncaptured.",
+    "A matching wrapper tag establishes original BPF instruction identity, not target program/map contents.",
+    "Tail-call target work can contribute to the entry invocation time; inspect target code and live map bindings.",
+    "Serving-state and baseline shifts are measured-run context, not isolated causal attribution."
+  ]
+}

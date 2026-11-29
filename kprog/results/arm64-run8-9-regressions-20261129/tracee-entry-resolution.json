@@ -1,0 +1,264 @@
+{
+  "source": "/workspaces/repository/vendor/build/.tracee-build/arm64/dist/tracee.bpf.o",
+  "source_revision": "0fff379986b60729e47275bb6e172e0c715625b3",
+  "kernel_algorithm": "kernel/bpf/core.c:bpf_prog_calc_tag, SHA256 first BPF_TAG_SIZE bytes; map LD_IMM64 immediate halves zeroed.",
+  "scope": "Semantic program tags for the two raw-syscall wrappers; original local CO-RE values retained. Matching observed tags establishes the bytecode group.",
+  "entries": [
+    {
+      "symbol": "tracepoint__raw_syscalls__sys_enter",
+      "section": "raw_tracepoint/sys_enter",
+      "insn_count": 29,
+      "map_relocations": [
+        {
+          "offset": 128,
+          "symbol": "sys_32_to_64_map"
+        },
+        {
+          "offset": 184,
+          "symbol": "sys_enter_init_tail"
+        }
+      ],
+      "original_bytes_hex": "bf160000000000008500000023000000b7010000000000000f100000000000007967080000000000637af4ff00000000bfa100000000000007010000f8ffffffb702000008000000bf03000000000000850000007100000079a1f8ff0000000057010000000040001501080000000000bfa200000000000007020000f4ffffff18010000000000000000000000000000850000000100000015000700000000006107000000000000637af4ff00000000bf6100000000000018020000000000000000000000000000bf73000000000000850000000c000000b7000000000000009500000000000000",
+      "tag_input_bytes_hex": "bf160000000000008500000023000000b7010000000000000f100000000000007967080000000000637af4ff00000000bfa100000000000007010000f8ffffffb702000008000000bf03000000000000850000007100000079a1f8ff0000000057010000000040001501080000000000bfa200000000000007020000f4ffffff18110000000000000000000000000000850000000100000015000700000000006107000000000000637af4ff00000000bf6100000000000018120000000000000000000000000000bf73000000000000850000000c000000b7000000000000009500000000000000",
+      "kernel_tag": "0de68a30ef7f7a4c",
+      "matches": {
+        "run8": [
+          {
+            "key": [
+              17,
+              "tracepoint__raw",
+              "0de68a30ef7f7a4c",
+              248
+            ],
+            "rows": [
+              {
+                "bytes_jited": 336,
+                "bytes_xlated": 16,
+                "id": 203,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 882941481,
+                "run_time_ns_delta": 122723370688,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 202,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "0de68a30ef7f7a4c",
+                    "jited_bytes": 320,
+                    "xlated_bytes": 248,
+                    "line": 529,
+                    "seconds": 758.744272
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 182,
+                    "id": 203,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 336,
+                    "xlated_bytes": 16,
+                    "line": 530,
+                    "seconds": 758.744831
+                  },
+                  "load_start_line": 527,
+                  "pid": 21857
+                }
+              }
+            ],
+            "calls": 882941481,
+            "time_ns": 122723370688,
+            "ns_per_call": 138.9937762908208,
+            "call_fraction": 0.2114256292067858,
+            "aggregate_contribution_ns": 29.38684660811401
+          }
+        ],
+        "run9": [
+          {
+            "key": [
+              17,
+              "tracepoint__raw",
+              "0de68a30ef7f7a4c",
+              248
+            ],
+            "rows": [
+              {
+                "bytes_jited": 336,
+                "bytes_xlated": 16,
+                "id": 203,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 596560610,
+                "run_time_ns_delta": 84287021536,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 202,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "0de68a30ef7f7a4c",
+                    "jited_bytes": 320,
+                    "xlated_bytes": 248,
+                    "line": 531,
+                    "seconds": 765.556522
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 182,
+                    "id": 203,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 336,
+                    "xlated_bytes": 16,
+                    "line": 532,
+                    "seconds": 765.556734
+                  },
+                  "load_start_line": 529,
+                  "pid": 7117
+                }
+              }
+            ],
+            "calls": 596560610,
+            "time_ns": 84287021536,
+            "ns_per_call": 141.28827837962683,
+            "call_fraction": 0.21173087397257362,
+            "aggregate_contribution_ns": 29.91509066339867
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "tracepoint__raw_syscalls__sys_exit",
+      "section": "raw_tracepoint/sys_exit",
+      "insn_count": 36,
+      "map_relocations": [
+        {
+          "offset": 184,
+          "symbol": "sys_32_to_64_map"
+        },
+        {
+          "offset": 240,
+          "symbol": "sys_exit_init_tail"
+        }
+      ],
+      "original_bytes_hex": "bf160000000000007963000000000000b7010000180100000f13000000000000bfa100000000000007010000f8ffffffb702000004000000850000007100000061a7f8ff00000000637af4ff000000008500000023000000b7010000000000000f10000000000000bfa100000000000007010000f8ffffffb702000008000000bf03000000000000850000007100000079a1f8ff0000000057010000000040001501080000000000bfa200000000000007020000f4ffffff18010000000000000000000000000000850000000100000015000700000000006107000000000000637af4ff00000000bf6100000000000018020000000000000000000000000000bf73000000000000850000000c000000b7000000000000009500000000000000",
+      "tag_input_bytes_hex": "bf160000000000007963000000000000b7010000180100000f13000000000000bfa100000000000007010000f8ffffffb702000004000000850000007100000061a7f8ff00000000637af4ff000000008500000023000000b7010000000000000f10000000000000bfa100000000000007010000f8ffffffb702000008000000bf03000000000000850000007100000079a1f8ff0000000057010000000040001501080000000000bfa200000000000007020000f4ffffff18110000000000000000000000000000850000000100000015000700000000006107000000000000637af4ff00000000bf6100000000000018120000000000000000000000000000bf73000000000000850000000c000000b7000000000000009500000000000000",
+      "kernel_tag": "63696dbb67b3069f",
+      "matches": {
+        "run8": [
+          {
+            "key": [
+              17,
+              "tracepoint__raw",
+              "63696dbb67b3069f",
+              304
+            ],
+            "rows": [
+              {
+                "bytes_jited": 368,
+                "bytes_xlated": 16,
+                "id": 209,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 882467971,
+                "run_time_ns_delta": 226391352112,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 208,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "63696dbb67b3069f",
+                    "jited_bytes": 352,
+                    "xlated_bytes": 304,
+                    "line": 547,
+                    "seconds": 759.536723
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 187,
+                    "id": 209,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 368,
+                    "xlated_bytes": 16,
+                    "line": 548,
+                    "seconds": 759.536789
+                  },
+                  "load_start_line": 545,
+                  "pid": 21857
+                }
+              }
+            ],
+            "calls": 882467971,
+            "time_ns": 226391352112,
+            "ns_per_call": 256.5434208965755,
+            "call_fraction": 0.21131224439947974,
+            "aggregate_contribution_ns": 54.21076605557576
+          }
+        ],
+        "run9": [
+          {
+            "key": [
+              17,
+              "tracepoint__raw",
+              "63696dbb67b3069f",
+              304
+            ],
+            "rows": [
+              {
+                "bytes_jited": 368,
+                "bytes_xlated": 16,
+                "id": 209,
+                "name": "tracepoint__raw",
+                "run_cnt_delta": 596222248,
+                "run_time_ns_delta": 346043167312,
+                "type": "raw_tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 23,
+                    "id": 208,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "63696dbb67b3069f",
+                    "jited_bytes": 352,
+                    "xlated_bytes": 304,
+                    "line": 549,
+                    "seconds": 768.389502
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 187,
+                    "id": 209,
+                    "type": 17,
+                    "name": "tracepoint__raw",
+                    "tag": "acce632fa2867084",
+                    "jited_bytes": 368,
+                    "xlated_bytes": 16,
+                    "line": 550,
+                    "seconds": 768.389663
+                  },
+                  "load_start_line": 547,
+                  "pid": 7117
+                }
+              }
+            ],
+            "calls": 596222248,
+            "time_ns": 346043167312,
+            "ns_per_call": 580.3929129997846,
+            "call_fraction": 0.21161078276846426,
+            "aggregate_contribution_ns": 122.8173986331536
+          }
+        ]
+      }
+    }
+  ]
+}

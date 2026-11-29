@@ -1,0 +1,48 @@
+
+/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000003ac0 <tracepoint__raw_syscalls__sys_exit>:
+    3ac0:      	str	x30, [sp, #-0x20]!
+    3ac4:      	stp	x20, x19, [sp, #0x10]
+    3ac8:      	ldr	x8, [x0]
+    3acc:      	mov	x19, x0
+    3ad0:      	add	x8, x8, #0x118
+    3ad4:      	tbz	x8, #0x3f, 0x3aec <tracepoint__raw_syscalls__sys_exit+0x2c>
+    3ad8:      	ldr	w20, [x8]
+    3adc:      	str	w20, [sp, #0xc]
+    3ae0:      	bl	0x3ae0 <tracepoint__raw_syscalls__sys_exit+0x20>
+		0000000000003ae0:  R_AARCH64_CALL26	bpf_get_current_task
+    3ae4:      	tbnz	x0, #0x3f, 0x3afc <tracepoint__raw_syscalls__sys_exit+0x3c>
+    3ae8:      	b	0x3b20 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3aec:      	mov	w20, wzr
+    3af0:      	str	wzr, [sp, #0xc]
+    3af4:      	bl	0x3af4 <tracepoint__raw_syscalls__sys_exit+0x34>
+		0000000000003af4:  R_AARCH64_CALL26	bpf_get_current_task
+    3af8:      	tbz	x0, #0x3f, 0x3b20 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3afc:      	ldr	x8, [x0]
+    3b00:      	tbz	w8, #0x16, 0x3b20 <tracepoint__raw_syscalls__sys_exit+0x60>
+    3b04:      	adrp	x0, 0x3000 <sys_enter_submit+0x2710>
+		0000000000003b04:  R_AARCH64_ADR_GOT_PAGE	sys_32_to_64_map
+    3b08:      	add	x1, sp, #0xc
+    3b0c:      	ldr	x0, [x0]
+		0000000000003b0c:  R_AARCH64_LD64_GOT_LO12_NC	sys_32_to_64_map
+    3b10:      	bl	0x3b10 <tracepoint__raw_syscalls__sys_exit+0x50>
+		0000000000003b10:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3b14:      	cbz	x0, 0x3b34 <tracepoint__raw_syscalls__sys_exit+0x74>
+    3b18:      	ldr	w20, [x0]
+    3b1c:      	str	w20, [sp, #0xc]
+    3b20:      	adrp	x1, 0x3000 <sys_enter_submit+0x2710>
+		0000000000003b20:  R_AARCH64_ADR_GOT_PAGE	sys_exit_init_tail
+    3b24:      	mov	x0, x19
+    3b28:      	mov	w2, w20
+    3b2c:      	ldr	x1, [x1]
+		0000000000003b2c:  R_AARCH64_LD64_GOT_LO12_NC	sys_exit_init_tail
+    3b30:      	bl	0x3b30 <tracepoint__raw_syscalls__sys_exit+0x70>
+		0000000000003b30:  R_AARCH64_CALL26	bpf_tail_call
+    3b34:      	ldp	x20, x19, [sp, #0x10]
+    3b38:      	mov	w0, wzr
+    3b3c:      	ldr	x30, [sp], #0x20
+    3b40:      	ret
+		...

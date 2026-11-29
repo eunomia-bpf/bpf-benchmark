@@ -1,0 +1,505 @@
+
+/workspaces/repository/vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000dce0 <cil_from_container>:
+    dce0:      	sub	sp, sp, #0xb0
+    dce4:      	str	x29, [sp, #0x50]
+    dce8:      	stp	x30, x28, [sp, #0x60]
+    dcec:      	stp	x27, x25, [sp, #0x70]
+    dcf0:      	stp	x24, x23, [sp, #0x80]
+    dcf4:      	stp	x22, x21, [sp, #0x90]
+    dcf8:      	stp	x20, x19, [sp, #0xa0]
+    dcfc:      	adrp	x8, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dcfc:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    dd00:      	mov	x19, x0
+    dd04:      	ldr	x8, [x8]
+		000000000000dd04:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    dd08:      	ldr	w29, [x8]
+    dd0c:      	ldp	w8, w9, [x0, #0x70]
+    dd10:      	sub	w8, w8, w9
+    dd14:      	cmp	w8, #0xe
+    dd18:      	b.hs	0xdd28 <cil_from_container+0x48>
+    dd1c:      	mov	w24, wzr
+    dd20:      	mov	w28, wzr
+    dd24:      	b	0xdd38 <cil_from_container+0x58>
+    dd28:      	ldr	x8, [x19, #0xd0]
+    dd2c:      	ldrh	w24, [x8, #0xc]
+    dd30:      	cmp	w24, #0x5
+    dd34:      	cset	w28, hi
+    dd38:      	str	wzr, [x19, #0x30]
+    dd3c:      	adrp	x21, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dd3c:  R_AARCH64_ADR_GOT_PAGE	__config_tracing_ip_option_type
+    dd40:      	str	wzr, [x19, #0x34]
+    dd44:      	str	wzr, [x19, #0x38]
+    dd48:      	str	wzr, [x19, #0x3c]
+    dd4c:      	str	wzr, [x19, #0x40]
+    dd50:      	ldr	x21, [x21]
+		000000000000dd50:  R_AARCH64_LD64_GOT_LO12_NC	__config_tracing_ip_option_type
+    dd54:      	ldrb	w8, [x21]
+    dd58:      	cbz	w8, 0xdd8c <cil_from_container+0xac>
+    dd5c:      	ldrb	w23, [x21]
+    dd60:      	ldp	w8, w9, [x19, #0x70]
+    dd64:      	sub	w8, w8, w9
+    dd68:      	cmp	w8, #0xe
+    dd6c:      	b.hs	0xded4 <cil_from_container+0x1f4>
+    dd70:      	str	wzr, [sp, #0x8]
+    dd74:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dd74:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    dd78:      	add	x1, sp, #0x8
+    dd7c:      	ldr	x0, [x0]
+		000000000000dd7c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    dd80:      	bl	0xdd80 <cil_from_container+0xa0>
+		000000000000dd80:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    dd84:      	cbz	x0, 0xdd8c <cil_from_container+0xac>
+    dd88:      	str	xzr, [x0]
+    dd8c:      	strh	wzr, [x19, #0x7c]
+    dd90:      	adrp	x22, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dd90:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    dd94:      	adrp	x25, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dd94:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    dd98:      	ldr	x22, [x22]
+		000000000000dd98:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    dd9c:      	ldrh	wzr, [x22]
+    dda0:      	ldr	x25, [x25]
+		000000000000dda0:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    dda4:      	ldr	w27, [x25]
+    dda8:      	ldrb	w8, [x21]
+    ddac:      	cbz	w8, 0xddd0 <cil_from_container+0xf0>
+    ddb0:      	str	wzr, [sp, #0x8]
+    ddb4:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000ddb4:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    ddb8:      	add	x1, sp, #0x8
+    ddbc:      	ldr	x0, [x0]
+		000000000000ddbc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    ddc0:      	bl	0xddc0 <cil_from_container+0xe0>
+		000000000000ddc0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    ddc4:      	cbz	x0, 0xddd0 <cil_from_container+0xf0>
+    ddc8:      	ldr	x12, [x0]
+    ddcc:      	b	0xddd4 <cil_from_container+0xf4>
+    ddd0:      	mov	x12, xzr
+    ddd4:      	mov	w20, #0x2               // =2
+    ddd8:      	adrp	x8, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000ddd8:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_rate_limit
+    dddc:      	ldr	w23, [x19, #0x70]
+    dde0:      	str	x20, [sp, #0x40]
+    dde4:      	ldr	x8, [x8]
+		000000000000dde4:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_rate_limit
+    dde8:      	ldr	w9, [x8]
+    ddec:      	cbz	w9, 0xdf7c <cil_from_container+0x29c>
+    ddf0:      	str	x12, [sp]
+    ddf4:      	adrp	x9, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000ddf4:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_burst_limit
+    ddf8:      	mov	w25, w28
+    ddfc:      	mov	w28, w24
+    de00:      	ldr	x9, [x9]
+		000000000000de00:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_burst_limit
+    de04:      	mov	w24, w29
+    de08:      	ldr	w22, [x9]
+    de0c:      	ldr	w29, [x8]
+    de10:      	bl	0xde10 <cil_from_container+0x130>
+		000000000000de10:  R_AARCH64_CALL26	bpf_ktime_get_ns
+    de14:      	mov	x21, x0
+    de18:      	str	w20, [sp, #0x4c]
+    de1c:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000de1c:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    de20:      	add	x1, sp, #0x4c
+    de24:      	ldr	x0, [x0]
+		000000000000de24:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    de28:      	bl	0xde28 <cil_from_container+0x148>
+		000000000000de28:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    de2c:      	mov	x20, x0
+    de30:      	cbnz	x0, 0xde58 <cil_from_container+0x178>
+    de34:      	str	xzr, [sp, #0x58]
+    de38:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000de38:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    de3c:      	add	x1, sp, #0x4c
+    de40:      	add	x2, sp, #0x58
+    de44:      	ldr	x0, [x0]
+		000000000000de44:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    de48:      	mov	w3, wzr
+    de4c:      	add	x20, sp, #0x58
+    de50:      	bl	0xde50 <cil_from_container+0x170>
+		000000000000de50:  R_AARCH64_CALL26	bpf_map_update_elem
+    de54:      	tbnz	w0, #0x1f, 0xe0d8 <cil_from_container+0x3f8>
+    de58:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000de58:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    de5c:      	add	x1, sp, #0x40
+    de60:      	ldr	x0, [x0]
+		000000000000de60:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    de64:      	bl	0xde64 <cil_from_container+0x184>
+		000000000000de64:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    de68:      	cbz	x0, 0xdf20 <cil_from_container+0x240>
+    de6c:      	ldr	x8, [x0]
+    de70:      	mov	w9, #0xca00             // =51712
+    de74:      	movk	w9, #0x3b9a, lsl #16
+    de78:      	sub	x10, x21, x8
+    de7c:      	cmp	x10, x9
+    de80:      	b.ls	0xdf4c <cil_from_container+0x26c>
+    de84:      	mov	x11, #0x5a53            // =23123
+    de88:      	lsr	x8, x10, #9
+    de8c:      	neg	x10, x10
+    de90:      	movk	x11, #0xa09b, lsl #16
+    de94:      	movk	x11, #0xb82f, lsl #32
+    de98:      	movk	x11, #0x44, lsl #48
+    de9c:      	umulh	x8, x8, x11
+    dea0:      	lsr	x11, x8, #11
+    dea4:      	ldr	x8, [x0, #0x8]
+    dea8:      	madd	x9, x11, x9, x10
+    deac:      	madd	x8, x11, x29, x8
+    deb0:      	mov	w29, w24
+    deb4:      	add	x9, x21, x9
+    deb8:      	cmp	x8, x22
+    debc:      	stp	x9, x8, [x0]
+    dec0:      	b.ls	0xdecc <cil_from_container+0x1ec>
+    dec4:      	mov	x8, x22
+    dec8:      	str	x22, [x0, #0x8]
+    decc:      	cbnz	x8, 0xdf58 <cil_from_container+0x278>
+    ded0:      	b	0xe0cc <cil_from_container+0x3ec>
+    ded4:      	cmp	w8, #0x22
+    ded8:      	b.lo	0xdd70 <cil_from_container+0x90>
+    dedc:      	ldr	x8, [x19, #0xd0]
+    dee0:      	ldrh	w9, [x8, #0xc]
+    dee4:      	cmp	w9, #0x8
+    dee8:      	b.ne	0xdd70 <cil_from_container+0x90>
+    deec:      	ldrb	w8, [x8, #0xe]
+    def0:      	and	w22, w8, #0xf
+    def4:      	cmp	w22, #0x6
+    def8:      	b.hs	0xe1dc <cil_from_container+0x4fc>
+    defc:      	mov	x20, xzr
+    df00:      	str	wzr, [sp, #0x8]
+    df04:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000df04:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    df08:      	add	x1, sp, #0x8
+    df0c:      	ldr	x0, [x0]
+		000000000000df0c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    df10:      	bl	0xdf10 <cil_from_container+0x230>
+		000000000000df10:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    df14:      	cbz	x0, 0xdd8c <cil_from_container+0xac>
+    df18:      	str	x20, [x0]
+    df1c:      	b	0xdd8c <cil_from_container+0xac>
+    df20:      	sub	x8, x29, #0x1
+    df24:      	adrp	x0, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000df24:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    df28:      	add	x1, sp, #0x40
+    df2c:      	stp	x21, x8, [sp, #0x8]
+    df30:      	add	x2, sp, #0x8
+    df34:      	mov	w3, wzr
+    df38:      	ldr	x0, [x0]
+		000000000000df38:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    df3c:      	bl	0xdf3c <cil_from_container+0x25c>
+		000000000000df3c:  R_AARCH64_CALL26	bpf_map_update_elem
+    df40:      	mov	w29, w24
+    df44:      	tbz	w0, #0x1f, 0xdf60 <cil_from_container+0x280>
+    df48:      	b	0xe0cc <cil_from_container+0x3ec>
+    df4c:      	ldr	x8, [x0, #0x8]
+    df50:      	mov	w29, w24
+    df54:      	cbz	x8, 0xe0cc <cil_from_container+0x3ec>
+    df58:      	sub	x8, x8, #0x1
+    df5c:      	str	x8, [x0, #0x8]
+    df60:      	mov	w24, w28
+    df64:      	mov	w28, w25
+    df68:      	adrp	x22, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000df68:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    df6c:      	ldr	x12, [sp]
+    df70:      	ldr	x22, [x22]
+		000000000000df70:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    df74:      	adrp	x25, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000df74:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    df78:      	ldr	x25, [x25]
+		000000000000df78:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    df7c:      	mov	w8, w24
+    df80:      	cbz	w24, 0xdf9c <cil_from_container+0x2bc>
+    df84:      	mov	w9, #0xdd86             // =56710
+    df88:      	cmp	w8, w9
+    df8c:      	ldr	w9, [x25]
+    df90:      	cset	w8, eq
+    df94:      	cbnz	w27, 0xdfb4 <cil_from_container+0x2d4>
+    df98:      	b	0xdfc0 <cil_from_container+0x2e0>
+    df9c:      	ldrh	w8, [x19, #0xb4]
+    dfa0:      	mov	w9, #0xdd86             // =56710
+    dfa4:      	cmp	w8, w9
+    dfa8:      	ldr	w9, [x25]
+    dfac:      	cset	w8, eq
+    dfb0:      	cbz	w27, 0xdfc0 <cil_from_container+0x2e0>
+    dfb4:      	ldr	w10, [x25]
+    dfb8:      	cmp	w10, w27
+    dfbc:      	b.ne	0xdfc4 <cil_from_container+0x2e4>
+    dfc0:      	mov	w27, w9
+    dfc4:      	ldr	w9, [x19, #0x70]
+    dfc8:      	ldrh	w10, [x22]
+    dfcc:      	mov	w11, #0x504             // =1284
+    dfd0:      	adrp	x1, 0xd000 <tail_ipv4_ct_ingress+0xa40>
+		000000000000dfd0:  R_AARCH64_ADR_GOT_PAGE	cilium_events
+    dfd4:      	add	x3, sp, #0x8
+    dfd8:      	mov	x0, x19
+    dfdc:      	strb	w8, [sp, #0x23]
+    dfe0:      	mov	w8, #0x2                // =2
+    dfe4:      	strh	w8, [sp, #0x16]
+    dfe8:      	mov	w8, #0x5                // =5
+    dfec:      	mov	w4, #0x38               // =56
+    dff0:      	stp	w29, wzr, [sp, #0x18]
+    dff4:      	cmp	w27, w9
+    dff8:      	strb	w8, [sp, #0x22]
+    dffc:      	ldr	w8, [x19, #0x98]
+    e000:      	strh	wzr, [sp, #0x20]
+    e004:      	strh	w11, [sp, #0x8]
+    e008:      	strh	w10, [sp, #0xa]
+    e00c:      	str	wzr, [sp, #0x24]
+    e010:      	str	xzr, [sp, #0x28]
+    e014:      	stp	w8, w23, [sp, #0xc]
+    e018:      	csel	w8, w27, w9, lo
+    e01c:      	stp	xzr, x12, [sp, #0x30]
+    e020:      	mov	w9, #-0x1               // =-1
+    e024:      	orr	x2, x9, x8, lsl #32
+    e028:      	strh	w8, [sp, #0x14]
+    e02c:      	ldr	x1, [x1]
+		000000000000e02c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_events
+    e030:      	bl	0xe030 <cil_from_container+0x350>
+		000000000000e030:  R_AARCH64_CALL26	bpf_perf_event_output
+    e034:      	cbz	w28, 0xe0e8 <cil_from_container+0x408>
+    e038:      	rev16	w8, w24
+    e03c:      	cmp	w8, #0x806
+    e040:      	b.eq	0xe074 <cil_from_container+0x394>
+    e044:      	cmp	w8, #0x800
+    e048:      	b.ne	0xe090 <cil_from_container+0x3b0>
+    e04c:      	mov	x0, x19
+    e050:      	mov	w1, #0x22               // =34
+    e054:      	bl	0xe054 <cil_from_container+0x374>
+		000000000000e054:  R_AARCH64_CALL26	bpf_skb_pull_data
+    e058:      	ldp	w8, w9, [x19, #0x70]
+    e05c:      	sub	w8, w8, w9
+    e060:      	cmp	w8, #0x22
+    e064:      	b.hs	0xe090 <cil_from_container+0x3b0>
+    e068:      	mov	w9, wzr
+    e06c:      	mov	w8, #0x86               // =134
+    e070:      	b	0xe0f0 <cil_from_container+0x410>
+    e074:      	mov	x0, x19
+    e078:      	mov	w1, #0x2a               // =42
+    e07c:      	bl	0xe07c <cil_from_container+0x39c>
+		000000000000e07c:  R_AARCH64_CALL26	bpf_skb_pull_data
+    e080:      	ldp	w8, w9, [x19, #0x70]
+    e084:      	sub	w8, w8, w9
+    e088:      	cmp	w8, #0x2a
+    e08c:      	b.lo	0xe068 <cil_from_container+0x388>
+    e090:      	cmp	w24, #0x608
+    e094:      	b.eq	0xe1a0 <cil_from_container+0x4c0>
+    e098:      	cmp	w24, #0x8
+    e09c:      	b.ne	0xe1d0 <cil_from_container+0x4f0>
+    e0a0:      	adrp	x1, 0xe000 <cil_from_container+0x320>
+		000000000000e0a0:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    e0a4:      	mov	x0, x19
+    e0a8:      	mov	w2, #0x7                // =7
+    e0ac:      	ldr	x1, [x1]
+		000000000000e0ac:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    e0b0:      	bl	0xe0b0 <cil_from_container+0x3d0>
+		000000000000e0b0:  R_AARCH64_CALL26	bpf_tail_call
+    e0b4:      	adrp	x8, 0xe000 <cil_from_container+0x320>
+		000000000000e0b4:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    e0b8:      	mov	w9, #0x700              // =1792
+    e0bc:      	ldr	x8, [x8]
+		000000000000e0bc:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    e0c0:      	ldr	w29, [x8]
+    e0c4:      	mov	w8, #0x8c               // =140
+    e0c8:      	b	0xe0f0 <cil_from_container+0x410>
+    e0cc:      	ldr	x8, [x20]
+    e0d0:      	add	x8, x8, #0x1
+    e0d4:      	str	x8, [x20]
+    e0d8:      	mov	w29, w24
+    e0dc:      	mov	w24, w28
+    e0e0:      	mov	w28, w25
+    e0e4:      	cbnz	w25, 0xe038 <cil_from_container+0x358>
+    e0e8:      	mov	w9, wzr
+    e0ec:      	mov	w8, #0xa6               // =166
+    e0f0:      	orr	w9, w8, w9
+    e0f4:      	stp	w29, wzr, [x19, #0x30]
+    e0f8:      	adrp	x0, 0xe000 <cil_from_container+0x320>
+		000000000000e0f8:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    e0fc:      	ldr	w20, [x19, #0x70]
+    e100:      	add	x1, sp, #0x58
+    e104:      	str	w9, [x19, #0x38]
+    e108:      	mov	x9, #0x20200000000      // =2207613190144
+    e10c:      	movk	x9, #0x740, lsl #48
+    e110:      	stur	x9, [x19, #0x3c]
+    e114:      	mov	x9, #0x200              // =512
+    e118:      	movk	x9, #0x740, lsl #16
+    e11c:      	movk	x9, #0x2, lsl #32
+    e120:      	str	x9, [sp, #0x58]
+    e124:      	strb	w8, [sp, #0x58]
+    e128:      	ldr	x0, [x0]
+		000000000000e128:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    e12c:      	bl	0xe12c <cil_from_container+0x44c>
+		000000000000e12c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    e130:      	cbz	x0, 0xe148 <cil_from_container+0x468>
+    e134:      	ldp	x8, x9, [x0]
+    e138:      	add	x8, x8, #0x1
+    e13c:      	add	x9, x9, x20
+    e140:      	stp	x8, x9, [x0]
+    e144:      	b	0xe168 <cil_from_container+0x488>
+    e148:      	mov	w8, #0x1                // =1
+    e14c:      	adrp	x0, 0xe000 <cil_from_container+0x320>
+		000000000000e14c:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    e150:      	add	x1, sp, #0x58
+    e154:      	stp	x8, x20, [sp, #0x8]
+    e158:      	add	x2, sp, #0x8
+    e15c:      	mov	w3, wzr
+    e160:      	ldr	x0, [x0]
+		000000000000e160:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    e164:      	bl	0xe164 <cil_from_container+0x484>
+		000000000000e164:  R_AARCH64_CALL26	bpf_map_update_elem
+    e168:      	adrp	x1, 0xe000 <cil_from_container+0x320>
+		000000000000e168:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    e16c:      	mov	x0, x19
+    e170:      	mov	w2, #0x1                // =1
+    e174:      	ldr	x1, [x1]
+		000000000000e174:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    e178:      	bl	0xe178 <cil_from_container+0x498>
+		000000000000e178:  R_AARCH64_CALL26	bpf_tail_call
+    e17c:      	mov	w0, #0x2                // =2
+    e180:      	ldp	x20, x19, [sp, #0xa0]
+    e184:      	ldr	x29, [sp, #0x50]
+    e188:      	ldp	x22, x21, [sp, #0x90]
+    e18c:      	ldp	x24, x23, [sp, #0x80]
+    e190:      	ldp	x27, x25, [sp, #0x70]
+    e194:      	ldp	x30, x28, [sp, #0x60]
+    e198:      	add	sp, sp, #0xb0
+    e19c:      	ret
+    e1a0:      	adrp	x8, 0xe000 <cil_from_container+0x320>
+		000000000000e1a0:  R_AARCH64_ADR_GOT_PAGE	__config_enable_arp_responder
+    e1a4:      	ldr	x8, [x8]
+		000000000000e1a4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_arp_responder
+    e1a8:      	ldrb	w8, [x8]
+    e1ac:      	cbz	w8, 0xe20c <cil_from_container+0x52c>
+    e1b0:      	adrp	x1, 0xe000 <cil_from_container+0x320>
+		000000000000e1b0:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    e1b4:      	mov	x0, x19
+    e1b8:      	mov	w2, #0x6                // =6
+    e1bc:      	ldr	x1, [x1]
+		000000000000e1bc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    e1c0:      	bl	0xe1c0 <cil_from_container+0x4e0>
+		000000000000e1c0:  R_AARCH64_CALL26	bpf_tail_call
+    e1c4:      	mov	w8, #0x8c               // =140
+    e1c8:      	mov	w9, #0x600              // =1536
+    e1cc:      	b	0xe0f0 <cil_from_container+0x410>
+    e1d0:      	mov	w9, wzr
+    e1d4:      	mov	w8, #0x8b               // =139
+    e1d8:      	b	0xe0f0 <cil_from_container+0x410>
+    e1dc:      	add	x2, sp, #0x58
+    e1e0:      	mov	x0, x19
+    e1e4:      	mov	w1, #0x22               // =34
+    e1e8:      	mov	w3, #0x1                // =1
+    e1ec:      	bl	0xe1ec <cil_from_container+0x50c>
+		000000000000e1ec:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e1f0:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e1f4:      	ldrb	w8, [sp, #0x58]
+    e1f8:      	cbz	w8, 0xdefc <cil_from_container+0x21c>
+    e1fc:      	cmp	w8, #0x1
+    e200:      	b.ne	0xe214 <cil_from_container+0x534>
+    e204:      	mov	w20, #0x23              // =35
+    e208:      	b	0xe284 <cil_from_container+0x5a4>
+    e20c:      	mov	w0, wzr
+    e210:      	b	0xe180 <cil_from_container+0x4a0>
+    e214:      	add	x2, sp, #0x40
+    e218:      	mov	x0, x19
+    e21c:      	mov	w1, #0x23               // =35
+    e220:      	mov	w3, #0x1                // =1
+    e224:      	bl	0xe224 <cil_from_container+0x544>
+		000000000000e224:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e228:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e22c:      	ldrb	w8, [sp, #0x58]
+    e230:      	cmp	w8, w23
+    e234:      	b.ne	0xe27c <cil_from_container+0x59c>
+    e238:      	mov	w20, #0x22              // =34
+    e23c:      	ldrb	w8, [sp, #0x40]
+    e240:      	cmp	w8, #0xa
+    e244:      	b.eq	0xe364 <cil_from_container+0x684>
+    e248:      	cmp	w8, #0x6
+    e24c:      	b.eq	0xe33c <cil_from_container+0x65c>
+    e250:      	cmp	w8, #0x4
+    e254:      	b.ne	0xdd70 <cil_from_container+0x90>
+    e258:      	add	w1, w20, #0x2
+    e25c:      	add	x2, sp, #0x8
+    e260:      	mov	x0, x19
+    e264:      	mov	w3, #0x2                // =2
+    e268:      	bl	0xe268 <cil_from_container+0x588>
+		000000000000e268:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e26c:      	ldrh	w8, [sp, #0x8]
+    e270:      	rev	w8, w8
+    e274:      	lsr	w8, w8, #16
+    e278:      	b	0xe380 <cil_from_container+0x6a0>
+    e27c:      	ldrb	w8, [sp, #0x40]
+    e280:      	add	w20, w8, #0x22
+    e284:      	lsl	w8, w22, #2
+    e288:      	add	w22, w8, #0x22
+    e28c:      	cmp	w20, w22
+    e290:      	b.hs	0xdefc <cil_from_container+0x21c>
+    e294:      	add	x2, sp, #0x58
+    e298:      	mov	x0, x19
+    e29c:      	mov	w1, w20
+    e2a0:      	mov	w3, #0x1                // =1
+    e2a4:      	bl	0xe2a4 <cil_from_container+0x5c4>
+		000000000000e2a4:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e2a8:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e2ac:      	ldrb	w8, [sp, #0x58]
+    e2b0:      	cbz	w8, 0xdefc <cil_from_container+0x21c>
+    e2b4:      	cmp	w8, #0x1
+    e2b8:      	b.eq	0xe2e4 <cil_from_container+0x604>
+    e2bc:      	add	w1, w20, #0x1
+    e2c0:      	add	x2, sp, #0x40
+    e2c4:      	mov	x0, x19
+    e2c8:      	mov	w3, #0x1                // =1
+    e2cc:      	bl	0xe2cc <cil_from_container+0x5ec>
+		000000000000e2cc:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e2d0:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e2d4:      	ldrb	w8, [sp, #0x58]
+    e2d8:      	cmp	w8, w23
+    e2dc:      	b.eq	0xe23c <cil_from_container+0x55c>
+    e2e0:      	ldrb	w8, [sp, #0x40]
+    e2e4:      	add	w20, w20, w8
+    e2e8:      	cmp	w20, w22
+    e2ec:      	b.hs	0xdefc <cil_from_container+0x21c>
+    e2f0:      	add	x2, sp, #0x58
+    e2f4:      	mov	x0, x19
+    e2f8:      	mov	w1, w20
+    e2fc:      	mov	w3, #0x1                // =1
+    e300:      	bl	0xe300 <cil_from_container+0x620>
+		000000000000e300:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e304:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e308:      	ldrb	w8, [sp, #0x58]
+    e30c:      	cmp	w8, #0x2
+    e310:      	b.lo	0xdefc <cil_from_container+0x21c>
+    e314:      	add	w1, w20, #0x1
+    e318:      	add	x2, sp, #0x40
+    e31c:      	mov	x0, x19
+    e320:      	mov	w3, #0x1                // =1
+    e324:      	bl	0xe324 <cil_from_container+0x644>
+		000000000000e324:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e328:      	tbnz	w0, #0x1f, 0xdd70 <cil_from_container+0x90>
+    e32c:      	ldrb	w8, [sp, #0x58]
+    e330:      	cmp	w8, w23
+    e334:      	b.ne	0xdefc <cil_from_container+0x21c>
+    e338:      	b	0xe23c <cil_from_container+0x55c>
+    e33c:      	add	w1, w20, #0x2
+    e340:      	add	x2, sp, #0x8
+    e344:      	mov	x0, x19
+    e348:      	mov	w3, #0x4                // =4
+    e34c:      	bl	0xe34c <cil_from_container+0x66c>
+		000000000000e34c:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e350:      	ldr	w8, [sp, #0x8]
+    e354:      	cmp	w0, #0x0
+    e358:      	rev	w8, w8
+    e35c:      	csel	w20, wzr, w8, lt
+    e360:      	b	0xe388 <cil_from_container+0x6a8>
+    e364:      	add	w1, w20, #0x2
+    e368:      	add	x2, sp, #0x8
+    e36c:      	mov	x0, x19
+    e370:      	mov	w3, #0x8                // =8
+    e374:      	bl	0xe374 <cil_from_container+0x694>
+		000000000000e374:  R_AARCH64_CALL26	bpf_skb_load_bytes
+    e378:      	ldr	x8, [sp, #0x8]
+    e37c:      	rev	x8, x8
+    e380:      	cmp	w0, #0x0
+    e384:      	csel	x20, xzr, x8, lt
+    e388:      	tbz	w0, #0x1f, 0xdf00 <cil_from_container+0x220>
+    e38c:      	b	0xdd70 <cil_from_container+0x90>

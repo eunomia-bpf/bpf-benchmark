@@ -1,0 +1,2730 @@
+
+/workspaces/repository/vendor/build/native-bpf/arm64/stage/tracee/tracee.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000004100 <sys_exit_submit>:
+    4100:      	sub	sp, sp, #0xf0
+    4104:      	str	x29, [sp, #0x90]
+    4108:      	stp	x30, x28, [sp, #0xa0]
+    410c:      	stp	x27, x25, [sp, #0xb0]
+    4110:      	stp	x24, x23, [sp, #0xc0]
+    4114:      	stp	x22, x21, [sp, #0xd0]
+    4118:      	stp	x20, x19, [sp, #0xe0]
+    411c:      	mov	x23, x0
+    4120:      	str	wzr, [sp, #0x98]
+    4124:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004124:  R_AARCH64_ADR_GOT_PAGE	event_data_map
+    4128:      	add	x1, sp, #0x98
+    412c:      	ldr	x0, [x0]
+		000000000000412c:  R_AARCH64_LD64_GOT_LO12_NC	event_data_map
+    4130:      	bl	0x4130 <sys_exit_submit+0x30>
+		0000000000004130:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4134:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4138:      	mov	x20, x0
+    413c:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		000000000000413c:  R_AARCH64_ADR_GOT_PAGE	config_map
+    4140:      	add	x1, sp, #0x98
+    4144:      	ldr	x0, [x0]
+		0000000000004144:  R_AARCH64_LD64_GOT_LO12_NC	config_map
+    4148:      	bl	0x4148 <sys_exit_submit+0x48>
+		0000000000004148:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    414c:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4150:      	mov	w8, #0x7d8c             // =32140
+    4154:      	add	x28, x20, #0x7, lsl #12 // =0x7000
+    4158:      	mov	x9, #-0x1               // =-1
+    415c:      	strb	wzr, [x20, #0x88]
+    4160:      	strh	wzr, [x28, #0xd8a]
+    4164:      	add	x29, x20, x8
+    4168:      	mov	x19, x0
+    416c:      	stp	x9, x9, [x29]
+    4170:      	stp	x9, x9, [x29, #0x10]
+    4174:      	stp	x9, x9, [x29, #0x20]
+    4178:      	stp	x9, x9, [x29, #0x30]
+    417c:      	bl	0x417c <sys_exit_submit+0x7c>
+		000000000000417c:  R_AARCH64_CALL26	bpf_get_current_task
+    4180:      	mov	x24, x20
+    4184:      	stp	xzr, xzr, [x20, #0x10]
+    4188:      	str	x0, [x20, #0x7dd0]
+    418c:      	str	xzr, [x24, #0x8]!
+    4190:      	stp	xzr, xzr, [x20, #0x20]
+    4194:      	stp	xzr, xzr, [x20, #0x30]
+    4198:      	stp	xzr, xzr, [x20, #0x40]
+    419c:      	stp	xzr, xzr, [x20, #0x50]
+    41a0:      	stp	xzr, xzr, [x20, #0x60]
+    41a4:      	bl	0x41a4 <sys_exit_submit+0xa4>
+		00000000000041a4:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+    41a8:      	lsr	x8, x0, #32
+    41ac:      	mov	x25, x20
+    41b0:      	str	w0, [x20, #0x28]
+    41b4:      	str	w8, [x25, #0x24]!
+    41b8:      	mov	w8, #0x31b              // =795
+    41bc:      	str	w8, [x20, #0x70]
+    41c0:      	bl	0x41c0 <sys_exit_submit+0xc0>
+		00000000000041c0:  R_AARCH64_CALL26	bpf_ktime_get_boot_ns
+    41c4:      	str	x0, [x20]
+    41c8:      	bl	0x41c8 <sys_exit_submit+0xc8>
+		00000000000041c8:  R_AARCH64_CALL26	bpf_get_smp_processor_id
+    41cc:      	strh	w0, [x20, #0x7c]
+    41d0:      	bl	0x41d0 <sys_exit_submit+0xd0>
+		00000000000041d0:  R_AARCH64_CALL26	bpf_get_current_task
+    41d4:      	mov	x22, x0
+    41d8:      	add	x8, x0, #0x34
+    41dc:      	tbz	x8, #0x3f, 0x41e8 <sys_exit_submit+0xe8>
+    41e0:      	ldr	w8, [x8]
+    41e4:      	tbnz	w8, #0x15, 0x4240 <sys_exit_submit+0x140>
+    41e8:      	bl	0x41e8 <sys_exit_submit+0xe8>
+		00000000000041e8:  R_AARCH64_CALL26	bpf_get_current_task_btf
+    41ec:      	bl	0x41ec <sys_exit_submit+0xec>
+		00000000000041ec:  R_AARCH64_CALL26	bpf_task_pt_regs
+    41f0:      	add	x8, x0, #0x118
+    41f4:      	tbz	x8, #0x3f, 0x4208 <sys_exit_submit+0x108>
+    41f8:      	ldr	w8, [x8]
+    41fc:      	str	w8, [sp, #0x48]
+    4200:      	tbnz	x22, #0x3f, 0x4214 <sys_exit_submit+0x114>
+    4204:      	b	0x421c <sys_exit_submit+0x11c>
+    4208:      	mov	w8, wzr
+    420c:      	str	wzr, [sp, #0x48]
+    4210:      	tbz	x22, #0x3f, 0x421c <sys_exit_submit+0x11c>
+    4214:      	ldr	x8, [x22]
+    4218:      	tbnz	w8, #0x16, 0x4224 <sys_exit_submit+0x124>
+    421c:      	ldr	w8, [sp, #0x48]
+    4220:      	b	0x4244 <sys_exit_submit+0x144>
+    4224:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004224:  R_AARCH64_ADR_GOT_PAGE	sys_32_to_64_map
+    4228:      	add	x1, sp, #0x48
+    422c:      	ldr	x0, [x0]
+		000000000000422c:  R_AARCH64_LD64_GOT_LO12_NC	sys_32_to_64_map
+    4230:      	bl	0x4230 <sys_exit_submit+0x130>
+		0000000000004230:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4234:      	cbz	x0, 0x4240 <sys_exit_submit+0x140>
+    4238:      	ldr	w8, [x0]
+    423c:      	b	0x4244 <sys_exit_submit+0x144>
+    4240:      	mov	w8, #-0x1               // =-1
+    4244:      	str	w8, [x20, #0x74]
+    4248:      	ldr	w8, [x20, #0x24]
+    424c:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		000000000000424c:  R_AARCH64_ADR_GOT_PAGE	proc_info_map
+    4250:      	add	x1, sp, #0x44
+    4254:      	str	w8, [sp, #0x44]
+    4258:      	ldr	x0, [x0]
+		0000000000004258:  R_AARCH64_LD64_GOT_LO12_NC	proc_info_map
+    425c:      	bl	0x425c <sys_exit_submit+0x15c>
+		000000000000425c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4260:      	str	x0, [sp, #0x30]
+    4264:      	cbz	x0, 0x4e8c <sys_exit_submit+0xd8c>
+    4268:      	ldr	w8, [x20, #0x28]
+    426c:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		000000000000426c:  R_AARCH64_ADR_GOT_PAGE	task_info_map
+    4270:      	add	x1, sp, #0x40
+    4274:      	str	w8, [sp, #0x40]
+    4278:      	ldr	x0, [x0]
+		0000000000004278:  R_AARCH64_LD64_GOT_LO12_NC	task_info_map
+    427c:      	bl	0x427c <sys_exit_submit+0x17c>
+		000000000000427c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4280:      	mov	x27, x0
+    4284:      	cbz	x0, 0x4f00 <sys_exit_submit+0xe00>
+    4288:      	ldrb	w8, [x19, #0x4]
+    428c:      	tbnz	w8, #0x5, 0x4298 <sys_exit_submit+0x198>
+    4290:      	bl	0x4290 <sys_exit_submit+0x190>
+		0000000000004290:  R_AARCH64_CALL26	bpf_get_current_cgroup_id
+    4294:      	b	0x42fc <sys_exit_submit+0x1fc>
+    4298:      	ldr	x8, [x20, #0x7dd0]
+    429c:      	add	x8, x8, #0xcd0
+    42a0:      	tbz	x8, #0x3f, 0x42c4 <sys_exit_submit+0x1c4>
+    42a4:      	ldr	x8, [x8]
+    42a8:      	tbnz	x8, #0x3f, 0x42cc <sys_exit_submit+0x1cc>
+    42ac:      	mov	x8, xzr
+    42b0:      	tbnz	x8, #0x3f, 0x42d4 <sys_exit_submit+0x1d4>
+    42b4:      	mov	x8, xzr
+    42b8:      	add	x8, x8, #0x100
+    42bc:      	tbnz	x8, #0x3f, 0x42e0 <sys_exit_submit+0x1e0>
+    42c0:      	b	0x42f8 <sys_exit_submit+0x1f8>
+    42c4:      	mov	x8, xzr
+    42c8:      	tbz	x8, #0x3f, 0x42ac <sys_exit_submit+0x1ac>
+    42cc:      	ldr	x8, [x8]
+    42d0:      	tbz	x8, #0x3f, 0x42b4 <sys_exit_submit+0x1b4>
+    42d4:      	ldr	x8, [x8]
+    42d8:      	add	x8, x8, #0x100
+    42dc:      	tbz	x8, #0x3f, 0x42f8 <sys_exit_submit+0x1f8>
+    42e0:      	ldr	x8, [x8]
+    42e4:      	cbz	x8, 0x42f8 <sys_exit_submit+0x1f8>
+    42e8:      	add	x8, x8, #0x60
+    42ec:      	tbz	x8, #0x3f, 0x42f8 <sys_exit_submit+0x1f8>
+    42f0:      	ldr	x0, [x8]
+    42f4:      	b	0x42fc <sys_exit_submit+0x1fc>
+    42f8:      	mov	x0, xzr
+    42fc:      	str	x0, [x20, #0x10]
+    4300:      	str	x0, [x27, #0x8]
+    4304:      	add	x1, sp, #0x48
+    4308:      	str	w0, [sp, #0x48]
+    430c:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		000000000000430c:  R_AARCH64_ADR_GOT_PAGE	containers_map
+    4310:      	ldr	x0, [x0]
+		0000000000004310:  R_AARCH64_LD64_GOT_LO12_NC	containers_map
+    4314:      	bl	0x4314 <sys_exit_submit+0x214>
+		0000000000004314:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4318:      	cbz	x0, 0x433c <sys_exit_submit+0x23c>
+    431c:      	ldrb	w8, [x0]
+    4320:      	strb	w8, [x27, #0xb1]
+    4324:      	orr	w8, w8, #0x2
+    4328:      	cmp	w8, #0x3
+    432c:      	b.ne	0x433c <sys_exit_submit+0x23c>
+    4330:      	ldr	w8, [x20, #0x5c]
+    4334:      	orr	w8, w8, #0x1
+    4338:      	str	w8, [x20, #0x5c]
+    433c:      	ldrh	w8, [x20, #0x7e]
+    4340:      	ldrh	w9, [x19, #0xe]
+    4344:      	cmp	w8, w9
+    4348:      	b.ne	0x4fa8 <sys_exit_submit+0xea8>
+    434c:      	mov	x9, #-0x1               // =-1
+    4350:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004350:  R_AARCH64_ADR_GOT_PAGE	events_map_version
+    4354:      	add	x1, sp, #0x38
+    4358:      	str	x9, [x20, #0x80]
+    435c:      	ldr	w10, [x27, #0x68]
+    4360:      	strh	wzr, [x28, #0xd8a]
+    4364:      	strb	wzr, [x20, #0x88]
+    4368:      	stp	x9, x9, [x29]
+    436c:      	str	x9, [x20, #0x7dd8]
+    4370:      	strh	w8, [sp, #0x38]
+    4374:      	str	w10, [x20, #0x70]
+    4378:      	stp	x9, x9, [x29, #0x10]
+    437c:      	stp	x9, x9, [x29, #0x20]
+    4380:      	stp	x9, x9, [x29, #0x30]
+    4384:      	str	w10, [sp, #0x48]
+    4388:      	ldr	x0, [x0]
+		0000000000004388:  R_AARCH64_LD64_GOT_LO12_NC	events_map_version
+    438c:      	bl	0x438c <sys_exit_submit+0x28c>
+		000000000000438c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4390:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4394:      	add	x1, sp, #0x48
+    4398:      	bl	0x4398 <sys_exit_submit+0x298>
+		0000000000004398:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    439c:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    43a0:      	ldr	x8, [x0, #0x8]
+    43a4:      	str	x8, [x20, #0x7de0]
+    43a8:      	ldr	x8, [x0]
+    43ac:      	str	x8, [x20, #0x7dd8]
+    43b0:      	str	x8, [x20, #0x80]
+    43b4:      	ldp	x9, x10, [x0, #0x10]
+    43b8:      	str	x10, [x20, #0x7df0]
+    43bc:      	str	x9, [x20, #0x7de8]
+    43c0:      	ldp	x9, x10, [x0, #0x20]
+    43c4:      	ldp	x11, x12, [x0, #0x30]
+    43c8:      	str	x12, [x20, #0x7e10]
+    43cc:      	str	x11, [x20, #0x7e08]
+    43d0:      	str	x10, [x20, #0x7e00]
+    43d4:      	str	x9, [x20, #0x7df8]
+    43d8:      	ldr	w10, [x20, #0x24]
+    43dc:      	ldr	x9, [x23, #0x8]
+    43e0:      	str	x9, [sp, #0x38]
+    43e4:      	ldr	w9, [x19]
+    43e8:      	cmp	w9, w10
+    43ec:      	b.ne	0x4408 <sys_exit_submit+0x308>
+    43f0:      	mov	x9, xzr
+    43f4:      	ands	x8, x8, xzr
+    43f8:      	str	x8, [x20, #0x80]
+    43fc:      	ldr	w2, [x27, #0x68]
+    4400:      	b.ne	0x4bec <sys_exit_submit+0xaec>
+    4404:      	b	0x6694 <sys_exit_submit+0x2594>
+    4408:      	ldr	x8, [x20, #0x7e50]
+    440c:      	str	x19, [sp, #0x20]
+    4410:      	cbz	x8, 0x4698 <sys_exit_submit+0x598>
+    4414:      	ldrb	w9, [x27, #0xb1]
+    4418:      	ldr	x10, [x20, #0x7ec0]
+    441c:      	and	w9, w9, #0xfffffffd
+    4420:      	cmp	w9, #0x1
+    4424:      	cinv	x9, x10, eq
+    4428:      	orn	x19, x9, x8
+    442c:      	ldr	x8, [x20, #0x7e58]
+    4430:      	cbz	x8, 0x444c <sys_exit_submit+0x34c>
+    4434:      	ldrb	w9, [x27, #0xb1]
+    4438:      	ldr	x10, [x20, #0x7ec8]
+    443c:      	cmp	w9, #0x3
+    4440:      	cinv	x9, x10, eq
+    4444:      	orn	x8, x9, x8
+    4448:      	and	x19, x8, x19
+    444c:      	ldr	x8, [x20, #0x7e60]
+    4450:      	cbz	x8, 0x4470 <sys_exit_submit+0x370>
+    4454:      	ldr	w9, [x20, #0x5c]
+    4458:      	ldr	x10, [x20, #0x7ed0]
+    445c:      	and	x9, x9, #0x1
+    4460:      	neg	x9, x9
+    4464:      	eor	x9, x10, x9
+    4468:      	orn	x8, x9, x8
+    446c:      	and	x19, x8, x19
+    4470:      	ldr	x8, [x20, #0x7e68]
+    4474:      	stp	x27, x28, [sp, #0x10]
+    4478:      	str	x24, [sp, #0x8]
+    447c:      	cbz	x8, 0x449c <sys_exit_submit+0x39c>
+    4480:      	ldr	x10, [sp, #0x30]
+    4484:      	ldr	x9, [x20, #0x7ed8]
+    4488:      	ldrsb	x10, [x10]
+    448c:      	neg	x10, x10
+    4490:      	eor	x9, x9, x10
+    4494:      	orn	x8, x9, x8
+    4498:      	and	x19, x8, x19
+    449c:      	ldrh	w28, [x20, #0x7e]
+    44a0:      	ldr	x24, [x20, #0x7e20]
+    44a4:      	str	x25, [sp, #0x28]
+    44a8:      	cbz	x24, 0x45c0 <sys_exit_submit+0x4c0>
+    44ac:      	ldr	x8, [x20, #0x7e90]
+    44b0:      	strh	w28, [sp, #0x48]
+    44b4:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		00000000000044b4:  R_AARCH64_ADR_GOT_PAGE	pid_filter_version
+    44b8:      	add	x1, sp, #0x48
+    44bc:      	ldr	x22, [x20, #0x7f08]
+    44c0:      	ldr	x21, [x20, #0x7f10]
+    44c4:      	str	x8, [sp]
+    44c8:      	ldr	x0, [x0]
+		00000000000044c8:  R_AARCH64_LD64_GOT_LO12_NC	pid_filter_version
+    44cc:      	bl	0x44cc <sys_exit_submit+0x3cc>
+		00000000000044cc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    44d0:      	ldr	w8, [x20, #0x24]
+    44d4:      	mov	x25, x0
+    44d8:      	mov	w27, w28
+    44dc:      	str	x8, [sp, #0x48]
+    44e0:      	cbz	x0, 0x4510 <sys_exit_submit+0x410>
+    44e4:      	add	x1, sp, #0x48
+    44e8:      	mov	x0, x25
+    44ec:      	bl	0x44ec <sys_exit_submit+0x3ec>
+		00000000000044ec:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    44f0:      	cbz	x0, 0x4510 <sys_exit_submit+0x410>
+    44f4:      	ldp	x28, x8, [x0]
+    44f8:      	mvn	x8, x8
+    44fc:      	ldr	x9, [sp, #0x48]
+    4500:      	sub	x22, x22, #0x1
+    4504:      	cmp	x22, x9
+    4508:      	b.hs	0x4528 <sys_exit_submit+0x428>
+    450c:      	b	0x4544 <sys_exit_submit+0x444>
+    4510:      	mov	x28, xzr
+    4514:      	mov	x8, #-0x1               // =-1
+    4518:      	ldr	x9, [sp, #0x48]
+    451c:      	sub	x22, x22, #0x1
+    4520:      	cmp	x22, x9
+    4524:      	b.lo	0x4544 <sys_exit_submit+0x444>
+    4528:      	cmn	x21, #0x1
+    452c:      	b.eq	0x4538 <sys_exit_submit+0x438>
+    4530:      	cmp	x9, x21
+    4534:      	b.ls	0x4544 <sys_exit_submit+0x444>
+    4538:      	ldr	x9, [sp]
+    453c:      	and	x8, x8, x9
+    4540:      	orr	x28, x8, x28
+    4544:      	ldr	w8, [x20, #0x28]
+    4548:      	str	x8, [sp, #0x48]
+    454c:      	cbz	x25, 0x457c <sys_exit_submit+0x47c>
+    4550:      	add	x1, sp, #0x48
+    4554:      	mov	x0, x25
+    4558:      	bl	0x4558 <sys_exit_submit+0x458>
+		0000000000004558:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    455c:      	cbz	x0, 0x457c <sys_exit_submit+0x47c>
+    4560:      	ldp	x8, x9, [x0]
+    4564:      	mvn	x9, x9
+    4568:      	ldr	x11, [sp, #0x48]
+    456c:      	mvn	x10, x24
+    4570:      	cmp	x22, x11
+    4574:      	b.hs	0x4594 <sys_exit_submit+0x494>
+    4578:      	b	0x45b0 <sys_exit_submit+0x4b0>
+    457c:      	mov	x8, xzr
+    4580:      	mov	x9, #-0x1               // =-1
+    4584:      	ldr	x11, [sp, #0x48]
+    4588:      	mvn	x10, x24
+    458c:      	cmp	x22, x11
+    4590:      	b.lo	0x45b0 <sys_exit_submit+0x4b0>
+    4594:      	cmn	x21, #0x1
+    4598:      	b.eq	0x45a4 <sys_exit_submit+0x4a4>
+    459c:      	cmp	x11, x21
+    45a0:      	b.ls	0x45b0 <sys_exit_submit+0x4b0>
+    45a4:      	ldr	x11, [sp]
+    45a8:      	and	x9, x9, x11
+    45ac:      	orr	x8, x9, x8
+    45b0:      	orr	x9, x28, x10
+    45b4:      	mov	w28, w27
+    45b8:      	orr	x8, x9, x8
+    45bc:      	and	x19, x8, x19
+    45c0:      	ldr	x8, [x20, #0x7e18]
+    45c4:      	cbz	x8, 0x46a8 <sys_exit_submit+0x5a8>
+    45c8:      	bl	0x45c8 <sys_exit_submit+0x4c8>
+		00000000000045c8:  R_AARCH64_CALL26	bpf_get_current_uid_gid
+    45cc:      	str	w0, [x20, #0x30]
+    45d0:      	strh	w28, [sp, #0x48]
+    45d4:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		00000000000045d4:  R_AARCH64_ADR_GOT_PAGE	uid_filter_version
+    45d8:      	ldr	x21, [x20, #0x7e88]
+    45dc:      	add	x1, sp, #0x48
+    45e0:      	ldr	x25, [x20, #0x7e18]
+    45e4:      	ldr	x24, [x20, #0x7ef8]
+    45e8:      	ldr	x22, [x20, #0x7f00]
+    45ec:      	ldr	x0, [x0]
+		00000000000045ec:  R_AARCH64_LD64_GOT_LO12_NC	uid_filter_version
+    45f0:      	bl	0x45f0 <sys_exit_submit+0x4f0>
+		00000000000045f0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    45f4:      	ldr	w8, [x20, #0x30]
+    45f8:      	str	x8, [sp, #0x48]
+    45fc:      	cbz	x0, 0x4660 <sys_exit_submit+0x560>
+    4600:      	add	x1, sp, #0x48
+    4604:      	bl	0x4604 <sys_exit_submit+0x504>
+		0000000000004604:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4608:      	cbz	x0, 0x4660 <sys_exit_submit+0x560>
+    460c:      	ldp	x8, x9, [x0]
+    4610:      	mvn	x9, x9
+    4614:      	ldr	x11, [sp, #0x48]
+    4618:      	sub	x12, x24, #0x1
+    461c:      	mvn	x10, x25
+    4620:      	cmp	x12, x11
+    4624:      	b.lo	0x467c <sys_exit_submit+0x57c>
+    4628:      	ldr	x24, [sp, #0x8]
+    462c:      	ldr	x25, [sp, #0x28]
+    4630:      	cmn	x22, #0x1
+    4634:      	b.eq	0x4640 <sys_exit_submit+0x540>
+    4638:      	cmp	x11, x22
+    463c:      	b.ls	0x4648 <sys_exit_submit+0x548>
+    4640:      	and	x9, x9, x21
+    4644:      	orr	x8, x9, x8
+    4648:      	ldr	x27, [sp, #0x10]
+    464c:      	orr	x8, x8, x10
+    4650:      	and	x19, x8, x19
+    4654:      	ldr	x8, [x20, #0x7e28]
+    4658:      	cbnz	x8, 0x46b8 <sys_exit_submit+0x5b8>
+    465c:      	b	0x4768 <sys_exit_submit+0x668>
+    4660:      	mov	x8, xzr
+    4664:      	mov	x9, #-0x1               // =-1
+    4668:      	ldr	x11, [sp, #0x48]
+    466c:      	sub	x12, x24, #0x1
+    4670:      	mvn	x10, x25
+    4674:      	cmp	x12, x11
+    4678:      	b.hs	0x4628 <sys_exit_submit+0x528>
+    467c:      	ldp	x24, x27, [sp, #0x8]
+    4680:      	ldr	x25, [sp, #0x28]
+    4684:      	orr	x8, x8, x10
+    4688:      	and	x19, x8, x19
+    468c:      	ldr	x8, [x20, #0x7e28]
+    4690:      	cbnz	x8, 0x46b8 <sys_exit_submit+0x5b8>
+    4694:      	b	0x4768 <sys_exit_submit+0x668>
+    4698:      	mov	x19, #-0x1              // =-1
+    469c:      	ldr	x8, [x20, #0x7e58]
+    46a0:      	cbnz	x8, 0x4434 <sys_exit_submit+0x334>
+    46a4:      	b	0x444c <sys_exit_submit+0x34c>
+    46a8:      	ldp	x24, x27, [sp, #0x8]
+    46ac:      	ldr	x25, [sp, #0x28]
+    46b0:      	ldr	x8, [x20, #0x7e28]
+    46b4:      	cbz	x8, 0x4768 <sys_exit_submit+0x668>
+    46b8:      	ldr	x8, [x20, #0x7dd0]
+    46bc:      	add	x8, x8, #0xb50
+    46c0:      	tbz	x8, #0x3f, 0x46e4 <sys_exit_submit+0x5e4>
+    46c4:      	ldr	x8, [x8]
+    46c8:      	add	x8, x8, #0x18
+    46cc:      	tbnz	x8, #0x3f, 0x46f0 <sys_exit_submit+0x5f0>
+    46d0:      	mov	x8, xzr
+    46d4:      	add	x8, x8, #0x58
+    46d8:      	tbnz	x8, #0x3f, 0x46fc <sys_exit_submit+0x5fc>
+    46dc:      	mov	w8, wzr
+    46e0:      	b	0x4700 <sys_exit_submit+0x600>
+    46e4:      	mov	x8, xzr
+    46e8:      	add	x8, x8, #0x18
+    46ec:      	tbz	x8, #0x3f, 0x46d0 <sys_exit_submit+0x5d0>
+    46f0:      	ldr	x8, [x8]
+    46f4:      	add	x8, x8, #0x58
+    46f8:      	tbz	x8, #0x3f, 0x46dc <sys_exit_submit+0x5dc>
+    46fc:      	ldr	w8, [x8]
+    4700:      	mov	x25, x20
+    4704:      	strh	w28, [sp, #0x48]
+    4708:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004708:  R_AARCH64_ADR_GOT_PAGE	mnt_ns_filter_version
+    470c:      	add	x1, sp, #0x48
+    4710:      	str	w8, [x25, #0x34]!
+    4714:      	mov	w8, #0x7e64             // =32356
+    4718:      	ldr	x21, [x25, x8]
+    471c:      	mov	w8, #0x7df4             // =32244
+    4720:      	ldr	x8, [x25, x8]
+    4724:      	ldr	x0, [x0]
+		0000000000004724:  R_AARCH64_LD64_GOT_LO12_NC	mnt_ns_filter_version
+    4728:      	mvn	x22, x8
+    472c:      	bl	0x472c <sys_exit_submit+0x62c>
+		000000000000472c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4730:      	cbz	x0, 0x474c <sys_exit_submit+0x64c>
+    4734:      	mov	x1, x25
+    4738:      	bl	0x4738 <sys_exit_submit+0x638>
+		0000000000004738:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    473c:      	cbz	x0, 0x474c <sys_exit_submit+0x64c>
+    4740:      	ldp	x8, x9, [x0]
+    4744:      	mvn	x9, x9
+    4748:      	b	0x4754 <sys_exit_submit+0x654>
+    474c:      	mov	x8, xzr
+    4750:      	mov	x9, #-0x1               // =-1
+    4754:      	ldr	x25, [sp, #0x28]
+    4758:      	and	x9, x9, x21
+    475c:      	orr	x9, x9, x22
+    4760:      	orr	x8, x9, x8
+    4764:      	and	x19, x8, x19
+    4768:      	ldr	x8, [x20, #0x7e30]
+    476c:      	cbz	x8, 0x4838 <sys_exit_submit+0x738>
+    4770:      	ldr	x8, [x20, #0x7dd0]
+    4774:      	add	x8, x8, #0x938
+    4778:      	tbz	x8, #0x3f, 0x47ac <sys_exit_submit+0x6ac>
+    477c:      	ldr	x8, [x8]
+    4780:      	add	x9, x8, #0x4
+    4784:      	tbnz	x9, #0x3f, 0x47b8 <sys_exit_submit+0x6b8>
+    4788:      	mov	w9, wzr
+    478c:      	add	x8, x8, wzr, uxtw #4
+    4790:      	add	x8, x8, #0x88
+    4794:      	tbnz	x8, #0x3f, 0x47c8 <sys_exit_submit+0x6c8>
+    4798:      	mov	x8, xzr
+    479c:      	add	x8, x8, #0x158
+    47a0:      	tbnz	x8, #0x3f, 0x47d4 <sys_exit_submit+0x6d4>
+    47a4:      	mov	w8, wzr
+    47a8:      	b	0x47d8 <sys_exit_submit+0x6d8>
+    47ac:      	mov	x8, xzr
+    47b0:      	add	x9, x8, #0x4
+    47b4:      	tbz	x9, #0x3f, 0x4788 <sys_exit_submit+0x688>
+    47b8:      	ldr	w9, [x9]
+    47bc:      	add	x8, x8, w9, uxtw #4
+    47c0:      	add	x8, x8, #0x88
+    47c4:      	tbz	x8, #0x3f, 0x4798 <sys_exit_submit+0x698>
+    47c8:      	ldr	x8, [x8]
+    47cc:      	add	x8, x8, #0x158
+    47d0:      	tbz	x8, #0x3f, 0x47a4 <sys_exit_submit+0x6a4>
+    47d4:      	ldr	w8, [x8]
+    47d8:      	mov	x25, x20
+    47dc:      	strh	w28, [sp, #0x48]
+    47e0:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		00000000000047e0:  R_AARCH64_ADR_GOT_PAGE	pid_ns_filter_version
+    47e4:      	add	x1, sp, #0x48
+    47e8:      	str	w8, [x25, #0x38]!
+    47ec:      	ldr	x21, [x25, #0x7e68]
+    47f0:      	ldr	x8, [x25, #0x7df8]
+    47f4:      	ldr	x0, [x0]
+		00000000000047f4:  R_AARCH64_LD64_GOT_LO12_NC	pid_ns_filter_version
+    47f8:      	mvn	x22, x8
+    47fc:      	bl	0x47fc <sys_exit_submit+0x6fc>
+		00000000000047fc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4800:      	cbz	x0, 0x481c <sys_exit_submit+0x71c>
+    4804:      	mov	x1, x25
+    4808:      	bl	0x4808 <sys_exit_submit+0x708>
+		0000000000004808:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    480c:      	cbz	x0, 0x481c <sys_exit_submit+0x71c>
+    4810:      	ldp	x8, x9, [x0]
+    4814:      	mvn	x9, x9
+    4818:      	b	0x4824 <sys_exit_submit+0x724>
+    481c:      	mov	x8, xzr
+    4820:      	mov	x9, #-0x1               // =-1
+    4824:      	ldr	x25, [sp, #0x28]
+    4828:      	and	x9, x9, x21
+    482c:      	orr	x9, x9, x22
+    4830:      	orr	x8, x9, x8
+    4834:      	and	x19, x8, x19
+    4838:      	ldr	x8, [x20, #0x7e38]
+    483c:      	cbz	x8, 0x4a20 <sys_exit_submit+0x920>
+    4840:      	ldr	x8, [x20, #0x7dd0]
+    4844:      	add	x8, x8, #0xb50
+    4848:      	tbz	x8, #0x3f, 0x4868 <sys_exit_submit+0x768>
+    484c:      	ldr	x8, [x8]
+    4850:      	add	x8, x8, #0x8
+    4854:      	tbnz	x8, #0x3f, 0x4874 <sys_exit_submit+0x774>
+    4858:      	mov	x8, xzr
+    485c:      	add	x8, x8, #0x41
+    4860:      	tbnz	x8, #0x3f, 0x4880 <sys_exit_submit+0x780>
+    4864:      	b	0x48c4 <sys_exit_submit+0x7c4>
+    4868:      	mov	x8, xzr
+    486c:      	add	x8, x8, #0x8
+    4870:      	tbz	x8, #0x3f, 0x4858 <sys_exit_submit+0x758>
+    4874:      	ldr	x8, [x8]
+    4878:      	add	x8, x8, #0x41
+    487c:      	tbz	x8, #0x3f, 0x48c4 <sys_exit_submit+0x7c4>
+    4880:      	ldr	x9, [x8]
+    4884:      	str	x9, [sp, #0x48]
+    4888:      	ldr	x9, [x8, #0x8]
+    488c:      	str	x9, [sp, #0x50]
+    4890:      	ldr	x9, [x8, #0x10]
+    4894:      	str	x9, [sp, #0x58]
+    4898:      	ldr	x9, [x8, #0x18]
+    489c:      	str	x9, [sp, #0x60]
+    48a0:      	ldr	x9, [x8, #0x20]
+    48a4:      	str	x9, [sp, #0x68]
+    48a8:      	ldr	x9, [x8, #0x28]
+    48ac:      	str	x9, [sp, #0x70]
+    48b0:      	ldr	x9, [x8, #0x30]
+    48b4:      	str	x9, [sp, #0x78]
+    48b8:      	ldr	x9, [x8, #0x38]
+    48bc:      	str	x9, [sp, #0x80]
+    48c0:      	ldrb	w8, [x8, #0x40]
+    48c4:      	add	x8, sp, #0x48
+    48c8:      	tbz	x8, #0x3f, 0x49c4 <sys_exit_submit+0x8c4>
+    48cc:      	ldrb	w9, [x8]
+    48d0:      	tst	w9, #0xff
+    48d4:      	sturb	w9, [x20, #0x4c]
+    48d8:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    48dc:      	ldrb	w9, [x8, #0x1]
+    48e0:      	tst	w9, #0xff
+    48e4:      	strb	w9, [x20, #0x4d]
+    48e8:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    48ec:      	ldrb	w9, [x8, #0x2]
+    48f0:      	tst	w9, #0xff
+    48f4:      	strb	w9, [x20, #0x4e]
+    48f8:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    48fc:      	ldrb	w9, [x8, #0x3]
+    4900:      	tst	w9, #0xff
+    4904:      	strb	w9, [x20, #0x4f]
+    4908:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    490c:      	ldrb	w9, [x8, #0x4]
+    4910:      	tst	w9, #0xff
+    4914:      	strb	w9, [x20, #0x50]
+    4918:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    491c:      	ldrb	w9, [x8, #0x5]
+    4920:      	tst	w9, #0xff
+    4924:      	strb	w9, [x20, #0x51]
+    4928:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    492c:      	ldrb	w9, [x8, #0x6]
+    4930:      	tst	w9, #0xff
+    4934:      	strb	w9, [x20, #0x52]
+    4938:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    493c:      	ldrb	w9, [x8, #0x7]
+    4940:      	tst	w9, #0xff
+    4944:      	strb	w9, [x20, #0x53]
+    4948:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    494c:      	ldrb	w9, [x8, #0x8]
+    4950:      	tst	w9, #0xff
+    4954:      	strb	w9, [x20, #0x54]
+    4958:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    495c:      	ldrb	w9, [x8, #0x9]
+    4960:      	tst	w9, #0xff
+    4964:      	strb	w9, [x20, #0x55]
+    4968:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    496c:      	ldrb	w9, [x8, #0xa]
+    4970:      	tst	w9, #0xff
+    4974:      	strb	w9, [x20, #0x56]
+    4978:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    497c:      	ldrb	w9, [x8, #0xb]
+    4980:      	tst	w9, #0xff
+    4984:      	strb	w9, [x20, #0x57]
+    4988:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    498c:      	ldrb	w9, [x8, #0xc]
+    4990:      	tst	w9, #0xff
+    4994:      	strb	w9, [x20, #0x58]
+    4998:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    499c:      	ldrb	w9, [x8, #0xd]
+    49a0:      	tst	w9, #0xff
+    49a4:      	strb	w9, [x20, #0x59]
+    49a8:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    49ac:      	ldrb	w8, [x8, #0xe]
+    49b0:      	tst	w8, #0xff
+    49b4:      	strb	w8, [x20, #0x5a]
+    49b8:      	b.eq	0x49cc <sys_exit_submit+0x8cc>
+    49bc:      	strb	wzr, [x20, #0x5b]
+    49c0:      	b	0x49cc <sys_exit_submit+0x8cc>
+    49c4:      	stur	xzr, [x20, #0x54]
+    49c8:      	stur	xzr, [x20, #0x4c]
+    49cc:      	strh	w28, [sp, #0x48]
+    49d0:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		00000000000049d0:  R_AARCH64_ADR_GOT_PAGE	uts_ns_filter_version
+    49d4:      	ldr	x21, [x20, #0x7ea8]
+    49d8:      	add	x1, sp, #0x48
+    49dc:      	ldr	x8, [x20, #0x7e38]
+    49e0:      	mvn	x22, x8
+    49e4:      	ldr	x0, [x0]
+		00000000000049e4:  R_AARCH64_LD64_GOT_LO12_NC	uts_ns_filter_version
+    49e8:      	bl	0x49e8 <sys_exit_submit+0x8e8>
+		00000000000049e8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    49ec:      	cbz	x0, 0x4a08 <sys_exit_submit+0x908>
+    49f0:      	add	x1, x20, #0x4c
+    49f4:      	bl	0x49f4 <sys_exit_submit+0x8f4>
+		00000000000049f4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    49f8:      	cbz	x0, 0x4a08 <sys_exit_submit+0x908>
+    49fc:      	ldp	x8, x9, [x0]
+    4a00:      	mvn	x9, x9
+    4a04:      	b	0x4a10 <sys_exit_submit+0x910>
+    4a08:      	mov	x8, xzr
+    4a0c:      	mov	x9, #-0x1               // =-1
+    4a10:      	and	x9, x9, x21
+    4a14:      	orr	x9, x9, x22
+    4a18:      	orr	x8, x9, x8
+    4a1c:      	and	x19, x8, x19
+    4a20:      	ldr	x8, [x20, #0x7e40]
+    4a24:      	cbz	x8, 0x4a88 <sys_exit_submit+0x988>
+    4a28:      	add	x0, x20, #0x3c
+    4a2c:      	mov	w1, #0x10               // =16
+    4a30:      	bl	0x4a30 <sys_exit_submit+0x930>
+		0000000000004a30:  R_AARCH64_CALL26	bpf_get_current_comm
+    4a34:      	strh	w28, [sp, #0x48]
+    4a38:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004a38:  R_AARCH64_ADR_GOT_PAGE	comm_filter_version
+    4a3c:      	ldr	x21, [x20, #0x7eb0]
+    4a40:      	add	x1, sp, #0x48
+    4a44:      	ldr	x8, [x20, #0x7e40]
+    4a48:      	mvn	x22, x8
+    4a4c:      	ldr	x0, [x0]
+		0000000000004a4c:  R_AARCH64_LD64_GOT_LO12_NC	comm_filter_version
+    4a50:      	bl	0x4a50 <sys_exit_submit+0x950>
+		0000000000004a50:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4a54:      	cbz	x0, 0x4a70 <sys_exit_submit+0x970>
+    4a58:      	add	x1, x20, #0x3c
+    4a5c:      	bl	0x4a5c <sys_exit_submit+0x95c>
+		0000000000004a5c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4a60:      	cbz	x0, 0x4a70 <sys_exit_submit+0x970>
+    4a64:      	ldp	x8, x9, [x0]
+    4a68:      	mvn	x9, x9
+    4a6c:      	b	0x4a78 <sys_exit_submit+0x978>
+    4a70:      	mov	x8, xzr
+    4a74:      	mov	x9, #-0x1               // =-1
+    4a78:      	and	x9, x9, x21
+    4a7c:      	orr	x9, x9, x22
+    4a80:      	orr	x8, x9, x8
+    4a84:      	and	x19, x8, x19
+    4a88:      	ldr	x8, [x20, #0x7e48]
+    4a8c:      	cbz	x8, 0x4ae8 <sys_exit_submit+0x9e8>
+    4a90:      	ldr	x9, [x20, #0x10]
+    4a94:      	strh	w28, [sp, #0x9c]
+    4a98:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004a98:  R_AARCH64_ADR_GOT_PAGE	cgroup_id_filter_version
+    4a9c:      	add	x1, sp, #0x9c
+    4aa0:      	mvn	x22, x8
+    4aa4:      	ldr	x21, [x20, #0x7eb8]
+    4aa8:      	str	w9, [sp, #0x48]
+    4aac:      	ldr	x0, [x0]
+		0000000000004aac:  R_AARCH64_LD64_GOT_LO12_NC	cgroup_id_filter_version
+    4ab0:      	bl	0x4ab0 <sys_exit_submit+0x9b0>
+		0000000000004ab0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4ab4:      	cbz	x0, 0x4ad0 <sys_exit_submit+0x9d0>
+    4ab8:      	add	x1, sp, #0x48
+    4abc:      	bl	0x4abc <sys_exit_submit+0x9bc>
+		0000000000004abc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4ac0:      	cbz	x0, 0x4ad0 <sys_exit_submit+0x9d0>
+    4ac4:      	ldp	x8, x9, [x0]
+    4ac8:      	mvn	x9, x9
+    4acc:      	b	0x4ad8 <sys_exit_submit+0x9d8>
+    4ad0:      	mov	x8, xzr
+    4ad4:      	mov	x9, #-0x1               // =-1
+    4ad8:      	and	x9, x9, x21
+    4adc:      	orr	x9, x9, x22
+    4ae0:      	orr	x8, x9, x8
+    4ae4:      	and	x19, x8, x19
+    4ae8:      	ldr	x8, [x20, #0x7e70]
+    4aec:      	cbz	x8, 0x4b40 <sys_exit_submit+0xa40>
+    4af0:      	strh	w28, [sp, #0x48]
+    4af4:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004af4:  R_AARCH64_ADR_GOT_PAGE	process_tree_map_version
+    4af8:      	ldr	x21, [x20, #0x7ee0]
+    4afc:      	add	x1, sp, #0x48
+    4b00:      	mvn	x22, x8
+    4b04:      	ldr	x0, [x0]
+		0000000000004b04:  R_AARCH64_LD64_GOT_LO12_NC	process_tree_map_version
+    4b08:      	bl	0x4b08 <sys_exit_submit+0xa08>
+		0000000000004b08:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4b0c:      	cbz	x0, 0x4b28 <sys_exit_submit+0xa28>
+    4b10:      	mov	x1, x25
+    4b14:      	bl	0x4b14 <sys_exit_submit+0xa14>
+		0000000000004b14:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4b18:      	cbz	x0, 0x4b28 <sys_exit_submit+0xa28>
+    4b1c:      	ldp	x8, x9, [x0]
+    4b20:      	mvn	x9, x9
+    4b24:      	b	0x4b30 <sys_exit_submit+0xa30>
+    4b28:      	mov	x8, xzr
+    4b2c:      	mov	x9, #-0x1               // =-1
+    4b30:      	and	x9, x9, x21
+    4b34:      	orr	x9, x9, x22
+    4b38:      	orr	x8, x9, x8
+    4b3c:      	and	x19, x8, x19
+    4b40:      	ldr	x8, [x20, #0x7e78]
+    4b44:      	cbz	x8, 0x4cb0 <sys_exit_submit+0xbb0>
+    4b48:      	strh	w28, [sp, #0x48]
+    4b4c:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004b4c:  R_AARCH64_ADR_GOT_PAGE	binary_filter_version
+    4b50:      	ldr	x21, [x20, #0x7ee8]
+    4b54:      	add	x1, sp, #0x48
+    4b58:      	mvn	x22, x8
+    4b5c:      	ldr	x0, [x0]
+		0000000000004b5c:  R_AARCH64_LD64_GOT_LO12_NC	binary_filter_version
+    4b60:      	bl	0x4b60 <sys_exit_submit+0xa60>
+		0000000000004b60:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4b64:      	cbz	x0, 0x4cc0 <sys_exit_submit+0xbc0>
+    4b68:      	ldr	x8, [sp, #0x30]
+    4b6c:      	mov	x25, x23
+    4b70:      	mov	x23, x0
+    4b74:      	add	x1, x8, #0x14
+    4b78:      	bl	0x4b78 <sys_exit_submit+0xa78>
+		0000000000004b78:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4b7c:      	cbnz	x0, 0x4b94 <sys_exit_submit+0xa94>
+    4b80:      	ldr	x8, [sp, #0x30]
+    4b84:      	mov	x0, x23
+    4b88:      	add	x1, x8, #0x10
+    4b8c:      	bl	0x4b8c <sys_exit_submit+0xa8c>
+		0000000000004b8c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4b90:      	cbz	x0, 0x4d64 <sys_exit_submit+0xc64>
+    4b94:      	ldp	x8, x9, [x0]
+    4b98:      	mvn	x9, x9
+    4b9c:      	ldr	x28, [sp, #0x18]
+    4ba0:      	mov	x23, x25
+    4ba4:      	and	x9, x9, x21
+    4ba8:      	orr	x8, x8, x22
+    4bac:      	orr	x8, x8, x9
+    4bb0:      	and	x19, x8, x19
+    4bb4:      	ldr	x8, [x20, #0x7e80]
+    4bb8:      	cbz	x8, 0x4bcc <sys_exit_submit+0xacc>
+    4bbc:      	ldr	x9, [sp, #0x30]
+    4bc0:      	ldr	x9, [x9, #0x8]
+    4bc4:      	and	x8, x9, x8
+    4bc8:      	orr	x19, x8, x19
+    4bcc:      	ldr	x8, [x20, #0x7ef0]
+    4bd0:      	and	x9, x8, x19
+    4bd4:      	ldr	x8, [x20, #0x80]
+    4bd8:      	ldr	x19, [sp, #0x20]
+    4bdc:      	ands	x8, x8, x9
+    4be0:      	str	x8, [x20, #0x80]
+    4be4:      	ldr	w2, [x27, #0x68]
+    4be8:      	b.eq	0x6694 <sys_exit_submit+0x2594>
+    4bec:      	cmp	w2, #0xdd
+    4bf0:      	b.eq	0x6694 <sys_exit_submit+0x2594>
+    4bf4:      	cmp	w2, #0x119
+    4bf8:      	b.eq	0x6694 <sys_exit_submit+0x2594>
+    4bfc:      	ldr	x9, [x20, #0x7de0]
+    4c00:      	mov	x21, x23
+    4c04:      	mov	x22, x24
+    4c08:      	str	x19, [sp, #0x20]
+    4c0c:      	cbz	x9, 0x6978 <sys_exit_submit+0x2878>
+    4c10:      	and	w8, w9, #0xff
+    4c14:      	adrp	x25, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004c14:  R_AARCH64_ADR_PREL_PG_HI21	.rodata+0x8
+    4c18:      	add	x25, x25, #0x0
+		0000000000004c18:  R_AARCH64_ADD_ABS_LO12_NC	.rodata+0x8
+    4c1c:      	cmp	w8, #0xf
+    4c20:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    4c24:      	cbz	w8, 0x5300 <sys_exit_submit+0x1200>
+    4c28:      	and	x9, x9, #0xff
+    4c2c:      	mov	w10, #0x1               // =1
+    4c30:      	add	x23, x27, #0x70
+    4c34:      	ldr	w24, [x25, x9, lsl #2]
+    4c38:      	lsl	x9, x10, x9
+    4c3c:      	mov	w10, #0xa880            // =43136
+    4c40:      	tst	x9, x10
+    4c44:      	b.eq	0x4c4c <sys_exit_submit+0xb4c>
+    4c48:      	ldr	x23, [x23]
+    4c4c:      	mov	w10, #0x177e            // =6014
+    4c50:      	tst	x9, x10
+    4c54:      	b.eq	0x4ce8 <sys_exit_submit+0xbe8>
+    4c58:      	sub	w8, w24, #0x6f
+    4c5c:      	cmn	w8, #0x6e
+    4c60:      	b.lo	0x5300 <sys_exit_submit+0x1200>
+    4c64:      	ldrh	w9, [x28, #0xd8a]
+    4c68:      	ubfx	x8, x9, #8, #24
+    4c6c:      	cmp	w8, #0x7c
+    4c70:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    4c74:      	add	x8, x9, #0x1
+    4c78:      	add	x9, x20, x9
+    4c7c:      	strb	wzr, [x9, #0x89]
+    4c80:      	add	w19, w24, w8
+    4c84:      	mov	w9, #0x7d00             // =32000
+    4c88:      	cmp	w19, w9
+    4c8c:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    4c90:      	add	x8, x20, x8
+    4c94:      	add	x0, x8, #0x89
+    4c98:      	tbz	x23, #0x3f, 0x4d94 <sys_exit_submit+0xc94>
+    4c9c:      	tbz	x23, #0x3f, 0x4db4 <sys_exit_submit+0xcb4>
+    4ca0:      	cmp	w24, #0x8
+    4ca4:      	b.hs	0x4dfc <sys_exit_submit+0xcfc>
+    4ca8:      	mov	w8, wzr
+    4cac:      	b	0x4e1c <sys_exit_submit+0xd1c>
+    4cb0:      	ldr	x28, [sp, #0x18]
+    4cb4:      	ldr	x8, [x20, #0x7e80]
+    4cb8:      	cbnz	x8, 0x4bbc <sys_exit_submit+0xabc>
+    4cbc:      	b	0x4bcc <sys_exit_submit+0xacc>
+    4cc0:      	ldr	x28, [sp, #0x18]
+    4cc4:      	mov	x8, xzr
+    4cc8:      	mov	x9, #-0x1               // =-1
+    4ccc:      	and	x9, x9, x21
+    4cd0:      	mov	x8, x22
+    4cd4:      	orr	x8, x8, x9
+    4cd8:      	and	x19, x8, x19
+    4cdc:      	ldr	x8, [x20, #0x7e80]
+    4ce0:      	cbnz	x8, 0x4bbc <sys_exit_submit+0xabc>
+    4ce4:      	b	0x4bcc <sys_exit_submit+0xacc>
+    4ce8:      	cmp	w8, #0xf
+    4cec:      	b.eq	0x4d8c <sys_exit_submit+0xc8c>
+    4cf0:      	cmp	w8, #0xd
+    4cf4:      	b.eq	0x4d70 <sys_exit_submit+0xc70>
+    4cf8:      	cmp	w8, #0xb
+    4cfc:      	b.ne	0x4c58 <sys_exit_submit+0xb58>
+    4d00:      	ldrh	w8, [x28, #0xd8a]
+    4d04:      	ubfx	x9, x8, #8, #24
+    4d08:      	cmp	w9, #0x7c
+    4d0c:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    4d10:      	add	x8, x20, x8
+    4d14:      	mov	w9, #0x6cfb             // =27899
+    4d18:      	strb	wzr, [x8, #0x89]
+    4d1c:      	ldrh	w8, [x28, #0xd8a]
+    4d20:      	cmp	w8, w9
+    4d24:      	strh	w8, [x29]
+    4d28:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    4d2c:      	add	x8, x8, x20
+    4d30:      	add	x8, x8, #0x8e
+    4d34:      	tbz	x23, #0x3f, 0x4e60 <sys_exit_submit+0xd60>
+    4d38:      	tbz	x23, #0x3f, 0x50bc <sys_exit_submit+0xfbc>
+    4d3c:      	mov	x9, xzr
+    4d40:      	cmp	x9, #0xfff
+    4d44:      	b.eq	0x52c4 <sys_exit_submit+0x11c4>
+    4d48:      	add	x0, x9, #0x1
+    4d4c:      	ldrb	w10, [x23, x9]
+    4d50:      	tst	w10, #0xff
+    4d54:      	strb	w10, [x8, x9]
+    4d58:      	mov	x9, x0
+    4d5c:      	b.ne	0x4d40 <sys_exit_submit+0xc40>
+    4d60:      	b	0x4e70 <sys_exit_submit+0xd70>
+    4d64:      	mov	x8, xzr
+    4d68:      	mov	x9, #-0x1               // =-1
+    4d6c:      	b	0x4b9c <sys_exit_submit+0xa9c>
+    4d70:      	cbz	x23, 0x4da8 <sys_exit_submit+0xca8>
+    4d74:      	tbz	x23, #0x3f, 0x4dc4 <sys_exit_submit+0xcc4>
+    4d78:      	mov	x8, x23
+    4d7c:      	tbz	x8, #0x3f, 0x4e58 <sys_exit_submit+0xd58>
+    4d80:      	ldrh	w8, [x8]
+    4d84:      	strh	w8, [sp, #0x48]
+    4d88:      	b	0x4dd8 <sys_exit_submit+0xcd8>
+    4d8c:      	mov	w24, #0x10              // =16
+    4d90:      	b	0x4c64 <sys_exit_submit+0xb64>
+    4d94:      	mov	w1, w24
+    4d98:      	mov	x2, x23
+    4d9c:      	bl	0x4d9c <sys_exit_submit+0xc9c>
+		0000000000004d9c:  R_AARCH64_CALL26	bpf_probe_read_user
+    4da0:      	tbz	x0, #0x3f, 0x52f0 <sys_exit_submit+0x11f0>
+    4da4:      	b	0x5300 <sys_exit_submit+0x1200>
+    4da8:      	strh	wzr, [sp, #0x48]
+    4dac:      	add	x23, sp, #0x48
+    4db0:      	b	0x4c58 <sys_exit_submit+0xb58>
+    4db4:      	mov	w2, w24
+    4db8:      	mov	w1, wzr
+    4dbc:      	bl	0x4dbc <sys_exit_submit+0xcbc>
+		0000000000004dbc:  R_AARCH64_CALL26	memset
+    4dc0:      	b	0x5300 <sys_exit_submit+0x1200>
+    4dc4:      	add	x0, sp, #0x48
+    4dc8:      	mov	w1, #0x2                // =2
+    4dcc:      	mov	x2, x23
+    4dd0:      	bl	0x4dd0 <sys_exit_submit+0xcd0>
+		0000000000004dd0:  R_AARCH64_CALL26	bpf_probe_read_user
+    4dd4:      	ldrh	w8, [sp, #0x48]
+    4dd8:      	and	w8, w8, #0xffff
+    4ddc:      	cmp	w8, #0x1
+    4de0:      	b.eq	0x4e84 <sys_exit_submit+0xd84>
+    4de4:      	cmp	w8, #0xa
+    4de8:      	b.eq	0x4e7c <sys_exit_submit+0xd7c>
+    4dec:      	cmp	w8, #0x2
+    4df0:      	b.ne	0x4c58 <sys_exit_submit+0xb58>
+    4df4:      	mov	w24, #0x10              // =16
+    4df8:      	b	0x4c64 <sys_exit_submit+0xb64>
+    4dfc:      	mov	w9, wzr
+    4e00:      	ldr	x8, [x23, w9, uxtw]
+    4e04:      	str	x8, [x0, w9, uxtw]
+    4e08:      	add	w8, w9, #0x8
+    4e0c:      	add	w9, w9, #0x10
+    4e10:      	cmp	w9, w24
+    4e14:      	mov	w9, w8
+    4e18:      	b.ls	0x4e00 <sys_exit_submit+0xd00>
+    4e1c:      	tbnz	w24, #0x2, 0x4e2c <sys_exit_submit+0xd2c>
+    4e20:      	tbnz	w24, #0x1, 0x4e3c <sys_exit_submit+0xd3c>
+    4e24:      	tbnz	w24, #0x0, 0x4e4c <sys_exit_submit+0xd4c>
+    4e28:      	b	0x52f0 <sys_exit_submit+0x11f0>
+    4e2c:      	ldr	w9, [x23, w8, uxtw]
+    4e30:      	str	w9, [x0, w8, uxtw]
+    4e34:      	orr	w8, w8, #0x4
+    4e38:      	tbz	w24, #0x1, 0x4e24 <sys_exit_submit+0xd24>
+    4e3c:      	ldrh	w9, [x23, w8, uxtw]
+    4e40:      	strh	w9, [x0, w8, uxtw]
+    4e44:      	add	w8, w8, #0x2
+    4e48:      	tbz	w24, #0x0, 0x52f0 <sys_exit_submit+0x11f0>
+    4e4c:      	ldrb	w9, [x23, w8, uxtw]
+    4e50:      	strb	w9, [x0, w8, uxtw]
+    4e54:      	b	0x52f0 <sys_exit_submit+0x11f0>
+    4e58:      	strh	wzr, [sp, #0x48]
+    4e5c:      	b	0x4c58 <sys_exit_submit+0xb58>
+    4e60:      	mov	x0, x8
+    4e64:      	mov	w1, #0x1000             // =4096
+    4e68:      	mov	x2, x23
+    4e6c:      	bl	0x4e6c <sys_exit_submit+0xd6c>
+		0000000000004e6c:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    4e70:      	cmp	w0, #0x1
+    4e74:      	b.ge	0x52cc <sys_exit_submit+0x11cc>
+    4e78:      	b	0x5300 <sys_exit_submit+0x1200>
+    4e7c:      	mov	w24, #0x1c              // =28
+    4e80:      	b	0x4c64 <sys_exit_submit+0xb64>
+    4e84:      	mov	w24, #0x6e              // =110
+    4e88:      	b	0x4c64 <sys_exit_submit+0xb64>
+    4e8c:      	ldr	w8, [sp, #0x44]
+    4e90:      	str	wzr, [sp, #0x9c]
+    4e94:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004e94:  R_AARCH64_ADR_GOT_PAGE	scratch_map
+    4e98:      	add	x1, sp, #0x9c
+    4e9c:      	mov	x21, x24
+    4ea0:      	str	w8, [sp, #0x38]
+    4ea4:      	ldr	x0, [x0]
+		0000000000004ea4:  R_AARCH64_LD64_GOT_LO12_NC	scratch_map
+    4ea8:      	bl	0x4ea8 <sys_exit_submit+0xda8>
+		0000000000004ea8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4eac:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4eb0:      	ldr	w8, [sp, #0x38]
+    4eb4:      	mov	w1, wzr
+    4eb8:      	mov	w2, #0x170              // =368
+    4ebc:      	mov	x22, x0
+    4ec0:      	str	w8, [sp, #0x48]
+    4ec4:      	bl	0x4ec4 <sys_exit_submit+0xdc4>
+		0000000000004ec4:  R_AARCH64_CALL26	memset
+    4ec8:      	adrp	x24, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004ec8:  R_AARCH64_ADR_GOT_PAGE	proc_info_map
+    4ecc:      	add	x1, sp, #0x48
+    4ed0:      	mov	x2, x22
+    4ed4:      	ldr	x24, [x24]
+		0000000000004ed4:  R_AARCH64_LD64_GOT_LO12_NC	proc_info_map
+    4ed8:      	mov	w3, #0x1                // =1
+    4edc:      	mov	x0, x24
+    4ee0:      	bl	0x4ee0 <sys_exit_submit+0xde0>
+		0000000000004ee0:  R_AARCH64_CALL26	bpf_map_update_elem
+    4ee4:      	add	x1, sp, #0x38
+    4ee8:      	mov	x0, x24
+    4eec:      	bl	0x4eec <sys_exit_submit+0xdec>
+		0000000000004eec:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4ef0:      	mov	x24, x21
+    4ef4:      	str	x0, [sp, #0x30]
+    4ef8:      	cbnz	x0, 0x4268 <sys_exit_submit+0x168>
+    4efc:      	b	0x66a4 <sys_exit_submit+0x25a4>
+    4f00:      	ldr	w8, [sp, #0x40]
+    4f04:      	str	x23, [sp, #0x28]
+    4f08:      	adrp	x0, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004f08:  R_AARCH64_ADR_GOT_PAGE	scratch_map
+    4f0c:      	add	x1, sp, #0x9c
+    4f10:      	str	wzr, [sp, #0x9c]
+    4f14:      	str	w8, [sp, #0x38]
+    4f18:      	ldr	x0, [x0]
+		0000000000004f18:  R_AARCH64_LD64_GOT_LO12_NC	scratch_map
+    4f1c:      	bl	0x4f1c <sys_exit_submit+0xe1c>
+		0000000000004f1c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4f20:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4f24:      	ldr	w8, [sp, #0x38]
+    4f28:      	str	x19, [sp, #0x20]
+    4f2c:      	adrp	x22, 0x4000 <sys_exit_init+0x4b0>
+		0000000000004f2c:  R_AARCH64_ADR_GOT_PAGE	task_info_map
+    4f30:      	mov	x2, x0
+    4f34:      	add	x1, sp, #0x48
+    4f38:      	mov	w3, #0x1                // =1
+    4f3c:      	stp	xzr, xzr, [x0, #0x50]
+    4f40:      	str	xzr, [x0, #0xc0]
+    4f44:      	str	w8, [sp, #0x48]
+    4f48:      	stp	xzr, xzr, [x0]
+    4f4c:      	stp	xzr, xzr, [x0, #0x10]
+    4f50:      	stp	xzr, xzr, [x0, #0x20]
+    4f54:      	stp	xzr, xzr, [x0, #0x30]
+    4f58:      	stp	xzr, xzr, [x0, #0x40]
+    4f5c:      	stp	xzr, xzr, [x0, #0x60]
+    4f60:      	stp	xzr, xzr, [x0, #0x70]
+    4f64:      	stp	xzr, xzr, [x0, #0x80]
+    4f68:      	stp	xzr, xzr, [x0, #0x90]
+    4f6c:      	stp	xzr, xzr, [x0, #0xa0]
+    4f70:      	stp	xzr, xzr, [x0, #0xb0]
+    4f74:      	ldr	x22, [x22]
+		0000000000004f74:  R_AARCH64_LD64_GOT_LO12_NC	task_info_map
+    4f78:      	mov	x0, x22
+    4f7c:      	bl	0x4f7c <sys_exit_submit+0xe7c>
+		0000000000004f7c:  R_AARCH64_CALL26	bpf_map_update_elem
+    4f80:      	add	x1, sp, #0x38
+    4f84:      	mov	x0, x22
+    4f88:      	bl	0x4f88 <sys_exit_submit+0xe88>
+		0000000000004f88:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    4f8c:      	cbz	x0, 0x66a4 <sys_exit_submit+0x25a4>
+    4f90:      	ldr	x19, [x20, #0x7dd0]
+    4f94:      	add	x8, x19, #0x910
+    4f98:      	mov	x9, x8
+    4f9c:      	tbz	x9, #0x3f, 0x511c <sys_exit_submit+0x101c>
+    4fa0:      	ldr	x9, [x9]
+    4fa4:      	b	0x5120 <sys_exit_submit+0x1020>
+    4fa8:      	add	x8, x19, #0x10
+    4fac:      	tbz	x8, #0x3f, 0x50d0 <sys_exit_submit+0xfd0>
+    4fb0:      	ldr	x9, [x8]
+    4fb4:      	str	x9, [x20, #0x7e18]
+    4fb8:      	ldr	x9, [x8, #0x8]
+    4fbc:      	str	x9, [x20, #0x7e20]
+    4fc0:      	ldr	x9, [x8, #0x10]
+    4fc4:      	str	x9, [x20, #0x7e28]
+    4fc8:      	ldr	x9, [x8, #0x18]
+    4fcc:      	str	x9, [x20, #0x7e30]
+    4fd0:      	ldr	x9, [x8, #0x20]
+    4fd4:      	str	x9, [x20, #0x7e38]
+    4fd8:      	ldr	x9, [x8, #0x28]
+    4fdc:      	str	x9, [x20, #0x7e40]
+    4fe0:      	ldr	x9, [x8, #0x30]
+    4fe4:      	str	x9, [x20, #0x7e48]
+    4fe8:      	ldr	x9, [x8, #0x38]
+    4fec:      	str	x9, [x20, #0x7e50]
+    4ff0:      	ldr	x9, [x8, #0x40]
+    4ff4:      	str	x9, [x20, #0x7e58]
+    4ff8:      	ldr	x9, [x8, #0x48]
+    4ffc:      	str	x9, [x20, #0x7e60]
+    5000:      	ldr	x9, [x8, #0x50]
+    5004:      	str	x9, [x20, #0x7e68]
+    5008:      	ldr	x9, [x8, #0x58]
+    500c:      	str	x9, [x20, #0x7e70]
+    5010:      	ldr	x9, [x8, #0x60]
+    5014:      	str	x9, [x20, #0x7e78]
+    5018:      	ldr	x9, [x8, #0x68]
+    501c:      	str	x9, [x20, #0x7e80]
+    5020:      	ldr	x9, [x8, #0x70]
+    5024:      	str	x9, [x20, #0x7e88]
+    5028:      	ldr	x9, [x8, #0x78]
+    502c:      	str	x9, [x20, #0x7e90]
+    5030:      	ldr	x9, [x8, #0x80]
+    5034:      	str	x9, [x20, #0x7e98]
+    5038:      	ldr	x9, [x8, #0x88]
+    503c:      	str	x9, [x20, #0x7ea0]
+    5040:      	ldr	x9, [x8, #0x90]
+    5044:      	str	x9, [x20, #0x7ea8]
+    5048:      	ldr	x9, [x8, #0x98]
+    504c:      	str	x9, [x20, #0x7eb0]
+    5050:      	ldr	x9, [x8, #0xa0]
+    5054:      	str	x9, [x20, #0x7eb8]
+    5058:      	ldr	x9, [x8, #0xa8]
+    505c:      	str	x9, [x20, #0x7ec0]
+    5060:      	ldr	x9, [x8, #0xb0]
+    5064:      	str	x9, [x20, #0x7ec8]
+    5068:      	ldr	x9, [x8, #0xb8]
+    506c:      	str	x9, [x20, #0x7ed0]
+    5070:      	ldr	x9, [x8, #0xc0]
+    5074:      	str	x9, [x20, #0x7ed8]
+    5078:      	ldr	x9, [x8, #0xc8]
+    507c:      	str	x9, [x20, #0x7ee0]
+    5080:      	ldr	x9, [x8, #0xd0]
+    5084:      	str	x9, [x20, #0x7ee8]
+    5088:      	ldr	x9, [x8, #0xd8]
+    508c:      	str	x9, [x20, #0x7ef0]
+    5090:      	ldr	x9, [x8, #0xe0]
+    5094:      	str	x9, [x20, #0x7ef8]
+    5098:      	ldr	x9, [x8, #0xe8]
+    509c:      	str	x9, [x20, #0x7f00]
+    50a0:      	ldr	x9, [x8, #0xf0]
+    50a4:      	str	x9, [x20, #0x7f08]
+    50a8:      	ldr	x8, [x8, #0xf8]
+    50ac:      	str	x8, [x20, #0x7f10]
+    50b0:      	ldrh	w8, [x19, #0xe]
+    50b4:      	strh	w8, [x20, #0x7e]
+    50b8:      	b	0x434c <sys_exit_submit+0x24c>
+    50bc:      	mov	x0, x8
+    50c0:      	mov	w1, wzr
+    50c4:      	mov	w2, #0x1000             // =4096
+    50c8:      	bl	0x50c8 <sys_exit_submit+0xfc8>
+		00000000000050c8:  R_AARCH64_CALL26	memset
+    50cc:      	b	0x5300 <sys_exit_submit+0x1200>
+    50d0:      	mov	w8, #0x7e18             // =32280
+    50d4:      	add	x8, x20, x8
+    50d8:      	stp	xzr, xzr, [x8, #0xf0]
+    50dc:      	stp	xzr, xzr, [x8, #0xe0]
+    50e0:      	stp	xzr, xzr, [x8, #0xd0]
+    50e4:      	stp	xzr, xzr, [x8, #0xc0]
+    50e8:      	stp	xzr, xzr, [x8, #0xb0]
+    50ec:      	stp	xzr, xzr, [x8, #0xa0]
+    50f0:      	stp	xzr, xzr, [x8, #0x90]
+    50f4:      	stp	xzr, xzr, [x8, #0x80]
+    50f8:      	stp	xzr, xzr, [x8, #0x70]
+    50fc:      	stp	xzr, xzr, [x8, #0x60]
+    5100:      	stp	xzr, xzr, [x8, #0x50]
+    5104:      	stp	xzr, xzr, [x8, #0x40]
+    5108:      	stp	xzr, xzr, [x8, #0x30]
+    510c:      	stp	xzr, xzr, [x8, #0x20]
+    5110:      	stp	xzr, xzr, [x8, #0x10]
+    5114:      	stp	xzr, xzr, [x8]
+    5118:      	b	0x66a4 <sys_exit_submit+0x25a4>
+    511c:      	mov	x9, xzr
+    5120:      	mov	x23, x9
+    5124:      	add	x9, x9, #0x8e0
+    5128:      	tbz	x9, #0x3f, 0x5134 <sys_exit_submit+0x1034>
+    512c:      	ldr	x9, [x9]
+    5130:      	b	0x5138 <sys_exit_submit+0x1038>
+    5134:      	mov	x9, xzr
+    5138:      	mov	x22, x0
+    513c:      	str	x28, [sp, #0x18]
+    5140:      	add	x9, x9, #0x910
+    5144:      	tbz	x9, #0x3f, 0x5150 <sys_exit_submit+0x1050>
+    5148:      	ldr	x27, [x9]
+    514c:      	b	0x5154 <sys_exit_submit+0x1054>
+    5150:      	mov	x27, xzr
+    5154:      	add	x9, x27, #0x8d0
+    5158:      	tbz	x9, #0x3f, 0x5164 <sys_exit_submit+0x1064>
+    515c:      	ldr	w9, [x9]
+    5160:      	b	0x5168 <sys_exit_submit+0x1068>
+    5164:      	mov	w9, wzr
+    5168:      	str	w9, [x22, #0x24]
+    516c:      	add	x9, x19, #0x938
+    5170:      	mov	x10, x9
+    5174:      	tbz	x10, #0x3f, 0x5180 <sys_exit_submit+0x1080>
+    5178:      	ldr	x10, [x10]
+    517c:      	b	0x5184 <sys_exit_submit+0x1084>
+    5180:      	mov	x10, xzr
+    5184:      	add	x11, x10, #0x4
+    5188:      	tbz	x11, #0x3f, 0x5194 <sys_exit_submit+0x1094>
+    518c:      	ldr	w11, [x11]
+    5190:      	b	0x5198 <sys_exit_submit+0x1098>
+    5194:      	mov	w11, wzr
+    5198:      	add	x10, x10, w11, uxtw #4
+    519c:      	add	x10, x10, #0x80
+    51a0:      	tbz	x10, #0x3f, 0x51ac <sys_exit_submit+0x10ac>
+    51a4:      	ldr	w10, [x10]
+    51a8:      	b	0x51b0 <sys_exit_submit+0x10b0>
+    51ac:      	mov	w10, wzr
+    51b0:      	str	w10, [x22, #0x14]
+    51b4:      	tbz	x8, #0x3f, 0x51c0 <sys_exit_submit+0x10c0>
+    51b8:      	ldr	x8, [x8]
+    51bc:      	b	0x51c4 <sys_exit_submit+0x10c4>
+    51c0:      	mov	x8, xzr
+    51c4:      	add	x8, x8, #0x938
+    51c8:      	tbz	x8, #0x3f, 0x51d4 <sys_exit_submit+0x10d4>
+    51cc:      	ldr	x8, [x8]
+    51d0:      	b	0x51d8 <sys_exit_submit+0x10d8>
+    51d4:      	mov	x8, xzr
+    51d8:      	add	x10, x8, #0x4
+    51dc:      	tbz	x10, #0x3f, 0x51e8 <sys_exit_submit+0x10e8>
+    51e0:      	ldr	w10, [x10]
+    51e4:      	b	0x51ec <sys_exit_submit+0x10ec>
+    51e8:      	mov	w10, wzr
+    51ec:      	add	x8, x8, w10, uxtw #4
+    51f0:      	add	x8, x8, #0x80
+    51f4:      	tbz	x8, #0x3f, 0x5200 <sys_exit_submit+0x1100>
+    51f8:      	ldr	w8, [x8]
+    51fc:      	b	0x5204 <sys_exit_submit+0x1104>
+    5200:      	mov	w8, wzr
+    5204:      	str	w8, [x22, #0x10]
+    5208:      	tbz	x9, #0x3f, 0x5214 <sys_exit_submit+0x1114>
+    520c:      	ldr	x8, [x9]
+    5210:      	b	0x5218 <sys_exit_submit+0x1118>
+    5214:      	mov	x8, xzr
+    5218:      	add	x9, x8, #0x4
+    521c:      	tbz	x9, #0x3f, 0x5228 <sys_exit_submit+0x1128>
+    5220:      	ldr	w9, [x9]
+    5224:      	b	0x522c <sys_exit_submit+0x112c>
+    5228:      	mov	w9, wzr
+    522c:      	add	x8, x8, w9, uxtw #4
+    5230:      	add	x8, x8, #0x88
+    5234:      	tbz	x8, #0x3f, 0x5240 <sys_exit_submit+0x1140>
+    5238:      	ldr	x8, [x8]
+    523c:      	b	0x5244 <sys_exit_submit+0x1144>
+    5240:      	mov	x8, xzr
+    5244:      	add	x8, x8, #0x158
+    5248:      	tbz	x8, #0x3f, 0x5254 <sys_exit_submit+0x1154>
+    524c:      	ldr	w8, [x8]
+    5250:      	b	0x5258 <sys_exit_submit+0x1158>
+    5254:      	mov	w8, wzr
+    5258:      	add	x9, x27, #0x938
+    525c:      	mov	x10, x9
+    5260:      	tbz	x10, #0x3f, 0x526c <sys_exit_submit+0x116c>
+    5264:      	ldr	x10, [x10]
+    5268:      	b	0x5270 <sys_exit_submit+0x1170>
+    526c:      	mov	x10, xzr
+    5270:      	add	x11, x10, #0x4
+    5274:      	tbz	x11, #0x3f, 0x5280 <sys_exit_submit+0x1180>
+    5278:      	ldr	w11, [x11]
+    527c:      	b	0x5284 <sys_exit_submit+0x1184>
+    5280:      	mov	w11, wzr
+    5284:      	add	x10, x10, w11, uxtw #4
+    5288:      	add	x10, x10, #0x88
+    528c:      	tbz	x10, #0x3f, 0x5298 <sys_exit_submit+0x1198>
+    5290:      	ldr	x10, [x10]
+    5294:      	b	0x529c <sys_exit_submit+0x119c>
+    5298:      	mov	x10, xzr
+    529c:      	add	x10, x10, #0x158
+    52a0:      	tbz	x10, #0x3f, 0x52ac <sys_exit_submit+0x11ac>
+    52a4:      	ldr	w10, [x10]
+    52a8:      	b	0x52b0 <sys_exit_submit+0x11b0>
+    52ac:      	mov	w10, wzr
+    52b0:      	cmp	w8, w10
+    52b4:      	b.ne	0x66fc <sys_exit_submit+0x25fc>
+    52b8:      	tbz	x9, #0x3f, 0x66c8 <sys_exit_submit+0x25c8>
+    52bc:      	ldr	x9, [x9]
+    52c0:      	b	0x66cc <sys_exit_submit+0x25cc>
+    52c4:      	strb	wzr, [x8, #0xfff]
+    52c8:      	mov	w0, #0x1000             // =4096
+    52cc:      	mov	w9, #0x6cfb             // =27899
+    52d0:      	ldrh	w8, [x28, #0xd8a]
+    52d4:      	cmp	w8, w9
+    52d8:      	b.hi	0x5300 <sys_exit_submit+0x1200>
+    52dc:      	add	x8, x8, x20
+    52e0:      	stur	w0, [x8, #0x8a]
+    52e4:      	ldrh	w8, [x28, #0xd8a]
+    52e8:      	add	w8, w0, w8
+    52ec:      	add	w19, w8, #0x5
+    52f0:      	ldrb	w8, [x20, #0x88]
+    52f4:      	strh	w19, [x28, #0xd8a]
+    52f8:      	add	w8, w8, #0x1
+    52fc:      	strb	w8, [x20, #0x88]
+    5300:      	ldr	x9, [x20, #0x7de0]
+    5304:      	ubfx	w8, w9, #8, #8
+    5308:      	cmp	w8, #0xf
+    530c:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    5310:      	cbz	w8, 0x55a4 <sys_exit_submit+0x14a4>
+    5314:      	ubfx	x9, x9, #8, #8
+    5318:      	mov	w10, #0x1               // =1
+    531c:      	add	x23, x27, #0x78
+    5320:      	ldr	w24, [x25, x9, lsl #2]
+    5324:      	lsl	x9, x10, x9
+    5328:      	mov	w10, #0xa880            // =43136
+    532c:      	tst	x9, x10
+    5330:      	b.eq	0x5338 <sys_exit_submit+0x1238>
+    5334:      	ldr	x23, [x23]
+    5338:      	mov	w10, #0x177e            // =6014
+    533c:      	tst	x9, x10
+    5340:      	b.eq	0x5354 <sys_exit_submit+0x1254>
+    5344:      	sub	w8, w24, #0x6f
+    5348:      	cmn	w8, #0x6e
+    534c:      	b.hs	0x5448 <sys_exit_submit+0x1348>
+    5350:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    5354:      	cmp	w8, #0xb
+    5358:      	b.eq	0x5388 <sys_exit_submit+0x1288>
+    535c:      	cmp	w8, #0xf
+    5360:      	b.eq	0x5444 <sys_exit_submit+0x1344>
+    5364:      	cmp	w8, #0xd
+    5368:      	b.ne	0x5344 <sys_exit_submit+0x1244>
+    536c:      	cbz	x23, 0x53f0 <sys_exit_submit+0x12f0>
+    5370:      	tbz	x23, #0x3f, 0x53fc <sys_exit_submit+0x12fc>
+    5374:      	mov	x8, x23
+    5378:      	tbz	x8, #0x3f, 0x5518 <sys_exit_submit+0x1418>
+    537c:      	ldrh	w8, [x8]
+    5380:      	strh	w8, [sp, #0x48]
+    5384:      	b	0x5410 <sys_exit_submit+0x1310>
+    5388:      	ldrh	w8, [x28, #0xd8a]
+    538c:      	ubfx	x9, x8, #8, #24
+    5390:      	cmp	w9, #0x7c
+    5394:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    5398:      	add	x8, x20, x8
+    539c:      	mov	w9, #0x1                // =1
+    53a0:      	strb	w9, [x8, #0x89]
+    53a4:      	mov	w9, #0x6cfb             // =27899
+    53a8:      	ldrh	w8, [x28, #0xd8a]
+    53ac:      	cmp	w8, w9
+    53b0:      	strh	w8, [x29, #0x2]
+    53b4:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    53b8:      	add	x8, x8, x20
+    53bc:      	add	x8, x8, #0x8e
+    53c0:      	tbz	x23, #0x3f, 0x5520 <sys_exit_submit+0x1420>
+    53c4:      	tbz	x23, #0x3f, 0x5554 <sys_exit_submit+0x1454>
+    53c8:      	mov	x9, xzr
+    53cc:      	cmp	x9, #0xfff
+    53d0:      	b.eq	0x5568 <sys_exit_submit+0x1468>
+    53d4:      	add	x0, x9, #0x1
+    53d8:      	ldrb	w10, [x23, x9]
+    53dc:      	tst	w10, #0xff
+    53e0:      	strb	w10, [x8, x9]
+    53e4:      	mov	x9, x0
+    53e8:      	b.ne	0x53cc <sys_exit_submit+0x12cc>
+    53ec:      	b	0x5530 <sys_exit_submit+0x1430>
+    53f0:      	add	x23, sp, #0x48
+    53f4:      	strh	wzr, [sp, #0x48]
+    53f8:      	b	0x5344 <sys_exit_submit+0x1244>
+    53fc:      	add	x0, sp, #0x48
+    5400:      	mov	w1, #0x2                // =2
+    5404:      	mov	x2, x23
+    5408:      	bl	0x5408 <sys_exit_submit+0x1308>
+		0000000000005408:  R_AARCH64_CALL26	bpf_probe_read_user
+    540c:      	ldrh	w8, [sp, #0x48]
+    5410:      	and	w8, w8, #0xffff
+    5414:      	cmp	w8, #0x1
+    5418:      	b.eq	0x553c <sys_exit_submit+0x143c>
+    541c:      	cmp	w8, #0x2
+    5420:      	b.eq	0x5444 <sys_exit_submit+0x1344>
+    5424:      	cmp	w8, #0xa
+    5428:      	b.ne	0x5344 <sys_exit_submit+0x1244>
+    542c:      	mov	w24, #0x1c              // =28
+    5430:      	ldrh	w9, [x28, #0xd8a]
+    5434:      	ubfx	x8, x9, #8, #24
+    5438:      	cmp	w8, #0x7c
+    543c:      	b.ls	0x5458 <sys_exit_submit+0x1358>
+    5440:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    5444:      	mov	w24, #0x10              // =16
+    5448:      	ldrh	w9, [x28, #0xd8a]
+    544c:      	ubfx	x8, x9, #8, #24
+    5450:      	cmp	w8, #0x7c
+    5454:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    5458:      	add	x8, x9, #0x1
+    545c:      	add	x9, x20, x9
+    5460:      	mov	w10, #0x1               // =1
+    5464:      	strb	w10, [x9, #0x89]
+    5468:      	add	w19, w24, w8
+    546c:      	mov	w9, #0x7d00             // =32000
+    5470:      	cmp	w19, w9
+    5474:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    5478:      	add	x8, x20, x8
+    547c:      	add	x0, x8, #0x89
+    5480:      	tbz	x23, #0x3f, 0x5498 <sys_exit_submit+0x1398>
+    5484:      	tbz	x23, #0x3f, 0x54ac <sys_exit_submit+0x13ac>
+    5488:      	cmp	w24, #0x8
+    548c:      	b.hs	0x54bc <sys_exit_submit+0x13bc>
+    5490:      	mov	w8, wzr
+    5494:      	b	0x54dc <sys_exit_submit+0x13dc>
+    5498:      	mov	w1, w24
+    549c:      	mov	x2, x23
+    54a0:      	bl	0x54a0 <sys_exit_submit+0x13a0>
+		00000000000054a0:  R_AARCH64_CALL26	bpf_probe_read_user
+    54a4:      	tbz	x0, #0x3f, 0x5594 <sys_exit_submit+0x1494>
+    54a8:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    54ac:      	mov	w2, w24
+    54b0:      	mov	w1, wzr
+    54b4:      	bl	0x54b4 <sys_exit_submit+0x13b4>
+		00000000000054b4:  R_AARCH64_CALL26	memset
+    54b8:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    54bc:      	mov	w9, wzr
+    54c0:      	ldr	x8, [x23, w9, uxtw]
+    54c4:      	str	x8, [x0, w9, uxtw]
+    54c8:      	add	w8, w9, #0x8
+    54cc:      	add	w9, w9, #0x10
+    54d0:      	cmp	w9, w24
+    54d4:      	mov	w9, w8
+    54d8:      	b.ls	0x54c0 <sys_exit_submit+0x13c0>
+    54dc:      	tbnz	w24, #0x2, 0x54ec <sys_exit_submit+0x13ec>
+    54e0:      	tbnz	w24, #0x1, 0x54fc <sys_exit_submit+0x13fc>
+    54e4:      	tbnz	w24, #0x0, 0x550c <sys_exit_submit+0x140c>
+    54e8:      	b	0x5594 <sys_exit_submit+0x1494>
+    54ec:      	ldr	w9, [x23, w8, uxtw]
+    54f0:      	str	w9, [x0, w8, uxtw]
+    54f4:      	orr	w8, w8, #0x4
+    54f8:      	tbz	w24, #0x1, 0x54e4 <sys_exit_submit+0x13e4>
+    54fc:      	ldrh	w9, [x23, w8, uxtw]
+    5500:      	strh	w9, [x0, w8, uxtw]
+    5504:      	add	w8, w8, #0x2
+    5508:      	tbz	w24, #0x0, 0x5594 <sys_exit_submit+0x1494>
+    550c:      	ldrb	w9, [x23, w8, uxtw]
+    5510:      	strb	w9, [x0, w8, uxtw]
+    5514:      	b	0x5594 <sys_exit_submit+0x1494>
+    5518:      	strh	wzr, [sp, #0x48]
+    551c:      	b	0x5344 <sys_exit_submit+0x1244>
+    5520:      	mov	x0, x8
+    5524:      	mov	w1, #0x1000             // =4096
+    5528:      	mov	x2, x23
+    552c:      	bl	0x552c <sys_exit_submit+0x142c>
+		000000000000552c:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    5530:      	cmp	w0, #0x1
+    5534:      	b.ge	0x5570 <sys_exit_submit+0x1470>
+    5538:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    553c:      	mov	w24, #0x6e              // =110
+    5540:      	ldrh	w9, [x28, #0xd8a]
+    5544:      	ubfx	x8, x9, #8, #24
+    5548:      	cmp	w8, #0x7c
+    554c:      	b.ls	0x5458 <sys_exit_submit+0x1358>
+    5550:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    5554:      	mov	x0, x8
+    5558:      	mov	w1, wzr
+    555c:      	mov	w2, #0x1000             // =4096
+    5560:      	bl	0x5560 <sys_exit_submit+0x1460>
+		0000000000005560:  R_AARCH64_CALL26	memset
+    5564:      	b	0x55a4 <sys_exit_submit+0x14a4>
+    5568:      	strb	wzr, [x8, #0xfff]
+    556c:      	mov	w0, #0x1000             // =4096
+    5570:      	mov	w9, #0x6cfb             // =27899
+    5574:      	ldrh	w8, [x28, #0xd8a]
+    5578:      	cmp	w8, w9
+    557c:      	b.hi	0x55a4 <sys_exit_submit+0x14a4>
+    5580:      	add	x8, x8, x20
+    5584:      	stur	w0, [x8, #0x8a]
+    5588:      	ldrh	w8, [x28, #0xd8a]
+    558c:      	add	w8, w0, w8
+    5590:      	add	w19, w8, #0x5
+    5594:      	ldrb	w8, [x20, #0x88]
+    5598:      	strh	w19, [x28, #0xd8a]
+    559c:      	add	w8, w8, #0x1
+    55a0:      	strb	w8, [x20, #0x88]
+    55a4:      	ldr	x9, [x20, #0x7de0]
+    55a8:      	ubfx	w8, w9, #16, #8
+    55ac:      	cmp	w8, #0xf
+    55b0:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    55b4:      	cbz	w8, 0x5848 <sys_exit_submit+0x1748>
+    55b8:      	ubfx	x9, x9, #16, #8
+    55bc:      	mov	w10, #0x1               // =1
+    55c0:      	add	x23, x27, #0x80
+    55c4:      	ldr	w24, [x25, x9, lsl #2]
+    55c8:      	lsl	x9, x10, x9
+    55cc:      	mov	w10, #0xa880            // =43136
+    55d0:      	tst	x9, x10
+    55d4:      	b.eq	0x55dc <sys_exit_submit+0x14dc>
+    55d8:      	ldr	x23, [x23]
+    55dc:      	mov	w10, #0x177e            // =6014
+    55e0:      	tst	x9, x10
+    55e4:      	b.eq	0x55f8 <sys_exit_submit+0x14f8>
+    55e8:      	sub	w8, w24, #0x6f
+    55ec:      	cmn	w8, #0x6e
+    55f0:      	b.hs	0x56ec <sys_exit_submit+0x15ec>
+    55f4:      	b	0x5848 <sys_exit_submit+0x1748>
+    55f8:      	cmp	w8, #0xb
+    55fc:      	b.eq	0x562c <sys_exit_submit+0x152c>
+    5600:      	cmp	w8, #0xf
+    5604:      	b.eq	0x56e8 <sys_exit_submit+0x15e8>
+    5608:      	cmp	w8, #0xd
+    560c:      	b.ne	0x55e8 <sys_exit_submit+0x14e8>
+    5610:      	cbz	x23, 0x5694 <sys_exit_submit+0x1594>
+    5614:      	tbz	x23, #0x3f, 0x56a0 <sys_exit_submit+0x15a0>
+    5618:      	mov	x8, x23
+    561c:      	tbz	x8, #0x3f, 0x57bc <sys_exit_submit+0x16bc>
+    5620:      	ldrh	w8, [x8]
+    5624:      	strh	w8, [sp, #0x48]
+    5628:      	b	0x56b4 <sys_exit_submit+0x15b4>
+    562c:      	ldrh	w8, [x28, #0xd8a]
+    5630:      	ubfx	x9, x8, #8, #24
+    5634:      	cmp	w9, #0x7c
+    5638:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    563c:      	add	x8, x20, x8
+    5640:      	mov	w9, #0x2                // =2
+    5644:      	strb	w9, [x8, #0x89]
+    5648:      	mov	w9, #0x6cfb             // =27899
+    564c:      	ldrh	w8, [x28, #0xd8a]
+    5650:      	cmp	w8, w9
+    5654:      	strh	w8, [x29, #0x4]
+    5658:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    565c:      	add	x8, x8, x20
+    5660:      	add	x8, x8, #0x8e
+    5664:      	tbz	x23, #0x3f, 0x57c4 <sys_exit_submit+0x16c4>
+    5668:      	tbz	x23, #0x3f, 0x57f8 <sys_exit_submit+0x16f8>
+    566c:      	mov	x9, xzr
+    5670:      	cmp	x9, #0xfff
+    5674:      	b.eq	0x580c <sys_exit_submit+0x170c>
+    5678:      	add	x0, x9, #0x1
+    567c:      	ldrb	w10, [x23, x9]
+    5680:      	tst	w10, #0xff
+    5684:      	strb	w10, [x8, x9]
+    5688:      	mov	x9, x0
+    568c:      	b.ne	0x5670 <sys_exit_submit+0x1570>
+    5690:      	b	0x57d4 <sys_exit_submit+0x16d4>
+    5694:      	add	x23, sp, #0x48
+    5698:      	strh	wzr, [sp, #0x48]
+    569c:      	b	0x55e8 <sys_exit_submit+0x14e8>
+    56a0:      	add	x0, sp, #0x48
+    56a4:      	mov	w1, #0x2                // =2
+    56a8:      	mov	x2, x23
+    56ac:      	bl	0x56ac <sys_exit_submit+0x15ac>
+		00000000000056ac:  R_AARCH64_CALL26	bpf_probe_read_user
+    56b0:      	ldrh	w8, [sp, #0x48]
+    56b4:      	and	w8, w8, #0xffff
+    56b8:      	cmp	w8, #0x1
+    56bc:      	b.eq	0x57e0 <sys_exit_submit+0x16e0>
+    56c0:      	cmp	w8, #0x2
+    56c4:      	b.eq	0x56e8 <sys_exit_submit+0x15e8>
+    56c8:      	cmp	w8, #0xa
+    56cc:      	b.ne	0x55e8 <sys_exit_submit+0x14e8>
+    56d0:      	mov	w24, #0x1c              // =28
+    56d4:      	ldrh	w9, [x28, #0xd8a]
+    56d8:      	ubfx	x8, x9, #8, #24
+    56dc:      	cmp	w8, #0x7c
+    56e0:      	b.ls	0x56fc <sys_exit_submit+0x15fc>
+    56e4:      	b	0x5848 <sys_exit_submit+0x1748>
+    56e8:      	mov	w24, #0x10              // =16
+    56ec:      	ldrh	w9, [x28, #0xd8a]
+    56f0:      	ubfx	x8, x9, #8, #24
+    56f4:      	cmp	w8, #0x7c
+    56f8:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    56fc:      	add	x8, x9, #0x1
+    5700:      	add	x9, x20, x9
+    5704:      	mov	w10, #0x2               // =2
+    5708:      	strb	w10, [x9, #0x89]
+    570c:      	add	w19, w24, w8
+    5710:      	mov	w9, #0x7d00             // =32000
+    5714:      	cmp	w19, w9
+    5718:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    571c:      	add	x8, x20, x8
+    5720:      	add	x0, x8, #0x89
+    5724:      	tbz	x23, #0x3f, 0x573c <sys_exit_submit+0x163c>
+    5728:      	tbz	x23, #0x3f, 0x5750 <sys_exit_submit+0x1650>
+    572c:      	cmp	w24, #0x8
+    5730:      	b.hs	0x5760 <sys_exit_submit+0x1660>
+    5734:      	mov	w8, wzr
+    5738:      	b	0x5780 <sys_exit_submit+0x1680>
+    573c:      	mov	w1, w24
+    5740:      	mov	x2, x23
+    5744:      	bl	0x5744 <sys_exit_submit+0x1644>
+		0000000000005744:  R_AARCH64_CALL26	bpf_probe_read_user
+    5748:      	tbz	x0, #0x3f, 0x5838 <sys_exit_submit+0x1738>
+    574c:      	b	0x5848 <sys_exit_submit+0x1748>
+    5750:      	mov	w2, w24
+    5754:      	mov	w1, wzr
+    5758:      	bl	0x5758 <sys_exit_submit+0x1658>
+		0000000000005758:  R_AARCH64_CALL26	memset
+    575c:      	b	0x5848 <sys_exit_submit+0x1748>
+    5760:      	mov	w9, wzr
+    5764:      	ldr	x8, [x23, w9, uxtw]
+    5768:      	str	x8, [x0, w9, uxtw]
+    576c:      	add	w8, w9, #0x8
+    5770:      	add	w9, w9, #0x10
+    5774:      	cmp	w9, w24
+    5778:      	mov	w9, w8
+    577c:      	b.ls	0x5764 <sys_exit_submit+0x1664>
+    5780:      	tbnz	w24, #0x2, 0x5790 <sys_exit_submit+0x1690>
+    5784:      	tbnz	w24, #0x1, 0x57a0 <sys_exit_submit+0x16a0>
+    5788:      	tbnz	w24, #0x0, 0x57b0 <sys_exit_submit+0x16b0>
+    578c:      	b	0x5838 <sys_exit_submit+0x1738>
+    5790:      	ldr	w9, [x23, w8, uxtw]
+    5794:      	str	w9, [x0, w8, uxtw]
+    5798:      	orr	w8, w8, #0x4
+    579c:      	tbz	w24, #0x1, 0x5788 <sys_exit_submit+0x1688>
+    57a0:      	ldrh	w9, [x23, w8, uxtw]
+    57a4:      	strh	w9, [x0, w8, uxtw]
+    57a8:      	add	w8, w8, #0x2
+    57ac:      	tbz	w24, #0x0, 0x5838 <sys_exit_submit+0x1738>
+    57b0:      	ldrb	w9, [x23, w8, uxtw]
+    57b4:      	strb	w9, [x0, w8, uxtw]
+    57b8:      	b	0x5838 <sys_exit_submit+0x1738>
+    57bc:      	strh	wzr, [sp, #0x48]
+    57c0:      	b	0x55e8 <sys_exit_submit+0x14e8>
+    57c4:      	mov	x0, x8
+    57c8:      	mov	w1, #0x1000             // =4096
+    57cc:      	mov	x2, x23
+    57d0:      	bl	0x57d0 <sys_exit_submit+0x16d0>
+		00000000000057d0:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    57d4:      	cmp	w0, #0x1
+    57d8:      	b.ge	0x5814 <sys_exit_submit+0x1714>
+    57dc:      	b	0x5848 <sys_exit_submit+0x1748>
+    57e0:      	mov	w24, #0x6e              // =110
+    57e4:      	ldrh	w9, [x28, #0xd8a]
+    57e8:      	ubfx	x8, x9, #8, #24
+    57ec:      	cmp	w8, #0x7c
+    57f0:      	b.ls	0x56fc <sys_exit_submit+0x15fc>
+    57f4:      	b	0x5848 <sys_exit_submit+0x1748>
+    57f8:      	mov	x0, x8
+    57fc:      	mov	w1, wzr
+    5800:      	mov	w2, #0x1000             // =4096
+    5804:      	bl	0x5804 <sys_exit_submit+0x1704>
+		0000000000005804:  R_AARCH64_CALL26	memset
+    5808:      	b	0x5848 <sys_exit_submit+0x1748>
+    580c:      	strb	wzr, [x8, #0xfff]
+    5810:      	mov	w0, #0x1000             // =4096
+    5814:      	mov	w9, #0x6cfb             // =27899
+    5818:      	ldrh	w8, [x28, #0xd8a]
+    581c:      	cmp	w8, w9
+    5820:      	b.hi	0x5848 <sys_exit_submit+0x1748>
+    5824:      	add	x8, x8, x20
+    5828:      	stur	w0, [x8, #0x8a]
+    582c:      	ldrh	w8, [x28, #0xd8a]
+    5830:      	add	w8, w0, w8
+    5834:      	add	w19, w8, #0x5
+    5838:      	ldrb	w8, [x20, #0x88]
+    583c:      	strh	w19, [x28, #0xd8a]
+    5840:      	add	w8, w8, #0x1
+    5844:      	strb	w8, [x20, #0x88]
+    5848:      	ldr	x8, [x20, #0x7de0]
+    584c:      	ubfx	x8, x8, #24, #8
+    5850:      	cmp	w8, #0xf
+    5854:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    5858:      	cbz	w8, 0x5ae8 <sys_exit_submit+0x19e8>
+    585c:      	ldr	w24, [x25, x8, lsl #2]
+    5860:      	mov	w9, #0x1                // =1
+    5864:      	mov	w10, #0xa880            // =43136
+    5868:      	add	x23, x27, #0x88
+    586c:      	lsl	x9, x9, x8
+    5870:      	tst	x9, x10
+    5874:      	b.eq	0x587c <sys_exit_submit+0x177c>
+    5878:      	ldr	x23, [x23]
+    587c:      	mov	w10, #0x177e            // =6014
+    5880:      	tst	x9, x10
+    5884:      	b.eq	0x5898 <sys_exit_submit+0x1798>
+    5888:      	sub	w8, w24, #0x6f
+    588c:      	cmn	w8, #0x6e
+    5890:      	b.hs	0x598c <sys_exit_submit+0x188c>
+    5894:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5898:      	cmp	w8, #0xb
+    589c:      	b.eq	0x58cc <sys_exit_submit+0x17cc>
+    58a0:      	cmp	w8, #0xf
+    58a4:      	b.eq	0x5988 <sys_exit_submit+0x1888>
+    58a8:      	cmp	w8, #0xd
+    58ac:      	b.ne	0x5888 <sys_exit_submit+0x1788>
+    58b0:      	cbz	x23, 0x5934 <sys_exit_submit+0x1834>
+    58b4:      	tbz	x23, #0x3f, 0x5940 <sys_exit_submit+0x1840>
+    58b8:      	mov	x8, x23
+    58bc:      	tbz	x8, #0x3f, 0x5a5c <sys_exit_submit+0x195c>
+    58c0:      	ldrh	w8, [x8]
+    58c4:      	strh	w8, [sp, #0x48]
+    58c8:      	b	0x5954 <sys_exit_submit+0x1854>
+    58cc:      	ldrh	w8, [x28, #0xd8a]
+    58d0:      	ubfx	x9, x8, #8, #24
+    58d4:      	cmp	w9, #0x7c
+    58d8:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    58dc:      	add	x8, x20, x8
+    58e0:      	mov	w9, #0x3                // =3
+    58e4:      	strb	w9, [x8, #0x89]
+    58e8:      	mov	w9, #0x6cfb             // =27899
+    58ec:      	ldrh	w8, [x28, #0xd8a]
+    58f0:      	cmp	w8, w9
+    58f4:      	strh	w8, [x29, #0x6]
+    58f8:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    58fc:      	add	x8, x8, x20
+    5900:      	add	x8, x8, #0x8e
+    5904:      	tbz	x23, #0x3f, 0x5a64 <sys_exit_submit+0x1964>
+    5908:      	tbz	x23, #0x3f, 0x5a98 <sys_exit_submit+0x1998>
+    590c:      	mov	x9, xzr
+    5910:      	cmp	x9, #0xfff
+    5914:      	b.eq	0x5aac <sys_exit_submit+0x19ac>
+    5918:      	add	x0, x9, #0x1
+    591c:      	ldrb	w10, [x23, x9]
+    5920:      	tst	w10, #0xff
+    5924:      	strb	w10, [x8, x9]
+    5928:      	mov	x9, x0
+    592c:      	b.ne	0x5910 <sys_exit_submit+0x1810>
+    5930:      	b	0x5a74 <sys_exit_submit+0x1974>
+    5934:      	add	x23, sp, #0x48
+    5938:      	strh	wzr, [sp, #0x48]
+    593c:      	b	0x5888 <sys_exit_submit+0x1788>
+    5940:      	add	x0, sp, #0x48
+    5944:      	mov	w1, #0x2                // =2
+    5948:      	mov	x2, x23
+    594c:      	bl	0x594c <sys_exit_submit+0x184c>
+		000000000000594c:  R_AARCH64_CALL26	bpf_probe_read_user
+    5950:      	ldrh	w8, [sp, #0x48]
+    5954:      	and	w8, w8, #0xffff
+    5958:      	cmp	w8, #0x1
+    595c:      	b.eq	0x5a80 <sys_exit_submit+0x1980>
+    5960:      	cmp	w8, #0x2
+    5964:      	b.eq	0x5988 <sys_exit_submit+0x1888>
+    5968:      	cmp	w8, #0xa
+    596c:      	b.ne	0x5888 <sys_exit_submit+0x1788>
+    5970:      	mov	w24, #0x1c              // =28
+    5974:      	ldrh	w9, [x28, #0xd8a]
+    5978:      	ubfx	x8, x9, #8, #24
+    597c:      	cmp	w8, #0x7c
+    5980:      	b.ls	0x599c <sys_exit_submit+0x189c>
+    5984:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5988:      	mov	w24, #0x10              // =16
+    598c:      	ldrh	w9, [x28, #0xd8a]
+    5990:      	ubfx	x8, x9, #8, #24
+    5994:      	cmp	w8, #0x7c
+    5998:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    599c:      	add	x8, x9, #0x1
+    59a0:      	add	x9, x20, x9
+    59a4:      	mov	w10, #0x3               // =3
+    59a8:      	strb	w10, [x9, #0x89]
+    59ac:      	add	w19, w24, w8
+    59b0:      	mov	w9, #0x7d00             // =32000
+    59b4:      	cmp	w19, w9
+    59b8:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    59bc:      	add	x8, x20, x8
+    59c0:      	add	x0, x8, #0x89
+    59c4:      	tbz	x23, #0x3f, 0x59dc <sys_exit_submit+0x18dc>
+    59c8:      	tbz	x23, #0x3f, 0x59f0 <sys_exit_submit+0x18f0>
+    59cc:      	cmp	w24, #0x8
+    59d0:      	b.hs	0x5a00 <sys_exit_submit+0x1900>
+    59d4:      	mov	w8, wzr
+    59d8:      	b	0x5a20 <sys_exit_submit+0x1920>
+    59dc:      	mov	w1, w24
+    59e0:      	mov	x2, x23
+    59e4:      	bl	0x59e4 <sys_exit_submit+0x18e4>
+		00000000000059e4:  R_AARCH64_CALL26	bpf_probe_read_user
+    59e8:      	tbz	x0, #0x3f, 0x5ad8 <sys_exit_submit+0x19d8>
+    59ec:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    59f0:      	mov	w2, w24
+    59f4:      	mov	w1, wzr
+    59f8:      	bl	0x59f8 <sys_exit_submit+0x18f8>
+		00000000000059f8:  R_AARCH64_CALL26	memset
+    59fc:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5a00:      	mov	w9, wzr
+    5a04:      	ldr	x8, [x23, w9, uxtw]
+    5a08:      	str	x8, [x0, w9, uxtw]
+    5a0c:      	add	w8, w9, #0x8
+    5a10:      	add	w9, w9, #0x10
+    5a14:      	cmp	w9, w24
+    5a18:      	mov	w9, w8
+    5a1c:      	b.ls	0x5a04 <sys_exit_submit+0x1904>
+    5a20:      	tbnz	w24, #0x2, 0x5a30 <sys_exit_submit+0x1930>
+    5a24:      	tbnz	w24, #0x1, 0x5a40 <sys_exit_submit+0x1940>
+    5a28:      	tbnz	w24, #0x0, 0x5a50 <sys_exit_submit+0x1950>
+    5a2c:      	b	0x5ad8 <sys_exit_submit+0x19d8>
+    5a30:      	ldr	w9, [x23, w8, uxtw]
+    5a34:      	str	w9, [x0, w8, uxtw]
+    5a38:      	orr	w8, w8, #0x4
+    5a3c:      	tbz	w24, #0x1, 0x5a28 <sys_exit_submit+0x1928>
+    5a40:      	ldrh	w9, [x23, w8, uxtw]
+    5a44:      	strh	w9, [x0, w8, uxtw]
+    5a48:      	add	w8, w8, #0x2
+    5a4c:      	tbz	w24, #0x0, 0x5ad8 <sys_exit_submit+0x19d8>
+    5a50:      	ldrb	w9, [x23, w8, uxtw]
+    5a54:      	strb	w9, [x0, w8, uxtw]
+    5a58:      	b	0x5ad8 <sys_exit_submit+0x19d8>
+    5a5c:      	strh	wzr, [sp, #0x48]
+    5a60:      	b	0x5888 <sys_exit_submit+0x1788>
+    5a64:      	mov	x0, x8
+    5a68:      	mov	w1, #0x1000             // =4096
+    5a6c:      	mov	x2, x23
+    5a70:      	bl	0x5a70 <sys_exit_submit+0x1970>
+		0000000000005a70:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    5a74:      	cmp	w0, #0x1
+    5a78:      	b.ge	0x5ab4 <sys_exit_submit+0x19b4>
+    5a7c:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5a80:      	mov	w24, #0x6e              // =110
+    5a84:      	ldrh	w9, [x28, #0xd8a]
+    5a88:      	ubfx	x8, x9, #8, #24
+    5a8c:      	cmp	w8, #0x7c
+    5a90:      	b.ls	0x599c <sys_exit_submit+0x189c>
+    5a94:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5a98:      	mov	x0, x8
+    5a9c:      	mov	w1, wzr
+    5aa0:      	mov	w2, #0x1000             // =4096
+    5aa4:      	bl	0x5aa4 <sys_exit_submit+0x19a4>
+		0000000000005aa4:  R_AARCH64_CALL26	memset
+    5aa8:      	b	0x5ae8 <sys_exit_submit+0x19e8>
+    5aac:      	strb	wzr, [x8, #0xfff]
+    5ab0:      	mov	w0, #0x1000             // =4096
+    5ab4:      	mov	w9, #0x6cfb             // =27899
+    5ab8:      	ldrh	w8, [x28, #0xd8a]
+    5abc:      	cmp	w8, w9
+    5ac0:      	b.hi	0x5ae8 <sys_exit_submit+0x19e8>
+    5ac4:      	add	x8, x8, x20
+    5ac8:      	stur	w0, [x8, #0x8a]
+    5acc:      	ldrh	w8, [x28, #0xd8a]
+    5ad0:      	add	w8, w0, w8
+    5ad4:      	add	w19, w8, #0x5
+    5ad8:      	ldrb	w8, [x20, #0x88]
+    5adc:      	strh	w19, [x28, #0xd8a]
+    5ae0:      	add	w8, w8, #0x1
+    5ae4:      	strb	w8, [x20, #0x88]
+    5ae8:      	ldr	x8, [x20, #0x7de0]
+    5aec:      	ubfx	x8, x8, #32, #8
+    5af0:      	cmp	w8, #0xf
+    5af4:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5af8:      	cbz	w8, 0x5d88 <sys_exit_submit+0x1c88>
+    5afc:      	ldr	w24, [x25, x8, lsl #2]
+    5b00:      	mov	w9, #0x1                // =1
+    5b04:      	mov	w10, #0xa880            // =43136
+    5b08:      	add	x23, x27, #0x90
+    5b0c:      	lsl	x9, x9, x8
+    5b10:      	tst	x9, x10
+    5b14:      	b.eq	0x5b1c <sys_exit_submit+0x1a1c>
+    5b18:      	ldr	x23, [x23]
+    5b1c:      	mov	w10, #0x177e            // =6014
+    5b20:      	tst	x9, x10
+    5b24:      	b.eq	0x5b38 <sys_exit_submit+0x1a38>
+    5b28:      	sub	w8, w24, #0x6f
+    5b2c:      	cmn	w8, #0x6e
+    5b30:      	b.hs	0x5c2c <sys_exit_submit+0x1b2c>
+    5b34:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5b38:      	cmp	w8, #0xb
+    5b3c:      	b.eq	0x5b6c <sys_exit_submit+0x1a6c>
+    5b40:      	cmp	w8, #0xf
+    5b44:      	b.eq	0x5c28 <sys_exit_submit+0x1b28>
+    5b48:      	cmp	w8, #0xd
+    5b4c:      	b.ne	0x5b28 <sys_exit_submit+0x1a28>
+    5b50:      	cbz	x23, 0x5bd4 <sys_exit_submit+0x1ad4>
+    5b54:      	tbz	x23, #0x3f, 0x5be0 <sys_exit_submit+0x1ae0>
+    5b58:      	mov	x8, x23
+    5b5c:      	tbz	x8, #0x3f, 0x5cfc <sys_exit_submit+0x1bfc>
+    5b60:      	ldrh	w8, [x8]
+    5b64:      	strh	w8, [sp, #0x48]
+    5b68:      	b	0x5bf4 <sys_exit_submit+0x1af4>
+    5b6c:      	ldrh	w8, [x28, #0xd8a]
+    5b70:      	ubfx	x9, x8, #8, #24
+    5b74:      	cmp	w9, #0x7c
+    5b78:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5b7c:      	add	x8, x20, x8
+    5b80:      	mov	w9, #0x4                // =4
+    5b84:      	strb	w9, [x8, #0x89]
+    5b88:      	mov	w9, #0x6cfb             // =27899
+    5b8c:      	ldrh	w8, [x28, #0xd8a]
+    5b90:      	cmp	w8, w9
+    5b94:      	strh	w8, [x29, #0x8]
+    5b98:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5b9c:      	add	x8, x8, x20
+    5ba0:      	add	x8, x8, #0x8e
+    5ba4:      	tbz	x23, #0x3f, 0x5d04 <sys_exit_submit+0x1c04>
+    5ba8:      	tbz	x23, #0x3f, 0x5d38 <sys_exit_submit+0x1c38>
+    5bac:      	mov	x9, xzr
+    5bb0:      	cmp	x9, #0xfff
+    5bb4:      	b.eq	0x5d4c <sys_exit_submit+0x1c4c>
+    5bb8:      	add	x0, x9, #0x1
+    5bbc:      	ldrb	w10, [x23, x9]
+    5bc0:      	tst	w10, #0xff
+    5bc4:      	strb	w10, [x8, x9]
+    5bc8:      	mov	x9, x0
+    5bcc:      	b.ne	0x5bb0 <sys_exit_submit+0x1ab0>
+    5bd0:      	b	0x5d14 <sys_exit_submit+0x1c14>
+    5bd4:      	add	x23, sp, #0x48
+    5bd8:      	strh	wzr, [sp, #0x48]
+    5bdc:      	b	0x5b28 <sys_exit_submit+0x1a28>
+    5be0:      	add	x0, sp, #0x48
+    5be4:      	mov	w1, #0x2                // =2
+    5be8:      	mov	x2, x23
+    5bec:      	bl	0x5bec <sys_exit_submit+0x1aec>
+		0000000000005bec:  R_AARCH64_CALL26	bpf_probe_read_user
+    5bf0:      	ldrh	w8, [sp, #0x48]
+    5bf4:      	and	w8, w8, #0xffff
+    5bf8:      	cmp	w8, #0x1
+    5bfc:      	b.eq	0x5d20 <sys_exit_submit+0x1c20>
+    5c00:      	cmp	w8, #0x2
+    5c04:      	b.eq	0x5c28 <sys_exit_submit+0x1b28>
+    5c08:      	cmp	w8, #0xa
+    5c0c:      	b.ne	0x5b28 <sys_exit_submit+0x1a28>
+    5c10:      	mov	w24, #0x1c              // =28
+    5c14:      	ldrh	w9, [x28, #0xd8a]
+    5c18:      	ubfx	x8, x9, #8, #24
+    5c1c:      	cmp	w8, #0x7c
+    5c20:      	b.ls	0x5c3c <sys_exit_submit+0x1b3c>
+    5c24:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5c28:      	mov	w24, #0x10              // =16
+    5c2c:      	ldrh	w9, [x28, #0xd8a]
+    5c30:      	ubfx	x8, x9, #8, #24
+    5c34:      	cmp	w8, #0x7c
+    5c38:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5c3c:      	add	x8, x9, #0x1
+    5c40:      	add	x9, x20, x9
+    5c44:      	mov	w10, #0x4               // =4
+    5c48:      	strb	w10, [x9, #0x89]
+    5c4c:      	add	w19, w24, w8
+    5c50:      	mov	w9, #0x7d00             // =32000
+    5c54:      	cmp	w19, w9
+    5c58:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5c5c:      	add	x8, x20, x8
+    5c60:      	add	x0, x8, #0x89
+    5c64:      	tbz	x23, #0x3f, 0x5c7c <sys_exit_submit+0x1b7c>
+    5c68:      	tbz	x23, #0x3f, 0x5c90 <sys_exit_submit+0x1b90>
+    5c6c:      	cmp	w24, #0x8
+    5c70:      	b.hs	0x5ca0 <sys_exit_submit+0x1ba0>
+    5c74:      	mov	w8, wzr
+    5c78:      	b	0x5cc0 <sys_exit_submit+0x1bc0>
+    5c7c:      	mov	w1, w24
+    5c80:      	mov	x2, x23
+    5c84:      	bl	0x5c84 <sys_exit_submit+0x1b84>
+		0000000000005c84:  R_AARCH64_CALL26	bpf_probe_read_user
+    5c88:      	tbz	x0, #0x3f, 0x5d78 <sys_exit_submit+0x1c78>
+    5c8c:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5c90:      	mov	w2, w24
+    5c94:      	mov	w1, wzr
+    5c98:      	bl	0x5c98 <sys_exit_submit+0x1b98>
+		0000000000005c98:  R_AARCH64_CALL26	memset
+    5c9c:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5ca0:      	mov	w9, wzr
+    5ca4:      	ldr	x8, [x23, w9, uxtw]
+    5ca8:      	str	x8, [x0, w9, uxtw]
+    5cac:      	add	w8, w9, #0x8
+    5cb0:      	add	w9, w9, #0x10
+    5cb4:      	cmp	w9, w24
+    5cb8:      	mov	w9, w8
+    5cbc:      	b.ls	0x5ca4 <sys_exit_submit+0x1ba4>
+    5cc0:      	tbnz	w24, #0x2, 0x5cd0 <sys_exit_submit+0x1bd0>
+    5cc4:      	tbnz	w24, #0x1, 0x5ce0 <sys_exit_submit+0x1be0>
+    5cc8:      	tbnz	w24, #0x0, 0x5cf0 <sys_exit_submit+0x1bf0>
+    5ccc:      	b	0x5d78 <sys_exit_submit+0x1c78>
+    5cd0:      	ldr	w9, [x23, w8, uxtw]
+    5cd4:      	str	w9, [x0, w8, uxtw]
+    5cd8:      	orr	w8, w8, #0x4
+    5cdc:      	tbz	w24, #0x1, 0x5cc8 <sys_exit_submit+0x1bc8>
+    5ce0:      	ldrh	w9, [x23, w8, uxtw]
+    5ce4:      	strh	w9, [x0, w8, uxtw]
+    5ce8:      	add	w8, w8, #0x2
+    5cec:      	tbz	w24, #0x0, 0x5d78 <sys_exit_submit+0x1c78>
+    5cf0:      	ldrb	w9, [x23, w8, uxtw]
+    5cf4:      	strb	w9, [x0, w8, uxtw]
+    5cf8:      	b	0x5d78 <sys_exit_submit+0x1c78>
+    5cfc:      	strh	wzr, [sp, #0x48]
+    5d00:      	b	0x5b28 <sys_exit_submit+0x1a28>
+    5d04:      	mov	x0, x8
+    5d08:      	mov	w1, #0x1000             // =4096
+    5d0c:      	mov	x2, x23
+    5d10:      	bl	0x5d10 <sys_exit_submit+0x1c10>
+		0000000000005d10:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    5d14:      	cmp	w0, #0x1
+    5d18:      	b.ge	0x5d54 <sys_exit_submit+0x1c54>
+    5d1c:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5d20:      	mov	w24, #0x6e              // =110
+    5d24:      	ldrh	w9, [x28, #0xd8a]
+    5d28:      	ubfx	x8, x9, #8, #24
+    5d2c:      	cmp	w8, #0x7c
+    5d30:      	b.ls	0x5c3c <sys_exit_submit+0x1b3c>
+    5d34:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5d38:      	mov	x0, x8
+    5d3c:      	mov	w1, wzr
+    5d40:      	mov	w2, #0x1000             // =4096
+    5d44:      	bl	0x5d44 <sys_exit_submit+0x1c44>
+		0000000000005d44:  R_AARCH64_CALL26	memset
+    5d48:      	b	0x5d88 <sys_exit_submit+0x1c88>
+    5d4c:      	strb	wzr, [x8, #0xfff]
+    5d50:      	mov	w0, #0x1000             // =4096
+    5d54:      	mov	w9, #0x6cfb             // =27899
+    5d58:      	ldrh	w8, [x28, #0xd8a]
+    5d5c:      	cmp	w8, w9
+    5d60:      	b.hi	0x5d88 <sys_exit_submit+0x1c88>
+    5d64:      	add	x8, x8, x20
+    5d68:      	stur	w0, [x8, #0x8a]
+    5d6c:      	ldrh	w8, [x28, #0xd8a]
+    5d70:      	add	w8, w0, w8
+    5d74:      	add	w19, w8, #0x5
+    5d78:      	ldrb	w8, [x20, #0x88]
+    5d7c:      	strh	w19, [x28, #0xd8a]
+    5d80:      	add	w8, w8, #0x1
+    5d84:      	strb	w8, [x20, #0x88]
+    5d88:      	ldr	x8, [x20, #0x7de0]
+    5d8c:      	ubfx	x8, x8, #40, #8
+    5d90:      	cmp	w8, #0xf
+    5d94:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    5d98:      	cbz	w8, 0x6028 <sys_exit_submit+0x1f28>
+    5d9c:      	ldr	w24, [x25, x8, lsl #2]
+    5da0:      	mov	w9, #0x1                // =1
+    5da4:      	mov	w10, #0xa880            // =43136
+    5da8:      	add	x23, x27, #0x98
+    5dac:      	lsl	x9, x9, x8
+    5db0:      	tst	x9, x10
+    5db4:      	b.eq	0x5dbc <sys_exit_submit+0x1cbc>
+    5db8:      	ldr	x23, [x23]
+    5dbc:      	mov	w10, #0x177e            // =6014
+    5dc0:      	tst	x9, x10
+    5dc4:      	b.eq	0x5dd8 <sys_exit_submit+0x1cd8>
+    5dc8:      	sub	w8, w24, #0x6f
+    5dcc:      	cmn	w8, #0x6e
+    5dd0:      	b.hs	0x5ecc <sys_exit_submit+0x1dcc>
+    5dd4:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5dd8:      	cmp	w8, #0xb
+    5ddc:      	b.eq	0x5e0c <sys_exit_submit+0x1d0c>
+    5de0:      	cmp	w8, #0xf
+    5de4:      	b.eq	0x5ec8 <sys_exit_submit+0x1dc8>
+    5de8:      	cmp	w8, #0xd
+    5dec:      	b.ne	0x5dc8 <sys_exit_submit+0x1cc8>
+    5df0:      	cbz	x23, 0x5e74 <sys_exit_submit+0x1d74>
+    5df4:      	tbz	x23, #0x3f, 0x5e80 <sys_exit_submit+0x1d80>
+    5df8:      	mov	x8, x23
+    5dfc:      	tbz	x8, #0x3f, 0x5f9c <sys_exit_submit+0x1e9c>
+    5e00:      	ldrh	w8, [x8]
+    5e04:      	strh	w8, [sp, #0x48]
+    5e08:      	b	0x5e94 <sys_exit_submit+0x1d94>
+    5e0c:      	ldrh	w8, [x28, #0xd8a]
+    5e10:      	ubfx	x9, x8, #8, #24
+    5e14:      	cmp	w9, #0x7c
+    5e18:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    5e1c:      	add	x8, x20, x8
+    5e20:      	mov	w9, #0x5                // =5
+    5e24:      	strb	w9, [x8, #0x89]
+    5e28:      	mov	w9, #0x6cfb             // =27899
+    5e2c:      	ldrh	w8, [x28, #0xd8a]
+    5e30:      	cmp	w8, w9
+    5e34:      	strh	w8, [x29, #0xa]
+    5e38:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    5e3c:      	add	x8, x8, x20
+    5e40:      	add	x8, x8, #0x8e
+    5e44:      	tbz	x23, #0x3f, 0x5fa4 <sys_exit_submit+0x1ea4>
+    5e48:      	tbz	x23, #0x3f, 0x5fd8 <sys_exit_submit+0x1ed8>
+    5e4c:      	mov	x9, xzr
+    5e50:      	cmp	x9, #0xfff
+    5e54:      	b.eq	0x5fec <sys_exit_submit+0x1eec>
+    5e58:      	add	x0, x9, #0x1
+    5e5c:      	ldrb	w10, [x23, x9]
+    5e60:      	tst	w10, #0xff
+    5e64:      	strb	w10, [x8, x9]
+    5e68:      	mov	x9, x0
+    5e6c:      	b.ne	0x5e50 <sys_exit_submit+0x1d50>
+    5e70:      	b	0x5fb4 <sys_exit_submit+0x1eb4>
+    5e74:      	add	x23, sp, #0x48
+    5e78:      	strh	wzr, [sp, #0x48]
+    5e7c:      	b	0x5dc8 <sys_exit_submit+0x1cc8>
+    5e80:      	add	x0, sp, #0x48
+    5e84:      	mov	w1, #0x2                // =2
+    5e88:      	mov	x2, x23
+    5e8c:      	bl	0x5e8c <sys_exit_submit+0x1d8c>
+		0000000000005e8c:  R_AARCH64_CALL26	bpf_probe_read_user
+    5e90:      	ldrh	w8, [sp, #0x48]
+    5e94:      	and	w8, w8, #0xffff
+    5e98:      	cmp	w8, #0x1
+    5e9c:      	b.eq	0x5fc0 <sys_exit_submit+0x1ec0>
+    5ea0:      	cmp	w8, #0x2
+    5ea4:      	b.eq	0x5ec8 <sys_exit_submit+0x1dc8>
+    5ea8:      	cmp	w8, #0xa
+    5eac:      	b.ne	0x5dc8 <sys_exit_submit+0x1cc8>
+    5eb0:      	mov	w24, #0x1c              // =28
+    5eb4:      	ldrh	w9, [x28, #0xd8a]
+    5eb8:      	ubfx	x8, x9, #8, #24
+    5ebc:      	cmp	w8, #0x7c
+    5ec0:      	b.ls	0x5edc <sys_exit_submit+0x1ddc>
+    5ec4:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5ec8:      	mov	w24, #0x10              // =16
+    5ecc:      	ldrh	w9, [x28, #0xd8a]
+    5ed0:      	ubfx	x8, x9, #8, #24
+    5ed4:      	cmp	w8, #0x7c
+    5ed8:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    5edc:      	add	x8, x9, #0x1
+    5ee0:      	add	x9, x20, x9
+    5ee4:      	mov	w10, #0x5               // =5
+    5ee8:      	strb	w10, [x9, #0x89]
+    5eec:      	add	w19, w24, w8
+    5ef0:      	mov	w9, #0x7d00             // =32000
+    5ef4:      	cmp	w19, w9
+    5ef8:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    5efc:      	add	x8, x20, x8
+    5f00:      	add	x0, x8, #0x89
+    5f04:      	tbz	x23, #0x3f, 0x5f1c <sys_exit_submit+0x1e1c>
+    5f08:      	tbz	x23, #0x3f, 0x5f30 <sys_exit_submit+0x1e30>
+    5f0c:      	cmp	w24, #0x8
+    5f10:      	b.hs	0x5f40 <sys_exit_submit+0x1e40>
+    5f14:      	mov	w8, wzr
+    5f18:      	b	0x5f60 <sys_exit_submit+0x1e60>
+    5f1c:      	mov	w1, w24
+    5f20:      	mov	x2, x23
+    5f24:      	bl	0x5f24 <sys_exit_submit+0x1e24>
+		0000000000005f24:  R_AARCH64_CALL26	bpf_probe_read_user
+    5f28:      	tbz	x0, #0x3f, 0x6018 <sys_exit_submit+0x1f18>
+    5f2c:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5f30:      	mov	w2, w24
+    5f34:      	mov	w1, wzr
+    5f38:      	bl	0x5f38 <sys_exit_submit+0x1e38>
+		0000000000005f38:  R_AARCH64_CALL26	memset
+    5f3c:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5f40:      	mov	w9, wzr
+    5f44:      	ldr	x8, [x23, w9, uxtw]
+    5f48:      	str	x8, [x0, w9, uxtw]
+    5f4c:      	add	w8, w9, #0x8
+    5f50:      	add	w9, w9, #0x10
+    5f54:      	cmp	w9, w24
+    5f58:      	mov	w9, w8
+    5f5c:      	b.ls	0x5f44 <sys_exit_submit+0x1e44>
+    5f60:      	tbnz	w24, #0x2, 0x5f70 <sys_exit_submit+0x1e70>
+    5f64:      	tbnz	w24, #0x1, 0x5f80 <sys_exit_submit+0x1e80>
+    5f68:      	tbnz	w24, #0x0, 0x5f90 <sys_exit_submit+0x1e90>
+    5f6c:      	b	0x6018 <sys_exit_submit+0x1f18>
+    5f70:      	ldr	w9, [x23, w8, uxtw]
+    5f74:      	str	w9, [x0, w8, uxtw]
+    5f78:      	orr	w8, w8, #0x4
+    5f7c:      	tbz	w24, #0x1, 0x5f68 <sys_exit_submit+0x1e68>
+    5f80:      	ldrh	w9, [x23, w8, uxtw]
+    5f84:      	strh	w9, [x0, w8, uxtw]
+    5f88:      	add	w8, w8, #0x2
+    5f8c:      	tbz	w24, #0x0, 0x6018 <sys_exit_submit+0x1f18>
+    5f90:      	ldrb	w9, [x23, w8, uxtw]
+    5f94:      	strb	w9, [x0, w8, uxtw]
+    5f98:      	b	0x6018 <sys_exit_submit+0x1f18>
+    5f9c:      	strh	wzr, [sp, #0x48]
+    5fa0:      	b	0x5dc8 <sys_exit_submit+0x1cc8>
+    5fa4:      	mov	x0, x8
+    5fa8:      	mov	w1, #0x1000             // =4096
+    5fac:      	mov	x2, x23
+    5fb0:      	bl	0x5fb0 <sys_exit_submit+0x1eb0>
+		0000000000005fb0:  R_AARCH64_CALL26	bpf_probe_read_user_str
+    5fb4:      	cmp	w0, #0x1
+    5fb8:      	b.ge	0x5ff4 <sys_exit_submit+0x1ef4>
+    5fbc:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5fc0:      	mov	w24, #0x6e              // =110
+    5fc4:      	ldrh	w9, [x28, #0xd8a]
+    5fc8:      	ubfx	x8, x9, #8, #24
+    5fcc:      	cmp	w8, #0x7c
+    5fd0:      	b.ls	0x5edc <sys_exit_submit+0x1ddc>
+    5fd4:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5fd8:      	mov	x0, x8
+    5fdc:      	mov	w1, wzr
+    5fe0:      	mov	w2, #0x1000             // =4096
+    5fe4:      	bl	0x5fe4 <sys_exit_submit+0x1ee4>
+		0000000000005fe4:  R_AARCH64_CALL26	memset
+    5fe8:      	b	0x6028 <sys_exit_submit+0x1f28>
+    5fec:      	strb	wzr, [x8, #0xfff]
+    5ff0:      	mov	w0, #0x1000             // =4096
+    5ff4:      	mov	w9, #0x6cfb             // =27899
+    5ff8:      	ldrh	w8, [x28, #0xd8a]
+    5ffc:      	cmp	w8, w9
+    6000:      	b.hi	0x6028 <sys_exit_submit+0x1f28>
+    6004:      	add	x8, x8, x20
+    6008:      	stur	w0, [x8, #0x8a]
+    600c:      	ldrh	w8, [x28, #0xd8a]
+    6010:      	add	w8, w0, w8
+    6014:      	add	w19, w8, #0x5
+    6018:      	ldrb	w8, [x20, #0x88]
+    601c:      	strh	w19, [x28, #0xd8a]
+    6020:      	add	w8, w8, #0x1
+    6024:      	strb	w8, [x20, #0x88]
+    6028:      	ldr	x8, [x20, #0x7de0]
+    602c:      	ldr	x9, [x27, #0xa0]
+    6030:      	str	x9, [x20]
+    6034:      	ldrh	w19, [x28, #0xd8a]
+    6038:      	lsr	w9, w19, #8
+    603c:      	cmp	w9, #0x7c
+    6040:      	b.hi	0x60d8 <sys_exit_submit+0x1fd8>
+    6044:      	tst	x8, #0xff00
+    6048:      	cset	w9, ne
+    604c:      	tst	x8, #0xff
+    6050:      	cinc	w9, w9, ne
+    6054:      	tst	x8, #0xff0000
+    6058:      	cinc	w9, w9, ne
+    605c:      	tst	x8, #0xff000000
+    6060:      	cinc	w9, w9, ne
+    6064:      	tst	x8, #0xff00000000
+    6068:      	cinc	w9, w9, ne
+    606c:      	tst	x8, #0xff0000000000
+    6070:      	cinc	w8, w9, ne
+    6074:      	add	x9, x20, x19
+    6078:      	strb	w8, [x9, #0x89]
+    607c:      	lsr	w8, w19, #3
+    6080:      	cmp	w8, #0xf9e
+    6084:      	b.hi	0x60d8 <sys_exit_submit+0x1fd8>
+    6088:      	add	x8, x19, x20
+    608c:      	cmn	sp, #0x38
+    6090:      	b.pl	0x60a8 <sys_exit_submit+0x1fa8>
+    6094:      	add	x9, sp, #0x38
+    6098:      	tbz	x9, #0x3f, 0x60d4 <sys_exit_submit+0x1fd4>
+    609c:      	ldr	x9, [x9]
+    60a0:      	stur	x9, [x8, #0x8a]
+    60a4:      	b	0x60bc <sys_exit_submit+0x1fbc>
+    60a8:      	add	x0, x8, #0x8a
+    60ac:      	add	x2, sp, #0x38
+    60b0:      	mov	w1, #0x8                // =8
+    60b4:      	bl	0x60b4 <sys_exit_submit+0x1fb4>
+		00000000000060b4:  R_AARCH64_CALL26	bpf_probe_read_user
+    60b8:      	tbnz	x0, #0x3f, 0x60d8 <sys_exit_submit+0x1fd8>
+    60bc:      	add	w8, w19, #0x9
+    60c0:      	strh	w8, [x28, #0xd8a]
+    60c4:      	ldrb	w8, [x20, #0x88]
+    60c8:      	add	w8, w8, #0x1
+    60cc:      	strb	w8, [x20, #0x88]
+    60d0:      	b	0x60d8 <sys_exit_submit+0x1fd8>
+    60d4:      	stur	xzr, [x8, #0x8a]
+    60d8:      	ldr	x19, [x20, #0x7dd0]
+    60dc:      	add	x9, x19, #0x910
+    60e0:      	mov	x8, x9
+    60e4:      	tbz	x8, #0x3f, 0x6258 <sys_exit_submit+0x2158>
+    60e8:      	ldr	x23, [x8]
+    60ec:      	add	x8, x23, #0x8e0
+    60f0:      	tbnz	x8, #0x3f, 0x6264 <sys_exit_submit+0x2164>
+    60f4:      	mov	x8, xzr
+    60f8:      	add	x8, x8, #0x910
+    60fc:      	tbnz	x8, #0x3f, 0x6270 <sys_exit_submit+0x2170>
+    6100:      	mov	x24, xzr
+    6104:      	add	x8, x24, #0x8d0
+    6108:      	tbnz	x8, #0x3f, 0x627c <sys_exit_submit+0x217c>
+    610c:      	mov	w8, wzr
+    6110:      	str	wzr, [x20, #0x2c]
+    6114:      	add	x8, x19, #0x938
+    6118:      	mov	x10, x8
+    611c:      	tbnz	x10, #0x3f, 0x6290 <sys_exit_submit+0x2190>
+    6120:      	mov	x10, xzr
+    6124:      	add	x11, x10, #0x4
+    6128:      	tbnz	x11, #0x3f, 0x629c <sys_exit_submit+0x219c>
+    612c:      	mov	w11, wzr
+    6130:      	add	x10, x10, wzr, uxtw #4
+    6134:      	add	x10, x10, #0x80
+    6138:      	tbnz	x10, #0x3f, 0x62ac <sys_exit_submit+0x21ac>
+    613c:      	mov	w10, wzr
+    6140:      	str	wzr, [x20, #0x1c]
+    6144:      	tbnz	x9, #0x3f, 0x62b8 <sys_exit_submit+0x21b8>
+    6148:      	mov	x9, xzr
+    614c:      	add	x9, x9, #0x938
+    6150:      	tbnz	x9, #0x3f, 0x62c4 <sys_exit_submit+0x21c4>
+    6154:      	mov	x9, xzr
+    6158:      	add	x10, x9, #0x4
+    615c:      	tbnz	x10, #0x3f, 0x62d0 <sys_exit_submit+0x21d0>
+    6160:      	mov	w10, wzr
+    6164:      	add	x9, x9, wzr, uxtw #4
+    6168:      	add	x9, x9, #0x80
+    616c:      	tbnz	x9, #0x3f, 0x62e0 <sys_exit_submit+0x21e0>
+    6170:      	mov	w9, wzr
+    6174:      	str	wzr, [x20, #0x18]
+    6178:      	tbnz	x8, #0x3f, 0x62ec <sys_exit_submit+0x21ec>
+    617c:      	mov	x8, xzr
+    6180:      	add	x9, x8, #0x4
+    6184:      	tbnz	x9, #0x3f, 0x62f8 <sys_exit_submit+0x21f8>
+    6188:      	mov	w9, wzr
+    618c:      	add	x8, x8, wzr, uxtw #4
+    6190:      	add	x8, x8, #0x88
+    6194:      	tbnz	x8, #0x3f, 0x6308 <sys_exit_submit+0x2208>
+    6198:      	mov	x8, xzr
+    619c:      	add	x8, x8, #0x158
+    61a0:      	tbnz	x8, #0x3f, 0x6314 <sys_exit_submit+0x2214>
+    61a4:      	mov	w8, wzr
+    61a8:      	add	x9, x24, #0x938
+    61ac:      	mov	x10, x9
+    61b0:      	tbnz	x10, #0x3f, 0x6324 <sys_exit_submit+0x2224>
+    61b4:      	mov	x10, xzr
+    61b8:      	add	x11, x10, #0x4
+    61bc:      	tbnz	x11, #0x3f, 0x6330 <sys_exit_submit+0x2230>
+    61c0:      	mov	w11, wzr
+    61c4:      	add	x10, x10, wzr, uxtw #4
+    61c8:      	add	x10, x10, #0x88
+    61cc:      	tbnz	x10, #0x3f, 0x6340 <sys_exit_submit+0x2240>
+    61d0:      	mov	x10, xzr
+    61d4:      	add	x10, x10, #0x158
+    61d8:      	tbnz	x10, #0x3f, 0x634c <sys_exit_submit+0x224c>
+    61dc:      	mov	w10, wzr
+    61e0:      	cmp	w8, wzr
+    61e4:      	b.eq	0x6358 <sys_exit_submit+0x2258>
+    61e8:      	add	x25, x19, #0xb50
+    61ec:      	str	w8, [x20, #0x38]
+    61f0:      	mov	x8, x25
+    61f4:      	tbz	x8, #0x3f, 0x63b4 <sys_exit_submit+0x22b4>
+    61f8:      	ldr	x8, [x8]
+    61fc:      	add	x8, x8, #0x18
+    6200:      	tbnz	x8, #0x3f, 0x63c0 <sys_exit_submit+0x22c0>
+    6204:      	mov	x8, xzr
+    6208:      	add	x8, x8, #0x58
+    620c:      	tbnz	x8, #0x3f, 0x63cc <sys_exit_submit+0x22cc>
+    6210:      	str	wzr, [x20, #0x34]
+    6214:      	bl	0x6214 <sys_exit_submit+0x2114>
+		0000000000006214:  R_AARCH64_CALL26	bpf_get_current_uid_gid
+    6218:      	str	w0, [x20, #0x30]
+    621c:      	add	x8, x19, #0xa30
+    6220:      	tbnz	x8, #0x3f, 0x63e4 <sys_exit_submit+0x22e4>
+    6224:      	mov	x8, xzr
+    6228:      	str	xzr, [x22]
+    622c:      	add	x8, x23, #0xa30
+    6230:      	tbnz	x8, #0x3f, 0x63f4 <sys_exit_submit+0x22f4>
+    6234:      	mov	x8, xzr
+    6238:      	mov	x23, x21
+    623c:      	str	xzr, [x20, #0x60]
+    6240:      	add	x8, x24, #0xa30
+    6244:      	tbnz	x8, #0x3f, 0x6408 <sys_exit_submit+0x2308>
+    6248:      	mov	x8, xzr
+    624c:      	str	xzr, [x20, #0x68]
+    6250:      	tbnz	x19, #0x3f, 0x6414 <sys_exit_submit+0x2314>
+    6254:      	b	0x6428 <sys_exit_submit+0x2328>
+    6258:      	mov	x23, xzr
+    625c:      	add	x8, x23, #0x8e0
+    6260:      	tbz	x8, #0x3f, 0x60f4 <sys_exit_submit+0x1ff4>
+    6264:      	ldr	x8, [x8]
+    6268:      	add	x8, x8, #0x910
+    626c:      	tbz	x8, #0x3f, 0x6100 <sys_exit_submit+0x2000>
+    6270:      	ldr	x24, [x8]
+    6274:      	add	x8, x24, #0x8d0
+    6278:      	tbz	x8, #0x3f, 0x610c <sys_exit_submit+0x200c>
+    627c:      	ldr	w8, [x8]
+    6280:      	str	w8, [x20, #0x2c]
+    6284:      	add	x8, x19, #0x938
+    6288:      	mov	x10, x8
+    628c:      	tbz	x10, #0x3f, 0x6120 <sys_exit_submit+0x2020>
+    6290:      	ldr	x10, [x10]
+    6294:      	add	x11, x10, #0x4
+    6298:      	tbz	x11, #0x3f, 0x612c <sys_exit_submit+0x202c>
+    629c:      	ldr	w11, [x11]
+    62a0:      	add	x10, x10, w11, uxtw #4
+    62a4:      	add	x10, x10, #0x80
+    62a8:      	tbz	x10, #0x3f, 0x613c <sys_exit_submit+0x203c>
+    62ac:      	ldr	w10, [x10]
+    62b0:      	str	w10, [x20, #0x1c]
+    62b4:      	tbz	x9, #0x3f, 0x6148 <sys_exit_submit+0x2048>
+    62b8:      	ldr	x9, [x9]
+    62bc:      	add	x9, x9, #0x938
+    62c0:      	tbz	x9, #0x3f, 0x6154 <sys_exit_submit+0x2054>
+    62c4:      	ldr	x9, [x9]
+    62c8:      	add	x10, x9, #0x4
+    62cc:      	tbz	x10, #0x3f, 0x6160 <sys_exit_submit+0x2060>
+    62d0:      	ldr	w10, [x10]
+    62d4:      	add	x9, x9, w10, uxtw #4
+    62d8:      	add	x9, x9, #0x80
+    62dc:      	tbz	x9, #0x3f, 0x6170 <sys_exit_submit+0x2070>
+    62e0:      	ldr	w9, [x9]
+    62e4:      	str	w9, [x20, #0x18]
+    62e8:      	tbz	x8, #0x3f, 0x617c <sys_exit_submit+0x207c>
+    62ec:      	ldr	x8, [x8]
+    62f0:      	add	x9, x8, #0x4
+    62f4:      	tbz	x9, #0x3f, 0x6188 <sys_exit_submit+0x2088>
+    62f8:      	ldr	w9, [x9]
+    62fc:      	add	x8, x8, w9, uxtw #4
+    6300:      	add	x8, x8, #0x88
+    6304:      	tbz	x8, #0x3f, 0x6198 <sys_exit_submit+0x2098>
+    6308:      	ldr	x8, [x8]
+    630c:      	add	x8, x8, #0x158
+    6310:      	tbz	x8, #0x3f, 0x61a4 <sys_exit_submit+0x20a4>
+    6314:      	ldr	w8, [x8]
+    6318:      	add	x9, x24, #0x938
+    631c:      	mov	x10, x9
+    6320:      	tbz	x10, #0x3f, 0x61b4 <sys_exit_submit+0x20b4>
+    6324:      	ldr	x10, [x10]
+    6328:      	add	x11, x10, #0x4
+    632c:      	tbz	x11, #0x3f, 0x61c0 <sys_exit_submit+0x20c0>
+    6330:      	ldr	w11, [x11]
+    6334:      	add	x10, x10, w11, uxtw #4
+    6338:      	add	x10, x10, #0x88
+    633c:      	tbz	x10, #0x3f, 0x61d0 <sys_exit_submit+0x20d0>
+    6340:      	ldr	x10, [x10]
+    6344:      	add	x10, x10, #0x158
+    6348:      	tbz	x10, #0x3f, 0x61dc <sys_exit_submit+0x20dc>
+    634c:      	ldr	w10, [x10]
+    6350:      	cmp	w8, w10
+    6354:      	b.ne	0x61e8 <sys_exit_submit+0x20e8>
+    6358:      	tbz	x9, #0x3f, 0x6380 <sys_exit_submit+0x2280>
+    635c:      	ldr	x9, [x9]
+    6360:      	add	x10, x9, #0x4
+    6364:      	tbnz	x10, #0x3f, 0x638c <sys_exit_submit+0x228c>
+    6368:      	mov	w10, wzr
+    636c:      	add	x9, x9, wzr, uxtw #4
+    6370:      	add	x9, x9, #0x80
+    6374:      	tbnz	x9, #0x3f, 0x639c <sys_exit_submit+0x229c>
+    6378:      	mov	w9, wzr
+    637c:      	b	0x63a0 <sys_exit_submit+0x22a0>
+    6380:      	mov	x9, xzr
+    6384:      	add	x10, x9, #0x4
+    6388:      	tbz	x10, #0x3f, 0x6368 <sys_exit_submit+0x2268>
+    638c:      	ldr	w10, [x10]
+    6390:      	add	x9, x9, w10, uxtw #4
+    6394:      	add	x9, x9, #0x80
+    6398:      	tbz	x9, #0x3f, 0x6378 <sys_exit_submit+0x2278>
+    639c:      	ldr	w9, [x9]
+    63a0:      	str	w9, [x20, #0x20]
+    63a4:      	add	x25, x19, #0xb50
+    63a8:      	str	w8, [x20, #0x38]
+    63ac:      	mov	x8, x25
+    63b0:      	tbnz	x8, #0x3f, 0x61f8 <sys_exit_submit+0x20f8>
+    63b4:      	mov	x8, xzr
+    63b8:      	add	x8, x8, #0x18
+    63bc:      	tbz	x8, #0x3f, 0x6204 <sys_exit_submit+0x2104>
+    63c0:      	ldr	x8, [x8]
+    63c4:      	add	x8, x8, #0x58
+    63c8:      	tbz	x8, #0x3f, 0x6210 <sys_exit_submit+0x2110>
+    63cc:      	ldr	w8, [x8]
+    63d0:      	str	w8, [x20, #0x34]
+    63d4:      	bl	0x63d4 <sys_exit_submit+0x22d4>
+		00000000000063d4:  R_AARCH64_CALL26	bpf_get_current_uid_gid
+    63d8:      	str	w0, [x20, #0x30]
+    63dc:      	add	x8, x19, #0xa30
+    63e0:      	tbz	x8, #0x3f, 0x6224 <sys_exit_submit+0x2124>
+    63e4:      	ldr	x8, [x8]
+    63e8:      	str	x8, [x22]
+    63ec:      	add	x8, x23, #0xa30
+    63f0:      	tbz	x8, #0x3f, 0x6234 <sys_exit_submit+0x2134>
+    63f4:      	ldr	x8, [x8]
+    63f8:      	mov	x23, x21
+    63fc:      	str	x8, [x20, #0x60]
+    6400:      	add	x8, x24, #0xa30
+    6404:      	tbz	x8, #0x3f, 0x6248 <sys_exit_submit+0x2148>
+    6408:      	ldr	x8, [x8]
+    640c:      	str	x8, [x20, #0x68]
+    6410:      	tbz	x19, #0x3f, 0x6428 <sys_exit_submit+0x2328>
+    6414:      	ldr	x8, [x19]
+    6418:      	tbz	w8, #0x16, 0x6428 <sys_exit_submit+0x2328>
+    641c:      	ldr	w8, [x20, #0x5c]
+    6420:      	orr	w8, w8, #0x2
+    6424:      	str	w8, [x20, #0x5c]
+    6428:      	mov	x0, x20
+    642c:      	mov	w1, #0x10               // =16
+    6430:      	str	xzr, [x0, #0x3c]!
+    6434:      	str	xzr, [x0, #0x8]
+    6438:      	bl	0x6438 <sys_exit_submit+0x2338>
+		0000000000006438:  R_AARCH64_CALL26	bpf_get_current_comm
+    643c:      	mov	x8, xzr
+    6440:      	tbz	x25, #0x3f, 0x6448 <sys_exit_submit+0x2348>
+    6444:      	ldr	x8, [x25]
+    6448:      	add	x8, x8, #0x8
+    644c:      	ldr	x21, [sp, #0x20]
+    6450:      	tbz	x8, #0x3f, 0x6464 <sys_exit_submit+0x2364>
+    6454:      	ldr	x8, [x8]
+    6458:      	add	x8, x8, #0x41
+    645c:      	tbnz	x8, #0x3f, 0x6470 <sys_exit_submit+0x2370>
+    6460:      	b	0x64a4 <sys_exit_submit+0x23a4>
+    6464:      	mov	x8, xzr
+    6468:      	add	x8, x8, #0x41
+    646c:      	tbz	x8, #0x3f, 0x64a4 <sys_exit_submit+0x23a4>
+    6470:      	ldr	x9, [x8]
+    6474:      	str	x9, [sp, #0x48]
+    6478:      	ldr	x9, [x8, #0x8]
+    647c:      	str	x9, [sp, #0x50]
+    6480:      	ldr	x9, [x8, #0x10]
+    6484:      	str	x9, [sp, #0x58]
+    6488:      	ldr	x9, [x8, #0x18]
+    648c:      	str	x9, [sp, #0x60]
+    6490:      	ldr	x9, [x8, #0x20]
+    6494:      	ldr	x9, [x8, #0x28]
+    6498:      	ldr	x9, [x8, #0x30]
+    649c:      	ldr	x9, [x8, #0x38]
+    64a0:      	ldrb	w8, [x8, #0x40]
+    64a4:      	add	x8, sp, #0x48
+    64a8:      	tbz	x8, #0x3f, 0x65a4 <sys_exit_submit+0x24a4>
+    64ac:      	ldrb	w9, [x8]
+    64b0:      	tst	w9, #0xff
+    64b4:      	sturb	w9, [x20, #0x4c]
+    64b8:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    64bc:      	ldrb	w9, [x8, #0x1]
+    64c0:      	tst	w9, #0xff
+    64c4:      	strb	w9, [x20, #0x4d]
+    64c8:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    64cc:      	ldrb	w9, [x8, #0x2]
+    64d0:      	tst	w9, #0xff
+    64d4:      	strb	w9, [x20, #0x4e]
+    64d8:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    64dc:      	ldrb	w9, [x8, #0x3]
+    64e0:      	tst	w9, #0xff
+    64e4:      	strb	w9, [x20, #0x4f]
+    64e8:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    64ec:      	ldrb	w9, [x8, #0x4]
+    64f0:      	tst	w9, #0xff
+    64f4:      	strb	w9, [x20, #0x50]
+    64f8:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    64fc:      	ldrb	w9, [x8, #0x5]
+    6500:      	tst	w9, #0xff
+    6504:      	strb	w9, [x20, #0x51]
+    6508:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    650c:      	ldrb	w9, [x8, #0x6]
+    6510:      	tst	w9, #0xff
+    6514:      	strb	w9, [x20, #0x52]
+    6518:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    651c:      	ldrb	w9, [x8, #0x7]
+    6520:      	tst	w9, #0xff
+    6524:      	strb	w9, [x20, #0x53]
+    6528:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    652c:      	ldrb	w9, [x8, #0x8]
+    6530:      	tst	w9, #0xff
+    6534:      	strb	w9, [x20, #0x54]
+    6538:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    653c:      	ldrb	w9, [x8, #0x9]
+    6540:      	tst	w9, #0xff
+    6544:      	strb	w9, [x20, #0x55]
+    6548:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    654c:      	ldrb	w9, [x8, #0xa]
+    6550:      	tst	w9, #0xff
+    6554:      	strb	w9, [x20, #0x56]
+    6558:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    655c:      	ldrb	w9, [x8, #0xb]
+    6560:      	tst	w9, #0xff
+    6564:      	strb	w9, [x20, #0x57]
+    6568:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    656c:      	ldrb	w9, [x8, #0xc]
+    6570:      	tst	w9, #0xff
+    6574:      	strb	w9, [x20, #0x58]
+    6578:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    657c:      	ldrb	w9, [x8, #0xd]
+    6580:      	tst	w9, #0xff
+    6584:      	strb	w9, [x20, #0x59]
+    6588:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    658c:      	ldrb	w8, [x8, #0xe]
+    6590:      	tst	w8, #0xff
+    6594:      	strb	w8, [x20, #0x5a]
+    6598:      	b.eq	0x65ac <sys_exit_submit+0x24ac>
+    659c:      	strb	wzr, [x20, #0x5b]
+    65a0:      	b	0x65ac <sys_exit_submit+0x24ac>
+    65a4:      	stur	xzr, [x20, #0x54]
+    65a8:      	stur	xzr, [x20, #0x4c]
+    65ac:      	tbz	x22, #0x3f, 0x6624 <sys_exit_submit+0x2524>
+    65b0:      	ldr	x8, [x22]
+    65b4:      	str	x8, [x27]
+    65b8:      	ldr	x8, [x22, #0x8]
+    65bc:      	str	x8, [x27, #0x8]
+    65c0:      	ldr	x8, [x22, #0x10]
+    65c4:      	str	x8, [x27, #0x10]
+    65c8:      	ldr	x8, [x22, #0x18]
+    65cc:      	str	x8, [x27, #0x18]
+    65d0:      	ldr	x8, [x22, #0x20]
+    65d4:      	str	x8, [x27, #0x20]
+    65d8:      	ldr	x8, [x22, #0x28]
+    65dc:      	str	x8, [x27, #0x28]
+    65e0:      	ldr	x8, [x22, #0x30]
+    65e4:      	str	x8, [x27, #0x30]
+    65e8:      	ldr	x8, [x22, #0x38]
+    65ec:      	str	x8, [x27, #0x38]
+    65f0:      	ldr	x8, [x22, #0x40]
+    65f4:      	str	x8, [x27, #0x40]
+    65f8:      	ldr	x8, [x22, #0x48]
+    65fc:      	str	x8, [x27, #0x48]
+    6600:      	ldr	x8, [x22, #0x50]
+    6604:      	str	x8, [x27, #0x50]
+    6608:      	ldr	x8, [x22, #0x58]
+    660c:      	str	x8, [x27, #0x58]
+    6610:      	ldr	x8, [x22, #0x60]
+    6614:      	str	x8, [x27, #0x60]
+    6618:      	ldrb	w8, [x21, #0x4]
+    661c:      	tbnz	w8, #0x3, 0x6648 <sys_exit_submit+0x2548>
+    6620:      	b	0x6664 <sys_exit_submit+0x2564>
+    6624:      	stp	xzr, xzr, [x27, #0x58]
+    6628:      	str	xzr, [x27]
+    662c:      	stp	xzr, xzr, [x27, #0x48]
+    6630:      	stp	xzr, xzr, [x27, #0x38]
+    6634:      	stp	xzr, xzr, [x27, #0x28]
+    6638:      	stp	xzr, xzr, [x27, #0x18]
+    663c:      	stp	xzr, xzr, [x27, #0x8]
+    6640:      	ldrb	w8, [x21, #0x4]
+    6644:      	tbz	w8, #0x3, 0x6664 <sys_exit_submit+0x2564>
+    6648:      	adrp	x1, 0x6000 <sys_exit_submit+0x1f00>
+		0000000000006648:  R_AARCH64_ADR_GOT_PAGE	stack_addresses
+    664c:      	mov	x0, x23
+    6650:      	mov	w2, #0x100              // =256
+    6654:      	ldr	x1, [x1]
+		0000000000006654:  R_AARCH64_LD64_GOT_LO12_NC	stack_addresses
+    6658:      	bl	0x6658 <sys_exit_submit+0x2558>
+		0000000000006658:  R_AARCH64_CALL26	bpf_get_stackid
+    665c:      	tbnz	w0, #0x1f, 0x6664 <sys_exit_submit+0x2564>
+    6660:      	str	w0, [x20, #0x78]
+    6664:      	ldrh	w8, [x28, #0xd8a]
+    6668:      	adrp	x1, 0x6000 <sys_exit_submit+0x1f00>
+		0000000000006668:  R_AARCH64_ADR_GOT_PAGE	events
+    666c:      	mov	w9, #0x7d00             // =32000
+    6670:      	mov	x0, x23
+    6674:      	ldr	x1, [x1]
+		0000000000006674:  R_AARCH64_LD64_GOT_LO12_NC	events
+    6678:      	mov	w2, #-0x1               // =-1
+    667c:      	mov	x3, x20
+    6680:      	cmp	w8, w9
+    6684:      	csel	w8, w8, w9, lo
+    6688:      	add	w4, w8, #0x89
+    668c:      	bl	0x668c <sys_exit_submit+0x258c>
+		000000000000668c:  R_AARCH64_CALL26	bpf_perf_event_output
+    6690:      	ldr	w2, [x27, #0x68]
+    6694:      	adrp	x1, 0x6000 <sys_exit_submit+0x1f00>
+		0000000000006694:  R_AARCH64_ADR_GOT_PAGE	sys_exit_tails
+    6698:      	mov	x0, x23
+    669c:      	ldr	x1, [x1]
+		000000000000669c:  R_AARCH64_LD64_GOT_LO12_NC	sys_exit_tails
+    66a0:      	bl	0x66a0 <sys_exit_submit+0x25a0>
+		00000000000066a0:  R_AARCH64_CALL26	bpf_tail_call
+    66a4:      	ldp	x20, x19, [sp, #0xe0]
+    66a8:      	mov	w0, wzr
+    66ac:      	ldr	x29, [sp, #0x90]
+    66b0:      	ldp	x22, x21, [sp, #0xd0]
+    66b4:      	ldp	x24, x23, [sp, #0xc0]
+    66b8:      	ldp	x27, x25, [sp, #0xb0]
+    66bc:      	ldp	x30, x28, [sp, #0xa0]
+    66c0:      	add	sp, sp, #0xf0
+    66c4:      	ret
+    66c8:      	mov	x9, xzr
+    66cc:      	add	x10, x9, #0x4
+    66d0:      	tbz	x10, #0x3f, 0x66dc <sys_exit_submit+0x25dc>
+    66d4:      	ldr	w10, [x10]
+    66d8:      	b	0x66e0 <sys_exit_submit+0x25e0>
+    66dc:      	mov	w10, wzr
+    66e0:      	add	x9, x9, w10, uxtw #4
+    66e4:      	add	x9, x9, #0x80
+    66e8:      	tbz	x9, #0x3f, 0x66f4 <sys_exit_submit+0x25f4>
+    66ec:      	ldr	w9, [x9]
+    66f0:      	b	0x66f8 <sys_exit_submit+0x25f8>
+    66f4:      	mov	w9, wzr
+    66f8:      	str	w9, [x22, #0x18]
+    66fc:      	mov	x21, x25
+    6700:      	add	x25, x19, #0xb50
+    6704:      	str	w8, [x22, #0x30]
+    6708:      	mov	x8, x25
+    670c:      	tbz	x8, #0x3f, 0x6718 <sys_exit_submit+0x2618>
+    6710:      	ldr	x8, [x8]
+    6714:      	b	0x671c <sys_exit_submit+0x261c>
+    6718:      	mov	x8, xzr
+    671c:      	add	x8, x8, #0x18
+    6720:      	tbz	x8, #0x3f, 0x672c <sys_exit_submit+0x262c>
+    6724:      	ldr	x8, [x8]
+    6728:      	b	0x6730 <sys_exit_submit+0x2630>
+    672c:      	mov	x8, xzr
+    6730:      	add	x8, x8, #0x58
+    6734:      	tbz	x8, #0x3f, 0x6740 <sys_exit_submit+0x2640>
+    6738:      	ldr	w8, [x8]
+    673c:      	b	0x6744 <sys_exit_submit+0x2644>
+    6740:      	mov	w8, wzr
+    6744:      	mov	x28, x22
+    6748:      	str	w8, [x22, #0x2c]
+    674c:      	bl	0x674c <sys_exit_submit+0x264c>
+		000000000000674c:  R_AARCH64_CALL26	bpf_get_current_uid_gid
+    6750:      	str	w0, [x22, #0x28]
+    6754:      	add	x8, x19, #0xa30
+    6758:      	tbz	x8, #0x3f, 0x6764 <sys_exit_submit+0x2664>
+    675c:      	ldr	x8, [x8]
+    6760:      	b	0x6768 <sys_exit_submit+0x2668>
+    6764:      	mov	x8, xzr
+    6768:      	str	x8, [x22]
+    676c:      	add	x8, x23, #0xa30
+    6770:      	tbz	x8, #0x3f, 0x677c <sys_exit_submit+0x267c>
+    6774:      	ldr	x8, [x8]
+    6778:      	b	0x6780 <sys_exit_submit+0x2680>
+    677c:      	mov	x8, xzr
+    6780:      	str	x8, [x22, #0x58]
+    6784:      	add	x8, x27, #0xa30
+    6788:      	tbz	x8, #0x3f, 0x6794 <sys_exit_submit+0x2694>
+    678c:      	ldr	x8, [x8]
+    6790:      	b	0x6798 <sys_exit_submit+0x2698>
+    6794:      	mov	x8, xzr
+    6798:      	ldr	x28, [sp, #0x18]
+    679c:      	mov	x27, x22
+    67a0:      	str	x8, [x22, #0x60]
+    67a4:      	tbz	x19, #0x3f, 0x67bc <sys_exit_submit+0x26bc>
+    67a8:      	ldr	x8, [x19]
+    67ac:      	tbz	w8, #0x16, 0x67bc <sys_exit_submit+0x26bc>
+    67b0:      	ldr	w8, [x27, #0x54]
+    67b4:      	orr	w8, w8, #0x2
+    67b8:      	str	w8, [x27, #0x54]
+    67bc:      	mov	x0, x27
+    67c0:      	mov	w1, #0x10               // =16
+    67c4:      	str	xzr, [x0, #0x34]!
+    67c8:      	str	xzr, [x0, #0x8]
+    67cc:      	bl	0x67cc <sys_exit_submit+0x26cc>
+		00000000000067cc:  R_AARCH64_CALL26	bpf_get_current_comm
+    67d0:      	mov	x8, xzr
+    67d4:      	tbz	x25, #0x3f, 0x67dc <sys_exit_submit+0x26dc>
+    67d8:      	ldr	x8, [x25]
+    67dc:      	add	x8, x8, #0x8
+    67e0:      	ldr	x19, [sp, #0x20]
+    67e4:      	tbz	x8, #0x3f, 0x67f0 <sys_exit_submit+0x26f0>
+    67e8:      	ldr	x8, [x8]
+    67ec:      	b	0x67f4 <sys_exit_submit+0x26f4>
+    67f0:      	mov	x8, xzr
+    67f4:      	mov	x25, x21
+    67f8:      	add	x8, x8, #0x41
+    67fc:      	tbz	x8, #0x3f, 0x6844 <sys_exit_submit+0x2744>
+    6800:      	ldr	x9, [x8]
+    6804:      	str	x9, [sp, #0x48]
+    6808:      	ldr	x9, [x8, #0x8]
+    680c:      	str	x9, [sp, #0x50]
+    6810:      	ldr	x9, [x8, #0x10]
+    6814:      	str	x9, [sp, #0x58]
+    6818:      	ldr	x9, [x8, #0x18]
+    681c:      	str	x9, [sp, #0x60]
+    6820:      	ldr	x9, [x8, #0x20]
+    6824:      	str	x9, [sp, #0x68]
+    6828:      	ldr	x9, [x8, #0x28]
+    682c:      	str	x9, [sp, #0x70]
+    6830:      	ldr	x9, [x8, #0x30]
+    6834:      	str	x9, [sp, #0x78]
+    6838:      	ldr	x9, [x8, #0x38]
+    683c:      	str	x9, [sp, #0x80]
+    6840:      	ldrb	w8, [x8, #0x40]
+    6844:      	add	x8, sp, #0x48
+    6848:      	tbz	x8, #0x3f, 0x6950 <sys_exit_submit+0x2850>
+    684c:      	ldrb	w9, [x8]
+    6850:      	tst	w9, #0xff
+    6854:      	sturb	w9, [x27, #0x44]
+    6858:      	b.eq	0x6960 <sys_exit_submit+0x2860>
+    685c:      	ldrb	w9, [x8, #0x1]
+    6860:      	tst	w9, #0xff
+    6864:      	strb	w9, [x27, #0x45]
+    6868:      	b.eq	0x6960 <sys_exit_submit+0x2860>
+    686c:      	ldrb	w9, [x8, #0x2]
+    6870:      	tst	w9, #0xff
+    6874:      	strb	w9, [x27, #0x46]
+    6878:      	b.eq	0x6960 <sys_exit_submit+0x2860>
+    687c:      	ldr	x23, [sp, #0x28]
+    6880:      	ldrb	w9, [x8, #0x3]
+    6884:      	tst	w9, #0xff
+    6888:      	strb	w9, [x27, #0x47]
+    688c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6890:      	ldrb	w9, [x8, #0x4]
+    6894:      	tst	w9, #0xff
+    6898:      	strb	w9, [x22, #0x48]
+    689c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68a0:      	ldrb	w9, [x8, #0x5]
+    68a4:      	tst	w9, #0xff
+    68a8:      	strb	w9, [x22, #0x49]
+    68ac:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68b0:      	ldrb	w9, [x8, #0x6]
+    68b4:      	tst	w9, #0xff
+    68b8:      	strb	w9, [x22, #0x4a]
+    68bc:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68c0:      	ldrb	w9, [x8, #0x7]
+    68c4:      	tst	w9, #0xff
+    68c8:      	strb	w9, [x22, #0x4b]
+    68cc:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68d0:      	ldrb	w9, [x8, #0x8]
+    68d4:      	tst	w9, #0xff
+    68d8:      	strb	w9, [x22, #0x4c]
+    68dc:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68e0:      	ldrb	w9, [x8, #0x9]
+    68e4:      	tst	w9, #0xff
+    68e8:      	strb	w9, [x22, #0x4d]
+    68ec:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    68f0:      	ldrb	w9, [x8, #0xa]
+    68f4:      	tst	w9, #0xff
+    68f8:      	strb	w9, [x22, #0x4e]
+    68fc:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6900:      	ldrb	w9, [x8, #0xb]
+    6904:      	tst	w9, #0xff
+    6908:      	strb	w9, [x22, #0x4f]
+    690c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6910:      	ldrb	w9, [x8, #0xc]
+    6914:      	tst	w9, #0xff
+    6918:      	strb	w9, [x22, #0x50]
+    691c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6920:      	ldrb	w9, [x8, #0xd]
+    6924:      	tst	w9, #0xff
+    6928:      	strb	w9, [x22, #0x51]
+    692c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6930:      	ldrb	w8, [x8, #0xe]
+    6934:      	tst	w8, #0xff
+    6938:      	strb	w8, [x22, #0x52]
+    693c:      	b.eq	0x6968 <sys_exit_submit+0x2868>
+    6940:      	ldp	x28, x19, [sp, #0x18]
+    6944:      	mov	x27, x22
+    6948:      	strb	wzr, [x22, #0x53]
+    694c:      	b	0x6970 <sys_exit_submit+0x2870>
+    6950:      	ldr	x23, [sp, #0x28]
+    6954:      	stur	xzr, [x27, #0x4c]
+    6958:      	stur	xzr, [x27, #0x44]
+    695c:      	b	0x4288 <sys_exit_submit+0x188>
+    6960:      	ldr	x23, [sp, #0x28]
+    6964:      	b	0x4288 <sys_exit_submit+0x188>
+    6968:      	ldp	x28, x19, [sp, #0x18]
+    696c:      	mov	x27, x22
+    6970:      	mov	x25, x21
+    6974:      	b	0x4288 <sys_exit_submit+0x188>
+    6978:      	mov	x8, xzr
+    697c:      	b	0x602c <sys_exit_submit+0x1f2c>
