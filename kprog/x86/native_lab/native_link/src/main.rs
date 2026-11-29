@@ -2879,7 +2879,7 @@ mod tests {
     fn arm64_named_lookup_in_local_function_uses_map_target() {
         // Detect generic dispatch replacing a known map lookup merely because
         // the compiler outlined the source body into a local function.
-        for inner in [false, true] {
+        for (inner, collision) in [(false, false), (true, false), (false, true)] {
             let mut object = WriteObject::new(BinaryFormat::Elf, object::Architecture::Aarch64, Endianness::Little);
             let text = object.section_id(StandardSection::Text);
             let mut words = vec![0x94000000u32, 0xd65f03c0, // entry: bl local; ret
@@ -2892,7 +2892,8 @@ mod tests {
             });
             symbol("entry", 0, 8, SymbolKind::Text, WriteSymbolSection::Section(text));
             let local = symbol("local", 8, (words.len() as u64-2)*4, SymbolKind::Text, WriteSymbolSection::Section(text));
-            let map = symbol("known_map", 0, 0, SymbolKind::Data, WriteSymbolSection::Undefined);
+            let map_name = if collision { "string_prefix_maps_heap" } else { "known_map" };
+            let map = symbol(map_name, 0, 0, SymbolKind::Data, WriteSymbolSection::Undefined);
             let lookup = symbol("bpf_map_lookup_elem", 0, 0, SymbolKind::Text, WriteSymbolSection::Undefined);
             for (offset, symbol, r_type) in [(0, local, R_AARCH64_CALL26),
                 (8, map, R_AARCH64_ADR_GOT_PAGE), (12, map, R_AARCH64_LD64_GOT_LO12_NC),
@@ -2916,15 +2917,38 @@ mod tests {
                 maps.insert("known_map#inner".into(), template);
                 spec.kind = LookupKind::ArrayOfMaps;
             }
+            let mut expected_array = None;
+            if collision {
+                // The outer ARRAY_OF_MAPS and scratch PERCPU_ARRAY share the
+                // kernel name "string_prefix_m". A callsite from the outer
+                // map must not select the scratch map's pointer calculation.
+                spec.map_name = Some("string_prefix_m".into());
+                spec.kind = LookupKind::ArrayOfMaps;
+                spec.elem_size = 8;
+                spec.value_offset = 304;
+                let mut scratch = spec.clone();
+                scratch.kind = LookupKind::PerCpuArray;
+                scratch.max_entries = 1;
+                scratch.elem_size = 264;
+                scratch.map_name = Some(map_name.into());
+                expected_array = Some(build_arm64_array_lookup(&scratch).unwrap());
+                maps.insert(map_name.into(), scratch);
+            }
             let linked = rewrite_arm64(&elf, &entry, &included,
                 &HashMap::from([("bpf_map_lookup_elem".into(), 0x1111)]),
-                &HashMap::from([("known_map".into(), 0x3333)]), &HashMap::new(),
+                &HashMap::from([(map_name.into(), 0x3333)]), &HashMap::new(),
                 &[spec], &maps, false, true, false).unwrap();
             let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
                 .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
             let typed = sequence(0x2222);
             let generic = sequence(0x1111);
-            assert!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed));
+            if let Some(words) = expected_array {
+                let expected = words.iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
+                assert!(linked.blob.windows(expected.len()).any(|bytes| bytes == expected),
+                    "scratch lookup lost its per-CPU address adjustment to a truncated outer-map callsite");
+            } else {
+                assert!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed));
+            }
             assert!(!linked.blob.windows(generic.len()).any(|bytes| bytes == generic));
         }
     }
