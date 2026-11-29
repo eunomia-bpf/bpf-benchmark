@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.from_helper
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVABIBase.from_helper
