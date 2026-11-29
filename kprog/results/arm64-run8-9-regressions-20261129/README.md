@@ -77,3 +77,14 @@ A recursive local search found no path named `root.run8-20261126` under `/worksp
 Coordinator08:18Z supplied the missing P objects under `/workspaces/kprog-raw/arm64-spark-objects-20261129`; this supersedes the missing-static-object status above. The Tetragon map-identity repairefda1c107 is built into ARMimage83f8 and root1bdb9da55; its one frozen functional batch2143851 is running before runtime closure. The following Tracee work is read-only while that batch runs, with no image/source mutation.
 
 Published reader `compare_tracee_objects.py` (07b52247e) compares supplied run8/run9/current P and retains nine raw disassemblies plus `tracee-objects-review.json`. All reader commands return0. Raw exit is132B with identical instruction bytes and relocations in all three objects. The tail targets differ: static `sys_exit_init` is1444→1448B and `sys_exit_submit`10312→10368B; run9/current sizes agree. Whole objects, `.text` and embedded `.llvmbc` differ from run8. Tail-target differences include changed task-field address constants, which require comparison with the kernel layout and the old loader's treatment of CO-RE. These are pre-load-time objects; this result does not establish installed wrapper equality, target selection, extra executed work or a timing cause.
+
+Reader `compare_tracee_layout.py` (476ec11cd) decodes five actual ADD instructions in `sys_exit_init` and compares their offsets with `pahole` output from the single ARM kernel. `tracee-layout-review.json`, raw task-struct layout and reader stdout retain it; both commands return0.
+
+| Task field | Run8 static offset | Run9/current static offset | Actual ARM kernel offset |
+|---|---:|---:|---:|
+| group_leader | 48 | 2320 | 2320 |
+| real_parent | 40 | 2272 | 2272 |
+| pid | 28 | 2256 | 2256 |
+| thread_pid | 16 | 2360 | 2360 |
+
+These reads initialize the task context through `common/context.h:init_task_context` and `common/task.h` helpers. In the actual layout, offset48 contains usage/flags storage and offset40 the stack pointer; those are different fields from leader/parent. Subsequent pointer guards can prune a chain built from such values. Run9/current task-field constants match the kernel, establishing a correctness correction in the supplied code. The old context compiler sourceb993404db mentions no task_struct, while its explicit perf-event context conversion targets a different BPF program type; this source observation does not replace an installed-code capture. Which corrected paths execute, tail-slot contents, and their share of256.5→580.4ns remain open. No further production change follows from the static comparison.

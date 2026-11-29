@@ -1,0 +1,375 @@
+struct task_struct {
+	struct thread_info         thread_info;          /*     0    32 */
+
+	/* XXX last struct has 4 bytes of padding */
+
+	unsigned int               __state;              /*    32     4 */
+	unsigned int               saved_state;          /*    36     4 */
+	void *                     stack;                /*    40     8 */
+	refcount_t                 usage __attribute__((__aligned__(4))); /*    48     4 */
+	unsigned int               flags;                /*    52     4 */
+	unsigned int               ptrace;               /*    56     4 */
+	int                        on_cpu;               /*    60     4 */
+	/* --- cacheline 1 boundary (64 bytes) --- */
+	struct __call_single_node  wake_entry __attribute__((__aligned__(8))); /*    64    16 */
+	unsigned int               wakee_flips;          /*    80     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	long unsigned int          wakee_flip_decay_ts;  /*    88     8 */
+	struct task_struct *       last_wakee;           /*    96     8 */
+	int                        recent_used_cpu;      /*   104     4 */
+	int                        wake_cpu;             /*   108     4 */
+	int                        on_rq;                /*   112     4 */
+	int                        prio;                 /*   116     4 */
+	int                        static_prio;          /*   120     4 */
+	int                        normal_prio;          /*   124     4 */
+	/* --- cacheline 2 boundary (128 bytes) --- */
+	unsigned int               rt_priority;          /*   128     4 */
+
+	/* XXX 60 bytes hole, try to pack */
+
+	/* --- cacheline 3 boundary (192 bytes) --- */
+	struct sched_entity        se __attribute__((__aligned__(64))); /*   192   320 */
+	/* --- cacheline 8 boundary (512 bytes) --- */
+	struct sched_rt_entity     rt;                   /*   512    48 */
+	struct sched_dl_entity     dl __attribute__((__aligned__(8))); /*   560   240 */
+	/* --- cacheline 12 boundary (768 bytes) was 32 bytes ago --- */
+	struct sched_dl_entity *   dl_server;            /*   800     8 */
+	struct sched_ext_entity    scx __attribute__((__aligned__(8))); /*   808   200 */
+	/* --- cacheline 15 boundary (960 bytes) was 48 bytes ago --- */
+	const struct sched_class  * sched_class;         /*  1008     8 */
+	struct task_group *        sched_task_group;     /*  1016     8 */
+	/* --- cacheline 16 boundary (1024 bytes) --- */
+	struct callback_head       sched_throttle_work __attribute__((__aligned__(8))); /*  1024    16 */
+	struct list_head           throttle_node;        /*  1040    16 */
+	bool                       throttled;            /*  1056     1 */
+
+	/* XXX 31 bytes hole, try to pack */
+
+	/* --- cacheline 17 boundary (1088 bytes) --- */
+	struct sched_statistics    stats __attribute__((__aligned__(64))); /*  1088   256 */
+
+	/* XXX last struct has 32 bytes of padding */
+
+	/* --- cacheline 21 boundary (1344 bytes) --- */
+	struct hlist_head          preempt_notifiers;    /*  1344     8 */
+	unsigned int               btrace_seq;           /*  1352     4 */
+	unsigned int               policy;               /*  1356     4 */
+	long unsigned int          max_allowed_capacity; /*  1360     8 */
+	int                        nr_cpus_allowed;      /*  1368     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	const cpumask_t  *         cpus_ptr;             /*  1376     8 */
+	cpumask_t *                user_cpus_ptr;        /*  1384     8 */
+	cpumask_t                  cpus_mask;            /*  1392   512 */
+	/* --- cacheline 29 boundary (1856 bytes) was 48 bytes ago --- */
+	void *                     migration_pending;    /*  1904     8 */
+	short unsigned int         migration_disabled;   /*  1912     2 */
+	short unsigned int         migration_flags;      /*  1914     2 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	/* --- cacheline 30 boundary (1920 bytes) --- */
+	long unsigned int          rcu_tasks_nvcsw;      /*  1920     8 */
+	u8                         rcu_tasks_holdout;    /*  1928     1 */
+	u8                         rcu_tasks_idx;        /*  1929     1 */
+
+	/* XXX 2 bytes hole, try to pack */
+
+	int                        rcu_tasks_idle_cpu;   /*  1932     4 */
+	struct list_head           rcu_tasks_holdout_list; /*  1936    16 */
+	int                        rcu_tasks_exit_cpu;   /*  1952     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct list_head           rcu_tasks_exit_list;  /*  1960    16 */
+	int                        trc_reader_nesting;   /*  1976     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	/* --- cacheline 31 boundary (1984 bytes) --- */
+	struct srcu_ctr *          trc_reader_scp;       /*  1984     8 */
+	struct sched_info          sched_info;           /*  1992    64 */
+	/* --- cacheline 32 boundary (2048 bytes) was 8 bytes ago --- */
+	struct list_head           tasks;                /*  2056    16 */
+	struct plist_node          pushable_tasks;       /*  2072    40 */
+	/* --- cacheline 33 boundary (2112 bytes) --- */
+	struct rb_node             pushable_dl_tasks __attribute__((__aligned__(8))); /*  2112    24 */
+	struct mm_struct *         mm;                   /*  2136     8 */
+	struct mm_struct *         active_mm;            /*  2144     8 */
+	int                        exit_state;           /*  2152     4 */
+	int                        exit_code;            /*  2156     4 */
+	int                        exit_signal;          /*  2160     4 */
+	int                        pdeath_signal;        /*  2164     4 */
+	long unsigned int          jobctl;               /*  2168     8 */
+	/* --- cacheline 34 boundary (2176 bytes) --- */
+	unsigned int               personality;          /*  2176     4 */
+	unsigned int               sched_reset_on_fork:1; /*  2180: 0  4 */
+	unsigned int               sched_contributes_to_load:1; /*  2180: 1  4 */
+	unsigned int               sched_migrated:1;     /*  2180: 2  4 */
+	unsigned int               sched_task_hot:1;     /*  2180: 3  4 */
+
+	/* XXX 28 bits hole, try to pack */
+
+	/* Force alignment to the next boundary: */
+	unsigned int               :0;
+
+	unsigned int               sched_remote_wakeup:1; /*  2184: 0  4 */
+	unsigned int               sched_rt_mutex:1;     /*  2184: 1  4 */
+	unsigned int               in_execve:1;          /*  2184: 2  4 */
+	unsigned int               in_iowait:1;          /*  2184: 3  4 */
+	unsigned int               in_lru_fault:1;       /*  2184: 4  4 */
+	unsigned int               no_cgroup_migration:1; /*  2184: 5  4 */
+	unsigned int               frozen:1;             /*  2184: 6  4 */
+	unsigned int               use_memdelay:1;       /*  2184: 7  4 */
+	unsigned int               in_memstall:1;        /*  2184: 8  4 */
+	unsigned int               in_eventfd:1;         /*  2184: 9  4 */
+	unsigned int               in_thrashing:1;       /*  2184:10  4 */
+	unsigned int               in_nf_duplicate:1;    /*  2184:11  4 */
+
+	/* XXX 20 bits hole, try to pack */
+	/* XXX 4 bytes hole, try to pack */
+
+	long unsigned int          atomic_flags;         /*  2192     8 */
+	struct restart_block       restart_block;        /*  2200    56 */
+	/* --- cacheline 35 boundary (2240 bytes) was 16 bytes ago --- */
+	pid_t                      pid;                  /*  2256     4 */
+	pid_t                      tgid;                 /*  2260     4 */
+	long unsigned int          stack_canary;         /*  2264     8 */
+	struct task_struct *       real_parent;          /*  2272     8 */
+	struct task_struct *       parent;               /*  2280     8 */
+	struct list_head           children;             /*  2288    16 */
+	/* --- cacheline 36 boundary (2304 bytes) --- */
+	struct list_head           sibling;              /*  2304    16 */
+	struct task_struct *       group_leader;         /*  2320     8 */
+	struct list_head           ptraced;              /*  2328    16 */
+	struct list_head           ptrace_entry;         /*  2344    16 */
+	struct pid *               thread_pid;           /*  2360     8 */
+	/* --- cacheline 37 boundary (2368 bytes) --- */
+	struct hlist_node          pid_links[4];         /*  2368    64 */
+	/* --- cacheline 38 boundary (2432 bytes) --- */
+	struct list_head           thread_node;          /*  2432    16 */
+	struct completion *        vfork_done;           /*  2448     8 */
+	int *                      set_child_tid;        /*  2456     8 */
+	int *                      clear_child_tid;      /*  2464     8 */
+	void *                     worker_private;       /*  2472     8 */
+	u64                        utime;                /*  2480     8 */
+	u64                        stime;                /*  2488     8 */
+	/* --- cacheline 39 boundary (2496 bytes) --- */
+	u64                        gtime;                /*  2496     8 */
+	struct prev_cputime        prev_cputime __attribute__((__aligned__(8))); /*  2504    24 */
+
+	/* XXX last struct has 4 bytes of padding */
+
+	struct vtime               vtime;                /*  2528    48 */
+	/* --- cacheline 40 boundary (2560 bytes) was 16 bytes ago --- */
+	atomic_t                   tick_dep_mask __attribute__((__aligned__(4))); /*  2576     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	long unsigned int          nvcsw;                /*  2584     8 */
+	long unsigned int          nivcsw;               /*  2592     8 */
+	u64                        start_time;           /*  2600     8 */
+	u64                        start_boottime;       /*  2608     8 */
+	long unsigned int          min_flt;              /*  2616     8 */
+	/* --- cacheline 41 boundary (2624 bytes) --- */
+	long unsigned int          maj_flt;              /*  2624     8 */
+	struct posix_cputimers     posix_cputimers;      /*  2632    80 */
+	/* --- cacheline 42 boundary (2688 bytes) was 24 bytes ago --- */
+	struct posix_cputimers_work posix_cputimers_work __attribute__((__aligned__(8))); /*  2712    56 */
+
+	/* XXX last struct has 4 bytes of padding */
+
+	/* --- cacheline 43 boundary (2752 bytes) was 16 bytes ago --- */
+	const struct cred  *       ptracer_cred;         /*  2768     8 */
+	const struct cred  *       real_cred;            /*  2776     8 */
+	const struct cred  *       cred;                 /*  2784     8 */
+	struct key *               cached_requested_key; /*  2792     8 */
+	char                       comm[16];             /*  2800    16 */
+	/* --- cacheline 44 boundary (2816 bytes) --- */
+	struct nameidata *         nameidata;            /*  2816     8 */
+	struct sysv_sem            sysvsem;              /*  2824     8 */
+	struct sysv_shm            sysvshm;              /*  2832    16 */
+	long unsigned int          last_switch_count;    /*  2848     8 */
+	long unsigned int          last_switch_time;     /*  2856     8 */
+	struct fs_struct *         fs;                   /*  2864     8 */
+	struct files_struct *      files;                /*  2872     8 */
+	/* --- cacheline 45 boundary (2880 bytes) --- */
+	struct io_uring_task *     io_uring;             /*  2880     8 */
+	struct io_restriction *    io_uring_restrict;    /*  2888     8 */
+	struct nsproxy *           nsproxy;              /*  2896     8 */
+	struct signal_struct *     signal;               /*  2904     8 */
+	struct sighand_struct *    sighand;              /*  2912     8 */
+	sigset_t                   blocked;              /*  2920     8 */
+	sigset_t                   real_blocked;         /*  2928     8 */
+	sigset_t                   saved_sigmask;        /*  2936     8 */
+	/* --- cacheline 46 boundary (2944 bytes) --- */
+	struct sigpending          pending;              /*  2944    24 */
+	long unsigned int          sas_ss_sp;            /*  2968     8 */
+	size_t                     sas_ss_size;          /*  2976     8 */
+	unsigned int               sas_ss_flags;         /*  2984     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct callback_head *     task_works;           /*  2992     8 */
+	struct audit_context *     audit_context;        /*  3000     8 */
+	/* --- cacheline 47 boundary (3008 bytes) --- */
+	kuid_t                     loginuid;             /*  3008     4 */
+	unsigned int               sessionid;            /*  3012     4 */
+	struct seccomp             seccomp __attribute__((__aligned__(8))); /*  3016    16 */
+	struct syscall_user_dispatch syscall_dispatch;   /*  3032     0 */
+	u64                        parent_exec_id;       /*  3032     8 */
+	u64                        self_exec_id;         /*  3040     8 */
+	spinlock_t                 alloc_lock __attribute__((__aligned__(4))); /*  3048     4 */
+	raw_spinlock_t             pi_lock __attribute__((__aligned__(4))); /*  3052     4 */
+	struct wake_q_node         wake_q;               /*  3056     8 */
+	struct rb_root_cached      pi_waiters;           /*  3064    16 */
+	/* --- cacheline 48 boundary (3072 bytes) was 8 bytes ago --- */
+	struct task_struct *       pi_top_task;          /*  3080     8 */
+	struct rt_mutex_waiter *   pi_blocked_on;        /*  3088     8 */
+	struct mutex *             blocked_on;           /*  3096     8 */
+	long unsigned int          blocker;              /*  3104     8 */
+	void *                     journal_info;         /*  3112     8 */
+	struct bio_list *          bio_list;             /*  3120     8 */
+	struct blk_plug *          plug;                 /*  3128     8 */
+	/* --- cacheline 49 boundary (3136 bytes) --- */
+	struct reclaim_state *     reclaim_state;        /*  3136     8 */
+	struct io_context *        io_context;           /*  3144     8 */
+	struct capture_control *   capture_control;      /*  3152     8 */
+	long unsigned int          ptrace_message;       /*  3160     8 */
+	kernel_siginfo_t *         last_siginfo;         /*  3168     8 */
+	struct task_io_accounting  ioac;                 /*  3176    56 */
+	/* --- cacheline 50 boundary (3200 bytes) was 32 bytes ago --- */
+	unsigned int               psi_flags;            /*  3232     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	u64                        acct_rss_mem1;        /*  3240     8 */
+	u64                        acct_vm_mem1;         /*  3248     8 */
+	u64                        acct_timexpd;         /*  3256     8 */
+	/* --- cacheline 51 boundary (3264 bytes) --- */
+	nodemask_t                 mems_allowed;         /*  3264     8 */
+	seqcount_spinlock_t        mems_allowed_seq;     /*  3272     4 */
+	int                        cpuset_mem_spread_rotor; /*  3276     4 */
+	struct css_set *           cgroups;              /*  3280     8 */
+	struct list_head           cg_list;              /*  3288    16 */
+	struct robust_list_head *  robust_list;          /*  3304     8 */
+	struct compat_robust_list_head * compat_robust_list; /*  3312     8 */
+	struct list_head           pi_state_list;        /*  3320    16 */
+	/* --- cacheline 52 boundary (3328 bytes) was 8 bytes ago --- */
+	struct futex_pi_state *    pi_state_cache;       /*  3336     8 */
+	struct mutex               futex_exit_mutex __attribute__((__aligned__(8))); /*  3344    32 */
+	unsigned int               futex_state;          /*  3376     4 */
+	u8                         perf_recursion[4];    /*  3380     4 */
+	struct perf_event_context * perf_event_ctxp;     /*  3384     8 */
+	/* --- cacheline 53 boundary (3392 bytes) --- */
+	struct mutex               perf_event_mutex __attribute__((__aligned__(8))); /*  3392    32 */
+	struct list_head           perf_event_list;      /*  3424    16 */
+	struct perf_ctx_data *     perf_ctx_data;        /*  3440     8 */
+	struct mempolicy *         mempolicy;            /*  3448     8 */
+	/* --- cacheline 54 boundary (3456 bytes) --- */
+	short int                  il_prev;              /*  3456     2 */
+	u8                         il_weight;            /*  3458     1 */
+
+	/* XXX 1 byte hole, try to pack */
+
+	short int                  pref_node_fork;       /*  3460     2 */
+
+	/* XXX 2 bytes hole, try to pack */
+
+	int                        numa_scan_seq;        /*  3464     4 */
+	unsigned int               numa_scan_period;     /*  3468     4 */
+	unsigned int               numa_scan_period_max; /*  3472     4 */
+	int                        numa_preferred_nid;   /*  3476     4 */
+	long unsigned int          numa_migrate_retry;   /*  3480     8 */
+	u64                        node_stamp;           /*  3488     8 */
+	u64                        last_task_numa_placement; /*  3496     8 */
+	u64                        last_sum_exec_runtime; /*  3504     8 */
+	struct callback_head       numa_work __attribute__((__aligned__(8))); /*  3512    16 */
+	/* --- cacheline 55 boundary (3520 bytes) was 8 bytes ago --- */
+	struct numa_group *        numa_group;           /*  3528     8 */
+	long unsigned int *        numa_faults;          /*  3536     8 */
+	long unsigned int          total_numa_faults;    /*  3544     8 */
+	long unsigned int          numa_faults_locality[3]; /*  3552    24 */
+	long unsigned int          numa_pages_migrated;  /*  3576     8 */
+	/* --- cacheline 56 boundary (3584 bytes) --- */
+	struct rseq_data           rseq;                 /*  3584    32 */
+	struct sched_mm_cid        mm_cid;               /*  3616     8 */
+	struct tlbflush_unmap_batch tlb_ubc;             /*  3624     2 */
+
+	/* XXX 6 bytes hole, try to pack */
+
+	struct pipe_inode_info *   splice_pipe;          /*  3632     8 */
+	struct page_frag           task_frag;            /*  3640    16 */
+	/* --- cacheline 57 boundary (3648 bytes) was 8 bytes ago --- */
+	struct lazy_mmu_state      lazy_mmu_state;       /*  3656     2 */
+
+	/* XXX 6 bytes hole, try to pack */
+
+	struct task_delay_info *   delays;               /*  3664     8 */
+	int                        nr_dirtied;           /*  3672     4 */
+	int                        nr_dirtied_pause;     /*  3676     4 */
+	long unsigned int          dirty_paused_when;    /*  3680     8 */
+	int                        latency_record_count; /*  3688     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct latency_record      latency_record[32];   /*  3696  3840 */
+	/* --- cacheline 117 boundary (7488 bytes) was 48 bytes ago --- */
+	u64                        timer_slack_ns;       /*  7536     8 */
+	u64                        default_timer_slack_ns; /*  7544     8 */
+	/* --- cacheline 118 boundary (7552 bytes) --- */
+	int                        curr_ret_stack;       /*  7552     4 */
+	int                        curr_ret_depth;       /*  7556     4 */
+	long unsigned int *        ret_stack;            /*  7560     8 */
+	long long unsigned int     ftrace_timestamp;     /*  7568     8 */
+	long long unsigned int     ftrace_sleeptime;     /*  7576     8 */
+	atomic_t                   trace_overrun __attribute__((__aligned__(4))); /*  7584     4 */
+	atomic_t                   tracing_graph_pause __attribute__((__aligned__(4))); /*  7588     4 */
+	long unsigned int          trace_recursion;      /*  7592     8 */
+	unsigned int               memcg_nr_pages_over_high; /*  7600     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct mem_cgroup *        active_memcg;         /*  7608     8 */
+	/* --- cacheline 119 boundary (7616 bytes) --- */
+	struct obj_cgroup *        objcg;                /*  7616     8 */
+	struct gendisk *           throttle_disk;        /*  7624     8 */
+	struct uprobe_task *       utask;                /*  7632     8 */
+	unsigned int               sequential_io;        /*  7640     4 */
+	unsigned int               sequential_io_avg;    /*  7644     4 */
+	struct kmap_ctrl           kmap_ctrl;            /*  7648     0 */
+	struct callback_head       rcu __attribute__((__aligned__(8))); /*  7648    16 */
+	refcount_t                 rcu_users __attribute__((__aligned__(4))); /*  7664     4 */
+	int                        pagefault_disabled;   /*  7668     4 */
+	struct task_struct *       oom_reaper_list;      /*  7672     8 */
+	/* --- cacheline 120 boundary (7680 bytes) --- */
+	struct timer_list          oom_reaper_timer;     /*  7680    40 */
+
+	/* XXX last struct has 4 bytes of padding */
+
+	struct vm_struct *         stack_vm_area;        /*  7720     8 */
+	refcount_t                 stack_refcount __attribute__((__aligned__(4))); /*  7728     4 */
+	int                        patch_state;          /*  7732     4 */
+	void *                     security;             /*  7736     8 */
+	/* --- cacheline 121 boundary (7744 bytes) --- */
+	struct bpf_local_storage * bpf_storage;          /*  7744     8 */
+	struct bpf_run_ctx *       bpf_ctx;              /*  7752     8 */
+	struct bpf_native_image *  bpf_native_image;     /*  7760     8 */
+	struct bpf_net_context *   bpf_net_context;      /*  7768     8 */
+	struct llist_head          kretprobe_instances;  /*  7776     8 */
+
+	/* XXX 8 bytes hole, try to pack */
+
+	struct thread_struct       thread;               /*  7792  1184 */
+
+	/* size: 9024, cachelines: 141, members: 243 */
+	/* sum members: 8808, holes: 19, sum holes: 160 */
+	/* sum bitfield members: 16 bits, bit holes: 2, sum bit holes: 48 bits */
+	/* padding: 48 */
+	/* paddings: 5, sum paddings: 48 */
+	/* forced alignments: 22, forced holes: 2, sum forced holes: 91 */
+} __attribute__((__aligned__(64)));
+

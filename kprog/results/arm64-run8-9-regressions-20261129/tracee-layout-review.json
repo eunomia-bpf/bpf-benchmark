@@ -1,0 +1,176 @@
+{
+  "utc": "2026-11-29T08:51:32.207350+00:00",
+  "revision": "476ec11cd93de6fb47784a0c5a636fdc965dfdea",
+  "kernel": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+  "command": [
+    "pahole",
+    "-C",
+    "task_struct",
+    "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux"
+  ],
+  "returncode": 0,
+  "task_reads": [
+    {
+      "field": "task_struct.group_leader",
+      "symbol": "sys_exit_init",
+      "symbol_byte_offset": 392,
+      "kernel_byte_offset": 2320,
+      "native": {
+        "run8": {
+          "word": "0x9100c289",
+          "rd": 9,
+          "rn": 20,
+          "immediate": 48
+        },
+        "run9": {
+          "word": "0x91244289",
+          "rd": 9,
+          "rn": 20,
+          "immediate": 2320
+        },
+        "current": {
+          "word": "0x91244289",
+          "rd": 9,
+          "rn": 20,
+          "immediate": 2320
+        }
+      },
+      "matches_kernel": {
+        "run8": false,
+        "run9": true,
+        "current": true
+      }
+    },
+    {
+      "field": "task_struct.real_parent",
+      "symbol": "sys_exit_init",
+      "symbol_byte_offset": 420,
+      "kernel_byte_offset": 2272,
+      "native": {
+        "run8": {
+          "word": "0x9100a2ca",
+          "rd": 10,
+          "rn": 22,
+          "immediate": 40
+        },
+        "run9": {
+          "word": "0x912382ca",
+          "rd": 10,
+          "rn": 22,
+          "immediate": 2272
+        },
+        "current": {
+          "word": "0x912382ca",
+          "rd": 10,
+          "rn": 22,
+          "immediate": 2272
+        }
+      },
+      "matches_kernel": {
+        "run8": false,
+        "run9": true,
+        "current": true
+      }
+    },
+    {
+      "field": "task_struct.group_leader",
+      "symbol": "sys_exit_init",
+      "symbol_byte_offset": 440,
+      "kernel_byte_offset": 2320,
+      "native": {
+        "run8": {
+          "word": "0x9100c14a",
+          "rd": 10,
+          "rn": 10,
+          "immediate": 48
+        },
+        "run9": {
+          "word": "0x9124414a",
+          "rd": 10,
+          "rn": 10,
+          "immediate": 2320
+        },
+        "current": {
+          "word": "0x9124414a",
+          "rd": 10,
+          "rn": 10,
+          "immediate": 2320
+        }
+      },
+      "matches_kernel": {
+        "run8": false,
+        "run9": true,
+        "current": true
+      }
+    },
+    {
+      "field": "task_struct.pid",
+      "symbol": "sys_exit_init",
+      "symbol_byte_offset": 460,
+      "kernel_byte_offset": 2256,
+      "native": {
+        "run8": {
+          "word": "0x910072ea",
+          "rd": 10,
+          "rn": 23,
+          "immediate": 28
+        },
+        "run9": {
+          "word": "0x912342ea",
+          "rd": 10,
+          "rn": 23,
+          "immediate": 2256
+        },
+        "current": {
+          "word": "0x912342ea",
+          "rd": 10,
+          "rn": 23,
+          "immediate": 2256
+        }
+      },
+      "matches_kernel": {
+        "run8": false,
+        "run9": true,
+        "current": true
+      }
+    },
+    {
+      "field": "task_struct.thread_pid",
+      "symbol": "sys_exit_init",
+      "symbol_byte_offset": 484,
+      "kernel_byte_offset": 2360,
+      "native": {
+        "run8": {
+          "word": "0x9100428a",
+          "rd": 10,
+          "rn": 20,
+          "immediate": 16
+        },
+        "run9": {
+          "word": "0x9124e28a",
+          "rd": 10,
+          "rn": 20,
+          "immediate": 2360
+        },
+        "current": {
+          "word": "0x9124e28a",
+          "rd": 10,
+          "rn": 20,
+          "immediate": 2360
+        }
+      },
+      "matches_kernel": {
+        "run8": false,
+        "run9": true,
+        "current": true
+      }
+    }
+  ],
+  "source_context": "vendor/repos/tracee/pkg/ebpf/c/common/context.h:init_task_context; common/task.h:get_leader_task/get_parent_task and pid helpers.",
+  "old_compiler_source": {
+    "revision": "b993404db",
+    "path": "kprog/x86/perf_context_lto.cpp",
+    "task_struct_mentioned": false
+  },
+  "scope": "Decode static P address calculations and compare with the single ARM kernel. Source/assembly establishes incorrect old versus corrected current field offsets. It does not measure path frequency, selected tail targets, installed code or the causal share of the timing change."
+}
