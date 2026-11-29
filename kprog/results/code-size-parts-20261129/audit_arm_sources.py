@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from elftools.elf.elffile import ELFFile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -50,7 +51,8 @@ def inspect(path, symbol, out, label):
         imm = (imm - 128 if imm >= 64 else imm) * 8
         pairs.append(dict(offset=offset, address=start + offset, word=f'{word:08x}',
                           load=load, registers=regs, addressing_mode=mode,
-                          stack_offset=imm, selected_by_common_strip=selected))
+                          stack_offset=imm, selected_by_common_strip=selected,
+                          architectural_stack_pair=word & 0x3e000000 == 0x28000000))
         if selected:
             for reg in regs:
                 if 19 <= reg <= 22:
@@ -58,7 +60,8 @@ def inspect(path, symbol, out, label):
     eligible = all((saves[reg] == 0 and restores[reg] == 0) or
                    (saves[reg] == 1 and restores[reg] > 0) for reg in range(19, 23))
     predicted = [p for p in pairs if p['selected_by_common_strip']] if eligible else []
-    pair_addresses = {p['address'] for p in pairs}
+    real_pairs = [p for p in pairs if p['architectural_stack_pair']]
+    pair_addresses = {p['address'] for p in real_pairs}
     mentions = collections.Counter()
     for line in result.stdout.splitlines():
         match = re.match(r'^\s*([0-9a-f]+):\s+[0-9a-f]{8}\s+\t(.*)$', line)
@@ -67,17 +70,20 @@ def inspect(path, symbol, out, label):
                 mentions[int(reg)] += 1
     return dict(path=str(path), source_sha256=digest(path), symbol=symbol, source_address=start,
                 source_bytes=size, body_sha256=hashlib.sha256(body).hexdigest(),
-                command=command, stack_pairs=pairs, strip_counts=dict(saves=saves, restores=restores),
+                command=command, common_decoder_candidates=pairs, architectural_stack_pairs=real_pairs,
+                strip_counts=dict(saves=saves, restores=restores),
                 common_strip_eligible=eligible, predicted_nop_sites=predicted,
                 predicted_nop_bytes=4 * len(predicted),
-                retained_stack_pair_bytes=4 * (len(pairs) - len(predicted)),
+                predicted_non_pair_nop_sites=[p for p in predicted if not p['architectural_stack_pair']],
+                retained_stack_pair_bytes=4 * sum(p not in predicted for p in real_pairs),
                 register_mentions_outside_stack_pairs=dict(mentions),
                 limit='Original retained P before possible frozen-IR re-emission; predicted NOPs are source-rule observations, not installed byte measurements or bytes proven removable.')
 
 
 def main():
     os.sched_setaffinity(0, {16, 18})
-    out = HERE / 'arm-source-audit'
+    stage = sys.argv[1]
+    out = HERE / stage
     out.mkdir(exist_ok=False)
     kernel = ROOT / 'vendor/linux-framework/arch/arm64/net/bpf_jit_comp.c'
     linker = ROOT / 'kprog/x86/native_lab/native_link/src/main.rs'
@@ -100,16 +106,16 @@ def main():
                 'A register absent from this P body can still be used by its wrapper or later LTO result; mention counts do not prove a save dead.',
                 'Kernel native frame and linker tail cleanup form one ABI; exception/private-stack and register restoration obligations require a common audit.',
                 'No production, guest, image, compiler flag, kernel or benchmark change.'])
-    with (HERE / 'arm-source-audit.json').open('x') as stream:
+    with (HERE / (stage + '.json')).open('x') as stream:
         stream.write(json.dumps(result, indent=2) + '\n')
     lines = ['# ARM source-level ABI observations', '',
         'Static retained run9 P only; not a partition of installed native bytes.', '',
         '| P entry | P bytes | Stack-pair instructions | Predicted NOP bytes under common strip rule | Retained pair bytes |',
         '|---|---:|---:|---:|---:|']
     for p in result['programs']:
-        lines.append(f'| {p["symbol"]} | {p["source_bytes"]} | {len(p["stack_pairs"])} | {p["predicted_nop_bytes"]} | {p["retained_stack_pair_bytes"]} |')
+        lines.append(f'| {p["symbol"]} | {p["source_bytes"]} | {len(p["architectural_stack_pairs"])} | {p["predicted_nop_bytes"]} | {p["retained_stack_pair_bytes"]} |')
     lines += ['', 'Kernel native wrapper: five STP plus five LDP =40instruction bytes and80bytes of stack slots. Tail-call lowering explicitly consumes that80byte layout. No isolated save reduction is inferred safe.', '']
-    with (HERE / 'arm-source-audit.md').open('x') as stream:
+    with (HERE / (stage + '.md')).open('x') as stream:
         stream.write('\n'.join(lines))
     print(json.dumps([dict(symbol=p['symbol'], bytes=p['source_bytes'], predicted_nop_bytes=p['predicted_nop_bytes'], retained_pair_bytes=p['retained_stack_pair_bytes']) for p in result['programs']]), flush=True)
 
