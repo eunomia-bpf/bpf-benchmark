@@ -1,0 +1,127 @@
+{
+  "scope": "actual linked inline LINK eager SP read, reg30/pointer/tag setup and guard execution to original table stores",
+  "parent_commit": "5f5016cdd8b867936092d56723bf1b8712873601",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedWriter": "18db817adc562efb13eb44d0384bdce9e7914fd945e23743016570aa32b1d708",
+    "Arm64CiliumCallerWriter": "233f61c19d400513de482511bdc6778207c28b539d4cb08dc065971a5d7fe40e",
+    "Arm64CiliumCallerWriterPrefix": "7f4a89212093c036a1226054b0449d1b30d7dce0bad36cc5f6056981967e13a5",
+    "Arm64CiliumCallerWriterGuard": "a8edd1937d13dd5c45f784d613f8ec60a95ad92626699774a9ef4b4d053aa9fb"
+  },
+  "generalization_sources": [
+    {
+      "module": "Arm64CiliumCallerWriter",
+      "before_sha256": "b30e862ea4fa5b281860f2af4123491324c12fa60645a22c8044f8016d95bd0c",
+      "source_sha256": "233f61c19d400513de482511bdc6778207c28b539d4cb08dc065971a5d7fe40e"
+    },
+    {
+      "module": "Arm64CiliumCallerWriterPrefix",
+      "before_sha256": "4b8d0e4fe3395ba8bfabe4edc570558557c5fd962b9203d7bc3945e442e056e3",
+      "source_sha256": "7f4a89212093c036a1226054b0449d1b30d7dce0bad36cc5f6056981967e13a5"
+    },
+    {
+      "module": "Arm64CiliumCallerWriterGuard",
+      "before_sha256": "5f2b9b4cfb110d91bcf1cd7ec31259175b1f6f0cff6a384a3c4735f87fed28cb",
+      "source_sha256": "a8edd1937d13dd5c45f784d613f8ec60a95ad92626699774a9ef4b4d053aa9fb"
+    }
+  ],
+  "receipts": {
+    "generalized-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerWriterGuard"
+      ],
+      "exit": 0,
+      "seconds": 68.07410883903503,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-writer/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.819532871246338,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedWriter"
+      ],
+      "exit": 0,
+      "seconds": 2.2298474311828613,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3654.471517562866,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-writer/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4511072635650635,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": 575,
+  "full_jobs": 1656,
+  "root_queries": {
+    "Arm64CiliumCallerWriter": [
+      "read_sp_in"
+    ],
+    "Arm64CiliumCallerWriterPrefix": [
+      "execute_stored_in"
+    ],
+    "Arm64CiliumCallerWriterGuard": [
+      "execute_in"
+    ],
+    "Arm64CiliumCallerLinkedWriter": [
+      "sp_readable",
+      "advance"
+    ]
+  },
+  "observations": "35 real source steps in actual linked ge, same current LR store-memory/frame/access/frontier; arbitrary current local values; successful unrestricted eager SP read derived from local permissions; old APIs preserved by delegation to generalized primitive proofs",
+  "boundary": "local path at original site only; no table word/tag store executed yet, no entry-to-site reachability, native invocation byte/loaded origin/helper-GOT binding, whole-state/wholeP/O1O2O4 remain; context/provider contracts unchanged",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -41,46 +41,46 @@ noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
 
 /-- Twelve original setup steps,using the actual preceding LR store. The
 original memory and continuation stay identical;pointer bits remain raw88. -/
-theorem execute_stored {m before after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)
+theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)
     (stored : CC.Mem.store .Mint64 before lr.block 0 (.Vlong token) = some after)
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 12
+    InternalRun world 12
       (.State procedure Arm64CiliumCallerWriter.rest k (allocation m).1 le after)
       (.State procedure guard k (allocation m).1 (temps le) after) := by
   let a := le.set ___a64_l_reg__234 (.Vlong (30#64))
   let b := a.set _t'12904 (.Vlong token)
   let c := b.set ___a64_l_next_ptr (.Vlong token)
-  have regValue : CC.doEvalExpr ge (allocation m).1 le after
+  have regValue : CC.doEvalExpr world (allocation m).1 le after
       (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) = some (.Vlong (30#64)) := rfl
-  have lrValue : CC.doEvalExpr ge (allocation m).1 a after
+  have lrValue : CC.doEvalExpr world (allocation m).1 a after
       (.Evar ___a64_lr CC.tulong) = some (.Vlong token) := by
     simp only [CC.doEvalExpr,CC.lvalOfVar,lr.binding]
     change CC.Mem.load .Mint64 after lr.block 0 = some (.Vlong token)
     exact CC.Mem.load_store_same stored
-  have ptrValue : CC.doEvalExpr ge (allocation m).1 b after ptrExpr = some (.Vlong token) := by
+  have ptrValue : CC.doEvalExpr world (allocation m).1 b after ptrExpr = some (.Vlong token) := by
     simp only [ptrExpr,CC.doEvalExpr,b,CC.PTree.gss]
     rfl
-  have tagValue : CC.doEvalExpr ge (allocation m).1 c after
+  have tagValue : CC.doEvalExpr world (allocation m).1 c after
       (.Ecast (.Econst_int (9#32) CC.tuint) CC.tuchar) = some (.Vint (9#32)) := rfl
-  have regStep : CC.Step2 ge
+  have regStep : CC.Step2 world
       (.State procedure regSet (.Kseq afterReg k) (allocation m).1 le after) CC.E0
       (.State procedure .Sskip (.Kseq afterReg k) (allocation m).1 a after) := by
     apply CC.doStep_sound
     simp only [regSet,CC.doStep,regValue]
     rfl
-  have lrStep : CC.Step2 ge
+  have lrStep : CC.Step2 world
       (.State procedure lrRead (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 a after) CC.E0
       (.State procedure .Sskip (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 b after) := by
     apply CC.doStep_sound
     simp only [lrRead,CC.doStep,lrValue]
     rfl
-  have ptrStep : CC.Step2 ge
+  have ptrStep : CC.Step2 world
       (.State procedure ptrSet (.Kseq toTag k) (allocation m).1 b after) CC.E0
       (.State procedure .Sskip (.Kseq toTag k) (allocation m).1 c after) := by
     apply CC.doStep_sound
     simp only [ptrSet,CC.doStep,ptrValue]
     rfl
-  have tagStep : CC.Step2 ge
+  have tagStep : CC.Step2 world
       (.State procedure tagSet (.Kseq guard k) (allocation m).1 c after) CC.E0
       (.State procedure .Sskip (.Kseq guard k) (allocation m).1 (temps le) after) := by
     apply CC.doStep_sound
@@ -88,6 +88,15 @@ theorem execute_stored {m before after : CC.Mem} (lr : Arm64CiliumCallerLink.LRL
     rfl
   rw [rest_source]
   exact (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial regStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial lrStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial ptrStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial tagStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))))))))))))
+
+/-- Preserve the caller-only API through the environment-parametric proof. -/
+theorem execute_stored {m before after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)
+    (stored : CC.Mem.store .Mint64 before lr.block 0 (.Vlong token) = some after)
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 12
+      (.State procedure Arm64CiliumCallerWriter.rest k (allocation m).1 le after)
+      (.State procedure guard k (allocation m).1 (temps le) after) :=
+  execute_stored_in ge lr stored le k
 
 /-- Preserve the original allocated-memory API by one delegation. -/
 theorem execute {m after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)

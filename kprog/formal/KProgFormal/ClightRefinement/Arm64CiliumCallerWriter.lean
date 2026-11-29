@@ -74,20 +74,20 @@ theorem sp_after_lr {m after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)
 
 /-- Four actual writer steps eagerly read SP and set the original temporary;
 the memory,environment and original writer loop continuation stay exact. -/
-theorem read_sp {m current : CC.Mem} (block : CC.Block) (value : CC.Val)
+theorem read_sp_in (world : CC.CGenv) {m current : CC.Mem} (block : CC.Block) (value : CC.Val)
     (binding : (allocation m).1.get ___a64_sp = some (block,CC.tlong))
     (read : CC.Mem.load .Mint64 current block 0 = some value)
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 4
+    InternalRun world 4
       (.State procedure writer k (allocation m).1 le current)
       (.State procedure rest (continuation k) (allocation m).1
         (le.set ___a64_write_old_sp value) current) := by
-  have loaded : CC.doEvalExpr ge (allocation m).1 le current
+  have loaded : CC.doEvalExpr world (allocation m).1 le current
       (.Evar ___a64_sp CC.tlong) = some value := by
     simp only [CC.doEvalExpr,CC.lvalOfVar,binding]
     change CC.Mem.load .Mint64 current block 0 = some value
     exact read
-  have step : CC.Step2 ge
+  have step : CC.Step2 world
       (.State procedure oldSP (.Kseq rest (continuation k)) (allocation m).1 le current) CC.E0
       (.State procedure .Sskip (.Kseq rest (continuation k)) (allocation m).1
         (le.set ___a64_write_old_sp value) current) := by
@@ -97,6 +97,17 @@ theorem read_sp {m current : CC.Mem} (block : CC.Block) (value : CC.Val)
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
     (.step trivial (CC.doStep_sound _ _ _ _ rfl)
       (.step trivial step (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))))
+
+/-- Preserve the caller-only API through the environment-parametric proof. -/
+theorem read_sp {m current : CC.Mem} (block : CC.Block) (value : CC.Val)
+    (binding : (allocation m).1.get ___a64_sp = some (block,CC.tlong))
+    (read : CC.Mem.load .Mint64 current block 0 = some value)
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 4
+      (.State procedure writer k (allocation m).1 le current)
+      (.State procedure rest (continuation k) (allocation m).1
+        (le.set ___a64_write_old_sp value) current) :=
+  read_sp_in ge block value binding read le k
 
 noncomputable def outerContinuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 (.Ssequence Arm64CiliumCallerLink.lrStatement writer) .Sbreak k
