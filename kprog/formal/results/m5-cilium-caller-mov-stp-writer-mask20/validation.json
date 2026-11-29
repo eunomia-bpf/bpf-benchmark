@@ -1,0 +1,155 @@
+{
+  "scope": "actual current original STP width8/index16 mask/action and same store composition",
+  "parent_commit": "42b66b7e722803cea630fd3fca619403dadf7791",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPWriterMask20": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask20.lean",
+      "sha256": "4c35744fd3b925e6cdb7f915408ffbb6b2fe64c10d95fccd627fba76c1f897ca"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-mask20/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-writer-mask20/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.08758544921875,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterMask20"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterMask20"
+      ],
+      "exit": 0,
+      "seconds": 3.271256446838379,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.413146734237671,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-writer-mask20/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-writer-mask20/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.67722749710083,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1783,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPWriterMask20": [
+      "source",
+      "mask_source",
+      "ones_source",
+      "action_source",
+      "choice_source",
+      "execute",
+      "temp_frame",
+      "values",
+      "write_and_advance",
+      "from_address"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original STP distinct stw__2/loss__1/temp484-486 AST: width8 derives allones mask preserving arbitrary value, index16 is aligned, original action0 selects real fast store. Original mask/action31 steps preserve SAMEheap/5tempframe/full unselected alternatives; actual store3 composes34; actual Address18 composes52 on SAME derived offset16Store. Actual SP=-32 plus16 derives reachedindex16; exactcontinuation and same-block priorword0 frame available from selected Store.",
+  "axiom_scope": "10 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Scalar-tag0 unmaterialization/payload actualvalue, original nonzero payload16/24 alias atcell8/tagRMW; second GPR19slot24/nativeSTPbothgranularities/fullregisters/32byteRegion; realFFI/reachedscalar0/native-sourceheapworld/ADRP_GOTlabel8/MOVlabelc/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

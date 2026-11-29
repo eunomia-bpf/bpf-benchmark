@@ -1,0 +1,1 @@
+Original STP width8/index16 mask/action31 derives allones/arbitrary value/action0, preserving SAMEheap and five-tempframe/full alternatives. Store3 composes34, actual SP+16 address18 composes52 using SAME offset16Store/exactcontinuation. Scalar payload/tag, slot24, nativepair and wholeP/recount remain open. See validation.json.
