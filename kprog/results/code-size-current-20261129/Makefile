@@ -1,4 +1,4 @@
-.PHONY: measure census rotate-placements compare-selects native-link-test
+.PHONY: measure census rotate-placements compare-selects lpm-regression native-link-test
 measure:
 	taskset -c 16,18 prlimit --as=51539607552 -- python3 measure.py $(STAGE)
 
@@ -10,6 +10,9 @@ rotate-placements:
 
 compare-selects:
 	taskset -c 16,18 prlimit --as=51539607552 -- python3 compare_selects.py $(STAGE)
+
+lpm-regression:
+	python3 run_lpm_test.py $(STAGE)
 
 .PHONY: lpm-test-compiler
 lpm-test-compiler:
