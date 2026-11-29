@@ -1,0 +1,4681 @@
+{
+  "image": "sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190",
+  "original_case_log": "kprog/results/native-local-data-20261128/arm-cache-publication-20261129-check/logs/check.log",
+  "app": "bcc/set",
+  "ended_utc": "2026-11-29T21:47:04Z",
+  "returncode": 0,
+  "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206",
+  "status": "ok",
+  "error": "",
+  "installs": 23,
+  "load_errors": [],
+  "unfinished_loads": [],
+  "active_rows_without_native_receipt": [],
+  "activity": {
+    "baseline": {
+      "rows": 23,
+      "active": 13,
+      "calls": 915041,
+      "time_ns": 7504242400
+    },
+    "post_rejit": {
+      "rows": 23,
+      "active": 13,
+      "calls": 841593,
+      "time_ns": 7434296832
+    }
+  },
+  "raw_workers": {
+    "baseline": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--syscall",
+          "1",
+          "--syscall-method",
+          "fast75",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sockfd",
+          "1",
+          "--sockfd-port",
+          "13426",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/79a660d0"
+        ],
+        "config": {
+          "stressors": [
+            "syscall",
+            "cap",
+            "set",
+            "sockfd"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 14.111878832000002,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [620] setting to a 10 secs run per stressor\nstress-ng: info:  [620] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [620] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [621] syscall: using method 'fast75'\nstress-ng: info:  [621] syscall: 290 system call tests, 217 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [621] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [621] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [621] syscall:                      time     7272.0       3488\nstress-ng: info:  [621] syscall:              gettimeofday     9640.0       3136\nstress-ng: info:  [621] syscall:                     umask    50536.0      43808\nstress-ng: info:  [621] syscall:              timer_delete    55768.0      48320\nstress-ng: info:  [621] syscall:           set_robust_list    57168.0      40208\nstress-ng: info:  [621] syscall:                 setresgid    58528.0      53840\nstress-ng: info:  [621] syscall:                  mlockall    64328.0      51472\nstress-ng: info:  [621] syscall:                    gettid    65368.0      48336\nstress-ng: info:  [621] syscall:                       dup    66232.0      50032\nstress-ng: info:  [621] syscall:                    msgget    66872.0      55408\nstress-ng: metrc: [620] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [620]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [620] syscall             507     13.30      0.60      1.40        38.13         253.18\nstress-ng: metrc: [620] cap               14562     10.00      1.38      8.58      1455.91        1462.09\nstress-ng: metrc: [620] set                1657     10.00      1.52      8.28       165.66         169.10\nstress-ng: metrc: [620] sockfd            11334     10.02      0.75     10.15      1131.24        1039.78\nstress-ng: info:  [620] skipped: 0\nstress-ng: info:  [620] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [620] failed: 0\nstress-ng: info:  [620] metrics untrustworthy: 0\nstress-ng: info:  [620] successful run completed in 13.33 secs",
+        "workload_name": "stress_ng_bcc_hook_hot"
+      }
+    ],
+    "post_rejit": [
+      {
+        "command": [
+          "/usr/bin/stress-ng",
+          "--syscall",
+          "1",
+          "--syscall-method",
+          "fast75",
+          "--cap",
+          "1",
+          "--set",
+          "1",
+          "--sockfd",
+          "1",
+          "--sockfd-port",
+          "14450",
+          "--timeout",
+          "10s",
+          "--metrics-brief",
+          "--temp-path",
+          "/var/tmp/bpfrejit-runtime/79a660d0"
+        ],
+        "config": {
+          "stressors": [
+            "syscall",
+            "cap",
+            "set",
+            "sockfd"
+          ],
+          "tool": "stress-ng"
+        },
+        "duration_s": 12.084796479999994,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "stress-ng: info:  [851] setting to a 10 secs run per stressor\nstress-ng: info:  [851] dispatching hogs: 1 syscall, 1 cap, 1 set, 1 sockfd\nstress-ng: info:  [851] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics\nstress-ng: info:  [852] syscall: using method 'fast75'\nstress-ng: info:  [852] syscall: 290 system call tests, 217 (74.8%) fastest non-failing tests fully exercised\nstress-ng: info:  [852] syscall: Top 10 fastest system calls (timings in nanosecs):\nstress-ng: info:  [852] syscall:               System Call   Avg (ns)   Min (ns)\nstress-ng: info:  [852] syscall:              gettimeofday     5744.0       1840\nstress-ng: info:  [852] syscall:                      time    11624.0       3696\nstress-ng: info:  [852] syscall:                    getgid    48816.0      45344\nstress-ng: info:  [852] syscall:                     umask    49656.0      43600\nstress-ng: info:  [852] syscall:                membarrier    50392.0      44320\nstress-ng: info:  [852] syscall:                 getgroups    50992.0      45584\nstress-ng: info:  [852] syscall:                     close    52520.0      50432\nstress-ng: info:  [852] syscall:                       dup    54200.0      45216\nstress-ng: info:  [852] syscall:                 setresuid    54736.0      48080\nstress-ng: info:  [852] syscall:                 setresgid    55040.0      47376\nstress-ng: metrc: [851] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [851]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [851] syscall             507     11.54      0.37      0.70        43.95         473.38\nstress-ng: metrc: [851] cap               14032     10.00      1.24      8.53      1402.98        1435.92\nstress-ng: metrc: [851] set                1399     10.00      1.50      8.13       139.86         145.40\nstress-ng: metrc: [851] sockfd            13868     10.01      1.25     11.67      1385.05        1072.89\nstress-ng: info:  [851] skipped: 0\nstress-ng: info:  [851] passed: 4: syscall (1) cap (1) set (1) sockfd (1)\nstress-ng: info:  [851] failed: 0\nstress-ng: info:  [851] metrics untrustworthy: 0\nstress-ng: info:  [851] successful run completed in 11.56 secs",
+        "workload_name": "stress_ng_bcc_hook_hot"
+      }
+    ]
+  },
+  "raw_files": [
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/metadata.json",
+      "bytes": 973,
+      "sha256": "9c2052018fd30d681199856140bb50cc71aca367c6edc06671833d38c4547d21"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/result.json",
+      "bytes": 1892,
+      "sha256": "56cf63d86eaaf7031e0aa6e52836dbb2c6aaa4cabbea1de8030bff24ad6d55ba"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/progress.json",
+      "bytes": 103,
+      "sha256": "a69c6a32049cd72bf2c12483af0a4b7526a009af00534ce3e2883d110ca40496"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/apps/bcc__set.json",
+      "bytes": 17068,
+      "sha256": "1be29533581847db1d7a601dc81d3e7e389d0a5485b522081a01c828585b2dbb"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/shim-logs/bcc__set.baseline.log",
+      "bytes": 54170,
+      "sha256": "e1cfc8155ecb7925d86a85335fc90cb606ffb5307db2d8856019baccb54d60f4"
+    },
+    {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/shim-logs/bcc__set.post_rejit.log",
+      "bytes": 72675,
+      "sha256": "ab5ce5f172c789af550fd789c53ee63d1eb9a420d5f6ada5dd21a1715f329032"
+    }
+  ],
+  "parsed_case": {
+    "date": "cache-publication-arm",
+    "source": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/apps/bcc__set.json",
+    "log": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000015_605206/details/shim-logs/bcc__set.post_rejit.log",
+    "summary_row": {
+      "run": "corpus/results/arm64_qemu_corpus_19700101_000015_605206",
+      "provenance": "explicit recorded case"
+    },
+    "status": "ok",
+    "error": "",
+    "phases": {
+      "baseline": {
+        "rows": [
+          {
+            "bytes_jited": 192,
+            "bytes_xlated": 200,
+            "id": 21,
+            "name": "blk_account_io_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 472,
+            "bytes_xlated": 648,
+            "id": 24,
+            "name": "block_rq_insert",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 584,
+            "bytes_xlated": 824,
+            "id": 25,
+            "name": "block_rq_issue",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 528,
+            "bytes_xlated": 712,
+            "id": 27,
+            "name": "block_rq_comple",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 232,
+            "id": 29,
+            "name": "kprobe__cap_cap",
+            "run_cnt_delta": 14869,
+            "run_time_ns_delta": 74292416,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 464,
+            "bytes_xlated": 616,
+            "id": 35,
+            "name": "kprobe__cap_cap",
+            "run_cnt_delta": 14867,
+            "run_time_ns_delta": 200752176,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 240,
+            "id": 40,
+            "name": "tracepoint__sys",
+            "run_cnt_delta": 11646,
+            "run_time_ns_delta": 94570160,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 96,
+            "bytes_xlated": 48,
+            "id": 41,
+            "name": "fentry_vfs_read",
+            "run_cnt_delta": 178,
+            "run_time_ns_delta": 854704,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 552,
+            "bytes_xlated": 792,
+            "id": 43,
+            "name": "tracepoint__sys",
+            "run_cnt_delta": 11646,
+            "run_time_ns_delta": 990439456,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 96,
+            "bytes_xlated": 48,
+            "id": 44,
+            "name": "fentry_vfs_writ",
+            "run_cnt_delta": 110,
+            "run_time_ns_delta": 327888,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 96,
+            "bytes_xlated": 48,
+            "id": 46,
+            "name": "fentry_vfs_fsyn",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 184,
+            "bytes_xlated": 184,
+            "id": 47,
+            "name": "tcp_v4_connect",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 96,
+            "bytes_xlated": 48,
+            "id": 49,
+            "name": "fentry_vfs_open",
+            "run_cnt_delta": 11648,
+            "run_time_ns_delta": 33220464,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 96,
+            "bytes_xlated": 48,
+            "id": 52,
+            "name": "fentry_vfs_crea",
+            "run_cnt_delta": 2,
+            "run_time_ns_delta": 6784,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 1448,
+            "bytes_xlated": 2240,
+            "id": 53,
+            "name": "inet_sock_set_s",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 552,
+            "bytes_xlated": 752,
+            "id": 54,
+            "name": "tcp_v4_connect_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 184,
+            "bytes_xlated": 184,
+            "id": 56,
+            "name": "tcp_v6_connect",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 552,
+            "bytes_xlated": 752,
+            "id": 57,
+            "name": "tcp_v6_connect_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe"
+          },
+          {
+            "bytes_jited": 184,
+            "bytes_xlated": 168,
+            "id": 66,
+            "name": "sys_enter",
+            "run_cnt_delta": 342409,
+            "run_time_ns_delta": 2992787104,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 568,
+            "bytes_xlated": 656,
+            "id": 68,
+            "name": "sys_exit",
+            "run_cnt_delta": 342375,
+            "run_time_ns_delta": 2069002752,
+            "type": "tracepoint"
+          },
+          {
+            "bytes_jited": 192,
+            "bytes_xlated": 184,
+            "id": 73,
+            "name": "sched_wakeup",
+            "run_cnt_delta": 57925,
+            "run_time_ns_delta": 329007200,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 192,
+            "bytes_xlated": 184,
+            "id": 75,
+            "name": "sched_wakeup_ne",
+            "run_cnt_delta": 41,
+            "run_time_ns_delta": 400080,
+            "type": "tracing"
+          },
+          {
+            "bytes_jited": 1168,
+            "bytes_xlated": 1632,
+            "id": 76,
+            "name": "sched_switch",
+            "run_cnt_delta": 107325,
+            "run_time_ns_delta": 718581216,
+            "type": "tracing"
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "kprobe",
+              "blk_account_io_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 192,
+                "bytes_xlated": 200,
+                "id": 21,
+                "name": "blk_account_io_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_insert"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 472,
+                "bytes_xlated": 648,
+                "id": 24,
+                "name": "block_rq_insert",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_issue"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 584,
+                "bytes_xlated": 824,
+                "id": 25,
+                "name": "block_rq_issue",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_comple"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 528,
+                "bytes_xlated": 712,
+                "id": 27,
+                "name": "block_rq_comple",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "kprobe__cap_cap"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 232,
+                "id": 29,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 14869,
+                "run_time_ns_delta": 74292416,
+                "type": "kprobe"
+              },
+              {
+                "bytes_jited": 464,
+                "bytes_xlated": 616,
+                "id": 35,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 14867,
+                "run_time_ns_delta": 200752176,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 29736,
+            "time_ns": 275044592,
+            "ns_per_call": 9249.549098735539,
+            "call_fraction": 0.0324969045102897,
+            "aggregate_contribution_ns": 300.581713824845
+          },
+          {
+            "key": [
+              "tracepoint",
+              "tracepoint__sys"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 240,
+                "id": 40,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 11646,
+                "run_time_ns_delta": 94570160,
+                "type": "tracepoint"
+              },
+              {
+                "bytes_jited": 552,
+                "bytes_xlated": 792,
+                "id": 43,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 11646,
+                "run_time_ns_delta": 990439456,
+                "type": "tracepoint"
+              }
+            ],
+            "calls": 23292,
+            "time_ns": 1085009616,
+            "ns_per_call": 46582.93044822256,
+            "call_fraction": 0.025454597116413364,
+            "aggregate_contribution_ns": 1185.7497270614103
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_read"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 96,
+                "bytes_xlated": 48,
+                "id": 41,
+                "name": "fentry_vfs_read",
+                "run_cnt_delta": 178,
+                "run_time_ns_delta": 854704,
+                "type": "tracing"
+              }
+            ],
+            "calls": 178,
+            "time_ns": 854704,
+            "ns_per_call": 4801.70786516854,
+            "call_fraction": 0.0001945268026241447,
+            "aggregate_contribution_ns": 0.9340608781464437
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_writ"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 96,
+                "bytes_xlated": 48,
+                "id": 44,
+                "name": "fentry_vfs_writ",
+                "run_cnt_delta": 110,
+                "run_time_ns_delta": 327888,
+                "type": "tracing"
+              }
+            ],
+            "calls": 110,
+            "time_ns": 327888,
+            "ns_per_call": 2980.8,
+            "call_fraction": 0.00012021319263289841,
+            "aggregate_contribution_ns": 0.3583314846001436
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_fsyn"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 96,
+                "bytes_xlated": 48,
+                "id": 46,
+                "name": "fentry_vfs_fsyn",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v4_connect"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 184,
+                "bytes_xlated": 184,
+                "id": 47,
+                "name": "tcp_v4_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_open"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 96,
+                "bytes_xlated": 48,
+                "id": 49,
+                "name": "fentry_vfs_open",
+                "run_cnt_delta": 11648,
+                "run_time_ns_delta": 33220464,
+                "type": "tracing"
+              }
+            ],
+            "calls": 11648,
+            "time_ns": 33220464,
+            "ns_per_call": 2852.0315934065934,
+            "call_fraction": 0.01272948425261819,
+            "aggregate_contribution_ns": 36.30489125623879
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_crea"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 96,
+                "bytes_xlated": 48,
+                "id": 52,
+                "name": "fentry_vfs_crea",
+                "run_cnt_delta": 2,
+                "run_time_ns_delta": 6784,
+                "type": "tracing"
+              }
+            ],
+            "calls": 2,
+            "time_ns": 6784,
+            "ns_per_call": 3392.0,
+            "call_fraction": 2.185694411507244e-06,
+            "aggregate_contribution_ns": 0.007413875443832572
+          },
+          {
+            "key": [
+              "tracepoint",
+              "inet_sock_set_s"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1448,
+                "bytes_xlated": 2240,
+                "id": 53,
+                "name": "inet_sock_set_s",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracepoint"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v4_connect_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 552,
+                "bytes_xlated": 752,
+                "id": 54,
+                "name": "tcp_v4_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v6_connect"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 184,
+                "bytes_xlated": 184,
+                "id": 56,
+                "name": "tcp_v6_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v6_connect_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 552,
+                "bytes_xlated": 752,
+                "id": 57,
+                "name": "tcp_v6_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe"
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracepoint",
+              "sys_enter"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 184,
+                "bytes_xlated": 168,
+                "id": 66,
+                "name": "sys_enter",
+                "run_cnt_delta": 342409,
+                "run_time_ns_delta": 2992787104,
+                "type": "tracepoint"
+              }
+            ],
+            "calls": 342409,
+            "time_ns": 2992787104,
+            "ns_per_call": 8740.386800580593,
+            "call_fraction": 0.3742007188748919,
+            "aggregate_contribution_ns": 3270.6590240218743
+          },
+          {
+            "key": [
+              "tracepoint",
+              "sys_exit"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 568,
+                "bytes_xlated": 656,
+                "id": 68,
+                "name": "sys_exit",
+                "run_cnt_delta": 342375,
+                "run_time_ns_delta": 2069002752,
+                "type": "tracepoint"
+              }
+            ],
+            "calls": 342375,
+            "time_ns": 2069002752,
+            "ns_per_call": 6043.089454545455,
+            "call_fraction": 0.3741635620698963,
+            "aggregate_contribution_ns": 2261.103876219754
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_wakeup"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 192,
+                "bytes_xlated": 184,
+                "id": 73,
+                "name": "sched_wakeup",
+                "run_cnt_delta": 57925,
+                "run_time_ns_delta": 329007200,
+                "type": "tracing"
+              }
+            ],
+            "calls": 57925,
+            "time_ns": 329007200,
+            "ns_per_call": 5679.882606819163,
+            "call_fraction": 0.06330317439327855,
+            "aggregate_contribution_ns": 359.55459919282305
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_wakeup_ne"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 192,
+                "bytes_xlated": 184,
+                "id": 75,
+                "name": "sched_wakeup_ne",
+                "run_cnt_delta": 41,
+                "run_time_ns_delta": 400080,
+                "type": "tracing"
+              }
+            ],
+            "calls": 41,
+            "time_ns": 400080,
+            "ns_per_call": 9758.048780487805,
+            "call_fraction": 4.48067354358985e-05,
+            "aggregate_contribution_ns": 0.4372263100779091
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_switch"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1168,
+                "bytes_xlated": 1632,
+                "id": 76,
+                "name": "sched_switch",
+                "run_cnt_delta": 107325,
+                "run_time_ns_delta": 718581216,
+                "type": "tracing"
+              }
+            ],
+            "calls": 107325,
+            "time_ns": 718581216,
+            "ns_per_call": 6695.375877009084,
+            "call_fraction": 0.11728982635750748,
+            "aggregate_contribution_ns": 785.2994740126398
+          }
+        ],
+        "tagged_groups": [],
+        "calls": 915041,
+        "time_ns": 7504242400,
+        "ns_per_call": 8200.990338137854
+      },
+      "post_rejit": {
+        "rows": [
+          {
+            "bytes_jited": 152,
+            "bytes_xlated": 16,
+            "id": 125,
+            "name": "fentry_vfs_read",
+            "run_cnt_delta": 165,
+            "run_time_ns_delta": 539280,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 8,
+                "id": 105,
+                "type": 26,
+                "name": "fentry_vfs_read",
+                "tag": "8aac7fd4c2e97bf7",
+                "jited_bytes": 96,
+                "xlated_bytes": 48,
+                "line": 252,
+                "seconds": 78.575847
+              },
+              "native": {
+                "kind": "native",
+                "fd": 12,
+                "id": 125,
+                "type": 26,
+                "name": "fentry_vfs_read",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 152,
+                "xlated_bytes": 16,
+                "line": 253,
+                "seconds": 78.576701
+              },
+              "load_start_line": 148,
+              "pid": 674
+            }
+          },
+          {
+            "bytes_jited": 160,
+            "bytes_xlated": 16,
+            "id": 127,
+            "name": "fentry_vfs_writ",
+            "run_cnt_delta": 96,
+            "run_time_ns_delta": 395440,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 8,
+                "id": 126,
+                "type": 26,
+                "name": "fentry_vfs_writ",
+                "tag": "ce6b1d10515738d0",
+                "jited_bytes": 96,
+                "xlated_bytes": 48,
+                "line": 257,
+                "seconds": 79.589269
+              },
+              "native": {
+                "kind": "native",
+                "fd": 14,
+                "id": 127,
+                "type": 26,
+                "name": "fentry_vfs_writ",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 160,
+                "xlated_bytes": 16,
+                "line": 258,
+                "seconds": 79.590228
+              },
+              "load_start_line": 256,
+              "pid": 674
+            }
+          },
+          {
+            "bytes_jited": 160,
+            "bytes_xlated": 16,
+            "id": 129,
+            "name": "fentry_vfs_fsyn",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 8,
+                "id": 128,
+                "type": 26,
+                "name": "fentry_vfs_fsyn",
+                "tag": "4153521805e1f9e0",
+                "jited_bytes": 96,
+                "xlated_bytes": 48,
+                "line": 262,
+                "seconds": 79.954706
+              },
+              "native": {
+                "kind": "native",
+                "fd": 16,
+                "id": 129,
+                "type": 26,
+                "name": "fentry_vfs_fsyn",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 160,
+                "xlated_bytes": 16,
+                "line": 263,
+                "seconds": 79.955362
+              },
+              "load_start_line": 261,
+              "pid": 674
+            }
+          },
+          {
+            "bytes_jited": 160,
+            "bytes_xlated": 16,
+            "id": 131,
+            "name": "fentry_vfs_open",
+            "run_cnt_delta": 14180,
+            "run_time_ns_delta": 32051792,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 8,
+                "id": 130,
+                "type": 26,
+                "name": "fentry_vfs_open",
+                "tag": "88848b4f70304f6c",
+                "jited_bytes": 96,
+                "xlated_bytes": 48,
+                "line": 267,
+                "seconds": 80.339246
+              },
+              "native": {
+                "kind": "native",
+                "fd": 18,
+                "id": 131,
+                "type": 26,
+                "name": "fentry_vfs_open",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 160,
+                "xlated_bytes": 16,
+                "line": 268,
+                "seconds": 80.339877
+              },
+              "load_start_line": 266,
+              "pid": 674
+            }
+          },
+          {
+            "bytes_jited": 160,
+            "bytes_xlated": 16,
+            "id": 133,
+            "name": "fentry_vfs_crea",
+            "run_cnt_delta": 2,
+            "run_time_ns_delta": 5328,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 8,
+                "id": 132,
+                "type": 26,
+                "name": "fentry_vfs_crea",
+                "tag": "31fa7fcc5d9b6166",
+                "jited_bytes": 96,
+                "xlated_bytes": 48,
+                "line": 272,
+                "seconds": 80.66397
+              },
+              "native": {
+                "kind": "native",
+                "fd": 20,
+                "id": 133,
+                "type": 26,
+                "name": "fentry_vfs_crea",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 160,
+                "xlated_bytes": 16,
+                "line": 273,
+                "seconds": 80.664631
+              },
+              "load_start_line": 271,
+              "pid": 674
+            }
+          },
+          {
+            "bytes_jited": 216,
+            "bytes_xlated": 16,
+            "id": 134,
+            "name": "tracepoint__sys",
+            "run_cnt_delta": 14175,
+            "run_time_ns_delta": 108336144,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 10,
+                "id": 102,
+                "type": 5,
+                "name": "tracepoint__sys",
+                "tag": "faeb442ee60dc635",
+                "jited_bytes": 224,
+                "xlated_bytes": 240,
+                "line": 286,
+                "seconds": 85.271189
+              },
+              "native": {
+                "kind": "native",
+                "fd": 14,
+                "id": 134,
+                "type": 5,
+                "name": "tracepoint__sys",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 216,
+                "xlated_bytes": 16,
+                "line": 287,
+                "seconds": 85.272504
+              },
+              "load_start_line": 134,
+              "pid": 677
+            }
+          },
+          {
+            "bytes_jited": 1208,
+            "bytes_xlated": 16,
+            "id": 137,
+            "name": "inet_sock_set_s",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 11,
+                "id": 113,
+                "type": 5,
+                "name": "inet_sock_set_s",
+                "tag": "7cdf701b320f8e4e",
+                "jited_bytes": 1448,
+                "xlated_bytes": 2240,
+                "line": 296,
+                "seconds": 92.639982
+              },
+              "native": {
+                "kind": "native",
+                "fd": 16,
+                "id": 137,
+                "type": 5,
+                "name": "inet_sock_set_s",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 1208,
+                "xlated_bytes": 16,
+                "line": 297,
+                "seconds": 92.64078
+              },
+              "load_start_line": 196,
+              "pid": 697
+            }
+          },
+          {
+            "bytes_jited": 232,
+            "bytes_xlated": 16,
+            "id": 140,
+            "name": "kprobe__cap_cap",
+            "run_cnt_delta": 13551,
+            "run_time_ns_delta": 80315472,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 15,
+                "id": 95,
+                "type": 2,
+                "name": "kprobe__cap_cap",
+                "tag": "847f8f82e396f0ac",
+                "jited_bytes": 224,
+                "xlated_bytes": 232,
+                "line": 323,
+                "seconds": 98.261423
+              },
+              "native": {
+                "kind": "native",
+                "fd": 22,
+                "id": 140,
+                "type": 2,
+                "name": "kprobe__cap_cap",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 232,
+                "xlated_bytes": 16,
+                "line": 324,
+                "seconds": 98.262947
+              },
+              "load_start_line": 105,
+              "pid": 668
+            }
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 16,
+            "id": 143,
+            "name": "tcp_v4_connect",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 110,
+                "type": 2,
+                "name": "tcp_v4_connect",
+                "tag": "b0191210a7681449",
+                "jited_bytes": 184,
+                "xlated_bytes": 184,
+                "line": 334,
+                "seconds": 102.852737
+              },
+              "native": {
+                "kind": "native",
+                "fd": 19,
+                "id": 143,
+                "type": 2,
+                "name": "tcp_v4_connect",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 224,
+                "xlated_bytes": 16,
+                "line": 335,
+                "seconds": 102.85348
+              },
+              "load_start_line": 182,
+              "pid": 691
+            }
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 16,
+            "id": 146,
+            "name": "sys_enter",
+            "run_cnt_delta": 325101,
+            "run_time_ns_delta": 2957116880,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 11,
+                "id": 120,
+                "type": 5,
+                "name": "sys_enter",
+                "tag": "b384d88950b7bbb9",
+                "jited_bytes": 184,
+                "xlated_bytes": 168,
+                "line": 344,
+                "seconds": 108.026102
+              },
+              "native": {
+                "kind": "native",
+                "fd": 15,
+                "id": 146,
+                "type": 5,
+                "name": "sys_enter",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 224,
+                "xlated_bytes": 16,
+                "line": 345,
+                "seconds": 108.027057
+              },
+              "load_start_line": 227,
+              "pid": 686
+            }
+          },
+          {
+            "bytes_jited": 240,
+            "bytes_xlated": 16,
+            "id": 149,
+            "name": "blk_account_io_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 93,
+                "type": 2,
+                "name": "blk_account_io_",
+                "tag": "320f9ff613eee326",
+                "jited_bytes": 192,
+                "xlated_bytes": 200,
+                "line": 354,
+                "seconds": 112.472216
+              },
+              "native": {
+                "kind": "native",
+                "fd": 18,
+                "id": 149,
+                "type": 2,
+                "name": "blk_account_io_",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 240,
+                "xlated_bytes": 16,
+                "line": 355,
+                "seconds": 112.472998
+              },
+              "load_start_line": 97,
+              "pid": 671
+            }
+          },
+          {
+            "bytes_jited": 216,
+            "bytes_xlated": 16,
+            "id": 152,
+            "name": "sched_wakeup",
+            "run_cnt_delta": 43072,
+            "run_time_ns_delta": 259818016,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 12,
+                "id": 124,
+                "type": 26,
+                "name": "sched_wakeup",
+                "tag": "ee6ac51a86a93ae8",
+                "jited_bytes": 192,
+                "xlated_bytes": 184,
+                "line": 364,
+                "seconds": 117.27925
+              },
+              "native": {
+                "kind": "native",
+                "fd": 17,
+                "id": 152,
+                "type": 26,
+                "name": "sched_wakeup",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 216,
+                "xlated_bytes": 16,
+                "line": 365,
+                "seconds": 117.282738
+              },
+              "load_start_line": 251,
+              "pid": 702
+            }
+          },
+          {
+            "bytes_jited": 488,
+            "bytes_xlated": 16,
+            "id": 155,
+            "name": "tracepoint__sys",
+            "run_cnt_delta": 14175,
+            "run_time_ns_delta": 1254431616,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 10,
+                "id": 136,
+                "type": 5,
+                "name": "tracepoint__sys",
+                "tag": "ae739a47b4daed15",
+                "jited_bytes": 552,
+                "xlated_bytes": 792,
+                "line": 374,
+                "seconds": 120.971645
+              },
+              "native": {
+                "kind": "native",
+                "fd": 16,
+                "id": 155,
+                "type": 5,
+                "name": "tracepoint__sys",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 488,
+                "xlated_bytes": 16,
+                "line": 375,
+                "seconds": 120.973616
+              },
+              "load_start_line": 295,
+              "pid": 677
+            }
+          },
+          {
+            "bytes_jited": 456,
+            "bytes_xlated": 16,
+            "id": 157,
+            "name": "kprobe__cap_cap",
+            "run_cnt_delta": 13546,
+            "run_time_ns_delta": 180162544,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 15,
+                "id": 142,
+                "type": 2,
+                "name": "kprobe__cap_cap",
+                "tag": "9c4de5389bc4f20c",
+                "jited_bytes": 464,
+                "xlated_bytes": 616,
+                "line": 401,
+                "seconds": 126.226971
+              },
+              "native": {
+                "kind": "native",
+                "fd": 23,
+                "id": 157,
+                "type": 2,
+                "name": "kprobe__cap_cap",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 456,
+                "xlated_bytes": 16,
+                "line": 402,
+                "seconds": 126.229025
+              },
+              "load_start_line": 332,
+              "pid": 668
+            }
+          },
+          {
+            "bytes_jited": 504,
+            "bytes_xlated": 16,
+            "id": 159,
+            "name": "tcp_v4_connect_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 145,
+                "type": 2,
+                "name": "tcp_v4_connect_",
+                "tag": "031117d210db70ba",
+                "jited_bytes": 552,
+                "xlated_bytes": 752,
+                "line": 445,
+                "seconds": 131.501793
+              },
+              "native": {
+                "kind": "native",
+                "fd": 20,
+                "id": 159,
+                "type": 2,
+                "name": "tcp_v4_connect_",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 504,
+                "xlated_bytes": 16,
+                "line": 446,
+                "seconds": 131.506911
+              },
+              "load_start_line": 343,
+              "pid": 691
+            }
+          },
+          {
+            "bytes_jited": 504,
+            "bytes_xlated": 16,
+            "id": 161,
+            "name": "sys_exit",
+            "run_cnt_delta": 325064,
+            "run_time_ns_delta": 2109355728,
+            "type": "tracepoint",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 11,
+                "id": 148,
+                "type": 5,
+                "name": "sys_exit",
+                "tag": "0704c0b615b10245",
+                "jited_bytes": 568,
+                "xlated_bytes": 656,
+                "line": 450,
+                "seconds": 137.951449
+              },
+              "native": {
+                "kind": "native",
+                "fd": 17,
+                "id": 161,
+                "type": 5,
+                "name": "sys_exit",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 504,
+                "xlated_bytes": 16,
+                "line": 451,
+                "seconds": 137.95367
+              },
+              "load_start_line": 353,
+              "pid": 686
+            }
+          },
+          {
+            "bytes_jited": 600,
+            "bytes_xlated": 16,
+            "id": 163,
+            "name": "block_rq_insert",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 151,
+                "type": 26,
+                "name": "block_rq_insert",
+                "tag": "05b8822023cd42b7",
+                "jited_bytes": 472,
+                "xlated_bytes": 648,
+                "line": 469,
+                "seconds": 144.194324
+              },
+              "native": {
+                "kind": "native",
+                "fd": 22,
+                "id": 163,
+                "type": 26,
+                "name": "block_rq_insert",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 600,
+                "xlated_bytes": 16,
+                "line": 470,
+                "seconds": 144.195797
+              },
+              "load_start_line": 363,
+              "pid": 671
+            }
+          },
+          {
+            "bytes_jited": 216,
+            "bytes_xlated": 16,
+            "id": 165,
+            "name": "sched_wakeup_ne",
+            "run_cnt_delta": 39,
+            "run_time_ns_delta": 380064,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 12,
+                "id": 154,
+                "type": 26,
+                "name": "sched_wakeup_ne",
+                "tag": "ee6ac51a86a93ae8",
+                "jited_bytes": 192,
+                "xlated_bytes": 184,
+                "line": 475,
+                "seconds": 150.918807
+              },
+              "native": {
+                "kind": "native",
+                "fd": 19,
+                "id": 165,
+                "type": 26,
+                "name": "sched_wakeup_ne",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 216,
+                "xlated_bytes": 16,
+                "line": 476,
+                "seconds": 150.919771
+              },
+              "load_start_line": 373,
+              "pid": 702
+            }
+          },
+          {
+            "bytes_jited": 224,
+            "bytes_xlated": 16,
+            "id": 167,
+            "name": "tcp_v6_connect",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 160,
+                "type": 2,
+                "name": "tcp_v6_connect",
+                "tag": "b0191210a7681449",
+                "jited_bytes": 184,
+                "xlated_bytes": 184,
+                "line": 480,
+                "seconds": 157.78842
+              },
+              "native": {
+                "kind": "native",
+                "fd": 23,
+                "id": 167,
+                "type": 2,
+                "name": "tcp_v6_connect",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 224,
+                "xlated_bytes": 16,
+                "line": 481,
+                "seconds": 157.78953
+              },
+              "load_start_line": 449,
+              "pid": 691
+            }
+          },
+          {
+            "bytes_jited": 544,
+            "bytes_xlated": 16,
+            "id": 169,
+            "name": "block_rq_issue",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 164,
+                "type": 26,
+                "name": "block_rq_issue",
+                "tag": "89355e738c3e8a16",
+                "jited_bytes": 584,
+                "xlated_bytes": 824,
+                "line": 485,
+                "seconds": 164.383491
+              },
+              "native": {
+                "kind": "native",
+                "fd": 24,
+                "id": 169,
+                "type": 26,
+                "name": "block_rq_issue",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 544,
+                "xlated_bytes": 16,
+                "line": 486,
+                "seconds": 164.384537
+              },
+              "load_start_line": 473,
+              "pid": 671
+            }
+          },
+          {
+            "bytes_jited": 1112,
+            "bytes_xlated": 16,
+            "id": 171,
+            "name": "sched_switch",
+            "run_cnt_delta": 78427,
+            "run_time_ns_delta": 451388528,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 12,
+                "id": 166,
+                "type": 26,
+                "name": "sched_switch",
+                "tag": "045c6cb182381f25",
+                "jited_bytes": 1168,
+                "xlated_bytes": 1632,
+                "line": 491,
+                "seconds": 171.512726
+              },
+              "native": {
+                "kind": "native",
+                "fd": 22,
+                "id": 171,
+                "type": 26,
+                "name": "sched_switch",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 1112,
+                "xlated_bytes": 16,
+                "line": 492,
+                "seconds": 171.516603
+              },
+              "load_start_line": 479,
+              "pid": 702
+            }
+          },
+          {
+            "bytes_jited": 536,
+            "bytes_xlated": 16,
+            "id": 172,
+            "name": "tcp_v6_connect_",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "kprobe",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 168,
+                "type": 2,
+                "name": "tcp_v6_connect_",
+                "tag": "85996673ee94640a",
+                "jited_bytes": 552,
+                "xlated_bytes": 752,
+                "line": 501,
+                "seconds": 177.525832
+              },
+              "native": {
+                "kind": "native",
+                "fd": 24,
+                "id": 172,
+                "type": 2,
+                "name": "tcp_v6_connect_",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 536,
+                "xlated_bytes": 16,
+                "line": 502,
+                "seconds": 177.528527
+              },
+              "load_start_line": 484,
+              "pid": 691
+            }
+          },
+          {
+            "bytes_jited": 480,
+            "bytes_xlated": 16,
+            "id": 174,
+            "name": "block_rq_comple",
+            "run_cnt_delta": 0,
+            "run_time_ns_delta": 0,
+            "type": "tracing",
+            "installation": {
+              "original": {
+                "kind": "original",
+                "fd": 13,
+                "id": 170,
+                "type": 26,
+                "name": "block_rq_comple",
+                "tag": "94563ffd43a60f7b",
+                "jited_bytes": 528,
+                "xlated_bytes": 712,
+                "line": 538,
+                "seconds": 183.639507
+              },
+              "native": {
+                "kind": "native",
+                "fd": 25,
+                "id": 174,
+                "type": 26,
+                "name": "block_rq_comple",
+                "tag": "59f4a931744dcdc6",
+                "jited_bytes": 480,
+                "xlated_bytes": 16,
+                "line": 539,
+                "seconds": 183.643445
+              },
+              "load_start_line": 489,
+              "pid": 671
+            }
+          }
+        ],
+        "named_groups": [
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_read"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 152,
+                "bytes_xlated": 16,
+                "id": 125,
+                "name": "fentry_vfs_read",
+                "run_cnt_delta": 165,
+                "run_time_ns_delta": 539280,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 105,
+                    "type": 26,
+                    "name": "fentry_vfs_read",
+                    "tag": "8aac7fd4c2e97bf7",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 252,
+                    "seconds": 78.575847
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 12,
+                    "id": 125,
+                    "type": 26,
+                    "name": "fentry_vfs_read",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 152,
+                    "xlated_bytes": 16,
+                    "line": 253,
+                    "seconds": 78.576701
+                  },
+                  "load_start_line": 148,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 165,
+            "time_ns": 539280,
+            "ns_per_call": 3268.3636363636365,
+            "call_fraction": 0.000196056763780117,
+            "aggregate_contribution_ns": 0.6407847974020696
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_writ"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 127,
+                "name": "fentry_vfs_writ",
+                "run_cnt_delta": 96,
+                "run_time_ns_delta": 395440,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 126,
+                    "type": 26,
+                    "name": "fentry_vfs_writ",
+                    "tag": "ce6b1d10515738d0",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 257,
+                    "seconds": 79.589269
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 14,
+                    "id": 127,
+                    "type": 26,
+                    "name": "fentry_vfs_writ",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 258,
+                    "seconds": 79.590228
+                  },
+                  "load_start_line": 256,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 96,
+            "time_ns": 395440,
+            "ns_per_call": 4119.166666666667,
+            "call_fraction": 0.00011406938983570443,
+            "aggregate_contribution_ns": 0.4698708282982392
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_fsyn"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 129,
+                "name": "fentry_vfs_fsyn",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 128,
+                    "type": 26,
+                    "name": "fentry_vfs_fsyn",
+                    "tag": "4153521805e1f9e0",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 262,
+                    "seconds": 79.954706
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 129,
+                    "type": 26,
+                    "name": "fentry_vfs_fsyn",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 263,
+                    "seconds": 79.955362
+                  },
+                  "load_start_line": 261,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_open"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 131,
+                "name": "fentry_vfs_open",
+                "run_cnt_delta": 14180,
+                "run_time_ns_delta": 32051792,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 130,
+                    "type": 26,
+                    "name": "fentry_vfs_open",
+                    "tag": "88848b4f70304f6c",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 267,
+                    "seconds": 80.339246
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 18,
+                    "id": 131,
+                    "type": 26,
+                    "name": "fentry_vfs_open",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 268,
+                    "seconds": 80.339877
+                  },
+                  "load_start_line": 266,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 14180,
+            "time_ns": 32051792,
+            "ns_per_call": 2260.3520451339914,
+            "call_fraction": 0.016848999456982174,
+            "aggregate_contribution_ns": 38.084670381051176
+          },
+          {
+            "key": [
+              "tracing",
+              "fentry_vfs_crea"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 133,
+                "name": "fentry_vfs_crea",
+                "run_cnt_delta": 2,
+                "run_time_ns_delta": 5328,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 132,
+                    "type": 26,
+                    "name": "fentry_vfs_crea",
+                    "tag": "31fa7fcc5d9b6166",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 272,
+                    "seconds": 80.66397
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 20,
+                    "id": 133,
+                    "type": 26,
+                    "name": "fentry_vfs_crea",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 273,
+                    "seconds": 80.664631
+                  },
+                  "load_start_line": 271,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 2,
+            "time_ns": 5328,
+            "ns_per_call": 2664.0,
+            "call_fraction": 2.3764456215771755e-06,
+            "aggregate_contribution_ns": 0.006330851135881596
+          },
+          {
+            "key": [
+              "tracepoint",
+              "tracepoint__sys"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 134,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 14175,
+                "run_time_ns_delta": 108336144,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 10,
+                    "id": 102,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "faeb442ee60dc635",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 240,
+                    "line": 286,
+                    "seconds": 85.271189
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 14,
+                    "id": 134,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 287,
+                    "seconds": 85.272504
+                  },
+                  "load_start_line": 134,
+                  "pid": 677
+                }
+              },
+              {
+                "bytes_jited": 488,
+                "bytes_xlated": 16,
+                "id": 155,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 14175,
+                "run_time_ns_delta": 1254431616,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 10,
+                    "id": 136,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "ae739a47b4daed15",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 792,
+                    "line": 374,
+                    "seconds": 120.971645
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 155,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 488,
+                    "xlated_bytes": 16,
+                    "line": 375,
+                    "seconds": 120.973616
+                  },
+                  "load_start_line": 295,
+                  "pid": 677
+                }
+              }
+            ],
+            "calls": 28350,
+            "time_ns": 1362767760,
+            "ns_per_call": 48069.409523809525,
+            "call_fraction": 0.033686116685856464,
+            "aggregate_contribution_ns": 1619.2717382392677
+          },
+          {
+            "key": [
+              "tracepoint",
+              "inet_sock_set_s"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1208,
+                "bytes_xlated": 16,
+                "id": 137,
+                "name": "inet_sock_set_s",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 113,
+                    "type": 5,
+                    "name": "inet_sock_set_s",
+                    "tag": "7cdf701b320f8e4e",
+                    "jited_bytes": 1448,
+                    "xlated_bytes": 2240,
+                    "line": 296,
+                    "seconds": 92.639982
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 137,
+                    "type": 5,
+                    "name": "inet_sock_set_s",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1208,
+                    "xlated_bytes": 16,
+                    "line": 297,
+                    "seconds": 92.64078
+                  },
+                  "load_start_line": 196,
+                  "pid": 697
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "kprobe",
+              "kprobe__cap_cap"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 232,
+                "bytes_xlated": 16,
+                "id": 140,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 13551,
+                "run_time_ns_delta": 80315472,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 15,
+                    "id": 95,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "847f8f82e396f0ac",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 232,
+                    "line": 323,
+                    "seconds": 98.261423
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 140,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 232,
+                    "xlated_bytes": 16,
+                    "line": 324,
+                    "seconds": 98.262947
+                  },
+                  "load_start_line": 105,
+                  "pid": 668
+                }
+              },
+              {
+                "bytes_jited": 456,
+                "bytes_xlated": 16,
+                "id": 157,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 13546,
+                "run_time_ns_delta": 180162544,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 15,
+                    "id": 142,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "9c4de5389bc4f20c",
+                    "jited_bytes": 464,
+                    "xlated_bytes": 616,
+                    "line": 401,
+                    "seconds": 126.226971
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 23,
+                    "id": 157,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 456,
+                    "xlated_bytes": 16,
+                    "line": 402,
+                    "seconds": 126.229025
+                  },
+                  "load_start_line": 332,
+                  "pid": 668
+                }
+              }
+            ],
+            "calls": 27097,
+            "time_ns": 260478016,
+            "ns_per_call": 9612.799055245969,
+            "call_fraction": 0.03219727350393836,
+            "aggregate_contribution_ns": 309.50592032015476
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v4_connect"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 143,
+                "name": "tcp_v4_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 110,
+                    "type": 2,
+                    "name": "tcp_v4_connect",
+                    "tag": "b0191210a7681449",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 184,
+                    "line": 334,
+                    "seconds": 102.852737
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 19,
+                    "id": 143,
+                    "type": 2,
+                    "name": "tcp_v4_connect",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 335,
+                    "seconds": 102.85348
+                  },
+                  "load_start_line": 182,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracepoint",
+              "sys_enter"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 146,
+                "name": "sys_enter",
+                "run_cnt_delta": 325101,
+                "run_time_ns_delta": 2957116880,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 120,
+                    "type": 5,
+                    "name": "sys_enter",
+                    "tag": "b384d88950b7bbb9",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 168,
+                    "line": 344,
+                    "seconds": 108.026102
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 15,
+                    "id": 146,
+                    "type": 5,
+                    "name": "sys_enter",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 345,
+                    "seconds": 108.027057
+                  },
+                  "load_start_line": 227,
+                  "pid": 686
+                }
+              }
+            ],
+            "calls": 325101,
+            "time_ns": 2957116880,
+            "ns_per_call": 9095.994414043636,
+            "call_fraction": 0.3862924240101807,
+            "aggregate_contribution_ns": 3513.713730983979
+          },
+          {
+            "key": [
+              "kprobe",
+              "blk_account_io_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 240,
+                "bytes_xlated": 16,
+                "id": 149,
+                "name": "blk_account_io_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 93,
+                    "type": 2,
+                    "name": "blk_account_io_",
+                    "tag": "320f9ff613eee326",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 200,
+                    "line": 354,
+                    "seconds": 112.472216
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 18,
+                    "id": 149,
+                    "type": 2,
+                    "name": "blk_account_io_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 240,
+                    "xlated_bytes": 16,
+                    "line": 355,
+                    "seconds": 112.472998
+                  },
+                  "load_start_line": 97,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_wakeup"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 152,
+                "name": "sched_wakeup",
+                "run_cnt_delta": 43072,
+                "run_time_ns_delta": 259818016,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 124,
+                    "type": 26,
+                    "name": "sched_wakeup",
+                    "tag": "ee6ac51a86a93ae8",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 184,
+                    "line": 364,
+                    "seconds": 117.27925
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 17,
+                    "id": 152,
+                    "type": 26,
+                    "name": "sched_wakeup",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 365,
+                    "seconds": 117.282738
+                  },
+                  "load_start_line": 251,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 43072,
+            "time_ns": 259818016,
+            "ns_per_call": 6032.1790490341755,
+            "call_fraction": 0.051179132906286055,
+            "aggregate_contribution_ns": 308.7216932650343
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v4_connect_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 504,
+                "bytes_xlated": 16,
+                "id": 159,
+                "name": "tcp_v4_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 145,
+                    "type": 2,
+                    "name": "tcp_v4_connect_",
+                    "tag": "031117d210db70ba",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 752,
+                    "line": 445,
+                    "seconds": 131.501793
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 20,
+                    "id": 159,
+                    "type": 2,
+                    "name": "tcp_v4_connect_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 504,
+                    "xlated_bytes": 16,
+                    "line": 446,
+                    "seconds": 131.506911
+                  },
+                  "load_start_line": 343,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracepoint",
+              "sys_exit"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 504,
+                "bytes_xlated": 16,
+                "id": 161,
+                "name": "sys_exit",
+                "run_cnt_delta": 325064,
+                "run_time_ns_delta": 2109355728,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 148,
+                    "type": 5,
+                    "name": "sys_exit",
+                    "tag": "0704c0b615b10245",
+                    "jited_bytes": 568,
+                    "xlated_bytes": 656,
+                    "line": 450,
+                    "seconds": 137.951449
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 17,
+                    "id": 161,
+                    "type": 5,
+                    "name": "sys_exit",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 504,
+                    "xlated_bytes": 16,
+                    "line": 451,
+                    "seconds": 137.95367
+                  },
+                  "load_start_line": 353,
+                  "pid": 686
+                }
+              }
+            ],
+            "calls": 325064,
+            "time_ns": 2109355728,
+            "ns_per_call": 6489.04747372825,
+            "call_fraction": 0.3862484597661815,
+            "aggregate_contribution_ns": 2506.384592077168
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_insert"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 600,
+                "bytes_xlated": 16,
+                "id": 163,
+                "name": "block_rq_insert",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 151,
+                    "type": 26,
+                    "name": "block_rq_insert",
+                    "tag": "05b8822023cd42b7",
+                    "jited_bytes": 472,
+                    "xlated_bytes": 648,
+                    "line": 469,
+                    "seconds": 144.194324
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 163,
+                    "type": 26,
+                    "name": "block_rq_insert",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 600,
+                    "xlated_bytes": 16,
+                    "line": 470,
+                    "seconds": 144.195797
+                  },
+                  "load_start_line": 363,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_wakeup_ne"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 165,
+                "name": "sched_wakeup_ne",
+                "run_cnt_delta": 39,
+                "run_time_ns_delta": 380064,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 154,
+                    "type": 26,
+                    "name": "sched_wakeup_ne",
+                    "tag": "ee6ac51a86a93ae8",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 184,
+                    "line": 475,
+                    "seconds": 150.918807
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 19,
+                    "id": 165,
+                    "type": 26,
+                    "name": "sched_wakeup_ne",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 476,
+                    "seconds": 150.919771
+                  },
+                  "load_start_line": 373,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 39,
+            "time_ns": 380064,
+            "ns_per_call": 9745.23076923077,
+            "call_fraction": 4.6340689620754924e-05,
+            "aggregate_contribution_ns": 0.45160071435955385
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v6_connect"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 167,
+                "name": "tcp_v6_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 160,
+                    "type": 2,
+                    "name": "tcp_v6_connect",
+                    "tag": "b0191210a7681449",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 184,
+                    "line": 480,
+                    "seconds": 157.78842
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 23,
+                    "id": 167,
+                    "type": 2,
+                    "name": "tcp_v6_connect",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 481,
+                    "seconds": 157.78953
+                  },
+                  "load_start_line": 449,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_issue"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 544,
+                "bytes_xlated": 16,
+                "id": 169,
+                "name": "block_rq_issue",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 164,
+                    "type": 26,
+                    "name": "block_rq_issue",
+                    "tag": "89355e738c3e8a16",
+                    "jited_bytes": 584,
+                    "xlated_bytes": 824,
+                    "line": 485,
+                    "seconds": 164.383491
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 24,
+                    "id": 169,
+                    "type": 26,
+                    "name": "block_rq_issue",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 544,
+                    "xlated_bytes": 16,
+                    "line": 486,
+                    "seconds": 164.384537
+                  },
+                  "load_start_line": 473,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "sched_switch"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1112,
+                "bytes_xlated": 16,
+                "id": 171,
+                "name": "sched_switch",
+                "run_cnt_delta": 78427,
+                "run_time_ns_delta": 451388528,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 166,
+                    "type": 26,
+                    "name": "sched_switch",
+                    "tag": "045c6cb182381f25",
+                    "jited_bytes": 1168,
+                    "xlated_bytes": 1632,
+                    "line": 491,
+                    "seconds": 171.512726
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 171,
+                    "type": 26,
+                    "name": "sched_switch",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1112,
+                    "xlated_bytes": 16,
+                    "line": 492,
+                    "seconds": 171.516603
+                  },
+                  "load_start_line": 479,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 78427,
+            "time_ns": 451388528,
+            "ns_per_call": 5755.524602496589,
+            "call_fraction": 0.09318875038171658,
+            "aggregate_contribution_ns": 536.3501454978832
+          },
+          {
+            "key": [
+              "kprobe",
+              "tcp_v6_connect_"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 536,
+                "bytes_xlated": 16,
+                "id": 172,
+                "name": "tcp_v6_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 168,
+                    "type": 2,
+                    "name": "tcp_v6_connect_",
+                    "tag": "85996673ee94640a",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 752,
+                    "line": 501,
+                    "seconds": 177.525832
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 24,
+                    "id": 172,
+                    "type": 2,
+                    "name": "tcp_v6_connect_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 536,
+                    "xlated_bytes": 16,
+                    "line": 502,
+                    "seconds": 177.528527
+                  },
+                  "load_start_line": 484,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              "tracing",
+              "block_rq_comple"
+            ],
+            "rows": [
+              {
+                "bytes_jited": 480,
+                "bytes_xlated": 16,
+                "id": 174,
+                "name": "block_rq_comple",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 170,
+                    "type": 26,
+                    "name": "block_rq_comple",
+                    "tag": "94563ffd43a60f7b",
+                    "jited_bytes": 528,
+                    "xlated_bytes": 712,
+                    "line": 538,
+                    "seconds": 183.639507
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 25,
+                    "id": 174,
+                    "type": 26,
+                    "name": "block_rq_comple",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 480,
+                    "xlated_bytes": 16,
+                    "line": 539,
+                    "seconds": 183.643445
+                  },
+                  "load_start_line": 489,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          }
+        ],
+        "tagged_groups": [
+          {
+            "key": [
+              26,
+              "fentry_vfs_read",
+              "8aac7fd4c2e97bf7",
+              48
+            ],
+            "rows": [
+              {
+                "bytes_jited": 152,
+                "bytes_xlated": 16,
+                "id": 125,
+                "name": "fentry_vfs_read",
+                "run_cnt_delta": 165,
+                "run_time_ns_delta": 539280,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 105,
+                    "type": 26,
+                    "name": "fentry_vfs_read",
+                    "tag": "8aac7fd4c2e97bf7",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 252,
+                    "seconds": 78.575847
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 12,
+                    "id": 125,
+                    "type": 26,
+                    "name": "fentry_vfs_read",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 152,
+                    "xlated_bytes": 16,
+                    "line": 253,
+                    "seconds": 78.576701
+                  },
+                  "load_start_line": 148,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 165,
+            "time_ns": 539280,
+            "ns_per_call": 3268.3636363636365,
+            "call_fraction": 0.000196056763780117,
+            "aggregate_contribution_ns": 0.6407847974020696
+          },
+          {
+            "key": [
+              26,
+              "fentry_vfs_writ",
+              "ce6b1d10515738d0",
+              48
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 127,
+                "name": "fentry_vfs_writ",
+                "run_cnt_delta": 96,
+                "run_time_ns_delta": 395440,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 126,
+                    "type": 26,
+                    "name": "fentry_vfs_writ",
+                    "tag": "ce6b1d10515738d0",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 257,
+                    "seconds": 79.589269
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 14,
+                    "id": 127,
+                    "type": 26,
+                    "name": "fentry_vfs_writ",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 258,
+                    "seconds": 79.590228
+                  },
+                  "load_start_line": 256,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 96,
+            "time_ns": 395440,
+            "ns_per_call": 4119.166666666667,
+            "call_fraction": 0.00011406938983570443,
+            "aggregate_contribution_ns": 0.4698708282982392
+          },
+          {
+            "key": [
+              26,
+              "fentry_vfs_fsyn",
+              "4153521805e1f9e0",
+              48
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 129,
+                "name": "fentry_vfs_fsyn",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 128,
+                    "type": 26,
+                    "name": "fentry_vfs_fsyn",
+                    "tag": "4153521805e1f9e0",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 262,
+                    "seconds": 79.954706
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 129,
+                    "type": 26,
+                    "name": "fentry_vfs_fsyn",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 263,
+                    "seconds": 79.955362
+                  },
+                  "load_start_line": 261,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "fentry_vfs_open",
+              "88848b4f70304f6c",
+              48
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 131,
+                "name": "fentry_vfs_open",
+                "run_cnt_delta": 14180,
+                "run_time_ns_delta": 32051792,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 130,
+                    "type": 26,
+                    "name": "fentry_vfs_open",
+                    "tag": "88848b4f70304f6c",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 267,
+                    "seconds": 80.339246
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 18,
+                    "id": 131,
+                    "type": 26,
+                    "name": "fentry_vfs_open",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 268,
+                    "seconds": 80.339877
+                  },
+                  "load_start_line": 266,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 14180,
+            "time_ns": 32051792,
+            "ns_per_call": 2260.3520451339914,
+            "call_fraction": 0.016848999456982174,
+            "aggregate_contribution_ns": 38.084670381051176
+          },
+          {
+            "key": [
+              26,
+              "fentry_vfs_crea",
+              "31fa7fcc5d9b6166",
+              48
+            ],
+            "rows": [
+              {
+                "bytes_jited": 160,
+                "bytes_xlated": 16,
+                "id": 133,
+                "name": "fentry_vfs_crea",
+                "run_cnt_delta": 2,
+                "run_time_ns_delta": 5328,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 8,
+                    "id": 132,
+                    "type": 26,
+                    "name": "fentry_vfs_crea",
+                    "tag": "31fa7fcc5d9b6166",
+                    "jited_bytes": 96,
+                    "xlated_bytes": 48,
+                    "line": 272,
+                    "seconds": 80.66397
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 20,
+                    "id": 133,
+                    "type": 26,
+                    "name": "fentry_vfs_crea",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 160,
+                    "xlated_bytes": 16,
+                    "line": 273,
+                    "seconds": 80.664631
+                  },
+                  "load_start_line": 271,
+                  "pid": 674
+                }
+              }
+            ],
+            "calls": 2,
+            "time_ns": 5328,
+            "ns_per_call": 2664.0,
+            "call_fraction": 2.3764456215771755e-06,
+            "aggregate_contribution_ns": 0.006330851135881596
+          },
+          {
+            "key": [
+              5,
+              "tracepoint__sys",
+              "faeb442ee60dc635",
+              240
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 134,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 14175,
+                "run_time_ns_delta": 108336144,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 10,
+                    "id": 102,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "faeb442ee60dc635",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 240,
+                    "line": 286,
+                    "seconds": 85.271189
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 14,
+                    "id": 134,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 287,
+                    "seconds": 85.272504
+                  },
+                  "load_start_line": 134,
+                  "pid": 677
+                }
+              }
+            ],
+            "calls": 14175,
+            "time_ns": 108336144,
+            "ns_per_call": 7642.7614814814815,
+            "call_fraction": 0.016843058342928232,
+            "aggregate_contribution_ns": 128.72747753367722
+          },
+          {
+            "key": [
+              5,
+              "inet_sock_set_s",
+              "7cdf701b320f8e4e",
+              2240
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1208,
+                "bytes_xlated": 16,
+                "id": 137,
+                "name": "inet_sock_set_s",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 113,
+                    "type": 5,
+                    "name": "inet_sock_set_s",
+                    "tag": "7cdf701b320f8e4e",
+                    "jited_bytes": 1448,
+                    "xlated_bytes": 2240,
+                    "line": 296,
+                    "seconds": 92.639982
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 137,
+                    "type": 5,
+                    "name": "inet_sock_set_s",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1208,
+                    "xlated_bytes": 16,
+                    "line": 297,
+                    "seconds": 92.64078
+                  },
+                  "load_start_line": 196,
+                  "pid": 697
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              2,
+              "kprobe__cap_cap",
+              "847f8f82e396f0ac",
+              232
+            ],
+            "rows": [
+              {
+                "bytes_jited": 232,
+                "bytes_xlated": 16,
+                "id": 140,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 13551,
+                "run_time_ns_delta": 80315472,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 15,
+                    "id": 95,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "847f8f82e396f0ac",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 232,
+                    "line": 323,
+                    "seconds": 98.261423
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 140,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 232,
+                    "xlated_bytes": 16,
+                    "line": 324,
+                    "seconds": 98.262947
+                  },
+                  "load_start_line": 105,
+                  "pid": 668
+                }
+              }
+            ],
+            "calls": 13551,
+            "time_ns": 80315472,
+            "ns_per_call": 5926.903697144122,
+            "call_fraction": 0.016101607308996152,
+            "aggregate_contribution_ns": 95.43267588965212
+          },
+          {
+            "key": [
+              2,
+              "tcp_v4_connect",
+              "b0191210a7681449",
+              184
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 143,
+                "name": "tcp_v4_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 110,
+                    "type": 2,
+                    "name": "tcp_v4_connect",
+                    "tag": "b0191210a7681449",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 184,
+                    "line": 334,
+                    "seconds": 102.852737
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 19,
+                    "id": 143,
+                    "type": 2,
+                    "name": "tcp_v4_connect",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 335,
+                    "seconds": 102.85348
+                  },
+                  "load_start_line": 182,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              5,
+              "sys_enter",
+              "b384d88950b7bbb9",
+              168
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 146,
+                "name": "sys_enter",
+                "run_cnt_delta": 325101,
+                "run_time_ns_delta": 2957116880,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 120,
+                    "type": 5,
+                    "name": "sys_enter",
+                    "tag": "b384d88950b7bbb9",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 168,
+                    "line": 344,
+                    "seconds": 108.026102
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 15,
+                    "id": 146,
+                    "type": 5,
+                    "name": "sys_enter",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 345,
+                    "seconds": 108.027057
+                  },
+                  "load_start_line": 227,
+                  "pid": 686
+                }
+              }
+            ],
+            "calls": 325101,
+            "time_ns": 2957116880,
+            "ns_per_call": 9095.994414043636,
+            "call_fraction": 0.3862924240101807,
+            "aggregate_contribution_ns": 3513.713730983979
+          },
+          {
+            "key": [
+              2,
+              "blk_account_io_",
+              "320f9ff613eee326",
+              200
+            ],
+            "rows": [
+              {
+                "bytes_jited": 240,
+                "bytes_xlated": 16,
+                "id": 149,
+                "name": "blk_account_io_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 93,
+                    "type": 2,
+                    "name": "blk_account_io_",
+                    "tag": "320f9ff613eee326",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 200,
+                    "line": 354,
+                    "seconds": 112.472216
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 18,
+                    "id": 149,
+                    "type": 2,
+                    "name": "blk_account_io_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 240,
+                    "xlated_bytes": 16,
+                    "line": 355,
+                    "seconds": 112.472998
+                  },
+                  "load_start_line": 97,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "sched_wakeup",
+              "ee6ac51a86a93ae8",
+              184
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 152,
+                "name": "sched_wakeup",
+                "run_cnt_delta": 43072,
+                "run_time_ns_delta": 259818016,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 124,
+                    "type": 26,
+                    "name": "sched_wakeup",
+                    "tag": "ee6ac51a86a93ae8",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 184,
+                    "line": 364,
+                    "seconds": 117.27925
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 17,
+                    "id": 152,
+                    "type": 26,
+                    "name": "sched_wakeup",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 365,
+                    "seconds": 117.282738
+                  },
+                  "load_start_line": 251,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 43072,
+            "time_ns": 259818016,
+            "ns_per_call": 6032.1790490341755,
+            "call_fraction": 0.051179132906286055,
+            "aggregate_contribution_ns": 308.7216932650343
+          },
+          {
+            "key": [
+              5,
+              "tracepoint__sys",
+              "ae739a47b4daed15",
+              792
+            ],
+            "rows": [
+              {
+                "bytes_jited": 488,
+                "bytes_xlated": 16,
+                "id": 155,
+                "name": "tracepoint__sys",
+                "run_cnt_delta": 14175,
+                "run_time_ns_delta": 1254431616,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 10,
+                    "id": 136,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "ae739a47b4daed15",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 792,
+                    "line": 374,
+                    "seconds": 120.971645
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 16,
+                    "id": 155,
+                    "type": 5,
+                    "name": "tracepoint__sys",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 488,
+                    "xlated_bytes": 16,
+                    "line": 375,
+                    "seconds": 120.973616
+                  },
+                  "load_start_line": 295,
+                  "pid": 677
+                }
+              }
+            ],
+            "calls": 14175,
+            "time_ns": 1254431616,
+            "ns_per_call": 88496.05756613756,
+            "call_fraction": 0.016843058342928232,
+            "aggregate_contribution_ns": 1490.5442607055904
+          },
+          {
+            "key": [
+              2,
+              "kprobe__cap_cap",
+              "9c4de5389bc4f20c",
+              616
+            ],
+            "rows": [
+              {
+                "bytes_jited": 456,
+                "bytes_xlated": 16,
+                "id": 157,
+                "name": "kprobe__cap_cap",
+                "run_cnt_delta": 13546,
+                "run_time_ns_delta": 180162544,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 15,
+                    "id": 142,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "9c4de5389bc4f20c",
+                    "jited_bytes": 464,
+                    "xlated_bytes": 616,
+                    "line": 401,
+                    "seconds": 126.226971
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 23,
+                    "id": 157,
+                    "type": 2,
+                    "name": "kprobe__cap_cap",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 456,
+                    "xlated_bytes": 16,
+                    "line": 402,
+                    "seconds": 126.229025
+                  },
+                  "load_start_line": 332,
+                  "pid": 668
+                }
+              }
+            ],
+            "calls": 13546,
+            "time_ns": 180162544,
+            "ns_per_call": 13300.054923962793,
+            "call_fraction": 0.01609566619494221,
+            "aggregate_contribution_ns": 214.07324443050263
+          },
+          {
+            "key": [
+              2,
+              "tcp_v4_connect_",
+              "031117d210db70ba",
+              752
+            ],
+            "rows": [
+              {
+                "bytes_jited": 504,
+                "bytes_xlated": 16,
+                "id": 159,
+                "name": "tcp_v4_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 145,
+                    "type": 2,
+                    "name": "tcp_v4_connect_",
+                    "tag": "031117d210db70ba",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 752,
+                    "line": 445,
+                    "seconds": 131.501793
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 20,
+                    "id": 159,
+                    "type": 2,
+                    "name": "tcp_v4_connect_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 504,
+                    "xlated_bytes": 16,
+                    "line": 446,
+                    "seconds": 131.506911
+                  },
+                  "load_start_line": 343,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              5,
+              "sys_exit",
+              "0704c0b615b10245",
+              656
+            ],
+            "rows": [
+              {
+                "bytes_jited": 504,
+                "bytes_xlated": 16,
+                "id": 161,
+                "name": "sys_exit",
+                "run_cnt_delta": 325064,
+                "run_time_ns_delta": 2109355728,
+                "type": "tracepoint",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 11,
+                    "id": 148,
+                    "type": 5,
+                    "name": "sys_exit",
+                    "tag": "0704c0b615b10245",
+                    "jited_bytes": 568,
+                    "xlated_bytes": 656,
+                    "line": 450,
+                    "seconds": 137.951449
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 17,
+                    "id": 161,
+                    "type": 5,
+                    "name": "sys_exit",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 504,
+                    "xlated_bytes": 16,
+                    "line": 451,
+                    "seconds": 137.95367
+                  },
+                  "load_start_line": 353,
+                  "pid": 686
+                }
+              }
+            ],
+            "calls": 325064,
+            "time_ns": 2109355728,
+            "ns_per_call": 6489.04747372825,
+            "call_fraction": 0.3862484597661815,
+            "aggregate_contribution_ns": 2506.384592077168
+          },
+          {
+            "key": [
+              26,
+              "block_rq_insert",
+              "05b8822023cd42b7",
+              648
+            ],
+            "rows": [
+              {
+                "bytes_jited": 600,
+                "bytes_xlated": 16,
+                "id": 163,
+                "name": "block_rq_insert",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 151,
+                    "type": 26,
+                    "name": "block_rq_insert",
+                    "tag": "05b8822023cd42b7",
+                    "jited_bytes": 472,
+                    "xlated_bytes": 648,
+                    "line": 469,
+                    "seconds": 144.194324
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 163,
+                    "type": 26,
+                    "name": "block_rq_insert",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 600,
+                    "xlated_bytes": 16,
+                    "line": 470,
+                    "seconds": 144.195797
+                  },
+                  "load_start_line": 363,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "sched_wakeup_ne",
+              "ee6ac51a86a93ae8",
+              184
+            ],
+            "rows": [
+              {
+                "bytes_jited": 216,
+                "bytes_xlated": 16,
+                "id": 165,
+                "name": "sched_wakeup_ne",
+                "run_cnt_delta": 39,
+                "run_time_ns_delta": 380064,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 154,
+                    "type": 26,
+                    "name": "sched_wakeup_ne",
+                    "tag": "ee6ac51a86a93ae8",
+                    "jited_bytes": 192,
+                    "xlated_bytes": 184,
+                    "line": 475,
+                    "seconds": 150.918807
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 19,
+                    "id": 165,
+                    "type": 26,
+                    "name": "sched_wakeup_ne",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 216,
+                    "xlated_bytes": 16,
+                    "line": 476,
+                    "seconds": 150.919771
+                  },
+                  "load_start_line": 373,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 39,
+            "time_ns": 380064,
+            "ns_per_call": 9745.23076923077,
+            "call_fraction": 4.6340689620754924e-05,
+            "aggregate_contribution_ns": 0.45160071435955385
+          },
+          {
+            "key": [
+              2,
+              "tcp_v6_connect",
+              "b0191210a7681449",
+              184
+            ],
+            "rows": [
+              {
+                "bytes_jited": 224,
+                "bytes_xlated": 16,
+                "id": 167,
+                "name": "tcp_v6_connect",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 160,
+                    "type": 2,
+                    "name": "tcp_v6_connect",
+                    "tag": "b0191210a7681449",
+                    "jited_bytes": 184,
+                    "xlated_bytes": 184,
+                    "line": 480,
+                    "seconds": 157.78842
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 23,
+                    "id": 167,
+                    "type": 2,
+                    "name": "tcp_v6_connect",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 224,
+                    "xlated_bytes": 16,
+                    "line": 481,
+                    "seconds": 157.78953
+                  },
+                  "load_start_line": 449,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "block_rq_issue",
+              "89355e738c3e8a16",
+              824
+            ],
+            "rows": [
+              {
+                "bytes_jited": 544,
+                "bytes_xlated": 16,
+                "id": 169,
+                "name": "block_rq_issue",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 164,
+                    "type": 26,
+                    "name": "block_rq_issue",
+                    "tag": "89355e738c3e8a16",
+                    "jited_bytes": 584,
+                    "xlated_bytes": 824,
+                    "line": 485,
+                    "seconds": 164.383491
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 24,
+                    "id": 169,
+                    "type": 26,
+                    "name": "block_rq_issue",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 544,
+                    "xlated_bytes": 16,
+                    "line": 486,
+                    "seconds": 164.384537
+                  },
+                  "load_start_line": 473,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "sched_switch",
+              "045c6cb182381f25",
+              1632
+            ],
+            "rows": [
+              {
+                "bytes_jited": 1112,
+                "bytes_xlated": 16,
+                "id": 171,
+                "name": "sched_switch",
+                "run_cnt_delta": 78427,
+                "run_time_ns_delta": 451388528,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 12,
+                    "id": 166,
+                    "type": 26,
+                    "name": "sched_switch",
+                    "tag": "045c6cb182381f25",
+                    "jited_bytes": 1168,
+                    "xlated_bytes": 1632,
+                    "line": 491,
+                    "seconds": 171.512726
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 22,
+                    "id": 171,
+                    "type": 26,
+                    "name": "sched_switch",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 1112,
+                    "xlated_bytes": 16,
+                    "line": 492,
+                    "seconds": 171.516603
+                  },
+                  "load_start_line": 479,
+                  "pid": 702
+                }
+              }
+            ],
+            "calls": 78427,
+            "time_ns": 451388528,
+            "ns_per_call": 5755.524602496589,
+            "call_fraction": 0.09318875038171658,
+            "aggregate_contribution_ns": 536.3501454978832
+          },
+          {
+            "key": [
+              2,
+              "tcp_v6_connect_",
+              "85996673ee94640a",
+              752
+            ],
+            "rows": [
+              {
+                "bytes_jited": 536,
+                "bytes_xlated": 16,
+                "id": 172,
+                "name": "tcp_v6_connect_",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "kprobe",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 168,
+                    "type": 2,
+                    "name": "tcp_v6_connect_",
+                    "tag": "85996673ee94640a",
+                    "jited_bytes": 552,
+                    "xlated_bytes": 752,
+                    "line": 501,
+                    "seconds": 177.525832
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 24,
+                    "id": 172,
+                    "type": 2,
+                    "name": "tcp_v6_connect_",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 536,
+                    "xlated_bytes": 16,
+                    "line": 502,
+                    "seconds": 177.528527
+                  },
+                  "load_start_line": 484,
+                  "pid": 691
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          },
+          {
+            "key": [
+              26,
+              "block_rq_comple",
+              "94563ffd43a60f7b",
+              712
+            ],
+            "rows": [
+              {
+                "bytes_jited": 480,
+                "bytes_xlated": 16,
+                "id": 174,
+                "name": "block_rq_comple",
+                "run_cnt_delta": 0,
+                "run_time_ns_delta": 0,
+                "type": "tracing",
+                "installation": {
+                  "original": {
+                    "kind": "original",
+                    "fd": 13,
+                    "id": 170,
+                    "type": 26,
+                    "name": "block_rq_comple",
+                    "tag": "94563ffd43a60f7b",
+                    "jited_bytes": 528,
+                    "xlated_bytes": 712,
+                    "line": 538,
+                    "seconds": 183.639507
+                  },
+                  "native": {
+                    "kind": "native",
+                    "fd": 25,
+                    "id": 174,
+                    "type": 26,
+                    "name": "block_rq_comple",
+                    "tag": "59f4a931744dcdc6",
+                    "jited_bytes": 480,
+                    "xlated_bytes": 16,
+                    "line": 539,
+                    "seconds": 183.643445
+                  },
+                  "load_start_line": 489,
+                  "pid": 671
+                }
+              }
+            ],
+            "calls": 0,
+            "time_ns": 0,
+            "ns_per_call": null,
+            "call_fraction": 0.0,
+            "aggregate_contribution_ns": 0.0
+          }
+        ],
+        "calls": 841593,
+        "time_ns": 7434296832,
+        "ns_per_call": 8833.601077955735
+      }
+    },
+    "replacements": 23,
+    "installs": [
+      {
+        "original": {
+          "kind": "original",
+          "fd": 8,
+          "id": 105,
+          "type": 26,
+          "name": "fentry_vfs_read",
+          "tag": "8aac7fd4c2e97bf7",
+          "jited_bytes": 96,
+          "xlated_bytes": 48,
+          "line": 252,
+          "seconds": 78.575847
+        },
+        "native": {
+          "kind": "native",
+          "fd": 12,
+          "id": 125,
+          "type": 26,
+          "name": "fentry_vfs_read",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 152,
+          "xlated_bytes": 16,
+          "line": 253,
+          "seconds": 78.576701
+        },
+        "load_start_line": 148,
+        "pid": 674
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 8,
+          "id": 126,
+          "type": 26,
+          "name": "fentry_vfs_writ",
+          "tag": "ce6b1d10515738d0",
+          "jited_bytes": 96,
+          "xlated_bytes": 48,
+          "line": 257,
+          "seconds": 79.589269
+        },
+        "native": {
+          "kind": "native",
+          "fd": 14,
+          "id": 127,
+          "type": 26,
+          "name": "fentry_vfs_writ",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 160,
+          "xlated_bytes": 16,
+          "line": 258,
+          "seconds": 79.590228
+        },
+        "load_start_line": 256,
+        "pid": 674
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 8,
+          "id": 128,
+          "type": 26,
+          "name": "fentry_vfs_fsyn",
+          "tag": "4153521805e1f9e0",
+          "jited_bytes": 96,
+          "xlated_bytes": 48,
+          "line": 262,
+          "seconds": 79.954706
+        },
+        "native": {
+          "kind": "native",
+          "fd": 16,
+          "id": 129,
+          "type": 26,
+          "name": "fentry_vfs_fsyn",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 160,
+          "xlated_bytes": 16,
+          "line": 263,
+          "seconds": 79.955362
+        },
+        "load_start_line": 261,
+        "pid": 674
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 8,
+          "id": 130,
+          "type": 26,
+          "name": "fentry_vfs_open",
+          "tag": "88848b4f70304f6c",
+          "jited_bytes": 96,
+          "xlated_bytes": 48,
+          "line": 267,
+          "seconds": 80.339246
+        },
+        "native": {
+          "kind": "native",
+          "fd": 18,
+          "id": 131,
+          "type": 26,
+          "name": "fentry_vfs_open",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 160,
+          "xlated_bytes": 16,
+          "line": 268,
+          "seconds": 80.339877
+        },
+        "load_start_line": 266,
+        "pid": 674
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 8,
+          "id": 132,
+          "type": 26,
+          "name": "fentry_vfs_crea",
+          "tag": "31fa7fcc5d9b6166",
+          "jited_bytes": 96,
+          "xlated_bytes": 48,
+          "line": 272,
+          "seconds": 80.66397
+        },
+        "native": {
+          "kind": "native",
+          "fd": 20,
+          "id": 133,
+          "type": 26,
+          "name": "fentry_vfs_crea",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 160,
+          "xlated_bytes": 16,
+          "line": 273,
+          "seconds": 80.664631
+        },
+        "load_start_line": 271,
+        "pid": 674
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 10,
+          "id": 102,
+          "type": 5,
+          "name": "tracepoint__sys",
+          "tag": "faeb442ee60dc635",
+          "jited_bytes": 224,
+          "xlated_bytes": 240,
+          "line": 286,
+          "seconds": 85.271189
+        },
+        "native": {
+          "kind": "native",
+          "fd": 14,
+          "id": 134,
+          "type": 5,
+          "name": "tracepoint__sys",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 216,
+          "xlated_bytes": 16,
+          "line": 287,
+          "seconds": 85.272504
+        },
+        "load_start_line": 134,
+        "pid": 677
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 11,
+          "id": 113,
+          "type": 5,
+          "name": "inet_sock_set_s",
+          "tag": "7cdf701b320f8e4e",
+          "jited_bytes": 1448,
+          "xlated_bytes": 2240,
+          "line": 296,
+          "seconds": 92.639982
+        },
+        "native": {
+          "kind": "native",
+          "fd": 16,
+          "id": 137,
+          "type": 5,
+          "name": "inet_sock_set_s",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 1208,
+          "xlated_bytes": 16,
+          "line": 297,
+          "seconds": 92.64078
+        },
+        "load_start_line": 196,
+        "pid": 697
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 15,
+          "id": 95,
+          "type": 2,
+          "name": "kprobe__cap_cap",
+          "tag": "847f8f82e396f0ac",
+          "jited_bytes": 224,
+          "xlated_bytes": 232,
+          "line": 323,
+          "seconds": 98.261423
+        },
+        "native": {
+          "kind": "native",
+          "fd": 22,
+          "id": 140,
+          "type": 2,
+          "name": "kprobe__cap_cap",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 232,
+          "xlated_bytes": 16,
+          "line": 324,
+          "seconds": 98.262947
+        },
+        "load_start_line": 105,
+        "pid": 668
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 110,
+          "type": 2,
+          "name": "tcp_v4_connect",
+          "tag": "b0191210a7681449",
+          "jited_bytes": 184,
+          "xlated_bytes": 184,
+          "line": 334,
+          "seconds": 102.852737
+        },
+        "native": {
+          "kind": "native",
+          "fd": 19,
+          "id": 143,
+          "type": 2,
+          "name": "tcp_v4_connect",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 224,
+          "xlated_bytes": 16,
+          "line": 335,
+          "seconds": 102.85348
+        },
+        "load_start_line": 182,
+        "pid": 691
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 11,
+          "id": 120,
+          "type": 5,
+          "name": "sys_enter",
+          "tag": "b384d88950b7bbb9",
+          "jited_bytes": 184,
+          "xlated_bytes": 168,
+          "line": 344,
+          "seconds": 108.026102
+        },
+        "native": {
+          "kind": "native",
+          "fd": 15,
+          "id": 146,
+          "type": 5,
+          "name": "sys_enter",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 224,
+          "xlated_bytes": 16,
+          "line": 345,
+          "seconds": 108.027057
+        },
+        "load_start_line": 227,
+        "pid": 686
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 93,
+          "type": 2,
+          "name": "blk_account_io_",
+          "tag": "320f9ff613eee326",
+          "jited_bytes": 192,
+          "xlated_bytes": 200,
+          "line": 354,
+          "seconds": 112.472216
+        },
+        "native": {
+          "kind": "native",
+          "fd": 18,
+          "id": 149,
+          "type": 2,
+          "name": "blk_account_io_",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 240,
+          "xlated_bytes": 16,
+          "line": 355,
+          "seconds": 112.472998
+        },
+        "load_start_line": 97,
+        "pid": 671
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 12,
+          "id": 124,
+          "type": 26,
+          "name": "sched_wakeup",
+          "tag": "ee6ac51a86a93ae8",
+          "jited_bytes": 192,
+          "xlated_bytes": 184,
+          "line": 364,
+          "seconds": 117.27925
+        },
+        "native": {
+          "kind": "native",
+          "fd": 17,
+          "id": 152,
+          "type": 26,
+          "name": "sched_wakeup",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 216,
+          "xlated_bytes": 16,
+          "line": 365,
+          "seconds": 117.282738
+        },
+        "load_start_line": 251,
+        "pid": 702
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 10,
+          "id": 136,
+          "type": 5,
+          "name": "tracepoint__sys",
+          "tag": "ae739a47b4daed15",
+          "jited_bytes": 552,
+          "xlated_bytes": 792,
+          "line": 374,
+          "seconds": 120.971645
+        },
+        "native": {
+          "kind": "native",
+          "fd": 16,
+          "id": 155,
+          "type": 5,
+          "name": "tracepoint__sys",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 488,
+          "xlated_bytes": 16,
+          "line": 375,
+          "seconds": 120.973616
+        },
+        "load_start_line": 295,
+        "pid": 677
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 15,
+          "id": 142,
+          "type": 2,
+          "name": "kprobe__cap_cap",
+          "tag": "9c4de5389bc4f20c",
+          "jited_bytes": 464,
+          "xlated_bytes": 616,
+          "line": 401,
+          "seconds": 126.226971
+        },
+        "native": {
+          "kind": "native",
+          "fd": 23,
+          "id": 157,
+          "type": 2,
+          "name": "kprobe__cap_cap",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 456,
+          "xlated_bytes": 16,
+          "line": 402,
+          "seconds": 126.229025
+        },
+        "load_start_line": 332,
+        "pid": 668
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 145,
+          "type": 2,
+          "name": "tcp_v4_connect_",
+          "tag": "031117d210db70ba",
+          "jited_bytes": 552,
+          "xlated_bytes": 752,
+          "line": 445,
+          "seconds": 131.501793
+        },
+        "native": {
+          "kind": "native",
+          "fd": 20,
+          "id": 159,
+          "type": 2,
+          "name": "tcp_v4_connect_",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 504,
+          "xlated_bytes": 16,
+          "line": 446,
+          "seconds": 131.506911
+        },
+        "load_start_line": 343,
+        "pid": 691
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 11,
+          "id": 148,
+          "type": 5,
+          "name": "sys_exit",
+          "tag": "0704c0b615b10245",
+          "jited_bytes": 568,
+          "xlated_bytes": 656,
+          "line": 450,
+          "seconds": 137.951449
+        },
+        "native": {
+          "kind": "native",
+          "fd": 17,
+          "id": 161,
+          "type": 5,
+          "name": "sys_exit",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 504,
+          "xlated_bytes": 16,
+          "line": 451,
+          "seconds": 137.95367
+        },
+        "load_start_line": 353,
+        "pid": 686
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 151,
+          "type": 26,
+          "name": "block_rq_insert",
+          "tag": "05b8822023cd42b7",
+          "jited_bytes": 472,
+          "xlated_bytes": 648,
+          "line": 469,
+          "seconds": 144.194324
+        },
+        "native": {
+          "kind": "native",
+          "fd": 22,
+          "id": 163,
+          "type": 26,
+          "name": "block_rq_insert",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 600,
+          "xlated_bytes": 16,
+          "line": 470,
+          "seconds": 144.195797
+        },
+        "load_start_line": 363,
+        "pid": 671
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 12,
+          "id": 154,
+          "type": 26,
+          "name": "sched_wakeup_ne",
+          "tag": "ee6ac51a86a93ae8",
+          "jited_bytes": 192,
+          "xlated_bytes": 184,
+          "line": 475,
+          "seconds": 150.918807
+        },
+        "native": {
+          "kind": "native",
+          "fd": 19,
+          "id": 165,
+          "type": 26,
+          "name": "sched_wakeup_ne",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 216,
+          "xlated_bytes": 16,
+          "line": 476,
+          "seconds": 150.919771
+        },
+        "load_start_line": 373,
+        "pid": 702
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 160,
+          "type": 2,
+          "name": "tcp_v6_connect",
+          "tag": "b0191210a7681449",
+          "jited_bytes": 184,
+          "xlated_bytes": 184,
+          "line": 480,
+          "seconds": 157.78842
+        },
+        "native": {
+          "kind": "native",
+          "fd": 23,
+          "id": 167,
+          "type": 2,
+          "name": "tcp_v6_connect",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 224,
+          "xlated_bytes": 16,
+          "line": 481,
+          "seconds": 157.78953
+        },
+        "load_start_line": 449,
+        "pid": 691
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 164,
+          "type": 26,
+          "name": "block_rq_issue",
+          "tag": "89355e738c3e8a16",
+          "jited_bytes": 584,
+          "xlated_bytes": 824,
+          "line": 485,
+          "seconds": 164.383491
+        },
+        "native": {
+          "kind": "native",
+          "fd": 24,
+          "id": 169,
+          "type": 26,
+          "name": "block_rq_issue",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 544,
+          "xlated_bytes": 16,
+          "line": 486,
+          "seconds": 164.384537
+        },
+        "load_start_line": 473,
+        "pid": 671
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 12,
+          "id": 166,
+          "type": 26,
+          "name": "sched_switch",
+          "tag": "045c6cb182381f25",
+          "jited_bytes": 1168,
+          "xlated_bytes": 1632,
+          "line": 491,
+          "seconds": 171.512726
+        },
+        "native": {
+          "kind": "native",
+          "fd": 22,
+          "id": 171,
+          "type": 26,
+          "name": "sched_switch",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 1112,
+          "xlated_bytes": 16,
+          "line": 492,
+          "seconds": 171.516603
+        },
+        "load_start_line": 479,
+        "pid": 702
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 168,
+          "type": 2,
+          "name": "tcp_v6_connect_",
+          "tag": "85996673ee94640a",
+          "jited_bytes": 552,
+          "xlated_bytes": 752,
+          "line": 501,
+          "seconds": 177.525832
+        },
+        "native": {
+          "kind": "native",
+          "fd": 24,
+          "id": 172,
+          "type": 2,
+          "name": "tcp_v6_connect_",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 536,
+          "xlated_bytes": 16,
+          "line": 502,
+          "seconds": 177.528527
+        },
+        "load_start_line": 484,
+        "pid": 691
+      },
+      {
+        "original": {
+          "kind": "original",
+          "fd": 13,
+          "id": 170,
+          "type": 26,
+          "name": "block_rq_comple",
+          "tag": "94563ffd43a60f7b",
+          "jited_bytes": 528,
+          "xlated_bytes": 712,
+          "line": 538,
+          "seconds": 183.639507
+        },
+        "native": {
+          "kind": "native",
+          "fd": 25,
+          "id": 174,
+          "type": 26,
+          "name": "block_rq_comple",
+          "tag": "59f4a931744dcdc6",
+          "jited_bytes": 480,
+          "xlated_bytes": 16,
+          "line": 539,
+          "seconds": 183.643445
+        },
+        "load_start_line": 489,
+        "pid": 671
+      }
+    ],
+    "load_errors": [],
+    "unfinished_loads": [],
+    "native_rows_without_install_receipt": []
+  },
+  "scope": "Closed second case of SAME68ca ARM cache-publication frozen TCG batch; all raw activity retained, final batch verdict pending."
+}

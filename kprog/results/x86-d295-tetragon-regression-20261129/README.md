@@ -242,3 +242,6 @@ PERF 2026-11-29T21:41:41Z: SAMEqueued ARMcache-publication components/image/root
 
 
 PERF 2026-11-29T21:45:38Z: SAME68ca ARMcheck2844113 OTel closed21:43:08Z/Make0/appOK/13nativeinstalls/0loaderrors/0unfinished/allpositivepostrowsnative-backed. Baseline/nativecalls524063/707935, fullworkers/counters/installations/sixrawfiles+closedconsole retained. First-case closure predates the previous checkpoint; its then-stale first-pending sentence is superseded by this actual record. Remaining five apps continue the same frozenTCG batch; x86fullfunctionalpass858ab183b and earlier ARM failures remain separately recorded. No retry, configuration change, image/base rebuild or performance claim.
+
+
+PERF 2026-11-29T21:48:08Z: SAME68ca ARM BCC closed21:47:04Z/Make0/appOK/23nativeinstalls/0loaderrors/0unfinished/allpositivepostrowsnative-backed. Baseline/nativecalls915041/841593; fullworkers/counters/installations/sixrawfiles+closedconsole retained. OTel13/0 alreadyclosed d710d40e5. Cilium/Tetra/Tracee/Katran continue SAME2844113check; original oldARM failures remain separate, with no retry, image/base refresh, framework/settings change or performance claim.
