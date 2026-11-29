@@ -52,6 +52,20 @@ def main():
                       ("tracee__monitor", "spark-d5fe")):
         before, after = (reader.case(run, host, app) for run in (before_run, after_run))
         pairs = compare(before, after, "post_rejit", "tagged_groups")
+        for pair in pairs:
+            pair["baseline_shape_control"] = {}
+            for side, case in (("before", before), ("after", after)):
+                native = pair[side]
+                control_rows = [row for row in case["phases"]["baseline"]["rows"]
+                                if native and row["type"] == native["rows"][0]["type"]
+                                and row["name"] == pair["key"][1]
+                                and row["bytes_xlated"] == pair["key"][3]]
+                calls = sum(row["run_cnt_delta"] for row in control_rows)
+                time_ns = sum(row["run_time_ns_delta"] for row in control_rows)
+                pair["baseline_shape_control"][side] = dict(
+                    rows=control_rows, calls=calls, time_ns=time_ns,
+                    ns_per_call=time_ns / calls if calls else None,
+                    scope="Type/name/xlated-size match only; baseline tag and attachment identity are unavailable.")
         report["apps"][app] = dict(
             before=before, after=after, native_tag_comparison=pairs,
             baseline_name_comparison=compare(before, after, "baseline", "named_groups"),
