@@ -1,0 +1,9 @@
+# Bound program-array constant keys
+
+Follow coordinator2026-11-29T14:22Z items2 then3 under todo section0's2026-11-28T15:52Z block. The kernel, compiler flags, benchmark and images stay unchanged during the rotate. This step folds only the fixed map-size comparison. Slot loads, null checks and tail-call count/cleanup remain live. Direct live-patched tail jumps remain a separate kernel-interface item.
+
+The bound ordinary and checked map descriptors now retain PROG_ARRAY kind and creation-time max_entries. A shared linker rule uses constant low-word assignments/copies on all CFG predecessors. A join of constant keys6/7 can establish that both are in range; unknown/clobbered/relocated values and a range crossing the bound retain the generic comparison. An entirely out-of-range key falls through without touching the program slot or counter. This is one rule for both architectures, without app selection.
+
+Regressions use the retained Cilium installed program (keys7/6/1, source CILIUM_CALL_SIZE50), match the old78B tail emitter against each captured body, and match the separate518 Tetragon89B tail body including its stack cleanup. They verify retained slot/null/count sequences and failure branch destinations, plus unknown/boundary/partial-write/call/relocation and ARM join cases. Byte changes and actual test outcomes are collected separately; the old totals are Cilium156B/Tetragon89B against x86 JIT123B/43B. Instruction regions are not runtime speedups or whole-program byte changes.
+
+`check.py bounds` runs the existing native-link suite and loader schema syntax checks through this directory's Makefile on CPUs16/18 under imageSH/48GiB. It does not replace the production linker or image. Raw output and receipts are kept per stage; the eventual fixed-image functional check remains separate.
