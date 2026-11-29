@@ -1,0 +1,197 @@
+TEXT github.com/cilium/cilium/pkg/endpoint.(*Endpoint).WaitForFirstRegeneration(SB) /workspaces/repository/vendor/repos/cilium/pkg/endpoint/endpoint.go
+  endpoint.go:2725	0x2446570		f9400b90		MOVD 16(R28), R16									
+  endpoint.go:2725	0x2446574		d10203f1		SUB $128, RSP, R17									
+  endpoint.go:2725	0x2446578		eb10023f		CMP R16, R17										
+  endpoint.go:2725	0x244657c		54001709		BLS 184(PC)										
+  endpoint.go:2725	0x2446580		d10403f4		SUB $256, RSP, R20									
+  endpoint.go:2725	0x2446584		a93ffa9d		STP (R29, R30), -8(R20)									
+  endpoint.go:2725	0x2446588		9100029f		MOVD R20, RSP										
+  endpoint.go:2725	0x244658c		d10023fd		SUB $8, RSP, R29									
+  endpoint.go:2725	0x2446590		f9007bff		MOVD ZR, 240(RSP)									
+  time.go:102		0x2446594		f90087e0		MOVD R0, 264(RSP)									
+  time.go:102		0x2446598		f9008fe2		MOVD R2, 280(RSP)									
+  time.go:102		0x244659c		f9008be1		MOVD R1, 272(RSP)									
+  endpoint.go:2725	0x24465a0		39014fff		MOVB ZR, 83(RSP)									
+  endpoint.go:2725	0x24465a4		a9077fff		STP (ZR, ZR), 112(RSP)									
+  log.go:23		0x24465a8		3980001b		MOVB (R0), R27										
+  type.go:58		0x24465ac		91102009		ADD $1032, R0, R9									
+  endpoint.go:2726	0x24465b0		d503201f		NOOP											
+  type.go:58		0x24465b4		c8dffd20		LDAR (R9), R0										
+  endpoint.go:2726	0x24465b8		d503201f		NOOP											
+  logger.go:209		0x24465bc		b00111e1		ADRP 35901440(PC), R1									
+  logger.go:209		0x24465c0		9121e021		ADD $2168, R1, R1									
+  logger.go:209		0x24465c4		d002cda2		ADRP 94068736(PC), R2									
+  logger.go:209		0x24465c8		91190042		ADD $1600, R2, R2									
+  logger.go:209		0x24465cc		aa1f03e3		MOVD ZR, R3										
+  logger.go:209		0x24465d0		b000fa44		ADRP 32804864(PC), R4									
+  logger.go:209		0x24465d4		91378084		ADD $3552, R4, R4									
+  logger.go:209		0x24465d8		d2800485		MOVD $36, R5										
+  logger.go:209		0x24465dc		aa1f03e6		MOVD ZR, R6										
+  logger.go:209		0x24465e0		aa1f03e7		MOVD ZR, R7										
+  logger.go:209		0x24465e4		aa1f03e8		MOVD ZR, R8										
+  logger.go:209		0x24465e8		97845fbe		CALL log/slog.(*Logger).log(SB)								
+  endpoint.go:2733	0x24465ec		f9408be0		MOVD 272(RSP), R0									
+  endpoint.go:2733	0x24465f0		f9408fe1		MOVD 280(RSP), R1									
+  endpoint.go:2733	0x24465f4		d28c8002		MOVD $25600, R2										
+  endpoint.go:2733	0x24465f8		f2bab102		MOVK $(54664<<16), R2									
+  endpoint.go:2733	0x24465fc		f2c00982		MOVK $(76<<32), R2									
+  endpoint.go:2733	0x2446600		9781f9f4		CALL context.WithTimeout(SB)								
+  endpoint.go:2733	0x2446604		f90033e0		MOVD R0, 96(RSP)									
+  endpoint.go:2733	0x2446608		f90047e2		MOVD R2, 136(RSP)									
+  endpoint.go:2733	0x244660c		f9004be1		MOVD R1, 144(RSP)									
+  time.go:102		0x2446610		d002cdbb		ADRP 94068736(PC), R27									
+  time.go:102		0x2446614		f9469369		MOVD 3360(R27), R9									
+  time.go:102		0x2446618		d100052a		SUB $1, R9, R10										
+  time.go:102		0x244661c		d2993feb		MOVD $51711, R11									
+  time.go:102		0x2446620		f2a7734b		MOVK $(15258<<16), R11									
+  time.go:102		0x2446624		eb0b015f		CMP R11, R10										
+  endpoint.go:2736	0x2446628		d299400a		MOVD $51712, R10									
+  endpoint.go:2736	0x244662c		f2a7734a		MOVK $(15258<<16), R10									
+  endpoint.go:2736	0x2446630		9a8a3120		CSEL LO, R9, R10, R0									
+  time.go:105		0x2446634		9781bff3		CALL time.NewTicker(SB)									
+  time.go:105		0x2446638		f90037e0		MOVD R0, 104(RSP)									
+  endpoint.go:2737	0x244663c		90000009		ADRP 0(PC), R9										
+  endpoint.go:2737	0x2446640		91220129		ADD $2176, R9, R9									
+  endpoint.go:2737	0x2446644		f9006fe9		MOVD R9, 216(RSP)									
+  endpoint.go:2737	0x2446648		f94047e9		MOVD 136(RSP), R9									
+  endpoint.go:2737	0x244664c		a90e03e9		STP (R9, R0), 224(RSP)									
+  endpoint.go:2737	0x2446650		910363e9		ADD $216, RSP, R9									
+  endpoint.go:2737	0x2446654		f9007be9		MOVD R9, 240(RSP)									
+  endpoint.go:2737	0x2446658		b24003e9		ORR $1, ZR, R9										
+  endpoint.go:2737	0x244665c		39014fe9		MOVB R9, 83(RSP)									
+  endpoint.go:2746	0x2446660		f94087e0		MOVD 264(RSP), R0									
+  endpoint.go:2746	0x2446664		f94033e1		MOVD 96(RSP), R1									
+  endpoint.go:2746	0x2446668		f9404be2		MOVD 144(RSP), R2									
+  endpoint.go:2746	0x244666c		b24003e3		ORR $1, ZR, R3										
+  endpoint.go:2746	0x2446670		aa1f03e4		MOVD ZR, R4										
+  endpoint.go:2746	0x2446674		97fffa97		CALL github.com/cilium/cilium/pkg/endpoint.(*Endpoint).WaitForPolicyRevision(SB)	
+  endpoint.go:2746	0x2446678		f90043e0		MOVD R0, 128(RSP)									
+  endpoint.go:2756	0x244667c		f94033e1		MOVD 96(RSP), R1									
+  endpoint.go:2756	0x2446680		f9401021		MOVD 32(R1), R1										
+  endpoint.go:2756	0x2446684		f9404be0		MOVD 144(RSP), R0									
+  endpoint.go:2756	0x2446688		d63f0020		CALL (R1)										
+  endpoint.go:2757	0x244668c		f94037e1		MOVD 104(RSP), R1									
+  endpoint.go:2757	0x2446690		f9400021		MOVD (R1), R1										
+  endpoint.go:2749	0x2446694		9102a3e2		ADD $168, RSP, R2									
+  endpoint.go:2749	0x2446698		a9007c5f		STP (ZR, ZR), (R2)									
+  endpoint.go:2749	0x244669c		a9017c5f		STP (ZR, ZR), 16(R2)									
+  endpoint.go:2749	0x24466a0		a9027c5f		STP (ZR, ZR), 32(R2)									
+  endpoint.go:2750	0x24466a4		f94043e2		MOVD 128(RSP), R2									
+  endpoint.go:2750	0x24466a8		f90067e2		MOVD R2, 200(RSP)									
+  endpoint.go:2756	0x24466ac		f9005fe0		MOVD R0, 184(RSP)									
+  endpoint.go:2757	0x24466b0		f90057e1		MOVD R1, 168(RSP)									
+  endpoint.go:2749	0x24466b4		9102a3e0		ADD $168, RSP, R0									
+  endpoint.go:2749	0x24466b8		910153e1		ADD $84, RSP, R1									
+  endpoint.go:2749	0x24466bc		aa1f03e2		MOVD ZR, R2										
+  endpoint.go:2749	0x24466c0		aa1f03e3		MOVD ZR, R3										
+  endpoint.go:2749	0x24466c4		b24007e4		ORR $3, ZR, R4										
+  endpoint.go:2749	0x24466c8		b24003e5		ORR $1, ZR, R5										
+  endpoint.go:2749	0x24466cc		978080c5		CALL runtime.selectgo(SB)								
+  endpoint.go:2757	0x24466d0		b4000120		CBZ R0, 9(PC)										
+  endpoint.go:2756	0x24466d4		f100041f		CMP $1, R0										
+  endpoint.go:2756	0x24466d8		54000180		BEQ 12(PC)										
+  endpoint.go:2751	0x24466dc		f94033e1		MOVD 96(RSP), R1									
+  endpoint.go:2751	0x24466e0		f9401421		MOVD 40(R1), R1										
+  endpoint.go:2751	0x24466e4		f9404be0		MOVD 144(RSP), R0									
+  endpoint.go:2751	0x24466e8		d63f0020		CALL (R1)										
+  endpoint.go:2751	0x24466ec		b50000e0		CBNZ R0, 7(PC)										
+  endpoint.go:2751	0x24466f0		1400000c		JMP 12(PC)										
+  endpoint.go:2758	0x24466f4		f94087e0		MOVD 264(RSP), R0									
+  endpoint.go:2758	0x24466f8		940011e6		CALL github.com/cilium/cilium/pkg/endpoint.(*Endpoint).rlockAlive(SB)			
+  endpoint.go:2758	0x24466fc		b50006c0		CBNZ R0, 54(PC)										
+  endpoint.go:2761	0x2446700		f94087e0		MOVD 264(RSP), R0									
+  endpoint.go:2761	0x2446704		94001243		CALL github.com/cilium/cilium/pkg/endpoint.(*Endpoint).runlock(SB)			
+  endpoint.go:2764	0x2446708		f94033e1		MOVD 96(RSP), R1									
+  endpoint.go:2764	0x244670c		f9401421		MOVD 40(R1), R1										
+  endpoint.go:2764	0x2446710		f9404be0		MOVD 144(RSP), R0									
+  endpoint.go:2764	0x2446714		d63f0020		CALL (R1)										
+  endpoint.go:2764	0x2446718		b4fffb20		CBZ R0, -39(PC)										
+  endpoint.go:2764	0x244671c		1400000a		JMP 10(PC)										
+  endpoint.go:2753	0x2446720		a9077fff		STP (ZR, ZR), 112(RSP)									
+  endpoint.go:2753	0x2446724		39014fff		MOVB ZR, 83(RSP)									
+  endpoint.go:2753	0x2446728		f9407bfa		MOVD 240(RSP), R26									
+  endpoint.go:2753	0x244672c		f9400340		MOVD (R26), R0										
+  endpoint.go:2753	0x2446730		d63f0000		CALL (R0)										
+  endpoint.go:2753	0x2446734		a94707e0		LDP 112(RSP), (R0, R1)									
+  endpoint.go:2753	0x2446738		a97ffbfd		LDP -8(RSP), (R29, R30)									
+  endpoint.go:2753	0x244673c		910403ff		ADD $256, RSP, RSP									
+  endpoint.go:2753	0x2446740		d65f03c0		RET											
+  endpoint.go:2765	0x2446744		f94033e1		MOVD 96(RSP), R1									
+  endpoint.go:2765	0x2446748		f9401421		MOVD 40(R1), R1										
+  endpoint.go:2765	0x244674c		f9404be0		MOVD 144(RSP), R0									
+  endpoint.go:2765	0x2446750		d63f0020		CALL (R1)										
+  endpoint.go:2765	0x2446754		a909ffff		STP (ZR, ZR), 152(RSP)									
+  endpoint.go:2765	0x2446758		b4000040		CBZ R0, 2(PC)										
+  endpoint.go:2765	0x244675c		f9400400		MOVD 8(R0), R0										
+  endpoint.go:2765	0x2446760		a90987e0		STP (R0, R1), 152(RSP)									
+  errors.go:26		0x2446764		b000fee0		ADRP 33411072(PC), R0									
+  errors.go:26		0x2446768		910f9c00		ADD $999, R0, R0									
+  errors.go:26		0x244676c		d28008a1		MOVD $69, R1										
+  errors.go:26		0x2446770		910263e2		ADD $152, RSP, R2									
+  errors.go:26		0x2446774		b24003e3		ORR $1, ZR, R3										
+  errors.go:26		0x2446778		aa0303e4		MOVD R3, R4										
+  errors.go:26		0x244677c		9783576d		CALL fmt.errorf(SB)									
+  errors.go:26		0x2446780		b5000180		CBNZ R0, 12(PC)										
+  errors.go:31		0x2446784		d503201f		NOOP											
+  errors.go:65		0x2446788		b000af80		ADRP 23007232(PC), R0									
+  errors.go:65		0x244678c		91000000		ADD $0, R0, R0										
+  errors.go:65		0x2446790		977f71a4		CALL runtime.newobject(SB)								
+  errors.go:65		0x2446794		b000fee1		ADRP 33411072(PC), R1									
+  errors.go:65		0x2446798		910f9c21		ADD $999, R1, R1									
+  errors.go:65		0x244679c		d28008a2		MOVD $69, R2										
+  errors.go:65		0x24467a0		a9000801		STP (R1, R2), (R0)									
+  endpoint.go:2765	0x24467a4		aa0003e1		MOVD R0, R1										
+  endpoint.go:2765	0x24467a8		f0010e60		ADRP 35450880(PC), R0									
+  endpoint.go:2765	0x24467ac		91312000		ADD $3144, R0, R0									
+  endpoint.go:2765	0x24467b0		a90707e0		STP (R0, R1), 112(RSP)									
+  endpoint.go:2765	0x24467b4		39014fff		MOVB ZR, 83(RSP)									
+  endpoint.go:2765	0x24467b8		f9407bfa		MOVD 240(RSP), R26									
+  endpoint.go:2765	0x24467bc		f9400340		MOVD (R26), R0										
+  endpoint.go:2765	0x24467c0		d63f0000		CALL (R0)										
+  endpoint.go:2765	0x24467c4		a94707e0		LDP 112(RSP), (R0, R1)									
+  endpoint.go:2765	0x24467c8		a97ffbfd		LDP -8(RSP), (R29, R30)									
+  endpoint.go:2765	0x24467cc		910403ff		ADD $256, RSP, RSP									
+  endpoint.go:2765	0x24467d0		d65f03c0		RET											
+  errors.go:26		0x24467d4		9000ff60		ADRP 33472512(PC), R0									
+  errors.go:26		0x24467d8		9127c000		ADD $2544, R0, R0									
+  errors.go:26		0x24467dc		d28009c1		MOVD $78, R1										
+  errors.go:26		0x24467e0		aa1f03e2		MOVD ZR, R2										
+  errors.go:26		0x24467e4		aa1f03e3		MOVD ZR, R3										
+  errors.go:26		0x24467e8		aa1f03e4		MOVD ZR, R4										
+  errors.go:26		0x24467ec		97835751		CALL fmt.errorf(SB)									
+  errors.go:26		0x24467f0		b5000180		CBNZ R0, 12(PC)										
+  errors.go:31		0x24467f4		d503201f		NOOP											
+  errors.go:65		0x24467f8		b000af80		ADRP 23007232(PC), R0									
+  errors.go:65		0x24467fc		91000000		ADD $0, R0, R0										
+  errors.go:65		0x2446800		977f7188		CALL runtime.newobject(SB)								
+  errors.go:65		0x2446804		9000ff61		ADRP 33472512(PC), R1									
+  errors.go:65		0x2446808		9127c021		ADD $2544, R1, R1									
+  errors.go:65		0x244680c		d28009c2		MOVD $78, R2										
+  errors.go:65		0x2446810		a9000801		STP (R1, R2), (R0)									
+  endpoint.go:2759	0x2446814		aa0003e1		MOVD R0, R1										
+  endpoint.go:2759	0x2446818		f0010e60		ADRP 35450880(PC), R0									
+  endpoint.go:2759	0x244681c		91312000		ADD $3144, R0, R0									
+  endpoint.go:2759	0x2446820		a90707e0		STP (R0, R1), 112(RSP)									
+  endpoint.go:2759	0x2446824		39014fff		MOVB ZR, 83(RSP)									
+  endpoint.go:2759	0x2446828		f9407bfa		MOVD 240(RSP), R26									
+  endpoint.go:2759	0x244682c		f9400340		MOVD (R26), R0										
+  endpoint.go:2759	0x2446830		d63f0000		CALL (R0)										
+  endpoint.go:2759	0x2446834		a94707e0		LDP 112(RSP), (R0, R1)									
+  endpoint.go:2759	0x2446838		a97ffbfd		LDP -8(RSP), (R29, R30)									
+  endpoint.go:2759	0x244683c		910403ff		ADD $256, RSP, RSP									
+  endpoint.go:2759	0x2446840		d65f03c0		RET											
+  endpoint.go:2759	0x2446844		9780215f		CALL runtime.deferreturn(SB)								
+  endpoint.go:2759	0x2446848		f9403be0		MOVD 112(RSP), R0									
+  endpoint.go:2759	0x244684c		f9403fe1		MOVD 120(RSP), R1									
+  endpoint.go:2759	0x2446850		a97ffbfd		LDP -8(RSP), (R29, R30)									
+  endpoint.go:2759	0x2446854		910403ff		ADD $256, RSP, RSP									
+  endpoint.go:2759	0x2446858		d65f03c0		RET											
+  endpoint.go:2725	0x244685c		a90087e0		STP (R0, R1), 8(RSP)									
+  endpoint.go:2725	0x2446860		f9000fe2		MOVD R2, 24(RSP)									
+  endpoint.go:2725	0x2446864		aa1e03e3		MOVD R30, R3										
+  endpoint.go:2725	0x2446868		978123ea		CALL runtime.morestack_noctxt.abi0(SB)							
+  endpoint.go:2725	0x244686c		a94087e0		LDP 8(RSP), (R0, R1)									
+  endpoint.go:2725	0x2446870		f9400fe2		MOVD 24(RSP), R2									
+  endpoint.go:2725	0x2446874		17ffff3f		JMP github.com/cilium/cilium/pkg/endpoint.(*Endpoint).WaitForFirstRegeneration(SB)	
+  endpoint.go:2725	0x2446878		00000000		?											
+  endpoint.go:2725	0x244687c		00000000		?											
