@@ -1,0 +1,149 @@
+{
+  "scope": "current original stack word address and width source prefix",
+  "parent_commit": "41132c7f8db37bd9dd7dd270d3fc7024c0bb3787",
+  "sources": {
+    "Arm64CiliumCallerMOVMemoryWriterAddress": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean",
+      "sha256": "90c05621d129df29f4a1f4d718f7cd6536146e6d802ba6e6ddc5d8449d2611ca"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-address/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-address/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4669065475463867,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterAddress"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterAddress"
+      ],
+      "exit": 0,
+      "seconds": 2.7457785606384277,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.568598985671997,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-memory-writer-address/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-memory-writer-address/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3576924800872803,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1752,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemoryWriterAddress": [
+      "execute",
+      "temp_frame",
+      "values",
+      "index_zero"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Originalactuals141/s142 stackwriter body/innerbody DATA retained. Re-proveCURRENTge18sourcecontrolsteps fromactualtempreads base=post-originSP/off0/width8/store_value=base:loss_off=actualSP/width8/value andstw_index32+actualSP/stw_width8. SAMEcompleteheap/exactcontinuation/five-tempframe. index_zero proves32+(-32)=0 foractualdelta input, notinferredcallbackpreservation. No stores/helpercalls replaced oroldworldStep transported.",
+  "axiom_scope": "actual4queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Derive actualwidth8/valuebase via priorCURRENTtempframes andactualSP=-32 via realFFIeffects whencomposingwholeentry. NextCURRENTstackunionlookup/qindex/actualselectedMint64store/word-payload-tagframes/firstSTRspill, STP/code-awareMOV_l_c. RealFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
