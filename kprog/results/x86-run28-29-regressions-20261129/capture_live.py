@@ -3,6 +3,7 @@ from pathlib import Path
 import datetime
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -38,6 +39,8 @@ def guest():
             if not cache.exists():
                 continue
             for proof in sorted(cache.glob('*.proof.o')):
+                if not re.fullmatch(r'[0-9a-f]{16}\.proof\.o',proof.name):
+                    continue
                 result = subprocess.run(['nm','--defined-only',str(proof)],text=True,capture_output=True)
                 if result.returncode:
                     raise RuntimeError((str(proof),result.returncode,result.stderr))
@@ -88,9 +91,13 @@ def host():
                                 returncode=client.wait()
                             finally:
                                 client.stdin.close()
-                        state.update(returncode=returncode,status='complete' if returncode==0 else 'failed')
+                        state['returncode']=returncode
                         if returncode:
                             raise subprocess.CalledProcessError(returncode,command)
+                        state['guest']=json.loads((OUT/'guest.json').read_text())
+                        if state['guest']['status']!='complete':
+                            raise RuntimeError(state['guest'])
+                        state['status']='complete'
                         break
             if check['status']!='running':
                 raise RuntimeError('Existing check ended before the tracepoint replacement was captured')
