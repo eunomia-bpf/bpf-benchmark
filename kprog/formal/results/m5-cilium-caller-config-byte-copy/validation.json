@@ -1,0 +1,166 @@
+{
+  "scope": "original one-byte memcpy builtin and actual raw storebytes effects with frames",
+  "parent_commit": "cbb1584b7422185d38c1bbd198d32bf144515087",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCopy": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "8a16a728d95676d87033b276fdb7cc5b2a61f7c5fd2f2dad062cb213adfe8320"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-copy/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.320094347000122,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy"
+      ],
+      "exit": 0,
+      "seconds": 2.5486598014831543,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.561081886291504,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-copy/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3328933715820312,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1840,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCopy": [
+      "source",
+      "stores",
+      "access",
+      "frontier",
+      "load_frame",
+      "caller",
+      "readback",
+      "builtin"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "43ac4801bd2b98c79f23aaed62482caba016e3b665756ae61f8c4eb07e0110ab",
+      "exit": 1,
+      "reason": "Three actual pure-memory goals: extract only range conjunct from validAccess, normalize one-byte same-block endpoint, use permission congruence rather than unfolding rangePerm private recursion for readback."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "32de5f42473078b3aee801516045f6895795b33a93e351ba6ac06841da8e87b0",
+      "exit": 1,
+      "reason": "Closed-byte length normalization used decide while its unreduced expected type contained effect.value. First simplify List.length to remove the free variable."
+    }
+  ],
+  "observations": "Original selected s669 width1 EF_memcpy1 builtin to callerlocal38, exact source pointer/current offset0 and actual destination binding. Constructs SAME raw byte storebytes effect from actual loadbytes and destination Mint8 writable right; covers Undef/pointer fragments/self-copy and bothpermission maps/frontier unchanged. Derives all disjoint successful/refused loads including sameblock ranges, oldcaller raw frame and actual decoded local readback. Executes actual original builtin through imported real ExtcallMemcpySem, no external return/heapidentity/purity/complete LOAD Run/native agreement oracle. Actual preceding guard/data setup, following local read/zeroextension/W9write/byte native pairing/current FFI-world/wholeP remain M5.",
+  "axiom_scope": "8 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual preceding postFFI/data setup, following local byte read/zeroextension/W9write/native pairing/CBZ and wholeP remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

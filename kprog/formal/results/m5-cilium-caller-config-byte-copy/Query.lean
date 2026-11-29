@@ -1,0 +1,17 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.stores
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.stores
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.access
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.access
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.frontier
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.frontier
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.load_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.load_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.caller
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.caller
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.readback
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.readback
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.builtin
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopy.builtin
