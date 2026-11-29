@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.views
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.views
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.adrp_right
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.adrp_right
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.mov_right
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.mov_right
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.region_bound
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerFragmentResources.region_bound
