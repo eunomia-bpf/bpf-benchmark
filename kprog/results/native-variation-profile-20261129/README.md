@@ -1,0 +1,5 @@
+# Native variation diagnosis, 2026-11-29
+
+Follow coordinator17:17Z under todo section0's15:52Z block. The retained timed cases lack installed tail code and per-CPU element addresses. One diagnostic uses the unchanged frozen Tetragon check on b26, with host guest-mode PMU sampling on16–19 and a read-only snapshot triggered by actual stress workers. Installed code is copied before map reads and cache copies. This observes both starts without changing benchmark settings or the app lifecycle. It is not an official timing repeat or proof that a diagnostic run reproduces the earlier slowdown.
+
+The controller uses imageSH/batchEX and does not take the0–7 timing lock. The guest keeps the frozen8vCPU/64G/1x10s/stats-on defaults. Raw PMU data stays under `/workspaces/kprog-raw/perf/native-variation-20261129/tetragon-once`. Existing map/program readers remain unchanged. Phase clocks, actual stress PIDs, kernel symbols, installed bytes and native link cache are retained; absent or late observations are reported, not used to discard measured counters. No production source, image, kernel, compiler flags or workload changes.
