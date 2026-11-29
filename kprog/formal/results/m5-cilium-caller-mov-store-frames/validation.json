@@ -1,0 +1,156 @@
+{
+  "scope": "current store frames and checked read preservation for same five writes",
+  "parent_commit": "2b092e5e73f37389076222eadf1c1ebd6efc267c",
+  "sources": {
+    "Arm64CiliumCallerMOVStoreFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreFrames.lean",
+      "sha256": "40568c8d80e41a290219eaba5fda65ae59c8e6d0466cc4f4ab24fdce93f47661"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-frames/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-store-frames/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.299003601074219,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreFrames"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreFrames"
+      ],
+      "exit": 0,
+      "seconds": 4.709725856781006,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5586462020874023,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-store-frames/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-store-frames/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3327503204345703,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1764,
+  "root_queries": {
+    "Arm64CiliumCallerMOVStoreFrames": [
+      "frontier",
+      "access",
+      "caller",
+      "bound_frame",
+      "checked_bound",
+      "header_frame",
+      "header",
+      "table_frame",
+      "table_slots",
+      "cell_names",
+      "source_names"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Only old Stores/Unwritten world-independent DATA aliases reused. Re-prove actual same current Cache/Word/Payload/Tag bound frames using current allocation separation; compose actual frontier/access/old-caller frames of all five writes. Checked read frame preserves exact frontier/failure/undef/pointer values and permissions, not only successful scalar results. Actual supplied header/table/cell observations transported through same stores; source/cell unwritten identifiers independently kernel checked. No callback purity or final representation premise.",
+  "axiom_scope": "actual11queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next current checked StoreReaders gpr/SP/vector/flags and actual code-aware FirstSTRRegisters/32byteRegion/realFFI/heap-world linkage. Actual earlier caller entry/STP/code-aware MOV_l_c/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6; current three-unit tail global initialized facts required, not old two-unit tail certificates.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
