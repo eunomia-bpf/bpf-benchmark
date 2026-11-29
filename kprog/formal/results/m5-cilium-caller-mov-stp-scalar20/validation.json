@@ -1,0 +1,159 @@
+{
+  "scope": "actual current original STP scalar GPR20 materialization",
+  "parent_commit": "b478f7f7a3bbe7f814624da267d9de8481fd044c",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPScalar20": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar20.lean",
+      "sha256": "24bf6aec7e6d329a5222f0c6a309ced035b9e348dd8239cc1b6e0f42c3001006"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-scalar20/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-scalar20/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4939451217651367,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPScalar20"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPScalar20"
+      ],
+      "exit": 0,
+      "seconds": 2.814012289047241,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5308780670166016,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-scalar20/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-scalar20/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.288187026977539,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1776,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPScalar20": [
+      "source",
+      "execute",
+      "temp_frame",
+      "values",
+      "from_readers"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c35ce04682b9b0be9fbbf9c245940f1574457abed991d742cccaa6e94767db27",
+      "failure": "Only from_readers original3loop-exit proof leaves True conjunction; materialization14/source/control/frame checked. Close reported True conjunction with trivial/defaultlimits.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "Actual reached scalar-tag0 and arbitrary word derive originalmaterialization14steps; retain originalSP/RETURNcache/providerbranches and SAMEheap/exactcontinuation/threetempframe. Compose original Word20/Tag20 selectedreachedloads25+23+14 and enclosingloop3 for65steps to originalnexttagreader. No callback/memorywrite/oldworldexecution/sourceRunoracle; reachedscalar0 remains explicit until realFFI preservation discharges it.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next originalwrite-tag20read/offset16/stackarm/ABI/SP and firstslot16actualselectedStores then GPR19slot24/nativeSTPbothgranularities/fullregisters/32byteRegion. ActualreachedFFI/native-sourceheaplink/ADRP_GOTlabel8/MOVlabelc/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
