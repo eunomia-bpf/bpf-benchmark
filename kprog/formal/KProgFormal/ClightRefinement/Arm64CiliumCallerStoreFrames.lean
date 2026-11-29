@@ -35,6 +35,12 @@ theorem access (stores : Stores (supplied := supplied) locals storage base origi
   stores.tags.access.trans (stores.payload.access.trans
     (stores.word.access.trans stores.cache.access))
 
+/-- These SAME five writes preserve raw contents and both permission maps
+in every old caller block, starting at CURRENT supplied memory. -/
+theorem caller (stores : Stores (supplied := supplied) locals storage base original) :
+    FrameBelow m.nextblock supplied stores.tags.after :=
+  ((stores.cache.caller.trans stores.word.caller).trans stores.payload.caller).trans stores.tags.caller
+
 /-- Actual allocator injectivity, not a supplied nonaliasing oracle, frames
 any other bound local through all five concrete writes. -/
 theorem bound_frame (stores : Stores (supplied := supplied) locals storage base original)

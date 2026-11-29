@@ -62,18 +62,41 @@ private theorem separate (a other : BitVec 64) (bound : (7#64) < other-a) :
   simp only [mem_separate,mem_overlap,BitVec.sub_self,endDistance,baseOutside,endOutside,tooFar,
     decide_false,Bool.false_or,Bool.not_false]
 
+/-- Every physical byte outside the actual wrapping eight-byte write is
+preserved; no nonwrapping address interval is assumed. -/
+theorem outside (s : Reference.AArch64.State) (profile : MemoryProfile) (other : BitVec 64)
+    (far : 8 ≤ (other-address s).toNat) :
+    read_mem other (after s profile).machine = read_mem other s.machine := by
+  have bound : (7#64) < other-address s := by
+    change 7 < (other-address s).toNat
+    omega
+  have raw := read_mem_of_write_mem_bytes_different (n := 8)
+    (addr1 := other) (addr2 := address s) (v := Reference.AArch64.gpr s 30)
+    (s := s.machine) (by decide) (separate _ _ bound)
+  exact (byte_memory _ _ (memory s profile) _).trans raw
+
+/-- The actual post-STR view preserves all byte attributes outside its write,
+including the initialization bit; undefined bytes are not assigned zero. -/
+theorem view_outside (s : Reference.AArch64.State) (profile : MemoryProfile) (other : BitVec 64)
+    (far : 8 ≤ (other-address s).toNat) :
+    (view (after s profile).machine (afterProfile s profile)).readable other =
+      (view s.machine profile).readable other ∧
+    (view (after s profile).machine (afterProfile s profile)).writable other =
+      (view s.machine profile).writable other ∧
+    (view (after s profile).machine (afterProfile s profile)).initialized other =
+      (view s.machine profile).initialized other ∧
+    (view (after s profile).machine (afterProfile s profile)).value other =
+      (view s.machine profile).value other := by
+  refine ⟨rfl,rfl,?_,?_⟩
+  · change (if (other-address s).toNat < 8 then true else profile.initialized other) = profile.initialized other
+    exact ite_eq_right (by omega)
+  · simpa only [view,read_mem,read_store] using outside s profile other far
+
 /-- The other24 bytes retain their exact physical contents across wrap64. -/
 theorem unwritten_byte (s : Reference.AArch64.State) (profile : MemoryProfile)
     (i : Fin 32) (hi : 8 ≤ i.val) :
     read_mem (address s+BitVec.ofNat 64 i.val) (after s profile).machine =
-      read_mem (address s+BitVec.ofNat 64 i.val) s.machine := by
-  have far : (7#64) < address s+BitVec.ofNat 64 i.val-address s := by
-    change 7 < (address s+BitVec.ofNat 64 i.val-address s).toNat
-    rw [distance]
-    omega
-  have raw := read_mem_of_write_mem_bytes_different (n := 8)
-    (addr1 := address s+BitVec.ofNat 64 i.val) (addr2 := address s)
-    (v := Reference.AArch64.gpr s 30) (s := s.machine) (by decide) (separate _ _ far)
-  exact (byte_memory _ _ (memory s profile) _).trans raw
+      read_mem (address s+BitVec.ofNat 64 i.val) s.machine :=
+  outside s profile _ (by rw [distance (address s) i];exact hi)
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTRBytes

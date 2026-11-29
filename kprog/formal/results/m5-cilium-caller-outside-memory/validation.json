@@ -1,0 +1,149 @@
+{
+  "scope": "actual first STR outside-byte attributes, current source caller frame, outside byte Regions and pointer-aware word bindings from SAME stores",
+  "parent_commit": "34e03af87adcb14f420ae3cc68b4783d1c2bc9b0",
+  "sources": {
+    "Arm64CiliumCallerNativeSTRBytes": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTRBytes.lean",
+      "snapshot": "cilium-caller-native-str-outside-stage1-source.lean",
+      "sha256": "332ff5d58ca27d200535ebbdd898167d77a2c2ee3a3763ee18c62352f1b3d450",
+      "lines": 102
+    },
+    "Arm64CiliumCallerStoreFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreFrames.lean",
+      "snapshot": "cilium-caller-store-caller-stage1-source.lean",
+      "sha256": "6b38cc64d037162b7373c460a550be5bbc309c17dd687086c8da207206cfeded",
+      "lines": 103
+    },
+    "Arm64CiliumCallerOutsideMemory": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerOutsideMemory.lean",
+      "snapshot": "cilium-caller-outside-memory-stage2-source.lean",
+      "sha256": "d07b4f1833551fbc8f9b62203a53bf32bd8cef9e425ec1d0b832dabd5a51fbd4",
+      "lines": 138
+    }
+  },
+  "receipts": {
+    "native-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTRBytes.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.883453607559204,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "dependencies-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerFirstSTRRegisters"
+      ],
+      "exit": 0,
+      "seconds": 10.73487901687622,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "outside-direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-outside-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7145030498504639,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "outside-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerOutsideMemory"
+      ],
+      "exit": 0,
+      "seconds": 2.392430543899536,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.009123802185059,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-outside-memory/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5393989086151123,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1682,
+  "root_queries": {
+    "Arm64CiliumCallerNativeSTRBytes": [
+      "outside",
+      "view_outside",
+      "unwritten_byte"
+    ],
+    "Arm64CiliumCallerStoreFrames": [
+      "caller"
+    ],
+    "Arm64CiliumCallerOutsideMemory": [
+      "native_region",
+      "caller_region",
+      "native_word",
+      "word_binding",
+      "paired"
+    ]
+  },
+  "observations": "every physical byte outside wrapping8-bytewrite retains value/readable/writable/initialized; old24-byte statement preserved via general lemma; SAME five source writes frame all raw caller contents/pointerfragments and Cur/Max permissions below ORIGINALm.nextblock starting CURRENTsupplied; any initial admitted byteRegion physicallyoutsidewrite preserved; initial sourceMint64loadv scalar/pointer and existing ValueRep for LOCATIONandVALUE preserved with actual native64word; no fabricated byte encoding for pointerfragments; actualcheckedSTR+32stackRegion+ALLadmitted oldcallerByteRegionsandwordbindings",
+  "boundary": "initial current region/value/address/word bindings and per-byte physical separation required; oldcaller frontier not fresh locals; byteRegions do not automatically cover pointervalued objects; contents/attribute preservation does not invent future checked-load admission; whole concrete guest mapping/coverage/aliases/helperGOT/FFI/controlhistory/wholeP/O1O2O4/recount still open; previous fullCodeRegisters remains checked",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
