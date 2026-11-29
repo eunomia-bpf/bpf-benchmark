@@ -42,8 +42,8 @@ for capture in state['snapshots']:
             counters = struct.unpack('<' + str(len(actions)) + 'Q', raw)
             pins = metadata['pinned']
             names = {Path(pin).parent.name for pin in pins}
-            if len(names) != 1:
-                raise RuntimeError(('Ambiguous policy pin', pins))
+            if len(names) > 1:
+                raise RuntimeError(('Conflicting policy pins', pins))
             linked = []
             for program in programs:
                 if ident not in program.get('map_ids', []):
@@ -53,7 +53,8 @@ for capture in state['snapshots']:
                                   for pin in by_id[mid]['pinned']})
                 linked.append(dict(id=program['id'], name=program['name'],
                                    config_pins=configs))
-            row['policies'].append(dict(name=names.pop(), map_id=ident, pins=pins,
+            row['policies'].append(dict(name=names.pop() if names else None,
+                                        map_id=ident, pins=pins,
                                         time=record['monotonic'], programs=linked,
                                         counters={name: counters[index]
                                                   for name, index in actions.items()}))
@@ -73,6 +74,15 @@ for capture in state['snapshots']:
                     for (op, err), value in sorted(nonzero.items())]))
     snapshots.append(row)
 
+# Maps can be observed before they are pinned during startup. Later samples of
+# the same kernel map ID can supply that identity; never guess from load order.
+known_names = {p['map_id']: p['name'] for s in snapshots for p in s['policies']
+               if p['name'] is not None}
+for snapshot in snapshots:
+    for policy in snapshot['policies']:
+        if policy['name'] is None:
+            policy['name'] = known_names.get(policy['map_id'])
+
 phases = {}
 for phase in sorted({s['phase'] for s in snapshots}):
     rows = [s for s in snapshots if s['phase'] == phase]
@@ -81,19 +91,27 @@ for phase in sorted({s['phase'] for s in snapshots}):
         for policy in row['policies']:
             policies.setdefault((policy['name'], policy['map_id']), []).append(policy)
         for mapping in row['output_errors']:
-            for value in mapping['counts']:
-                key = (mapping['map_id'], value['operation'], value['error'])
-                failures.setdefault(key, []).append(dict(time=mapping['time'], **value))
+            failures.setdefault(mapping['map_id'], []).append(mapping)
+    error_deltas = []
+    for ident, samples in sorted(failures.items()):
+        categories = {(v['operation'], v['error']) for s in samples for v in s['counts']}
+        for op, err in sorted(categories):
+            observations = []
+            for sample in samples:
+                # Missing sparse entries are zero in the fully captured raw matrix.
+                counts = {(v['operation'], v['error']): v['count'] for v in sample['counts']}
+                observations.append(dict(time=sample['time'], count=counts.get((op, err), 0)))
+            error_deltas.append(dict(map_id=ident, operation=op, error=err,
+                observations=len(observations), first=observations[0], last=observations[-1],
+                delta=observations[-1]['count'] - observations[0]['count']
+                if len(observations) > 1 else None))
     phases[phase] = dict(
         observed_policy_deltas=[dict(name=name, map_id=ident, observations=len(values),
             first_time=values[0]['time'], last_time=values[-1]['time'],
             deltas={action: values[-1]['counters'][action] - values[0]['counters'][action]
                     for action in actions} if len(values) > 1 else None)
-            for (name, ident), values in sorted(policies.items())],
-        observed_error_deltas=[dict(map_id=ident, operation=op, error=err,
-            observations=len(values), first=values[0], last=values[-1],
-            delta=values[-1]['count'] - values[0]['count'] if len(values) > 1 else None)
-            for (ident, op, err), values in sorted(failures.items())])
+            for (name, ident), values in sorted(policies.items(), key=lambda p: (str(p[0][0]), p[0][1]))],
+        observed_error_deltas=error_deltas)
 result = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
               observer=str(source / 'observer.json'), observer_status=state['status'],
               actions=actions, error_indices=errors, snapshots=snapshots, phases=phases,
