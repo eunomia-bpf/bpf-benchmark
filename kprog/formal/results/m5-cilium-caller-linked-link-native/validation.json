@@ -1,0 +1,121 @@
+{
+  "scope": "same actual Cilium inline LINK51 source execution, real R30 CODE9 consumer and fetched native BL/physical return correspondence",
+  "parent_commit": "0c3b4f8a19024051e20af6bcf472deda317800b1",
+  "source_sha256": {
+    "Arm64CiliumCallerLinkedLinkView": "5e279468c90b7c4559029fc24bc0bb8c52fd0118c430600d10fd34408f715571",
+    "Arm64CiliumCallerLinkedLinkNative": "ad30dfbb54789c1212eae9e489e3f3e78c7ba1226409b17a95bf484fe43c192f"
+  },
+  "receipts": {
+    "cilium-caller-linked-link-view-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-view/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3990883827209473,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-view-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkView"
+      ],
+      "exit": 0,
+      "seconds": 2.9076449871063232,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-native-direct": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-native/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7165236473083496,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "cilium-caller-linked-link-native-focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkNative"
+      ],
+      "exit": 0,
+      "seconds": 2.14089298248291,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.866933584213257,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-link-native/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4805707931518555,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "focused_jobs": {
+    "Arm64CiliumCallerLinkedLinkView": 679,
+    "Arm64CiliumCallerLinkedLinkNative": 680
+  },
+  "full_jobs": 1660,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedLinkView": [
+      "execute"
+    ],
+    "Arm64CiliumCallerLinkedLinkNative": [
+      "paired"
+    ]
+  },
+  "reuse": "accepted LinkedLinkExit.execute once, actual HeaderSequence and linked Initializers resources; pure allocator separation/store frames/GPR consumer; only native-only BL lemmas and actual retained native continuation",
+  "observations": "same full51 source run/stores/LR-word-tag readbacks/initializers/frame/access/frontier retained in Result; allocator separation preserves full12-field fresh header; actual header/table/cell consumer reads token88-tag9; fetcheddecoded resolvedBL atorigin+84 makes nativeLRorigin+88, actualunrelocated continuation CodeAt and CODE9Coordinate atnativeR30 derived; exactnativePC/resources retained",
+  "boundary": "local originalsite theorem, not caller entry-to-site/native load admission/initialbytes/helper-GOT resolved binding/whole-state/wholeP/O1O2O4/recount or regenerated-runtime fidelity; no assumed final Represents or identity map; source token88 differs from physicalorigin+88; context/provider contracts unchanged",
+  "resource_assignment": "CPU17/j1/nice0/32GiB/no timing lock/default200kheartbeat-512recursion/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

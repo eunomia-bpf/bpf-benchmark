@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkView.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkView.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkNative.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedLinkNative.paired
