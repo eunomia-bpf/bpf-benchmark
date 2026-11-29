@@ -1,0 +1,6 @@
+make: Entering directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
+taskset -c 16,18 prlimit --as=51539607552 -- python3 review_arm_shapes.py
+{"app": "otelcol-ebpf-profiler/profiling", "status": "ok", "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000016_283199", "phases": {"baseline": {"rows": 12, "positive_count_rows": 2, "unmatched_rows": []}, "post_rejit": {"rows": 12, "positive_count_rows": 2, "unmatched_rows": []}}, "active_shape_presence_differences": []}
+{"app": "bcc/set", "status": "ok", "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_835851", "phases": {"baseline": {"rows": 23, "positive_count_rows": 13, "unmatched_rows": []}, "post_rejit": {"rows": 23, "positive_count_rows": 13, "unmatched_rows": []}}, "active_shape_presence_differences": []}
+{"app": "tetragon/observer", "status": "ok", "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_881661", "phases": {"baseline": {"rows": 95, "positive_count_rows": 15, "unmatched_rows": []}, "post_rejit": {"rows": 81, "positive_count_rows": 13, "unmatched_rows": []}}, "active_shape_presence_differences": []}
+make: Leaving directory '/workspaces/repository/kprog/results/x86-d295-tetragon-regression-20261129'
