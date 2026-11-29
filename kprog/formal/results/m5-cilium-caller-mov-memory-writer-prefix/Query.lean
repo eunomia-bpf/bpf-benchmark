@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.temp_frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.temp_frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix.values
