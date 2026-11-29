@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.reader_offset
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.reader_offset
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.reader_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.reader_values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPFirstStore.execute
