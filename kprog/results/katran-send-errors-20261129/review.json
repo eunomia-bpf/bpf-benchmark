@@ -1,0 +1,702 @@
+{
+  "utc": "2026-11-29T02:21:12.199998+00:00",
+  "revision": "dac09fbb8042099d196a70a87dd0c614ba4f9491",
+  "scope": "Retained functional checks, both phases and all four workers; no new guest or benchmark change.",
+  "cases": [
+    {
+      "source": "kprog/results/native-local-data-20261128/usage-completed-work-20261128T2229Z.json",
+      "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+      "run": "corpus/results/x86_kvm_corpus_20261128_221050_977397",
+      "app_status": "ok",
+      "native_replacements": 1,
+      "native_load_failures": 0,
+      "phases": {
+        "baseline": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.091573280000006,
+              "packets": 171,
+              "transmit_errors": 8645,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 171  errors: 8645\n     started: 95880057us  stopped: 105781989us idle: 0us\n     seq_num: 172  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 8817\n     cur_queue_map: 0\n     flows: 8260\nResult: OK: 9901932(c9901932+d0) usec, 171 (64byte,-1frags)\n  17pps 0Mb/sec (8704bps) errors: 8645",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.091573280000006,
+              "packets": 7667490,
+              "transmit_errors": 12145414,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7667490  errors: 12145414\n     started: 95880065us  stopped: 105781874us idle: 0us\n     seq_num: 7667491  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 21637\n     cur_queue_map: 0\n     flows: 9922815\nResult: OK: 9901808(c9901808+d0) usec, 7667490 (64byte,-1frags)\n  774352pps 396Mb/sec (396468224bps) errors: 12145414",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.091573280000006,
+              "packets": 7008238,
+              "transmit_errors": 11918604,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7008238  errors: 11918604\n     started: 95880186us  stopped: 105781874us idle: 0us\n     seq_num: 7008239  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 53051\n     cur_queue_map: 0\n     flows: 9479756\nResult: OK: 9901687(c9901687+d0) usec, 7008238 (64byte,-1frags)\n  707782pps 362Mb/sec (362384384bps) errors: 11918604",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.091573280000006,
+              "packets": 7682783,
+              "transmit_errors": 12148634,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7682783  errors: 12148634\n     started: 95880059us  stopped: 105781874us idle: 0us\n     seq_num: 7682784  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 40150\n     cur_queue_map: 0\n     flows: 9932029\nResult: OK: 9901815(c9901815+d0) usec, 7682783 (64byte,-1frags)\n  775896pps 397Mb/sec (397258752bps) errors: 12148634",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 22358682,
+          "transmit_errors": 36221297,
+          "successful_plus_error_attempts": 58579979,
+          "xdp_invocations": 22358682,
+          "xdp_minus_successful_packets": 0,
+          "programs": {
+            "9": {
+              "bytes_jited": 13641,
+              "bytes_xlated": 23840,
+              "id": 9,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 22358682,
+              "run_time_ns_delta": 4618380345,
+              "type": "xdp"
+            }
+          }
+        },
+        "post_rejit": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.070856122999984,
+              "packets": 3399642,
+              "transmit_errors": 5952551,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 3399642  errors: 5952551\n     started: 127930266us  stopped: 137842318us idle: 0us\n     seq_num: 3399643  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 46366\n     cur_queue_map: 0\n     flows: 4692433\nResult: OK: 9912052(c9912052+d0) usec, 3399642 (64byte,-1frags)\n  342980pps 175Mb/sec (175605760bps) errors: 5952551",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.070856122999984,
+              "packets": 5838545,
+              "transmit_errors": 10160905,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 5838545  errors: 10160905\n     started: 127930276us  stopped: 137842318us idle: 0us\n     seq_num: 5838546  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 9155\n     cur_queue_map: 0\n     flows: 8016091\nResult: OK: 9912041(c9912041+d0) usec, 5838545 (64byte,-1frags)\n  589035pps 301Mb/sec (301585920bps) errors: 10160905",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.070856122999984,
+              "packets": 6939403,
+              "transmit_errors": 11812210,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 6939403  errors: 11812210\n     started: 127930265us  stopped: 137842318us idle: 0us\n     seq_num: 6939404  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 8890\n     cur_queue_map: 0\n     flows: 9392241\nResult: OK: 9912053(c9912053+d0) usec, 6939403 (64byte,-1frags)\n  700097pps 358Mb/sec (358449664bps) errors: 11812210",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.070856122999984,
+              "packets": 4440379,
+              "transmit_errors": 7906800,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 4440379  errors: 7906800\n     started: 127930559us  stopped: 137842436us idle: 0us\n     seq_num: 4440380  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 26788\n     cur_queue_map: 0\n     flows: 6190005\nResult: OK: 9911877(c9911877+d0) usec, 4440379 (64byte,-1frags)\n  447985pps 229Mb/sec (229368320bps) errors: 7906800",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 20617969,
+          "transmit_errors": 35832466,
+          "successful_plus_error_attempts": 56450435,
+          "xdp_invocations": 20617969,
+          "xdp_minus_successful_packets": 0,
+          "programs": {
+            "16": {
+              "bytes_jited": 10117,
+              "bytes_xlated": 16,
+              "id": 16,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 20617969,
+              "run_time_ns_delta": 3929245750,
+              "type": "xdp"
+            }
+          }
+        }
+      },
+      "same_worker_configurations": true
+    },
+    {
+      "source": "kprog/results/native-local-data-20261128/retry-final-20261128T2245Z.json",
+      "image": "sha256:4ac11a36f6341a57bdc3acd625117c8c5fdf30a728826da9f0ed9c93371db919",
+      "run": "corpus/results/x86_kvm_corpus_20261128_224324_670740",
+      "app_status": "ok",
+      "native_replacements": 1,
+      "native_load_failures": 0,
+      "phases": {
+        "baseline": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.048514460000007,
+              "packets": 8017,
+              "transmit_errors": 99,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 8017  errors: 99\n     started: 93340028us  stopped: 103304353us idle: 0us\n     seq_num: 8018  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 8117\n     cur_queue_map: 0\n     flows: 7639\nResult: OK: 9964324(c9964324+d0) usec, 8017 (64byte,-1frags)\n  804pps 0Mb/sec (411648bps) errors: 99",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.048514460000007,
+              "packets": 7327910,
+              "transmit_errors": 13728637,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7327910  errors: 13728637\n     started: 93340027us  stopped: 103304236us idle: 0us\n     seq_num: 7327911  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 20134\n     cur_queue_map: 0\n     flows: 10544626\nResult: OK: 9964209(c9964209+d0) usec, 7327910 (64byte,-1frags)\n  735423pps 376Mb/sec (376536576bps) errors: 13728637",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.048514460000007,
+              "packets": 6587204,
+              "transmit_errors": 13617231,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 6587204  errors: 13617231\n     started: 93340132us  stopped: 103304236us idle: 0us\n     seq_num: 6587205  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 19964\n     cur_queue_map: 0\n     flows: 10118636\nResult: OK: 9964104(c9964104+d0) usec, 6587204 (64byte,-1frags)\n  661093pps 338Mb/sec (338479616bps) errors: 13617231",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.048514460000007,
+              "packets": 6602836,
+              "transmit_errors": 13678997,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 6602836  errors: 13678997\n     started: 93340125us  stopped: 103304236us idle: 0us\n     seq_num: 6602837  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 31828\n     cur_queue_map: 0\n     flows: 10157365\nResult: OK: 9964111(c9964111+d0) usec, 6602836 (64byte,-1frags)\n  662661pps 339Mb/sec (339282432bps) errors: 13678997",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 20525967,
+          "transmit_errors": 41024964,
+          "successful_plus_error_attempts": 61550931,
+          "xdp_invocations": 20525968,
+          "xdp_minus_successful_packets": 1,
+          "programs": {
+            "9": {
+              "bytes_jited": 13641,
+              "bytes_xlated": 23840,
+              "id": 9,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 20525968,
+              "run_time_ns_delta": 4150773926,
+              "type": "xdp"
+            }
+          }
+        },
+        "post_rejit": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.039356808000008,
+              "packets": 525198,
+              "transmit_errors": 1577551,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 525198  errors: 1577551\n     started: 125210042us  stopped: 135103885us idle: 0us\n     seq_num: 525199  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 5662\n     cur_queue_map: 0\n     flows: 1067645\nResult: OK: 9893843(c9893843+d0) usec, 525198 (64byte,-1frags)\n  53083pps 27Mb/sec (27178496bps) errors: 1577551",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.039356808000008,
+              "packets": 7620609,
+              "transmit_errors": 13186047,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7620609  errors: 13186047\n     started: 125210041us  stopped: 135103885us idle: 0us\n     seq_num: 7620610  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 32379\n     cur_queue_map: 0\n     flows: 10419672\nResult: OK: 9893844(c9893844+d0) usec, 7620609 (64byte,-1frags)\n  770237pps 394Mb/sec (394361344bps) errors: 13186047",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.039356808000008,
+              "packets": 7623203,
+              "transmit_errors": 13175413,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 7623203  errors: 13175413\n     started: 125210116us  stopped: 135103885us idle: 0us\n     seq_num: 7623204  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 24339\n     cur_queue_map: 0\n     flows: 10415675\nResult: OK: 9893769(c9893769+d0) usec, 7623203 (64byte,-1frags)\n  770505pps 394Mb/sec (394498560bps) errors: 13175413",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 10.039356808000008,
+              "packets": 6818898,
+              "transmit_errors": 11689608,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 6818898  errors: 11689608\n     started: 125210050us  stopped: 135104011us idle: 0us\n     seq_num: 6818899  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 27919\n     cur_queue_map: 0\n     flows: 9270703\nResult: OK: 9893961(c9893961+d0) usec, 6818898 (64byte,-1frags)\n  689197pps 352Mb/sec (352868864bps) errors: 11689608",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 22587908,
+          "transmit_errors": 39628619,
+          "successful_plus_error_attempts": 62216527,
+          "xdp_invocations": 22587908,
+          "xdp_minus_successful_packets": 0,
+          "programs": {
+            "16": {
+              "bytes_jited": 10117,
+              "bytes_xlated": 16,
+              "id": 16,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 22587908,
+              "run_time_ns_delta": 4134127278,
+              "type": "xdp"
+            }
+          }
+        }
+      },
+      "same_worker_configurations": true
+    },
+    {
+      "source": "kprog/results/native-local-data-20261128/arm-katran-result.json",
+      "image": "sha256:43f4b317480fc2e447055b1830594f2a3f95ab4d7146f08fe0e883a560a8bbf8",
+      "run": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000014_316916",
+      "app_status": "ok",
+      "native_replacements": 1,
+      "native_load_failures": 0,
+      "phases": {
+        "baseline": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.500971840000005,
+              "packets": 718741,
+              "transmit_errors": 2617203,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 718741  errors: 2617203\n     started: 80480316us  stopped: 93760390us idle: 0us\n     seq_num: 718742  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 59245\n     cur_queue_map: 0\n     flows: 1684366\nResult: OK: 13280074(c13280074+d0) usec, 718741 (64byte,-1frags)\n  54121pps 27Mb/sec (27709952bps) errors: 2617203",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.500971840000005,
+              "packets": 688289,
+              "transmit_errors": 2532485,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 688289  errors: 2532485\n     started: 80450243us  stopped: 93748713us idle: 0us\n     seq_num: 688290  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 9609\n     cur_queue_map: 0\n     flows: 1626872\nResult: OK: 13298470(c13298470+d0) usec, 688289 (64byte,-1frags)\n  51757pps 26Mb/sec (26499584bps) errors: 2532485",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.500971840000005,
+              "packets": 201304,
+              "transmit_errors": 611337,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 201304  errors: 611337\n     started: 80480268us  stopped: 93746896us idle: 0us\n     seq_num: 201305  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 26234\n     cur_queue_map: 0\n     flows: 422629\nResult: OK: 13266627(c13266627+d0) usec, 201304 (64byte,-1frags)\n  15173pps 7Mb/sec (7768576bps) errors: 611337",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.500971840000005,
+              "packets": 448062,
+              "transmit_errors": 1803472,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 448062  errors: 1803472\n     started: 80510966us  stopped: 93748028us idle: 0us\n     seq_num: 448063  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 23379\n     cur_queue_map: 0\n     flows: 1142190\nResult: OK: 13237062(c13237062+d0) usec, 448062 (64byte,-1frags)\n  33849pps 17Mb/sec (17330688bps) errors: 1803472",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 2056396,
+          "transmit_errors": 7564497,
+          "successful_plus_error_attempts": 9620893,
+          "xdp_invocations": 2056397,
+          "xdp_minus_successful_packets": 1,
+          "programs": {
+            "9": {
+              "bytes_jited": 14328,
+              "bytes_xlated": 23808,
+              "id": 9,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 2056397,
+              "run_time_ns_delta": 6273654544,
+              "type": "xdp"
+            }
+          }
+        },
+        "post_rejit": {
+          "workers": [
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@0",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 0,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.428963568,
+              "packets": 782010,
+              "transmit_errors": 2374038,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@0\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 782010  errors: 2374038\n     started: 173370267us  stopped: 186599742us idle: 0us\n     seq_num: 782011  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 10417\n     cur_queue_map: 0\n     flows: 1594426\nResult: OK: 13229474(c13229474+d0) usec, 782010 (64byte,-1frags)\n  59111pps 30Mb/sec (30264832bps) errors: 2374038",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@1",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 1,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.428963568,
+              "packets": 157162,
+              "transmit_errors": 453974,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@1\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 157162  errors: 453974\n     started: 173350310us  stopped: 186597927us idle: 0us\n     seq_num: 157163  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 21331\n     cur_queue_map: 0\n     flows: 321869\nResult: OK: 13247617(c13247617+d0) usec, 157162 (64byte,-1frags)\n  11863pps 6Mb/sec (6073856bps) errors: 453974",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@2",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 2,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.428963568,
+              "packets": 835569,
+              "transmit_errors": 2487119,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@2\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 835569  errors: 2487119\n     started: 173420325us  stopped: 186597927us idle: 0us\n     seq_num: 835570  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 45989\n     cur_queue_map: 0\n     flows: 1677613\nResult: OK: 13177601(c13177601+d0) usec, 835569 (64byte,-1frags)\n  63408pps 32Mb/sec (32464896bps) errors: 2487119",
+              "stderr": ""
+            },
+            {
+              "config": {
+                "clone_skb": 0,
+                "dst_ip": "10.100.1.1",
+                "dst_port": 8080,
+                "iface": "rtlb0@3",
+                "namespace": "katran-router",
+                "pkt_size": 64,
+                "proto": 17,
+                "shared_skb": false,
+                "src_ip": "10.0.0.2",
+                "thread_id": 3,
+                "tool": "kernel_pktgen",
+                "xmit_mode": "start_xmit"
+              },
+              "returncode": 0,
+              "duration_s": 13.428963568,
+              "packets": 625342,
+              "transmit_errors": 1903355,
+              "stdout": "Params: count 0  min_pkt_size: 64  max_pkt_size: 64\n     frags: 0  delay: 0  clone_skb: 0  ifname: rtlb0@3\n     flows: 65535 flowlen: 1\n     queue_map_min: 0  queue_map_max: 0\n     dst_min: 10.100.1.1  dst_max: 10.100.1.1\n     src_min: 10.0.0.2  src_max: 10.0.0.2\n     src_mac: 02:00:00:00:00:0b dst_mac: 02:00:00:00:00:0a\n     udp_src_min: 1  udp_src_max: 65535  udp_dst_min: 8080  udp_dst_max: 8080\n     src_mac_count: 0  dst_mac_count: 0\n     Flags: FLOW_RND\nCurrent:\n     pkts-sofar: 625342  errors: 1903355\n     started: 173430241us  stopped: 186599931us idle: 0us\n     seq_num: 625343  cur_dst_mac_offset: 0  cur_src_mac_offset: 0\n     cur_saddr: 10.0.0.2  cur_daddr: 10.100.1.1\n     cur_udp_dst: 8080  cur_udp_src: 38406\n     cur_queue_map: 0\n     flows: 1280673\nResult: OK: 13169690(c13169690+d0) usec, 625342 (64byte,-1frags)\n  47483pps 24Mb/sec (24311296bps) errors: 1903355",
+              "stderr": ""
+            }
+          ],
+          "successful_packets": 2400083,
+          "transmit_errors": 7218486,
+          "successful_plus_error_attempts": 9618569,
+          "xdp_invocations": 2400084,
+          "xdp_minus_successful_packets": 1,
+          "programs": {
+            "16": {
+              "bytes_jited": 9952,
+              "bytes_xlated": 16,
+              "id": 16,
+              "name": "balancer_ingres",
+              "run_cnt_delta": 2400084,
+              "run_time_ns_delta": 5948595040,
+              "type": "xdp"
+            }
+          }
+        }
+      },
+      "same_worker_configurations": true
+    }
+  ],
+  "counter_meaning": "pktgen errors in start_xmit mode count NET_XMIT_DROP/NET_XMIT_CN and unexpected transmit returns; they do not count Katran BPF load/execution errors.",
+  "source_chain": [
+    "runner/libs/app_runners/katran.py:743: four pktgen threads, burst1/count0/delay0/!SHARED/clone_skb0/start_xmit; unchanged frozen offered load.",
+    "vendor/linux-framework/net/core/pktgen.c:3648: direct netdev_start_xmit; OK increments sofar, DROP/CN increments errors. BUSY only retries and does not increment errors.",
+    "vendor/linux-framework/drivers/net/veth.c:312: peer XDP ring producer can return BUSY before peer program execution.",
+    "vendor/linux-framework/drivers/net/veth.c:387: BUSY with a no-queue transmit qdisc frees skb and returns NET_XMIT_DROP; ordinary forward/backlog drop also returns DROP.",
+    "vendor/linux-framework/drivers/net/veth.c:901: queued skbs are processed later by receiver NAPI; veth_xdp_rcv_skb invokes bpf_prog_run_xdp at line820. Receiver XDP action/exception is not returned as the original producer xmit status."
+  ],
+  "limits": [
+    "Retained runs have no per-return-code or per-drop-site trace. Ring-full/noqueue versus other pre-XDP forward/backlog drops cannot be individually counted here.",
+    "Native processing speed can affect receiver queue pressure. These records do not establish identical drop rates or prove all native behavior correct.",
+    "Reported 27.9M/27.6M pair is not substituted for the distinct observed totals in these three named checks.",
+    "Invocation differences of zero/one are retained as observed; no zero-error or equal-count admission gate is added."
+  ]
+}
