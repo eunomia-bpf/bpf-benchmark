@@ -1,0 +1,148 @@
+{
+  "scope": "actual retained Cilium LDP at object offset0x20: checked native step in BOTH real pair-access modes, values and frames",
+  "parent_commit": "fd50a9c70f51510725dbd3e75d513001eefb7885",
+  "sources": {
+    "Arm64CiliumCallerNativeContextPair": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPair.lean",
+      "sha256": "21c7b52b26b993abf0223c653b7d75d17d609f31765650f25f19c396142c8cab"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-native-context-pair/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1262969970703125,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeContextPair"
+      ],
+      "exit": 0,
+      "seconds": 2.5131561756134033,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.720031261444092,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-context-pair/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.253448486328125,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1689,
+  "root_queries": {
+    "Arm64CiliumCallerNativeContextPair": [
+      "decoded",
+      "reference_step",
+      "fetched",
+      "at_context",
+      "frame",
+      "values"
+    ]
+  },
+  "diagnostics": {
+    "classification": "two complete failures under unchanged default limits; no signals/interruption",
+    "stages": {
+      "1": {
+        "receipt": {
+          "command": [
+            "stdbuf",
+            "-oL",
+            "-eL",
+            "lake",
+            "env",
+            "lean",
+            "-j1",
+            "--profile",
+            "results/m5-cilium-caller-native-context-pair/Proof.lean"
+          ],
+          "exit": 1,
+          "seconds": 2.097014904022217,
+          "cpu": 17,
+          "workers": 1,
+          "nice": 0,
+          "address_space_bytes": 34359738368,
+          "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+        },
+        "source_sha256": "92307ba2e4b0864fda9ef4aa0c0c61f6d2d7adf771293de6918d304393622d47",
+        "diagnostic": "record RHS layout parser error; actual primitive read hypotheses require normalizing the base register address"
+      },
+      "2": {
+        "receipt": {
+          "command": [
+            "stdbuf",
+            "-oL",
+            "-eL",
+            "lake",
+            "env",
+            "lean",
+            "-j1",
+            "--profile",
+            "results/m5-cilium-caller-native-context-pair/Proof.lean"
+          ],
+          "exit": 1,
+          "seconds": 2.13067889213562,
+          "cpu": 17,
+          "workers": 1,
+          "nice": 0,
+          "address_space_bytes": 34359738368,
+          "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+        },
+        "source_sha256": "383e66e88e14f4cb032290ddb874e2687e0262805988f84aa3484e71727aa3ce",
+        "diagnostic": "remaining split-load definitional casts and Fin-register normalization"
+      }
+    }
+  },
+  "observations": "actual current R19 base, actual fetched word and noError; current readable16 permissions derive both wrapping8byte permissions; construct checked1x16 or ordered2x8 reads according to actual pairSingleAccess; keep actual init/event granularity, current second-read state and original memory; derive targetR9/R8 original8bytewords/PC+4 and all other fields/memory/profile/program/monitor/metadata frames",
+  "axiom_scope": "public native lemmas admit only the existing base3 and imported CompCert5 scope; no new/native-evaluation axioms; actual public output retained",
+  "boundary": "native single-instruction component, not whole reader/caller correspondence; priorMOV/currentR19 history, actual source context FFI values/effects/current heap-to-native memory/profile/aliases/guest mappings/helperGOT/wholeP/O1O2O4/recount remain open; no successful-read/final-state oracle, no forced pair mode, no initialized=true or nonwrapping assumption",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

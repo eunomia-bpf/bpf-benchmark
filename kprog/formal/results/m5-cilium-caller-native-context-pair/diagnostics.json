@@ -1,0 +1,53 @@
+{
+  "classification": "two complete failures under unchanged default limits; no signals/interruption",
+  "stages": {
+    "1": {
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-context-pair/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 2.097014904022217,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "source_sha256": "92307ba2e4b0864fda9ef4aa0c0c61f6d2d7adf771293de6918d304393622d47",
+      "diagnostic": "record RHS layout parser error; actual primitive read hypotheses require normalizing the base register address"
+    },
+    "2": {
+      "receipt": {
+        "command": [
+          "stdbuf",
+          "-oL",
+          "-eL",
+          "lake",
+          "env",
+          "lean",
+          "-j1",
+          "--profile",
+          "results/m5-cilium-caller-native-context-pair/Proof.lean"
+        ],
+        "exit": 1,
+        "seconds": 2.13067889213562,
+        "cpu": 17,
+        "workers": 1,
+        "nice": 0,
+        "address_space_bytes": 34359738368,
+        "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+      },
+      "source_sha256": "383e66e88e14f4cb032290ddb874e2687e0262805988f84aa3484e71727aa3ce",
+      "diagnostic": "remaining split-load definitional casts and Fin-register normalization"
+    }
+  }
+}
