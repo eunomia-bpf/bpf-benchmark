@@ -1,0 +1,50 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "d7baa907d343ee18953b9e1db3a06b5810d68f01e5762767c865813052eba8cd",
+    "exit": 1,
+    "reason": "Ambiguous resultEnv constructors; width call mid target inference and setter reduction; helper defeq recursion; hygienic generated tactic local identifiers."
+  },
+  {
+    "stage": 2,
+    "source_sha256": "c318afab321dd702d1b3dc0b47e1b794f8220410e9c115ab6b3e2401849093b8",
+    "exit": 1,
+    "reason": "Newline .set parsed as separate argument; generic Arm64Program width function is not caller-unit helper; concrete reg-compare evaluation needs typed lemmas."
+  },
+  {
+    "stage": 3,
+    "source_sha256": "257188d84d408536acd2450a1b3919ea293bee4811c6775ccb132155b3af06a3",
+    "exit": 1,
+    "reason": "Actual helper callCont normalization; reserved Lean identifier from in cast lemma caused all dependent simp rules to fail before use."
+  },
+  {
+    "stage": 4,
+    "source_sha256": "714c3640da579025ac49cd15196c1a80e36c4fbeb70501862024d619fdac42b3",
+    "exit": 1,
+    "reason": "Closed imported AST Int.repr constants did not match bit-vector notation simp lemma patterns at actual reg32 comparison; keep actual literal constructors in eval lemmas."
+  },
+  {
+    "stage": 5,
+    "source_sha256": "89eab0d111b3e6178a3661ea64b6f4619b9fcd0e9454e6576d96ea8723b33196",
+    "exit": 1,
+    "reason": "Actual reg32 compare now rewrites to Vint0; conditional doStep result still contains boolVal/typeOf closure, requires typed binop/type and bool-zero/one evaluation lemmas like mature tag reader."
+  },
+  {
+    "stage": 6,
+    "source_sha256": "be82c7d7507a8e40ef7f87401fdf8805d25130360a15c21fa659c379915ff60e",
+    "exit": 1,
+    "reason": "Boolean reduction reached actual if false=true; simplify branch before next doStep pattern matching, using ite_false/ite_true/Bool.false_eq_true."
+  },
+  {
+    "stage": 7,
+    "source_sha256": "69708380649f5bd7ab13bbff96b9f06924109c2e6fe82faf6f74411d0b31ca8f",
+    "exit": 1,
+    "reason": "Reached actual imported noinline statement590; explicitly unfold this source part before doStep can select its statement constructor."
+  },
+  {
+    "stage": 8,
+    "source_sha256": "936cf3c09577e2583bfbb6048e729d06bf928ea21c4cd77ad0096833e9e917c4",
+    "exit": 1,
+    "reason": "Actual imported inline tag-table expression did not match private def pointerExpr in simp; make pointerExpr/tagExpr reducible abbreviations so their typed eval lemmas match actual expressions."
+  }
+]
