@@ -1,0 +1,103 @@
+{
+  "scope": "actual original Cilium caller/program plus unchanged Numeric support linked through mature linker; actual MOV_REG width8 selector execution",
+  "parent_commit": "ed9206d014653b06c3b88304acb8cbfcb362e336",
+  "sources": {
+    "Arm64CiliumCallerLinkedMOVProgram": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMOVProgram.lean",
+      "sha256": "a942ef5a2e801fc8a479732ef5b67a84ae867dae389b270b5d11ea08378299ef"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--profile",
+        "results/m5-cilium-caller-linked-mov-program/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 415.3360102176666,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "focused": {
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedMOVProgram"
+      ],
+      "exit": 0,
+      "seconds": 418.8924915790558,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "root": {
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.607962131500244,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    },
+    "public": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-linked-mov-program/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2013137340545654,
+      "cpu": 17,
+      "workers": 1,
+      "nice": 0,
+      "address_space_bytes": 34359738368,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z"
+    }
+  },
+  "full_jobs": 1694,
+  "root_queries": {
+    "Arm64CiliumCallerLinkedMOVProgram": [
+      "linked_source",
+      "wellformed",
+      "caller_lookup",
+      "mov_lookup",
+      "pointer_lookup",
+      "tag_lookup",
+      "writer_lookup",
+      "width_lookup",
+      "selector"
+    ]
+  },
+  "diagnostics": {
+    "complete_failures": 0,
+    "interrupted": 0,
+    "note": "first direct check under default limits; no failed receipt inferred"
+  },
+  "observations": "currenttwoexportworld leaves kprog_arm64_mov_path external; link unchanged Arm64Numeric export via imported linkProgramRenaming, derive actual caller/width/pointer/tag/writer and MOVselector internalbindings and complete linkedcompositewellformedness; execute actual original MOVselector2/8 in26 real steps fromCallstate through original entry/branches/return, deriving1 and unchangedheap without externalreturnpremise",
+  "axiom_scope": "existing base3/importedCompCert5 whitelist only, actualpublicqueries retained; no new/native-evaluation axioms",
+  "boundary": "new actual three-unit proof environment, no transport of oldtwo-unit execution claimed. Original source MOV0xc stillneeds actual call casts, same helper pointer/tag reads and original pointer-writer effects, actual current795local allocation/layout resources and fullcaller/native-memory/history correspondence; currentFFI/guestmapping/GOT/control/wholeP/O1O2O4/recount remain open; no numericselector externaloracle or fabricated callerbody",
+  "resource_assignment": "whole driver CPU17; Leanj1/nice0/32GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
