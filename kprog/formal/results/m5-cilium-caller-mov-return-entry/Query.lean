@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.stage_links
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.stage_links
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.values
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.prepared
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.prepared
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.outcomes
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry.outcomes
