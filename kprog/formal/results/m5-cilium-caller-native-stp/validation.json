@@ -1,0 +1,158 @@
+{
+  "scope": "actual retained caller STP word1 at PCorigin+4, both checked pair-access modes, permission-derived stores and full memory history/frame",
+  "parent_commit": "39d34d4806cc18f74c6fa7de90868dfa30724ed6",
+  "sources": {
+    "Arm64CiliumCallerNativeSTP": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTP.lean",
+      "sha256": "7ceaa11ef7fdd6f6d7612cf0d02c4f794b8cf82476623ca90761668b7ad8ff17"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-stp/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-native-stp/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.9081332683563232,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP"
+      ],
+      "exit": 0,
+      "seconds": 2.247201681137085,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4138267040252686,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-native-stp/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-native-stp/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2219738960266113,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1701,
+  "root_queries": {
+    "Arm64CiliumCallerNativeSTP": [
+      "decoded",
+      "effects",
+      "reference_step",
+      "permissions",
+      "frame",
+      "fetched",
+      "at_site"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "909e4ef1e2e948092d0b721fc191dfd9fb1961a81b04c082092d788b66f2c8fe",
+      "repair": "Fix two leftover memcpy base-register identifiers to the actual SP+16 binding; use explicit dependent write rewrite in single mode as in upstream accepted pair proof. No proof-limit or checked-memory change."
+    }
+  ],
+  "observations": "Kernel checked decode of actual0xa9014ff4 STP X20,X19,[SP,#16]. Actual16-byte writable permission derives real checked writes in both pairSingleAccess modes, exact initialized profile, ordered native/reference events and architectural/environment frames. CurrentSPalignment explicit; actualfetch atPCorigin+4 derived from unchanged object-word code binding. No successful-write/final-state premise.",
+  "axiom_scope": "actual7queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "scoped native prologue STP, not composed caller source refinement or prior entry reachability. EarlierSTR composition and relocatedADRP reaching accepted MOV remain next. Relocatedword2 is never treated as unchanged raw fetch. Sourcege/resources, native4-7/GOT-CBZ/FFI-guestmemory/wholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

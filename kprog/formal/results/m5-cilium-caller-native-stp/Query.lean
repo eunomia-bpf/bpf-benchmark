@@ -1,0 +1,15 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.decoded
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.decoded
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.effects
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.effects
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.reference_step
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.reference_step
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.permissions
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.permissions
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.frame
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.fetched
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.fetched
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.at_site
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerNativeSTP.at_site
