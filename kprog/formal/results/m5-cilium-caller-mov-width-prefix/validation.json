@@ -1,0 +1,151 @@
+{
+  "scope": "current linked actuallabel0 widthhelper call/body/return source prefix",
+  "parent_commit": "88bc31ef9bae2457bd05b0efedcb7bc6a424d3ef",
+  "sources": {
+    "Arm64CiliumCallerMOVWidthPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWidthPrefix.lean",
+      "sha256": "447c7c595e92a8365b4a2651e1b75aaba5fdee09830ab2c665668c8338b2cb40"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-width-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-width-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 77.61338400840759,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWidthPrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWidthPrefix"
+      ],
+      "exit": 0,
+      "seconds": 76.9259192943573,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5470316410064697,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-width-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-width-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2129812240600586,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1738,
+  "root_queries": {
+    "Arm64CiliumCallerMOVWidthPrefix": [
+      "callee_lookup",
+      "unshadowed",
+      "call_ready",
+      "execute",
+      "result_width",
+      "context_frame"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "CURRENTthreeunitge symbol/fundef for _arm64_width_effective independently kernelchecked, current795allocation derivesunshadowing. Genuinelyworld-polymorphic mature WidthPrefix.call_ready_in/helper_in/execute_in instantiatedwithCURRENTlookup, notoldStep transport. Actualoriginal_l_0/6call+6helper+4return-set=16source steps preserve SAMEheap; resultwidth8 andctxgetter frame derived fromactualTempEnvupdates. No initialwholeaccess/providerpurity/nativeagreement required.",
+  "axiom_scope": "actual6queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "OriginalfirstSTR operand/SPguards/preindex/memorybody follow; initializerlabel_l_0 is notMOVlabel_l_c. ComposeSAMEnementryendpoint, derivefirstSTRcurrentresources/permissions; old2unitexecutions cannottransport. NativeFFI-guestmapping/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
