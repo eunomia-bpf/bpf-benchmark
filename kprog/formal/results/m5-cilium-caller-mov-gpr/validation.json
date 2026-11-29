@@ -1,0 +1,153 @@
+{
+  "scope": "current-world original GPR declaration calls and actual supplied-heap local stores",
+  "parent_commit": "82ffa0abbe74dcdc0a2649046d24dcacb6d51327",
+  "sources": {
+    "Arm64CiliumCallerMOVGPR": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPR.lean",
+      "sha256": "559c9053276c99fc0dcefdfb90c0dd476221b8994fc6b6c451053f5f2112085a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-gpr/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 137.00079584121704,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPR"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPR"
+      ],
+      "exit": 0,
+      "seconds": 133.87846088409424,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6878607273101807,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-gpr/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-gpr/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.440159320831299,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1717,
+  "root_queries": {
+    "Arm64CiliumCallerMOVGPR": [
+      "layout",
+      "callee_lookup",
+      "resources",
+      "stores",
+      "call_ready",
+      "writeback",
+      "literal_zero",
+      "input_returns"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Check current GprLayout and actual current input6 callee. Current795allocator derives declaration word/tag bindings and distinct fresh locals. Mature generic declaration_call_body proves original5call steps. Only actual supplied Mint64 word/Mint8 tag rights derive same two-store record/readbacks/other-local frame/access/frontier, transporting tag permission through real word store. Mature declaration_return_body_stored proves9RETURNsteps; actual current externalCall composes exact trace/value/supplied heap. Original R30 literal0 branch executes10steps without claiming native LR0.",
+  "axiom_scope": "actual8queries checked against existing base3/importedCompCert5 whitelist; no new/native-evaluation axioms",
+  "boundary": "Per-declaration proof, not full31initializer prefix or native register relation. Actual local rights explicit, no wholeheap initial-access equality/provider existence/purity/precall frame/native agreement. Earlier cells across future callbacks need actual supplied observations or justified invocation effects. WholeP/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
