@@ -1,0 +1,11 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.resources
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.resources
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.store_row
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.run_rows
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.run_rows
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.from_vectors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags.from_vectors

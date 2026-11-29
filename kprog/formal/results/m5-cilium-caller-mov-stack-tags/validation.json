@@ -1,0 +1,150 @@
+{
+  "scope": "current linked eight actual stack-tag zero stores and same64vector-chain continuation",
+  "parent_commit": "f706ba11c12861884f757748cd70261aa2fb21e7",
+  "sources": {
+    "Arm64CiliumCallerMOVStackTags": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStackTags.lean",
+      "sha256": "e02092172584129d42cab0589737d1e891bf554aa9f0ed56b750c0599c3645cb"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stack-tags/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stack-tags/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 36.38158392906189,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStackTags"
+      ],
+      "exit": 0,
+      "seconds": 37.052237033843994,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7091622352600098,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stack-tags/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stack-tags/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.461636543273926,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1725,
+  "root_queries": {
+    "Arm64CiliumCallerMOVStackTags": [
+      "resources",
+      "store_row",
+      "run_rows",
+      "execute",
+      "from_vectors"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Current795allocator derives original8B StackTagLocal binding/fresh/range. ONLYactualbeforeheap selected Mint8 write right derives original zero Store/readback/other7bytes/otherblocks/rawframe/access/frontier plus3source internal steps. Real store permission frame transports remaining rights through8rows/24steps. Same actual64vector output heap/temps/fulltrace feeds suffix; current allocated distinct names preserve observed vector Initialized. No initialwholeaccess identity or providerframe/purity/existence assumed.",
+  "axiom_scope": "actual5queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Original afterStackTags frontier is SPzero/is_xdp1, then helperctx/ABIbase/contextGPR/header. No nativeagreement/providerforallavailability/purity/wholeheap initial access identity. WholeP/O1O2O4/recount remain open",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
