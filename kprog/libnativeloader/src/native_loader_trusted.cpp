@@ -1265,6 +1265,7 @@ void add_exact_map_meta(CompanionLoad &load, const MapMeta &meta)
 const MapMeta *find_exact_map_meta(const CompanionLoad &load,
                                    const std::string &name)
 {
+    const NativeMapShape want_shape = expected_native_map_shape(load.map_rules, name);
     const std::string truncated = bpf_obj_name_truncation(name);
     const std::string keys[] = {name, truncated};
 
@@ -1276,7 +1277,7 @@ const MapMeta *find_exact_map_meta(const CompanionLoad &load,
             continue;
         }
         auto it = load.exact_map_addrs.find(key);
-        if (it != load.exact_map_addrs.end()) {
+        if (it != load.exact_map_addrs.end() && map_matches_shape(it->second, want_shape)) {
             return &it->second;
         }
     }
@@ -1556,9 +1557,10 @@ void add_native_map_symbol_alias(CompanionLoad &load, const std::string &name)
     }
 
     const std::string truncated = bpf_obj_name_truncation(name);
+    const NativeMapShape want_shape = expected_native_map_shape(load.map_rules, name);
     std::vector<const MapMeta *> matches;
     for (const MapMeta &meta : load.maps) {
-        if (meta.name != truncated && meta.name != name) {
+        if ((meta.name != truncated && meta.name != name) || !map_matches_shape(meta, want_shape)) {
             continue;
         }
         matches.push_back(&meta);
@@ -1568,8 +1570,6 @@ void add_native_map_symbol_alias(CompanionLoad &load, const std::string &name)
         if (matches.size() == 1) {
             match = matches[0];
         } else {
-            const NativeMapShape want_shape =
-                expected_native_map_shape(load.map_rules, name);
             if (want_shape.type >= 0) {
                 for (const MapMeta *candidate : matches) {
                     if (!map_matches_shape(*candidate, want_shape)) {

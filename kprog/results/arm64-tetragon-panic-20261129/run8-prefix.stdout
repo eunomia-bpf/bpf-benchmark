@@ -1,0 +1,87 @@
+
+/workspaces/kprog-raw/arm64-spark-objects-20261129/root.run8-20261126/artifacts/user/native-bpf/arm64/tetragon/bpf_generic_kprobe_v61.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000003340 <filter_char_buf_prefix>:
+    3340:      	str	x30, [sp, #-0x30]!
+    3344:      	stp	x22, x21, [sp, #0x10]
+    3348:      	stp	x20, x19, [sp, #0x20]
+    334c:      	stp	wzr, w0, [sp, #0x8]
+    3350:      	adrp	x0, 0x3000 <filter_char_buf_equal+0x250>
+		0000000000003350:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps
+    3354:      	mov	x19, x1
+    3358:      	add	x1, sp, #0xc
+    335c:      	ldr	x0, [x0]
+		000000000000335c:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps
+    3360:      	mov	w21, w2
+    3364:      	bl	0x3364 <filter_char_buf_prefix+0x24>
+		0000000000003364:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    3368:      	mov	x8, x0
+    336c:      	mov	x0, xzr
+    3370:      	cbz	w21, 0x33f4 <filter_char_buf_prefix+0xb4>
+    3374:      	cbz	x8, 0x33f4 <filter_char_buf_prefix+0xb4>
+    3378:      	adrp	x0, 0x3000 <filter_char_buf_equal+0x250>
+		0000000000003378:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps_heap
+    337c:      	add	x1, sp, #0x8
+    3380:      	mov	x22, x8
+    3384:      	ldr	x0, [x0]
+		0000000000003384:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps_heap
+    3388:      	bl	0x3388 <filter_char_buf_prefix+0x48>
+		0000000000003388:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    338c:      	cbz	x0, 0x33f4 <filter_char_buf_prefix+0xb4>
+    3390:      	cmp	w21, #0xff
+    3394:      	mov	w8, #0xff               // =255
+    3398:      	mov	x20, x0
+    339c:      	csel	w2, w21, w8, lo
+    33a0:      	lsl	w8, w2, #3
+    33a4:      	str	w8, [x0], #0x4
+    33a8:      	tbz	x19, #0x3f, 0x33c4 <filter_char_buf_prefix+0x84>
+    33ac:      	tbz	x19, #0x3f, 0x33d4 <filter_char_buf_prefix+0x94>
+    33b0:      	cmp	w21, #0x8
+    33b4:      	mov	x8, x22
+    33b8:      	b.hs	0x3404 <filter_char_buf_prefix+0xc4>
+    33bc:      	mov	w9, wzr
+    33c0:      	b	0x3420 <filter_char_buf_prefix+0xe0>
+    33c4:      	mov	w1, w2
+    33c8:      	mov	x2, x19
+    33cc:      	bl	0x33cc <filter_char_buf_prefix+0x8c>
+		00000000000033cc:  R_AARCH64_CALL26	bpf_probe_read_user
+    33d0:      	b	0x33dc <filter_char_buf_prefix+0x9c>
+    33d4:      	mov	w1, wzr
+    33d8:      	bl	0x33d8 <filter_char_buf_prefix+0x98>
+		00000000000033d8:  R_AARCH64_CALL26	memset
+    33dc:      	mov	x8, x22
+    33e0:      	mov	x0, x8
+    33e4:      	mov	x1, x20
+    33e8:      	bl	0x33e8 <filter_char_buf_prefix+0xa8>
+		00000000000033e8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    33ec:      	cmp	x0, #0x0
+    33f0:      	cset	w0, ne
+    33f4:      	ldp	x20, x19, [sp, #0x20]
+    33f8:      	ldp	x22, x21, [sp, #0x10]
+    33fc:      	ldr	x30, [sp], #0x30
+    3400:      	ret
+    3404:      	mov	x9, xzr
+    3408:      	ldr	x10, [x19, x9]
+    340c:      	str	x10, [x0, x9]
+    3410:      	add	x10, x9, #0x10
+    3414:      	add	x9, x9, #0x8
+    3418:      	cmp	x10, x2
+    341c:      	b.ls	0x3408 <filter_char_buf_prefix+0xc8>
+    3420:      	tbnz	w2, #0x2, 0x3430 <filter_char_buf_prefix+0xf0>
+    3424:      	tbnz	w2, #0x1, 0x3440 <filter_char_buf_prefix+0x100>
+    3428:      	tbz	w2, #0x0, 0x33e0 <filter_char_buf_prefix+0xa0>
+    342c:      	b	0x3450 <filter_char_buf_prefix+0x110>
+    3430:      	ldr	w10, [x19, w9, uxtw]
+    3434:      	str	w10, [x0, w9, uxtw]
+    3438:      	orr	w9, w9, #0x4
+    343c:      	tbz	w2, #0x1, 0x3428 <filter_char_buf_prefix+0xe8>
+    3440:      	ldrh	w10, [x19, w9, uxtw]
+    3444:      	strh	w10, [x0, w9, uxtw]
+    3448:      	add	w9, w9, #0x2
+    344c:      	tbz	w2, #0x0, 0x33e0 <filter_char_buf_prefix+0xa0>
+    3450:      	ldrb	w10, [x19, w9, uxtw]
+    3454:      	strb	w10, [x0, w9, uxtw]
+    3458:      	b	0x33e0 <filter_char_buf_prefix+0xa0>
+    345c:      	nop

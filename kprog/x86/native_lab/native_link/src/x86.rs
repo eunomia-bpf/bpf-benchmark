@@ -108,6 +108,11 @@ fn select_lookup_site(
     generic_target_addr: u64,
 ) -> Result<(String, Option<usize>, LookupSiteSpec)> {
     if let Some(map_name) = native_map_name {
+        // Full symbol identity wins over callsites whose kernel map names
+        // may collide after BPF_OBJ_NAME_LEN truncation.
+        if let Some(spec) = lookup_maps.get(map_name) {
+            return Ok((format!("map:{map_name}"), None, spec.clone()));
+        }
         if let Some((idx, spec)) = lookup_sites
             .iter()
             .enumerate()
@@ -4106,6 +4111,28 @@ mod tests {
             assert_eq!(output.callee_saved_mask, if preserve { 0 } else { 1 });
             assert_eq!(output.callee_saved_mask, if preserve { 0 } else { 1 });
         }
+        Ok(())
+    }
+
+    #[test]
+    fn full_map_descriptor_wins_over_truncated_callsite() -> Result<()> {
+        let outer = LookupSiteSpec {
+            kind: LookupKind::ArrayOfMaps, target_addr: 0, key_offset: 0,
+            max_entries: 8, elem_size: 8, index_mask: 7,
+            value_offset: 304, percpu_base_addr: 0,
+            map_name: Some("string_prefix_m".into()),
+        };
+        let name = "string_prefix_maps_heap";
+        let mut scratch = outer.clone();
+        scratch.kind = LookupKind::PerCpuArray;
+        scratch.max_entries = 1;
+        scratch.elem_size = 264;
+        scratch.map_name = Some(name.into());
+        let (_, _, selected) = select_lookup_site(
+            &[outer], &HashMap::from([(name.into(), scratch)]),
+            &mut [false], 0, Some(name), "local", 0x1111)?;
+        assert!(matches!(selected.kind, LookupKind::PerCpuArray));
+        assert_eq!(selected.elem_size, 264);
         Ok(())
     }
 

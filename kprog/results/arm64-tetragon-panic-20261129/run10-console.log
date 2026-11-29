@@ -1,0 +1,63 @@
+{"app": "tetragon/observer", "event": "app_start", "runner": "tetragon", "workload": "stress_ng_tetragon_policy_hot"}
+{"app": "tetragon/observer", "event": "measurement_start", "phase": "baseline", "runner": "tetragon", "samples": 3, "workload": "stress_ng_tetragon_policy_hot"}
+{"app": "tetragon/observer", "event": "measurement_done", "phase": "baseline", "runner": "tetragon", "status": "ok"}
+{"app": "tetragon/observer", "event": "rejit_skipped", "runner": "tetragon"}
+{"app": "tetragon/observer", "event": "measurement_start", "phase": "post_rejit", "runner": "tetragon", "samples": 3, "workload": "stress_ng_tetragon_policy_hot"}
+[  793.673982] Unable to handle kernel paging request at virtual address 00007dfe423bc9b0
+[  793.673982] Unable to handle kernel paging request at virtual address 00007dfe423bc9b0
+[  793.673986] Mem abort info:
+[  793.673986]   ESR = 0x0000000096000044
+[  793.673987]   EC = 0x25: DABT (current EL), IL = 32 bits
+[  793.673988] Mem abort info:
+[  793.673988]   SET = 0, FnV = 0
+[  793.673989]   ESR = 0x0000000096000044
+[  793.673989]   EA = 0, S1PTW = 0
+[  793.673989]   EC = 0x25: DABT (current EL), IL = 32 bits
+[  793.673989]   FSC = 0x04: level 0 translation fault
+[  793.673990]   SET = 0, FnV = 0
+[  793.673990] Data abort info:
+[  793.673990]   EA = 0, S1PTW = 0
+[  793.673991]   ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+[  793.673991]   FSC = 0x04: level 0 translation fault
+[  793.673991] Data abort info:
+[  793.673992]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+[  793.673992]   ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+[  793.673992]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+[  793.673992]   GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+[  793.673993]   GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+[  793.673993] user pgtable: 4k pages, 48-bit VAs, pgdp=00000001165ca000
+[  793.673994] user pgtable: 4k pages, 48-bit VAs, pgdp=0000000114433000
+[  793.673994] [00007dfe423bc9b0] pgd=0000000000000000, p4d=0000000000000000
+[  793.673995] [00007dfe423bc9b0] pgd=0000000000000000, p4d=0000000000000000
+[  793.673995] 
+[  793.673996] 
+[  793.673997] Internal error: Oops: 0000000096000044 [#1]  SMP
+[  793.685933] Modules linked in: bpf_arm64_native_lab(OE) bpf_preload
+[  793.686500] CPU: 1 UID: 0 PID: 638 Comm: tetragon Tainted: G           OE       7.0.0-rc2+ #4 PREEMPTLAZY 
+[  793.687335] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  793.687806] Hardware name: linux,dummy-virt (DT)
+[  793.688235] pstate: 834003c5 (Nzcv DAIF +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+[  793.688844] pc : bpf_prog_acce632fa2867084_generic_kprobe_+0x1710/0x3590
+[  793.689414] lr : bpf_prog_acce632fa2867084_generic_kprobe_+0x6e0/0x3590
+[  793.689981] sp : ffff8000877d38a0
+[  793.690263] x29: 0000000000005ea0 x28: 0000000000000004 x27: ffff0000d3de6150
+[  793.690894] x26: ffff8000877d39a0 x25: 0000000000000020 x24: 0000000000000020
+[  793.691501] x23: 0000000000000000 x22: ffff0000deacca00 x21: 0000000000000082
+[  793.692160] x20: 00007dfe423bc9b0 x19: fffffdffbf482d10 x18: 0000000000000000
+[  793.692762] x17: 0000000000000004 x16: ffff80008666514c x15: ffff0000c2f0fd30
+[  793.693394] x14: ffff8000877bd000 x13: 000000000000002f x12: 0000000000000f7e
+[  793.694055] x11: ffff0000c118aac8 x10: 0000000004000100 x9 : 0000000000000000
+[  793.694714] x8 : 0000000000000410 x7 : 0000000000000000 x6 : 000000b8c9c563a0
+[  793.695408] x5 : 0000000000000001 x4 : 00000000ffffffff x3 : ffff0000c1e28000
+[  793.696080] x2 : 0000000000000082 x1 : ffff8000877d38a8 x0 : 00007dfe423bc9b0
+[  793.696714] Call trace:
+[  793.696949]  bpf_prog_acce632fa2867084_generic_kprobe_+0x1710/0x3590 (P)
+[  793.697545] Code: 52801fe8 aa0003f4 1a8832a2 531d7048 (b8004408) 
+[  793.698088] ---[ end trace 0000000000000000 ]---
+[  793.698483] Kernel panic - not syncing: Oops: Fatal exception
+[  793.698986] SMP: stopping secondary CPUs
+[  794.804494] SMP: failed to stop secondary CPUs 3
+[  794.804931] Kernel Offset: disabled
+[  794.805242] CPU features: 0x2000000,001e0005,93630581,357e7667
+[  794.805731] Memory Limit: none
+[  794.806023] Rebooting in 30 seconds..

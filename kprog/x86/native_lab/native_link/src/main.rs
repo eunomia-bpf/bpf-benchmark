@@ -2337,10 +2337,10 @@ fn rewrite_arm64_pass(
                         // the helper, which dispatches on the map.
                         let lookup_site = if reloc.target_name == "bpf_map_lookup_elem" {
                             reg_map_names[0].as_ref().and_then(|name| {
-                                lookup_sites
+                                lookup_maps.get(name).or_else(|| lookup_sites
                                     .iter()
                                     .find(|s| x86::lookup_site_matches_native_map(s, name))
-                                    .or_else(|| name.ends_with("#inner").then(|| lookup_maps.get(name)).flatten())
+                                )
                             })
                         } else {
                             None
