@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'map-ops-installed'
 CHECK = ROOT / 'kprog/results/core-header-route-20261128/x86-check-map-ops-20261129-controller.json'
-TAGS = {'d9601a7cf35a5c65': 'root', '4251bef566d8ab30': 'arg'}
+TARGETS = {('d9601a7cf35a5c65', '5', 'generic_tracepo'): 'root',
+           ('4251bef566d8ab30', '5', 'generic_tracepo'): 'arg'}
 
 
 def now():
@@ -25,7 +26,7 @@ def now():
 
 def installed(log):
     pending, found = {}, {}
-    for line in log.read_text().splitlines():
+    for line in log.read_text().split('\n')[:-1]:
         stamp = re.match(r'^\[([\d.]+) pid=(\d+) tid=(\d+)\] (.*)$', line)
         if not stamp:
             continue
@@ -39,12 +40,14 @@ def installed(log):
             pending[thread]['native'] = event
         elif message.startswith('native-loader replaced prog=') and thread in pending:
             row = pending.pop(thread)
-            if 'native' not in row or row['original']['fields']['tag'] not in TAGS:
+            original = row['original']['fields']
+            identity = (original['tag'], original['type'], original['name'])
+            if 'native' not in row or identity not in TARGETS:
                 continue
             if fields['native_fd'] != row['native']['fields']['fd'] or fields['original_fd'] != row['original']['fields']['fd']:
                 raise ValueError(('load identity mismatch', row, event))
             row['installed'] = event
-            found[TAGS[row['original']['fields']['tag']]] = row
+            found[TARGETS[identity]] = row
     return found
 
 

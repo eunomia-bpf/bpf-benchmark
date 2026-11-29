@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-29T19:36:28.691353+00:00",
+  "source_commit": "076fcc1928fb73f6ddfaff51a015ce8214873073",
+  "input": "corpus/results/x86_kvm_corpus_20261129_155140_665650/details/shim-logs/tetragon__observer.post_rejit.log",
+  "expected_from_retained_tracepoint_dumps": {
+    "root": 708,
+    "arg": 714
+  },
+  "actual_tag_only_selection": {
+    "root": 708,
+    "arg": 724
+  },
+  "failure": "same tag4251bef566d8ab30 also belongs to type17 generic_rawtp_f, which overwrote desired type5 generic_tracepo",
+  "assertion_failed": true,
+  "capture_job_launched": false,
+  "fix": "Diagnostic identity is original tag,type,name plus paired pid/tid/FD load markers; only newline-terminated log records parsed. Existing check unaffected."
+}
