@@ -13,7 +13,7 @@ retry-otel:
 	install -d otel-retry/logs
 	@rc=0; flock -s /workspaces/.agent-state/kprog-lanes/locks/image \
 	  flock -x /workspaces/.agent-state/kprog-lanes/locks/batch \
-	  $(MAKE) -f /workspaces/repository/kprog/perf/one-image/Makefile check \
+	  make -f /workspaces/repository/kprog/perf/one-image/Makefile check \
 	  ORDER=otelcol-ebpf-profiler/profiling CPUS=16-19 \
 	  LOGS=/workspaces/repository/kprog/results/native-variation-profile-20261129/otel-retry/logs \
 	  VNG_FLAGS=--verbose > otel-retry/make.log 2>&1 || rc=$$?; \
