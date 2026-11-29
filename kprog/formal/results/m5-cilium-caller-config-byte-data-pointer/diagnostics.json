@@ -1,0 +1,14 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "cb079ed915fbcc8be24cce93a555170d8ab1f9addca58fce25f6275eb6b5796c",
+    "exit": 1,
+    "reason": "Actual first pointer check proves current-world union layout and both actual table/field load lemmas, then generic eq_value cannot discharge read-after-set premise because custom decide-only discharger cannot reduce arbitrary input PTree. Restore normal recursive simp premise discharge for main transition proof, as accepted original tag walk; separate closed-id actualWidth proof unchanged/defaultlimits/same34steps."
+  },
+  {
+    "stage": 2,
+    "source_sha256": "305cc41a087026f76f3b64e0fb8d3af37d03752b02b956227179e83c2d76f9cb",
+    "exit": 1,
+    "reason": "Actual second pointer check advances past register compare/table/field reads, then generic cast_pointer cannot infer output-only source block. Bind actual src as first theorem parameter and explicitly specialize that src in transition simplifier; same current-pointer observations/34 original steps/defaultlimits, no premise or semantic changes."
+  }
+]
