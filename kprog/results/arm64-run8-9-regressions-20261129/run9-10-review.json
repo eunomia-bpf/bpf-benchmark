@@ -206,5 +206,154 @@
     }
   },
   "scope": "Retained run9/run10 stats-on counters. All rows/zero counts are preserved in full reports. Baseline controls match type/name/xlated size, not verified tags or attachments. Run10 also includes ARM global-binding corrections, so this is not an isolated single-commit experiment. Native decrease and baseline movement are separate observations. Tetragon run10 panicked in both arms and is not made successful by these other-app results. No code identity or complete executed-path attribution is inferred from unchanged lengths. No benchmark rerun or image/source change.",
-  "raw_manifest": "kprog/results/arm64-run8-9-regressions-20261129/run9-10-raw-manifest.json"
+  "raw_manifest": "kprog/results/arm64-run8-9-regressions-20261129/run9-10-raw-manifest.json",
+  "open_native_increase": {
+    "key": [
+      17,
+      "trace_sys_exit",
+      "69b76d052177f5ff",
+      13744
+    ],
+    "before": {
+      "key": [
+        17,
+        "trace_sys_exit",
+        "69b76d052177f5ff",
+        13744
+      ],
+      "rows": [
+        {
+          "bytes_jited": 7424,
+          "bytes_xlated": 16,
+          "id": 217,
+          "name": "trace_sys_exit",
+          "run_cnt_delta": 596222230,
+          "run_time_ns_delta": 168219482976,
+          "type": "raw_tracepoint",
+          "installation": {
+            "original": {
+              "kind": "original",
+              "fd": 23,
+              "id": 216,
+              "type": 17,
+              "name": "trace_sys_exit",
+              "tag": "69b76d052177f5ff",
+              "jited_bytes": 8240,
+              "xlated_bytes": 13744,
+              "line": 573,
+              "seconds": 773.060497
+            },
+            "native": {
+              "kind": "native",
+              "fd": 198,
+              "id": 217,
+              "type": 17,
+              "name": "trace_sys_exit",
+              "tag": "59f4a931744dcdc6",
+              "jited_bytes": 7424,
+              "xlated_bytes": 16,
+              "line": 574,
+              "seconds": 773.060869
+            },
+            "load_start_line": 571,
+            "pid": 7117
+          }
+        }
+      ],
+      "calls": 596222230,
+      "time_ns": 168219482976,
+      "ns_per_call": 282.14225252218455,
+      "call_fraction": 0.21161077637991688,
+      "aggregate_contribution_ns": 59.704341105798036
+    },
+    "after": {
+      "key": [
+        17,
+        "trace_sys_exit",
+        "69b76d052177f5ff",
+        13744
+      ],
+      "rows": [
+        {
+          "bytes_jited": 7424,
+          "bytes_xlated": 16,
+          "id": 217,
+          "name": "trace_sys_exit",
+          "run_cnt_delta": 534257701,
+          "run_time_ns_delta": 194976808592,
+          "type": "raw_tracepoint",
+          "installation": {
+            "original": {
+              "kind": "original",
+              "fd": 5,
+              "id": 216,
+              "type": 17,
+              "name": "trace_sys_exit",
+              "tag": "69b76d052177f5ff",
+              "jited_bytes": 8232,
+              "xlated_bytes": 13744,
+              "line": 573,
+              "seconds": 771.375886
+            },
+            "native": {
+              "kind": "native",
+              "fd": 198,
+              "id": 217,
+              "type": 17,
+              "name": "trace_sys_exit",
+              "tag": "59f4a931744dcdc6",
+              "jited_bytes": 7424,
+              "xlated_bytes": 16,
+              "line": 574,
+              "seconds": 771.376548
+            },
+            "load_start_line": 571,
+            "pid": 20970
+          }
+        }
+      ],
+      "calls": 534257701,
+      "time_ns": 194976808592,
+      "ns_per_call": 364.9489903974262,
+      "call_fraction": 0.21148464806200828,
+      "aggregate_contribution_ns": 77.18110879478492
+    },
+    "baseline_shape_control": {
+      "before": {
+        "rows": [
+          {
+            "bytes_jited": 8240,
+            "bytes_xlated": 13744,
+            "id": 25,
+            "name": "trace_sys_exit",
+            "run_cnt_delta": 523634285,
+            "run_time_ns_delta": 289820763808,
+            "type": "raw_tracepoint"
+          }
+        ],
+        "calls": 523634285,
+        "time_ns": 289820763808,
+        "ns_per_call": 553.4793502071775,
+        "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+      },
+      "after": {
+        "rows": [
+          {
+            "bytes_jited": 8240,
+            "bytes_xlated": 13744,
+            "id": 25,
+            "name": "trace_sys_exit",
+            "run_cnt_delta": 490088086,
+            "run_time_ns_delta": 301267014672,
+            "type": "raw_tracepoint"
+          }
+        ],
+        "calls": 490088086,
+        "time_ns": 301267014672,
+        "ns_per_call": 614.720135579872,
+        "scope": "Type/name/xlated-size match only; baseline tag and attachment identity are unavailable."
+      }
+    },
+    "scope": "Native increase remains after considering baseline movement, but input mix, host variation and live map/attachment differences are not isolated. Next compare reachable static code and load bindings for this group; no production patch or new timing run justified by counters alone."
+  }
 }
