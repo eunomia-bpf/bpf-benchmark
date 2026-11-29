@@ -1,0 +1,156 @@
+{
+  "scope": "actual original current byte read through memory value and load value continuation",
+  "parent_commit": "80b89ce15e6a2650cbfadbb4f2f69c744b2b1a8a",
+  "sources": {
+    "Arm64CiliumCallerConfigByteDataRead": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean",
+      "sha256": "7031f9dbe6921c03b037ec59bf01f9d698914a1563e72bc8e944c45563c5b588"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-read/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-data-read/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.959104299545288,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRead"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRead"
+      ],
+      "exit": 0,
+      "seconds": 3.310793876647949,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.703265905380249,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-read/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-data-read/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3747828006744385,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1847,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteDataRead": [
+      "source",
+      "finish",
+      "execute",
+      "value"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "3b6e61d3d14d772f340574ad6b9c0f9bdcb2ae2ac2acf10d4edab30302bc1c93",
+      "exit": 1,
+      "reason": "Actual first compiler error is reserved local token in Parts extraction; dependent continuation/source errors follow missing Parts. Rename ONLY local binder/references to localCont; original source/79candidate composition/heap/defaultlimits unchanged."
+    }
+  ],
+  "observations": "Original dispatch21/current-pointer34/actualmemcpy-localread11/originalpostcopycontinuation13 compose79source transitions through original671load_value. SAMEactualStoreBytes effect constructedfromcurrentrawsourceByte/destWritable/local38binding, actualwidth1-offset0 frames derivedfromoriginalresultEnv definitions/current3unitge. ArbitrarypostFFIheap retaineduntilrealcopy; finalheap isactualcopy.after. No provider purity/frame/availability/accessidentity/completedreader Run/afterRep/nativeagreement. W9writer/nativebyteevent/runtimeworld/CBZ/wholeP remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
