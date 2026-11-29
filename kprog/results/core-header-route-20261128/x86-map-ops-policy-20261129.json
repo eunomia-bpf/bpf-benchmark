@@ -1,0 +1,536 @@
+{
+  "utc": "2026-11-29T19:53:14.307119+00:00",
+  "image": "sha256:2f22f89c858a5c67a72be81fae0d52be6bfe7f7faf861a3f3035d672e449fa77",
+  "source_header": "/workspaces/repository/vendor/bpf/tetragon/bpf/lib/policy_stats.h",
+  "actions": {
+    "POLICY_INVALID_ACT_": 0,
+    "POLICY_POST": 1,
+    "POLICY_SIGNAL": 2,
+    "POLICY_MONITOR_SIGNAL": 3,
+    "POLICY_OVERRIDE": 4,
+    "POLICY_MONITOR_OVERRIDE": 5,
+    "POLICY_NOTIFY_ENFORCER": 6,
+    "POLICY_MONITOR_NOTIFY_ENFORCER": 7,
+    "POLICY_SET": 8,
+    "POLICY_MONITOR_SET": 9
+  },
+  "phases": {
+    "baseline": {
+      "window": [
+        100.46066,
+        110.565275
+      ],
+      "rows": [
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/baseline-work/maps/snapshot.json",
+          "uptime": 105.53,
+          "inside_window": true,
+          "stress_pids": [
+            1885,
+            1886,
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1897,
+            1898
+          ],
+          "maps": [
+            {
+              "id": 257,
+              "post": 823
+            },
+            {
+              "id": 514,
+              "post": 823
+            },
+            {
+              "id": 813,
+              "post": 804
+            },
+            {
+              "id": 1338,
+              "post": 0
+            },
+            {
+              "id": 1416,
+              "post": 0
+            },
+            {
+              "id": 1831,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 2450
+        },
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/baseline-start/maps/snapshot.json",
+          "uptime": 110.81,
+          "inside_window": false,
+          "stress_pids": [],
+          "maps": [
+            {
+              "id": 257,
+              "post": 823
+            },
+            {
+              "id": 514,
+              "post": 823
+            },
+            {
+              "id": 813,
+              "post": 804
+            },
+            {
+              "id": 1338,
+              "post": 0
+            },
+            {
+              "id": 1416,
+              "post": 0
+            },
+            {
+              "id": 1831,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 2450
+        },
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/baseline-late/maps/snapshot.json",
+          "uptime": 113.0,
+          "inside_window": false,
+          "stress_pids": [],
+          "maps": [
+            {
+              "id": 257,
+              "post": 823
+            },
+            {
+              "id": 514,
+              "post": 823
+            },
+            {
+              "id": 813,
+              "post": 804
+            },
+            {
+              "id": 1338,
+              "post": 0
+            },
+            {
+              "id": 1416,
+              "post": 0
+            },
+            {
+              "id": 1831,
+              "post": 0
+            },
+            {
+              "id": 2272,
+              "post": 0
+            },
+            {
+              "id": 2381,
+              "post": 0
+            },
+            {
+              "id": 2457,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 2450
+        }
+      ],
+      "within_window_growth": [
+        {
+          "map_id": 257,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 823
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 514,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 823
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 813,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 804
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1338,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1416,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 1831,
+          "observations": [
+            {
+              "uptime": 105.53,
+              "post": 0
+            }
+          ],
+          "growth": null
+        }
+      ]
+    },
+    "post_rejit": {
+      "window": [
+        167.047956,
+        310.762469
+      ],
+      "rows": [
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/post_rejit-start/maps/snapshot.json",
+          "uptime": 168.6,
+          "inside_window": true,
+          "stress_pids": [],
+          "maps": [
+            {
+              "id": 3800,
+              "post": 935
+            },
+            {
+              "id": 4075,
+              "post": 61
+            },
+            {
+              "id": 4395,
+              "post": 785
+            },
+            {
+              "id": 4959,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 1781
+        },
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/post_rejit-late/maps/snapshot.json",
+          "uptime": 175.61,
+          "inside_window": true,
+          "stress_pids": [],
+          "maps": [
+            {
+              "id": 3800,
+              "post": 935
+            },
+            {
+              "id": 4075,
+              "post": 61
+            },
+            {
+              "id": 4395,
+              "post": 785
+            },
+            {
+              "id": 4959,
+              "post": 0
+            },
+            {
+              "id": 5043,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 1781
+        },
+        {
+          "path": "/workspaces/repository/kprog/results/core-header-route-20261128/x86-check-map-ops-20261129/observations/x86_kvm_corpus_20261129_193821_116141/post_rejit-work/maps/snapshot.json",
+          "uptime": 303.07,
+          "inside_window": true,
+          "stress_pids": [
+            2317,
+            2318,
+            2319,
+            2320,
+            2321,
+            2322,
+            2323,
+            2324,
+            2325,
+            2326,
+            2327,
+            2328,
+            2329,
+            2330
+          ],
+          "maps": [
+            {
+              "id": 3800,
+              "post": 935
+            },
+            {
+              "id": 4075,
+              "post": 61
+            },
+            {
+              "id": 4395,
+              "post": 785
+            },
+            {
+              "id": 4959,
+              "post": 0
+            },
+            {
+              "id": 5043,
+              "post": 0
+            },
+            {
+              "id": 5485,
+              "post": 0
+            },
+            {
+              "id": 5956,
+              "post": 0
+            },
+            {
+              "id": 6071,
+              "post": 0
+            },
+            {
+              "id": 6152,
+              "post": 0
+            },
+            {
+              "id": 6238,
+              "post": 0
+            },
+            {
+              "id": 6287,
+              "post": 0
+            },
+            {
+              "id": 6370,
+              "post": 0
+            },
+            {
+              "id": 6489,
+              "post": 0
+            },
+            {
+              "id": 7041,
+              "post": 0
+            }
+          ],
+          "recorded_post_total": 1781
+        }
+      ],
+      "within_window_growth": [
+        {
+          "map_id": 3800,
+          "observations": [
+            {
+              "uptime": 168.6,
+              "post": 935
+            },
+            {
+              "uptime": 175.61,
+              "post": 935
+            },
+            {
+              "uptime": 303.07,
+              "post": 935
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4075,
+          "observations": [
+            {
+              "uptime": 168.6,
+              "post": 61
+            },
+            {
+              "uptime": 175.61,
+              "post": 61
+            },
+            {
+              "uptime": 303.07,
+              "post": 61
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4395,
+          "observations": [
+            {
+              "uptime": 168.6,
+              "post": 785
+            },
+            {
+              "uptime": 175.61,
+              "post": 785
+            },
+            {
+              "uptime": 303.07,
+              "post": 785
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 4959,
+          "observations": [
+            {
+              "uptime": 168.6,
+              "post": 0
+            },
+            {
+              "uptime": 175.61,
+              "post": 0
+            },
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 5043,
+          "observations": [
+            {
+              "uptime": 175.61,
+              "post": 0
+            },
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": 0
+        },
+        {
+          "map_id": 5485,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 5956,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6071,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6152,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6238,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6287,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6370,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 6489,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        },
+        {
+          "map_id": 7041,
+          "observations": [
+            {
+              "uptime": 303.07,
+              "post": 0
+            }
+          ],
+          "growth": null
+        }
+      ]
+    }
+  },
+  "scope": "Sparse policy snapshots and observed stress PIDs. Map sets can grow during startup. Growth uses matching map IDs inside the measurement window; later observations remain explicitly outside that window. Worker results and native program activity are separate observations."
+}

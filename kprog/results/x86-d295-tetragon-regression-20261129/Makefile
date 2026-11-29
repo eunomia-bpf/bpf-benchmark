@@ -51,3 +51,7 @@ map-ops-installed-review:
 .PHONY: map-ops-policy
 map-ops-policy:
 	python3 ../core-header-route-20261128/review_policy_work.py x86-check-map-ops-20261129 x86-map-ops-policy-20261129
+
+.PHONY: map-ops-final
+map-ops-final:
+	python3 collect_map_ops_final.py
