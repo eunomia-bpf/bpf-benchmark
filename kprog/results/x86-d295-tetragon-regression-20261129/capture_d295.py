@@ -71,8 +71,12 @@ def host(dry):
     command = ['make', '-f', str(ENTRY), 'check', 'ORDER=tetragon/observer',
         'CPUS=16-19', 'LOGS='+str(OUT/'logs'), 'VNG_FLAGS=--console '+PORT+' --verbose']
     if dry:
+        # Check's shell loop embeds recursive make; dry-run the underlying
+        # corpus recipe without creating spurious check.log case receipts.
+        dry_command = command.copy()
+        dry_command[3:5] = ['corpus', 'APPS=tetragon/observer']
         with (HERE/'capture-dry-run.stdout').open('xb') as stdout, (HERE/'capture-dry-run.stderr').open('xb') as stderr:
-            result = subprocess.run(command[:1]+['-n']+command[1:], cwd=ROOT, stdout=stdout, stderr=stderr)
+            result = subprocess.run(dry_command[:1]+['-n']+dry_command[1:], cwd=ROOT, stdout=stdout, stderr=stderr)
         result.check_returncode()
         return
     OUT.mkdir()

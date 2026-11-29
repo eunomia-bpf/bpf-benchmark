@@ -83,7 +83,7 @@ def main():
                 bytes_equal_after_recorded_symbol_rebinding=aa == ba,
                 call_target_classes_equal=calls(a) == calls(b), before_calls=calls(a), after_calls=calls(b),
                 before_symbol_targets=[dict(offset=c['offset'], name=old_names[c['target']]) for c in a['calls']],
-                after_symbol_targets=[dict(offset=c['offset'], name=new_names[c['target']]) for c in b['calls']])))
+                after_symbol_targets=[dict(offset=c['offset'], name=new_names[c['target']]) for c in b['calls']]))
     timing = json.loads((HERE/'comparison.json').read_text())
     lengths = []
     instances = []
