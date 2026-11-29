@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters.represents
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters.represents
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters.paired
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters.paired

@@ -1,0 +1,156 @@
+{
+  "scope": "actual STP complete after-register relation and native-step stack-region pairing",
+  "parent_commit": "d0a0318743fa06c73fed384a487964a6d41beb0c",
+  "sources": {
+    "Arm64CiliumCallerMOVSTPRegisters": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPRegisters.lean",
+      "sha256": "bcd580044d2d98de5cc5eef2b977a5a16759d320e38369200ef84e492516fdf8"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-registers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-stp-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.7281060218811035,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.0345447063446045,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5514657497406006,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-stp-registers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-stp-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3684661388397217,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1819,
+  "root_queries": {
+    "Arm64CiliumCallerMOVSTPRegisters": [
+      "represents",
+      "paired"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "9d357a41b734d1f5920be1fa53566b6564b15deaa418d10d05ea84d10d55be58",
+      "failure": "Actual GPR/SFP/FLAG constructor-distinctness side-goals have free variables, so decide +kernel requires closedtype. Replace ONLY those three proofs by intro equality; cases equality (constructor disjointness). SameStateFieldframe/statements/actualStores/limits.",
+      "source": "stage1-source.lean",
+      "log": "stage1.log.gz",
+      "receipt": "stage1-failure.json"
+    }
+  ],
+  "observations": "SAMEactualfourStores/allsource-readerframes andactualNativeSTP.Effects/frame deriveCOMPLETEafterCodeRegisters31GPR/SP/32vectors/NZCV, unchangedprogramtransportsCODE9coordinateswithoutidentitylabels. IncomingfullRep/actualcurrentheader-table-cell-vectorresources only, nofinalRep/nativeagreement/Run/purityoracle. Pairedtheorem DERIVESnativeEffects/Reference.step fromactualcurrentprofile/permitted16/SPaligned/noerror/origin+4/realcodefetch andreturnsSAMEafterRep+32byteRegion withoperandsfromactualtag0reads; bothpairgranularities retained.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next SAMESource.execute witnesses feedactualfourStores into pairedtheorem, givingoriginalClightrun+oneactualnativeSTPstep/fullRep/32byteRegion. ThenactualsuccessorADRP_GOTlabel8/MOVlabelc/currentFFIheapworld/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
