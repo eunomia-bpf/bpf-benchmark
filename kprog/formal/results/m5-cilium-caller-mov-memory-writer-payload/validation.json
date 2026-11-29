@@ -1,0 +1,153 @@
+{
+  "scope": "current three-unit volatile payload store builtin and original payload loop",
+  "parent_commit": "bb5be867e4522998f8cb67723334f874e27d91d5",
+  "sources": {
+    "Arm64CiliumCallerMOVMemoryWriterPayload": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+      "sha256": "ac15907111dd30dedc173232724637358385c8eb935d51a9382540004e58e804"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-payload/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-memory-writer-payload/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 85.60945081710815,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPayload"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPayload"
+      ],
+      "exit": 0,
+      "seconds": 85.58337354660034,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5599682331085205,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-memory-writer-payload/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-memory-writer-payload/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3539071083068848,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1756,
+  "root_queries": {
+    "Arm64CiliumCallerMOVMemoryWriterPayload": [
+      "nonvolatile",
+      "arguments_value",
+      "write",
+      "bound_frame",
+      "word_value",
+      "builtin",
+      "advance",
+      "from_unmaterialize"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Re-prove current actual three-unit complete global qualifier fold and Senv nonvolatile certificate, without transporting old two-unit execution. Actual original EF_vstore Mint64 syntax/types/arguments and loop retained. Current index0 and unmaterialization result derive payload0 and actual allocated payload cell0. Only selected Mint64Writable at reached word.after yields same Store/readback/current795fresh/caller/other-block/access/frontier frames. Current builtin nonvol transition emits E0, original loop consumes same Store and leaves TempEnv unchanged; current unmaterialization35 plus original payload5 compose Star/E0 with both actual word and payload Store witnesses.",
+  "axiom_scope": "actual8queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Next actual tagword read-modify-write/shift/tagloop and firstSTR completion/STP/code-aware MOV_l_c. Actual materialized word remains arbitrary returned base; relative payload0 does not imply native LR code address0. ActualFFI/provenance/guestmapping/aliases/helperGOT/wholeP/O1O2O4/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
