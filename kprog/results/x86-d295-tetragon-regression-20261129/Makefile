@@ -1,4 +1,4 @@
-.PHONY: cilium-timeout placement layout tetragon-policy tail-updates
+.PHONY: cilium-timeout placement layout tetragon-policy tail-updates load-activity
 cilium-timeout:
 	python3 cilium_timeout.py
 
@@ -13,3 +13,6 @@ tetragon-policy:
 
 tail-updates:
 	python3 tail_updates.py
+
+load-activity:
+	python3 compare_load_activity.py
