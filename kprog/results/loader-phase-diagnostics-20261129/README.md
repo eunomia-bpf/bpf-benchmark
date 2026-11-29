@@ -33,3 +33,5 @@ python3 kprog/results/native-local-data-20261128/check_arm_apps.py arm-regressio
 ```
 
 Each long step uses setsid/nohup and retains its own launch log. Image and root steps use imageEX; the functional check uses imageSH/CPUs16-19/default4vCPU8GiB/1x10s/stats-on. These commands describe subsequent execution, with outcomes recorded by their actual controllers. Root retirement is recorded in the cleanup log when activation is launched. The current ARM root remains in use as preserved until then.
+
+ARM component job2020382 completed at06:04:29.981400Z with all four commands rc0: context compiler994880B (existing Make target up to date), native-link2692960B, stripped runtime loader1057368B, all ELF AArch64. The x86 image remains518695727325. Raw controller/build0–3logs are published under `native-local-data-20261128/arm-regression-diagnostics-20261129-components`. The next existing image recipe replaces the single ARM43f image with these canonical products under imageEX, then verifies packaged bytes; actual new-image identity follows that controller.
