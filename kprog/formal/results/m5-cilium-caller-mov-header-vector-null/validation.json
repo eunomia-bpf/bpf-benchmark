@@ -1,0 +1,155 @@
+{
+  "scope": "current linked64header vector NULL stores and same fixed-header prefix composition",
+  "parent_commit": "01e24f00f48942ad46ef6c06d0b83d9cb1d7f824",
+  "sources": {
+    "Arm64CiliumCallerMOVHeaderVectorNull": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderVectorNull.lean",
+      "sha256": "19dabdc06a358dab4dd0352458b871dcb5ad3a49750f71965473c211ac19f7af"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-header-vector-null/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-mov-header-vector-null/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 126.88674879074097,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHeaderVectorNull"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerMOVHeaderVectorNull"
+      ],
+      "exit": 0,
+      "seconds": 124.73070883750916,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5491220951080322,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "results/m5-cilium-caller-mov-header-vector-null/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-mov-header-vector-null/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3869526386260986,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1731,
+  "root_queries": {
+    "Arm64CiliumCallerMOVHeaderVectorNull": [
+      "layout",
+      "allocation_range",
+      "array_values",
+      "target_locations",
+      "rhs_value",
+      "store",
+      "visit",
+      "run_rows",
+      "execute",
+      "from_header"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Current3unit headerlookup/vector_lo96/vector_hi352/size>=608 independently kernel checked from originalcompositeDATA; current795allocator extends SAMEheader rights to[96,608). Currentarraydecay/lvalues/RHS rederived. ONLYactualbeforeheap localMint64slotrights derive originalVlong0 NULL Store/readback/other63slots/first12fixedheaderfields/otherblocks/rawframe/access/frontier and3source steps.64rows192steps transportremainingrights by realstoreframes; SAME12headerheap/temps composes228steps preservingactualfixedpointervalues. No oldge/execution/providerpurity/initialwholeaccess/nativeagreement assumed.",
+  "axiom_scope": "actual10queries checked against existing base/importedCompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "OriginalHeaderVectorNullSource.after is16header-tailassignments, then actual_i setup/vectorpointerloop. Remainingtail/sourcepaths/nativeFFI-guestmemory/wholeP/O1O2O4/recount open; no provideravailability/purity/initialwholeaccess/nativeagreement asserted.",
+  "resource_assignment": "CPUs20-23; LEAN_NUM_THREADS4/directLeanj4/nice0/48GiB/default200kheartbeat-512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB; coordinator2026-11-29T09:17Z",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
