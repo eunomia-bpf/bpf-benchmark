@@ -15,6 +15,7 @@ import tarfile
 ROOT = Path('/workspaces/repository')
 BASE = Path('/workspaces/.agent-state/kprog-ck')
 out = Path(sys.argv[1])
+native = Path(sys.argv[2]) if len(sys.argv) > 2 else BASE / 'verified-loader/trusted-native.o'
 cases = []
 for kind in ('xdp', 'tc'):
     case = out / kind
@@ -27,7 +28,7 @@ for kind in ('xdp', 'tc'):
                '--loader', str(BASE / 'verified-loader/trusted-native-loader'),
                '--execution-mode', 'checked-sim-c', '--run',
                str(BASE / 'verified-loader/trusted-service-client'),
-               str(BASE / 'verified-loader/trusted-native.o'), kind]
+               str(native), kind]
     result = subprocess.run(command, text=True, capture_output=True,
                             env=dict(os.environ, CLANG=str(ROOT / 'kprog/stock-path/bin/clang'),
                                      BPFREJIT_NATIVE_LINK_BINARY=str(ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link')))

@@ -2665,7 +2665,7 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
         }
         return kernel_btf.get();
     };
-    std::unordered_map<uint32_t, int> map_fds, readonly_fds;
+    std::unordered_map<uint32_t, int> map_fds, data_fds;
     section = nullptr;
     while ((section = elf_nextscn(elf.get(), section))) {
         GElf_Shdr relocations{};
@@ -2734,13 +2734,16 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
             if (symbol.st_shndx != SHN_UNDEF) {
                 GElf_Shdr data_section{};
                 Elf_Scn *data_scn = elf_getscn(elf.get(), symbol.st_shndx);
-                if (!data_scn || !gelf_getshdr(data_scn, &data_section) ||
-                    data_section.sh_type != SHT_PROGBITS ||
-                    (data_section.sh_flags & (SHF_ALLOC | SHF_WRITE | SHF_EXECINSTR)) != SHF_ALLOC)
-                    fail("defined source proof relocation is not readonly data");
+                if (!data_scn || !gelf_getshdr(data_scn, &data_section))
+                    fail("read defined source proof data section");
                 size_t names = 0;
                 if (elf_getshdrstrndx(elf.get(), &names)) fail("read proof section names");
                 const char *data_name = elf_strptr(elf.get(), names, data_section.sh_name);
+                const bool scratch = data_name && !std::strcmp(data_name, ".bss.kprog_stack");
+                if (data_section.sh_type != (scratch ? SHT_NOBITS : SHT_PROGBITS) ||
+                    (data_section.sh_flags & (SHF_ALLOC | SHF_WRITE | SHF_EXECINSTR)) !=
+                        (scratch ? SHF_ALLOC | SHF_WRITE : SHF_ALLOC))
+                    fail("defined source proof relocation is not readonly data or private stack scratch");
                 bpf_map *data_map = nullptr, *candidate;
                 btf *types = bpf_object__btf(object);
                 if (!types) fail("readonly source proof lacks BTF");
@@ -2753,14 +2756,14 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
                     data_map = candidate;
                 }
                 if (!data_map || !bpf_map__is_internal(data_map) ||
-                    !(bpf_map__map_flags(data_map) & BPF_F_RDONLY_PROG) ||
+                    !!(bpf_map__map_flags(data_map) & BPF_F_RDONLY_PROG) != !scratch ||
                     bpf_map__type(data_map) != BPF_MAP_TYPE_ARRAY ||
                     bpf_map__key_size(data_map) != sizeof(uint32_t) || bpf_map__max_entries(data_map) != 1)
                     fail("defined proof relocation lacks a readonly single-value map");
-                if (!readonly_fds.contains(symbol.st_shndx)) {
+                if (!data_fds.contains(symbol.st_shndx)) {
                     size_t length = 0;
                     const void *initial = bpf_map__initial_value(data_map, &length);
-                    if (!initial || length != data_section.sh_size || length != bpf_map__value_size(data_map))
+                    if ((!scratch && !initial) || length != data_section.sh_size || length != bpf_map__value_size(data_map))
                         fail("readonly proof map extent differs from ELF section");
                     if (btf__fd(types) < 0) {
                         const int err = btf__load_into_kernel(types);
@@ -2774,9 +2777,9 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
                         bpf_map__name(data_map), sizeof(uint32_t), length, 1, &opts));
                     if (fd->get() < 0) fail("create readonly source proof map: " + std::string(std::strerror(errno)));
                     const uint32_t key = 0;
-                    if (bpf_map_update_elem(fd->get(), &key, initial, BPF_ANY) || bpf_map_freeze(fd->get()))
+                    if (!scratch && (bpf_map_update_elem(fd->get(), &key, initial, BPF_ANY) || bpf_map_freeze(fd->get())))
                         fail("initialize readonly source proof map: " + std::string(std::strerror(errno)));
-                    readonly_fds.emplace(symbol.st_shndx, fd->get()); pins.push_back(std::move(fd));
+                    data_fds.emplace(symbol.st_shndx, fd->get()); pins.push_back(std::move(fd));
                 }
                 bpf_insn &low = proof[offset / sizeof(bpf_insn)], &high = proof[offset / sizeof(bpf_insn) + 1];
                 if (low.code != (BPF_LD | BPF_DW | BPF_IMM) || low.src_reg || low.off ||
@@ -2791,7 +2794,7 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
                     immediate >= data_section.sh_size - symbol_offset - relocation.r_addend)
                     fail("readonly source proof load exceeds ELF object");
                 low.src_reg = BPF_PSEUDO_MAP_VALUE;
-                low.imm = readonly_fds.at(symbol.st_shndx);
+                low.imm = data_fds.at(symbol.st_shndx);
                 high.imm = static_cast<int32_t>(symbol_offset + relocation.r_addend + immediate);
                 continue;
             }
