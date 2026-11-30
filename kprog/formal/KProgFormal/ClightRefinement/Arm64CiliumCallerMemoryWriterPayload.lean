@@ -19,12 +19,17 @@ noncomputable def address : CC.Expr := .Eaddrof
   pointerTy
 noncomputable def arguments : List CC.Expr := [address,.Etempvar ___a64_stw_payload CC.tulong]
 noncomputable def types : List CC.Ty := [pointerTy,CC.tvolatile CC.tulong]
-noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_77
+noncomputable def statement : CC.Stmt := by
+  run_tac do
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerMemoryWriterUnmaterialize.after)) none
+    let loop ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
+    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do
+      throwError "actual original writer payload loop changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_writer_payload loop.getAppArgs[0]!
 
 theorem source : Arm64CiliumCallerMemoryWriterUnmaterialize.after =
-    .Sloop statement s_trusted_arm64_arm64_sim_xdp_78 := rfl
+    .Sloop statement .Sbreak := rfl
 theorem statement_source : statement = .Sbuiltin none (.EF_vstore .Mint64) types arguments := rfl
-theorem break_source : s_trusted_arm64_arm64_sim_xdp_78 = .Sbreak := rfl
 
 private def globalVolatile (definition : CC.GlobDef CC.FunDef CC.Ty) : Bool :=
   match definition with
@@ -190,7 +195,7 @@ theorem advance {m before : CC.Mem} (header : Storage m)
   have stored := builtin header result le index payload
     (.Kloop1 statement .Sbreak (.Kseq Arm64CiliumCallerMemoryWriterUnmaterialize.tags k))
   refine ⟨result,?_⟩
-  rw [source,break_source,Arm64CiliumCallerMemoryWriterUnmaterialize.continuation]
+  rw [source,Arm64CiliumCallerMemoryWriterUnmaterialize.continuation]
   refine .step _ _ _ _ _ _ (CC.Step.loop _ _ _ _ _ _ _) ?_ rfl
   refine .step _ _ _ _ _ _ stored ?_ rfl
   refine .step _ _ _ _ _ _ (CC.Step.skip_or_continue_loop1 _ _ _ _ _ _ _ _ (Or.inl rfl)) ?_ rfl
@@ -211,7 +216,7 @@ theorem incoming_index {m : CC.Mem} (wordCells : Arm64CiliumCallerInitializers.C
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
   exact Arm64CiliumCallerMemoryWriterAddress.index_zero _ base
 
-/-- Compose the actual164 internal steps with the real payload builtin and
+/-- Compose the actual167 internal steps with the real payload builtin and
 its loop continuation using Star/E0, preserving both concrete store witnesses. -/
 theorem from_word {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.Locals m} {base : BitVec 64}
     (cache : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)

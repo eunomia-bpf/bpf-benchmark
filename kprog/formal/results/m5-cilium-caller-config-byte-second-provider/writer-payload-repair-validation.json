@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T11:19:45.138145+00:00",
+  "scope": "Extract actual payload builtin from Unmaterialize.after Sloop rather than stale numbered77(tag setter)/78(tag updates). Actual Part003 statement76 contains unmaterialization followed by volatileMint64 payloadloop and Sbreak. Retain kernel-rfl full loop/builtin source checks, actual linked nonvol rule, allocation access/store/load/frame/frontier witnesses, Step2 Star/E0, TempEnv unchanged. Correct inherited internal-step comment164 to167. Fullfocus30negative/ALLreported sources already committed71d3ef5995; no model/C/default-limit/resource/premise change.",
+  "control": {
+    "utc": "2026-11-30T11:17:57.235164+00:00",
+    "source": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+    "baseline_sha256": "6f9dc9db6b861d88f185b2e5a978ab790e8f6d6738aa674445fe07024b4fcc71",
+    "bindings": {
+      "noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_77": "noncomputable def statement : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(Arm64CiliumCallerMemoryWriterUnmaterialize.after)) none\n    let loop \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do\n      throwError \"actual original writer payload loop changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_writer_payload loop.getAppArgs[0]!",
+      ".Sloop statement s_trusted_arm64_arm64_sim_xdp_78 := rfl": ".Sloop statement .Sbreak := rfl",
+      "theorem break_source : s_trusted_arm64_arm64_sim_xdp_78 = .Sbreak := rfl\n": "",
+      "rw [source,break_source,Arm64CiliumCallerMemoryWriterUnmaterialize.continuation]": "rw [source,Arm64CiliumCallerMemoryWriterUnmaterialize.continuation]",
+      "Compose the actual164 internal steps": "Compose the actual167 internal steps"
+    },
+    "actual_dependencies": {
+      "unmaterialize": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+        "sha256": "c7df82fdc53c91f5ac97edf0f90b5fbfd3d546fa0deec486ba44c3255344581d"
+      },
+      "actual_export": {
+        "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+        "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+      }
+    },
+    "label": "cilium-writer-payload-repair1",
+    "scope": "Extract actual payload builtin from Unmaterialize.after Sloop rather than stale numbered77(tag setter)/78(tag updates). Actual Part003 statement76 contains unmaterialization followed by volatileMint64 payloadloop and Sbreak. Retain kernel-rfl full loop/builtin source checks, actual linked nonvol rule, allocation access/store/load/frame/frontier witnesses, Step2 Star/E0, TempEnv unchanged. Correct inherited internal-step comment164 to167. Fullfocus30negative/ALLreported sources already committed71d3ef5995; no model/C/default-limit/resource/premise change."
+  },
+  "source_sha256": "b008054ea5c0417e6cfddab80edf718c6cc39843059eae05caba2c55e76a56ff",
+  "receipt": {
+    "requested_command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean"
+    ],
+    "exit": 0,
+    "seconds": 107.8132393360138,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "integration": "focused31/root/public pending; M5 open"
+}
