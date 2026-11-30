@@ -31,14 +31,14 @@ noncomputable def copy : CC.Stmt := by run_tac cache (← `(parts.copy))
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 private noncomputable def functionType : CC.Ty := .Tfunction [CC.tulong,CC.tulong,CC.tulong] CC.tint CC.cc_default
 theorem source : Arm64CiliumCallerConfigByteCBZEntry.branch = .Ssequence (.Ssequence call copy) tail ∧
-    call = .Scall (some _t'742) (.Evar _kprog_arm64_branch_test functionType)
+    call = .Scall (some _t'745) (.Evar _kprog_arm64_branch_test functionType)
       [.Econst_int (CC.Integers.Int.repr 0) CC.tuint,.Etempvar ___a64_l_value__1 CC.tulong,
        .Econst_long (CC.Integers.Int64.repr 0) CC.tulong] ∧
-    copy = .Sset ___a64_l_taken (.Etempvar _t'742 CC.tint) := ⟨rfl,rfl,rfl⟩
+    copy = .Sset ___a64_l_taken (.Etempvar _t'745 CC.tint) := ⟨rfl,rfl,rfl⟩
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'742) procedure e le (.Kseq copy (.Kseq tail k))
+  .Kcall (some _t'745) procedure e le (.Kseq copy (.Kseq tail k))
 noncomputable def resultEnv (le : CC.TempEnv) (byte : BitVec 8) : CC.TempEnv :=
-  (le.set _t'742 (.Vint (answer byte))).set ___a64_l_taken (.Vint (answer byte))
+  (le.set _t'745 (.Vint (answer byte))).set ___a64_l_taken (.Vint (answer byte))
 private theorem resolved :
     (CC.Genv.findSymbol ge.genv_genv _kprog_arm64_branch_test).bind (CC.Genv.findFunctPtr ge.genv_genv) =
       some (.Internal Arm64Numeric.f_kprog_arm64_branch_test) := by
