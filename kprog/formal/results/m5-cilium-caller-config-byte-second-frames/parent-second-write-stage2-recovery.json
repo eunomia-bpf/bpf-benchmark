@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T02:23:01Z",
+  "old_status": {
+    "utc": "2026-11-30T02:22:23Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:22:23Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "d3b76bc9a22624457011417d70941d0be60116e9e187ff6405c6078152cda294",
+  "new_script_sha256": "e7bae725638fd1c7087fe09a7dc2018bfaebb33b986d535bc2c205c97f7df5c7",
+  "new_parent_pid": 2964401,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFrames": {
+      "path": "results/m5-cilium-caller-config-byte-second-frames/Proof.lean",
+      "sha256": "6983a097541cd81002c3efb564aac5322cfa8a9aa65296bc2a89eaf92c28ebc2"
+    }
+  },
+  "reason": "Actual Write1 execution boundary mismatch FULLsource/log/terminal archived. Only actual boundary repaired Write2/defaultlimits. Own FIRSTDirect1 unused/sealed source unchanged; preserve full stopped-parent record and follow actual current controller/check labels."
+}

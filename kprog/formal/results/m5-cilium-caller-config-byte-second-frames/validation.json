@@ -1,0 +1,162 @@
+{
+  "scope": "Actual SAMEW10word/tag0 stores derive selectedscalarbyte/tag0 andpreserveother30GPR/all32vectors/SP/NZCV/headers/tables/12borrowedpointees/callerframe/access/frontier",
+  "parent_commit": "9aec72095fee6f93a8bf378ddb19c13a5f1a5d57",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondFrames": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFrames.lean",
+      "sha256": "6983a097541cd81002c3efb564aac5322cfa8a9aa65296bc2a89eaf92c28ebc2"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-frames/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-frames/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.9635965824127197,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFrames"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFrames"
+      ],
+      "exit": 0,
+      "seconds": 4.387186050415039,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6938393115997314,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-frames/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-frames/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.469026565551758,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1887,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondFrames": [
+      "frontier",
+      "access",
+      "caller",
+      "bound_frame",
+      "checked_bound",
+      "header_frame",
+      "header",
+      "table_frame",
+      "table_slots",
+      "other_gpr",
+      "gpr10",
+      "pointers",
+      "checked_vector",
+      "vectors",
+      "borrowed",
+      "sp",
+      "flags"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual SAMEW10word/tag0 stores derive selectedscalarbyte/tag0 andpreserveother30GPR/all32vectors/SP/NZCV/headers/tables/12borrowedpointees/callerframe/access/frontier. Originalallocseparation andmaturestorelemmas retainallrawfailing/undef/pointerloadsanddisjointaliases; NZCVsourceindices8/9/10/11unchanged. No afterRep/providerpurity/globalheapidentity/nativeagreement oracle. W10nativepair/copyframes/postFFIworld/wholeP/recount remain M5.",
+  "axiom_scope": "17 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

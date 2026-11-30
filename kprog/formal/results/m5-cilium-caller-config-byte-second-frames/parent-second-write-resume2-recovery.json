@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T02:13:27Z",
+  "old_status": {
+    "utc": "2026-11-30T02:12:10Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:12:10Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:12:10Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:12:10Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:12:10Z",
+            "state": "STOP-actual-finisher-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "ca04aaf1da5cb3dcf0ec74ecffa5e5134e7a0bfd8863131479532d7ecce69259",
+  "new_script_sha256": "62edd33711956b5c91a6f199475b47d96d2cd7baf6b9503ebc8051a9516584e5",
+  "new_parent_pid": 2957058,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFrames": {
+      "path": "results/m5-cilium-caller-config-byte-second-frames/Proof.lean",
+      "sha256": "6983a097541cd81002c3efb564aac5322cfa8a9aa65296bc2a89eaf92c28ebc2"
+    }
+  },
+  "reason": "Parent four proof checks PASS but normal commit refused concurrent HEAD movement; only missing publication recovered. Own FIRSTDirect1 unused and sealed source unchanged; preserve full stopped-parent record, follow new controller without any accepted check replay."
+}
