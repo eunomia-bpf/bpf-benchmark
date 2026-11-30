@@ -84,7 +84,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 8 = some (.Vptr table 0)) :
     CC.doStep world (.State reader root k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'131 (.Vptr table 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'133 (.Vptr table 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -93,11 +93,11 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 8 = some (.Vptr table 0) from read]
 
 private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (table cell : CC.Block)
-    (hroot : le.get Arm64Program._t'131 = some (.Vptr table 0))
+    (hroot : le.get Arm64Program._t'133 = some (.Vptr table 0))
     (hreg : le.get Arm64Program.___a64_l_reg__2 = some (.Vlong 1))
     (read : CC.Mem.load CC.Mptr m table 8 = some (.Vptr cell 0)) :
     CC.doStep world (.State reader slot k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'132 (.Vptr cell 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'134 (.Vptr cell 0)) m) := by
   simp only [slot,CC.doStep,CC.doEvalExpr,hroot,hreg,CC.doEvalLvalue,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,
@@ -107,25 +107,25 @@ private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Ptrofs.add,CC.Integers.Ptrofs.mul,CC.Integers.Ptrofs.repr,CC.Integers.MI.add,CC.Integers.MI.mul,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,ite_true,ite_false]
   change (match CC.Mem.load .Mint64 m table 8 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'132 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'134 value) m)
     | none => none) = _
   rw [show CC.Mem.load .Mint64 m table 8 = some (.Vptr cell 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (cell : CC.Block) (tag : BitVec 8)
-    (hptr : le.get Arm64Program._t'132 = some (.Vptr cell 0))
+    (hptr : le.get Arm64Program._t'134 = some (.Vptr cell 0))
     (read : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     CC.doStep world (.State reader byte k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'133 (.Vint (tag.setWidth 32))) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'135 (.Vint (tag.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m cell 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'133 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'135 value) m)
     | none => none) = _
   rw [read]
 
 def temps (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) : CC.TempEnv :=
-  (((((le.set Arm64Program._t'131 (.Vptr table 0)).set Arm64Program._t'132 (.Vptr cell 0)).set
-    Arm64Program._t'133 (.Vint (tag.setWidth 32))).set Arm64Program._t'15 (.Vint (tag.setWidth 32))).set
+  (((((le.set Arm64Program._t'133 (.Vptr table 0)).set Arm64Program._t'134 (.Vptr cell 0)).set
+    Arm64Program._t'135 (.Vint (tag.setWidth 32))).set Arm64Program._t'15 (.Vint (tag.setWidth 32))).set
     Arm64Program._t'15 (.Vint (tag.setWidth 32)))
 
 /-- Execute both original R1 guards, the actual table/slot/byte loads and
@@ -138,12 +138,12 @@ theorem read (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry ta
     (value : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     InternalRun world 15 (.State reader readStmt k e le m)
       (.State reader .Sskip k e (temps le table cell tag) m) := by
-  let l1 := le.set Arm64Program._t'131 (.Vptr table 0)
-  let l2 := l1.set Arm64Program._t'132 (.Vptr cell 0)
-  let l3 := l2.set Arm64Program._t'133 (.Vint (tag.setWidth 32))
+  let l1 := le.set Arm64Program._t'133 (.Vptr table 0)
+  let l2 := l1.set Arm64Program._t'134 (.Vptr cell 0)
+  let l3 := l2.set Arm64Program._t'135 (.Vint (tag.setWidth 32))
   let l4 := l3.set Arm64Program._t'15 (.Vint (tag.setWidth 32))
   have rootReg : l1.get Arm64Program.___a64_l_reg__2 = some (.Vlong 1) := by
-    have other : Arm64Program._t'131 ≠ Arm64Program.___a64_l_reg__2 := by decide +kernel
+    have other : Arm64Program._t'133 ≠ Arm64Program.___a64_l_reg__2 := by decide +kernel
     simpa only [l1,CC.PTree.gso _ _ _ _ other] using hreg
   refine .step (mid := .State reader rest k e le m) trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [readStmt,CC.doStep,CC.doEvalExpr,hreg]
@@ -274,8 +274,8 @@ theorem complete {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial
 
 theorem kept (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) (key : CC.Ident)
     (src : Arm64Program.___a64_memory_tag ≠ key)
-    (t2 : Arm64Program._t'15 ≠ key) (t204 : Arm64Program._t'133 ≠ key)
-    (t203 : Arm64Program._t'132 ≠ key) (t202 : Arm64Program._t'131 ≠ key)
+    (t2 : Arm64Program._t'15 ≠ key) (t204 : Arm64Program._t'135 ≠ key)
+    (t203 : Arm64Program._t'134 ≠ key) (t202 : Arm64Program._t'133 ≠ key)
     (reg : Arm64Program.___a64_l_reg__2 ≠ key) :
     (finalTemps le table cell tag).get key = le.get key := by
   simp only [finalTemps,temps,selectedTemps,

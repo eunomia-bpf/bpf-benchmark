@@ -67,7 +67,7 @@ private theorem kept_keys (le : CC.TempEnv) (flag sp : CC.Block) (spValue : BitV
   have armKept := Arm64MemcpyArmSelect.kept le (inputKey j) d_arm d_second d_first
   exact pointerKept.trans (spKept.trans (abiKept.trans armKept))
 
-private theorem stack_binding : Arm64MemcpyAbiRead.stack = Arm64Program.s_kprog_arm64_program_memcpy_108 := by
+private theorem stack_binding : Arm64MemcpyAbiRead.stack = Arm64Program.s_kprog_arm64_program_memcpy_107 := by
   run_tac Arm64ProgramEntryLinked.sourceEquality
 
 private theorem run_after_abi {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
