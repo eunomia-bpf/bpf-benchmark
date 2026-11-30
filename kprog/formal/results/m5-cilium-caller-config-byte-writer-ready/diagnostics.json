@@ -1,0 +1,14 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "8eda2a0c7127bfb150dff91052b01494174af66a142e217cc6964cbea4263332",
+    "exit": 1,
+    "reason": "Actual gate goal: conditional tag_value simp cannot discharge read-after-setting-op. Specialize tag/width/width-test/t720 eval facts on original exact temporary environments; keep same 33+1 steps/public statement/default limits."
+  },
+  {
+    "stage": 2,
+    "source_sha256": "c9c262b0ff63d42f7d3a71cc565017e75651f73ccc76238b55da288272cfbc26",
+    "exit": 1,
+    "reason": "Actual stage2 gate reached original op31 switch, but generic gso cannot discharge symbolic-tree read. Derive exact original opRead on its initialEnv and rewrite the switch with this typed fact; same source/33+1 transitions/default limits."
+  }
+]

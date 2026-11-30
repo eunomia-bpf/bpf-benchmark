@@ -1,0 +1,164 @@
+{
+  "scope": "original scalar-byte preserve selection and real W9 writer entry",
+  "parent_commit": "825b4aaebfa501c354a803381028e10f6984eb87",
+  "sources": {
+    "Arm64CiliumCallerConfigByteWriterReady": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean",
+      "sha256": "ed45497dcfe9a67d57c4897a729f16e99558a124e9b1a5f61819932d5a86bbaa"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-writer-ready/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-writer-ready/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 136.23872447013855,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriterReady"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriterReady"
+      ],
+      "exit": 0,
+      "seconds": 139.28768038749695,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.483318090438843,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-writer-ready/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-writer-ready/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.0219738483428955,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1850,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteWriterReady": [
+      "source",
+      "callee_lookup",
+      "gate_run",
+      "frame",
+      "execute",
+      "from_result"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "8eda2a0c7127bfb150dff91052b01494174af66a142e217cc6964cbea4263332",
+      "exit": 1,
+      "reason": "Actual gate goal: conditional tag_value simp cannot discharge read-after-setting-op. Specialize tag/width/width-test/t720 eval facts on original exact temporary environments; keep same 33+1 steps/public statement/default limits."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "c9c262b0ff63d42f7d3a71cc565017e75651f73ccc76238b55da288272cfbc26",
+      "exit": 1,
+      "reason": "Actual stage2 gate reached original op31 switch, but generic gso cannot discharge symbolic-tree read. Derive exact original opRead on its initialEnv and rewrite the switch with this typed fact; same source/33+1 transitions/default limits."
+    }
+  ],
+  "observations": "Original op31 preservation loop derives preserve0 from actual scalar tag0 and width1, then selects the original scalar writer call. 33 original control steps plus real four-argument call =34 transitions, same currentheap. Actual three-unit globalenv resolves scalar helper; original FunctionEntry proves it unshadowed and actual entry allocation gives address. ResultTag frame/value supply live byte, width and tag. Cold preserving branch retained; no writerRun, providerpurity, frame, heapidentity or nativeagreement oracle. Real scalar stores/native byte event/runtime world/CBZ/wholeP/recount remain M5.",
+  "axiom_scope": "6 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
