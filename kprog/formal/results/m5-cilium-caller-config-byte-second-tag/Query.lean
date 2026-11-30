@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.tag_read
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.tag_read
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag.execute
