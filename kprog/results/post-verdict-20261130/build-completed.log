@@ -1,0 +1,73 @@
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -x 9; cmake --build /workspaces/repository/runner/build-llvmbpf --target native_loader_shared native_loader -j2
+gmake[1]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspaces/repository/runner/build-llvmbpf
+gmake[2]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+Native post service component: /workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-service files 295
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+[  0%] Built target native_loader_post_service
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader.cpp.o
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader_trusted.cpp.o
+[100%] Linking CXX shared library libnative_loader.so
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+[100%] Built target native_loader_shared
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[2]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-llvmbpf'
+[ 33%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader.cpp.o
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader_trusted.cpp.o
+[100%] Linking CXX static library libnative_loader.a
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+[100%] Built target native_loader
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+gmake[1]: Leaving directory '/workspaces/repository/runner/build-llvmbpf'
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/image-arm64; flock -x 9; cmake --build /workspaces/repository/runner/build-arm64-llvmbpf --target native_loader_shared native_loader -j2
+gmake[1]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspaces/repository/runner/build-arm64-llvmbpf
+gmake[2]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+Native post service component: /workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-service files 295
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[  0%] Built target native_loader_post_service
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader.cpp.o
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader_trusted.cpp.o
+[100%] Linking CXX shared library libnative_loader.so
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[100%] Built target native_loader_shared
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader.cpp.o
+[ 66%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader_trusted.cpp.o
+[100%] Linking CXX static library libnative_loader.a
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[100%] Built target native_loader
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[1]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+g++ -std=c++20 -O2 -Wall -Wextra -Werror -I/workspaces/repository/kprog/libnativeloader/include -I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi /workspaces/repository/kprog/test/trusted_service_client.cpp /workspaces/repository/runner/build-llvmbpf/native_loader/libnative_loader.a /workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -lelf -lz -lzstd -ldl -o /workspaces/.agent-state/kprog-ck/verified-loader/trusted-service-client
