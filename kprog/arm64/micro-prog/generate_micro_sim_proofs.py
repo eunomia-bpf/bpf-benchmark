@@ -986,7 +986,9 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
-                      f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U"])
+                      f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
+                      "#define ARM64_SIM_STACK_POINTER_WORDS(M) " +
+                      " ".join(f"M({i})" for i in range((stack_bytes + 7) // 8))])
         if payload_offsets is not None:
             # Keep only private stack/outer-return identity payloads. Unknown
             # alias/copy extents use the complete layout from the C header.

@@ -265,17 +265,61 @@ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
 #define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (__a64_stack_payload[(INDEX)])
 #define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do { __a64_stack_payload[(INDEX)] = (VALUE); } while (0)
 #endif
+#if defined(__bpf__) || defined(__BPF__)
+/* Architectural bytes live in a private verification map. Typed pointer
+ * representatives remain local so the stock verifier retains their types. */
+static volatile union {
+    __u8 b[ARM64_SIM_STACK_BYTES];
+    __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];
+} __a64_stack SEC(".bss.kprog_stack");
+#define ARM64_SIM_L_DECLARE_STACK_BYTES()
+#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
+    ((TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
+     (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
+     (TAG) == ARM64_SIM_TAG_MAP_VALUE)
+#ifdef ARM64_SIM_STACK_POINTER_WORDS
+#define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
+#define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
+#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) \
+    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(I) = __a64_sv_value;
+#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) \
+    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(I);
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
+    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
+         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE) } while (0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
+    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
+         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE) \
+         (OUTPUT) = __a64_sv_value; } while (0)
+#else
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS() \
+    __u64 __a64_stack_pointers[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)] = {0}
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
+    do { __a64_stack_pointers[(INDEX)] = (VALUE); } while (0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
+    do { (OUTPUT) = __a64_stack_pointers[(INDEX)]; } while (0)
+#endif
+#else
+#define ARM64_SIM_L_DECLARE_STACK_BYTES() \
+    volatile union { __u8 b[ARM64_SIM_STACK_BYTES]; \
+        __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)]; } __a64_stack
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS()
+#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) ((void)0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) ((void)0)
+#endif
 #ifdef ARM64_SIM_ENABLE_STACK
 #define ARM64_SIM_L_DECLARE_STACK()                                         \
-	volatile union {                                                            \
-		__u8 b[ARM64_SIM_STACK_BYTES];                            \
-		__u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];  \
-	} __a64_stack;                                            \
+	ARM64_SIM_L_DECLARE_STACK_BYTES();                          \
+	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
 	volatile __u64 __a64_stack_payload[ARM64_SIM_STACK_PAYLOAD_WORDS]; \
 	__u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)] __attribute__((aligned(8))) = {0};\
 	__s64 __a64_sp = 0
 #else
 #define ARM64_SIM_L_DECLARE_STACK()                                         \
+	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
 	volatile union {                                                            \
 		__u8 b[1];                                                \
 		__u64 q[KPROG_ARM64_STACK_WORDS(1U)];                     \
@@ -842,6 +886,10 @@ do { \
 				    __a64_str_index))) {                  \
 			__a64_str_value =                                  \
 				__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)];\
+			__u8 __a64_str_tag; \
+			ARM64_SIM_L_TAG_GET_INTO(__a64_str_tag, KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)); \
+			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_str_tag)) \
+				ARM64_SIM_L_STACK_POINTER_READ_INTO(__a64_str_value, KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)); \
 		} else {                                                   \
 			__a64_str_value = (__u64)__a64_stack.b[__a64_str_index];\
 			if (__a64_str_width >= ARM64_WIDTH_16)\
@@ -912,6 +960,8 @@ do { \
 		if (__a64_stw_action ==                              \
 		    KPROG_ARM64_STACK_WRITE_TAG_ACTION_WRITE_WORD_AND_TAG) {\
 			__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)] = __a64_stw_value;\
+			if (ARM64_SIM_L_STACK_POINTER_TAG(TAG)) \
+				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_value); \
 			if ((TAG) == ARM64_SIM_TAG_STACK || (TAG) == ARM64_SIM_TAG_RETURN) { \
 				__u64 __a64_stw_payload; \
 				ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
@@ -2255,6 +2305,11 @@ do { \
                             ARM64_SIM_L_TAG_GET_INTO(__a64_mt_tag, __a64_mt_src >> 3); \
                             if (__a64_mt_tag == ARM64_SIM_TAG_STACK || __a64_mt_tag == ARM64_SIM_TAG_RETURN) \
                                 ARM64_SIM_L_STACK_PAYLOAD_STORE(__a64_mt_at >> 3, ARM64_SIM_L_STACK_PAYLOAD_LOAD(__a64_mt_src >> 3)); \
+                            if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_mt_tag)) { \
+                                __u64 __a64_mt_pointer; \
+                                ARM64_SIM_L_STACK_POINTER_READ_INTO(__a64_mt_pointer, __a64_mt_src >> 3); \
+                                ARM64_SIM_L_STACK_POINTER_SAVE(__a64_mt_at >> 3, __a64_mt_pointer); \
+                            } \
                         } \
                     } \
                     ARM64_SIM_L_TAG_SET(__a64_mt_at >> 3, (__a64_mt_tag)); \
