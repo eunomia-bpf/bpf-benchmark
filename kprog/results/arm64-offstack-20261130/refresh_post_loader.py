@@ -104,7 +104,7 @@ try:
         assert {name:sha(ROOT/name) for name in inputs}==source_hashes
         assert producer_hashes()==p_hashes
         with LIBRARY.open('rb') as stream:assert ELFFile(stream)['e_machine']=='EM_AARCH64'
-        markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed',
+        markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed','evidence read failed',
                  '/opt/bpf-benchmark/native-bpf/arm64/kprog-service']
         library_bytes=LIBRARY.read_bytes()
         present={value:value.encode() in library_bytes for value in markers};assert all(present.values()),present
@@ -133,12 +133,13 @@ try:
         frozen=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text())
         assert all(sha(ROOT/name)==digest for name,digest in frozen.items())
         image=json.loads(run(['docker','image','inspect',TAG]))[0]
-        original_image=image['Id'];assert original_image=='sha256:b251839630200df5306547b8c1490809d305a2864fc837090fd7f666065bef66'
+        accepted=json.loads((HERE/'post-loader-refresh-payloads.json').read_text())
+        original_image=image['Id'];assert original_image==accepted['runtime_image']['id']
         config=image['Config'];assert set(config)<={'Env','Cmd','Entrypoint','WorkingDir','User','Labels','Volumes','ExposedPorts'}
         assert not config.get('Volumes') and not config.get('ExposedPorts')
         assert EXPORT.is_file() and not EXPORT.is_symlink()
         record.update(previous_image=original_image,original_config=config,previous_export=dict(bytes=EXPORT.stat().st_size,sha256=sha(EXPORT)))
-        assert record['previous_export']['sha256']=='f584dc85914501c5f65e625dba37b6db0109255480223d015b239134c17a7401'
+        assert record['previous_export']['sha256']==accepted['runtime_export']['sha256']
         original=run(['docker','create','--platform','linux/arm64',original_image]);containers.append(original)
         changes=[]
         for value in config.get('Env',[]):changes+=['--change','ENV '+value]
@@ -163,11 +164,19 @@ try:
             with gzip.open(OUT/(label+'-image-files.json.gz'),'wt') as stream:json.dump(records,stream,sort_keys=True)
         root_raw={str(p):sha(p) for base in [QROOT/'perf-verify',QROOT/'workspaces/repository/corpus/results']
                   if base.exists() for p in base.rglob('*') if p.is_file() and not p.is_symlink()}
-        assert not (QROOT/BUNDLE_PATH).exists(),'Unexpected live root service bundle; inspect instead of replacing blindly'
+        # A repeat delivery must start from the exact previously accepted bundle.
+        old_bundle = {n:v for n,v in before.items() if n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
+        root_bundle = {str(p.relative_to(QROOT)):sha(p) for p in (QROOT/BUNDLE_PATH).rglob('*') if p.is_file()}
+        assert root_bundle=={n:v[6] for n,v in old_bundle.items()},'Live root bundle differs from accepted image'
+        new_bundle = {n:v for n,v in replacements.items() if n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
+        assert set(old_bundle)==set(new_bundle),'Service file inventory changed; inspect before replacing'
         for name in LIBRARIES:
             dest=QROOT/name;assert sha(dest)==before[name][6]
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(LIBRARY,tmp);os.replace(tmp,dest)
-        shutil.copytree(bundle_dest,QROOT/BUNDLE_PATH,symlinks=True)
+        for name in new_bundle:
+            dest=QROOT/name
+            tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists()
+            shutil.copy2(package/name,tmp);os.replace(tmp,dest)
         for name,value in replacements.items():
             path=QROOT/name
             if value[0]=='0':assert sha(path)==value[6],name

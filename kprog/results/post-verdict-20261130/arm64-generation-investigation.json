@@ -1,0 +1,50 @@
+{
+  "order": "COORDINATOR 2026-11-30T11:21Z",
+  "delivered_bundle_manifest_sha256": "3db502a870129bf1602ea885ea793752faa5a62e513c12d414f4c86622be2bc1",
+  "bundle_import": {
+    "at": "2026-11-30T11:26:05.885665+00:00",
+    "phase": "Same delivered ARM service bundle import, before reading native/map inputs or invoking any tool",
+    "bundle": "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service",
+    "manifest_sha256": "3db502a870129bf1602ea885ea793752faa5a62e513c12d414f4c86622be2bc1",
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "import runpy,sys; from pathlib import Path; p=Path(sys.argv[1]);sys.path.insert(0,str(p.parent));m=runpy.run_path(str(p));m['adapter'](2);print('ARM service imports passed')",
+      "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/kprog/trusted_service.py"
+    ],
+    "status": 0,
+    "stdout": "ARM service imports passed\n",
+    "stderr": "",
+    "scope": "Host Python only; no ARM code, BPF or module execution"
+  },
+  "offline_generation": {
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/kprog/trusted_service.py",
+      "generate-post",
+      "2",
+      "/workspaces/repository/vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+      "perf_unwind_stop",
+      "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-generation-failure-20261130/isolation-metadata.json",
+      "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-generation-failure-20261130/isolation-bound-output",
+      "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link"
+    ],
+    "status": 0,
+    "scope": "Host offline; actual native ELF, referenced names; synthetic map shape (not exact guest metadata), host clang18"
+  },
+  "runtime_static_modules": {
+    "host_import_status": 0,
+    "missing_files": [
+      {
+        "module": "_distutils_hack",
+        "host_path": "/usr/lib/python3/dist-packages/_distutils_hack/__init__.py",
+        "guest_expected": ".cache/qemu-arm64-root/usr/lib/python3/dist-packages/_distutils_hack/__init__.py"
+      }
+    ],
+    "scope": "Static guest counterpart inventory only; no guest execution"
+  },
+  "conclusion": "No confirmed common guest status1 cause. Same bundle and actual perf_unwind_stop ARM native ELF generate B with host tools, referenced map names, synthetic map shapes. This is neither exact guest-input reproduction nor stock verifier acceptance.",
+  "pending": "Coordinator actual13 OTel program/input identities and surviving guest generation logs; rebuild retained-error loader for next KVM run.",
+  "raw": "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-generation-failure-20261130",
+  "preservation": "No ARM execution, P/framework/kernel changes, or existing job restart."
+}
