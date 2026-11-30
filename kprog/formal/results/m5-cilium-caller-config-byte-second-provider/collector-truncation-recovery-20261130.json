@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-30T04:41:26.555578+00:00",
+  "failure": "unterminated string literal (detected at line 37) (<unknown>, line 37)",
+  "old_script": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/collect-config-byte-second-provider-truncated-before-local-resume.py",
+  "old_sha256": "a9cca5cdf5e4ad05879612778d4576ea5484cd10a2babf8578916e19ad1e199b",
+  "new_sha256": "5c5855d8297f4c9c3073b5d6a7af7bf436ebc7e648be746d32f1c6544df1ad49",
+  "repair": "Complete truncated receipt dictionary and its existing write/print lines using the retained original collector tail. Existing independent checks unchanged.",
+  "validation": "ast.parse passed; no proof/check/collection invoked or replayed",
+  "original_script": "from pathlib import Path\nimport gzip,hashlib,json,re,subprocess,sys\nr=Path(__file__).parent;root=Path('/workspaces/repository');f=root/'kprog/formal';name,controller,direct=sys.argv[1:];label='cilium-caller-config-byte-second-provider'\nstatus=json.loads((r/('continue-'+label+'-'+controller+'-status.json')).read_text())\nif status['state']!='COMPLETE':print('NOTREADY',name,status);sys.exit(0)\nout=r/('config-byte-second-provider'+'-collected-20261129.json')\nif out.exists():print('ALREADYCOLLECTED',name,json.loads(out.read_text())['commit']);sys.exit(0)\na=json.loads((r/('formal-caller-config-byte-second-provider'+'-accepted-20261129.json')).read_text());v=a['validation'];c=json.loads((r/('cleanup-config-byte-second-provider'+'-index-20261129.json')).read_text());d=f/'results'/('m5-'+label)\nassert a['peer_staging_equal'];assert c['pushed_audited_commit']==a['commit'] and c['status']=='removed-finished-unused-index' and c['no_running_users'] and c['exact_pushed_index_diff'] and c['shared_index_before']==c['shared_index_after'] and not Path(c['index']).exists()\ndef git(*args):return subprocess.check_output(['git',*args],cwd=root)\nsubprocess.run(['git','merge-base','--is-ancestor',a['commit'],'origin/master'],cwd=root,check=True)\ndef three(p,b=None):\n b=p.read_bytes() if b is None else b;rel=str(p.relative_to(root));assert git('show','HEAD:'+rel)==git('show',':'+rel)==p.read_bytes()==b,rel\nfor ns,item in v['sources'].items():\n p=f/item['path'];b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==item['sha256'];three(p,b);assert b==(r/(label+'-'+direct+'-source.lean')).read_bytes()\nfor key,suffix in [('direct',direct),('focused','focus2'),('root','root1'),('public','public1')]:\n b=(d/(key+'.log.gz')).read_bytes();assert gzip.decompress(b)==(r/(label+'-'+suffix+'.log')).read_bytes();three(d/(key+'.log.gz'),b);assert v['receipts'][key]['exit']==0\nfor item in v['diagnostics']:\n lab=label+'-stage'+str(item['stage']);assert json.loads((r/(lab+'.json')).read_text())['exit']!=0\n p=d/('stage'+str(item['stage'])+'-source.lean');b=(r/(lab+'-source.lean')).read_bytes();assert hashlib.sha256(b).hexdigest()==item['source_sha256'];three(p,b)\n p=d/('stage'+str(item['stage'])+'-failure.json');three(p,(r/(lab+'.json')).read_bytes())\n p=d/('stage'+str(item['stage'])+'.log.gz');three(p);assert gzip.decompress(p.read_bytes())==(r/(lab+'.log')).read_bytes()\nfor p in d.glob('parent-*-recovery.json'):\n assert any(q.read_bytes()==p.read_bytes() for q in r.glob('*'+p.name));three(p)\n# Independently collect the actual failed focused phase and its narrow dependency repair.\nbr=v['build_recovery']\nthree(d/'focus1-failure.json',(r/(label+'-focus1.json')).read_bytes())\nassert json.loads((d/'focus1-failure.json').read_text())['exit']==1\nthree(d/'focus1-failure.log.gz');assert gzip.decompress((d/'focus1-failure.log.gz').read_bytes())==(r/(label+'-focus1.log')).read_bytes()\nthree(d/'focus1-complete-failure-record.json',(r/'provider-focus1-complete-failure-record-20261130.json').read_bytes())\nfor failed in ['provider','entry-assignments','register-write','link']:\n b=(r/('provider-focus1-'+failed+'-source.lean')).read_bytes();three(d/('focus1-'+failed+'-source.lean'),b)\n assert hashlib.sha256(b).hexdigest()==br[failed]['sha256']\nlink=f/'KProgFormal/ClightRefinement/Arm64CiliumCallerLink.lean';three(link);assert hashlib.sha256(link.read_bytes()).hexdigest()==br['repaired_link_sha256']\nlog=(r/(label+'-public1.log')).read_text();assert 'sorryAx' not in log\nfor a0 in re.findall(r'depends on axioms:\\s*\\[([^]]*)\\]',log):assert set(x.strip() for x in a0.split(','))<={'propext','Classical.choice','Quot.sound','CC.externalFunctionsSem','CC.inlineAssemblySem'}\nreceipt={'utc':subprocess.check_output(['date','-u','+%Y-%m-%dT%H:%M:%SZ'],text=True).strip(),'commit':a['commit'],'full_jobs':v['full_jobs'],'queries':v['root_queries'],'sources':v['sources'],'seconds':{k:x['seconds'] for k,x in v['receipts'].items()},'audit_paths':len(a['owned_paths_verified']),'index_removed':True,'shared_index_unchanged':True,'canonical_HEAD_index_work_seal_equal':True,'four_logs_full_negatives_a",
+  "repaired_script": "from pathlib import Path\nimport gzip,hashlib,json,re,subprocess,sys\nr=Path(__file__).parent;root=Path('/workspaces/repository');f=root/'kprog/formal';name,controller,direct=sys.argv[1:];label='cilium-caller-config-byte-second-provider'\nstatus=json.loads((r/('continue-'+label+'-'+controller+'-status.json')).read_text())\nif status['state']!='COMPLETE':print('NOTREADY',name,status);sys.exit(0)\nout=r/('config-byte-second-provider'+'-collected-20261129.json')\nif out.exists():print('ALREADYCOLLECTED',name,json.loads(out.read_text())['commit']);sys.exit(0)\na=json.loads((r/('formal-caller-config-byte-second-provider'+'-accepted-20261129.json')).read_text());v=a['validation'];c=json.loads((r/('cleanup-config-byte-second-provider'+'-index-20261129.json')).read_text());d=f/'results'/('m5-'+label)\nassert a['peer_staging_equal'];assert c['pushed_audited_commit']==a['commit'] and c['status']=='removed-finished-unused-index' and c['no_running_users'] and c['exact_pushed_index_diff'] and c['shared_index_before']==c['shared_index_after'] and not Path(c['index']).exists()\ndef git(*args):return subprocess.check_output(['git',*args],cwd=root)\nsubprocess.run(['git','merge-base','--is-ancestor',a['commit'],'origin/master'],cwd=root,check=True)\ndef three(p,b=None):\n b=p.read_bytes() if b is None else b;rel=str(p.relative_to(root));assert git('show','HEAD:'+rel)==git('show',':'+rel)==p.read_bytes()==b,rel\nfor ns,item in v['sources'].items():\n p=f/item['path'];b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==item['sha256'];three(p,b);assert b==(r/(label+'-'+direct+'-source.lean')).read_bytes()\nfor key,suffix in [('direct',direct),('focused','focus2'),('root','root1'),('public','public1')]:\n b=(d/(key+'.log.gz')).read_bytes();assert gzip.decompress(b)==(r/(label+'-'+suffix+'.log')).read_bytes();three(d/(key+'.log.gz'),b);assert v['receipts'][key]['exit']==0\nfor item in v['diagnostics']:\n lab=label+'-stage'+str(item['stage']);assert json.loads((r/(lab+'.json')).read_text())['exit']!=0\n p=d/('stage'+str(item['stage'])+'-source.lean');b=(r/(lab+'-source.lean')).read_bytes();assert hashlib.sha256(b).hexdigest()==item['source_sha256'];three(p,b)\n p=d/('stage'+str(item['stage'])+'-failure.json');three(p,(r/(lab+'.json')).read_bytes())\n p=d/('stage'+str(item['stage'])+'.log.gz');three(p);assert gzip.decompress(p.read_bytes())==(r/(lab+'.log')).read_bytes()\nfor p in d.glob('parent-*-recovery.json'):\n assert any(q.read_bytes()==p.read_bytes() for q in r.glob('*'+p.name));three(p)\n# Independently collect the actual failed focused phase and its narrow dependency repair.\nbr=v['build_recovery']\nthree(d/'focus1-failure.json',(r/(label+'-focus1.json')).read_bytes())\nassert json.loads((d/'focus1-failure.json').read_text())['exit']==1\nthree(d/'focus1-failure.log.gz');assert gzip.decompress((d/'focus1-failure.log.gz').read_bytes())==(r/(label+'-focus1.log')).read_bytes()\nthree(d/'focus1-complete-failure-record.json',(r/'provider-focus1-complete-failure-record-20261130.json').read_bytes())\nfor failed in ['provider','entry-assignments','register-write','link']:\n b=(r/('provider-focus1-'+failed+'-source.lean')).read_bytes();three(d/('focus1-'+failed+'-source.lean'),b)\n assert hashlib.sha256(b).hexdigest()==br[failed]['sha256']\nlink=f/'KProgFormal/ClightRefinement/Arm64CiliumCallerLink.lean';three(link);assert hashlib.sha256(link.read_bytes()).hexdigest()==br['repaired_link_sha256']\nlog=(r/(label+'-public1.log')).read_text();assert 'sorryAx' not in log\nfor a0 in re.findall(r'depends on axioms:\\s*\\[([^]]*)\\]',log):assert set(x.strip() for x in a0.split(','))<={'propext','Classical.choice','Quot.sound','CC.externalFunctionsSem','CC.inlineAssemblySem'}\nreceipt={'utc':subprocess.check_output(['date','-u','+%Y-%m-%dT%H:%M:%SZ'],text=True).strip(),'commit':a['commit'],'full_jobs':v['full_jobs'],'queries':v['root_queries'],'sources':v['sources'],'seconds':{k:x['seconds'] for k,x in v['receipts'].items()},'audit_paths':len(a['owned_paths_verified']),'index_removed':True,'shared_index_unchanged':True,'canonical_HEAD_index_work_seal_equal':True,'four_logs_full_negatives_and_parent_recoveries_equal_raw':True,'pushed_ancestor':True}\nout.write_text(json.dumps(receipt,indent=2)+'\\n');print(json.dumps(receipt,indent=2))\n",
+  "scope": "Local execution handoff and interrupted RAW collector only. No Lean proof source, checker/resource limits, accepted proof phase or running controller changed.",
+  "provider": {
+    "pid": 3127733,
+    "controller": "stage2-focus2",
+    "status": {
+      "utc": "2026-11-30T04:12:14Z",
+      "state": "accepted-direct2-retained-recovering-failed-focus2"
+    },
+    "focused_terminal_exists": false,
+    "direct_receipt": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-provider/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-provider/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8268744945526123,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "next": "Collect same focused2 terminal; retain full negative source/log/terminal before addressing failed phase. WriterPrefix rest_source default kernel recursion is observed but remains unedited while current build runs. Preserve current child chain and accepted Direct2.",
+  "workspace_stop_preserved": true
+}
