@@ -1,0 +1,146 @@
+{
+  "scope": "ORIGINAL second-postprovider faultcopy/loopexit/BOTH actualzerononzeroanswers execute8 source transitions to actualseconddataread or originalfaultwriter onSAMEarbitraryreturnedheap",
+  "parent_commit": "8d41008970dc19a019184dae7cbdc41b183e8f35",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondExit": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondExit.lean",
+      "sha256": "a02ec5df0489ad3d27e636e6184ef55f15ece65e7e90ffcf80d82c6bf27c6b6c"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-exit/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-exit/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1413660049438477,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondExit"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondExit"
+      ],
+      "exit": 0,
+      "seconds": 2.5080482959747314,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4061388969421387,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-exit/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-exit/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1336147785186768,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1874,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondExit": [
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "ORIGINAL second-postprovider faultcopy/loopexit/BOTH actualzerononzeroanswers execute8 source transitions to actualseconddataread or originalfaultwriter onSAMEarbitraryreturnedheap. Exactoriginalstatements/continuations quoted and kernelchecked, no suppliedfaultfree return/completedLOAD/providerpurity/heapidentity/nativeagreement oracle. Actualseconddata/copy/metadata/W10 plus postFFIworld/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
