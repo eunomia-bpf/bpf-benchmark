@@ -419,3 +419,4 @@ COORDINATOR 2026-11-30T03:16Z. STOP belongs to the operator and the coordinator;
 4. The kernel selftest programs through the five-step path (11-08: 1 of 239 reached native) rerun on x86 once 1-3 are moving.
 Performance stays frozen; the x86 performance version stays d29537538491.
 - 收到于 2026-11-30T05:xxZ 前后（记录时间 2026-11-30T05:35Z），引用协调者 05:30Z 汇报里的“日志已拷回 Workspace，交给 perf：补上 RUN_TOKEN、init 结束时关机、入口改成纯 sh，并重建 arm64 内核的 BTF。修好后我再在 Spark 上跑。”：“什么鬼? 不允许在我们的 benchmark framework 上面叠加东西”
+- 收到于 2026-11-30T18:3xZ 前后（记录时间 2026-11-30T18:35Z），在协调者 17:30Z 汇报之后、18:16Z 的每小时检查跳过（会话重新启动）期间：“?”
