@@ -1,0 +1,144 @@
+{
+  "utc": "2026-11-30T19:45:35.502869+00:00",
+  "reason": "FULLfocus72negative263.2568504810333s Provider+ALLreportedMOVADRPSource archivedfsynced before edit. FIRSTdirect PASS247.8534219264984s; two598to600 widthCont-widthEnv refs, same16helper22tag39callReady/currentworld-heap-originalsymbolblock-castchain-X8writer-callercontinuations. Existing8350e050fc pushed with normal hooks; original shared-before2761B !=after0 retained, publication-onlyresume checks same10owned and currentnonownedstable/privatearchive cleanup. Onlymissing73/root/public afterSAME172515 acceptedpublication/audit. RetainDirect2/allnegative1..72/allpriorprovenance/linkedtable recovery; no acceptedcheck replay. OfflineLean only, no ISA runtime/timing.",
+  "negative": {
+    "utc": "2026-11-30T19:36:00.724409+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 263.2568504810333,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVADRPSource": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+        "sha256": "a33ec35da6ad24e41e440169215d46960b913157b6c3864a81c53fbb618ae12f"
+      }
+    },
+    "log_sha256": "2923393dcd2f6271bf70b08dc998526195491e3c011132b1a5f5c8567c0e2a31"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVADRPSource": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "sha256": "402d75bae8c167bb5c2195571e61d081723e4eb90bde98c79b26797cc3672de1"
+    }
+  },
+  "direct_checks": {
+    "mov_adrp_source_repair": "cilium-mov-adrp-source-repair1"
+  },
+  "actual_dependencies": {
+    "stp_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "sha256": "c2d2679ad93e1e8dc3609d51386fbf37d0fcd1409cc148e0f2b8bf88cf692f19"
+    },
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "mov_width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWidthPrefix.lean",
+      "sha256": "447c7c595e92a8365b4a2651e1b75aaba5fdee09830ab2c665668c8338b2cb40"
+    },
+    "actual_adrp_width": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "required_repair_phases": [
+    "provider-mov-adrp-source-repair-20261130"
+  ],
+  "finisher_sha256": "e4705467163b250a476445a39a7c04169bbe563f2ff20b5ef366b92c4968b7d5",
+  "collector_sha256": "5211d7396f5692d3f3ae268a357f19c75436de169d79bcd1edcf340293f5c35e",
+  "prior_collector_sha256": "cdef48d8e6261026e1a9a82d74c32610fc082cbb653b1fb54637cbeef53c22c7",
+  "controller_sha256": "35add0b926424b4bd968020defe8b8c527d935e01452830966ad7eeb7073b80b",
+  "repair_launch": {
+    "utc": "2026-11-30T19:36:00.658361+00:00",
+    "pid": 172515,
+    "script": "repair-mov-adrp-source-after-focus72-local.py",
+    "script_sha256": "a228ce1323b0744edba377920d4a8d600882f9503773ee974d85c4f46204fd54",
+    "publisher_sha256": "9018097dff3220a13184a9ffc2a52a74daa11ed5138c74a73cdf7234f1d2f318",
+    "parent_pid": 169832
+  },
+  "prior_controller": "stage2-focus72",
+  "publication_recovery_retained": {
+    "utc": "2026-11-30T12:28:48.746672+00:00",
+    "commit": "1be99df135783174867142da8576564894f28d80",
+    "paths": [
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-table-writes-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-helper-setup-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus35-linked-table-helper-repair-control.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-repair-validation.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-publication-recovery.json"
+    ],
+    "pushed_ancestor": true,
+    "owned_HEAD_index_work_equal": true,
+    "shared_staged_equal": true,
+    "shared_staged_equal_scope": "all nonownedindexrows preserved; already-stagedownedrows delivered",
+    "private_index_removed": true,
+    "shared_index_unchanged_during_cleanup": true,
+    "publication_recovery": "provider-linked-table-helper-republish-20261130",
+    "original_proof_commit": "3a2b8ef3291ec8ba3003998c03a048a9fafed30f",
+    "finished_original_index_archive_sha256": "2b23a7aa4e12f9b90a97424e1c4630055756c37e8e5d457a8b3298881dad0108"
+  },
+  "publication_resume_73": {
+    "utc": "2026-11-30T19:43:22.327690+00:00",
+    "commit": "8350e050fc57d40daec327030839a8362e807953",
+    "paths": [
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-mov-adrp-source-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-provider-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-reported-Arm64CiliumCallerMOVADRPSource-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-failure.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-failure.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-complete-failure-record.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-missing-phase-recovery.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus72-deferred-mov-adrp-source-control.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/mov-adrp-source-repair-validation.json"
+    ],
+    "pushed_ancestor": true,
+    "owned_HEAD_index_work_equal": true,
+    "shared_staged_equal": false,
+    "private_index_removed": true,
+    "shared_index_unchanged_during_cleanup": true,
+    "publication_resume": "provider-mov-adrp-source-publication-resume-20261130",
+    "original_shared_patch_equal": false,
+    "original_shared_before_sha256": "ea9380d66a5f5f9d9e8cd5b748ccfd877e2568146076bd5e75d269d1f7204c5d",
+    "original_shared_after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observed_prior_nonowned_delta": {
+      "path": "kprog/results/timing-summary-20261129/arm64-native-code-20261130.tsv",
+      "before": "staged deletion",
+      "after": "HEAD-index-work equal",
+      "blob": "30139bf27eeaedab41170e2e8fed7e940c2acf39",
+      "origin_of_index_refresh": "not established; no peer index mutation in this resume"
+    },
+    "nonowned_index_unchanged_during_resume": true,
+    "finished_original_index_archive_sha256": "908afdf38405d93391d9514aaccd25a0f0a31d7b7bd5d7c49c41839e8022e431",
+    "no_proof_check_or_commit_repeated": true,
+    "normal_push_hooks": true
+  }
+}

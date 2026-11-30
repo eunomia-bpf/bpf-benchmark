@@ -35,8 +35,8 @@ noncomputable def rest : CC.Stmt := by run_tac cache (← `(parts.rest))
 theorem source : Arm64CiliumCallerMOVPendingCaller.rest =
     .Ssequence (.Slabel _arm64_l_10 (.Ssequence readCall writeCall)) rest := rfl
 noncomputable def readContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'604) procedure e le (.Kseq writeCall (.Kseq rest k))
-noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'604 (.Vptr symbolBlock 0)
+  .Kcall (some _t'606) procedure e le (.Kseq writeCall (.Kseq rest k))
+noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'606 (.Vptr symbolBlock 0)
 noncomputable def writeContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e (resultEnv le) (.Kseq rest k)
 
@@ -55,11 +55,11 @@ private noncomputable def writerType : CC.Ty := .Tfunction
   [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tptr CC.tvoid,CC.tuchar] CC.tvoid CC.cc_default
 private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
-private theorem read_form : readCall = .Scall (some _t'604)
+private theorem read_form : readCall = .Scall (some _t'606)
     (.Evar _kprog_arm64_program_pointer pointerType) [entryExpr,.Econst_int (8#32) CC.tuint] := rfl
 private theorem write_form : writeCall = .Scall none
     (.Evar _kprog_arm64_program_write_pointer writerType)
-    [entryExpr,.Econst_int (8#32) CC.tuint,.Etempvar _t'604 (CC.tptr CC.tvoid),.Econst_int (6#32) CC.tuint] := rfl
+    [entryExpr,.Econst_int (8#32) CC.tuint,.Etempvar _t'606 (CC.tptr CC.tvoid),.Econst_int (6#32) CC.tuint] := rfl
 
 /-- Enter the real pointer reader from the original label10, on the same heap. -/
 theorem read_ready {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
@@ -124,7 +124,7 @@ theorem writer_ready {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
     simp only [CC.doEvalExpr,CC.lvalOfVar,unshadowed entered _ writer_absent,symbol]
     rfl
   have args : CC.doEvalExprlist ge e (resultEnv le) memory
-      [entryExpr,.Econst_int (8#32) CC.tuint,.Etempvar _t'604 (CC.tptr CC.tvoid),.Econst_int (6#32) CC.tuint]
+      [entryExpr,.Econst_int (8#32) CC.tuint,.Etempvar _t'606 (CC.tptr CC.tvoid),.Econst_int (6#32) CC.tuint]
       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tptr CC.tvoid,CC.tuchar] =
       some [.Vptr entry 0,.Vlong (8#64),.Vptr symbolBlock 0,.Vint (6#32)] := by
     simp only [entryExpr,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,resultEnv,CC.PTree.gss]

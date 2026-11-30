@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T20:01:21.618264+00:00",
+  "parent_pid": 185022,
+  "parent_controller": "stage2-focus73",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerGOTSource",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTSource.lean",
+      "baseline_sha256": "769fed62aff61eca0da66c2970eebcc917311179eb78736394fbdf08e4ea00f5",
+      "label": "cilium-got-source-repair1",
+      "bindings": {
+        "_t'604": {
+          "new": "_t'606",
+          "count": 5
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "pending_caller": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCaller.lean",
+      "sha256": "3b41344c1fb2b6517c0016fea324997c80689df7bb0bf79136032b6ca8178100"
+    },
+    "pending": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPending.lean",
+      "sha256": "e8f89c33b9547fb55250eab575571ef972e0e1ec9117e1768cc81a688570cf8a"
+    },
+    "adrp_source": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "sha256": "402d75bae8c167bb5c2195571e61d081723e4eb90bde98c79b26797cc3672de1"
+    },
+    "register_reads": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+      "sha256": "ecce62bd6611f87368b046a21fff5d162e4bcf13e48ffe2f64324fadda2813dc"
+    },
+    "actual_got": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus73 negative417.7821650505066s reports GOTSource only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL10118charGOTSource/all4 complete errors/currentPendingCaller/currentPart005590 pointerreader-return606 and samewriter-use606. Bind5old604to606 refs across readContinuation-resultEnv-read_form-write_form-writerargs. Same original label10/currentlinkedworld-currentheap/entryFunctionEntry2-unshadowed/currentX8 source8 observation/symbolBlock borrowedpointer/tag6 MAP_VALUE/originalargcasts/callercontinuations; same4readerentry28helper2return1writerentry=35steps. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay. OfflineLeanvalidation only; no ISA runtime/timing experiments. Retain earlier ADRP publication-resume originalpatchinequality and linked-table recovery provenance.",
+  "script_sha256": "392a53220aebac81fa1346597d70434c89404ae6d8201c35f06947d473b58d93",
+  "publisher_sha256": "d2f12277066e4a801906a595e8313f7be46780b2a70d766ded644486d95d2399"
+}
