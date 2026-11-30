@@ -1,0 +1,211 @@
+{
+  "at": "2026-11-30T08:35:12.760772+00:00",
+  "order": "COORDINATOR2026-11-30T08:16Z item3",
+  "canonical": {
+    "image": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
+    "image_bytes": 42609152,
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "embedded_btf_equals_vmlinux": true,
+    "btf_bytes": 5456954,
+    "image_btf_offset": 21471232,
+    "btf_sha256": "7480b3e2929d56059186bf117aa5121861354abd0e8d2f1f4253d19498566338",
+    "types": 126256,
+    "functions": 56411,
+    "invalid_function_names": [],
+    "reported_spark_type_id": 126272,
+    "reported_spark_type_exists": false,
+    "compiler": "#define UTS_MACHINE\t\t\"aarch64\"\n#define LINUX_COMPILE_BY\t\"root\"\n#define LINUX_COMPILE_HOST\t\"coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98\"\n#define LINUX_COMPILER\t\t\"aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42\"\n",
+    "kernel_version": "#define UTS_VERSION \"#5 SMP PREEMPT Mon Nov 30 02:56:00 UTC 2026\"\n",
+    "config_toolchain": [
+      "CONFIG_CC_VERSION_TEXT=\"aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\"",
+      "CONFIG_PAHOLE_VERSION=125",
+      "CONFIG_DEBUG_INFO_DWARF4=y"
+    ],
+    "scope": "Offline identity/name inspection only; no boot or verifier acceptance claimed."
+  },
+  "sparks": {
+    "spark-9773": {
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-0520/spark-9773",
+      "progress_labels": [
+        "2026-11-30T05:20:38Z arm64 verified-path check on Spark KVM: runtime d121b2b81550, kernel 065adde5 (7647a62dea39), APPS=otelcol-ebpf-profiler/profiling bcc/set cilium/agent",
+        "2026-11-30T05:21:21Z arm64 verified-path check ended, status 1"
+      ],
+      "actual_image_binary_retained": false,
+      "actual_vmlinux_btf_binary_retained": false,
+      "files": {
+        "progress.log": {
+          "bytes": 13532,
+          "sha256": "e7eb4e56f26d8a2047e5b05966a43436f1891d704c2b87c6f1ce085a2539aa03"
+        },
+        "logs/verified-20261130T052038Z.log": {
+          "bytes": 1295,
+          "sha256": "0a247f09476f5706dbf9d325297c44457030a0cd85eca07e5879a5704ddf33cd"
+        },
+        "root/qemu-verify-apps": {
+          "bytes": 53,
+          "sha256": "46ef8195b49bea9bcb8c66c9db52cfad3a97121d0586161516800d5590a17ab8"
+        },
+        "root/qemu-verify-status": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/run-codes.tsv": {
+          "bytes": 182,
+          "sha256": "607696f8542b35598497622a0ad00ee3ccdd1288c1bd6d4e07a4637c348879d9"
+        },
+        "root/perf-verify/19700101T000010Z-cilium/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000010Z-cilium/guest.log": {
+          "bytes": 227,
+          "sha256": "31fa082019154181e2c795f2b03f00d821017068a110d8b6a33d41f517879396"
+        },
+        "root/perf-verify/19700101T000010Z-cilium/service.tar.gz": {
+          "bytes": 583,
+          "sha256": "a1681e9c3302372d2829a8375db5bb5885b95eab2bcd119681d8bf2f6f2b517a"
+        },
+        "root/perf-verify/19700101T000004Z-otelcol-ebpf-profiler/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000004Z-otelcol-ebpf-profiler/guest.log": {
+          "bytes": 242,
+          "sha256": "32b02c3a171ff2e4f8ee38a830906f15d0f2025b1da3668ca3fb64315542a072"
+        },
+        "root/perf-verify/19700101T000004Z-otelcol-ebpf-profiler/service.tar.gz": {
+          "bytes": 614,
+          "sha256": "62c5753f3d559bbd754b026334d6151e8e5f667d68e5af06cbc50bd209e3d82d"
+        },
+        "root/perf-verify/19700101T000007Z-bcc/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000007Z-bcc/guest.log": {
+          "bytes": 224,
+          "sha256": "acea7073eb11dc0e657f19064844e1e4be125069815f03dc8f4a28790e3130db"
+        },
+        "root/perf-verify/19700101T000007Z-bcc/service.tar.gz": {
+          "bytes": 578,
+          "sha256": "428d426d2a53c6eb7c5c9b0123cb05a8d8890b0d1447220207778f94e870f5b0"
+        }
+      }
+    },
+    "spark-d5fe": {
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-0520/spark-d5fe",
+      "progress_labels": [
+        "2026-11-30T05:20:59Z arm64 verified-path check on Spark KVM: runtime d121b2b81550, kernel 065adde5 (7647a62dea39), APPS=tetragon/observer tracee/monitor katran",
+        "2026-11-30T05:21:10Z arm64 verified-path check ended, status 1"
+      ],
+      "actual_image_binary_retained": false,
+      "actual_vmlinux_btf_binary_retained": false,
+      "files": {
+        "progress.log": {
+          "bytes": 11412,
+          "sha256": "c44ed9fe20cb9c8072e854b399cef498e9ead93ea5c306c393b8c4d4f1ba3a1e"
+        },
+        "logs/verified-20261130T052059Z.log": {
+          "bytes": 220,
+          "sha256": "c705e696990832f269103568ecd49acf7b194b11ed9ce22ed500992be1110e96"
+        },
+        "root/qemu-verify-apps": {
+          "bytes": 40,
+          "sha256": "c382b689835e90339e483f05120dab7a1a20c5e82322fdad79f627d6caaf9a4e"
+        },
+        "root/qemu-verify-status": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/run-codes.tsv": {
+          "bytes": 159,
+          "sha256": "f1abedcb88dc04bb4fed4011e88c829a3ce917697c2a1db46b34a06b60a9226e"
+        },
+        "root/perf-verify/19700101T000006Z-tracee/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000006Z-tracee/guest.log": {
+          "bytes": 227,
+          "sha256": "d5b52ec9aeb27b057f795200a898929903a52969618e31b8e7bfe76058f9de95"
+        },
+        "root/perf-verify/19700101T000006Z-tracee/service.tar.gz": {
+          "bytes": 594,
+          "sha256": "8c67f70ac26f29291bd98cdd390418a9c090112cb093a245bf459c814bb1bf3c"
+        },
+        "root/perf-verify/19700101T000003Z-tetragon/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000003Z-tetragon/guest.log": {
+          "bytes": 229,
+          "sha256": "ed3d58caf1b57ee6740fbeb24c3861cdd0f6a4f0835dada00d211072d132f316"
+        },
+        "root/perf-verify/19700101T000003Z-tetragon/service.tar.gz": {
+          "bytes": 596,
+          "sha256": "6d439def64b297ae6fb0d30ea1097f389a01d1998ba5d222cac8104c6411fe61"
+        },
+        "root/perf-verify/19700101T000008Z-katran/exit-code": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "root/perf-verify/19700101T000008Z-katran/guest.log": {
+          "bytes": 227,
+          "sha256": "5b383ce33dd8e9d13661f49663c08b2acca0b2755617229acd63c300062d9fbe"
+        },
+        "root/perf-verify/19700101T000008Z-katran/service.tar.gz": {
+          "bytes": 583,
+          "sha256": "16a5ba1e261dab3bfe1e71709110af98ed2ea4ae89d62c1f0e8c7219638b4ea3"
+        }
+      }
+    }
+  },
+  "actual_boot_image_comparison": "NOT COMPLETED: raw contains console/progress/failed app/service archives, not booted Image or BTF binaries; progress labels kernel065adde5 while canonical Image starts0977c4b2, but no measured full target digest/bytes.",
+  "prior_inference_correction": "126272 beyond126256 base types alone does not establish corrupt vmlinux/different Image: split module BTF IDs begin after the base range, and .BTF.base relocation must be considered.",
+  "primary_reference": "https://www.kernel.org/doc/html/next/bpf/btf.html#btf-base-section",
+  "access": {
+    "at": "2026-11-30T08:33:36.112327+00:00",
+    "attempts": [
+      {
+        "host": "spark-9773",
+        "command": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "root@spark-9773",
+          "true"
+        ],
+        "status": 255,
+        "stdout": "",
+        "stderr": "No ED25519 host key is known for spark-9773 and you have requested strict checking.\nHost key verification failed.\n"
+      },
+      {
+        "host": "spark-d5fe",
+        "command": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "root@spark-d5fe",
+          "true"
+        ],
+        "status": 255,
+        "stdout": "",
+        "stderr": "No ED25519 host key is known for spark-d5fe and you have requested strict checking.\nHost key verification failed.\n"
+      }
+    ]
+  },
+  "required_from_coordinator": [
+    "actual booted W/Image from both05:20 guests, full SHA256 and retained bytes",
+    "matching /sys/kernel/btf/vmlinux from those boots or ELF/extracted BTF",
+    "modules loaded around0.315s and their .BTF/.BTF.base payloads/identity; do not infer vmlinux corruption from a split ID alone"
+  ],
+  "arm_stage_correction": "Frozen one-image-arm64/Makefile sets NATIVE_STAGE=vendor/build/native-bpf/arm64/stage and overrides NATIVE_BPF_ARTIFACTS_ARM64. Prior notes treating root recipe empty default runner/build-native-bpf-arm64 as a packaging blocker were incorrect; our compiler bundle stage already matches the frozen entry. Runtime/flags acceptance is still pending, not a stage-path defect.",
+  "scope": "Offline only; no kernel/toolchain rebuild or ARM/TCG execution"
+}

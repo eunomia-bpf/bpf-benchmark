@@ -38,3 +38,5 @@ or lifetime defect is not excluded; the captured console cannot settle it.
 Tracee's rc 2 is an output-directory setup failure from `install -d` before guest
 or application startup, not a verifier rejection or native-program fault. Its
 tracee.log retains the exact missing-directory messages.
+
+Coordinator08:16Z item2: fault-timeline.json names active service request6/source362 `event_execve` at B MIR stack packing (`whole_word_spills.py`), after completed stop-before-prologepilog and before B object/stock verification/native install. Partial packed MIR90112B last-write04:13:45.292913Z aligns approximately with the3395.985487s panic and04:14:15 queue finish/panic30. Source snapshot SHA matches the request record. This narrows the earlier generic generation stage. It does NOT identify the faulting native P: console stops before caller/registers; installed programs336/343/349/355/361 were independent possible hook executions. PythonPID2116 is not proven to be the packer. Full small inputs retained; no fault reproduction/cache-fix reapplication.

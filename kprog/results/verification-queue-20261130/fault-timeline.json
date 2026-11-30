@@ -1,0 +1,307 @@
+{
+  "at": "2026-11-30T08:35:12.760772+00:00",
+  "order": "COORDINATOR2026-11-30T08:16Z item2",
+  "fault": {
+    "uptime_seconds": 3395.985487,
+    "rip": "0x0",
+    "pid": 2116,
+    "comm": "python3",
+    "cpu": 2,
+    "console": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon.log",
+    "console_sha256": "50b7877d0e3f125b01410498ab63f7d34f124af20983a83230286e1eebbe690d",
+    "registers_or_call_trace_retained": false
+  },
+  "active_service_request": {
+    "request_id": 6,
+    "entry": "event_execve",
+    "source_prog_id": 362,
+    "phase": "B generation: whole_word_spills.py packing before.mir into packed.mir; not B verifier or request6 P install",
+    "phase_basis": "last completed command stops before prologepilog; next command in matching source invokes whole_word_spills.py; partial packed MIR exists, B object and verification/install receipt absent",
+    "source_snapshot_matches_recorded_sha": true,
+    "source_commit": "0388e9915b614d83b30bbda1d3ba0acd459addbc",
+    "completed_commands": [
+      {
+        "command": [
+          "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+          "--input",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/request.native.o",
+          "--symbol",
+          "event_execve",
+          "--mode",
+          "proof",
+          "--preserve-entry-abi",
+          "--output",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.proof.o"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O1",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_x86",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "-I",
+          "/usr/include/x86_64-linux-gnu",
+          "-E",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.piece0.c",
+          "-o",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.piece0.i"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O1",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_x86",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "-I",
+          "/usr/include/x86_64-linux-gnu",
+          "-E",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.piece1.c",
+          "-o",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.piece1.i"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O1",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_x86",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "-I",
+          "/usr/include/x86_64-linux-gnu",
+          "-emit-llvm",
+          "-c",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.i",
+          "-o",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.bounds-input.bc"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/bounds-inputs/packet-bounds",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.bounds-input.bc",
+          "-o",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.bounds.bc"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O1",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_x86",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "-I",
+          "/usr/include/x86_64-linux-gnu",
+          "-c",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.bounds.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3/generated/trusted_x86.bpf.before.mir"
+        ],
+        "returncode": 0
+      }
+    ],
+    "b_object_exists": false,
+    "packed_mir": {
+      "bytes": 90112,
+      "mtime": "2026-11-30T04:13:45.292913+00:00",
+      "sha256": "6f1d490e656ed47b78a7ca2eb5203f9d3696d50ea1795e1d1a0474d3ecca44cd"
+    }
+  },
+  "installed_before_fault": [
+    {
+      "request_id": 1,
+      "entry": "event_exit_acct_process",
+      "source_prog_id": 330,
+      "native_prog_id": 336,
+      "b_stock_passed": true,
+      "execution_path": "checked-sim-c",
+      "started": "2026-11-30T03:19:25.136942+00:00",
+      "finished": "2026-11-30T03:19:31.255880+00:00"
+    },
+    {
+      "request_id": 2,
+      "entry": "event_exit_disassociate_ctty",
+      "source_prog_id": 337,
+      "native_prog_id": 343,
+      "b_stock_passed": true,
+      "execution_path": "checked-sim-c",
+      "started": "2026-11-30T03:19:31.278017+00:00",
+      "finished": "2026-11-30T03:19:35.984855+00:00"
+    },
+    {
+      "request_id": 3,
+      "entry": "event_wake_up_new_task",
+      "source_prog_id": 344,
+      "native_prog_id": 349,
+      "b_stock_passed": false,
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:36.006350+00:00",
+      "finished": "2026-11-30T03:19:43.086047+00:00"
+    },
+    {
+      "request_id": 4,
+      "entry": "execve_send",
+      "source_prog_id": 350,
+      "native_prog_id": 355,
+      "b_stock_passed": false,
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:43.133272+00:00",
+      "finished": "2026-11-30T03:19:57.802943+00:00"
+    },
+    {
+      "request_id": 5,
+      "entry": "execve_rate",
+      "source_prog_id": 356,
+      "native_prog_id": 361,
+      "b_stock_passed": false,
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:57.822671+00:00",
+      "finished": "2026-11-30T03:20:03.017481+00:00"
+    }
+  ],
+  "request_artifacts": {
+    "kernel.entry": {
+      "bytes": 12,
+      "mtime": "2026-11-30T03:20:04.345678+00:00",
+      "sha256": "3ae3279eb5e9f316d2a22b273dbf5e6bff57ac44319b6dc2ae55af4a43860712"
+    },
+    "kernel.native.o": {
+      "bytes": 996528,
+      "mtime": "2026-11-30T03:20:04.343406+00:00",
+      "sha256": "9a2f9440ac7321e5a7055b55abd1e7c119afc96d8986fc40b61d33854283c2bd"
+    },
+    "kernel.metadata.json": {
+      "bytes": 2406,
+      "mtime": "2026-11-30T03:20:04.346834+00:00",
+      "sha256": "51d5743da1bf216ead20678c7467dc08387eb5684f4dd22b9c847e02ff9eaba9"
+    },
+    "generation.metadata.json": {
+      "bytes": 3110,
+      "mtime": "2026-11-30T03:20:04.349663+00:00",
+      "sha256": "1507e59f28d749f4013a28e2477d6e5fe210446162625b8c4d1d040747d6f057"
+    },
+    "kernel.facts.json": {
+      "bytes": 2559,
+      "mtime": "2026-11-30T03:20:04.348263+00:00",
+      "sha256": "3d23b24e460e01d929a5376748f98322a63fec4e7abfd10df2240cf4bf850df0"
+    },
+    "source-identities.json": {
+      "bytes": 1939,
+      "mtime": "2026-11-30T03:20:04.509462+00:00",
+      "sha256": "70eee47e1b17536c8cdf13426939f23a87785e200f75c4c86624ea7682c6776e"
+    },
+    "generated/trusted_x86.bpf.i": {
+      "bytes": 4819539,
+      "mtime": "2026-11-30T03:20:07.018466+00:00",
+      "sha256": "e8c616e7751afdfaf9102a270b5de0f1f5238892c0beeb54d49530d3719de8c3"
+    },
+    "generated/trusted_x86.bpf.packed.mir": {
+      "bytes": 90112,
+      "mtime": "2026-11-30T04:13:45.292913+00:00",
+      "sha256": "6f1d490e656ed47b78a7ca2eb5203f9d3696d50ea1795e1d1a0474d3ecca44cd"
+    },
+    "generated/trusted_x86.bpf.before.mir": {
+      "bytes": 113997481,
+      "mtime": "2026-11-30T03:22:28.565572+00:00",
+      "sha256": "ed500fb6f58b499a26afa0d84d7bfbf3a80b12bdfc310f8071d30fb03afb406b"
+    },
+    "generated/trusted_x86.bpf.bounds-input.bc": {
+      "bytes": 11031956,
+      "mtime": "2026-11-30T03:21:03.124722+00:00",
+      "sha256": "fbddb81a239aad4e0fd73a598965779b00428ffe665e8f51b8dd48c977513803"
+    },
+    "generated/trusted_x86.bpf.bounds.bc": {
+      "bytes": 7551736,
+      "mtime": "2026-11-30T03:21:05.883784+00:00",
+      "sha256": "144c1b0133901a89e586adcea88bc7dbc5dbf0d0f6f087eda8b757dae2a0626e"
+    },
+    "generated/kernel-functions.json": {
+      "bytes": 3,
+      "mtime": "2026-11-30T03:20:04.785142+00:00",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "generated/trusted_x86.proof.o": {
+      "bytes": 340328,
+      "mtime": "2026-11-30T03:20:04.614412+00:00",
+      "sha256": "3a60ddd572682840d3ba74dfcf57339bf9c4a3290968caa626a30a1687216b29"
+    },
+    "generated/trusted_x86.bpf.c": {
+      "bytes": 327177,
+      "mtime": "2026-11-30T03:20:05.569433+00:00",
+      "sha256": "83445a6815c5e44b32f69eeb52e7e2637ea3b67bfbedc01b4f7db0969d58be0d"
+    },
+    "generated/commands.jsonl": {
+      "bytes": 5023,
+      "mtime": "2026-11-30T03:22:28.605573+00:00",
+      "sha256": "ce1a2b14177f3c5a3a3f7a42987d9db0e34c27b9a4b7ba0616a454a9a98eed12"
+    },
+    "generated/request.native.o": {
+      "bytes": 996528,
+      "mtime": "2026-11-30T03:20:04.532410+00:00",
+      "sha256": "9a2f9440ac7321e5a7055b55abd1e7c119afc96d8986fc40b61d33854283c2bd"
+    }
+  },
+  "wall_clock_correlation": {
+    "queue_started": "2026-11-30T03:17:08Z",
+    "queue_finished": "2026-11-30T04:14:15Z",
+    "packed_mir_last_write": "2026-11-30T04:13:45.292913+00:00",
+    "interpretation": "Last partial write is about30s before queue finish, consistent with panic30 shutdown. This is supporting chronology, not an exact guest-uptime/wall-clock calibration."
+  },
+  "attribution": {
+    "active_pipeline_program": "event_execve",
+    "active_pipeline_step": "B MIR stack packing",
+    "faulting_native_program": null,
+    "verified_native_program_faulted": null,
+    "faulting_pid_is_packer": "not proven: Comm matches Python but no subprocess PID map retained",
+    "reason": "RIP0 console truncates before registers/calltrace. Earlier installed native336/343/349/355/361 may execute independently while request6 compiles. Name the active compiler request separately from the unknown faulting P; request6 was not installed."
+  },
+  "scope": "Offline retained-artifact analysis only; no fault reproduction or code/cache-fix reapplication"
+}
