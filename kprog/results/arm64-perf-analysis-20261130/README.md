@@ -465,3 +465,25 @@ The newest coordinator23:17Z accepts f030 as the C2/guard/generation base and as
 Read-only C1 source review confirms the call is inside ARM rewrite and gated by is_entry&&!proof_mode; the existing low-mask matcher is unchanged. The added planner keeps LR pairs, writeback allocations, frame-pointer prologues and nonterminal/body-work suffixes. In the saved new Cilium listing, the two candidate save slots SP+112..143 have only their matching prologue/epilogue direct SP references; other direct SP memory accesses lie below those slots or in separate save slots, and the shown address calculations into local objects start below them. This direct-use observation does not prove arbitrary indirect aliases or replace output-level verification. The existing canonical full native frame remains the higher-register owner. The new plan writes NOPs through the existing code-position map, and load-site decoding occurs on the resulting blob.
 
 The source-inspection and instruction-listing work is complete for this handoff. The direct user instruction still forbids executable checks: no Rust compile, native-link invocation, unit/functional/verifier check, image work or runtime validation was performed. C1/C4 are source-reviewed inputs for PERF's authorized component-build queue, not compiled or runtime-accepted artifacts. That distinction remains explicit despite the coordinator's requested delivery window.
+
+
+## C1 scope beyond the hot sample (step 19)
+
+The 11-entry instruction matrix is a hot sample, not an app-wide bound on the C1 rule. `lse-entry-extra-catalog.tsv` now covers every explicit object/symbol identity in the six rebuilt producer manifests. The reader hashes each manifest and every parsed object against the immutable 016104dc8a payload; it hashes and parses each object from one byte snapshot. Manifest rows with only truncated program names remain unresolved rather than being guessed into symbols. `lse-entry-extra-candidates.tsv` pins each positive entry's object/function/manifest hashes, function address, candidate store/restore offsets and hot-sample membership.
+
+| App | Explicit entry identities | Program-only rows unresolved | C1 candidate identities | Candidate NOP words |
+|---|---:|---:|---:|---:|
+| bcc | 26 | 3 | 0 | 0 |
+| cilium | 61 | 10 | 3 | 11 |
+| katran | 3 | 0 | 0 | 0 |
+| otelcol-ebpf-profiler | 24 | 2 | 8 | 30 |
+| tetragon | 76 | 17 | 7 | 22 |
+| tracee | 96 | 17 | 2 | 4 |
+
+The six manifests have 349 rows: 49 omit explicit symbols, and deduplication of object/symbol selectors yields 286 matched entry identities with none missing. Twenty identities have candidate extra pairs, totaling 67 candidate word positions when summed by identity. Only selected Cilium cil_from_container belongs to the earlier hot sample; its four offsets remain unchanged. BCC and Katran have no positive entry in this explicit-symbol census. These statements do not classify the 49 unresolved rows or actual live loading.
+
+The wider candidate set includes Cilium tail_icmp6_handle_ns and tail_no_service_ipv4; eight OTel unwind entry identities; seven Tetragon filter-argument/cgroup entry identities; and Tracee send_bin/send_bin_tp. Multiple epilogues can give one store and two reload candidates (three static NOP words), but an invocation does not execute both mutually exclusive returns. The table counts object/symbol identities; all 20 positives have distinct object/address keys in these inputs, although different objects can contain identical function bytes. Neither 20 entries nor 67 word positions is an execution-weighted saving.
+
+This extends the source handoff to PERF: C1 can affect entries outside the selected run11 hot list after the actual proof/frozen-IR path. A kernel-mode build must determine its own emitted eligibility; these original-P predictions are not a promise that all 20 survive rewriting, a proof of indirect stack-slot ownership, or evidence of compiled/runtime acceptance. The earlier direct-slot inspection applied only to selected Cilium and is not generalized to these additional entries. The Python reader's terminal classifier covers native RET shapes; the Rust planner also understands a recognized proof return-trampoline branch. No production compiler/linker or P code was executed in this step.
+
+PERF's bcf1eacf39 component-refresh commit is procedure evidence: it adds the cross-built native-link copies to the existing refresh path and records their source identity. It does not by itself deliver a new accepted C1/C4 root, prove a four-word output change, or supply runtime results. The accepted f030 base remains the C2/guard/generation cut until a later published artifact receipt says otherwise. Existing 11-entry fix-instruction-scope.tsv and all prior analysis tables are byte-identical after this extension. No build, workload check, guest, image, timing or Spark job was started or collected by this lane.

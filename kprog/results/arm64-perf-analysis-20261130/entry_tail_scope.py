@@ -234,3 +234,40 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
 write('lse-entry-refresh.tsv', refresh)
 for r in refresh:
     print('LSE-P',r['app'],r['entry'],'text unchanged',r['symbol_bytes_unchanged'],'C1 words',r['C1_candidate_NOP_words'],'RET',r['after_RET_sites'])
+
+# Whole manifest scope complements the hot sample; never guess truncated names.
+# These are original producer entry shapes, not re-emitted C1 eligibility.
+from collections import Counter
+extra_catalog = []; extra_candidates = []
+hot_entries = {(r['app'], r['object'], r['symbol']) for r in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\t')}
+for manifest in sorted(stage.glob('*/manifest.json')):
+    app = manifest.parent.name; manifest_bytes = manifest.read_bytes()
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    if manifest_sha != native['native_after_sha256'][app + '/manifest.json']:
+        raise ValueError('manifest differs from published LSE producer: ' + app)
+    entries = json.loads(manifest_bytes)['objects']; seen = set(); no_symbol = 0
+    classes = Counter(); candidates = 0; nop_words = 0; sampled = 0
+    for item in entries:
+        if 'symbol' not in item:
+            no_symbol += 1
+            continue
+        obj, symbol = item['native_object'], item['symbol']; identity = (obj, symbol)
+        if identity in seen: continue
+        seen.add(identity); objpath = stage / app / obj
+        if objpath not in cache: cache[objpath] = read_object(objpath)
+        digest, funcs, names, _, _ = cache[objpath]
+        if digest != native['native_after_sha256'][app + '/' + obj]:
+            raise ValueError('catalog object differs from published producer: ' + str(objpath))
+        if symbol not in names:
+            raise ValueError('explicit manifest symbol missing: ' + app + '/' + obj + ':' + symbol)
+        key = names[symbol]; code = funcs[key][1]; extra = kernel_extra_pairs(code)
+        classes[extra['classification']] += 1
+        if not extra['candidate_NOP_words']: continue
+        candidates += 1; nop_words += extra['candidate_NOP_words']
+        is_sampled = (app, obj, symbol) in hot_entries; sampled += is_sampled
+        extra_candidates.append(dict(app=app,object=str(objpath),object_sha256=digest,manifest_sha256=manifest_sha,entry=symbol,symbol_sha256=hashlib.sha256(code).hexdigest(),symbol_object_address=hex(key[1]),in_hot_sample=is_sampled,RET_sites=sum((u & 0xfffffc1f)==0xd65f0000 for u in words(code)),**extra))
+    extra_catalog.append(dict(app=app,payload_commit=payload_commit,producer_result_sha256=native['result_sha256'],manifest=str(manifest),manifest_sha256=manifest_sha,manifest_rows=len(entries),rows_without_explicit_symbol=no_symbol,unique_explicit_entries=len(seen),matched_entries=sum(classes.values()),C1_candidate_entries=candidates,C1_hot_sample_candidates=sampled,C1_candidate_NOP_words=nop_words,classifications=json.dumps(dict(classes),sort_keys=True),scope='hash-matched LSE producer manifest entries only; original P candidate shapes, not proof/frozen-IR/kernel output, live loaded coverage or measured benefit'))
+write('lse-entry-extra-catalog.tsv', extra_catalog)
+write('lse-entry-extra-candidates.tsv', extra_candidates)
+for row in extra_catalog:
+    print('LSE-CATALOG', row['app'], 'explicit', row['matched_entries'], 'no-symbol', row['rows_without_explicit_symbol'], 'C1 candidates', row['C1_candidate_entries'], 'sampled', row['C1_hot_sample_candidates'], 'NOP words', row['C1_candidate_NOP_words'])
