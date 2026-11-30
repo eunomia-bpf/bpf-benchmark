@@ -1,0 +1,14 @@
+{
+  "order": "COORDINATOR2026-11-30T09:18Z",
+  "source_sha256": "ab06206db8f8a8d18c1700a2e359a6b4657e05160506835232414ff4f94e3ec9",
+  "source_bytes": 12061,
+  "expected_image": "1a2235fd25d67a2381f54879a968cf9bfe860c046792a8b9795444c15449eccc",
+  "module_source": "/workspaces/.agent-state/kprog-ck/build-arm64/modules-install/lib/modules",
+  "module_destination": "/artifacts/lib/modules",
+  "scope": "Frozen recipe modules COPY and depmod semantics via established offline export/import; no new application layer/entry, no ARM RUN/container start/kernel source or P producer change",
+  "expected_modules": 787,
+  "source_btf_validation": "Each staged KO .BTF must match the already host-kernel-meta-validated current build in kernel-meta-audit.json.gz",
+  "preservation": "Every non-module image record/config and all root raw/frozen files; old KO bytes bind coordinator retained raw, old module metadata archived before replacement",
+  "execution": "Finite setsid/nohup Workspace job under own image-arm64 lock, later-turn collection; no global x86 image lock",
+  "syntax_compilation_passed": true
+}
