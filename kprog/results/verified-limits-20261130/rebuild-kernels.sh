@@ -1,8 +1,8 @@
 #!/bin/bash
-# Coordinator 2026-11-30T00:41Z item 1: replace canonical verification builds.
+# Coordinator 2026-11-30T02:11Z A/B: replace canonical verification builds.
 set -euo pipefail
 cd /workspaces/repository
-output=/workspaces/kprog-raw/perf/verified-limits-20261130/rebuild
+output=/workspaces/kprog-raw/perf/verified-limits-20261130/rebuild-0211
 install -d "$output" /var/tmp/kprog-tmp/perf/kernel-tmp
 export TMPDIR=/var/tmp/kprog-tmp/perf/kernel-tmp
 exec 9>/workspaces/.agent-state/kprog-lanes/locks/image
@@ -11,8 +11,9 @@ date -u +%FT%TZ > "$output/started"
 trap 'status=$?; printf "%s\n" "$status" > "$output/exit-code"; date -u +%FT%TZ > "$output/finished"' EXIT
 git rev-parse HEAD > "$output/source-commit"
 git -C vendor/linux-framework rev-parse HEAD > "$output/kernel-commit"
-rg '^#define (BPF_COMPLEXITY_LIMIT_INSNS|MAX_BPF_STACK)[[:space:]]' \
+rg '^#define (BPF_COMPLEXITY_LIMIT_INSNS|MAX_BPF_STACK|BPF_COMPLEXITY_LIMIT_JMP_SEQ)[[:space:]]' \
     vendor/linux-framework/include/linux/bpf.h vendor/linux-framework/include/linux/filter.h \
+    vendor/linux-framework/kernel/bpf/verifier.c \
     > "$output/limits.txt"
 for arch in x86 arm64; do
     date -u +%FT%TZ > "$output/$arch-started"

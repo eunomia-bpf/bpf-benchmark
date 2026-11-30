@@ -1,0 +1,17 @@
+{
+  "order": "COORDINATOR 2026-11-30T02:11Z A/B/C",
+  "utc": "2026-11-30T02:21:10Z",
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "performance_version": "d29537538491",
+  "limits": {
+    "MAX_BPF_STACK": 512,
+    "BPF_COMPLEXITY_LIMIT_INSNS": 16777216,
+    "BPF_COMPLEXITY_LIMIT_JMP_SEQ": 65536
+  },
+  "jump_limit_evidence": "arm64-verifier-branches-20261130/report.json: two actual Tetragon refusals at 8193 pending states; demand censored by old 8192 limit",
+  "jump_limit_headroom": "4 * next_power_of_two(8193) = 65536; provisional, actual completion and memory consumption unmeasured",
+  "stock_code": "Only MAX_BPF_STACK and BPF_COMPLEXITY_LIMIT_JMP_SEQ define values changed relative to 81458fe47aa8; no history encoding, assertions, verifier logic or JIT changes",
+  "class_F": "Generated B still needs common off-stack simulator scalar storage; not fixed by this kernel configuration",
+  "loadtime_budget": "Existing BPFREJIT_CORPUS_REJIT_TIMEOUT option found in corpus/driver.py:66,191-192; default 900 retained; outer BPFREJIT_CORPUS_APP_TIMEOUT default1800 also applies",
+  "validation": "bash syntax and source diff checks pass; kernel builds, image packaging, app acceptance and selftests pending"
+}
