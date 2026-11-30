@@ -1,0 +1,10 @@
+install -d "/workspaces/kprog-raw/perf/kernel-selftests-20261130/verifier-only/run"
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -n -s 9; \
+taskset -c 16-19 vng --run "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage" \
+--cwd "/workspaces/repository" --rwdir "/workspaces/repository" --rwdir "/workspaces/.agent-state/kprog-ck/kernel-selftests-x86" --rwdir "/workspaces/kprog-raw/perf/kernel-selftests-20261130/verifier-only" \
+--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
+--disable-monitor --cpus 4 --memory 8G \
+--append 'loglevel=4 panic=30 oops=panic' \
+--exec 'bash /workspaces/repository/kprog/results/kernel-selftests-20261130/guest.sh /workspaces/kprog-raw/perf/kernel-selftests-20261130/verifier-only/run test_verifier' \
+> "/workspaces/kprog-raw/perf/kernel-selftests-20261130/verifier-only/run/guest.log" 2>&1
+make: *** [kprog/results/kernel-selftests-20261130/Makefile:34: run] Error 1

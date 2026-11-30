@@ -19,10 +19,9 @@ headers:
 
 fixtures:
 	$(MAKE) -C "$(BASE)/build-x86" \
-	M="$(ROOT)/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods" \
-	MO="$(BASE)/kernel-selftests-x86/test_kmods" modules
+	M="$(ROOT)/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods" modules
 	for name in bpf_testmod bpf_test_no_cfi bpf_test_modorder_x bpf_test_modorder_y bpf_test_rqspinlock; do \
-	ln -sfn "test_kmods/$$name.ko" "$(BASE)/kernel-selftests-x86/$$name.ko"; done
+	ln -sfn "$(ROOT)/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods/$$name.ko" "$(BASE)/kernel-selftests-x86/$$name.ko"; done
 	$(MAKE) -C vendor/linux-framework/tools/testing/selftests/bpf \
 	OUTPUT="$(BASE)/kernel-selftests-x86" O="$(BASE)/build-x86" \
 	KDIR="$(BASE)/build-x86" VMLINUX_BTF="$(BASE)/build-x86/vmlinux" \

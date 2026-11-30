@@ -21,3 +21,5 @@ each covered all 72 tag/alias/partial-write/release/replant cases under UBSan.
 semantics, not the map-backed B's stock acceptance or real application coverage.
 
 The first real stack fixture reached stock acceptance on kernel `7647a62dea39`: B used stack depth `8+0`, processed 323 instructions and received a passing verifier verdict. Its subsequent native link failed because the fixture guest lacked the packaged LTO compiler path. `control-first-failure/` retains the service capture and both stage logs. The retry provisions that path as a guest-local symlink to the canonical compiler. XDP/TC execution remains pending.
+
+The corrected fixture completed both XDP and TC: each B passed the stock verifier, each request installed original native P, and each TEST_RUN returned the required value 2. `control-passed/` preserves both full service captures, stage verdicts, verifier logs and client output. This is the bounded 1024-byte stack regression; six-application coverage remains separate.

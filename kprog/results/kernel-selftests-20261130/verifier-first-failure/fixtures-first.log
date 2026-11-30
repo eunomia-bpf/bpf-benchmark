@@ -1,0 +1,15 @@
+make -C "/workspaces/.agent-state/kprog-ck/build-x86" \
+M="/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods" \
+MO="/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/test_kmods" modules
+make[1]: Entering directory '/workspaces/.agent-state/kprog-ck/build-x86'
+make[2]: Entering directory '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/test_kmods'
+***
+*** The external module source tree is not clean.
+*** Please run 'make -C /workspaces/repository/vendor/linux-framework M=/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods clean'
+***
+make[3]: *** [/workspaces/repository/vendor/linux-framework/Makefile:698: outputmakefile] Error 1
+make[2]: *** [/workspaces/repository/vendor/linux-framework/Makefile:248: __sub-make] Error 2
+make[2]: Leaving directory '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/test_kmods'
+make[1]: *** [/workspaces/repository/vendor/linux-framework/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/workspaces/.agent-state/kprog-ck/build-x86'
+make: *** [kprog/results/kernel-selftests-20261130/Makefile:21: fixtures] Error 2

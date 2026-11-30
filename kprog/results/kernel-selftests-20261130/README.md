@@ -36,3 +36,5 @@ Its emitted count and before/after header hashes are recorded for review.
 The resumed build and guest execution have not yet completed.
 
 The retry reached a separate canonical-configuration issue: `progs/bpf_smc.c` requires `struct net.smc` and `struct smc_hs_ctrl`, both absent from this kernel BTF. `build-smc-failure/` retains its complete build output and exit code 2. The built `test_verifier` can run explicitly with `SUITES=test_verifier`; full `test_progs` remains pending. Suite selection is recorded in the Make invocation, and all selected test output and statuses are retained.
+
+The first explicit verifier run exited 1 during setup because `bpf_testmod.ko` was absent from its working directory. The original upstream build already produced the required modules in `test_kmods/`; fixture preparation now references that one build through symlinks. `verifier-first-failure/` preserves the original guest output, statuses and the attempted out-of-tree fixture-build failure.
