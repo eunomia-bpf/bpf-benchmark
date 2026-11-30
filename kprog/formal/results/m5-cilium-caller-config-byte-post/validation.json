@@ -1,0 +1,156 @@
+{
+  "scope": "ORIGINAL first-byte post-index flag expression derives0, skips cold pointer-writeback and retains currentheap in11 source transitions",
+  "parent_commit": "55ffee0a07bae4944533a8605019399f58451192",
+  "sources": {
+    "Arm64CiliumCallerConfigBytePost": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean",
+      "sha256": "cb18780d7fe401582db802c484457bdbae4475a4cfd1c9a2ff798eb1aecff207"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-post/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-post/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.1087193489074707,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePost"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePost"
+      ],
+      "exit": 0,
+      "seconds": 3.618533134460449,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.715306520462036,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-post/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-post/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5063974857330322,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1861,
+  "root_queries": {
+    "Arm64CiliumCallerConfigBytePost": [
+      "source",
+      "post_run",
+      "leave",
+      "frame"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "7b3fa44480fe1181562ca77bfff331e2ea0880b2bdfd659195eee247aa7f54ad",
+      "exit": 1,
+      "reason": "Actual Post1 constant flag and zero set stepped, next cast lemma sees unreduced Signed castIntLong(Int.repr0) in temp rather than syntactic0. Add exact checked scalar zero_cast equality in transition simp; same original11+6 steps/heap/temp frame/defaults/no new premise."
+    }
+  ],
+  "observations": "ORIGINAL first-byte post-index flag expression derives0, skips cold pointer-writeback and retains currentheap in11 source transitions. Both original LOAD-loop exits plus actual next sequence reach original goto label18 in6 more,17 total; all other live temps preserved except original738/postindex5. No supplied postindex/branch Run/heapidentity oracle. Actual label lookup/CBZ BOTHoutcomes and second byte only reached fallthrough, initial FFIs/wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
