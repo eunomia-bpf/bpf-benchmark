@@ -17,7 +17,7 @@ import sysconfig
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "kprog"))
-from trusted_generation import context_kind, declarations, validate_native
+from trusted_generation import context_kind, declarations, validate_native, packet_bounds_compiler
 sys.path.insert(0, str(ROOT / "kprog/arm64/micro-prog"))
 _SPEC = importlib.util.spec_from_file_location("kprog_arm64_trusted_generator",
     ROOT / "kprog/arm64/micro-prog/generate_micro_sim_proofs.py")
@@ -44,7 +44,7 @@ def b_flags(*, sysroot=None) -> list:
 
 
 def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
-               output_dir: Path, native_link: Path) -> dict:
+               output_dir: Path, native_link: Path, *, bounds_compiler=None) -> dict:
     """Generate fresh simulator source and objects in the worker job directory."""
     validate_native(native_bytes, entry_symbol, "EM_AARCH64")
     declarations(metadata)
@@ -82,13 +82,18 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
     frontend_command = [clang, *b_flags(), "-emit-llvm", "-c", source, "-o", frontend]
     if compiler_state is None:
         run(frontend_command)
-        run([clang, *b_flags(), "-c", frontend, "-o", obj])
     else:
         run([sys.executable, ROOT / "kprog/trusted_compile.py", "exec",
              "--state", compiler_state, "--output", frontend.with_suffix(".compiler.json"),
              "--", *frontend_command])
+    lowered = source.with_suffix(".bounds.bc")
+    run([bounds_compiler or packet_bounds_compiler(), frontend, "-o", lowered,
+         "--stack-arena", "union.anon"])
+    if compiler_state is None:
+        run([clang, *b_flags(), "-c", lowered, "-o", obj])
+    else:
         run([sys.executable, ROOT / "kprog/trusted_compile.py", "submit",
-             "--state", compiler_state, "--source", frontend, "--output", obj, "--arch", "arm64"])
+             "--state", compiler_state, "--source", lowered, "--output", obj, "--arch", "arm64"])
     result = dict(native_object=str(native), native_proof_object=str(native_proof),
         simulator_object=str(obj), simulator_program=name + "_arm64_sim_xdp",
         simulator_source=str(source), simulator_frontend=dict(path=str(frontend)),

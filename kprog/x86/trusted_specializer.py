@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "kprog"))
-from trusted_generation import context_kind, declarations, validate_native, native_map_label
+from trusted_generation import context_kind, declarations, validate_native, native_map_label, packet_bounds_compiler
 from kernel_function_abi import describe as kernel_functions
 sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
 from inline_array import lookup_source, dynamic_lookup_source
@@ -79,13 +79,10 @@ def preprocess_simulator(clang, source: Path, run) -> Path:
 
 def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=None) -> None:
     preprocessed = preprocess_simulator(clang, source, run)
-    if bounds_compiler:
-        initial = source.with_suffix('.bounds-input.bc')
-        run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
-        compile_simulator_from_frontend(clang, source, obj, run,
-                                        frontend=initial, bounds_compiler=bounds_compiler)
-    else:
-        _compile_simulator_backend(clang, source, obj, run, compiled_input=preprocessed)
+    initial = source.with_suffix('.bounds-input.bc')
+    run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
+    compile_simulator_from_frontend(clang, source, obj, run,
+        frontend=initial, bounds_compiler=bounds_compiler or packet_bounds_compiler())
 
 
 def compile_simulator_from_frontend(clang, source: Path, obj: Path, run, *,
@@ -149,13 +146,12 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
         simulator_source=str(source), simulator_preprocessed=str(source.with_suffix('.i')),
         context_kind=kind, symbol=entry_symbol, native_sha256=hashlib.sha256(native_bytes).hexdigest(),
         maps=metadata['maps'], kernel_btf=str(kernel_btf))
-    if bounds_compiler:
-        # This is the same frontend IR that produced B, before B-only bounds
-        # lowering. Retain its binding so native LTO need not recompile the C.
-        initial = source.with_suffix('.bounds-input.bc')
-        result['simulator_frontend'] = dict(path=str(initial),
-            source_sha256=hashlib.sha256(source.with_suffix('.i').read_bytes()).hexdigest(),
-            ir_sha256=hashlib.sha256(initial.read_bytes()).hexdigest())
+    # This is the same frontend IR that produced B, before B-only bounds
+    # lowering. Retain its binding so native LTO need not recompile the C.
+    initial = source.with_suffix('.bounds-input.bc')
+    result['simulator_frontend'] = dict(path=str(initial),
+        source_sha256=hashlib.sha256(source.with_suffix('.i').read_bytes()).hexdigest(),
+        ir_sha256=hashlib.sha256(initial.read_bytes()).hexdigest())
     (output_dir / "artifacts.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 

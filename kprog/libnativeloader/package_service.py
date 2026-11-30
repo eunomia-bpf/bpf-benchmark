@@ -12,6 +12,7 @@ import elftools
 
 root, stage = [Path(value) for value in sys.argv[1:3]]
 arch = sys.argv[3]
+bounds_compiler = Path(sys.argv[4])
 paths = set()
 for pattern in ('kprog/*.py','kprog/x86/*.py','kprog/x86/*.h','kprog/x86/micro-prog/*.py',
                 'kprog/x86/micro-prog/*.h','kprog/arm64/*.py','kprog/arm64/*.h',
@@ -21,7 +22,7 @@ for pattern in ('kprog/*.py','kprog/x86/*.py','kprog/x86/*.h','kprog/x86/micro-p
     paths.update(p for p in root.glob(pattern) if p.is_file())
 paths.update(root/p for p in ('kprog/stock-path/bin/clang',
     'kprog/stock-path/include/stock_native_input.h',
-    'kprog/libnativeloader/src/native_loader.cpp',
+    'kprog/libnativeloader/src/native_loader.cpp','kprog/x86/packet_bounds_ir.cpp',
     'kinsn/module/include/native_lab_input.h','kinsn/module/include/native_lab_trusted_wire.h'))
 manifest = []
 def copy(source, relative):
@@ -33,6 +34,7 @@ def copy(source, relative):
     manifest.append(str(relative))
 for source in sorted(paths):
     copy(source, source.relative_to(root))
+copy(bounds_compiler, Path('packet-bounds'))
 # The frozen runtime installs Clang but not its separate MIR backend tool.
 if arch == 'x86':
     copy(Path(shutil.which('llc-18')), Path('llc-18'))

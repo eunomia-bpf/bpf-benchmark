@@ -83,8 +83,7 @@ def start_service(arch, output):
     proc = subprocess.Popen(
         [sys.executable, str(ROOT / "kprog/trusted_service.py"),
          "--arch", str(arch), "--endpoint", str(endpoint), "--state", str(state),
-         "--native-link", str(linker), "--loader", str(loader / "trusted-native-loader"),
-         "--execution-mode", "submitted-native"],
+         "--native-link", str(linker), "--loader", str(loader / "trusted-native-loader")],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     line = proc.stdout.readline()
     try:

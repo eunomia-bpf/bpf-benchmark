@@ -91,10 +91,29 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
 else()
     set(POST_SERVICE_STAGE_ARCH x86)
 endif()
+# Use LLVM 18 for the IR consumed by the installed stock Clang 18 backend.
+find_program(POST_LLVM_CONFIG llvm-config-18 REQUIRED)
+execute_process(COMMAND "${POST_LLVM_CONFIG}" --includedir
+    OUTPUT_VARIABLE POST_LLVM_INCLUDE OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+if(POST_SERVICE_STAGE_ARCH STREQUAL "arm64")
+    set(POST_LLVM_LIBRARY "${NATIVE_LOADER_REPO_ROOT}/.cache/qemu-arm64-root/usr/lib/llvm-18/lib/libLLVM.so.1")
+else()
+    execute_process(COMMAND "${POST_LLVM_CONFIG}" --libfiles
+        OUTPUT_VARIABLE POST_LLVM_LIBRARY OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+endif()
+add_executable(native_loader_packet_bounds ../x86/packet_bounds_ir.cpp)
+target_include_directories(native_loader_packet_bounds SYSTEM PRIVATE "${POST_LLVM_INCLUDE}")
+target_link_libraries(native_loader_packet_bounds PRIVATE "${POST_LLVM_LIBRARY}")
+set_target_properties(native_loader_packet_bounds PROPERTIES OUTPUT_NAME packet-bounds SKIP_BUILD_RPATH TRUE)
+if(POST_SERVICE_STAGE_ARCH STREQUAL "arm64")
+    target_link_options(native_loader_packet_bounds PRIVATE
+        "-Wl,-rpath-link,${NATIVE_LOADER_REPO_ROOT}/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu")
+endif()
 add_custom_target(native_loader_post_service
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/package_service.py"
         "${NATIVE_LOADER_REPO_ROOT}"
         "${NATIVE_LOADER_REPO_ROOT}/vendor/build/native-bpf/${POST_SERVICE_STAGE_ARCH}/stage/kprog-service"
-        "${POST_SERVICE_STAGE_ARCH}"
+        "${POST_SERVICE_STAGE_ARCH}" "$<TARGET_FILE:native_loader_packet_bounds>"
+    DEPENDS native_loader_packet_bounds
     VERBATIM)
 add_dependencies(native_loader_shared native_loader_post_service)

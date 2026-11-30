@@ -1,12 +1,19 @@
-"""Generation metadata shared by trusted ISA workers.
+"""Generation metadata and compiler resource shared by trusted ISA workers.
 
 The service derives this view from kernel-pinned source/map identities.
 These functions accept no producer paths, C source or compiler flags.
 """
 from io import BytesIO
+from pathlib import Path
 import re
 import json
 from elftools.elf.elffile import ELFFile
+
+def packet_bounds_compiler():
+    root = Path(__file__).resolve().parents[1]
+    bundled = root / "packet-bounds"
+    return bundled if bundled.is_file() else root / "runner/build-llvmbpf/native_loader/packet-bounds"
+
 
 def context_kind(prog_type):
     """Select an implemented context layout for both native ISAs."""

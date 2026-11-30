@@ -3541,13 +3541,18 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     std::string verification_error;
     uint32_t verifier_prog_id = 0;
     try {
-        const auto capture = options.source_bpf_path.empty()
-            ? native_object_path.parent_path() : options.source_bpf_path.parent_path();
+        const char *shim_log = std::getenv("BPFREJIT_SHIM_LOG");
+        const auto capture = shim_log && *shim_log
+            ? std::filesystem::path(shim_log).parent_path()
+            : options.source_bpf_path.empty()
+                ? native_object_path.parent_path() : options.source_bpf_path.parent_path();
         const auto parent = std::filesystem::absolute(capture / "kprog-verdicts");
         std::filesystem::create_directories(parent);
         std::string temporary = (parent / "post-XXXXXX").string();
         if (!mkdtemp(temporary.data())) fail("create post proof directory: " + std::string(std::strerror(errno)));
         proof_job = temporary;
+        if (!options.source_bpf_path.empty())
+            std::filesystem::copy_file(options.source_bpf_path, proof_job / "source.bpf.o");
         std::ostringstream metadata;
         metadata << "{\"version\":1,\"prog_type\":" << prog_info.type
             << ",\"kernel_kfunc_context\":" << (kernel_kfunc_context ? "true" : "false") << ",\"maps\":[";

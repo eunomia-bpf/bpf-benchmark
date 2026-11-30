@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from trusted_generation import declarations, u32, elf_symbol
+from trusted_generation import packet_bounds_compiler, declarations, u32, elf_symbol
 
 class Request(c.Structure):
     _fields_ = [(n, c.c_uint32) for n in ('version','arch','source_prog_id','flags')] + [
@@ -121,20 +121,21 @@ SECTIONS = {1:'socket',2:'kprobe/trusted',3:'classifier',4:'action',
     28:'freplace/trusted',29:'lsm/trusted',30:'sk_lookup',31:'syscall',32:'netfilter'}
 
 
-def normalize(envelope, actual):
-    context = actual
-    used = {m['id']:m for m in actual['maps']}
+def normalize(envelope, actual=None):
+    # Registered requests query pinned maps; ordinary post already carries the
+    # live fd's shape. Both use the same symbolic generation view below.
+    context = envelope if actual is None else actual
+    used = {} if actual is None else {m['id']:m for m in actual['maps']}
     maps = []; names = set()
     for item in envelope['maps']:
         name = item['name']
         if elf_symbol(name) in names:
             raise ValueError('invalid or duplicate map symbol')
         names.add(name)
-        mid = u32(item['map_id'],'map_id')
-        source = used[mid]
+        source = item if actual is None else used[u32(item['map_id'],'map_id')]
         offset = item.get('value_offset')
         typed = dict(name=name,value_offset=offset,**{f:source[f] for f in SHAPE})
-        if source['map_type'] in {12,13}:
+        if source['map_type'] in {12,13} and 'inner_map' in source:
             typed['inner_map'] = source['inner_map']
         maps.append(typed)
     section = SECTIONS[context['prog_type']]
@@ -156,7 +157,6 @@ def adapter(arch):
 
 def load_service_artifacts(args, fd, request, actual, envelope, artifacts, job):
     """Keep verification, trusted compilation, linking and installation ordered."""
-    mode = getattr(args, 'execution_mode', 'submitted-native')
     def load(phase, candidate):
         argv = [args.loader, phase, fd, request.request_id, request.source_prog_id,
             candidate['native_object'], candidate['symbol'], candidate['native_proof_object'],
@@ -177,28 +177,6 @@ def load_service_artifacts(args, fd, request, actual, envelope, artifacts, job):
         if completion['request_id'] != request.request_id or completion['status'] or not completion['prog_id']:
             raise RuntimeError('loader returned an invalid completion')
         return completion
-    if mode == 'checked-sim-c':
-        failure = artifacts.get('simulator_failure')
-        if failure is None:
-            try:
-                verified = load('verify', artifacts)
-            except subprocess.CalledProcessError as error:
-                # BTF/ELF preparation may fail before BPF_PROG_LOAD. Record
-                # that failure too and try original P; its own binding,
-                # transport and native-load errors still propagate.
-                failure = dict(stage='verification' if error.returncode == 2 else 'verification-preparation',
-                    error=str(error), returncode=error.returncode, stderr=error.stderr)
-            else:
-                (job/'checked-simulator-verification.json').write_text(json.dumps(verified, indent=2)+'\n')
-        if failure is not None:
-            (job/'simulator-failure.json').write_text(json.dumps(failure, indent=2)+'\n')
-            return dict(load('load-direct', artifacts), execution_path='direct-native',
-                b_generated=failure['stage'] != 'generation', b_stock_passed=False,
-                simulator_failure=failure)
-        # B supplies the verdict; execute the submitted P through its native
-        # link path. Recompiling the simulator here would execute I(P) instead.
-        return dict(load('load-direct', artifacts), execution_path='checked-sim-c',
-            b_generated=True, b_stock_passed=True)
     return load('load', artifacts)
 
 
@@ -219,7 +197,7 @@ def serve(args):
             request, (native,entry_bytes,meta_bytes) = next_request(fd)
             fcntl.flock(request_lock,fcntl.LOCK_EX)
             record = dict(request_id=request.request_id,source_prog_id=request.source_prog_id,
-                native_sha256=hashlib.sha256(native).hexdigest(),execution_mode=args.execution_mode,
+                native_sha256=hashlib.sha256(native).hexdigest(),execution_mode='submitted-native',
                 started=datetime.now(timezone.utc).isoformat())
             with tempfile.TemporaryDirectory(prefix='request-',dir=root) as temporary:
                 job = Path(temporary)
@@ -242,20 +220,11 @@ def serve(args):
                     if isa == 'x86':
                         source_paths.extend([ROOT/'kprog/kernel_function_abi.py',
                             ROOT/'kprog/x86/micro-prog/kfunc_codegen.py', ROOT/'kprog/x86/micro-prog/x86_abi.py'])
-                    if args.sim_bounds_compiler:
-                        source_paths.extend([args.sim_bounds_compiler,ROOT/'kprog/x86/packet_bounds_ir.cpp'])
+                    bounds = args.sim_bounds_compiler or packet_bounds_compiler()
+                    source_paths.extend([bounds,ROOT/'kprog/x86/packet_bounds_ir.cpp'])
                     identities={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
                     (job/'source-identities.json').write_text(json.dumps(identities,indent=2))
-                    generation_options = dict(bounds_compiler=args.sim_bounds_compiler) if args.sim_bounds_compiler else {}
-                    try:
-                        artifacts = worker.specialize(native,entry,metadata,job/'generated',args.native_link,**generation_options)
-                    except Exception as error:
-                        if args.execution_mode != 'checked-sim-c':
-                            raise
-                        artifacts = dict(native_object=str(job/'kernel.native.o'), symbol=entry,
-                            native_proof_object='', simulator_object='', simulator_program='',
-                            simulator_failure=dict(stage='generation', error=str(error),
-                                traceback=traceback.format_exc()))
+                    artifacts = worker.specialize(native,entry,metadata,job/'generated',args.native_link,bounds_compiler=bounds)
                     completion = load_service_artifacts(args,fd,request,actual,envelope,artifacts,job)
                     record.update(completion)
                 except Exception as error:
@@ -307,7 +276,6 @@ def run_application(args):
                     '--arch',str(args.arch),'--endpoint',str(args.endpoint),
                     '--state',str(private/'requests'),'--native-link',str(args.native_link),
                     '--loader',str(args.loader),
-                    '--execution-mode',getattr(args,'execution_mode','submitted-native'),
                     *(['--sim-bounds-compiler',str(args.sim_bounds_compiler)]
                       if args.sim_bounds_compiler else [])],stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,text=True,start_new_session=True)
@@ -365,8 +333,7 @@ def generate_post(arguments):
     """Compile B for ordinary post; the calling loader owns BPF_PROG_LOAD."""
     arch, native, entry, metadata, output, linker = arguments
     native, metadata, output, linker = map(Path, (native, metadata, output, linker))
-    context = strict_json(metadata.read_text())
-    context['section'] = SECTIONS[context['prog_type']]
+    context = normalize(strict_json(metadata.read_text()))
     artifacts = adapter(int(arch)).specialize(native.read_bytes(), entry,
         context, output, linker)
     print(json.dumps(artifacts), flush=True)
@@ -379,14 +346,11 @@ def main():
     parser.add_argument('--state',type=Path,required=True)
     parser.add_argument('--native-link',type=Path,required=True)
     parser.add_argument('--loader',type=Path,required=True)
-    parser.add_argument('--execution-mode',choices=('submitted-native','checked-sim-c'),default='submitted-native')
     parser.add_argument('--sim-bounds-compiler',type=Path)
     parser.add_argument('--module',type=Path)
     parser.add_argument('--results',type=Path)
     parser.add_argument('--run',nargs=argparse.REMAINDER)
     args=parser.parse_args()
-    if args.sim_bounds_compiler and args.arch != 1:
-        parser.error('--sim-bounds-compiler requires --arch 1')
     if args.run is not None:
         if not args.run:
             parser.error('--run requires an application command')
