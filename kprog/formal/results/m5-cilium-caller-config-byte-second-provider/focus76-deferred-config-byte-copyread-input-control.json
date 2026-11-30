@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T20:45:16.144417+00:00",
+  "parent_pid": 198915,
+  "parent_controller": "stage2-focus76",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteCopyRead",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "baseline_sha256": "869a0521694fb085217165a5e093f12ef1edbd4536dec59819c340529d5d93dc",
+      "label": "cilium-config-byte-copy-read-repair1",
+      "bindings": {
+        "_t'13500": {
+          "new": "_t'13538",
+          "count": 8
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerConfigByteInput",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteInput.lean",
+      "baseline_sha256": "7cd3d701a9caa14b6514b24d3097067b1448ac6b648d68247c61081e86e5b665",
+      "label": "cilium-config-byte-input-repair1",
+      "bindings": {
+        "_t'623": {
+          "new": "_t'625",
+          "count": 6
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "copy": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "31af4295860adc2c691aec1244d65c0029334b32806d59dbc4746ab76cd652d0"
+    },
+    "fault": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean",
+      "sha256": "ea8fea53c1c2a5a41a5badb047fa94863092748ff298c727d999e169ed6b742c"
+    },
+    "prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean",
+      "sha256": "cec7bea729d42ee840f4c061fd4b1d5f7f42942c8dd347784022a887ab6d461b"
+    },
+    "actual_copy_input": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus76 negative81.60962462425232s reports ConfigByteCopyRead+ConfigByteInput only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL4802charCopyRead+5340charInput/all5errorheaders/complete errors (first block warnings archived); readFULL actualPart005671 byte-tail13538 and610 kind6 call-return625/currentFaultcontinuation625. BindCopyRead13500to13538x8 andInput623to625x6. Same4source steps/same storebytes resultheap/.Byte constructor justifies scalar decode+unsignedextension/undefinedcast refusal retained, no completedreader/nativeagreement supplied. Same3returnsteps/zero+nonzero outcomes/originalexternalCall fulltrace/arbitrarypostheap/callercontinuations, no purity-frame-accessidentity-runtimeavailability-selectedanswer premise. No newaxiom/premise/model/C/defaultlimits/resources/acceptedcheck replay. FormalofflineLean only; latest20:32 ARMtiming+verification allowed undercoordinator/PERF/ARMPERF, x86runs-code frozen. Both earlier linkedtable recovery and ADRPpublication-resume originalinequality retained.",
+  "script_sha256": "c8dd911b0c219aa0abe485240f803984db02390b3ee432c4bb8e9c852a157f8c",
+  "publisher_sha256": "3f0bf1af954b1d0dab939d699712dceddf95ad935330e2d84879dc441156353c"
+}

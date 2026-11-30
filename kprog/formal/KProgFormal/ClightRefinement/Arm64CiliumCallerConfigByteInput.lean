@@ -19,19 +19,19 @@ private noncomputable def setFault : CC.Stmt := by
       (← Lean.Meta.withTransparency .all (Lean.Meta.whnf seq.getAppArgs[0]!))
 private theorem continuation_source (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont) :
     Arm64CiliumCallerConfigByteFault.continuation e le cell k =
-      .Kcall (some _t'623) procedure e (Arm64CiliumCallerConfigByteFault.resultEnv le cell)
+      .Kcall (some _t'625) procedure e (Arm64CiliumCallerConfigByteFault.resultEnv le cell)
         (.Kseq setFault (Arm64CiliumCallerConfigBytePrefix.checkContinuation k)) := rfl
 private theorem assignment_source : setFault = .Sset ___a64_fault_result__1
-    (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'623 CC.tulong) CC.tint) CC.tint) := rfl
+    (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'625 CC.tulong) CC.tint) CC.tint) := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) (answer : BitVec 64) : CC.TempEnv :=
-  let returned := (Arm64CiliumCallerConfigByteFault.resultEnv le cell).set _t'623 (CC.Val.Vlong answer)
+  let returned := (Arm64CiliumCallerConfigByteFault.resultEnv le cell).set _t'625 (CC.Val.Vlong answer)
   returned.set ___a64_fault_result__1 (CC.Val.Vint (if answer = (0#64) then 0 else 1))
 
 private theorem double_not (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (answer : BitVec 64)
-    (read : le.get _t'623 = some (CC.Val.Vlong answer)) :
+    (read : le.get _t'625 = some (CC.Val.Vlong answer)) :
     CC.doEvalExpr ge e le m
-      (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'623 CC.tulong) CC.tint) CC.tint) =
+      (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'625 CC.tulong) CC.tint) CC.tint) =
       some (CC.Val.Vint (if answer = (0#64) then 0 else 1)) := by
   by_cases zero : answer = (0#64)
   all_goals simp [CC.doEvalExpr,read,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tulong,CC.tint,
@@ -48,7 +48,7 @@ theorem leave (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont)
       (.Returnstate (CC.Val.Vlong answer) (Arm64CiliumCallerConfigByteFault.continuation e le cell k) supplied)
       (.State procedure .Sskip (Arm64CiliumCallerConfigBytePrefix.checkContinuation k) e
         (resultEnv le cell answer) supplied) := by
-  let returned := (Arm64CiliumCallerConfigByteFault.resultEnv le cell).set _t'623 (CC.Val.Vlong answer)
+  let returned := (Arm64CiliumCallerConfigByteFault.resultEnv le cell).set _t'625 (CC.Val.Vlong answer)
   rw [continuation_source]
   refine InternalRun.step (mid := .State procedure .Sskip
     (.Kseq setFault (Arm64CiliumCallerConfigBytePrefix.checkContinuation k)) e returned supplied)
