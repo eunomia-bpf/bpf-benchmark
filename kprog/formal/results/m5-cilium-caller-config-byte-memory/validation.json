@@ -1,0 +1,156 @@
+{
+  "scope": "Actual raw source loadbytes [",
+  "parent_commit": "23b42996a02c1ed05adeb3ca77861b56a8824efc",
+  "sources": {
+    "Arm64CiliumCallerConfigByteMemory": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteMemory.lean",
+      "sha256": "5ba8854f09778e97c26a67c44449229928cd439ee37644035444987b7c82570b"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-memory/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-memory/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8898122310638428,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory"
+      ],
+      "exit": 0,
+      "seconds": 2.2903857231140137,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7018396854400635,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-memory/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-memory/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3906917572021484,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1858,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteMemory": [
+      "native_view",
+      "source_read",
+      "observed",
+      "step"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "71de396a583e7d2a697a8cfa7167e3377f3b50b82802b9cf731f12b17b0948fd",
+      "exit": 1,
+      "reason": "Actual Memory1 source-read/one-byte lemma checked; native_view leaves Except Functor map computation, Region.bytes proof retains Fin.ofNat0/address+0. Finish native_view by reflexivity and use explicit Fin constructor plus typed same-address expression before add-zero simplification. Same existing Region/raw load/derived permission+initialization+byte/step/defaults, no new premise."
+    }
+  ],
+  "observations": "Actual raw source loadbytes [.Byte b] plus existing finite invocation NativeMemory.Region in actual current native view derives source typed byte, native read permission, initialization and actual native byte. Original fetched firstLDRB step uses those derived facts and yields ordered event read(address,[b],true), no separate native-byte equality/read-success premise. Actual Region/address mapping at postFFI invocation world remains explicit; no purity/frame/heapidentity/afterRep oracle. Full source/native pair, CBZ/wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

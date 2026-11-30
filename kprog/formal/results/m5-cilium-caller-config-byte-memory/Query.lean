@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.native_view
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.native_view
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.source_read
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.source_read
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.observed
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.observed
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.step
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMemory.step
