@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-30T12:42:58.793099+00:00",
+  "parent_pid": 93990,
+  "parent_controller": "stage2-focus37",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerLinkedABIBase",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean",
+      "baseline_sha256": "54ad3a9ca44abcf4449a2d05d513a4376995bf2cb8aed251e8b861735bffcc2a",
+      "label": "cilium-linked-abi-base-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_9287": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_9298",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "abi_base": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean",
+      "sha256": "419fc066693d3ffb5973ac6db86c60e3863bf832054226052ea41a98883d0ec9"
+    },
+    "linked_helper_entry": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean",
+      "sha256": "1e3dd3f7835c30a4ddd6c1349e02c5b6f6fab7f6fb604688d097a4075145ee00"
+    }
+  },
+  "scope": "Actualfocus37 negative10.262s reports LinkedABIBase. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. Replace exactlyone stale9287 continuation with actual9298 exposed by ABIBase.source and reached by LinkedHelperEntry. Retain original3 internalsteps, realaddress-of ABI expression, actualMint64store/currentpermission/access/frame/nextblock and arbitrarycurrentmemory. Sameworld/model/C/defaultlimits/resources/no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "263115e9a4ee33d19c32079c0bf0b798a40011967fff5aa1a4db45301cf3a579",
+  "publisher_sha256": "76fde18f70afe98a4ed74ee6e83fba41a0b0ef238249b5be19cf88376b80e5bc"
+}
