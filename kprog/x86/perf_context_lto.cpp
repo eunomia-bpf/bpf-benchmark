@@ -85,9 +85,6 @@ static Expected<Function *> importLpmLookup(Module &M, Function &Entry, btf *Typ
   if (!Lookup) return native_bpf::failure("LPM helper entry is missing");
   Lookup->setLinkage(GlobalValue::InternalLinkage);
   Lookup->setDSOLocal(true);
-  // One search body per key shape; unrolled callers must not each copy it.
-  Lookup->removeFnAttr(Attribute::AlwaysInline);
-  Lookup->addFnAttr(Attribute::NoInline);
   return Lookup;
 }
 
