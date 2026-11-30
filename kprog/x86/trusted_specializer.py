@@ -101,7 +101,8 @@ def _compile_simulator_backend(clang, source: Path, obj: Path, run, *, compiled_
     run([clang, *COMPILE_FLAGS, '-c', compiled_input, '-mllvm',
          '-stop-before=prologepilog', '-o', before])
     run([sys.executable, ROOT / 'kprog/x86/whole_word_spills.py', before, packed])
-    run(['llc-18', '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
+    llc = shutil.which('llc-18') or str(ROOT / 'llc-18')
+    run([llc, '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
          '-start-before=prologepilog', '-filetype=obj', packed, '-o', obj])
 
 

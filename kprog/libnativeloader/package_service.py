@@ -10,7 +10,8 @@ import shutil
 import sys
 import elftools
 
-root, stage = [Path(value) for value in sys.argv[1:]]
+root, stage = [Path(value) for value in sys.argv[1:3]]
+arch = sys.argv[3]
 paths = set()
 for pattern in ('kprog/*.py','kprog/x86/*.py','kprog/x86/*.h','kprog/x86/micro-prog/*.py',
                 'kprog/x86/micro-prog/*.h','kprog/arm64/*.py','kprog/arm64/*.h',
@@ -32,6 +33,9 @@ def copy(source, relative):
     manifest.append(str(relative))
 for source in sorted(paths):
     copy(source, source.relative_to(root))
+# The frozen runtime installs Clang but not its separate MIR backend tool.
+if arch == 'x86':
+    copy(Path(shutil.which('llc-18')), Path('llc-18'))
 package = Path(elftools.__file__).parent
 for source in sorted(package.rglob('*.py')):
     copy(source, Path('elftools')/source.relative_to(package))

@@ -95,5 +95,6 @@ add_custom_target(native_loader_post_service
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/package_service.py"
         "${NATIVE_LOADER_REPO_ROOT}"
         "${NATIVE_LOADER_REPO_ROOT}/vendor/build/native-bpf/${POST_SERVICE_STAGE_ARCH}/stage/kprog-service"
+        "${POST_SERVICE_STAGE_ARCH}"
     VERBATIM)
 add_dependencies(native_loader_shared native_loader_post_service)
