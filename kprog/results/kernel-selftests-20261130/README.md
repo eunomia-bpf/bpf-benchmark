@@ -57,3 +57,10 @@ source compiled that exact object successfully (`ldsx-llvm20.log`). The
 selftest-only entry now selects LLVM20; existing native/B verification and
 benchmark compiler paths retain LLVM18. `llvm18-asm-failure/` and the package
 installation logs retain the preceding failure and setup.
+
+The LLVM20 build reached skeleton generation and then the upstream module-copy
+rule encountered the existing module symlinks (`cp`: source and target are the
+same file). The five fixture modules already built against this canonical kernel
+also served the passing test_verifier run. The build now reuses those five targets
+with make's `-o`, preserving one build per module and the existing symlink paths.
+`module-copy-failure/` retains the full failed attempt.
