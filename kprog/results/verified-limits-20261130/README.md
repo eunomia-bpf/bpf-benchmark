@@ -76,3 +76,14 @@ and JIT source are unchanged and existing runtime images remain unchanged.
 `rebuild-failure.json` retains the assertion excerpt. Separately repaired the
 observed zero-byte regular `/dev/null` back to character device 1:3, mode 0666;
 `dev-null-repair.json` records the before/after metadata. No rerun was launched.
+
+While the kernel representation constraint is unresolved, prepare raw-data
+preservation for the ARM root's eventual replacement:
+`make -f kprog/results/verified-limits-20261130/Makefile preserve-arm-root`.
+This reuses the committed root-preservation script and its byte comparisons,
+under image SH, without booting ARM or altering the root. The new capture is
+`loader-phase-diagnostics-20261129/arm-root-before-verification-20261130/`.
+The current root contains six functional captures written after the previous
+preservation; retain these and root control files before a future refresh.
+Preservation alone does not prepare a rebuilt kernel/image or establish ARM
+verified-path coverage. The old TCG control files are archived as evidence only.

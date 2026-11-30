@@ -30,3 +30,21 @@ Kernel selftest sources already identify two expectations tied to the old limit:
 The JIT variant `stack_check_size_512_with_may_goto_jit` has a different expected
 outcome. Keep these tests and their original annotations when reporting results
 under the raised configuration; this is an initial shortlist, not a full census.
+
+Follow-up source trace on 2026-11-30 (after the native-P service fix): the
+900-second refusal has an earlier, specific trigger in the frozen driver.
+`corpus/driver.py:68` defines the 900-second loadtime-ReJIT budget; lines 739-742
+wrap post-restart `runner.start()` with `_timeout_scope(..., "loadtime rejit")`.
+Lines 374-413 implement the SIGALRM deadline and raise `TimeoutError`. The
+outer app lifecycle separately has a 1,800-second default at lines 67/579.
+The retained Cilium error begins exactly:
+`cilium/agent loadtime rejit timed out after 900.0s` in
+`arm64-checked-corpus-20261127/guest-20261127T120527Z/cilium-outcome.json`.
+
+This cutoff is not a timeout in `runner/libs/rejit.py:331`
+`wait_for_app_shim_programs`: its loop has no elapsed-time bound. Tracee's
+health wait also passes `None` at `runner/libs/app_runners/tracee.py:118`.
+Consequently increasing a loader WAIT allowance or the service's final drain
+would not extend the driver's nested startup scope. This identifies the frozen
+source boundary requested in item 2; no setting, runner, timer or workload is
+changed by the diagnosis.
