@@ -1,0 +1,212 @@
+{
+  "recorded_at": "2026-11-30T15:34:12.140617+00:00",
+  "followed": "todo.md section 0 15:52Z; latest COORDINATOR resume-msg 2026-11-30T15:20Z",
+  "scope": "Diagnosis and real compile-memory candidate started; no source flags, P, framework, guest memory, init, module, verifier logic or image changed",
+  "inputs": {
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check3/logs/20261130T142124Z-check3-otelcol-ebpf-profiler_profiling.log": {
+      "bytes": 2487,
+      "sha256": "df3765e15b4a922777e19fe54febc91474207730d3da3384e72e98b98c15456c"
+    },
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check3/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_403126/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log": {
+      "bytes": 80232,
+      "sha256": "01c0a855d94440340c48f128fa9d02ba23f80a6707f151e19d8f7982465b670f"
+    },
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check3/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_430456/details/shim-logs/bcc__set.post_rejit.log": {
+      "bytes": 135133,
+      "sha256": "76756c0e052967d65985b53c75a4c344e2f8956801c7e091f2366a061a6499ad"
+    },
+    "vendor/build/native-bpf/arm64/stage/bcc/vfsstat.native.o": {
+      "bytes": 24104,
+      "sha256": "997c9391c60626bd24fffe2e360f490b92f3df9573f27bf0c2ff103cb2f708f9"
+    }
+  },
+  "clang_kill": {
+    "cause": "guest kernel OOM killer, not inferred service time limit",
+    "oom_lines": [
+      {
+        "line": 5,
+        "text": "[  390.665499] Out of memory: Killed process 676 (clang) total-vm:8259064kB, anon-rss:7739676kB, file-rss:56kB, shmem-rss:1036kB, UID:0 pgtables:15500kB oom_score_adj:0"
+      },
+      {
+        "line": 6,
+        "text": "[  783.974799] Out of memory: Killed process 687 (clang) total-vm:8213476kB, anon-rss:7732744kB, file-rss:4kB, shmem-rss:1076kB, UID:0 pgtables:15480kB oom_score_adj:0"
+      },
+      {
+        "line": 7,
+        "text": "[ 1203.100637] Out of memory: Killed process 698 (clang) total-vm:8136292kB, anon-rss:7723032kB, file-rss:4kB, shmem-rss:1196kB, UID:0 pgtables:15476kB oom_score_adj:0"
+      },
+      {
+        "line": 8,
+        "text": "[ 1647.894378] Out of memory: Killed process 709 (clang) total-vm:8151212kB, anon-rss:7726448kB, file-rss:8kB, shmem-rss:1044kB, UID:0 pgtables:15472kB oom_score_adj:0"
+      },
+      {
+        "line": 9,
+        "text": "[ 1808.510622] Out of memory: Killed process 719 (clang) total-vm:8017436kB, anon-rss:7736784kB, file-rss:4kB, shmem-rss:712kB, UID:0 pgtables:15492kB oom_score_adj:0"
+      },
+      {
+        "line": 10,
+        "text": "[ 2044.940240] Out of memory: Killed process 729 (clang) total-vm:8305656kB, anon-rss:7725472kB, file-rss:12kB, shmem-rss:904kB, UID:0 pgtables:15464kB oom_score_adj:0"
+      },
+      {
+        "line": 11,
+        "text": "[ 2539.164571] Out of memory: Killed process 740 (clang) total-vm:8116996kB, anon-rss:7703060kB, file-rss:4kB, shmem-rss:1164kB, UID:0 pgtables:15436kB oom_score_adj:0"
+      }
+    ],
+    "guest_memory": "frozen 8G",
+    "failed_stage": "clang -O2 -emit-llvm frontend, before B backend or stock verifier",
+    "seven_verdict_count": 7,
+    "source27": {
+      "symbol": "perf_unwind_native",
+      "source_prog_id": 27,
+      "native_text_bytes": 20516,
+      "proof_text_bytes": 20524,
+      "proof_relocations": 742
+    }
+  },
+  "bcc_einval": {
+    "source_native_pairs": [
+      [
+        95,
+        127
+      ],
+      [
+        128,
+        132
+      ],
+      [
+        133,
+        149
+      ],
+      [
+        150,
+        159
+      ],
+      [
+        160,
+        168
+      ]
+    ],
+    "check": "vendor/linux-framework/kernel/bpf/verifier.c:is_state_visited, lines 20561-20573: states_maybe_looping && states_equal(EXACT), same iter/may_goto/callback depths -> -EINVAL",
+    "source95_instruction": 103,
+    "other_instruction": 104,
+    "source95_processed_insns": 120,
+    "instruction_limit": 16777216,
+    "native_object": "vendor/build/native-bpf/arm64/stage/bcc/vfsstat.native.o",
+    "native_sha256": "997c9391c60626bd24fffe2e360f490b92f3df9573f27bf0c2ff103cb2f708f9",
+    "native_symbol": "kprobe_vfs_read",
+    "native_ops": "LDXR x9,[x8] at 0x8; ADD; STXR w10,x9,[x8] at 0x10; CBNZ w10,0x8 at 0x14",
+    "simulator_cause": "Per-visit exclusive-store failure Boolean is a volatile kprog_unspec map load masked with 1. Every retry may fail; the verifier reaches identical states and cannot prove termination. No missing map/BTF or exhausted instruction budget in these five errors.",
+    "needs": "A sound common treatment of exclusive retry loops with a justified progress/termination argument compatible with stock B verification, preserving original per-visit failure/success choices and memory effects. Existing semantics permit infinite failures; simply increasing limits, forcing success or adding an invented retry bound cannot establish this.",
+    "prior_diagnosis": "kprog/results/arm64-scalar-memory-20261127/exclusive-loop-20261127T180652Z/README.md",
+    "status": "Cause named; atomic-loop semantic repair not implemented or claimed"
+  },
+  "source_snapshots": {
+    "vendor/linux-framework/kernel/bpf/verifier.c": {
+      "sha256": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca",
+      "lines": [
+        20433,
+        20574
+      ],
+      "snapshot": "verifier.c.excerpt.txt"
+    },
+    "kprog/arm64/arm64_sim_local_bpf.h": {
+      "sha256": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "lines": [
+        1961,
+        1993
+      ],
+      "snapshot": "arm64_sim_local_bpf.h.excerpt.txt"
+    },
+    "kprog/stock-path/include/stock_native_input.h": {
+      "sha256": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+      "lines": [
+        1,
+        30
+      ],
+      "snapshot": "stock_native_input.h.excerpt.txt"
+    }
+  },
+  "compile_candidate": {
+    "preparation": {
+      "created_at": "2026-11-30T15:31:34.385609+00:00",
+      "root_commit": "73b8ce02daa4b6368739b81f75af8193d8cae7f4",
+      "source_bpf": "vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/tracer.ebpf.arm64",
+      "source_bpf_sha256": "fe17ac5a0f0f59135de15e6f7b3313f83c8ec7fd50319e646d4bbc9b9c173f96",
+      "native": "vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+      "native_sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+      "symbol": "perf_unwind_native",
+      "section": "perf_event/unwind_native",
+      "proof_sha256": "f66d94d3fa86965edc1aa081e9445f63d9d1f920227d48d18e7f0142802118d3",
+      "proof_bytes": 681464,
+      "proof_relocations": 742,
+      "reachable_functions": 1,
+      "generated_source": "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c",
+      "generated_source_bytes": 1059905,
+      "generated_source_sha256": "791ef2a49c3dfff821f9cb08e92dac8e26d62ff6242686a4308a91fdde8486b8",
+      "selected_names": [
+        "exe_id_to_10_stack_deltas",
+        "exe_id_to_11_stack_deltas",
+        "exe_id_to_12_stack_deltas",
+        "exe_id_to_13_stack_deltas",
+        "exe_id_to_14_stack_deltas",
+        "exe_id_to_15_stack_deltas",
+        "exe_id_to_16_stack_deltas",
+        "exe_id_to_17_stack_deltas",
+        "exe_id_to_18_stack_deltas",
+        "exe_id_to_19_stack_deltas",
+        "exe_id_to_20_stack_deltas",
+        "exe_id_to_21_stack_deltas",
+        "exe_id_to_22_stack_deltas",
+        "exe_id_to_23_stack_deltas",
+        "exe_id_to_8_stack_deltas",
+        "exe_id_to_9_stack_deltas",
+        "interpreter_offsets",
+        "inverse_pac_mask",
+        "metrics",
+        "per_cpu_records",
+        "perf_progs",
+        "pid_page_to_mapping_info",
+        "stack_delta_page_to_info",
+        "unwind_info_array",
+        "with_debug_output"
+      ],
+      "map_metadata": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/actual-source-metadata.json",
+      "native_link": {
+        "command": [
+          "kprog/x86/native_lab/native_link/target/release/native-link",
+          "--input",
+          "vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+          "--symbol",
+          "perf_unwind_native",
+          "--mode",
+          "proof",
+          "--preserve-entry-abi",
+          "--output",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.proof.o"
+        ],
+        "returncode": 0,
+        "stderr": "native-link: arm64 entry=perf_unwind_native (20516 bytes), 1 reachable symbol(s) total\n  - perf_unwind_native (vaddr 0x1ba30, 20516 bytes) [entry]\nnative-link: wrote proof object 20524 bytes, 742 reloc(s) -> /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.proof.o\n"
+      },
+      "scratch": "/var/tmp/kprog-tmp/perf/check3-oom-20261130",
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130"
+    },
+    "launch": {
+      "pid": 128288,
+      "started_at": "2026-11-30T15:32:17.838748+00:00",
+      "worker": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/real-otel-o1-compile.py",
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130",
+      "worker_sha256": "89d8e2a672371384f8a63111f0ffeb0299dd89cd10f2ca24edeb0036e1c004ee",
+      "collect": "Later turn; do not wait or treat successful compilation as B verifier acceptance"
+    },
+    "change": "Offline candidate only: same common ARM B flags, replace -O2 with -O1; frontend then backend, /usr/bin/time -v receipts",
+    "why": "x86 B already uses O1 to avoid superlinear optimization; test actual largest failing ARM request before changing common ARM flag group",
+    "acceptance": "Collect next turn: both stages, peak RSS, input hashes unchanged, actual ELF outputs. Host compile is not Spark guest or stock verifier acceptance.",
+    "status": "running, not collected this turn"
+  },
+  "check4": "Coordinator owns ongoing frozen Spark check4 using d70f85/67ca19, started15:19Z; no stop/restart or new runtime claim",
+  "archive": {
+    "bytes": 31976,
+    "sha256": "66538658cb6520e916df271551ad2f996577ec3d095430ddd178911c488717e2",
+    "readback_verified": true
+  }
+}
