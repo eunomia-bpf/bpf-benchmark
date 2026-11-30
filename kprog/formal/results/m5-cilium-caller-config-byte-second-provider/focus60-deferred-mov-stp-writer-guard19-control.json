@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T16:36:12.541526+00:00",
+  "parent_pid": 139433,
+  "parent_controller": "stage2-focus60",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterGuard19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard19.lean",
+      "baseline_sha256": "5d28075395850b3948db8cc0d8e6a65b93dbb0ab1c4502c53a0b120f1af8cae9",
+      "label": "cilium-mov-stp-writer-guard19-repair1",
+      "bindings": {
+        "_t'13599": {
+          "new": "_t'13637",
+          "count": 12
+        },
+        "_t'594": {
+          "new": "_t'596",
+          "count": 10
+        },
+        "_t'552": {
+          "new": "_t'554",
+          "count": 3
+        },
+        "s_trusted_arm64_arm64_sim_xdp_495": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_494",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_496": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_495",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_573": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_575",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "actual_writer_prefix19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix19.lean",
+      "sha256": "f5574ce89f9f17146112d26467315605c6e521d07c720908d56ef5ce56b499ba"
+    },
+    "actual_tag19": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus60 negative4.2593607902526855s reports MOVSTPWriterGuard19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL8775charWriterGuard19/all6errors/currentPart005 actualABI13637-guard596/SPbsrc554/coldbranch494/address495-loop575. Simultaneous13599to13637 twelve/594to596 ten/552to554 three refs plus495to494-496to495-573to575 one each. Same9guard/28prefix+9guard37/currentMint8ABI1/tag4rejectXDP1/arm0SP/originalXDP-pointerbranches/currentwholeheap/two-tempframe/callercontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "7da5165386723e0d4821d178a6503fe38f2578b01961d0279a2175596e9059bf",
+  "publisher_sha256": "66ea5044350308385bd10c58b290e95a25094827000131e0adad034d0a4d45bc"
+}
