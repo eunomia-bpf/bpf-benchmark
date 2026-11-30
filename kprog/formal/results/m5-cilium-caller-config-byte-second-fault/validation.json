@@ -1,0 +1,147 @@
+{
+  "scope": "Original second-byte tag6/currentXDP addresschecks reach originalkind6 inputcall through26 source transitions; actualfallthrough width/tag42 plusguard26 compose68 onSAMEcurrentheap",
+  "parent_commit": "c046b17282401ed077e5e5df80bca5739685a7ca",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondFault": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean",
+      "sha256": "dcfa3c9b9f2bf64394ccdf206aa1dcbb8dfbaf2b33474ff8e8a96f00a6033d2c"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-fault/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-fault/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 79.62691330909729,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFault"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFault"
+      ],
+      "exit": 0,
+      "seconds": 80.59593272209167,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.5151004791259766,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-fault/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-fault/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2256476879119873,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1872,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondFault": [
+      "execute",
+      "from_fallthrough"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original second-byte tag6/currentXDP addresschecks reach originalkind6 inputcall through26 source transitions; actualfallthrough width/tag42 plusguard26 compose68 onSAMEcurrentheap. Actualcurrentfunctionlookup/unshadowed/arguments, originalchecks/coldpaths retained. No externalreturn/no faultfreeheapidentity/completeLOAD/providerpurity premise. Externalcalltrace/arbitrarypostheap/BOTHfaultoutcomes next; W10/world/wholeP/recount remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
