@@ -1,0 +1,115 @@
+{
+  "at": "2026-11-30T12:02:16.984650+00:00",
+  "order": "COORDINATOR2026-11-30T11:21Z",
+  "job_pid": 84674,
+  "status": 0,
+  "started": "2026-11-30T11:54:28.798088+00:00",
+  "finished": "2026-11-30T11:55:34.349336+00:00",
+  "elapsed_seconds": 65.551248,
+  "ordinary_default_stock_wrapper": true,
+  "commands_all_zero": 3,
+  "elf_artifacts": {
+    "request.native.o": {
+      "machine": "EM_AARCH64",
+      "bytes": 2547096,
+      "sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+      "has_BTF": false,
+      "unspecified_input_symbol": false
+    },
+    "trusted_arm64.proof.o": {
+      "machine": "EM_AARCH64",
+      "bytes": 652344,
+      "sha256": "2530d535b611d2c507d450e29195a23df1dfd744d73196aef60207ef2bba76eb",
+      "has_BTF": false,
+      "unspecified_input_symbol": false
+    },
+    "trusted_arm64.bpf.o": {
+      "machine": "EM_BPF",
+      "bytes": 976328,
+      "sha256": "fc470885f31817f9a3d11a9c76285d85c10a5b302ccd6c8f85d2af2fdc22c135",
+      "has_BTF": true,
+      "unspecified_input_symbol": true
+    }
+  },
+  "files": {
+    "trusted_arm64.bpf.o": {
+      "bytes": 976328,
+      "sha256": "fc470885f31817f9a3d11a9c76285d85c10a5b302ccd6c8f85d2af2fdc22c135"
+    },
+    "trusted_arm64.proof.o": {
+      "bytes": 652344,
+      "sha256": "2530d535b611d2c507d450e29195a23df1dfd744d73196aef60207ef2bba76eb"
+    },
+    "trusted_arm64.bpf.frontend.bc": {
+      "bytes": 5654720,
+      "sha256": "b23987daeed56840f1b1e8d75a48ba26b16533fb082a50a47d97414951419157"
+    },
+    "commands.jsonl": {
+      "bytes": 2276,
+      "sha256": "cd8f68bd7aa12aef362c9022b1fae54a7931c21272ee2c993e36e8c1a198bebb"
+    },
+    "request.native.o": {
+      "bytes": 2547096,
+      "sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216"
+    },
+    "artifacts.json": {
+      "bytes": 3212,
+      "sha256": "21d97abbc7d7decce3032b5df86804e9788bd006e0ab59620a04557af95e9099"
+    },
+    "trusted_arm64.bpf.c": {
+      "bytes": 299214,
+      "sha256": "9c5b910be0d1ff0b6db5abdc4bdbc2e088fa24f1421f675193a5abe75d6f6012"
+    }
+  },
+  "guest_header_preprocess": {
+    "command": [
+      "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/kprog/stock-path/bin/clang",
+      "-w",
+      "-g",
+      "-O2",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/vendor/libbpf/include/uapi",
+      "-I",
+      "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/vendor/libbpf/src",
+      "-I",
+      "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+      "/var/tmp/kprog-tmp/perf/stock-wrapper-otel-retry-20261130T115428Z/trusted_arm64.bpf.c",
+      "-o",
+      "/dev/null",
+      "-E",
+      "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+      "-resource-dir=/workspaces/repository/.cache/qemu-arm64-root/usr/lib/llvm-18/lib/clang/18"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": "",
+    "scope": "Host compiler preprocessing only, actual generated perf_unwind_stop B and delivered ARM guest include/sysroot/resource files. No ARM execution, no BPF load; not exact guest metadata or full generation reproduction."
+  },
+  "delivered_image_env": [
+    "PATH=/workspaces/repository/runner/build-llvmbpf:/workspaces/repository/runner/build-arm64-llvmbpf:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "DEBIAN_FRONTEND=noninteractive",
+    "BPFREJIT_IMAGE_WORKSPACE=/workspaces/repository",
+    "BPFREJIT_REPO_ARTIFACT_ROOT=/artifacts/user/repo-artifacts/arm64",
+    "BPFREJIT_NATIVE_LOADER_SO=/usr/local/lib/bpfrejit/libnative_loader.so",
+    "PYTHONPATH=/workspaces/repository",
+    "RUN_TARGET_ARCH=arm64"
+  ],
+  "image_level_CLANG_override": false,
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/stock-wrapper-otel-completed-logs.tar.gz",
+    "bytes": 3611900,
+    "sha256": "1c1852909edfab17498f8580a8900fff8feda44870f58237fdc77d0fb4ccb3f1",
+    "member_file_hashes_equal": 11
+  },
+  "output": "/var/tmp/kprog-tmp/perf/stock-wrapper-otel-retry-20261130T115428Z",
+  "raw_receipt": "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-generation-failure-20261130/stock-wrapper-20261130T115428Z.json",
+  "scope": "Host-only offline same delivered service code/default stock wrapper and actual OTel ARM perf_unwind_stop ELF; referenced names/SYNTHETIC map shapes, not exact13 guest inputs or verification. CLANG override removed; PYTHONDONTWRITEBYTECODE=1.",
+  "conclusion": "Same delivered default stock wrapper and real OTel ARM ELF generate B on the host with referenced names and synthetic map shapes; delivered guest headers preprocess successfully. Guest13 common status1 cause remains unconfirmed. Not exact guest inputs, guest execution, B load or verifier acceptance.",
+  "next": "Coordinator exact per-program metadata/generation logs or next real Spark frozen check with already-delivered error-text loader; no speculative dependency/production fix."
+}
