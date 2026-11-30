@@ -1,15 +1,16 @@
 {
-  "at": "2026-11-30T13:20:03.558736+00:00",
+  "at": "2026-11-30T13:28:00.759358+00:00",
   "order": "COORDINATOR2026-11-30T13:17Z",
-  "purpose": "MAINTENANCE BASELINE ONLY: independently accepted sourceb16 proof/global-binding fix. Immutable protocol fix NOT installed here yet. Coordinator check3 must wait for successor BOTH-FIX payload.",
+  "purpose": "BOTH common source fixes: proof-undefined companion map/global bindings using original DATASEC/BTF offsets; address-only native-map pointer protocol with source readonly AND fdinfo frozen immutability. Supersedes binding-only ffe5 maintenance baseline.",
+  "ready_for_coordinator_check": true,
   "runtime_image": {
     "tag": "bpf-benchmark/runner-runtime:arm64",
-    "id": "sha256:ffe5a80dc26f47efb3984e47b4de8ece05ef5ff5bc753489b3486bda6d4ef3c5"
+    "id": "sha256:3a7805bcf2518988d86ba0301c0c71ae3aa40139ca0744e099c4dc33ac51e6d0"
   },
   "runtime_export": {
     "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
-    "bytes": 714775040,
-    "sha256": "299ae63c1cb24b51d7e89c86156093f0ff6f9a420e4b7bcd9246229d7e7d7d3b"
+    "bytes": 714775552,
+    "sha256": "9df2601040ad39fdd96eaa5a62d70462c9777717801cadc9f52a9c56b153eddb"
   },
   "canonical_boot_image": {
     "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
@@ -19,8 +20,8 @@
   "guest_root": "/workspaces/repository/.cache/qemu-arm64-root",
   "loader": {
     "elf_machine": "EM_AARCH64",
-    "bytes": 1194488,
-    "sha256": "f841a0e14eb45115df3fcf9a9150db8a29c48a851881be804a4bf2f635f87fe0",
+    "bytes": 1194480,
+    "sha256": "2ed30804cc85d327753166ad371fcd85c06fe94461b8822383b5151ac15fad1a",
     "root_copies": [
       "/workspaces/repository/.cache/qemu-arm64-root/usr/local/lib/bpfrejit/libnative_loader.so",
       "/workspaces/repository/.cache/qemu-arm64-root/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
@@ -50,7 +51,8 @@
         "open post native proof": true,
         "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
       }
-    }
+    },
+    "obsolete_immutable_error_absent": true
   },
   "service": {
     "root_path": "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service",
@@ -63,10 +65,13 @@
     "refreshed_kernel_modules": 787,
     "module_records": 1009,
     "other_image_records": 19755,
+    "saved_tar_all_records_equal": 20085,
+    "root_typed_component_records_equal": 330,
     "config_unchanged": true,
     "frozen_files_equal": 255,
-    "x86_image_export_unchanged": false,
-    "x86_artifact": "Authorized successor97526 accepted003e9583d7; currentb5f3/regular4581, not old7a53/6f5."
+    "x86_image_export_unchanged_since_current_acceptance": true,
+    "x86_image_id": "sha256:b5f3cec829a15c823c89102a24835b81dbca95c401e7f791273e44003e290cc5",
+    "x86_export_sha256": "4581b84dfa88af90486d9bd2455b4db5e61b242ee08851f51d4a98afb2a8c597"
   },
   "existing_frozen_check": {
     "entry": "kprog/perf/one-image-arm64/Makefile check",
@@ -74,20 +79,35 @@
     "workload_seconds": 10,
     "bpf_stats": true,
     "apps": 6,
-    "executor": "KVM on two Sparks, coordinator existing run5-12 route"
+    "executor": "Coordinator existing KVM Spark check3 route: OTel/BCC/Cilium on9773; Tetragon/Tracee/Katran on d5fe after old check1"
   },
   "sources": {
-    "loader_build_commit": "b16fe6df072a727d82b22c07c38fc48460d6055f",
-    "helper_commit": "b16fe6df072a727d82b22c07c38fc48460d6055f",
+    "loader_build_commit": "21438459f9a2c6ee75121c9984de715b0df598c9",
+    "both_fixes_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
+    "helper_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
     "helper_sha256": "e1427040c98f82095b9ed90fc43f238a1d10a28663d08d7f345208818d906c9e",
-    "loader_cpp_sha256": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434"
+    "working_source_hashes": {
+      "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+      "kprog/libnativeloader/src/native_loader_trusted.cpp": "67ee5428113a2326f1ddf5905ffce048da732958326c5de16e7db5271b1d0667",
+      "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610",
+      "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
+      "kprog/libnativeloader/CMakeLists.txt": "1e0feb4669207b83569ae864310d6dfd0ff2e589b73b7d2627b2e6eeeec5b24f",
+      "kprog/libnativeloader/package_service.py": "6b3cbecb63938d78cda57c82989628670b475ce3cff1a6dc827ba6d6cc3a41ec",
+      "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
+      "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572"
+    }
   },
   "logs": {
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/proof-global-refresh-20261130T123132Z",
-    "committed_archive": "kprog/results/arm64-offstack-20261130/proof-global-partial-refresh-full-logs.tar.gz",
-    "committed_archive_sha256": "61613e392e104bfa3889c2638eaff1aea4718472f5fdcf78428296e03dcb8f06",
-    "readback_equal": true
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/both-fixes-refresh-20261130T132042Z",
+    "committed_archive": "kprog/results/arm64-offstack-20261130/both-fixes-refresh-full-logs.tar.gz",
+    "committed_archive_sha256": "c5a6bc8bf4cc40e3165a8b872005e29d28b0092f599c0f9daf22ee8461eec97e",
+    "archive_bytes": 3341630,
+    "readback_equal": true,
+    "independent_collectors_sha256": {
+      "independent-collector-main.py": "924795681ff90019bf294d1adbc8fc16d2ab82421dfc9ba62b63d7d5f55f99a7",
+      "independent-collector-layer.py": "e5512d47ed4ef7c30f9fa2cf51fe8cf40fd8ff2ceb90f14edc7d6ddc18c402f8"
+    }
   },
-  "acceptance": "PARTIAL artifact acceptance only. Two root copies and298 saved component file hashes equal archived binding-only SO f841a0e1/sourceb16. P119/module1009/787KO/19755other/frozen255 preserved. NOT ready for new Sparkcheck3; immutable fix ARMso2ed308 must be packaged and independently accepted first.",
-  "ready_for_coordinator_check": false
+  "acceptance": "BOTH-fix ARM component/root/image/regular-export independently accepted for coordinator check3. Exact committed sources,330 typed root components,298 saved component hashes and all20085 saved layer records verified. Actual per-program B flags/app outcomes still PENDING coordinator Spark KVM run. No ARM execution here."
 }
