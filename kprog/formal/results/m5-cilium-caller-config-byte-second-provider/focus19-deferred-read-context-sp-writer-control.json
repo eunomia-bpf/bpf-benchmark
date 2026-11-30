@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-30T08:13:27.981144+00:00",
+  "parent_pid": 41909,
+  "parent_controller": "stage2-focus19",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadContext",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadContext.lean",
+      "baseline_sha256": "88054a5ac0ee8fdb9304585b3e413f149acdf73eddd552a754421ba826af4cab",
+      "label": "memcpy-read-context-repair1",
+      "bindings": {
+        "_t'129": {
+          "new": "_t'131",
+          "count": 6
+        },
+        "_t'130": {
+          "new": "_t'132",
+          "count": 5
+        },
+        "_t'63": {
+          "new": "_t'64",
+          "count": 2
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerSPWriterCall",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean",
+      "baseline_sha256": "047ae67468083900906c1212bc8ba27cc49bb30af9179456c502d68ecc2f0672",
+      "label": "cilium-sp-writer-call-repair1",
+      "bindings": {
+        "_t'13900": {
+          "new": "_t'13938",
+          "count": 4
+        }
+      }
+    }
+  ],
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "context_pointer": "_t'131",
+      "context_flag": "_t'132",
+      "condition": "_t'64"
+    },
+    "SP": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334",
+      "source": "Stmt.Sset _t'13938 (Expr.Evar ___a64_sp tlong)",
+      "writer_uses": "Expr.Etempvar _t'13938 tlong"
+    }
+  },
+  "scope": "Only13 ReadContext context pointer129\u2192131(6), flag130\u2192132(5), condition63\u219264(2) refs and4 SPWriterCall13900\u219213938 refs. Actual exports inspected; preserve original12-step context route/current loads/flag alternatives/tag4 false conjunct/SP external call ABI, model/C/defaultlimits/resources. Archive full actual focus19 negative ALLreported sources before edits.",
+  "script_sha256": "a3a58b16ceb1d6149c23d0d50a61af01dc63d604d12401056eea16de71802cde",
+  "publisher_sha256": "dfff1abdebf507892aecd585f7e3d29db4a4ecd0069e410893a0763cd7acde53"
+}

@@ -1,0 +1,138 @@
+{
+  "utc": "2026-11-30T08:16:35.573187+00:00",
+  "scope": "Only13 actual ReadContext pointer129\u2192131/flag130\u2192132/condition63\u219264 references and4 SPWriterCall13900\u219213938 references; actual Arm64Program memory_read and unchanged SP Part004 source confirmed. Original12-step route/current flag alternatives/tag4 false conjunct/SP external ABI/current heap/world APIs/models/C/defaultlimits preserved.",
+  "negative": {
+    "utc": "2026-11-30T08:13:28.060071+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 180.84799933433533,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerSPWriterCall": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean",
+        "sha256": "047ae67468083900906c1212bc8ba27cc49bb30af9179456c502d68ecc2f0672"
+      },
+      "reported-Arm64MemcpyReadContext": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadContext.lean",
+        "sha256": "88054a5ac0ee8fdb9304585b3e413f149acdf73eddd552a754421ba826af4cab"
+      }
+    },
+    "log_sha256": "8898e4667a41c45f06b0e1892a239d23155c4807af0665b0326517f8f0f0343f"
+  },
+  "repairs": {
+    "Arm64MemcpyReadContext": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadContext.lean",
+      "sha256": "2fc12b8df5cbd70ec9f44c93f8c57298bcac2cb78fad855cc13b80b72904ce57",
+      "bindings": {
+        "_t'129": {
+          "new": "_t'131",
+          "count": 6
+        },
+        "_t'130": {
+          "new": "_t'132",
+          "count": 5
+        },
+        "_t'63": {
+          "new": "_t'64",
+          "count": 2
+        }
+      }
+    },
+    "Arm64CiliumCallerSPWriterCall": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean",
+      "sha256": "f7e31b1dc2b2d673a6e12c9aa192679dad2c961d24160ae452a21e84e694477a",
+      "bindings": {
+        "_t'13900": {
+          "new": "_t'13938",
+          "count": 4
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64MemcpyReadContext": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyReadContext.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyReadContext.lean"
+      ],
+      "exit": 0,
+      "seconds": 10.051942825317383,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "Arm64CiliumCallerSPWriterCall": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean"
+      ],
+      "exit": 0,
+      "seconds": 177.33934426307678,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused20/root/public pending; M5 open."
+}

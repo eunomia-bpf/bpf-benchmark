@@ -18,7 +18,7 @@ noncomputable def headerExpr : CC.Expr :=
   .Eaddrof (.Evar ___a64_entry headerType) (CC.tptr headerType)
 noncomputable def payloadExpr : CC.Expr := .Ecast
   (.Ecast (.Ebinop .Oadd
-    (.Ecast (.Etempvar _t'13900 CC.tlong) CC.tulong)
+    (.Ecast (.Etempvar _t'13938 CC.tlong) CC.tulong)
     (.Ecast (.Etempvar ___a64_l_pp CC.tlong) CC.tulong) CC.tulong) CC.tlong)
   (CC.tptr CC.tvoid)
 noncomputable def argumentExprs : List CC.Expr :=
@@ -59,13 +59,13 @@ theorem header_value {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memory 
 theorem payload_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e (Arm64CiliumCallerSPPreindex.resultEnv le) memory payloadExpr =
       some (.Vlong Arm64CiliumCallerSPPreindex.delta) := by
-  have different : _t'13900 ≠ ___a64_l_pp := by decide +kernel
-  have spRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get _t'13900 =
+  have different : _t'13938 ≠ ___a64_l_pp := by decide +kernel
+  have spRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get _t'13938 =
       some (.Vlong (0#64)) := CC.PTree.gss _ _ _
   have ppRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get ___a64_l_pp =
       some (.Vlong Arm64CiliumCallerSPPreindex.delta) := by
     unfold Arm64CiliumCallerSPPreindex.resultEnv
-    rw [CC.PTree.gso _t'13900 ___a64_l_pp _ _ different]
+    rw [CC.PTree.gso _t'13938 ___a64_l_pp _ _ different]
     exact CC.PTree.gss _ _ _
   simp only [payloadExpr,CC.doEvalExpr,spRead,ppRead]
   rfl
