@@ -1,15 +1,15 @@
 {
-  "at": "2026-11-30T10:34:22.019939+00:00",
-  "order": "COORDINATOR2026-11-30T10:18Z",
-  "purpose": "Actual ordinary ARM post-verdict loader delivery identities for coordinator Spark copy; supersedes module-only module-refresh-payloads.json",
+  "at": "2026-11-30T11:47:33.710817+00:00",
+  "order": "COORDINATOR2026-11-30T11:21Z",
+  "purpose": "ARM post-verdict delivery retaining full generation and compiler error text; supersedes prior54f72d78 loader payload; generation status1 cause remains unconfirmed",
   "runtime_image": {
     "tag": "bpf-benchmark/runner-runtime:arm64",
-    "id": "sha256:5e25a33d31e4e9bafe166d41f5af900c5c5f3b8940920cec2dcc7f67e3c68a6c"
+    "id": "sha256:b131da176350151ee62afc8dc58cdaf244ca31bfa8a3e1d629344258f6475efd"
   },
   "runtime_export": {
     "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
-    "bytes": 714770944,
-    "sha256": "bda6d43621fd2a2da3484614c0b124523b0e2361bc48a02618b0be9dd615581d"
+    "bytes": 714774016,
+    "sha256": "73bb2ebfd5d6968abbdf6dda2df0e3fb50b31074fa53d1c582894293b245efe3"
   },
   "canonical_boot_image": {
     "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
@@ -19,8 +19,8 @@
   "guest_root": "/workspaces/repository/.cache/qemu-arm64-root",
   "loader": {
     "elf_machine": "EM_AARCH64",
-    "bytes": 1193768,
-    "sha256": "54f72d78eb2d6fe5e464ca4b88c5131074fedfd9f36517550f5571056c3c0098",
+    "bytes": 1194336,
+    "sha256": "45b022578979e7216fee8c4cbc0abf59e72ad7ad485241cc63980cb8790ff8e4",
     "root_copies": [
       "/workspaces/repository/.cache/qemu-arm64-root/usr/local/lib/bpfrejit/libnative_loader.so",
       "/workspaces/repository/.cache/qemu-arm64-root/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
@@ -29,6 +29,7 @@
       "kprog-verdict ": true,
       "kprog-verdict log open failed": true,
       "b_stock_passed": true,
+      "evidence read failed": true,
       "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
     },
     "saved_tar_copies_markers": {
@@ -36,12 +37,14 @@
         "kprog-verdict ": true,
         "kprog-verdict log open failed": true,
         "b_stock_passed": true,
+        "evidence read failed": true,
         "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
       },
       "workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": {
         "kprog-verdict ": true,
         "kprog-verdict log open failed": true,
         "b_stock_passed": true,
+        "evidence read failed": true,
         "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
       }
     }
@@ -70,14 +73,14 @@
     "executor": "KVM on two Sparks, coordinator existing run5-12 route"
   },
   "sources": {
-    "loader_build_commit": "3f9517f52a57914b6eabeb10655104a08f9e40e5",
-    "helper_commit": "3f9517f52a57914b6eabeb10655104a08f9e40e5",
-    "helper_sha256": "5c8a199452171fe0acbe29e27f3392fa278aae174351b88832a143f2830131b9",
-    "loader_cpp_sha256": "2d27d6058e7da300484ad82ba5798cc2fa90055d1dff15c9eda19eb1d9457503"
+    "loader_build_commit": "b2bca001fb4aa07ac5748d72d481f5cfb9f2dd75",
+    "helper_commit": "992586288d1b093bab797ec95f6bcc6cb0bf5668",
+    "helper_sha256": "f67958949c8dac90a76696c05f08226b9d7def7c7d81a2f2c86201d95ff7f4e8",
+    "loader_cpp_sha256": "f0927d3f39f63af5e1e855ceef8b6fd5cbfafeaea2c41dd1c6074222a8d30fbf"
   },
   "logs": {
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/post-loader-refresh-20261130T102725Z",
-    "committed_archive_sha256": "3264c2f7ed9a94567ac3fa778740fd6280b192b56ea4abbee2a75d40811955b6"
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/retained-error-refresh-retry-20261130T114141Z",
+    "committed_archive_sha256": "371ae291e2d9989df3e7f68253bca57ec4dfaa33dbd9cd0f97faa36627a98ab2"
   },
   "acceptance": "HEAD ARM component build and root/image/regular-export artifact delivery accepted. Actual per-program flags, app outcomes and BTF warning absence require coordinator real Spark run; no ARM execution performed here."
 }
