@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read retained ARM ELF call edges and entry pairs; never link or execute P."""
 from pathlib import Path
+from io import BytesIO
 from elftools.elf.elffile import ELFFile
 import csv, hashlib, struct
 OUT = Path(__file__).resolve().parent
@@ -13,7 +14,7 @@ def write(name, rows):
 
 def read_object(path):
     raw = path.read_bytes()
-    with path.open('rb') as f:
+    with BytesIO(raw) as f:
         elf = ELFFile(f); tab = elf.get_section_by_name('.symtab')
         funcs = {}; names = {}; calls = {}; jumps = {}
         for s in tab.iter_symbols():
@@ -202,3 +203,34 @@ for manifest in sorted(BASE.glob('*/manifest.json')):
 write('entry-pair-catalog.tsv', catalog)
 write('entry-pair-writeback-sites.tsv', writebacks)
 print('Explicit manifest entries', sum(r['matched_entries'] for r in catalog), 'writeback entries', sum(r['accepted_writeback_entries'] for r in catalog), 'writeback sites', len(writebacks))
+
+# Refresh scope against PERF's immutable published receipt and hash-matching
+# current producer files. This reads no image, guest, or running process.
+import subprocess
+payload_commit = '016104dc8ab42951b9dd84db29dfd009d1a11773'
+payload_path = 'kprog/results/arm64-offstack-20261130/post-loader-refresh-payloads.json'
+payload_bytes = subprocess.check_output(['git', 'show', payload_commit + ':' + payload_path], stdin=subprocess.DEVNULL)
+payload = json.loads(payload_bytes); native = payload['native_p']; raw = Path(native['raw'])
+result_path = raw / 'result.json'
+if hashlib.sha256(result_path.read_bytes()).hexdigest() != native['result_sha256']:
+    raise ValueError('published producer receipt identity changed')
+hot = {(r['app'], r['object'], r['function']): r for r in native['hot_programs']}
+stage = OUT.parents[2] / 'vendor/build/native-bpf/arm64/stage'
+refresh = []
+for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\t'):
+    app, obj, symbol = metric['app'], metric['object'], metric['symbol']; record = hot[(app, obj, symbol)]
+    if record['before_object_sha256'] != metric['P_sha256']:
+        raise ValueError('run11-to-producer baseline differs: ' + symbol)
+    objpath = stage / app / obj
+    if objpath not in cache: cache[objpath] = read_object(objpath)
+    digest, funcs, names, _, _ = cache[objpath]
+    if digest != record['after_object_sha256'] or digest != native['native_after_sha256'][app + '/' + obj]:
+        raise ValueError('current producer object differs from published receipt: ' + str(objpath))
+    code = funcs[names[symbol]][1]; extra = kernel_extra_pairs(code)
+    dis = raw / ('after-' + app + '-' + obj + '-' + symbol + '.disassembly')
+    if hashlib.sha256(dis.read_bytes()).hexdigest() != record['after_disassembly_sha256']:
+        raise ValueError('published after-disassembly identity changed: ' + symbol)
+    refresh.append(dict(app=app,entry=symbol,payload_commit=payload_commit,payload_sha256=hashlib.sha256(payload_bytes).hexdigest(),reported_image=payload['runtime_image']['id'],producer_result_sha256=native['result_sha256'],before_object_sha256=metric['P_sha256'],after_object=str(objpath),after_object_sha256=digest,before_symbol_sha256=metric['symbol_sha256'],after_symbol_sha256=hashlib.sha256(code).hexdigest(),symbol_bytes_unchanged=hashlib.sha256(code).hexdigest()==metric['symbol_sha256'],reported_before_instructions=record['before_instructions'],reported_after_instructions=record['after_instructions'],reported_before_atomics=json.dumps(record['before_atomics'],sort_keys=True),reported_after_atomics=json.dumps(record['after_atomics'],sort_keys=True),after_RET_sites=sum((u & 0xfffffc1f)==0xd65f0000 for u in words(code)),C1_candidate_NOP_words=extra['candidate_NOP_words'],C1_store_offsets=extra['candidate_store_offsets'],C1_restore_offsets=extra['candidate_restore_offsets'],C1_classification=extra['classification'],saved_after_disassembly=str(dis),saved_after_disassembly_sha256=record['after_disassembly_sha256'],scope='actual producer P and saved receipt only; C1/C4 not compiled/linked, root/runtime/installed code not inspected'))
+write('lse-entry-refresh.tsv', refresh)
+for r in refresh:
+    print('LSE-P',r['app'],r['entry'],'text unchanged',r['symbol_bytes_unchanged'],'C1 words',r['C1_candidate_NOP_words'],'RET',r['after_RET_sites'])
