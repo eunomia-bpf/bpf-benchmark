@@ -2881,9 +2881,11 @@ void relocate_trusted_proof(bpf_object *object, const std::filesystem::path &pat
 
 native_loader::LoadedProgram load_trusted_worker(const native_loader::FdLoadOptions &options)
 {
-    native_lab_trusted_activate activate{options.trusted_request_id};
-    if (ioctl(options.trusted_service_fd, NATIVE_LAB_TRUSTED_ACTIVATE, &activate))
-        fail("activate service request: " + std::string(std::strerror(errno)));
+    if (options.trusted_service_fd >= 0 || !options.trusted_verify_only) {
+        native_lab_trusted_activate activate{options.trusted_request_id};
+        if (ioctl(options.trusted_service_fd, NATIVE_LAB_TRUSTED_ACTIVATE, &activate))
+            fail("activate service request: " + std::string(std::strerror(errno)));
+    }
     if (options.original_prog_fd < 0 && !options.native_context)
         fail("native_loader: missing original program/context");
     const bpf_prog_info info = options.original_prog_fd >= 0
@@ -3283,6 +3285,14 @@ LoadedProgram load_bound_native(const FdLoadOptions &options)
 } // namespace native_loader::trusted
 
 namespace native_loader::internal {
+LoadedProgram verify_generated_b(const FdLoadOptions &options)
+{
+    FdLoadOptions verification = options;
+    verification.trusted_verify_only = true;
+    verification.trusted_service_fd = -1;
+    return trusted::load_trusted_worker(verification);
+}
+
 bool requires_bound_proof()
 {
     const char *value = std::getenv("BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF");

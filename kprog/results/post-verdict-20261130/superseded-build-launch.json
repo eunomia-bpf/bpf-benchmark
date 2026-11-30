@@ -1,0 +1,18 @@
+{
+  "started": "2026-11-30T06:19:09.326449+00:00",
+  "pid": 3161217,
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,os,subprocess\nfrom datetime import datetime,timezone\nout=Path(\"/workspaces/kprog-raw/perf/post-verdict-20261130/20261130T061909Z\")\npaths=['kprog/libnativeloader/src/native_loader.cpp','kprog/libnativeloader/src/native_loader_trusted.cpp','kprog/libnativeloader/src/native_loader_trusted_submission.hpp','kprog/libnativeloader/src/native_loader_internal.hpp','kprog/libnativeloader/include/native_loader.hpp','kprog/libnativeloader/CMakeLists.txt','kprog/libnativeloader/package_service.py','kprog/trusted_service.py','kprog/test/trusted_service_client.cpp']\nr=dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),status=None,source_head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),working_sources_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths})\n(out/'controller.json').write_text(json.dumps(r,indent=2)+'\\n')\nwith (out/'build.log').open('w') as log:\n r['status']=subprocess.run(['make','-f','kprog/results/post-verdict-20261130/Makefile','build'],stdout=log,stderr=subprocess.STDOUT).returncode\nr['finished']=datetime.now(timezone.utc).isoformat()\n(out/'controller.json').write_text(json.dumps(r,indent=2)+'\\n')\n(out/'exit-code').write_text(str(r['status'])+'\\n')\n(out/'finished').write_text(r['finished']+'\\n')\nraise SystemExit(r['status'])\n"
+  ],
+  "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/20261130T061909Z",
+  "scope": "Build current WIP ordinarypostloader/service in existing canonical products; no P/kernel/framework build or app execution."
+}

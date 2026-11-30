@@ -82,3 +82,18 @@ target_link_libraries(native_loader_shared
         PkgConfig::ZLIB
         ${CMAKE_DL_LIBS}
 )
+
+# The frozen runtime already copies native-bpf's component stage. Package the
+# loader's worker there instead of adding an application launcher/image layer.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
+    set(POST_SERVICE_STAGE_ARCH arm64)
+else()
+    set(POST_SERVICE_STAGE_ARCH x86)
+endif()
+add_custom_target(native_loader_post_service
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/package_service.py"
+        "${NATIVE_LOADER_REPO_ROOT}"
+        "${NATIVE_LOADER_REPO_ROOT}/vendor/build/native-bpf/${POST_SERVICE_STAGE_ARCH}/stage/kprog-service"
+    VERBATIM)
+add_dependencies(native_loader_shared native_loader_post_service)

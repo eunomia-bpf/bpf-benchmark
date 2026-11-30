@@ -65,7 +65,9 @@ def declarations(metadata):
 
     def emit(item, label, name=None, tag=None):
         nonlocal inner_count
-        is_outer = item["map_type"] in {12, 13}
+        # Ordinary post reuses the live outer-map fd; its kernel-owned inner
+        # template is authoritative. Only capsule metadata exports a template.
+        is_outer = item["map_type"] in {12, 13} and "inner_map" in item
         inner_type = None
         if is_outer:
             inner_type = f"__trusted_inner_{inner_count}"

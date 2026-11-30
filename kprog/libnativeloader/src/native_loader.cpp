@@ -1,6 +1,7 @@
 #include "native_loader.hpp"
 #include "native_loader_internal.hpp"
 #include "native_loader_timings.hpp"
+#include "native_loader_subprocess.hpp"
 
 namespace native_loader::trusted {
 std::vector<std::pair<std::string, uint64_t>> query_program_helper_targets(int program_fd,
@@ -43,6 +44,7 @@ std::vector<std::pair<std::string, uint64_t>> query_program_helper_targets(int p
 #include <optional>
 #include <stdexcept>
 #include <sstream>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -2007,6 +2009,8 @@ struct LinkedBlob {
     uint32_t callee_saved_mask = 0;
     std::vector<uint32_t> relocated_map_ids;
     std::vector<uint8_t> load_sites;
+    std::vector<std::string> map_symbols;
+    std::filesystem::path linker;
 };
 
 struct CompanionLoad {
@@ -3217,6 +3221,8 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
             elapsed_ns(link_start, link_end),
         };
         auto map_patches = read_map_patch_file(source.map_patches);
+        linked.linker = link_args.linker;
+        for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
         linked.relocated_map_ids =
             collect_relocated_map_ids(map_patches, companion.map_addr_ids);
         linked.callee_saved_mask = read_link_abi_file(source.abi, &linked.load_sites);
@@ -3242,6 +3248,8 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
         0,
     };
     auto map_patches = read_map_patch_file(source.map_patches);
+    linked.linker = link_args.linker;
+    for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
     linked.relocated_map_ids =
         collect_relocated_map_ids(map_patches, companion.map_addr_ids);
     linked.callee_saved_mask = read_link_abi_file(source.abi, &linked.load_sites);
@@ -3252,6 +3260,18 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
     linked.native_link_read_ns = elapsed_ns(read_start, read_end);
     linked.map_patch_ns = elapsed_ns(patch_start, patch_end);
     return linked;
+}
+
+inline void post_json_string(std::ostream &out, const std::string &text)
+{
+    static constexpr char hex[] = "0123456789abcdef";
+    out << '"';
+    for (unsigned char c : text) {
+        if (c == '"' || c == '\\') out << '\\' << c;
+        else if (c < 32) out << "\\u00" << hex[c >> 4] << hex[c & 15];
+        else out << c;
+    }
+    out << '"';
 }
 
 struct LoadedStub {
@@ -3443,6 +3463,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     std::filesystem::path native_object_path = options.native_object_path;
     std::string symbol_name = options.symbol_name;
     std::vector<NativeMapRule> map_rules;
+    bool kernel_kfunc_context = false;
     if (native_object_path.empty()) {
         if (source_insns.empty()) {
             fail("native_loader: manifest resolution requires source BPF bytecode");
@@ -3455,6 +3476,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         if (!resolution) {
             return out;
         }
+        kernel_kfunc_context = resolution->kernel_kfunc_context;
         native_object_path = resolution->native_object_path;
         symbol_name = resolution->symbol_name;
         map_rules = std::move(resolution->map_rules);
@@ -3479,6 +3501,89 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         native_object_path,
         symbol_name,
         companion);
+
+    // Coordinator06:16Z: B is an ordinary, temporary eBPF load. P stays below.
+    std::filesystem::path proof_job;
+    std::string verification_error;
+    uint32_t verifier_prog_id = 0;
+    try {
+        const auto capture = options.source_bpf_path.empty()
+            ? native_object_path.parent_path() : options.source_bpf_path.parent_path();
+        const auto parent = std::filesystem::absolute(capture / "kprog-verdicts");
+        std::filesystem::create_directories(parent);
+        std::string temporary = (parent / "post-XXXXXX").string();
+        if (!mkdtemp(temporary.data())) fail("create post proof directory: " + std::string(std::strerror(errno)));
+        proof_job = temporary;
+        std::ostringstream metadata;
+        metadata << "{\"version\":1,\"prog_type\":" << prog_info.type
+            << ",\"kernel_kfunc_context\":" << (kernel_kfunc_context ? "true" : "false") << ",\"maps\":[";
+        bool separator = false;
+        FdLoadOptions verification = options;
+        verification.native_object_path = native_object_path;
+        verification.symbol_name = symbol_name;
+        verification.attach_btf_id = options.attach_btf_id ? options.attach_btf_id : prog_info.attach_btf_id;
+        verification.attach_btf_obj_id = options.attach_btf_obj_id ? options.attach_btf_obj_id : prog_info.attach_btf_obj_id;
+        std::vector<std::unique_ptr<ScopedFd>> maps;
+        const std::set<std::string> symbols(linked.map_symbols.begin(), linked.map_symbols.end());
+        for (const auto &name : symbols) {
+            const auto id = companion.map_addr_ids.at(name);
+            const auto source = std::find_if(companion.maps.begin(),companion.maps.end(),
+                [&](const auto &map) { return map.kernel_id == id; });
+            if (source == companion.maps.end()) fail("post map identity absent: " + name);
+            auto fd = std::make_unique<ScopedFd>(bpf_map_get_fd_by_id(id));
+            if (fd->get() < 0) fail("retain post map: " + std::string(std::strerror(errno)));
+            const auto actual = load_map_info(fd->get());
+            native_loader::TrustedMapBinding binding{name, actual.id, std::nullopt};
+            const auto address = companion.map_addrs.at(name);
+            if (address != source->kernel_addr) {
+                if (!source->value_addr || address < source->value_addr || address-source->value_addr >= actual.value_size)
+                    fail("post map value offset exceeds original object: " + name);
+                binding.value_offset = address-source->value_addr;
+            }
+            if (separator) metadata << ',';
+            separator = true;
+            metadata << "{\"name\":"; post_json_string(metadata,name);
+            metadata << ",\"map_type\":" << actual.type << ",\"key_size\":" << actual.key_size
+                << ",\"value_size\":" << actual.value_size << ",\"max_entries\":" << actual.max_entries
+                << ",\"map_flags\":" << actual.map_flags << ",\"value_offset\":";
+            if (binding.value_offset) metadata << *binding.value_offset; else metadata << "null";
+            metadata << '}';
+            verification.trusted_maps.push_back(binding); maps.push_back(std::move(fd));
+        }
+        metadata << "]}";
+        const auto text = metadata.str();
+        write_binary_file(proof_job/"metadata.json",reinterpret_cast<const uint8_t *>(text.data()),text.size());
+#if defined(__aarch64__)
+        const std::filesystem::path bundle = "/opt/bpf-benchmark/native-bpf/arm64/kprog-service";
+        const std::string arch = "2";
+#else
+        const std::filesystem::path bundle = "/opt/bpf-benchmark/native-bpf/x86_64/kprog-service";
+        const std::string arch = "1";
+#endif
+        const std::vector<std::string> command{"/usr/bin/python3",(bundle/"kprog/trusted_service.py").string(),
+            "generate-post",arch,native_object_path.string(),symbol_name,(proof_job/"metadata.json").string(),
+            (proof_job/"generated").string(),linked.linker.string()};
+        const int status = native_loader_detail::run_subprocess(command,proof_job/"generation.log");
+        if (status) fail("B generation failed (status="+std::to_string(status)+"); see "+(proof_job/"generation.log").string());
+        std::ifstream input(proof_job/"generated/artifacts.json");
+        std::ostringstream artifact_text; artifact_text << input.rdbuf();
+        if (!input || input.bad()) fail("read post generation artifacts");
+        const auto artifacts = artifact_text.str();
+        verification.proof_object_path = json_object_string(artifacts,"simulator_object").value();
+        verification.trusted_simulator_program = json_object_string(artifacts,"simulator_program").value();
+        auto checked = verify_generated_b(verification);
+        ScopedFd verified(checked.prog_fd); // B is never attached or executed.
+        checked.prog_fd = -1;
+        verifier_prog_id = load_prog_info(verified.get()).id;
+        out.b_stock_passed = true;
+    } catch (const std::exception &error) {
+        verification_error = error.what();
+        if (!proof_job.empty()) {
+            const auto *bytes = reinterpret_cast<const uint8_t *>(verification_error.data());
+            try { write_binary_file(proof_job/"verification.stderr",bytes,verification_error.size()); }
+            catch (const std::exception &evidence_error) { verification_error += "; evidence write failed: "+std::string(evidence_error.what()); }
+        }
+    }
 
     StubLoadAttrs stub_attrs{};
     stub_attrs.expected_attach_type = options.expected_attach_type;
@@ -3536,6 +3641,15 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     out.replaced = true;
     out.bpf_bytecode_bytes = companion.source_bytecode_bytes;
     out.native_code_bytes = linked.blob.size();
+    out.original_prog_id = prog_info.id;
+    out.native_prog_id = load_prog_info(loaded_stub.prog_fd).id;
+    std::ostringstream verdict;
+    verdict << "{\"source_prog_id\":" << out.original_prog_id << ",\"native_prog_id\":" << out.native_prog_id
+        << ",\"b_prog_id\":" << verifier_prog_id << ",\"b_stock_passed\":" << (out.b_stock_passed ? "true" : "false")
+        << ",\"evidence\":"; post_json_string(verdict,proof_job.string());
+    verdict << ",\"verification_error\":"; post_json_string(verdict,verification_error); verdict << '}';
+    std::fprintf(stderr,"kprog-verdict %s\n",verdict.str().c_str());
+
     out.timings.source_context_ns = elapsed_ns(companion_load_start, source_context_end);
     out.timings.manifest_ns = elapsed_ns(source_context_end, manifest_end);
     out.timings.companion_total_ns = elapsed_ns(manifest_end, companion_load_end);

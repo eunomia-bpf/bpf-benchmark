@@ -150,6 +150,8 @@ uint32_t roundup_pow2_mask(uint32_t max_entries);
 
 void write_binary_file(const std::filesystem::path &path, const uint8_t *data, size_t size);
 
+LoadedProgram verify_generated_b(const FdLoadOptions &options);
+
 bool requires_bound_proof();
 
 LoadedProgram load_checked(const FdLoadOptions &options);

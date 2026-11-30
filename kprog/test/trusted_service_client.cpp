@@ -11,9 +11,9 @@ int main(int argc, char **argv)
     int source = -1;
     native_loader::LoadedProgram loaded;
     try {
-        if (argc < 2 || argc > 3) throw std::runtime_error("usage: client native.o [xdp|tc]");
+        if (argc < 2 || argc > 4) throw std::runtime_error("usage: client native.o [xdp|tc] [bound|post]");
         bpf_prog_type type = BPF_PROG_TYPE_XDP;
-        if (argc == 3) {
+        if (argc >= 3) {
             const std::string_view selected(argv[2]);
             if (selected == "tc") type = BPF_PROG_TYPE_SCHED_CLS;
             else if (selected != "xdp") throw std::runtime_error("control types: xdp, tc");
@@ -24,8 +24,15 @@ int main(int argc, char **argv)
         bpf_prog_load_opts opts{}; opts.sz = sizeof(opts);
         source = bpf_prog_load(type,"service_source","GPL",code,2,&opts);
         if (source < 0) throw std::runtime_error("load original BPF control");
-        if (setenv("BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF","1",1) ||
-            setenv("BPFREJIT_NATIVE_LOADER_REQUIRE_PREBUILT_PROOF","1",1))
+        const bool post = argc == 4 && std::string_view(argv[3]) == "post";
+        if (argc == 4 && !post && std::string_view(argv[3]) != "bound")
+            throw std::runtime_error("control routes: bound, post");
+        if (post) {
+            if (unsetenv("BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF") ||
+                unsetenv("BPFREJIT_NATIVE_LOADER_REQUIRE_PREBUILT_PROOF"))
+                throw std::runtime_error("unset trusted route");
+        } else if (setenv("BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF","1",1) ||
+                   setenv("BPFREJIT_NATIVE_LOADER_REQUIRE_PREBUILT_PROOF","1",1))
             throw std::runtime_error("set trusted route");
         native_loader::FdLoadOptions options;
         options.original_prog_fd = source; options.native_object_path = argv[1];

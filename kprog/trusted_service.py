@@ -16,8 +16,9 @@ import subprocess
 import sys
 import tempfile
 
-from trusted_generation import declarations, u32, elf_symbol
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from trusted_generation import declarations, u32, elf_symbol
 
 class Request(c.Structure):
     _fields_ = [(n, c.c_uint32) for n in ('version','arch','source_prog_id','flags')] + [
@@ -360,6 +361,17 @@ def run_application(args):
                 print(json.dumps(dict(trusted_service_archive=str(args.results))),flush=True)
 
 
+def generate_post(arguments):
+    """Compile B for ordinary post; the calling loader owns BPF_PROG_LOAD."""
+    arch, native, entry, metadata, output, linker = arguments
+    native, metadata, output, linker = map(Path, (native, metadata, output, linker))
+    context = strict_json(metadata.read_text())
+    context['section'] = SECTIONS[context['prog_type']]
+    artifacts = adapter(int(arch)).specialize(native.read_bytes(), entry,
+        context, output, linker)
+    print(json.dumps(artifacts), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--arch',type=int,choices=(1,2),required=True)
@@ -382,4 +394,7 @@ def main():
     serve(args)
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['generate-post']:
+        generate_post(sys.argv[2:])
+    else:
+        main()
