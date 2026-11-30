@@ -1,0 +1,262 @@
+{
+  "recorded_at": "2026-11-30T16:11:45.119303+00:00",
+  "followed": "todo.md section0 15:52Z; newestresume COORDINATOR2026-11-30T15:20Z",
+  "profile_status": {
+    "pid": 133001,
+    "started_at": "2026-11-30T16:00:41.735514+00:00",
+    "status": 0,
+    "phase": "frontend",
+    "goal": "Identify memory growth in actual failing-family ARM B frontend; O1 already rejected at15.82GiB, no compiler policy change",
+    "measurement": "1s /proc RSS/HWM associated with latest Running pass; final os.wait4 rusage. Association includes retained memory and is not by itself allocation causality.",
+    "inputs_before": {
+      "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
+      "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+      "kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
+      "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+      "kprog/arm64/micro-prog/generated_arm64_cc_decode.py": "da883b8b8f40516b8cfe88cc08adaed1e66376cee82787a91715b8c459e29511",
+      "kprog/arm64/micro-prog/generated_arm64_decode.py": "2a2ae48c6b70328e5a389adb91a9503cdbc856c85d390d6b1c81e291d27d36d2",
+      "kprog/arm64/micro-prog/generated_arm64_helper_idents.py": "3e115004d8a313b932b9497432083ace190d8629b2ec22fd80d071aca042af90",
+      "kprog/arm64/micro-prog/test_read_recovery.py": "7e9f9e76fe64950da84abad55dfab7ab756ae1413a317e294f6de09cb84cac58",
+      "kprog/arm64/trusted_specializer.py": "06a7e43ebfa1cca9ff041161a15a01b0f499bcb08f3329201357993599beac34",
+      "kprog/stock-path/bin/clang": "a33c492fe50fe646bdcc4b263d1ada44e6d6eb8f46236c47ca0f8158b440b8ed",
+      "kprog/stock-path/collect_final.py": "e6b6c2c8001a708f03d757ff6c2de0c689c387b4d498b2b41b746061450d73a7",
+      "kprog/stock-path/include/observation_stack_mask.h": "664e49f8aa97b9abb3f71886a30a44c39c18279f02c3409e4217da6cc9c92473",
+      "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+      "kprog/stock-path/module/native_lab_helper_query.h": "06aa53393970fc2caa92230d9b157c7969c1fae5b3f431dbf8d0ebceea82227c",
+      "kprog/stock-path/module/native_lab_helper_query_impl.h": "35775e74dd03ce1c4266f72cbace9639590eeccf80bfe8f9e64a799b0fe5bb72",
+      "kprog/stock-path/module/native_lab_trusted.h": "cce23fe831cba31c32fcc384fc41155651cdd5c35f759322d4c418220bb18e5a",
+      "kprog/stock-path/module/native_lab_trusted_wire.h": "a1809ba647581c61648eaea752338268bbb769aa50706216eb37b8ef4a4cc6ab",
+      "kprog/stock-path/run_safety.py": "2ae84ad18f2e32ba3eba7804a6d0457cadf8e3b40c4cd025984e1a888e650cea",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf"
+    },
+    "command": [
+      "/workspaces/repository/kprog/stock-path/bin/clang",
+      "-Xclang",
+      "-fdebug-pass-manager",
+      "-w",
+      "-g",
+      "-O1",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/include/uapi",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/src",
+      "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+      "-I",
+      "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+      "-emit-llvm",
+      "-c",
+      "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c",
+      "-o",
+      "/dev/null"
+    ],
+    "source_sha256": "791ef2a49c3dfff821f9cb08e92dac8e26d62ff6242686a4308a91fdde8486b8",
+    "compiler_sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+    "original_completed_rss_kib": 16593228,
+    "child_pid": 133002,
+    "compiler_returncode": 0,
+    "elapsed_seconds": 569.093050341995,
+    "peak_rss_kib": 16592640,
+    "user_seconds": 539.869164,
+    "system_seconds": 24.381028,
+    "observed_pass_rss_peaks": [
+      {
+        "pass_name": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (8389063 instructions)",
+        "rss_kib": 16537348
+      },
+      {
+        "pass_name": "Running pass: IPSCCPPass on [module]",
+        "rss_kib": 6105184
+      },
+      {
+        "pass_name": "Running pass: CalledValuePropagationPass on [module]",
+        "rss_kib": 5664184
+      },
+      {
+        "pass_name": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (751629 instructions)",
+        "rss_kib": 5662684
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (558664 instructions)",
+        "rss_kib": 5662684
+      },
+      {
+        "pass_name": "Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (752543 instructions)",
+        "rss_kib": 5645836
+      },
+      {
+        "pass_name": "Running pass: EarlyCSEPass on trusted_arm64_arm64_sim_xdp (4196719 instructions)",
+        "rss_kib": 5635308
+      },
+      {
+        "pass_name": "Running pass: GlobalOptPass on [module]",
+        "rss_kib": 5623308
+      },
+      {
+        "pass_name": "Running pass: BitcodeWriterPass on [module]",
+        "rss_kib": 5604520
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (9596757 instructions)",
+        "rss_kib": 5603724
+      },
+      {
+        "pass_name": "Running pass: CoroEarlyPass on [module]",
+        "rss_kib": 5602936
+      },
+      {
+        "pass_name": "Running pass: LowerExpectIntrinsicPass on trusted_arm64_arm64_sim_xdp (9596757 instructions)",
+        "rss_kib": 5602936
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (53566 instructions)",
+        "rss_kib": 5571536
+      },
+      {
+        "pass_name": "Running pass: VectorCombinePass on trusted_arm64_arm64_sim_xdp (53570 instructions)",
+        "rss_kib": 5571532
+      },
+      {
+        "pass_name": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (54971 instructions)",
+        "rss_kib": 5571496
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (54967 instructions)",
+        "rss_kib": 5571496
+      },
+      {
+        "pass_name": "Running pass: CoroSplitPass on (trusted_arm64_arm64_sim_xdp) (1 node)",
+        "rss_kib": 5571496
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (317537 instructions)",
+        "rss_kib": 5571024
+      },
+      {
+        "pass_name": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (218956 instructions)",
+        "rss_kib": 5571024
+      },
+      {
+        "pass_name": "Running pass: ReassociatePass on trusted_arm64_arm64_sim_xdp (52514 instructions)",
+        "rss_kib": 5571024
+      },
+      {
+        "pass_name": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (367831 instructions)",
+        "rss_kib": 5571016
+      },
+      {
+        "pass_name": "Running pass: AlwaysInlinerPass on [module]",
+        "rss_kib": 5570728
+      },
+      {
+        "pass_name": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (367190 instructions)",
+        "rss_kib": 5570648
+      },
+      {
+        "pass_name": "Running pass: BPFAdjustOptPass on [module]",
+        "rss_kib": 5569900
+      },
+      {
+        "pass_name": "Running pass: AssignmentTrackingPass on [module]",
+        "rss_kib": 5543028
+      },
+      {
+        "pass_name": "frontend parse/IR generation before pass-manager diagnostics",
+        "rss_kib": 5241300
+      },
+      {
+        "pass_name": "Running pass: ForceFunctionAttrsPass on [module]",
+        "rss_kib": 5233436
+      },
+      {
+        "pass_name": "Running pass: BPFPreserveStaticOffsetPass on trusted_arm64_arm64_sim_xdp (9596757 instructions)",
+        "rss_kib": 5233436
+      },
+      {
+        "pass_name": "Running pass: BPFAbstractMemberAccessPass on trusted_arm64_arm64_sim_xdp (9596757 instructions)",
+        "rss_kib": 5233436
+      },
+      {
+        "pass_name": "Running pass: BPFPreserveDITypePass on trusted_arm64_arm64_sim_xdp (9596757 instructions)",
+        "rss_kib": 5233436
+      }
+    ],
+    "finished_at": "2026-11-30T16:10:10.829021+00:00",
+    "inputs_after": {
+      "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
+      "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+      "kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
+      "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+      "kprog/arm64/micro-prog/generated_arm64_cc_decode.py": "da883b8b8f40516b8cfe88cc08adaed1e66376cee82787a91715b8c459e29511",
+      "kprog/arm64/micro-prog/generated_arm64_decode.py": "2a2ae48c6b70328e5a389adb91a9503cdbc856c85d390d6b1c81e291d27d36d2",
+      "kprog/arm64/micro-prog/generated_arm64_helper_idents.py": "3e115004d8a313b932b9497432083ace190d8629b2ec22fd80d071aca042af90",
+      "kprog/arm64/micro-prog/test_read_recovery.py": "7e9f9e76fe64950da84abad55dfab7ab756ae1413a317e294f6de09cb84cac58",
+      "kprog/arm64/trusted_specializer.py": "06a7e43ebfa1cca9ff041161a15a01b0f499bcb08f3329201357993599beac34",
+      "kprog/stock-path/bin/clang": "a33c492fe50fe646bdcc4b263d1ada44e6d6eb8f46236c47ca0f8158b440b8ed",
+      "kprog/stock-path/collect_final.py": "e6b6c2c8001a708f03d757ff6c2de0c689c387b4d498b2b41b746061450d73a7",
+      "kprog/stock-path/include/observation_stack_mask.h": "664e49f8aa97b9abb3f71886a30a44c39c18279f02c3409e4217da6cc9c92473",
+      "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+      "kprog/stock-path/module/native_lab_helper_query.h": "06aa53393970fc2caa92230d9b157c7969c1fae5b3f431dbf8d0ebceea82227c",
+      "kprog/stock-path/module/native_lab_helper_query_impl.h": "35775e74dd03ce1c4266f72cbace9639590eeccf80bfe8f9e64a799b0fe5bb72",
+      "kprog/stock-path/module/native_lab_trusted.h": "cce23fe831cba31c32fcc384fc41155651cdd5c35f759322d4c418220bb18e5a",
+      "kprog/stock-path/module/native_lab_trusted_wire.h": "a1809ba647581c61648eaea752338268bbb769aa50706216eb37b8ef4a4cc6ab",
+      "kprog/stock-path/run_safety.py": "2ae84ad18f2e32ba3eba7804a6d0457cadf8e3b40c4cd025984e1a888e650cea",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf"
+    },
+    "inputs_unchanged": true,
+    "archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/frontend-pass-memory/frontend-pass-memory-logs.tar.gz",
+      "bytes": 41295,
+      "sha256": "b95b333648976462793df4402d73106ffffdc2f0c9a74c4005f2376d7cd788e7"
+    }
+  },
+  "independent_archive_readback": {
+    "all_members_verified": [
+      "frontend-pass-profile-inputs.tar.gz",
+      "frontend.stderr",
+      "frontend.stdout",
+      "pass-events.jsonl",
+      "previous-last.md",
+      "previous-state.md",
+      "profile-launch-record.json",
+      "profile-launch.json",
+      "profile-real-frontend.py",
+      "profile-status.json",
+      "rss-samples.jsonl",
+      "start-observation.json",
+      "worker.log"
+    ],
+    "sha256": "b95b333648976462793df4402d73106ffffdc2f0c9a74c4005f2376d7cd788e7",
+    "bytes": 41295
+  },
+  "main_growth_interval": {
+    "pass_name": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (8389063 instructions)",
+    "start_seconds": 64.94614201498916,
+    "next_pass_seconds": 536.3737456689705,
+    "duration_seconds": 471.42760365398135,
+    "next_pass": "Running pass: EarlyCSEPass on trusted_arm64_arm64_sim_xdp (4196719 instructions)",
+    "last_before_rss_kib": 5603724,
+    "interval_max_rss_kib": 16537348,
+    "interval_max_hwm_kib": 16592640
+  },
+  "finding": "The15.82GiB high-watermark occurs during initial SROAPass on8,389,063IR instructions; this is optimizer growth on a very large expanded C body. Pass-associated RSS includes retained allocations; does not identify one macro allocation by itself.",
+  "source_shape": {
+    "native_text_bytes": 20516,
+    "native_instructions": 5129,
+    "initial_main_ir_instructions": 8389063,
+    "generator_stack_bytes": 496,
+    "pointer_slots": 62,
+    "header": "kprog/arm64/arm64_sim_local_bpf.h:280-295",
+    "pattern": "Each scalarized pointer-slot read/write expands62separate if-statements. This is a concrete expansion candidate, not yet established sole cause."
+  },
+  "scope": "No production change or acceptance of O1 as8Gfix; frozenP/framework/kernel/module/init/guestmemory preserved."
+}

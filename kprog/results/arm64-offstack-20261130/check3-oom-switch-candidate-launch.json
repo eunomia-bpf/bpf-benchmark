@@ -1,0 +1,32 @@
+{
+  "followed": "todo.md section0 15:52Z; newestresume COORDINATOR2026-11-30T15:20Z",
+  "launch": {
+    "pid": 134335,
+    "started_at": "2026-11-30T16:10:31.749109+00:00",
+    "worker": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/stack-pointer-switch-candidate/compile-real-switch-candidate.py",
+    "worker_sha256": "df82c19858562372fb4674c7e1515c11cd3cb304a77817138a153baae6c99df7",
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/stack-pointer-switch-candidate",
+    "reason": "Live baseline SROAPass handles8389063IR instructions, grows to16592640KiB. Test generic selector CFG shape, all62cases/defaults retained; no progress/atomic change.",
+    "compiler": "Same ARM B O2 flags/accepted guest headers; frontend stdin is real C plus selector override, no IR rewrite",
+    "prior_outputs_archived": "7131411f78/9c5932dab1c9ee909e25c9d17762e7c23eab23e487baca0655d4d122301aea49; same scratch IR/BPF paths reused",
+    "collect": "Later turn; prototype only; shared header/FORMAL/production policy unchanged"
+  },
+  "actual_start": {
+    "recorded_at": "2026-11-30T16:11:45.119952+00:00",
+    "worker_pid": 134336,
+    "child_pid": 134337,
+    "phase": "frontend",
+    "command": "/usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -Xclang -fdebug-pass-manager -x c -emit-llvm -c - -o /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc ",
+    "status": null
+  },
+  "candidate_source_sha256": "38678d1f9967baccf1ef53ec542c1bda99c29aca1fb94563b84a1078daaf096e",
+  "candidate_source_bytes": 1060871,
+  "archive": {
+    "bytes": 86778,
+    "sha256": "aaf61c0d6650ed0b2c5ea553e72cc4574c0dd2b15b7e70cea887688c283c9ea9",
+    "all_members_readback_verified": true
+  },
+  "semantic_review": "For distinct generated numeric slot indices0..61, each selector evaluates INDEX once (SAVE also VALUE once), reads/writes the one selected local slot, default READ remains0 and default SAVE changes none. Case bodies break locally. All62slots retained. This source-level review is not a completed formal proof or stock-verifier check.",
+  "boundary": "Shared header/generator/FORMAL sources unchanged. Candidate C input only; no LLVM IR rewrite or app-specific production branch. Same production ARM B O2 flags and real OTel input. Prior IR/BPF acceptedarchive9c5932da retained; sole scratch outputpaths reused. Do not compare current outputs to old O1filehashes after candidate writes them.",
+  "next": "Collect same candidate later turn; bothcompile stages, peakmemory, inputs/hashes/actualELF required before considering common source patch. No memoryfix/pass claim from launch."
+}
