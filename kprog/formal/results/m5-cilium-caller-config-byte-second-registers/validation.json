@@ -1,0 +1,146 @@
+{
+  "scope": "Derive complete31GPR/SP/all32vectors/NZCV/CODE9 successor representation for the reached second native LDRB W10 from SAME actual selected word/tag stores and original allocation frames",
+  "parent_commit": "e19dbaed2291aa63b20a85552e537d1b073c664e",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondRegisters": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondRegisters.lean",
+      "sha256": "a247c818868e54411649fea64c3e4e83080a5edec90bd17c2026c4e7d7f0aaee"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-registers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8492941856384277,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondRegisters"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.1971943378448486,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.696974515914917,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-registers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5713794231414795,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1888,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondRegisters": [
+      "represents"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Derive complete31GPR/SP/all32vectors/NZCV/CODE9 successor representation for the reached second native LDRB W10 from SAME actual selected word/tag stores and original allocation frames. The actual current input representation and native profile/readpermission stay explicit. No afterRep/nativeagreement/providerpurity/globalheapidentity oracle. Reachability comes from actual nonzero CBZ fallthrough; fullpair/copyframes/runtimeworld/Region/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
