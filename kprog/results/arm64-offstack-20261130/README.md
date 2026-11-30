@@ -20,3 +20,8 @@ and all 295 source/root payload byte pairs. The image ID is an OCI index digest,
 so an initial direct config-digest comparison was corrected; the probe history
 is retained in runtime-artifact-verification.json. This is package verification;
 actual Spark verdict/native-execution counts remain pending.
+
+
+Coordinator05:22Z handoff correction: the first Spark attempt failed before every app because RUN_TOKEN was absent; one PID1 then returned while SysRq poweroff was still pending. The init now creates the same random token as Make, retains unique output directories and handles poweroff on every exit. `spark-verify.sh` replaces Spark.mk because the tooling image has no make. Shell syntax and the real corpus argument parser accept the required identity environment; actual Spark shutdown and app verdicts await the coordinator rerun.
+
+The canonical ARM Image's BTF is byte-equal to vmlinux and has126256 types/56411 valid FUNC names. It cannot contain reported FUNC126272. See btf-before-handoff.json and inspect_btf.py: resolve the source/received image mismatch (canonical0977c4b2 versus reported065adde5) before changing pahole or compiler settings. No rebuild is claimed from this offline inspection.

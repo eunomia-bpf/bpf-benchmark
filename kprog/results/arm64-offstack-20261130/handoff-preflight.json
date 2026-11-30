@@ -1,0 +1,14 @@
+{
+  "command_source": "Actual column-zero export statements and per-app token assignment in qemu-verify-init",
+  "parser": {
+    "target_arch": "arm64",
+    "executor": "kvm",
+    "run_token": "5fc884b5",
+    "python_bin": "python3",
+    "bpftool_bin": "bpftool"
+  },
+  "parser_status": 0,
+  "shell_syntax": "sh -n passed for init and spark-verify.sh",
+  "python_syntax": "py_compile prepare_runtime.py passed",
+  "runtime_scope": "Offline preflight only; shutdown/KVM/application outcomes untested"
+}

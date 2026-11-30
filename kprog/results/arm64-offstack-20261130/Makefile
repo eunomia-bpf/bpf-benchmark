@@ -27,3 +27,11 @@ loader-build:
 	cmake --build "$(ROOT)/runner/build-arm64-llvmbpf" --target native_loader_shared trusted-native-loader -j2
 runtime:
 	python3 kprog/results/arm64-offstack-20261130/prepare_runtime.py "$(OUTPUT)/runtime"
+
+.PHONY: inspect-btf check-handoff
+inspect-btf:
+	python3 kprog/results/arm64-offstack-20261130/inspect_btf.py
+check-handoff:
+	sh -n kprog/results/arm64-offstack-20261130/qemu-verify-init
+	sh -n kprog/results/arm64-offstack-20261130/spark-verify.sh
+	python3 -m py_compile kprog/results/arm64-offstack-20261130/prepare_runtime.py

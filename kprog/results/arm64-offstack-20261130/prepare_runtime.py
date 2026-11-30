@@ -48,7 +48,7 @@ try:
             'kprog/helper_abi.py','kprog/test/verified_corpus.py','kprog/test/run_checked_otel.sh',
             'kprog/stock-path/bin/clang','kprog/stock-path/include/stock_native_input.h',
             'kinsn/module/include/native_lab_input.h',
-            'kprog/results/arm64-offstack-20261130/Spark.mk'])
+            'kprog/results/arm64-offstack-20261130/spark-verify.sh'])
         for path in sorted(paths):
             copy(path, str(path.relative_to(Path('/'))))
         dirty = subprocess.check_output(['git','diff','--name-only','--',
@@ -67,6 +67,13 @@ try:
         for path in sorted(package.rglob('*.py')):
             copy(path, 'usr/lib/python3/dist-packages/elftools/'+str(path.relative_to(package)))
         copy(HERE/'qemu-verify-init', 'qemu-verify-init')
+        obsolete = QROOT / 'workspaces/repository/kprog/results/arm64-offstack-20261130/Spark.mk'
+        if obsolete.exists():
+            obsolete.unlink()
+            with (ROOT/'kprog/docs/cleanup-log.md').open('a') as log:
+                log.write('\n- '+subprocess.check_output(['date','-u','+%FT%TZ'],text=True).strip()+
+                    ' PERF: removed obsolete make-based Spark entry '+str(obsolete)+
+                    '; replaced by plain-sh spark-verify.sh, root raw records retained.\n')
         (OUT/'payloads.txt').write_text(''.join(row['path']+'\n' for row in record['payloads']))
         save()
         previous_image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',

@@ -1,5 +1,19 @@
 #!/bin/sh
 set -eu
+shutdown() {
+    status=$?
+    trap - EXIT HUP INT TERM
+    set +e
+    printf '%s\n' "$status" > /qemu-verify-status
+    sync
+    python3 -c 'import ctypes, os; libc=ctypes.CDLL(None, use_errno=True); libc.reboot(0x4321fedc); raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))'
+    printf '1\n' > /proc/sys/kernel/sysrq
+    printf 'o\n' > /proc/sysrq-trigger
+    # SysRq poweroff is asynchronous: PID 1 must remain alive until it finishes.
+    while :; do sleep 1; done
+}
+trap shutdown EXIT
+trap 'exit 1' HUP INT TERM
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 if ! mountpoint -q /dev; then mount -t devtmpfs devtmpfs /dev; fi
@@ -23,7 +37,9 @@ printf '1\n' > /proc/sys/kernel/bpf_stats_enabled
 cd /workspaces/repository
 failed=0
 for app in $(cat /qemu-verify-apps); do
-    output=/perf-verify/$(date -u +%Y%m%dT%H%M%SZ)-${app%%/*}
+    RUN_TOKEN=$(od -An -N4 -tx4 /dev/urandom | tr -d ' \n')
+    export RUN_TOKEN
+    output=/perf-verify/$(date -u +%Y%m%dT%H%M%SZ)-${app%%/*}-$RUN_TOKEN
     install -d "$output"
     status=0
     bash kprog/test/run_checked_otel.sh "$output" "$app" '' '' arm64 > "$output/guest.log" 2>&1 || status=$?
@@ -31,7 +47,4 @@ for app in $(cat /qemu-verify-apps); do
     printf '%s\t%s\t%s\n' "$app" "$status" "$output" >> /perf-verify/run-codes.tsv
     if [ "$status" -ne 0 ]; then failed=1; fi
 done
-printf '%s\n' "$failed" > /qemu-verify-status
-sync
-printf '1\n' > /proc/sys/kernel/sysrq
-printf 'o\n' > /proc/sysrq-trigger
+exit "$failed"
