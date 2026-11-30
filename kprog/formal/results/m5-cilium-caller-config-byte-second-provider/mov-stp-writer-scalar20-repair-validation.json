@@ -1,0 +1,119 @@
+{
+  "utc": "2026-11-30T15:09:23.652503+00:00",
+  "scope": "Actualfocus49 negative4.962061643600464s reports MOVSTPWriterScalar20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLScalar20/Word20 and actualPart005463 fast assignment tail/Part004386. ActualWord20.after is Ssequence constant0if-skip (Ssequence scalar-pair tags); peel actualextra tail and preserve complete branch. Bind5 stale490temps to492/currentguard; include actual3constant0if-skip steps: scalar10=7+3/frommask44=34+10. Same realtag0 rejects4-and10/unmaterialization-and-payload branch skipped/currentwholeheap/post-wordstore frame/allocation-writable-rights/originalcoldbranches/single-tempframe. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "negative": {
+    "utc": "2026-11-30T15:09:20.750061+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 4.962061643600464,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVSTPWriterScalar20": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean",
+        "sha256": "82f23cb717830e936ae7a4c77f1911a53120307585bb1d944839f43be7341872"
+      }
+    },
+    "log_sha256": "d0a5902d28f17421a17a959b276fb81cc36a4dedf82f52eacffbb8ef1cdc7f54"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVSTPWriterScalar20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean",
+      "sha256": "db52dc8b6b222694c6f215cce0405fa2c83da74c0b77a2d3e1dab2d2654af5d9",
+      "bindings": {
+        "theorem source : stage = .Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)\n        (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)\n        (.Sset _t'490 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))\n        (.Sset _t'490 (.Ecast\n          (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)\n            (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))\n      (.Sifthenelse (.Etempvar _t'490 CC.tint) parts.tagged .Sskip)) after := rfl\n\n": {
+          "new": "theorem source : stage = .Ssequence\n    (.Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip)\n    (.Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)\n        (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)\n        (.Sset _t'492 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))\n        (.Sset _t'492 (.Ecast\n          (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)\n            (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))\n      (.Sifthenelse (.Etempvar _t'492 CC.tint) parts.tagged .Sskip)) after) := rfl\n\n",
+          "count": 1
+        },
+        "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel outer[0]! ``CC.Stmt.Ssequence 2": {
+          "new": "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2\n    let tail \u2190 peel outer[1]! ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel tail[0]! ``CC.Stmt.Ssequence 2",
+          "count": 1
+        },
+        "#[branch[1]!,outer[1]!]": {
+          "new": "#[branch[1]!,tail[1]!]",
+          "count": 1
+        },
+        "_t'490": {
+          "new": "_t'492",
+          "count": 5
+        },
+        "Only t490 changes": {
+          "new": "Only t492 changes",
+          "count": 1
+        },
+        "InternalRun ge 7 ": {
+          "new": "InternalRun ge 10 ",
+          "count": 1
+        },
+        "InternalRun ge 41": {
+          "new": "InternalRun ge 44",
+          "count": 1
+        },
+        "private theorem temp_value (": {
+          "new": "private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :\n    CC.doEvalExpr ge e le memory (.Econst_int (CC.Integers.Int.repr 0) CC.tint) =\n      some (.Vint (0#32)) := rfl\nprivate theorem zero_type :\n    CC.typeof (.Econst_int (CC.Integers.Int.repr 0) CC.tint) = CC.tint := rfl\n\nprivate theorem temp_value (",
+          "count": 1
+        },
+        "CC.doStep,tag4,tag10,temp_value,": {
+          "new": "CC.doStep,zero_value,zero_type,tag4,tag10,temp_value,",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerMOVSTPWriterScalar20": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.8194990158081055,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused50/root/public pending; M5 open."
+}
