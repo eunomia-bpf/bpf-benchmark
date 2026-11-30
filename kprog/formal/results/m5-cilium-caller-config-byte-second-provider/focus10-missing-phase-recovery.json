@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-30T06:06:43.750712+00:00",
+  "scope": "Only missing focused10/root1/public1/publication after complete actual focused9 failure and two narrow successful direct repairs. Original accepted ProviderDirect2/all earlier success retained; no limit/model/C change.",
+  "prior_controller": "stage2-focus9",
+  "negative": {
+    "utc": "2026-11-30T06:00:09.090686+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 480.2894675731659,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "fmov-store-entry": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovStoreEntry.lean",
+        "sha256": "0a45003ed24e7bdebc04de303f79fa1ce67cc50dfb10325cec9d175db6e5d3e3"
+      },
+      "reported-Arm64CiliumCallerEntryScalars": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean",
+        "sha256": "0b7462a95aeaf8d233f18d837959f820fb49b09468623e67f7fc0014864216a2"
+      }
+    },
+    "log_sha256": "a8da89b2d158251c44ea024435ac189b1a1fbcaa5a8cc526766862005049de31"
+  },
+  "repairs": {
+    "Arm64FmovStoreEntry": {
+      "path": "KProgFormal/ClightRefinement/Arm64FmovStoreEntry.lean",
+      "sha256": "85c865615a21ba9acff33de468813eaa199540f983793af33f22e26fd80a24c8"
+    },
+    "Arm64CiliumCallerEntryScalars": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean",
+      "sha256": "7ae91c3ad9830cd2dc79d713169046d661820eb94c7889b94d39eb3c76da859a"
+    }
+  },
+  "finisher_sha256": "22dc2ed98eee1cdb2f334cc9500cf056869764b16353759f0e44e4ebae19639c",
+  "collector_sha256": "fbf79883fe09a50d40739aac1e9071308e64614cc0765f26fb0b102604c682d4",
+  "prior_collector_sha256": "fa0856af85d634e5f7682008e857ea0e41331b49d48e8d364649d0a28e3e6c4c"
+}
