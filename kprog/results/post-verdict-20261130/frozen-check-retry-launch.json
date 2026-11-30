@@ -1,0 +1,19 @@
+{
+  "started": "2026-11-30T07:12:00.092148+00:00",
+  "pid": 31173,
+  "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/frozen-check-retry-20261130T071200Z",
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "python3",
+    "-c",
+    "from pathlib import Path\nfrom datetime import datetime,timezone\nimport fcntl,hashlib,json,os,subprocess,sys,traceback\nout=Path(sys.argv[1]);logs=Path('/workspaces/kprog-raw/one-image-runs');checklog=logs/'check.log'\nr=dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),status=None,command=['make','-f','kprog/perf/one-image/Makefile','check','CPUS=16-19'],logs=str(logs),check_log_before_bytes=checklog.stat().st_size if checklog.exists() else 0,existing_log_names=sorted(p.name for p in logs.glob('*check-*.log')))\ndef save(): (out/'controller.json').write_text(json.dumps(r,indent=2)+'\\n')\nsave()\ntry:\n with open('/workspaces/.agent-state/kprog-lanes/locks/image','a') as lock:\n  fcntl.flock(lock,fcntl.LOCK_SH)\n  current=json.loads(subprocess.check_output(['docker','image','inspect','bpf-benchmark/kprog:current']))[0]\n  assert current['Id']=='sha256:7a53df62c8aa55f067cfb50766272cd82f3740d65113e32532082dbe7691863a'\n  r['image_id']=current['Id'];save()\n  with (out/'check-entry.log').open('w') as log:\n   r['status']=subprocess.run(r['command'],stdout=log,stderr=subprocess.STDOUT).returncode\n  base=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text())\n  assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in base.items())\n  r['frozen_files_unchanged_after']=len(base)\nexcept Exception as error:\n r.update(status=1,error=repr(error),traceback=traceback.format_exc())\nr['finished']=datetime.now(timezone.utc).isoformat();save();(out/'exit-code').write_text(str(r['status'])+'\\n')\nraise SystemExit(r['status'])\n",
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/frozen-check-retry-20261130T071200Z"
+  ],
+  "source_commit": "13bc62a62955cd04925ee1df0c2f70cce39fc558",
+  "image_id": "sha256:7a53df62c8aa55f067cfb50766272cd82f3740d65113e32532082dbe7691863a",
+  "scope": "Frozen one-image check/defaultORDER all6/default1x10s stats-on; only coordinator-authorized CPUS16-19, existing image shared lock; no framework modifications or alternative application verification entry. Entry exit0 alone is not six-app success."
+}
