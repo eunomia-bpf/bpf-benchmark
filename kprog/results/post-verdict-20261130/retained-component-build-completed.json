@@ -1,0 +1,78 @@
+{
+  "at": "2026-11-30T12:54:18.727876+00:00",
+  "job_pid": 34331,
+  "status": 0,
+  "finished": "2026-11-30T12:50:41.176758+00:00",
+  "original_controller": {
+    "pid": 34331,
+    "started": "2026-11-30T07:24:19.722527+00:00",
+    "status": 0,
+    "working_sources_sha256": {
+      "kprog/libnativeloader/src/native_loader.cpp": "2d27d6058e7da300484ad82ba5798cc2fa90055d1dff15c9eda19eb1d9457503",
+      "kprog/libnativeloader/src/native_loader_trusted.cpp": "41adb42cb84337e6160e47685ff780cf87eff3b01a94f536c63158afef64bd82",
+      "kprog/libnativeloader/src/native_loader_internal.hpp": "12051bb73d0202b8aab07ba847f70a019e1819eac82610ca191d1ff84ebe3586",
+      "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
+      "kprog/libnativeloader/CMakeLists.txt": "1e0feb4669207b83569ae864310d6dfd0ff2e589b73b7d2627b2e6eeeec5b24f",
+      "kprog/libnativeloader/package_service.py": "6b3cbecb63938d78cda57c82989628670b475ce3cff1a6dc827ba6d6cc3a41ec",
+      "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
+      "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572"
+    },
+    "scope": "same canonical component targets; imageEX queues behind existing frozen check31173",
+    "finished": "2026-11-30T12:50:41.176758+00:00"
+  },
+  "current_committed_source": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
+  "current_source_sha256": {
+    "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+    "kprog/libnativeloader/src/native_loader_trusted.cpp": "67ee5428113a2326f1ddf5905ffce048da732958326c5de16e7db5271b1d0667",
+    "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610",
+    "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
+    "kprog/libnativeloader/CMakeLists.txt": "1e0feb4669207b83569ae864310d6dfd0ff2e589b73b7d2627b2e6eeeec5b24f",
+    "kprog/libnativeloader/package_service.py": "6b3cbecb63938d78cda57c82989628670b475ce3cff1a6dc827ba6d6cc3a41ec",
+    "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
+    "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
+    "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572"
+  },
+  "products": {
+    "runner/build-llvmbpf/native_loader/libnative_loader.so": {
+      "machine": "EM_X86_64",
+      "bytes": 1289368,
+      "sha256": "5856ba61ad514fb77415cf4478f0674eff5279485831a5e9e4ada7ec894647d5",
+      "proof_map_fix_marker": true,
+      "legacy_immutable_error_absent": true,
+      "object_source_times": {
+        "runner/build-llvmbpf/native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader.cpp.o": {
+          "mtime_ns": 1796043026410617253,
+          "source_mtime_ns": 1796041626341278371
+        },
+        "runner/build-llvmbpf/native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader_trusted.cpp.o": {
+          "mtime_ns": 1796043028679669762,
+          "source_mtime_ns": 1796042201384589494
+        }
+      }
+    },
+    "runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": {
+      "machine": "EM_AARCH64",
+      "bytes": 1194480,
+      "sha256": "2ed30804cc85d327753166ad371fcd85c06fe94461b8822383b5151ac15fad1a",
+      "proof_map_fix_marker": true,
+      "legacy_immutable_error_absent": true,
+      "object_source_times": {
+        "runner/build-arm64-llvmbpf/native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader.cpp.o": {
+          "mtime_ns": 1796042885695360629,
+          "source_mtime_ns": 1796041626341278371
+        },
+        "runner/build-arm64-llvmbpf/native_loader/CMakeFiles/native_loader_shared.dir/src/native_loader_trusted.cpp.o": {
+          "mtime_ns": 1796042888202418655,
+          "source_mtime_ns": 1796042201384589494
+        }
+      }
+    },
+    "/workspaces/.agent-state/kprog-ck/verified-loader/trusted-service-client": {
+      "bytes": 1166456,
+      "sha256": "918df330f8081d5ac95e1a54e98de2b160d7d5aa90c8b7d936c1080a34a89afd"
+    }
+  },
+  "provenance_limitation": "Original07:24 controller hashes predate queued compilation and are retained unchanged. Actual build starts after check31173 releases image lock at12:50; current4aaf source hashes/compiled object mtimes/build logs and semantic markers support current products, not obsolete launch-hash equivalence.",
+  "runtime_acceptance": "Components only; canonical x86 image still7a53 until fresh frozen image build and rerun."
+}
