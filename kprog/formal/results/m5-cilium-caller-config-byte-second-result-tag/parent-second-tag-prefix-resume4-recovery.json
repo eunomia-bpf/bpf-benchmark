@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-30T02:15:11Z",
+  "old_status": {
+    "utc": "2026-11-30T02:14:23Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:14:23Z",
+      "state": "STOP-missing-publication-phase",
+      "phase": "publish-cilium-caller-config-byte-second-tag-prefix-local.py",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "b9d2eaefd170b8741706b0a11e8ac28a753cf9d1d05e2ef0fc4953182e6cd7a1",
+  "new_script_sha256": "123af041537c9be88b6a08c50fa699cbdfc8a70cfa174c777c67a42150778983",
+  "new_parent_pid": 2957491,
+  "new_parent_controller": "resume4",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondResultTag": {
+      "path": "results/m5-cilium-caller-config-byte-second-result-tag/Proof.lean",
+      "sha256": "ae666557d0df727678f24c415f02a0a27fea08bf3f8eb3e5abe78e23274c8bcd"
+    }
+  },
+  "reason": "Second actual publication HEAD race retained in full; parent proof checks already PASS and only missing publication recovered. Own FIRSTDirect1 unused; source unchanged; follow current finite parent controller."
+}
