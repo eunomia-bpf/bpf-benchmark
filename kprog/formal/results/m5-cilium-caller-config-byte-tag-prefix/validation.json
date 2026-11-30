@@ -1,0 +1,154 @@
+{
+  "scope": "actual original metadata address setup with loaded value and width frames",
+  "parent_commit": "121575c4c55be45c3877535fa374082661adf371",
+  "sources": {
+    "Arm64CiliumCallerConfigByteTagPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteTagPrefix.lean",
+      "sha256": "3ad9ba8ece5897aae3dc3a8e1ecb07764db154d51db60cacddacba988461ade8"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-tag-prefix/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-tag-prefix/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 7.437638759613037,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteTagPrefix"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteTagPrefix"
+      ],
+      "exit": 0,
+      "seconds": 7.7329089641571045,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.577277898788452,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-tag-prefix/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-tag-prefix/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.324526786804199,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1848,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteTagPrefix": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "f6c7d5fee870dca86513ecf4131937aa1560dc91564d2fc4c49874db93602a9e",
+      "exit": 1,
+      "reason": "Actual first check proves all original70metadataoffset transitions plus scalar/width tuple frame. Only final add-zero evaluator cannot use projected congrArg Prod.fst fact because its type remains a tuple projection syntactically. Give exact current-get equality type to zero; same source/counter/arbitraryheap/frames/defaultlimits."
+    }
+  ],
+  "observations": "Original read-loop exit and metadata-address setup execute81internal source transitions before original689/690 tag loop on arbitraryactualpostcopyheap. Sourceitself derives metadataoffset0 and preserves both currentloadvalue and livewidth, actualreadBody/rest/metadata continuations/current3unitge. No guessedmetadataoffset/afterRep/providerframe/purity/heapidentity/completedreader Run/nativeagreement. Actualthirdtag-table read/metadata-source selection/loadtag0/preserveflag/W9write/nativeevent/runtimeworld/CBZ/wholeP remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
