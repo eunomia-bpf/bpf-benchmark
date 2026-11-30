@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T05:05:36.068578+00:00",
+  "reason": "Actual focused4 failed with Tables source-selector and ADD temp mismatches. Complete negative retained; retain accepted checks and recover only failed focused phase after source-grounded direct repairs.",
+  "failed_focus4": {
+    "utc": "2026-11-30T05:04:16.533609+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 229.58779382705688,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "tables": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean",
+        "sha256": "3b5914b5613d087092177cb5ceceb9962d56068ff6dac4cc35852a11dc5ed321"
+      },
+      "add-dispatch": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateDispatch.lean",
+        "sha256": "ce8ed8d636c8e22632d2b7b2d70600a665c78c4a59ae0ceceb4cf4b1020151eb"
+      }
+    },
+    "log_sha256": "2d42fba879b75bc84868f7fb18ab8716181be85a45a9579981e4c3012b265756"
+  },
+  "repairs": {
+    "Arm64CiliumCallerTables": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean",
+      "sha256": "306c754fcbb1d7b0d577a46ac2c8af2fa0bbfbdbffa50e55ccfcd6c1565ea2b0"
+    },
+    "Arm64AddImmediateDispatch": {
+      "path": "KProgFormal/ClightRefinement/Arm64AddImmediateDispatch.lean",
+      "sha256": "fb4c679701b203a8b088a40db7d6eff56a86e7f2b3e2142487f4ab86ca4a225d"
+    }
+  },
+  "controller_sha256": "28d6aa03e054e9e0dc8d8329778dfdc2610f31cb828c4e4ed49faa206813a92d",
+  "finisher_sha256": "5ab0bc2f44ae59ef34ca6c6056dffd473341eb4dfc84ba5b0740971e5a00152f"
+}
