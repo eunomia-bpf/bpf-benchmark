@@ -9,14 +9,14 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 private noncomputable def widthType : CC.Ty := .Tfunction [CC.tuchar] CC.tuchar CC.cc_default
 
 theorem source : Arm64CiliumCallerConfigByteCBZContinue.fallCall =
-    .Scall (some _t'744) (.Evar _arm64_width_effective widthType)
+    .Scall (some _t'747) (.Evar _arm64_width_effective widthType)
       [.Econst_int (CC.Integers.Int.repr 1) CC.tuint] ∧
     Arm64CiliumCallerConfigByteCBZContinue.fallSet =
-      .Sset ___a64_l_width__5 (.Ecast (.Etempvar _t'744 CC.tuchar) CC.tuchar) := ⟨rfl,rfl⟩
+      .Sset ___a64_l_width__5 (.Ecast (.Etempvar _t'747 CC.tuchar) CC.tuchar) := ⟨rfl,rfl⟩
 private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'744) procedure e le (Arm64CiliumCallerConfigByteCBZContinue.fallCont k)
+  .Kcall (some _t'747) procedure e le (Arm64CiliumCallerConfigByteCBZContinue.fallCont k)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'744 (.Vint (1#32))).set ___a64_l_width__5 (.Vint (1#32))
+  (le.set _t'747 (.Vint (1#32))).set ___a64_l_width__5 (.Vint (1#32))
 noncomputable def continuation (k : CC.Cont) : CC.Cont := by
   run_tac do
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteCBZContinue.fallCont $(Lean.mkIdent `k))) none
@@ -93,7 +93,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
 
 theorem value (le : CC.TempEnv) :
     (resultEnv le).get ___a64_l_width__5 = some (.Vint (1#32)) := CC.PTree.gss _ _ _
-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'744) (notWidth : id ≠ ___a64_l_width__5) :
+theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'747) (notWidth : id ≠ ___a64_l_width__5) :
     (resultEnv le).get id = le.get id := by
   simp only [resultEnv,CC.PTree.gso _ _ _ _ notWidth.symm,CC.PTree.gso _ _ _ _ notReturn.symm]
 

@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-30T23:51:14.227342+00:00",
+  "parent_pid": 244305,
+  "parent_controller": "stage2-focus91",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondWidth",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean",
+      "baseline_sha256": "3b5cbffbe20936dafa2e0dd5c8318ba536ce97f4856015de71549fe35fcd6445",
+      "label": "cilium-config-byte-second-width-repair1",
+      "bindings": {
+        "_t'744": {
+          "new": "_t'747",
+          "count": 5
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "cbz_continue": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZContinue.lean",
+      "sha256": "94e0464947f3dcbf7f9b58aaa7ecd81fe36ebd2fa0137d5a33da2c0e7c13e47c"
+    },
+    "native_second": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteNativeSecond.lean",
+      "sha256": "ef103b5ab7ba0d52d61f9005b161f11ea671394a2ffe3c9cf575fe6e0d4d07d5"
+    },
+    "actual_second_width": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "Actualfocus91 negative101.50347757339478s reports ConfigByteSecondWidth only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL6352charSecondWidth/all1prooferrorheader/complete1690char errorcontext, FULLCBZContinue, actualPart034 whitespace-boundedlabel1c width-helper call and return-set. One tempID5refs744to747 only; privatehelper temp1 unchanged. Same1realargument-call plus6actualwidthhelpersteps plus4return-cast-continuationsteps=11, originalwidth1 argument/unshadowedFunctionEntry/arbitraryheap/allotherlivevalues/actualfallMemory-caller. No returnedwidth/helperRun/purity/newpremise/C/model/axiom/defaultlimit-resourcechange/acceptedcheck replay. FormalofflineLean only; retain all3publication recovery-resume-retry audits and explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "script_sha256": "2c1b297e5f4b8cda9c4866aa567f18e302b6fe11acd32472542315762817dc99",
+  "publisher_sha256": "0c1931a1bba51a41a1fdabcc0fe259b00c5a57baa9e268caf8aad1e9b24be921"
+}
