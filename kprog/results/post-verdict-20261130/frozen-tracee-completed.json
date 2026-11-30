@@ -1,0 +1,3709 @@
+{
+  "captured": "2026-11-30T12:50:30.673648+00:00",
+  "followed": "COORDINATOR2026-11-30T12:22Z and earlier08:16Z: preserve31173/34331 and collect existing results",
+  "scope": "Read-only partial evidence from unchanged running frozen check31173; no new run/framework/settings/producer change",
+  "run": "corpus/results/x86_kvm_corpus_20261130_085145_699973",
+  "measurement_done": [
+    {
+      "app": "tracee/monitor",
+      "event": "measurement_done",
+      "phase": "baseline",
+      "runner": "tracee",
+      "status": "ok"
+    },
+    {
+      "app": "tracee/monitor",
+      "event": "measurement_done",
+      "phase": "post_rejit",
+      "runner": "tracee",
+      "status": "ok"
+    }
+  ],
+  "framework_app_result_exists": true,
+  "framework_result": {
+    "bpf_stats": true,
+    "generated_at": "2026-11-30T12:47:27.939304+00:00",
+    "kinsn_modules": {
+      "captured_at": "2026-11-30T08:51:45.717054+00:00",
+      "expected_modules": [
+        "bpf_x86_native_lab"
+      ],
+      "module_load": {
+        "expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "failed_modules": [],
+        "invoked_at": "2026-11-30T08:51:45.716933+00:00",
+        "loaded_count": 1,
+        "loaded_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "loader": "runner.libs.kinsn.load_kinsn_modules",
+        "module_dir": "/artifacts/kinsn",
+        "newly_loaded_modules": [],
+        "snapshot_after": {
+          "captured_at": "2026-11-30T08:51:45.716922+00:00",
+          "expected_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "loaded_bpf_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "missing_expected_modules": [],
+          "raw_output": "bpf_x86_native_lab    487424  0",
+          "resident_expected_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "source": "lsmod"
+        },
+        "status": "ok",
+        "total_count": 1
+      },
+      "module_snapshot_before_rejit": {
+        "captured_at": "2026-11-30T08:51:45.712204+00:00",
+        "expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "loaded_bpf_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "missing_expected_modules": [],
+        "raw_output": "bpf_x86_native_lab    487424  0",
+        "resident_expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "source": "lsmod"
+      }
+    },
+    "manifest": "/workspaces/repository/corpus/config/macro_apps.yaml",
+    "samples": 1,
+    "skip_rejit": true,
+    "status": "ok",
+    "suite_name": "macro_apps",
+    "warmups": 1,
+    "workload_only": false,
+    "workload_seconds": 10.0
+  },
+  "progress": {
+    "completed_at": "2026-11-30T12:47:27.939333+00:00",
+    "status": "completed",
+    "suite": "corpus"
+  },
+  "native_replacements": 169,
+  "per_program": [
+    {
+      "guest_seconds": 147.653881,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "security_bpf_kp",
+      "source": {
+        "fd": 116,
+        "id": 192,
+        "type": 2,
+        "name": "security_bpf_kp"
+      },
+      "native": {
+        "fd": 120,
+        "id": 193,
+        "type": 2,
+        "name": "security_bpf_kp"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_452262bde7432058.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 149.095545,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lsm_bpf_check",
+      "source": {
+        "fd": 116,
+        "id": 197,
+        "type": 29,
+        "name": "lsm_bpf_check"
+      },
+      "native": {
+        "fd": 122,
+        "id": 198,
+        "type": 29,
+        "name": "lsm_bpf_check"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_452262bde7432058.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 151.338389,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__raw",
+      "source": {
+        "fd": 24,
+        "id": 202,
+        "type": 17,
+        "name": "tracepoint__raw"
+      },
+      "native": {
+        "fd": 217,
+        "id": 203,
+        "type": 17,
+        "name": "tracepoint__raw"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_db023415dd9df842.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 154.68585,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sys_enter_init",
+      "source": {
+        "fd": 24,
+        "id": 204,
+        "type": 17,
+        "name": "sys_enter_init"
+      },
+      "native": {
+        "fd": 220,
+        "id": 205,
+        "type": 17,
+        "name": "sys_enter_init"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9d5d09a1333130bb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 204.356732,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sys_enter_submi",
+      "source": {
+        "fd": 24,
+        "id": 206,
+        "type": 17,
+        "name": "sys_enter_submi"
+      },
+      "native": {
+        "fd": 224,
+        "id": 207,
+        "type": 17,
+        "name": "sys_enter_submi"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_cb4c81a0ccefaa51.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 205.90847,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__raw",
+      "source": {
+        "fd": 24,
+        "id": 208,
+        "type": 17,
+        "name": "tracepoint__raw"
+      },
+      "native": {
+        "fd": 222,
+        "id": 209,
+        "type": 17,
+        "name": "tracepoint__raw"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f71823bf60f6c9a1.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 208.250501,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sys_exit_init",
+      "source": {
+        "fd": 4,
+        "id": 210,
+        "type": 17,
+        "name": "sys_exit_init"
+      },
+      "native": {
+        "fd": 226,
+        "id": 211,
+        "type": 17,
+        "name": "sys_exit_init"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9c4dcbd37563f2ed.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 256.618632,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sys_exit_submit",
+      "source": {
+        "fd": 24,
+        "id": 212,
+        "type": 17,
+        "name": "sys_exit_submit"
+      },
+      "native": {
+        "fd": 229,
+        "id": 213,
+        "type": 17,
+        "name": "sys_exit_submit"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_fb4d89953d9856d4.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 278.526128,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_sys_enter",
+      "source": {
+        "fd": 24,
+        "id": 214,
+        "type": 17,
+        "name": "trace_sys_enter"
+      },
+      "native": {
+        "fd": 231,
+        "id": 215,
+        "type": 17,
+        "name": "trace_sys_enter"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_96bfbe660fc19c9c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 301.082998,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_sys_exit",
+      "source": {
+        "fd": 24,
+        "id": 216,
+        "type": 17,
+        "name": "trace_sys_exit"
+      },
+      "native": {
+        "fd": 233,
+        "id": 217,
+        "type": 17,
+        "name": "trace_sys_exit"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_898c5cde82d184d5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 304.195017,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ptrace",
+      "source": {
+        "fd": 24,
+        "id": 218,
+        "type": 2,
+        "name": "trace_ptrace"
+      },
+      "native": {
+        "fd": 234,
+        "id": 219,
+        "type": 2,
+        "name": "trace_ptrace"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f362535c774ef50e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 347.140435,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_ptrac",
+      "source": {
+        "fd": 24,
+        "id": 220,
+        "type": 2,
+        "name": "trace_ret_ptrac"
+      },
+      "native": {
+        "fd": 237,
+        "id": 221,
+        "type": 2,
+        "name": "trace_ret_ptrac"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8f85c5cc1d0d7126.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 350.300231,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_process_v",
+      "source": {
+        "fd": 24,
+        "id": 222,
+        "type": 2,
+        "name": "trace_process_v"
+      },
+      "native": {
+        "fd": 238,
+        "id": 223,
+        "type": 2,
+        "name": "trace_process_v"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_20fdafc2afd47df2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 392.190542,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_proce",
+      "source": {
+        "fd": 24,
+        "id": 224,
+        "type": 2,
+        "name": "trace_ret_proce"
+      },
+      "native": {
+        "fd": 241,
+        "id": 225,
+        "type": 2,
+        "name": "trace_ret_proce"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_692a313d3d50006b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 395.331788,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_arch_prct",
+      "source": {
+        "fd": 24,
+        "id": 226,
+        "type": 2,
+        "name": "trace_arch_prct"
+      },
+      "native": {
+        "fd": 242,
+        "id": 227,
+        "type": 2,
+        "name": "trace_arch_prct"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_609dd7b39d11e2ca.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 437.665741,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_arch_",
+      "source": {
+        "fd": 24,
+        "id": 228,
+        "type": 2,
+        "name": "trace_ret_arch_"
+      },
+      "native": {
+        "fd": 245,
+        "id": 229,
+        "type": 2,
+        "name": "trace_ret_arch_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_ae65dc215440b225.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 440.835678,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_dup",
+      "source": {
+        "fd": 24,
+        "id": 230,
+        "type": 2,
+        "name": "trace_dup"
+      },
+      "native": {
+        "fd": 246,
+        "id": 231,
+        "type": 2,
+        "name": "trace_dup"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_083153d9a73b5172.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 483.771263,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_dup",
+      "source": {
+        "fd": 24,
+        "id": 232,
+        "type": 2,
+        "name": "trace_ret_dup"
+      },
+      "native": {
+        "fd": 249,
+        "id": 233,
+        "type": 2,
+        "name": "trace_ret_dup"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a547f52d82c860ff.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 486.939264,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_dup2",
+      "source": {
+        "fd": 24,
+        "id": 234,
+        "type": 2,
+        "name": "trace_dup2"
+      },
+      "native": {
+        "fd": 250,
+        "id": 235,
+        "type": 2,
+        "name": "trace_dup2"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_c3569066e9043856.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 527.507239,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_dup2",
+      "source": {
+        "fd": 24,
+        "id": 236,
+        "type": 2,
+        "name": "trace_ret_dup2"
+      },
+      "native": {
+        "fd": 253,
+        "id": 237,
+        "type": 2,
+        "name": "trace_ret_dup2"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f357d1a5485a6dda.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 530.541068,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_dup3",
+      "source": {
+        "fd": 24,
+        "id": 238,
+        "type": 2,
+        "name": "trace_dup3"
+      },
+      "native": {
+        "fd": 254,
+        "id": 239,
+        "type": 2,
+        "name": "trace_dup3"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_467d2fa574b6d96e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 572.131935,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_dup3",
+      "source": {
+        "fd": 24,
+        "id": 240,
+        "type": 2,
+        "name": "trace_ret_dup3"
+      },
+      "native": {
+        "fd": 257,
+        "id": 241,
+        "type": 2,
+        "name": "trace_ret_dup3"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b826303977c72ad0.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 773.42063,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__execve",
+      "source": {
+        "fd": 24,
+        "id": 242,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "native": {
+        "fd": 259,
+        "id": 243,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_5e8748f07bac42a7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 972.649353,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__execve",
+      "source": {
+        "fd": 24,
+        "id": 244,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "native": {
+        "fd": 261,
+        "id": 245,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_596e0e241e3aa624.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1174.961078,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__execve",
+      "source": {
+        "fd": 24,
+        "id": 246,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "native": {
+        "fd": 263,
+        "id": 247,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_cabe61c50fc8df25.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1366.412592,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__execve",
+      "source": {
+        "fd": 24,
+        "id": 248,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "native": {
+        "fd": 265,
+        "id": 249,
+        "type": 17,
+        "name": "syscall__execve"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_e61e7a8c98e29ac4.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1490.206833,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sys_dup_exit_ta",
+      "source": {
+        "fd": 24,
+        "id": 250,
+        "type": 2,
+        "name": "sys_dup_exit_ta"
+      },
+      "native": {
+        "fd": 267,
+        "id": 251,
+        "type": 2,
+        "name": "sys_dup_exit_ta"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d69719e0dd83d11c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1492.141719,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__sch",
+      "source": {
+        "fd": 24,
+        "id": 252,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "native": {
+        "fd": 269,
+        "id": 253,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_eeb67a3456fc77d9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1497.761127,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sched_process_f",
+      "source": {
+        "fd": 24,
+        "id": 254,
+        "type": 17,
+        "name": "sched_process_f"
+      },
+      "native": {
+        "fd": 266,
+        "id": 255,
+        "type": 17,
+        "name": "sched_process_f"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_054005f78a7796d9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2528.321019,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lkm_seeker_modt",
+      "source": {
+        "fd": 24,
+        "id": 256,
+        "type": 2,
+        "name": "lkm_seeker_modt"
+      },
+      "native": {
+        "fd": 272,
+        "id": 257,
+        "type": 2,
+        "name": "lkm_seeker_modt"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_84ec429b8479b764.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2529.859811,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "heartbeat_captu",
+      "source": {
+        "fd": 4,
+        "id": 258,
+        "type": 2,
+        "name": "heartbeat_captu"
+      },
+      "native": {
+        "fd": 271,
+        "id": 259,
+        "type": 2,
+        "name": "heartbeat_captu"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_635207d5ee063dfb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2549.049093,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe_lkm_seek",
+      "source": {
+        "fd": 24,
+        "id": 260,
+        "type": 2,
+        "name": "uprobe_lkm_seek"
+      },
+      "native": {
+        "fd": 273,
+        "id": 261,
+        "type": 2,
+        "name": "uprobe_lkm_seek"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b47b900c385841bb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2556.363997,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe_lkm_seek",
+      "source": {
+        "fd": 24,
+        "id": 262,
+        "type": 2,
+        "name": "uprobe_lkm_seek"
+      },
+      "native": {
+        "fd": 278,
+        "id": 263,
+        "type": 2,
+        "name": "uprobe_lkm_seek"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b158005ea5edd796.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3896.662142,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lkm_seeker_kset",
+      "source": {
+        "fd": 24,
+        "id": 264,
+        "type": 2,
+        "name": "lkm_seeker_kset"
+      },
+      "native": {
+        "fd": 280,
+        "id": 265,
+        "type": 2,
+        "name": "lkm_seeker_kset"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_ad32ae9a9e3e8816.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3898.969907,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lkm_seeker_mod_",
+      "source": {
+        "fd": 4,
+        "id": 266,
+        "type": 2,
+        "name": "lkm_seeker_mod_"
+      },
+      "native": {
+        "fd": 277,
+        "id": 267,
+        "type": 2,
+        "name": "lkm_seeker_mod_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_67b607667099f988.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5312.68007,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lkm_seeker_proc",
+      "source": {
+        "fd": 24,
+        "id": 268,
+        "type": 2,
+        "name": "lkm_seeker_proc"
+      },
+      "native": {
+        "fd": 284,
+        "id": 269,
+        "type": 2,
+        "name": "lkm_seeker_proc"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_345448ec9e7348c5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5320.102463,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lkm_seeker_new_",
+      "source": {
+        "fd": 24,
+        "id": 270,
+        "type": 2,
+        "name": "lkm_seeker_new_"
+      },
+      "native": {
+        "fd": 285,
+        "id": 271,
+        "type": 2,
+        "name": "lkm_seeker_new_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_524c497fbcacd536.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5372.098673,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__sch",
+      "source": {
+        "fd": 24,
+        "id": 272,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "native": {
+        "fd": 290,
+        "id": 273,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d3a0b9ac722a465d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5401.817878,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sched_process_e",
+      "source": {
+        "fd": 24,
+        "id": 274,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "native": {
+        "fd": 287,
+        "id": 275,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_80bb03cfb1bd8624.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5424.951899,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sched_process_e",
+      "source": {
+        "fd": 24,
+        "id": 276,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "native": {
+        "fd": 291,
+        "id": 277,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f982950d151e3e84.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5447.639124,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__sch",
+      "source": {
+        "fd": 24,
+        "id": 278,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "native": {
+        "fd": 295,
+        "id": 279,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9f8e76150d1a96e2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5449.532569,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "sched_process_e",
+      "source": {
+        "fd": 4,
+        "id": 280,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "native": {
+        "fd": 293,
+        "id": 281,
+        "type": 17,
+        "name": "sched_process_e"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1cab05e181ec6d16.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5451.022788,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__sch",
+      "source": {
+        "fd": 24,
+        "id": 282,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "native": {
+        "fd": 298,
+        "id": 283,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_3535ce4b4e5109f1.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5504.525953,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__accept",
+      "source": {
+        "fd": 24,
+        "id": 284,
+        "type": 17,
+        "name": "syscall__accept"
+      },
+      "native": {
+        "fd": 301,
+        "id": 285,
+        "type": 17,
+        "name": "syscall__accept"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_29b54d54574cc121.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5528.344343,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__sch",
+      "source": {
+        "fd": 24,
+        "id": 286,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "native": {
+        "fd": 303,
+        "id": 287,
+        "type": 17,
+        "name": "tracepoint__sch"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f6b72109af723e94.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5549.854703,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_filldir64",
+      "source": {
+        "fd": 24,
+        "id": 288,
+        "type": 2,
+        "name": "trace_filldir64"
+      },
+      "native": {
+        "fd": 305,
+        "id": 289,
+        "type": 2,
+        "name": "trace_filldir64"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2223539a721f6a76.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5804.702973,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_call_user",
+      "source": {
+        "fd": 24,
+        "id": 290,
+        "type": 2,
+        "name": "trace_call_user"
+      },
+      "native": {
+        "fd": 307,
+        "id": 291,
+        "type": 2,
+        "name": "trace_call_user"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b633b2de7d12c9dc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5826.823626,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_exit",
+      "source": {
+        "fd": 24,
+        "id": 292,
+        "type": 2,
+        "name": "trace_do_exit"
+      },
+      "native": {
+        "fd": 309,
+        "id": 293,
+        "type": 2,
+        "name": "trace_do_exit"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0c10d0086086ae56.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7154.133618,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe_syscall_",
+      "source": {
+        "fd": 24,
+        "id": 294,
+        "type": 2,
+        "name": "uprobe_syscall_"
+      },
+      "native": {
+        "fd": 308,
+        "id": 295,
+        "type": 2,
+        "name": "uprobe_syscall_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_abfa9180ea269e5d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7171.416466,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe_seq_ops_",
+      "source": {
+        "fd": 24,
+        "id": 296,
+        "type": 2,
+        "name": "uprobe_seq_ops_"
+      },
+      "native": {
+        "fd": 311,
+        "id": 297,
+        "type": 2,
+        "name": "uprobe_seq_ops_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_6eb8ac970dc1d2ee.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7182.52342,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe_mem_dump",
+      "source": {
+        "fd": 24,
+        "id": 298,
+        "type": 2,
+        "name": "uprobe_mem_dump"
+      },
+      "native": {
+        "fd": 313,
+        "id": 299,
+        "type": 2,
+        "name": "uprobe_mem_dump"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_10d3f550bf33aa0a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7215.771726,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 300,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 317,
+        "id": 301,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_e6e45ed8363542d6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7245.318599,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_tracepoin",
+      "source": {
+        "fd": 24,
+        "id": 302,
+        "type": 2,
+        "name": "trace_tracepoin"
+      },
+      "native": {
+        "fd": 319,
+        "id": 303,
+        "type": 2,
+        "name": "trace_tracepoin"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_3392095ced209285.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7266.289379,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__cgr",
+      "source": {
+        "fd": 24,
+        "id": 304,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "native": {
+        "fd": 321,
+        "id": 305,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0bc3aadd33bc4692.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7288.549052,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__cgr",
+      "source": {
+        "fd": 24,
+        "id": 306,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "native": {
+        "fd": 323,
+        "id": 307,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_453bf2253bfe1ad9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7311.17452,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__cgr",
+      "source": {
+        "fd": 24,
+        "id": 308,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "native": {
+        "fd": 325,
+        "id": 309,
+        "type": 17,
+        "name": "tracepoint__cgr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_908d03e9c7a185ed.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7660.611083,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 310,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 327,
+        "id": 311,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_69358d191e05d613.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7709.379071,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 312,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 332,
+        "id": 313,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_88cc939eb2524fd5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7757.786482,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 314,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 330,
+        "id": 315,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_36640408a88df69b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7795.348574,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 316,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 333,
+        "id": 317,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2dbc77681910627f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7851.008364,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_commit_cr",
+      "source": {
+        "fd": 24,
+        "id": 318,
+        "type": 2,
+        "name": "trace_commit_cr"
+      },
+      "native": {
+        "fd": 335,
+        "id": 319,
+        "type": 2,
+        "name": "trace_commit_cr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_09e43ffac533fa5f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7877.163925,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_switch_ta",
+      "source": {
+        "fd": 24,
+        "id": 320,
+        "type": 2,
+        "name": "trace_switch_ta"
+      },
+      "native": {
+        "fd": 337,
+        "id": 321,
+        "type": 2,
+        "name": "trace_switch_ta"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0d7fda16b0eac9bd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7899.261949,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_cap_capab",
+      "source": {
+        "fd": 4,
+        "id": 322,
+        "type": 2,
+        "name": "trace_cap_capab"
+      },
+      "native": {
+        "fd": 339,
+        "id": 323,
+        "type": 2,
+        "name": "trace_cap_capab"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d951e87eecf0e6c6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7921.373957,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 4,
+        "id": 324,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 341,
+        "id": 325,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a52439c31706a812.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7945.853614,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 4,
+        "id": 326,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 343,
+        "id": 327,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_5163a3829a60609d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7967.31419,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_proc_crea",
+      "source": {
+        "fd": 24,
+        "id": 328,
+        "type": 2,
+        "name": "trace_proc_crea"
+      },
+      "native": {
+        "fd": 345,
+        "id": 329,
+        "type": 2,
+        "name": "trace_proc_crea"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_5e37cb038cf458f3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 7993.414323,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace___debugfs",
+      "source": {
+        "fd": 24,
+        "id": 330,
+        "type": 2,
+        "name": "trace___debugfs"
+      },
+      "native": {
+        "fd": 347,
+        "id": 331,
+        "type": 2,
+        "name": "trace___debugfs"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_7aacf6a5d295c998.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8015.80662,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_debugfs_c",
+      "source": {
+        "fd": 24,
+        "id": 332,
+        "type": 2,
+        "name": "trace_debugfs_c"
+      },
+      "native": {
+        "fd": 349,
+        "id": 333,
+        "type": 2,
+        "name": "trace_debugfs_c"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8df3b3bd6593501a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8081.091051,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 334,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 351,
+        "id": 335,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1d7a78b4dc7f0c86.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8102.821458,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 336,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 353,
+        "id": 337,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a5767191e2b87b31.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8190.851293,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 338,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 355,
+        "id": 339,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b73b67eb69f178c1.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8214.306042,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 340,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 357,
+        "id": 341,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d7fead4ef921d10c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8238.656523,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 342,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 359,
+        "id": 343,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0e421d7aaf7bb6d2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8241.031119,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "send_bin",
+      "source": {
+        "fd": 24,
+        "id": 344,
+        "type": 2,
+        "name": "send_bin"
+      },
+      "native": {
+        "fd": 358,
+        "id": 345,
+        "type": 2,
+        "name": "send_bin"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0783b68488132018.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8243.37071,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "send_bin_tp",
+      "source": {
+        "fd": 24,
+        "id": 346,
+        "type": 17,
+        "name": "send_bin_tp"
+      },
+      "native": {
+        "fd": 361,
+        "id": 347,
+        "type": 17,
+        "name": "send_bin_tp"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_bdf5fac4c1646f93.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8244.968377,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_vfs_write",
+      "source": {
+        "fd": 24,
+        "id": 348,
+        "type": 2,
+        "name": "trace_vfs_write"
+      },
+      "native": {
+        "fd": 362,
+        "id": 349,
+        "type": 2,
+        "name": "trace_vfs_write"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_adb96f8d9f17c448.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8246.609277,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "vfs_write_magic",
+      "source": {
+        "fd": 24,
+        "id": 350,
+        "type": 2,
+        "name": "vfs_write_magic"
+      },
+      "native": {
+        "fd": 364,
+        "id": 351,
+        "type": 2,
+        "name": "vfs_write_magic"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2ea97dc964a67edd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8373.577096,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_w",
+      "source": {
+        "fd": 24,
+        "id": 352,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "native": {
+        "fd": 370,
+        "id": 353,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a282455681b68b7b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8536.094385,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "vfs_write_magic",
+      "source": {
+        "fd": 24,
+        "id": 354,
+        "type": 2,
+        "name": "vfs_write_magic"
+      },
+      "native": {
+        "fd": 374,
+        "id": 355,
+        "type": 2,
+        "name": "vfs_write_magic"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0ade263d9039da63.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8733.503836,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_w",
+      "source": {
+        "fd": 24,
+        "id": 356,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "native": {
+        "fd": 373,
+        "id": 357,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_73ff69b596bf6d71.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8735.124152,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_vfs_write",
+      "source": {
+        "fd": 24,
+        "id": 358,
+        "type": 2,
+        "name": "trace_vfs_write"
+      },
+      "native": {
+        "fd": 369,
+        "id": 359,
+        "type": 2,
+        "name": "trace_vfs_write"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f311c20886fd67c5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8736.770967,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "vfs_writev_magi",
+      "source": {
+        "fd": 24,
+        "id": 360,
+        "type": 2,
+        "name": "vfs_writev_magi"
+      },
+      "native": {
+        "fd": 372,
+        "id": 361,
+        "type": 2,
+        "name": "vfs_writev_magi"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2ea97dc964a67edd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 8861.59564,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_w",
+      "source": {
+        "fd": 24,
+        "id": 362,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "native": {
+        "fd": 380,
+        "id": 363,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_71873be9621b3c0d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9021.968244,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "vfs_writev_magi",
+      "source": {
+        "fd": 24,
+        "id": 364,
+        "type": 2,
+        "name": "vfs_writev_magi"
+      },
+      "native": {
+        "fd": 384,
+        "id": 365,
+        "type": 2,
+        "name": "vfs_writev_magi"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_6c9f73c513cf5a5b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9293.896536,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_w",
+      "source": {
+        "fd": 24,
+        "id": 366,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "native": {
+        "fd": 383,
+        "id": 367,
+        "type": 2,
+        "name": "trace_ret_vfs_w"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_5886a0e815fdbf44.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9295.520484,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_kernel_wr",
+      "source": {
+        "fd": 24,
+        "id": 368,
+        "type": 2,
+        "name": "trace_kernel_wr"
+      },
+      "native": {
+        "fd": 379,
+        "id": 369,
+        "type": 2,
+        "name": "trace_kernel_wr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d5dd6fbc11cdbe13.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9297.27886,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "kernel_write_ma",
+      "source": {
+        "fd": 24,
+        "id": 370,
+        "type": 2,
+        "name": "kernel_write_ma"
+      },
+      "native": {
+        "fd": 382,
+        "id": 371,
+        "type": 2,
+        "name": "kernel_write_ma"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2ea97dc964a67edd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9423.313441,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_kerne",
+      "source": {
+        "fd": 24,
+        "id": 372,
+        "type": 2,
+        "name": "trace_ret_kerne"
+      },
+      "native": {
+        "fd": 390,
+        "id": 373,
+        "type": 2,
+        "name": "trace_ret_kerne"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2c4dff86e7058db7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9592.974394,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "kernel_write_ma",
+      "source": {
+        "fd": 24,
+        "id": 374,
+        "type": 2,
+        "name": "kernel_write_ma"
+      },
+      "native": {
+        "fd": 394,
+        "id": 375,
+        "type": 2,
+        "name": "kernel_write_ma"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0ade263d9039da63.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9799.553876,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_kerne",
+      "source": {
+        "fd": 24,
+        "id": 376,
+        "type": 2,
+        "name": "trace_ret_kerne"
+      },
+      "native": {
+        "fd": 393,
+        "id": 377,
+        "type": 2,
+        "name": "trace_ret_kerne"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d0e4a830769acae6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9801.166317,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_vfs_read",
+      "source": {
+        "fd": 24,
+        "id": 378,
+        "type": 2,
+        "name": "trace_vfs_read"
+      },
+      "native": {
+        "fd": 389,
+        "id": 379,
+        "type": 2,
+        "name": "trace_vfs_read"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_3bbdba30b197371a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9923.54706,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_r",
+      "source": {
+        "fd": 24,
+        "id": 380,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "native": {
+        "fd": 398,
+        "id": 381,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_ff2fcab0aedec2f9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9946.903051,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_r",
+      "source": {
+        "fd": 24,
+        "id": 382,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "native": {
+        "fd": 397,
+        "id": 383,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_749c073c78fa8b16.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 9948.547858,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_vfs_readv",
+      "source": {
+        "fd": 24,
+        "id": 384,
+        "type": 2,
+        "name": "trace_vfs_readv"
+      },
+      "native": {
+        "fd": 396,
+        "id": 385,
+        "type": 2,
+        "name": "trace_vfs_readv"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8f943ce76e16a06f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10078.615196,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_r",
+      "source": {
+        "fd": 24,
+        "id": 386,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "native": {
+        "fd": 404,
+        "id": 387,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_6f36d55723ab9207.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10113.322446,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_vfs_r",
+      "source": {
+        "fd": 24,
+        "id": 388,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "native": {
+        "fd": 403,
+        "id": 389,
+        "type": 2,
+        "name": "trace_ret_vfs_r"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d385b838753e1d3c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10216.918348,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_mmap_aler",
+      "source": {
+        "fd": 24,
+        "id": 390,
+        "type": 2,
+        "name": "trace_mmap_aler"
+      },
+      "native": {
+        "fd": 407,
+        "id": 391,
+        "type": 2,
+        "name": "trace_mmap_aler"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9e62effaee98384e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10218.560968,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_mmap",
+      "source": {
+        "fd": 24,
+        "id": 392,
+        "type": 2,
+        "name": "trace_do_mmap"
+      },
+      "native": {
+        "fd": 405,
+        "id": 393,
+        "type": 2,
+        "name": "trace_do_mmap"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_52836ec79d06d763.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10373.677211,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_do_mm",
+      "source": {
+        "fd": 24,
+        "id": 394,
+        "type": 2,
+        "name": "trace_ret_do_mm"
+      },
+      "native": {
+        "fd": 411,
+        "id": 395,
+        "type": 2,
+        "name": "trace_ret_do_mm"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0b4f8ce528fc8d27.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 10649.98769,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 396,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 416,
+        "id": 397,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_bd6ed5affc5987e8.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11154.325165,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 398,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 415,
+        "id": 399,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a71421d3e11cb2fe.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11156.094143,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall__init_m",
+      "source": {
+        "fd": 4,
+        "id": 400,
+        "type": 17,
+        "name": "syscall__init_m"
+      },
+      "native": {
+        "fd": 414,
+        "id": 401,
+        "type": 17,
+        "name": "syscall__init_m"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8aa29c3aff398ae9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11227.281854,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 402,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 420,
+        "id": 403,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_c088260d6fd9fe01.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11228.872414,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_register_",
+      "source": {
+        "fd": 24,
+        "id": 404,
+        "type": 2,
+        "name": "trace_register_"
+      },
+      "native": {
+        "fd": 417,
+        "id": 405,
+        "type": 2,
+        "name": "trace_register_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a7c7b58fc2949a25.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11253.754091,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_regis",
+      "source": {
+        "fd": 24,
+        "id": 406,
+        "type": 2,
+        "name": "trace_ret_regis"
+      },
+      "native": {
+        "fd": 423,
+        "id": 407,
+        "type": 2,
+        "name": "trace_ret_regis"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8c4a8b800200ace5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11275.767732,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 408,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 425,
+        "id": 409,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2c882cd38632fe86.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11318.40766,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 410,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 427,
+        "id": 411,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9ffbe1c88ab819f7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11329.64156,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_bpf_check",
+      "source": {
+        "fd": 24,
+        "id": 412,
+        "type": 2,
+        "name": "trace_bpf_check"
+      },
+      "native": {
+        "fd": 429,
+        "id": 413,
+        "type": 2,
+        "name": "trace_bpf_check"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_00743a12081e9c19.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11339.516165,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_check_map",
+      "source": {
+        "fd": 24,
+        "id": 414,
+        "type": 2,
+        "name": "trace_check_map"
+      },
+      "native": {
+        "fd": 431,
+        "id": 415,
+        "type": 2,
+        "name": "trace_check_map"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_070db80ecb930ae8.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11349.392728,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_check_hel",
+      "source": {
+        "fd": 24,
+        "id": 416,
+        "type": 2,
+        "name": "trace_check_hel"
+      },
+      "native": {
+        "fd": 433,
+        "id": 417,
+        "type": 2,
+        "name": "trace_check_hel"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_c2303effcfe23ab9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11405.874781,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 418,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 435,
+        "id": 419,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a29e5d6ff62b5337.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11466.008295,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 420,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 438,
+        "id": 421,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_e68ad331d32698ed.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11488.882537,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 422,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 439,
+        "id": 423,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_0a25292a542ecedc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11509.910425,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_device_ad",
+      "source": {
+        "fd": 24,
+        "id": 424,
+        "type": 2,
+        "name": "trace_device_ad"
+      },
+      "native": {
+        "fd": 441,
+        "id": 425,
+        "type": 2,
+        "name": "trace_device_ad"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_88e66103b9d390e6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11511.525008,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace___registe",
+      "source": {
+        "fd": 24,
+        "id": 426,
+        "type": 2,
+        "name": "trace___registe"
+      },
+      "native": {
+        "fd": 437,
+        "id": 427,
+        "type": 2,
+        "name": "trace___registe"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b6907c4e39f91090.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11537.746467,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret__regi",
+      "source": {
+        "fd": 24,
+        "id": 428,
+        "type": 2,
+        "name": "trace_ret__regi"
+      },
+      "native": {
+        "fd": 445,
+        "id": 429,
+        "type": 2,
+        "name": "trace_ret__regi"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_84c56e1149032f01.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11539.363904,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_splice",
+      "source": {
+        "fd": 24,
+        "id": 430,
+        "type": 2,
+        "name": "trace_do_splice"
+      },
+      "native": {
+        "fd": 443,
+        "id": 431,
+        "type": 2,
+        "name": "trace_do_splice"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d648e863b4040dcf.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11626.630342,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_do_sp",
+      "source": {
+        "fd": 24,
+        "id": 432,
+        "type": 2,
+        "name": "trace_ret_do_sp"
+      },
+      "native": {
+        "fd": 449,
+        "id": 433,
+        "type": 2,
+        "name": "trace_ret_do_sp"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d7d5b96681aeab49.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11683.539889,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__mod",
+      "source": {
+        "fd": 24,
+        "id": 434,
+        "type": 17,
+        "name": "tracepoint__mod"
+      },
+      "native": {
+        "fd": 451,
+        "id": 435,
+        "type": 17,
+        "name": "tracepoint__mod"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_ff4aa80749895958.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11709.874798,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__mod",
+      "source": {
+        "fd": 24,
+        "id": 436,
+        "type": 17,
+        "name": "tracepoint__mod"
+      },
+      "native": {
+        "fd": 453,
+        "id": 437,
+        "type": 17,
+        "name": "tracepoint__mod"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_96e815c659a5754d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11711.511391,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_init_m",
+      "source": {
+        "fd": 4,
+        "id": 438,
+        "type": 2,
+        "name": "trace_do_init_m"
+      },
+      "native": {
+        "fd": 450,
+        "id": 439,
+        "type": 2,
+        "name": "trace_do_init_m"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_332c1353ebb373a2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11785.024043,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_do_in",
+      "source": {
+        "fd": 24,
+        "id": 440,
+        "type": 2,
+        "name": "trace_ret_do_in"
+      },
+      "native": {
+        "fd": 457,
+        "id": 441,
+        "type": 2,
+        "name": "trace_ret_do_in"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d28b245d2e8eb045.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11846.369559,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_load_elf_",
+      "source": {
+        "fd": 24,
+        "id": 442,
+        "type": 2,
+        "name": "trace_load_elf_"
+      },
+      "native": {
+        "fd": 459,
+        "id": 443,
+        "type": 2,
+        "name": "trace_load_elf_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1a7ca0962816d583.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11870.989802,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 444,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 461,
+        "id": 445,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9d61a1374aadd814.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11893.606815,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__tas",
+      "source": {
+        "fd": 24,
+        "id": 446,
+        "type": 17,
+        "name": "tracepoint__tas"
+      },
+      "native": {
+        "fd": 463,
+        "id": 447,
+        "type": 17,
+        "name": "tracepoint__tas"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_886bf7a9e00638b7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11920.552645,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 448,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 465,
+        "id": 449,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_7fdb065ea817a6dd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11922.243372,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_kallsyms_",
+      "source": {
+        "fd": 24,
+        "id": 450,
+        "type": 2,
+        "name": "trace_kallsyms_"
+      },
+      "native": {
+        "fd": 462,
+        "id": 451,
+        "type": 2,
+        "name": "trace_kallsyms_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_898e5afff8a413c0.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11947.630595,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_kalls",
+      "source": {
+        "fd": 24,
+        "id": 452,
+        "type": 2,
+        "name": "trace_ret_kalls"
+      },
+      "native": {
+        "fd": 469,
+        "id": 453,
+        "type": 2,
+        "name": "trace_ret_kalls"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8744e487a6091842.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 11992.379231,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_sigact",
+      "source": {
+        "fd": 24,
+        "id": 454,
+        "type": 2,
+        "name": "trace_do_sigact"
+      },
+      "native": {
+        "fd": 471,
+        "id": 455,
+        "type": 2,
+        "name": "trace_do_sigact"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1d7324f737aeb73e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12062.594164,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_vfs_utime",
+      "source": {
+        "fd": 24,
+        "id": 456,
+        "type": 2,
+        "name": "trace_vfs_utime"
+      },
+      "native": {
+        "fd": 473,
+        "id": 457,
+        "type": 2,
+        "name": "trace_vfs_utime"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_c27d8f7c6da1f160.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12133.12442,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_utimes_co",
+      "source": {
+        "fd": 24,
+        "id": 458,
+        "type": 2,
+        "name": "trace_utimes_co"
+      },
+      "native": {
+        "fd": 475,
+        "id": 459,
+        "type": 2,
+        "name": "trace_utimes_co"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_c27d8f7c6da1f160.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12162.826548,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_do_trunca",
+      "source": {
+        "fd": 24,
+        "id": 460,
+        "type": 2,
+        "name": "trace_do_trunca"
+      },
+      "native": {
+        "fd": 477,
+        "id": 461,
+        "type": 2,
+        "name": "trace_do_trunca"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_3c69f3821452c5ca.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12190.378944,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_fd_instal",
+      "source": {
+        "fd": 24,
+        "id": 462,
+        "type": 2,
+        "name": "trace_fd_instal"
+      },
+      "native": {
+        "fd": 479,
+        "id": 463,
+        "type": 2,
+        "name": "trace_fd_instal"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_327e670e3a62d989.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12213.062369,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_filp_clos",
+      "source": {
+        "fd": 24,
+        "id": 464,
+        "type": 2,
+        "name": "trace_filp_clos"
+      },
+      "native": {
+        "fd": 481,
+        "id": 465,
+        "type": 2,
+        "name": "trace_filp_clos"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9a766cf802ad7bcd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12214.765382,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_file_upda",
+      "source": {
+        "fd": 24,
+        "id": 466,
+        "type": 2,
+        "name": "trace_file_upda"
+      },
+      "native": {
+        "fd": 478,
+        "id": 467,
+        "type": 2,
+        "name": "trace_file_upda"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1948127382832293.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12313.387358,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_file_",
+      "source": {
+        "fd": 24,
+        "id": 468,
+        "type": 2,
+        "name": "trace_ret_file_"
+      },
+      "native": {
+        "fd": 485,
+        "id": 469,
+        "type": 2,
+        "name": "trace_ret_file_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_afd532890e598882.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12315.126825,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_file_modi",
+      "source": {
+        "fd": 24,
+        "id": 470,
+        "type": 2,
+        "name": "trace_file_modi"
+      },
+      "native": {
+        "fd": 483,
+        "id": 471,
+        "type": 2,
+        "name": "trace_file_modi"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_8a227caa3820532d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12415.646612,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_file_",
+      "source": {
+        "fd": 24,
+        "id": 472,
+        "type": 2,
+        "name": "trace_ret_file_"
+      },
+      "native": {
+        "fd": 489,
+        "id": 473,
+        "type": 2,
+        "name": "trace_ret_file_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_777619ec0b88b6b7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12417.289094,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_inotify_f",
+      "source": {
+        "fd": 24,
+        "id": 474,
+        "type": 2,
+        "name": "trace_inotify_f"
+      },
+      "native": {
+        "fd": 487,
+        "id": 475,
+        "type": 2,
+        "name": "trace_inotify_f"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_7108405d5be62a26.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12466.816211,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_inoti",
+      "source": {
+        "fd": 24,
+        "id": 476,
+        "type": 2,
+        "name": "trace_ret_inoti"
+      },
+      "native": {
+        "fd": 493,
+        "id": 477,
+        "type": 2,
+        "name": "trace_ret_inoti"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_07a222bd015bae80.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12476.511838,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "process_execute",
+      "source": {
+        "fd": 24,
+        "id": 478,
+        "type": 2,
+        "name": "process_execute"
+      },
+      "native": {
+        "fd": 492,
+        "id": 479,
+        "type": 2,
+        "name": "process_execute"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d5d56856db84111d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12520.297928,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_exec_binp",
+      "source": {
+        "fd": 24,
+        "id": 480,
+        "type": 2,
+        "name": "trace_exec_binp"
+      },
+      "native": {
+        "fd": 498,
+        "id": 481,
+        "type": 2,
+        "name": "trace_exec_binp"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_94dff62003dfc877.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12563.939781,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 482,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 500,
+        "id": 483,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_db0bf1b80a7271a5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12728.391046,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_execute_f",
+      "source": {
+        "fd": 24,
+        "id": 484,
+        "type": 2,
+        "name": "trace_execute_f"
+      },
+      "native": {
+        "fd": 501,
+        "id": 485,
+        "type": 2,
+        "name": "trace_execute_f"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f59d05326e34d18e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12793.468381,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 486,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 503,
+        "id": 487,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_f9f4f71024a1a026.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12841.291298,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_set_fs_pw",
+      "source": {
+        "fd": 24,
+        "id": 488,
+        "type": 2,
+        "name": "trace_set_fs_pw"
+      },
+      "native": {
+        "fd": 505,
+        "id": 489,
+        "type": 2,
+        "name": "trace_set_fs_pw"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_efb0c5ca5b8d50cb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12864.805499,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 490,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 507,
+        "id": 491,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b96ce248d19d2e88.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12889.635494,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 492,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 509,
+        "id": 493,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_800c5798a1434765.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 12928.139608,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_chmod_com",
+      "source": {
+        "fd": 24,
+        "id": 494,
+        "type": 2,
+        "name": "trace_chmod_com"
+      },
+      "native": {
+        "fd": 511,
+        "id": 495,
+        "type": 2,
+        "name": "trace_chmod_com"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_4ad69037b661859e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13550.062499,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 496,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 513,
+        "id": 497,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d5c0b3428b92bd01.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13551.332866,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "syscall_checker",
+      "source": {
+        "fd": 24,
+        "id": 498,
+        "type": 2,
+        "name": "syscall_checker"
+      },
+      "native": {
+        "fd": 510,
+        "id": 499,
+        "type": 2,
+        "name": "syscall_checker"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1a46d8050407e7ab.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13575.232825,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 500,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 517,
+        "id": 501,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_65ae88f0e4ef8bb3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13576.91371,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_sock_allo",
+      "source": {
+        "fd": 24,
+        "id": 502,
+        "type": 2,
+        "name": "trace_sock_allo"
+      },
+      "native": {
+        "fd": 515,
+        "id": 503,
+        "type": 2,
+        "name": "trace_sock_allo"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_7a626465770e2e41.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13591.633056,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_ret_sock_",
+      "source": {
+        "fd": 24,
+        "id": 504,
+        "type": 2,
+        "name": "trace_ret_sock_"
+      },
+      "native": {
+        "fd": 521,
+        "id": 505,
+        "type": 2,
+        "name": "trace_ret_sock_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_d3b6c154373027e2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13593.285396,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 506,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 519,
+        "id": 507,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_9eb89d4dcf659f21.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13608.260078,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 508,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 525,
+        "id": 509,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_691782b70cae77ad.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13623.359108,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "trace_security_",
+      "source": {
+        "fd": 24,
+        "id": 510,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "native": {
+        "fd": 527,
+        "id": 511,
+        "type": 2,
+        "name": "trace_security_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_691782b70cae77ad.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13643.779405,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "cgroup_bpf_run_",
+      "source": {
+        "fd": 24,
+        "id": 512,
+        "type": 2,
+        "name": "cgroup_bpf_run_"
+      },
+      "native": {
+        "fd": 526,
+        "id": 513,
+        "type": 2,
+        "name": "cgroup_bpf_run_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_72d9703cdec45120.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13648.198419,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "cgroup_skb_ingr",
+      "source": {
+        "fd": 24,
+        "id": 515,
+        "type": 8,
+        "name": "cgroup_skb_ingr"
+      },
+      "native": {
+        "fd": 528,
+        "id": 516,
+        "type": 8,
+        "name": "cgroup_skb_ingr"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_a26e52ffac0698e3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13652.870671,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "cgroup_skb_egre",
+      "source": {
+        "fd": 24,
+        "id": 517,
+        "type": 8,
+        "name": "cgroup_skb_egre"
+      },
+      "native": {
+        "fd": 530,
+        "id": 518,
+        "type": 8,
+        "name": "cgroup_skb_egre"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_1e178e34d4c8e313.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13654.794378,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "cgroup_mkdir_si",
+      "source": {
+        "fd": 24,
+        "id": 519,
+        "type": 17,
+        "name": "cgroup_mkdir_si"
+      },
+      "native": {
+        "fd": 533,
+        "id": 520,
+        "type": 17,
+        "name": "cgroup_mkdir_si"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_44c9791f8f5d8832.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13656.70145,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "cgroup_rmdir_si",
+      "source": {
+        "fd": 24,
+        "id": 521,
+        "type": 17,
+        "name": "cgroup_rmdir_si"
+      },
+      "native": {
+        "fd": 535,
+        "id": 522,
+        "type": 17,
+        "name": "cgroup_rmdir_si"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_6c372d5d08077965.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 13658.137395,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "empty_kprobe",
+      "source": {
+        "fd": 24,
+        "id": 523,
+        "type": 2,
+        "name": "empty_kprobe"
+      },
+      "native": {
+        "fd": 385,
+        "id": 524,
+        "type": 2,
+        "name": "empty_kprobe"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_58255400910d7827.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14143.895793,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "tracepoint__exe",
+      "source": {
+        "fd": 24,
+        "id": 525,
+        "type": 17,
+        "name": "tracepoint__exe"
+      },
+      "native": {
+        "fd": 541,
+        "id": 526,
+        "type": 17,
+        "name": "tracepoint__exe"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_01654e89a6d084a3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14162.439553,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "lsm_file_open_t",
+      "source": {
+        "fd": 24,
+        "id": 527,
+        "type": 29,
+        "name": "lsm_file_open_t"
+      },
+      "native": {
+        "fd": 544,
+        "id": 528,
+        "type": 29,
+        "name": "lsm_file_open_t"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_cace5d238d94466f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14167.37969,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe__feature",
+      "source": {
+        "fd": 24,
+        "id": 529,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "native": {
+        "fd": 543,
+        "id": 530,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_2942c6e643ab5ac4.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14170.7442,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe__feature",
+      "source": {
+        "fd": 24,
+        "id": 531,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "native": {
+        "fd": 545,
+        "id": 532,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_41625c2a0f03bcbc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14174.073228,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe__feature",
+      "source": {
+        "fd": 24,
+        "id": 533,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "native": {
+        "fd": 547,
+        "id": 534,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_7db101bc456a53eb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 14177.366204,
+      "pid": 4191,
+      "tid": 4191,
+      "name": "uprobe__feature",
+      "source": {
+        "fd": 24,
+        "id": 535,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "native": {
+        "fd": 549,
+        "id": 536,
+        "type": 2,
+        "name": "uprobe__feature"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tracee/manifest.json",
+      "source_file": "/tmp/bpfrejit_4191_b0cad387ce5c7ade.bpf",
+      "b_stock_passed": null
+    }
+  ],
+  "retained_b_verdict_records": 0,
+  "b_verdict_interpretation": "Unknown: old13bc image stderr verdict not retained; queued69150cf7 fix not yet built into this image. P installs and measurement ok do not establish B verdicts.",
+  "app_exit_code": 0,
+  "controller_status": {
+    "frozen-check-retry-20261130T071200Z": {
+      "pid": 31173,
+      "status": 0,
+      "started": "2026-11-30T07:12:00.123505+00:00",
+      "finished": "2026-11-30T12:50:17.945048+00:00"
+    },
+    "retained-log-build-20261130T072419Z": {
+      "pid": 34331,
+      "status": null,
+      "started": "2026-11-30T07:24:19.722527+00:00",
+      "finished": null
+    }
+  },
+  "files": {
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/details/apps/tracee__monitor.json": {
+      "bytes": 80668,
+      "sha256": "c5bb11fd63e3755fe050c6f0ec64ae7dc3579665b661a4bcee5651b6a16ec5a1"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/details/progress.json": {
+      "bytes": 103,
+      "sha256": "fc9459d7b66e16e70e1a4a40064ef33c150e23b496535215c6964970c6775714"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/details/result.json": {
+      "bytes": 1758,
+      "sha256": "43c3ffdc67a4a82dd8baac72828551e8fc51c81d06a8d4ab6fc34938e01598d6"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/details/shim-logs/tracee__monitor.baseline.log": {
+      "bytes": 203344,
+      "sha256": "628c1ef2c39863253b34b1ca29bb10add5ae0691fab770be64683fff3635ded0"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/details/shim-logs/tracee__monitor.post_rejit.log": {
+      "bytes": 325994,
+      "sha256": "5fc37beec8d397e94165ec84e7ecee96935aadcfd8c6c4cba34ba62cdbca9c3b"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_085145_699973/metadata.json": {
+      "bytes": 985,
+      "sha256": "6f725308085bf5bfad7a7d7a621313b21d34428f49822f10f20f79c4ff874dd0"
+    },
+    "/workspaces/kprog-raw/one-image-runs/check.log": {
+      "bytes": 17867,
+      "sha256": "5e46d850f5abf9dc397a0c45b1e6f7821d31c56c96dbae0826480ad58fa09661"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T085019Z-check-tracee_monitor.log": {
+      "bytes": 4015,
+      "sha256": "daeb97484933c95bfac5c2e2ae09b693b048659674b0947bfb49a397480de6a2"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/frozen-check-retry-20261130T071200Z/controller.json": {
+      "bytes": 7648,
+      "sha256": "b39238f654a0bb582b8c51897e9ab2aa78d1c11fb1c7c2c6e0cd1c89d9e03c87"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/retained-log-build-20261130T072419Z/controller.json": {
+      "bytes": 1258,
+      "sha256": "994ac5f8a0bd6123d4ffc027ffd2375a5309124ccc02d2412d927822f08b8365"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/retained-log-build-20261130T072419Z/build.log": {
+      "bytes": 2178,
+      "sha256": "eed272068a9d0b285e76cc0c87e684d268bafe5a089613ef1bb4cadfeaca2218"
+    }
+  },
+  "full_logs_sha256": "e288b4512cb22e900d37566f77ef4f5383d362c7e6a21e93a28797641cca022c",
+  "limitations": "Tracee app and all-six old-image controller now complete. This old image retains no B flags. Not new-source/runtime or safety acceptance."
+}
