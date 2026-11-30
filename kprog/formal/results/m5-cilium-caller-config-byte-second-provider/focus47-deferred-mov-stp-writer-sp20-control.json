@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T14:55:29.798531+00:00",
+  "parent_pid": 119659,
+  "parent_controller": "stage2-focus47",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterSP20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP20.lean",
+      "baseline_sha256": "3160f128109f74f5aace7a610cd2c148e68e60e0aa60f7c8097c0e2aa15cb401",
+      "label": "cilium-mov-stp-writer-sp20-repair1",
+      "bindings": {
+        "_t'482": {
+          "new": "_t'484",
+          "count": 12
+        },
+        "s_trusted_arm64_arm64_sim_xdp_386": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_382",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_387": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_383",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_464": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_463",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_guard20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard20.lean",
+      "sha256": "86fe44571737a50f44cd3ab408405ebe6654c91b3a56258d67468235049223a0"
+    },
+    "actual_sp_branch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus47 negative11.998s reports MOVSTPWriterSP20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. AcceptedactualGuard20.sp_source/Part005468 uses484bsrc and382cold/383-463addressloop; bind12stale482refs and386387464 eachone toactual484/382383463. Same13SPsteps/prefix37+13=50/currentMint64post-providerSPread/arbitrarysp64/currentcompleteheap/register32-source/bsrc0/originalskippedpointeralternative/three-tempframe/addressloopcontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "275d1789f9e0bbc99a79cc50a1a8227ffbd4bec080eb11b7f5b3f3a816b64d41",
+  "publisher_sha256": "8433196a1df188ce2e6bc347ffff1c30285224eb00f2d62d0b205fe17aa283e0"
+}
