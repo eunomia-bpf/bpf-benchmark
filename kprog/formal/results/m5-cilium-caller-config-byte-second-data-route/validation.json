@@ -1,0 +1,147 @@
+{
+  "scope": "Original second-data guards/preupdate/addressoffset execute from actualpostprovider dataentry on arbitraryreachedheap; actualsource derives memory_off3=0 beforeoriginalborrowedtagread",
+  "parent_commit": "bc423ad1cfbcd722d24bb3412ea70ac5ab5cb2ff",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondDataRoute": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRoute.lean",
+      "sha256": "f28772dfec0625d975a0818a7f2b07c76d55253ca2536866ecb269a775642308"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-data-route/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-data-route/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.241166114807129,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondDataRoute"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondDataRoute"
+      ],
+      "exit": 0,
+      "seconds": 5.712569236755371,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.408578872680664,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-data-route/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-data-route/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1781246662139893,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1875,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondDataRoute": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Original second-data guards/preupdate/addressoffset execute from actualpostprovider dataentry on arbitraryreachedheap; actualsource derives memory_off3=0 beforeoriginalborrowedtagread. Componentskernelchecked matureCCsteps/defaultlimits, preservesoriginalcoldpaths/actualcontinuations; no completedLOAD/providerpurity/heapidentity/selectedsource/nativeagreementoracle. Exactsourcecounts collectedwhenchecked, notcoverage. Secondactualtag/source/pointer/copy/metadata/W10/world/wholeP/recount remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
