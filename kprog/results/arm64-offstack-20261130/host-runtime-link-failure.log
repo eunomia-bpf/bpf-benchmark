@@ -1,0 +1,11 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+/usr/bin/ld: cannot find /usr/lib/llvm-18/lib/clang/18/lib/linux/libclang_rt.ubsan_standalone-x86_64.a: No such file or directory
+clang-18: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [kprog/results/arm64-offstack-20261130/Makefile:9: host-check] Error 1

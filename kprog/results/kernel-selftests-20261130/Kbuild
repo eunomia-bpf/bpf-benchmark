@@ -1,0 +1,4 @@
+# Emit optional SMC type metadata for the generated CO-RE test header only.
+# The canonical kernel config and runtime feature set stay unchanged.
+obj-m := smc_types.o
+ccflags-y += -DCONFIG_SMC=1 -DCONFIG_SMC_HS_CTRL_BPF=1

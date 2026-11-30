@@ -5,7 +5,7 @@ BASE := /workspaces/.agent-state/kprog-ck
 OUTPUT ?= /workspaces/kprog-raw/perf/kernel-selftests-20261130
 SUITES ?= test_verifier test_progs
 
-.PHONY: build fixtures run headers
+.PHONY: build fixtures run headers smc-header
 build:
 	OUTPUT="$(OUTPUT)" bash kprog/results/kernel-selftests-20261130/build.sh
 
@@ -16,6 +16,15 @@ headers:
 	$(BASE)/kernel-selftests-x86/tools/build/libbpf/libbpf.a -lelf -lz \
 	-o $(BASE)/kernel-selftests-x86/kfunc-declarations
 	python3 kprog/results/kernel-selftests-20261130/kfunc_headers.py "$(OUTPUT)"
+
+smc-header:
+	$(MAKE) -C "$(BASE)/build-x86" M="$(ROOT)/kprog/results/kernel-selftests-20261130" \
+	MO="$(BASE)/kernel-selftests-x86/smc-types" smc_types.o
+	pahole -J "$(BASE)/kernel-selftests-x86/smc-types/smc_types.o"
+	$(BASE)/kernel-selftests-x86/tools/build/bpftool/bpftool btf dump \
+	file "$(BASE)/kernel-selftests-x86/smc-types/smc_types.o" format c \
+	> "$(BASE)/kernel-selftests-x86/smc-types/vmlinux.h"
+	python3 kprog/results/kernel-selftests-20261130/smc_header.py "$(OUTPUT)"
 
 fixtures:
 	$(MAKE) -C "$(BASE)/build-x86" \
