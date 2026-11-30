@@ -25,7 +25,7 @@ structure Declaration where
 
 private noncomputable def declarations : Array Declaration := by
   run_tac do
-    let source ← Lean.getConstInfo ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9296
+    let source ← Lean.getConstInfo ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9307
     let mut pending := #[source.value!]
     let mut start : Option Lean.Expr := none
     while !pending.isEmpty do
