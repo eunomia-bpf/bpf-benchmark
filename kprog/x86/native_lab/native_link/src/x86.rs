@@ -4125,7 +4125,7 @@ mod tests {
     #[test]
     fn captured_constant_tail_keys_fold_only_bounds_and_keep_live_slots() -> Result<()> {
         let captured = include_bytes!("../../../../results/code-size-parts-20261129/inventory/x86_kvm_corpus_20261128_222958_136811-prog-282-cil_from_contai.jited.bin");
-        let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).into_iter().collect();
+        let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).collect();
         // In this post-link capture these two indirect jumps transfer out of
         // the caller. They are not unresolved intra-function jump tables.
         for insn in &mut insns {
@@ -4143,9 +4143,9 @@ mod tests {
         let mut map = generic_lookup_site(1, Some("bound_calls")).unwrap();
         map.kind = LookupKind::ProgArray;
         map.max_entries = 50; // captured Cilium definition: CILIUM_CALL_SIZE
-        for (saved, cleanup, keys, old) in [
-            (None, vec![0x48, 0x83, 0xc4, 0x48], (6, 7), captured[493..571].to_vec()),
-            (Some(48), vec![0x48, 0x83, 0xc4, 0x28, 0x41, 0x5c, 0x5d], (2, 2), {
+        for (saved, cleanup, old) in [
+            (None, vec![0x48, 0x83, 0xc4, 0x48], captured[493..571].to_vec()),
+            (Some(48), vec![0x48, 0x83, 0xc4, 0x28, 0x41, 0x5c, 0x5d], {
                 let dis = include_str!("../../../../results/code-size-parts-20261129/parts-v1/tetragon-native.dis");
                 let mut bytes = Vec::new();
                 for line in dis.lines() {
@@ -4164,13 +4164,13 @@ mod tests {
                 Ok(BlockEncoder::encode(64, InstructionBlock::new(&body, 0), BlockEncoderOptions::NONE)?.code_buffer)
             };
             assert_eq!(encode(None)?, old, "captured tail emitter must match before folding");
-            let folded = encode(tail_bounds(Some(&map), Some(keys)))?;
+            let folded = encode(tail_bounds(Some(&map), Some((6, 7))))?;
             assert_eq!(folded.len() + 12, old.len());
             for live in [&[0x48,0x8b,0x8c,0xd6][..], &[0x48,0x85,0xc9], &[0x48,0x83,0x38,33], &[0x48,0x83,0x00,1]] {
                 assert!(folded.windows(live.len()).any(|bytes| bytes == live));
             }
             let branches: Vec<_> = Decoder::with_ip(64, &folded, 0, DecoderOptions::NONE)
-                .into_iter().filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
+                .filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
             assert_eq!(branches.len(), 2);
             assert!(branches.iter().all(|insn| insn.near_branch_target() == folded.len() as u64));
             assert_eq!(encode(tail_bounds(Some(&map), Some((50, 50))))?, [0x89,0xd2]);
@@ -4181,11 +4181,11 @@ mod tests {
         assert_eq!(tail_bounds(None, Some((1, 1))), None);
         // Partial writes, relocated immediates and calls must not keep a key.
         for bytes in [&[0xba,1,0,0,0,0xb2,2,0xc3][..], &[0xba,1,0,0,0,0xe8,0,0,0,0,0xc3]] {
-            let insns: Vec<_> = Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).into_iter().collect();
+            let insns: Vec<_> = Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).collect();
             let facts = x86_key_facts(&insns, &HashSet::new());
             assert_eq!(facts[&insns.last().unwrap().ip()][2], None);
         }
-        let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).into_iter().collect();
+        let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).collect();
         assert_eq!(x86_key_facts(&insns, &HashSet::from([1]))[&5][2], None);
         Ok(())
     }
