@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-30T12:02:50.071886+00:00",
+  "reason": "Fullfocus34negative36.549s ALL2failedsources+Provider archivedbeforeedits/pushedba817160bd and independentlyaudited. FIRSTdirectPASS31.691/1.652s; onlymissing35/root/public after publication/seals/directlogs audit. RetainedacceptedDirect2/allpriorchecks/no replay.",
+  "negative": {
+    "utc": "2026-11-30T11:59:47.065495+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 36.54902529716492,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVMemoryWriterTail": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+        "sha256": "947729655cd4cb1c19774d4ebd32e1bef403f3ae8aa6e2378d057aaa7fbd07f2"
+      },
+      "reported-Arm64CiliumCallerStoreSuccessor": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean",
+        "sha256": "f68d0f2e9a6af276781a840289c695f3a3962023450a56f776da706ff7c0ae11"
+      }
+    },
+    "log_sha256": "de138c5ebc48ca493d317f2e250c19960f36db8d1934e464940e28cb01d4d69c"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVMemoryWriterTail": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "sha256": "95f5e4897a0df7aaa612ac51a906e14d4d7bbb46e44dd59458c6968c3a833256"
+    },
+    "Arm64CiliumCallerStoreSuccessor": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean",
+      "sha256": "1737e5853581478d1a51413262ce0b3938aa7490dea759626fff7d41d1c8c177"
+    }
+  },
+  "direct_checks": {
+    "mov_writer_tail_repair": "cilium-mov-writer-tail-repair1",
+    "store_successor_repair": "cilium-store-successor-repair1"
+  },
+  "actual_dependencies": {
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "mov_address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean",
+      "sha256": "a275140bd5e467e93effcb3e269f78610d4004c5e6925c214cd99de4dd155cf0"
+    },
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "postindex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerPostindex.lean",
+      "sha256": "9718bc0975f7eabf3b3bbb32378873a188ee5ee3f5bfff3a0ae8291a114e4b8c"
+    }
+  },
+  "required_repair_phases": [
+    "provider-mov-tail-store-successor-repair-20261130"
+  ],
+  "finisher_sha256": "30b1c96e9de57659f4c4c6cf4a64ebdab045328a7ea60c9767a1110c24ee14be",
+  "collector_sha256": "55ce736a74073cc64f24eadca428fcb379c32cb729f493ed1e741c60fd143c48",
+  "prior_collector_sha256": "9b939015f4bbed021569f0e12c25307de29b7f40daa7f464bbaeec9f75852add",
+  "controller_sha256": "628c79256f2da72ea3cbd63745a8ed053302556294d74a57ae86a34f243124e2",
+  "repair_launch": {
+    "utc": "2026-11-30T11:59:47.010295+00:00",
+    "pid": 85510,
+    "script": "repair-mov-tail-store-successor-after-focus34-local.py",
+    "script_sha256": "969d14c52c60ec79d72f3b43f1cdd8a6807e07e18f77a3fe0ebd875e67110dcc",
+    "publisher_sha256": "4c4a9674c2d9ba4b7908ad1fd69d34a2e384275cc98ff9cb9521470d3f022b97",
+    "parent_pid": 85178
+  }
+}

@@ -89,10 +89,10 @@ theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
   rw [CC.PTree.gso ___a64_l_pp__1 id _ _ (Ne.symm second),CC.PTree.gso _t'210 id _ _ (Ne.symm first)]
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 s_trusted_arm64_arm64_sim_xdp_150 s_trusted_arm64_arm64_sim_xdp_151
+  .Kloop1 s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147
     (.Kloop1 Arm64CiliumCallerWidthPrefix.body .Sbreak (.Kseq Arm64CiliumCallerWidthPrefix.rest k))
 
-theorem break_source : s_trusted_arm64_arm64_sim_xdp_151 = .Sbreak := rfl
+theorem break_source : s_trusted_arm64_arm64_sim_xdp_147 = .Sbreak := rfl
 
 /-- Exit the original two enclosing loops, retaining the complete heap/temps. -/
 theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :

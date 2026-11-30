@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T12:04:55.713543+00:00",
+  "parent_pid": 86408,
+  "parent_controller": "stage2-focus35",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVStoreSuccessor",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreSuccessor.lean",
+      "baseline_sha256": "468821e6ff76d579c176ba390d67ff7153c29bfe0e396d9b187a668214984027",
+      "label": "cilium-mov-store-successor-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_150": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_146",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_151": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_147",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "mov_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPrefix.lean",
+      "sha256": "e767f6c30baa780d132732c4f22974bf94a6cb4b0c3f5d80fb0e0ba0c8236464"
+    },
+    "mov_tail": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "sha256": "95f5e4897a0df7aaa612ac51a906e14d4d7bbb46e44dd59458c6968c3a833256"
+    }
+  },
+  "scope": "Wait SAME86408 focused35 complete terminal; onnegative archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit includinglaterfailures. MOVStoreSuccessor actualWidthPrefix.next loop146/147: replace150bodyref1 and151breakrefs2; fullmodule and actualexport/currentWidthPrefix rflbinding inspected. Preserve original11postindex+5exit=16 and28tailcomposition, actualconditional/updatebranches/temps/currentSPread/heap/StarE0/reachedworld, same model/C/defaultlimits/resources; no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "c6133fdf72db992c2839866d84e744e88395eba071e299924d758b987c29f13a",
+  "publisher_sha256": "0e3f6bfcdd352cab22073e6dafe079079be9cb80eb451404f120378e0bba7ee1"
+}
