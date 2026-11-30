@@ -9,6 +9,7 @@
 
 int main(void)
 {
+    ARM64_SIM_L_DECLARE_STATE();
     ARM64_SIM_L_DECLARE_STACK();
     __a64_sp = -1024;
     unsigned checks = 0;

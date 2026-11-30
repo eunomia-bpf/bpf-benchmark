@@ -1,0 +1,8 @@
+{
+  "command": "make -f kprog/results/arm64-offstack-20261130/Makefile host-check native generate",
+  "exit_code": 2,
+  "stage": "host oracle compile",
+  "error": "fixture omitted ARM64_SIM_L_DECLARE_STATE required by existing unmaterialize macros",
+  "repair": "Use the existing complete state declaration before stack declaration",
+  "scope": "Fixture setup failure; ARM generation was not reached"
+}

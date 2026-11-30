@@ -1,0 +1,262 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+   19 |         ARM64_SIM_L_STACK_WRITE_TAG(-16, ARM64_WIDTH_64, pointer, tag);
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:414:10: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  414 |     if (!__a64_numeric_sp_valid) { \
+      |          ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:415:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  415 |         __a64_numeric_sp = NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_SP); \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:416:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  416 |         __a64_numeric_sp_valid = 1; \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:418:16: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  418 |     (OUTPUT) = __a64_numeric_sp; \
+      |                ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:428:10: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  428 |     if (!__a64_numeric_return_valid) { \
+      |          ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:429:9: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  429 |         __a64_numeric_return = NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_RETURN); \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:430:9: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  430 |         __a64_numeric_return_valid = 1; \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:432:16: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  432 |     (OUTPUT) = __a64_numeric_return; \
+      |                ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:414:10: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  414 |     if (!__a64_numeric_sp_valid) { \
+      |          ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:415:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  415 |         __a64_numeric_sp = NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_SP); \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:416:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  416 |         __a64_numeric_sp_valid = 1; \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_sp'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:418:16: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  418 |     (OUTPUT) = __a64_numeric_sp; \
+      |                ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:428:10: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  428 |     if (!__a64_numeric_return_valid) { \
+      |          ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:429:9: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  429 |         __a64_numeric_return = NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_RETURN); \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:430:9: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  430 |         __a64_numeric_return_valid = 1; \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:19:9: error: use of undeclared identifier '__a64_numeric_return'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:471:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  471 |         ARM64_SIM_L_RETURN_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:432:16: note: expanded from macro 'ARM64_SIM_L_RETURN_BASE_INTO'
+  432 |     (OUTPUT) = __a64_numeric_return; \
+      |                ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:27:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+   27 |         ARM64_SIM_L_STACK_WRITE_TAG(-15, ARM64_WIDTH_8, 0x5a, ARM64_SIM_TAG_SCALAR);
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:414:10: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  414 |     if (!__a64_numeric_sp_valid) { \
+      |          ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:27:9: error: use of undeclared identifier '__a64_numeric_sp'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:415:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  415 |         __a64_numeric_sp = NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_SP); \
+      |         ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:27:9: error: use of undeclared identifier '__a64_numeric_sp_valid'
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:967:5: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  967 |                                 ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+      |                                 ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:467:9: note: expanded from macro 'ARM64_SIM_L_UNMATERIALIZE_INTO'
+  467 |         ARM64_SIM_L_STACK_BASE_INTO(__a64_unmat_base); \
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:416:9: note: expanded from macro 'ARM64_SIM_L_STACK_BASE_INTO'
+  416 |         __a64_numeric_sp_valid = 1; \
+      |         ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make: *** [kprog/results/arm64-offstack-20261130/Makefile:9: host-check] Error 1
