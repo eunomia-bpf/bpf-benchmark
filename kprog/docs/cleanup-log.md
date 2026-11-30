@@ -634,3 +634,5 @@ PERF 2026-11-28T23:40:47Z: Retired two standalone Cilium diagnostic text duplica
 - LANE PERF 2026-11-29T21:37:13.469169+00:00: sole ARM root retired at 2026-11-29T21:37:08.392888+00:00 after published preservation 7a2bbe2e17e3752b258fe84b89788582691dfe2c was rechecked; existing recipe activated refreshed root. Raw data retained.
 
 - 2026-11-30T03:43:38Z PERF: removed the rebuildable Python bytecode cache `kprog/results/arm64-offstack-20261130/__pycache__/generate_control.cpython-312.pyc` accidentally staged with result evidence in9d7b18538f. Source and experiment outputs retained.
+
+- 2026-11-30T04:09:29Z FORMAL: persistent filesystem full caused actual provider focus .olean creation failures. Relocated 9 sole rebuildable generated X86 Lean-build C artifacts (2000284226 bytes) from kprog/formal/.lake/build/ir/KProgFormal/Clight into /var/tmp/kprog-tmp/formal-lean-generated-c-20261130; canonical paths are symlinks, bytes verified by SHA256, no second build or source tree. Full manifest kprog/formal/results/m5-storage-recovery-20261130/relocation.json. All raw results retained; no runtime/kernel/image change.
