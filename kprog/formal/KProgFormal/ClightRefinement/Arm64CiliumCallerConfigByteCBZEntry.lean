@@ -97,7 +97,7 @@ private noncomputable def entryExpr : CC.Expr := .Eaddrof
 theorem source : Arm64CiliumCallerConfigBytePost.rest = .Ssequence (.Slabel _arm64_l_18 loop) rest ∧
     loop = .Sloop body .Sbreak ∧
     body = .Ssequence (.Ssequence readCall setRead) branch ∧
-    readCall = .Scall (some _t'741) (.Evar _kprog_arm64_program_read readerType)
+    readCall = .Scall (some _t'744) (.Evar _kprog_arm64_program_read readerType)
       [entryExpr,.Econst_int (9#32) CC.tuint] := ⟨rfl,rfl,rfl,rfl⟩
 
 /-- The actual full source, not a separately reconstructed branch, determines
