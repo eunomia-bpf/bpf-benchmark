@@ -59,7 +59,7 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
     if path not in cache: cache[path] = read_object(path)
     digest, funcs, names, calls, jumps = cache[path]
     if digest != metric['P_sha256']: raise ValueError('retained object identity changed: ' + str(path))
-    entry = names[metric['symbol']]; queue = [entry]; seen = set(); tails = []; blrs = []; brs = []; unresolved = []; external = []; exits = []
+    entry = names[metric['symbol']]; queue = [entry]; seen = set(); tails = []; blrs = []; brs = []; unresolved = []; external = []; exits = []; direct_calls = 0
     while queue:
         key = queue.pop()
         if key in seen: continue
@@ -67,6 +67,7 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
         for i, u in enumerate(words(code)):
             pc = key[1] + i * 4; reloc = calls.get((key[0], pc))
             if reloc is not None:
+                direct_calls += 1
                 target_name, target = reloc
                 if target is not None:
                     if target in funcs: queue.append(target)
@@ -75,6 +76,7 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
                     external.append(target_name)
                     if target_name == 'bpf_tail_call': tails.append((name, hex(pc), target_name))
             elif u & 0xfc000000 == 0x94000000:
+                direct_calls += 1
                 imm = u & 0x03ffffff
                 if imm & (1 << 25): imm -= 1 << 26
                 target = (key[0], pc + imm * 4)
@@ -91,14 +93,15 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
             elif u & 0xfffffc1f == 0xd63f0000: blrs.append((name, hex(pc), 'BLR; target not classified'))
             elif u & 0xfffffc1f == 0xd61f0000: brs.append((name, hex(pc), 'BR; target not classified'))
     mask, nops, offsets, pair_valid = entry_pairs(funcs[entry][1])
+    ordinary_seed = direct_calls == 0 and not (tails or blrs or brs or unresolved or exits)
     if tails: verdict = 'named tail in direct-call closure: preserve full tail frame'
     elif blrs or brs or unresolved or exits: verdict = 'no named tail found; opaque control flow prevents a no-tail conclusion'
     else: verdict = 'no named tail/opaque branch in retained direct-call closure; candidate only, not final-P eligibility proof'
-    result.append(dict(app=metric['app'],entry=metric['symbol'],object=str(path),object_sha256=digest,reachable_functions=len(seen),named_tail_sites=len(tails),indirect_BLR_sites=len(blrs),indirect_BR_sites=len(brs),unresolved_direct_calls=len(unresolved),direct_branch_exit_sites=len(exits),external_call_names=','.join(sorted(set(external))),entry_pair_matcher_mask=mask,entry_pair_matcher_nop_words=nops,entry_pair_offsets=offsets,entry_pair_matcher_valid=pair_valid,classification=verdict,scope='retained run11 P before final LTO; not loaded B metadata, installed bytes, dynamic reachability or time'))
+    result.append(dict(app=metric['app'],entry=metric['symbol'],object=str(path),object_sha256=digest,reachable_functions=len(seen),direct_call_sites=direct_calls,call_free_seed_candidate=ordinary_seed,named_tail_sites=len(tails),indirect_BLR_sites=len(blrs),indirect_BR_sites=len(brs),unresolved_direct_calls=len(unresolved),direct_branch_exit_sites=len(exits),external_call_names=','.join(sorted(set(external))),entry_pair_matcher_mask=mask,entry_pair_matcher_nop_words=nops,entry_pair_offsets=offsets,entry_pair_matcher_valid=pair_valid,classification=verdict,scope='retained run11 P before final LTO; not loaded B metadata, installed bytes, dynamic reachability or time'))
     for kind, records in [('named tail', tails), ('indirect BLR', blrs), ('indirect BR', brs), ('unresolved direct call', unresolved), ('direct branch exit', exits)]:
         for caller, pc, detail in records:
             sites.append(dict(app=metric['app'],entry=metric['symbol'],caller=caller,object_pc=pc,kind=kind,detail=detail,object_sha256=digest))
 write('entry-tail-scope.tsv', result)
 write('entry-tail-boundaries.tsv', sites)
 for r in result:
-    print(r['app'], r['entry'], 'functions', r['reachable_functions'], 'tail', r['named_tail_sites'], 'BLR/BR', r['indirect_BLR_sites'], r['indirect_BR_sites'], 'mask', r['entry_pair_matcher_mask'])
+    print(r['app'], r['entry'], 'functions', r['reachable_functions'], 'calls', r['direct_call_sites'], 'call-free seed', r['call_free_seed_candidate'], 'tail', r['named_tail_sites'], 'BLR/BR', r['indirect_BLR_sites'], r['indirect_BR_sites'], 'mask', r['entry_pair_matcher_mask'])
