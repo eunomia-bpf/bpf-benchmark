@@ -345,3 +345,29 @@ The proof branch still appends the same final word at the same point before all 
 C4 consequently applies to ordinary exits even in the selected Tracee raw-exit wrapper, Katran and OTel entries for which C2 predicts no direct atomic-path effect. Its applicability does not depend on an ordinary helper call. The table does not show which exits survived frozen-IR re-emission, the frequency of taken tails or ordinary returns, or an installed instruction/time change. The actual new blob and installed code must supply those receipts later; no exact jited-size or nanosecond saving is inferred.
 
 Source review confirms that replacing this guarded block by the prior unconditional append reproduces every byte of the original main.rs. Before/after file SHA-256: ba913c669b5eac974eab2c530ee1d3cc243f69886364607457af336c9e515671 / fdfc423bcc144045d3948775962827d6cf84d121f10b2c7139fd8f35bac26102. C1 remains the separately documented frame/tail ownership issue; this change does not shrink its fixed frame or replace its mask handling. C3's placement candidate is unchanged. C4 source is implemented but unbuilt. C2's source acceptance21:17Z and PERF-owned combined-root rebuild are separate from runtime/root acceptance; this lane started none of that dependent work under the direct user's no-run instruction.
+
+
+## C1 tail scope, hot entries and existing B metadata (step 14)
+
+The coordinator21:17Z order puts C1 next. This step supplies the hot-entry scope for a common tail-aware frame rule. `entry_tail_scope.py` reads the retained run11 ELF objects, follows defined CALL26/raw-BL local edges and records named bpf_tail_call sites, opaque indirect branches and direct exits from a function. It does not invoke native-link, a compiler, verifier or guest. Its two small tables retain object hashes, static sites and the entry-pair matcher's predicted mask. `entry-tail-metadata-sources.tsv` adds eight source blocks for B's marker and kernel metadata path.
+
+Among the 11 selected entries, the direct-call closure has eight named tail sites in five entries: Cilium cil_from_container(3), OTel native_tracer_entry(2), Tracee raw-syscall exit(1), Tetragon generic_tracepoint_event(1), and generic_kprobe_process_filter(1). Their retained source shape needs full native-tail preservation unless later code removes those possible transfers. Six entries have no named tail in this census:
+
+| Entry | Reachable P functions | Entry-pair matcher mask before final LTO |
+|---|---:|---|
+| BCC sys_enter | 1 | 0x1 |
+| BCC sys_exit | 1 | 0xf |
+| BCC fentry_vfs_open | 1 | 0x0 |
+| BCC handle_switch | 1 | 0x3 |
+| Katran balancer_ingress | 3 | 0xf |
+| Tracee trace_sys_exit | 1 | 0xf |
+
+The census finds no BLR, BR, unresolved direct call or out-of-function direct branch in these retained closures. It expands ordinary defined calls, not helper callbacks or other programs reached through a tail. Normal producer flags already disable sibling-call optimization. Absence of a named tail here is **a candidate, not final linked-P eligibility**: frozen-IR re-emission can change code, and the proof's preserve-entry-abi choice can change which saves are delegated. The mask describes the current source matcher's pair rule, not a captured load-time ABI file. Positive tail sites are not dynamic tail counts either.
+
+The existing B path is concrete. companion.has_tail_call is set from source helper-call records. Direct native loading uses that flag (plus the x86 tail-count relocation case) to choose whether synthesized B contains a tail marker. The verifier structurally recognizes BPF_FUNC_tail_call and propagates tail_call_reachable through B subprogram calls to prog->aux. A kernel field therefore exists that could select frame shape, but **it describes submitted B and is not by itself evidence that final linked P lacks a transfer**. Current ARM native-link output has no corresponding runtime tail relocation fact for this choice. A two-instruction stub or clear B flag must not be equated with a native no-tail property.
+
+The coherent C1 candidate is narrower: preserve the full layout for possible outgoing native tails and exception boundaries/callbacks; use the delegated entry mask only when actual P and B's frame description agree that no native tail can abandon P's own restores. In that ordinary path, forced BPF-FP setup must also be absent or its x25 clobber separately preserved. Keep the outer FP/LR and x26 count-pointer prefix and PROLOGUE_OFFSET unchanged. A full-frame source can then restore its own fixed frame and enter a smaller-frame target at the same tail-entry point; the target owns its saves. An incoming tail alone does not require an outgoing-tail frame. This is source-level ABI reasoning, not a tested mixed-frame result.
+
+That rule uses code properties for every app, with the six entries above as source candidates. VFS open is the clearest small case: matched P has no own callee-save use, helper/local call or delegated entry mask. It does not justify deleting five saves for the five tail-bearing entries, assigning a nanosecond cost, or treating the whole 40 B source subset as already removable in a deployed root. No kernel/linker/loader edit is made. The existing kernel pre-commit hook was read: it permits only deletions apart from verifier-limit defines; a parent ARM freeze-open row does not change that submodule hook. No hook change or bypass was attempted.
+
+C4 source 9cd68c247e is delivered but unbuilt by this lane; C2 source f94376e8ed is coordinator-accepted and its combined-root rebuild is PERF-owned. C1's remaining implementation work is actual-P/marker agreement and coordinated frame selection under the current repository rules. This turn honors the direct no-run instruction and supplies no build, root, installed bytes or performance/verification result.
