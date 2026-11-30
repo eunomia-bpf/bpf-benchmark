@@ -12,7 +12,7 @@ noncomputable def widthCall : CC.Stmt := .Scall (some _t'213)
   [.Econst_int (8#32) CC.tuint]
 noncomputable def setWidth : CC.Stmt :=
   .Sset ___a64_l_width__1 (.Ecast (.Etempvar _t'213 CC.tuchar) CC.tuchar)
-noncomputable def next : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_583
+noncomputable def next : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_585
 noncomputable def body : CC.Stmt := .Ssequence (.Ssequence widthCall setWidth) next
 noncomputable def loop : CC.Stmt := .Sloop body .Sbreak
 noncomputable def rest : CC.Stmt := by

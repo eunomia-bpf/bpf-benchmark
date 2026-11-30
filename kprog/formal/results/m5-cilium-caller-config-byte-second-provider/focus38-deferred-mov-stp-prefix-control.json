@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-30T13:02:45.528958+00:00",
+  "parent_pid": 95807,
+  "parent_controller": "stage2-focus38",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPPrefix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "baseline_sha256": "30d075b5e3607b525a1c89a5167442daa108f32f7a9f4f64188d20c806272a98",
+      "label": "cilium-mov-stp-prefix-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_583": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_585",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "actual_label4": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    },
+    "actual_dispatch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "actual_width_call": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "scope": "Actualfocus38 negative676.209s reports MOVSTPPrefix only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. Exactlyone next583-to585 reference: actualPart034 label4 loop sequences widthcall148 and dispatch585; Part005585 is actualpairindex/setup Sloop, old583 is unrelatedtemp597 zero setter. ExistingactualParts extractor/index/setup fields identical, samewidth16steps+dispatch27steps=43/currentreachedfirstSTRheap/continuations/realwidthhelper/pairindex1/access1/load0/slots2/width8/guards unchanged. Sameworld/model/C/defaultlimits/resources/no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "0b144a4b19b079bfdf84cccdda9229e32c5709371c73b6f5e9e18aedcec964ab",
+  "publisher_sha256": "0cdee8a4e1852b2bd5ad0b4fc23b3a1c40179d4ad17e6af1fcf3d3126bf6b77d"
+}
