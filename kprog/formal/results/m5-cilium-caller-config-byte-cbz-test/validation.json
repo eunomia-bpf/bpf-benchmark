@@ -1,0 +1,177 @@
+{
+  "scope": "ORIGINAL Numeric branch_test(kind0,actualByte64,bit0) executes29 source transitions and derives returned int(answerByte) for BOTH zero/nonzero outcomes on SAME arbitraryheap",
+  "parent_commit": "0ec917326bb4f879ed794ecb27102533aa88c685",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCBZTest": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZTest.lean",
+      "sha256": "41bf23f964120500c64aaaa825cdb175222f7678cd7b3b71aa3a65b5440b7502"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-test/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-test/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.624500513076782,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZTest"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZTest"
+      ],
+      "exit": 0,
+      "seconds": 7.208260536193848,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.4052376747131348,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-test/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-test/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.17213773727417,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1864,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCBZTest": [
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "50cd5d770c3eac5612202fddedf5b103f0a785b2d012028d0cb3e53be6586872",
+      "exit": 1,
+      "reason": "Actual first CBZTest default512 nested simp failure does not identify source transition. Preserve FULL failed source/log/terminal, add exact original step index/typed statement diagnostics immediately before the same29 transitions, rethrow original failure. No semantic/statement/count/defaultlimit changes; isolate reported goal before repair."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "f92a9d1381095022668dfca91df25399219ea988e7fc2d014792107e0be44815",
+      "exit": 1,
+      "reason": "FULL diagnostic stage2 identifies actual ORIGINAL kind0 equality Sset transition19 as nested simp512 failure. Introduce exact small-step comparison using already kernel-checked scalar comparison and actual temp read. Other28 source transitions/public29/default200k512 unchanged; no native-match/answer/Run premise."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "39dff6dd9509c257284e5fbeff541efee317f388fa898bdfc124c8d77ef21251",
+      "exit": 1,
+      "reason": "Actual stage3 comparison helper kernel-checks; transition19 quote reports Unknown identifier byte-hygiene. ONLY reference existing local byte with Lean.mkIdent, unchanged proof/defaultlimits/29steps; FULL3 source/log/terminal archived."
+    },
+    {
+      "stage": 4,
+      "source_sha256": "de5981b21e977c8400a7e3c0ae8ee5469c0c81b2732062dda95223e76b16584c",
+      "exit": 1,
+      "reason": "Actual stage4 executes complete29 nonzero transitions and reports only missing local yes normalization: selected comparison temp in zero case already0, and final answer is opaque. ONLY include existing yes in read discharge and normalize endpoint answer with same established case; unchanged semantics/defaultlimits/count. FULL4 negative retained."
+    },
+    {
+      "stage": 5,
+      "source_sha256": "3a5e1a00066ec88319860e27896c35e270b0d0d510491d42f8c5791981193949",
+      "exit": 1,
+      "reason": "Actual stage5 parser/elaborator reports antiquoted Ident used as simpLemma at two newly added yes slots. ONLY parenthesize term antiquotations matching existing working broad simp yes slot. FULL5 source/log/terminal kept, same29/source semantics/defaults."
+    }
+  ],
+  "observations": "ORIGINAL Numeric branch_test(kind0,actualByte64,bit0) executes29 source transitions and derives returned int(answerByte) for BOTH zero/nonzero outcomes on SAME arbitraryheap. Original helper/params/case0 comparison, no fake native register state/selected answer/return/Run oracle. Original actual caller/branch dispatch/goto60-versus-fallthrough1c/currentnativeCBZ pairing and initialFFIworld/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
