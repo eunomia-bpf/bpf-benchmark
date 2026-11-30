@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T00:35:51Z",
+  "old_status": {
+    "utc": "2026-11-30T00:34:58Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:34:58Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "ef1b8838fd14517ae5550dfbeee4f90bf67cb5bd797087b8d6dbcbedae88fe0d",
+  "new_script_sha256": "d369ddf3b731debdf11e9aed58d2b2922109897fe6b5e382e32f736df7bec01b",
+  "new_parent_pid": 2905719,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteReadWrite": {
+      "path": "results/m5-cilium-caller-config-byte-read-write/Proof.lean",
+      "sha256": "94a0fca37e3be01e8e9fce1cf44c4cbeffdfa99e26f6cdc554e2289a238331c0"
+    }
+  },
+  "reason": "MetadataWrite FIRSTDirect1 stopped on existential binder parser before execution theorem; only exact syntax repair newDirect2. Reparent FIRST-unrun ReadWrite/source unchanged; preserve parent accepted CopyFrames1 and no accepted checks replay."
+}

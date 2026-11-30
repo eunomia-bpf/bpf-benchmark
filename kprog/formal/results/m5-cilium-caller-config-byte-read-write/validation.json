@@ -1,0 +1,153 @@
+{
+  "scope": "Compose original data dispatch/current pointer read/actual memcpy1/local unsigned-byte read and exits with metadata/tag0/preserve0/real W9 scalar stores and return",
+  "parent_commit": "c4f4e026b59a52159acbc6076b72bbe16fcd2e82",
+  "sources": {
+    "Arm64CiliumCallerConfigByteReadWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteReadWrite.lean",
+      "sha256": "04fdf661b895d0f3aab355664ff4bb7aa89d60a393a3c5c8103f1b92d53ddcd2"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-read-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-read-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.616636276245117,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteReadWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteReadWrite"
+      ],
+      "exit": 0,
+      "seconds": 3.0190415382385254,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.429873466491699,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-read-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-read-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.7442355155944824,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1857,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteReadWrite": [
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "94a0fca37e3be01e8e9fce1cf44c4cbeffdfa99e26f6cdc554e2289a238331c0",
+      "exit": 1,
+      "reason": "Actual first ReadWrite parser negatives: missing closing parenthesis in original pointer temporary width observer, plus mixed typed/untyped existential witness binders. Use original named temporary lets (same rfl source expansion) and nested effect/reached existentials; preserve full actual data/copy/metadata/write statement/defaults."
+    }
+  ],
+  "observations": "Compose original data dispatch/current pointer read/actual memcpy1/local unsigned-byte read and exits with metadata/tag0/preserve0/real W9 scalar stores and return. SAME StoreBytes plus ORIGINAL local allocation derive EVERY postcopy header/table/tag/SP read and word/tag write right; no postcopy frame or complete reader/writer Run is supplied. Raw actual byte-copy and selected-store witnesses retained separately, actual source/native world binding/initial FFIs/CBZ/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
