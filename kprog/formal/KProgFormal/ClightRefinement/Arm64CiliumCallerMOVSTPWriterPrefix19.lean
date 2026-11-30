@@ -59,17 +59,17 @@ theorem tag_source : tagBody = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_l_reg__71 CC.tulong)
           (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
-        (.Sset _t'544 (.Ecast (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)) parts.otherTag)
-      (.Sset ___a64_mwr_tag__2 (.Ecast (.Etempvar _t'544 CC.tuint) CC.tuchar))) := rfl
+        (.Sset _t'546 (.Ecast (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)) parts.otherTag)
+      (.Sset ___a64_mwr_tag__2 (.Ecast (.Etempvar _t'546 CC.tuint) CC.tuchar))) := rfl
 theorem arm_source : armBody = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)
           (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
-        (.Sset _t'545 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) parts.otherArm)
-      (.Sifthenelse (.Etempvar _t'545 CC.tint)
-        (.Sset _t'546 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
-        (.Sset _t'546 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tuint))))
-    (.Sset ___a64_mwr_arm__2 (.Ecast (.Ecast (.Etempvar _t'546 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
+        (.Sset _t'547 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) parts.otherArm)
+      (.Sifthenelse (.Etempvar _t'547 CC.tint)
+        (.Sset _t'548 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
+        (.Sset _t'548 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tuint))))
+    (.Sset ___a64_mwr_arm__2 (.Ecast (.Ecast (.Etempvar _t'548 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
 
 
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -95,14 +95,14 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
 private theorem one_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Econst_int (CC.Integers.Int.repr 1) CC.tint) = some (.Vint (1#32)) := rfl
 private theorem tag_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'544 = some (.Vint (4#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'544 CC.tuint) CC.tuchar) = some (.Vint (4#32)) := by
+    (read : le.get _t'546 = some (.Vint (4#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'546 CC.tuint) CC.tuchar) = some (.Vint (4#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem arm_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'546 = some (.Vint (0#32))) :
+    (read : le.get _t'548 = some (.Vint (0#32))) :
     CC.doEvalExpr ge e le memory
-      (.Ecast (.Ecast (.Etempvar _t'546 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
+      (.Ecast (.Ecast (.Etempvar _t'548 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
@@ -116,10 +116,10 @@ private theorem bool_true (memory : CC.Mem) :
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_mwr_arm__2 (CC.Val.Vint (0#32))
-    (CC.PTree.set _t'546 (CC.Val.Vint (0#32))
-      (CC.PTree.set _t'545 (CC.Val.Vint (1#32))
+    (CC.PTree.set _t'548 (CC.Val.Vint (0#32))
+      (CC.PTree.set _t'547 (CC.Val.Vint (1#32))
         (CC.PTree.set ___a64_mwr_tag__2 (CC.Val.Vint (4#32))
-          (CC.PTree.set _t'544 (CC.Val.Vint (4#32))
+          (CC.PTree.set _t'546 (CC.Val.Vint (4#32))
             (CC.PTree.set ___a64_l_reg__71 (CC.Val.Vlong (32#64))
               (CC.PTree.set ___a64_mwr_off__2 (CC.Val.Vlong (24#64)) le))))))
 
@@ -140,18 +140,18 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
     (h0 : id ≠ ___a64_mwr_off__2)
     (h1 : id ≠ ___a64_l_reg__71)
-    (h2 : id ≠ _t'544)
+    (h2 : id ≠ _t'546)
     (h3 : id ≠ ___a64_mwr_tag__2)
-    (h4 : id ≠ _t'545)
-    (h5 : id ≠ _t'546)
+    (h4 : id ≠ _t'547)
+    (h5 : id ≠ _t'548)
     (h6 : id ≠ ___a64_mwr_arm__2) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mwr_arm__2 id _ _ (Ne.symm h6),
-    CC.PTree.gso _t'546 id _ _ (Ne.symm h5),
-    CC.PTree.gso _t'545 id _ _ (Ne.symm h4),
+    CC.PTree.gso _t'548 id _ _ (Ne.symm h5),
+    CC.PTree.gso _t'547 id _ _ (Ne.symm h4),
     CC.PTree.gso ___a64_mwr_tag__2 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'544 id _ _ (Ne.symm h2),
+    CC.PTree.gso _t'546 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_l_reg__71 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_mwr_off__2 id _ _ (Ne.symm h0)]
 
@@ -162,16 +162,16 @@ theorem values (le : CC.TempEnv) :
   refine ⟨?_,?_,?_⟩
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_mwr_arm__2 ___a64_mwr_off__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'546 ___a64_mwr_off__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'545 ___a64_mwr_off__2 _ _ (by decide +kernel),
+      CC.PTree.gso _t'548 ___a64_mwr_off__2 _ _ (by decide +kernel),
+      CC.PTree.gso _t'547 ___a64_mwr_off__2 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_mwr_tag__2 ___a64_mwr_off__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'544 ___a64_mwr_off__2 _ _ (by decide +kernel),
+      CC.PTree.gso _t'546 ___a64_mwr_off__2 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_l_reg__71 ___a64_mwr_off__2 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_mwr_arm__2 ___a64_mwr_tag__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'546 ___a64_mwr_tag__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'545 ___a64_mwr_tag__2 _ _ (by decide +kernel)]
+      CC.PTree.gso _t'548 ___a64_mwr_tag__2 _ _ (by decide +kernel),
+      CC.PTree.gso _t'547 ___a64_mwr_tag__2 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     exact CC.PTree.gss _ _ _
