@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T14:51:14.419359+00:00",
+  "parent_pid": 118565,
+  "parent_controller": "stage2-focus46",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterGuard20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard20.lean",
+      "baseline_sha256": "ec0ea37ea29101f75c01847b6ff0b270f1926310e0d39483d3f880113ee8ec3c",
+      "label": "cilium-mov-stp-writer-guard20-repair1",
+      "bindings": {
+        "_t'13638": {
+          "new": "_t'13676",
+          "count": 12
+        },
+        "_t'524": {
+          "new": "_t'526",
+          "count": 10
+        },
+        "_t'482": {
+          "new": "_t'484",
+          "count": 3
+        },
+        "s_trusted_arm64_arm64_sim_xdp_386": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_382",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_387": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_383",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_464": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_463",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_prefix20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix20.lean",
+      "sha256": "c8e95c9c514b244801570e8af3d43a3e90dbe6d14f6516a8beb283dd94b831d1"
+    },
+    "actual_guard_sp": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus46 negative8.006s reports MOVSTPWriterGuard20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 ABI13676/guard526, originalSPbranch484bsrc and382cold/383-463loop; rebindstale13638/524/482 and386387464 exact12/10/3/1/1/1refs. Same9guardsteps/prefix28+9=37/actualMint8unsignedcurrentABI1read/tag4rejectXDP1/arm0selectSP/currentwholeheap/originalcoldXDP-pointeralternatives/SPbase-readsource/two-tempframe. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "1ad8e4c59bf19f6d12755482598453ca1e4a821e4ccba9ef70e7e264937e9539",
+  "publisher_sha256": "8056f16cf034c29016f20682231bb789e43b0e46bb5701c21853ce68baca8b5b"
+}
