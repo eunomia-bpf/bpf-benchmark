@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-30T02:50:02.618915+00:00",
+  "pid": 3053437,
+  "command": [
+    "taskset",
+    "-c",
+    "16-19",
+    "prlimit",
+    "--as=51539607552",
+    "--",
+    "make",
+    "-f",
+    "kprog/results/kernel-selftests-20261130/Makefile",
+    "build"
+  ],
+  "raw": "/workspaces/kprog-raw/perf/kernel-selftests-20261130",
+  "source_commit": "da49a8c9dc9e7d369730b85f71a05e9bc524f49a",
+  "preflight": "bash -n build.sh, existing canonical vmlinux, LLVM18; no recursive make -n"
+}

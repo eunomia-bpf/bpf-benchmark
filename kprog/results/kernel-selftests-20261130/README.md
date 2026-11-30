@@ -12,3 +12,25 @@ The build uses the existing kernel source, canonical x86 vmlinux/BTF, LLVM 18
 and two compile jobs. It neither boots a guest nor accesses the runtime image.
 Guest execution and its results remain pending. Build success alone is not a
 selftest pass or application-verification result.
+
+`fixtures` builds the upstream test modules and userspace fixtures expected
+by `test_progs`, against that same canonical kernel. `run` executes both
+stock test programs serially in a four-vCPU x86 KVM guest on CPUs 16–19.
+It records each program's unfiltered output, exit code and kernel log, and
+continues to the second suite if the first reports failure. It does not run
+the separate five-step-path evaluation or any timing workload.
+
+First build exited 2 at `progs/bpf_iter_tasks.c:98`: the generated header
+does not declare `bpf_copy_from_user_task_str`. `test_verifier` was built;
+`test_progs` was not. `build-first.log` preserves the complete build output.
+The canonical kernel defines `__bpf_kfunc` without declaration tags, while
+its bpftool emits kfunc prototypes only for those tags. The generated
+header's kfunc block is consequently empty, although the kernel's actual
+function and BTF registration exist.
+
+`headers` emits declarations from the actual canonical BTF for source-registered
+kfuncs into the one generated selftest `vmlinux.h`. Disabled/module functions
+absent from this vmlinux contribute no declaration. It changes no kernel,
+bpftool or stock-test source, and missing declarations still fail compilation.
+Its emitted count and before/after header hashes are recorded for review.
+The resumed build and guest execution have not yet completed.

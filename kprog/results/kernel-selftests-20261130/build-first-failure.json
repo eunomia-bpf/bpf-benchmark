@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-30T02:56:08.977439+00:00",
+  "exit_code": 2,
+  "test_verifier_built": true,
+  "test_progs_built": false,
+  "raw": "/workspaces/kprog-raw/perf/kernel-selftests-20261130",
+  "error": "bpf_iter_tasks.c:98 missing bpf_copy_from_user_task_str declaration",
+  "diagnosis": "Canonical source include/linux/btf.h __bpf_kfunc has no bpf_kfunc declaration tag; generated vmlinux.h BPF kfuncs block is empty. Kernel kfunc body and BTF registration exist. No kernel or stock-test source changed.",
+  "next": "Emit exact registered kfunc prototypes from canonical BTF into the existing generated vmlinux.h, then resume build in same output."
+}

@@ -4,6 +4,32 @@ ROOT := /workspaces/repository
 BASE := /workspaces/.agent-state/kprog-ck
 OUTPUT ?= /workspaces/kprog-raw/perf/kernel-selftests-20261130
 
-.PHONY: build
+.PHONY: build fixtures run headers
 build:
 	OUTPUT="$(OUTPUT)" bash kprog/results/kernel-selftests-20261130/build.sh
+
+headers:
+	$(CC) -Wall -Wextra -Werror -O2 \
+	-I$(BASE)/kernel-selftests-x86/tools/include \
+	kprog/results/kernel-selftests-20261130/kfunc_declarations.c \
+	$(BASE)/kernel-selftests-x86/tools/build/libbpf/libbpf.a -lelf -lz \
+	-o $(BASE)/kernel-selftests-x86/kfunc-declarations
+	python3 kprog/results/kernel-selftests-20261130/kfunc_headers.py "$(OUTPUT)"
+
+fixtures:
+	$(MAKE) -C vendor/linux-framework/tools/testing/selftests/bpf \
+	OUTPUT="$(BASE)/kernel-selftests-x86" O="$(BASE)/build-x86" \
+	KDIR="$(BASE)/build-x86" VMLINUX_BTF="$(BASE)/build-x86/vmlinux" \
+	CLANG=clang-18 LLVM_CONFIG=llvm-config-18 -j2 \
+	$(addprefix $(BASE)/kernel-selftests-x86/,bpf_testmod.ko bpf_test_no_cfi.ko bpf_test_modorder_x.ko bpf_test_modorder_y.ko bpf_test_rqspinlock.ko urandom_read liburandom_read.so sign-file uprobe_multi)
+
+run:
+	install -d "$(OUTPUT)/run"
+	exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -n -s 9; \
+	taskset -c 16-19 vng --run "$(BASE)/build-x86/arch/x86/boot/bzImage" \
+	--cwd "$(ROOT)" --rwdir "$(ROOT)" --rwdir "$(BASE)/kernel-selftests-x86" --rwdir "$(OUTPUT)" \
+	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
+	--disable-monitor --cpus 4 --memory 8G \
+	--append 'loglevel=4 panic=30 oops=panic' \
+	--exec 'bash $(ROOT)/kprog/results/kernel-selftests-20261130/guest.sh $(OUTPUT)/run' \
+	> "$(OUTPUT)/run/guest.log" 2>&1

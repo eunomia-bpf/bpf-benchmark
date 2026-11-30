@@ -13,3 +13,9 @@ verifier, native installation and XDP/TC TEST_RUN client. These are functional
 regressions, without timing or a benchmark change. All actual results remain
 pending until their raw logs are collected. ARM representation, application
 coverage, and kernel selftest coverage remain separate work.
+
+Host oracle passed after source commit `296aa08566`: full and sparse modes
+each covered all 72 tag/alias/partial-write/release/replant cases under UBSan.
+`host-passed/commands.json` preserves every compiler/run command and output;
+`result.json` identifies the exact header hash. This checks the shared C
+semantics, not the map-backed B's stock acceptance or real application coverage.
