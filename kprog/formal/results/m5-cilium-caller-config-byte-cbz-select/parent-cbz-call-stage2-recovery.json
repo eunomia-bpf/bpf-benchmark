@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T01:18:59Z",
+  "old_status": {
+    "utc": "2026-11-30T01:18:08Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:18:08Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "ae13f02bb78e8de541c850db3cf031c9c6816f9c7616019a6849ef6f6076012d",
+  "new_script_sha256": "42cd6e3c015476e954905fb456b6365af0c4aca7cab14ad14808a15f7715f57e",
+  "new_parent_pid": 2929869,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteCBZSelect": {
+      "path": "results/m5-cilium-caller-config-byte-cbz-select/Proof.lean",
+      "sha256": "844fd78c94781fd65f23191d05551614f95d22258f501cbe3b0879f517cf6f9c"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; actual caller1 ONLYopaquecontinuation failure archived and repaired stage2/defaultlimits. Preserve unchanged source and exact acceptedparent traces."
+}
