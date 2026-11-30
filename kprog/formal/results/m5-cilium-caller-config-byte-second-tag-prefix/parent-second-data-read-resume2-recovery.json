@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T01:59:12Z",
+  "old_status": {
+    "utc": "2026-11-30T01:57:55Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:57:55Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T01:57:55Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T01:57:55Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T01:57:54Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T01:57:54Z",
+              "state": "STOP-first-actual-direct1-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "21e6c98807e5b65bf8dc9fa0f43d54faee75087223284dbb5139b267717f97e7",
+  "new_script_sha256": "242692e47d4543436000ba093cae010a8fa0a3f0923ce50e2368716ef0cb7510",
+  "new_parent_pid": 2948488,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondTagPrefix": {
+      "path": "results/m5-cilium-caller-config-byte-second-tag-prefix/Proof.lean",
+      "sha256": "af1244b2f0a8c431b408b8e100a5b2abd61aa3d4d4ecdc61635a55fdc972b828"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; current actualPointer2 exactreachedwidthconditional repair only; source unchanged/fullstoppedparentrecords retained."
+}
