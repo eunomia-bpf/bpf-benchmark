@@ -26,7 +26,7 @@ private def parts : Parts := by
       unless actual.isAppOfArity ctor arity do
         throwError "original memset arm0/SP route changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_104)) none) ``CC.Stmt.Sifthenelse 3
+    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_103)) none) ``CC.Stmt.Sifthenelse 3
     let selected ← peel root[1]! ``CC.Stmt.Ssequence 2
     let setup ← peel selected[0]! ``CC.Stmt.Ssequence 2
     let rest ← peel selected[1]! ``CC.Stmt.Ssequence 2
@@ -53,10 +53,10 @@ private def armTest : CC.Expr := .Ebinop .Oeq (.Etempvar Arm64Program.___a64_mwr
   (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint
 private def otherArm : CC.Stmt := by
   run_tac do
-    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_104)) none))
+    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_103)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_memset_other_arm root.getAppArgs[2]!
 
-private theorem source : Arm64Program.s_kprog_arm64_program_memset_104 = .Sifthenelse armTest selected otherArm := rfl
+private theorem source : Arm64Program.s_kprog_arm64_program_memset_103 = .Sifthenelse armTest selected otherArm := rfl
 private theorem selected_source : selected = .Ssequence bsrcSetup spRest := rfl
 private theorem bsrc_source : bsrcSetup = .Ssequence bsrcChoice bsrcCopy := rfl
 private theorem rest_source : spRest = .Ssequence spSetup afterSp := rfl
@@ -72,7 +72,7 @@ def temps (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) : CC.TempEnv :=
 assignments, reaching the original SP setup with its saved continuation. -/
 theorem select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memset_104 k e le m)
+    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e le m)
       (.State handler spSetup (.Kseq afterSp k) e (selectedTemps le) m) := by
   apply internalRun_of_steps
   · simp +decide [source,selected_source,bsrc_source,rest_source,bsrcChoice,bsrcCopy,
@@ -148,7 +148,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0))
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_104 k e le m)
+    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e le m)
       (.State handler afterSp k e (temps le storage.sp.block storage.spValue) m) := by
   have carried : (selectedTemps le).get Arm64Program._entry = some (.Vptr entry.block 0) := by
     simpa +decide only [selectedTemps,CC.PTree.gso] using hentry
