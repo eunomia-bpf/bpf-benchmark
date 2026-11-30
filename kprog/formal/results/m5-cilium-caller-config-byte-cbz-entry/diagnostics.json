@@ -1,0 +1,14 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "c64b3737fe9b0ee0203fd2b06f4bda6255483fac6bef0061c905717119fc98c2",
+    "exit": 1,
+    "reason": "Actual CBZEntry1 frontend512 recursion while normalizing full findLabel for landing cache; downstream found kernel mismatch stems from failed cache. Walk ORIGINAL typed AST iteratively to cache ONLY exact control frames, with public found theorem still checked against upstream full findLabel (no semantics axiom/target premise). Remove redundant rfl after goto simp already closes goal. Same4steps/defaults/originaltarget."
+  },
+  {
+    "stage": 2,
+    "source_sha256": "f4e732efc1e5d49f656dbdefd82376990e8bab4e454f7c72810b17d0e369ce51",
+    "exit": 1,
+    "reason": "Actual Entry2 default200k timeout at isDefEq in cache traversal. Read ORIGINAL Function.mk body directly from its exported constant and traverse raw typed statement constructors/constants; avoid full function-record whnf and label isDefEq. Existing public found theorem still kernel-checks cache against mature findLabel, same4steps/defaultlimits/no added premise."
+  }
+]

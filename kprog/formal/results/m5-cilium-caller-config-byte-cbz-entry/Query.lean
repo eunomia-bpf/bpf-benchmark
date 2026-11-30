@@ -1,0 +1,7 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.found
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.found
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry.execute

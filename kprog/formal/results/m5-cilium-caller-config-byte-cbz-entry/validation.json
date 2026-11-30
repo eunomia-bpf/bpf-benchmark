@@ -1,0 +1,161 @@
+{
+  "scope": "Actual full caller findLabel resolves original goto18 with exact original continuation; quote original label18 loop/body/readCall/setRead/branch AST",
+  "parent_commit": "77a42455b8b3a8e3a286ede5089d3dd9cbe98e1d",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCBZEntry": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZEntry.lean",
+      "sha256": "07af927c7e95c74fe0ab44ba2649d791dfc6e32785529a7f4b8ac28e23a472e5"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-entry/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-entry/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.21312141418457,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZEntry"
+      ],
+      "exit": 0,
+      "seconds": 4.4932050704956055,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7019059658050537,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-entry/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-entry/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.350400924682617,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1862,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCBZEntry": [
+      "source",
+      "found",
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c64b3737fe9b0ee0203fd2b06f4bda6255483fac6bef0061c905717119fc98c2",
+      "exit": 1,
+      "reason": "Actual CBZEntry1 frontend512 recursion while normalizing full findLabel for landing cache; downstream found kernel mismatch stems from failed cache. Walk ORIGINAL typed AST iteratively to cache ONLY exact control frames, with public found theorem still checked against upstream full findLabel (no semantics axiom/target premise). Remove redundant rfl after goto simp already closes goal. Same4steps/defaults/originaltarget."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "f4e732efc1e5d49f656dbdefd82376990e8bab4e454f7c72810b17d0e369ce51",
+      "exit": 1,
+      "reason": "Actual Entry2 default200k timeout at isDefEq in cache traversal. Read ORIGINAL Function.mk body directly from its exported constant and traverse raw typed statement constructors/constants; avoid full function-record whnf and label isDefEq. Existing public found theorem still kernel-checks cache against mature findLabel, same4steps/defaultlimits/no added premise."
+    }
+  ],
+  "observations": "Actual full caller findLabel resolves original goto18 with exact original continuation; quote original label18 loop/body/readCall/setRead/branch AST. Four original control transitions reach real scalarW9 read call on SAME heap/live temps. No guessed target/selected branch/readerRun/oldworld execution oracle. Real current3unit reader entry/return, originalCBZ both outcomes/secondbyte fallthrough and initialFFIworld/wholeP/recount remain M5.",
+  "axiom_scope": "3 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
