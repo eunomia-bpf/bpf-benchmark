@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-30T20:39:03.506643+00:00",
+  "parent_pid": 197274,
+  "parent_controller": "stage2-focus75",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteCopy",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "baseline_sha256": "8a16a728d95676d87033b276fdb7cc5b2a61f7c5fd2f2dad062cb213adfe8320",
+      "label": "cilium-config-byte-copy-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_669": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_671",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerConfigByteFault",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean",
+      "baseline_sha256": "313dbcdf258df30993f292a7541106575f54603f0d4b3af3530ffaaef4ec8cf0",
+      "label": "cilium-config-byte-fault-repair1",
+      "bindings": {
+        "_t'624": {
+          "new": "_t'626",
+          "count": 5
+        },
+        "_t'13569": {
+          "new": "_t'13607",
+          "count": 5
+        },
+        "_t'626": {
+          "new": "_t'628",
+          "count": 5
+        },
+        "_t'627": {
+          "new": "_t'629",
+          "count": 5
+        },
+        "_t'625": {
+          "new": "_t'627",
+          "count": 5
+        },
+        "_t'623": {
+          "new": "_t'625",
+          "count": 1
+        },
+        "_t'606": {
+          "new": "_t'608",
+          "count": 2
+        },
+        "_t'13572": {
+          "new": "_t'13610",
+          "count": 1
+        },
+        "_t'13571": {
+          "new": "_t'13609",
+          "count": 1
+        },
+        "frame624": {
+          "new": "frame626",
+          "count": 3
+        },
+        "frame13569": {
+          "new": "frame13607",
+          "count": 3
+        },
+        "frame626": {
+          "new": "frame628",
+          "count": 3
+        },
+        "frame627": {
+          "new": "frame629",
+          "count": 3
+        },
+        "frame625": {
+          "new": "frame627",
+          "count": 3
+        },
+        "s_trusted_arm64_arm64_sim_xdp_591": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_593",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_592": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_594",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_608": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_610",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean",
+      "sha256": "cec7bea729d42ee840f4c061fd4b1d5f7f42942c8dd347784022a887ab6d461b"
+    },
+    "provider": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnProvider.lean",
+      "sha256": "df5968dc32fa3b4f754c78da3be53d47b9987cc02dc2197a1d8b81d40af889e7"
+    },
+    "actual_copy_fault": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "actual_label14": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "Actualfocus75 negative111.04429054260254s reports ConfigByteCopy+ConfigByteFault only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL8843charCopy+13463charFault/all5errorheaders/complete short errors/necessary failedstep contexts; FULLnormalizedlog retained with expanded22971charfault error and34204charcopy-error-warning block, no truncatedconsolefullgoalclaim. Read actualPart005593/594/610/671 and prior exactlabel14. Copy669to671 selects original width1 EF_memcpy1-1 branch with actualargs/local38/rawloadbytes-storebytes includingundef-pointerfragments-selfcopy/permissions-all-disjoint-loads-frame/readback, no resultoracle. Fault simultaneous9tempIDs30refs+5privateframenames15refs+3unfoldrefs, total48, bind current prefix608-13610-13609 and actual626-13607-628-629-627/call625/593-594-610. Same26steps realkind6entry+73fromGOT/currentheap/table+XDP reads derived from sameGOTstores/source6/callercontinuations, no externalreturn/faultfreeheapidentity/completedLOAD premise. No newaxiom/premise/model/C/defaultlimits/resources/acceptedcheck replay. FormalofflineLean only; latest20:32 ARM timing+verification permitted undercoordinator/PERF/ARMPERF, x86runs-code frozen. Both earlier linkedtable recovery and ADRPpublication-resume originalinequality retained.",
+  "script_sha256": "b513d2a8fa23a4945e4cadb54a198fe4aa15ea057b04dac0be1672a6c6a5c908",
+  "publisher_sha256": "13de18f6e2331b59e10dc8b33952090b444fec14e8c13526bfe90ef28d78a7b2"
+}

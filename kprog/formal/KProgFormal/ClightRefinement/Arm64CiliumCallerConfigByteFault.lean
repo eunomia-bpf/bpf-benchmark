@@ -30,13 +30,13 @@ private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
 noncomputable def call : CC.Stmt := by run_tac cache (← `(parts.call))
 private noncomputable def setFault : CC.Stmt := by run_tac cache (← `(parts.setFault))
 noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).set _t'624 (CC.Val.Vint 1)
-  let b := a.set _t'13569 (CC.Val.Vint 1)
-  let c := b.set _t'626 (CC.Val.Vint 1)
-  let d := c.set _t'627 (CC.Val.Vint 0)
-  d.set _t'625 (CC.Val.Vint 1)
+  let a := (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).set _t'626 (CC.Val.Vint 1)
+  let b := a.set _t'13607 (CC.Val.Vint 1)
+  let c := b.set _t'628 (CC.Val.Vint 1)
+  let d := c.set _t'629 (CC.Val.Vint 0)
+  d.set _t'627 (CC.Val.Vint 1)
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'623) procedure e (resultEnv le cell)
+  .Kcall (some _t'625) procedure e (resultEnv le cell)
     (.Kseq setFault (Arm64CiliumCallerConfigBytePrefix.checkContinuation k))
 
 private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
@@ -90,31 +90,31 @@ private theorem bool_int_literal (m : CC.Mem) :
     CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint m = some false ∧
     CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 1)) CC.tint m = some true := ⟨rfl,rfl⟩
 
-private theorem frame624 (le : CC.TempEnv) (value : CC.Val) :
-    (le.set _t'624 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
-    (le.set _t'624 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
-  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'624 ≠ ___a64_fault_tag__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'624 ≠ ___a64_fault_result__1)⟩
-private theorem frame13569 (le : CC.TempEnv) (value : CC.Val) :
-    (le.set _t'13569 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
-    (le.set _t'13569 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
-  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13569 ≠ ___a64_fault_tag__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13569 ≠ ___a64_fault_result__1)⟩
 private theorem frame626 (le : CC.TempEnv) (value : CC.Val) :
     (le.set _t'626 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
     (le.set _t'626 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
   exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'626 ≠ ___a64_fault_tag__1),
     CC.PTree.gso _ _ _ _ (by decide +kernel : _t'626 ≠ ___a64_fault_result__1)⟩
+private theorem frame13607 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'13607 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'13607 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13607 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13607 ≠ ___a64_fault_result__1)⟩
+private theorem frame628 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'628 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'628 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'628 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'628 ≠ ___a64_fault_result__1)⟩
+private theorem frame629 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'629 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'629 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'629 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'629 ≠ ___a64_fault_result__1)⟩
 private theorem frame627 (le : CC.TempEnv) (value : CC.Val) :
     (le.set _t'627 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
     (le.set _t'627 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
   exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'627 ≠ ___a64_fault_tag__1),
     CC.PTree.gso _ _ _ _ (by decide +kernel : _t'627 ≠ ___a64_fault_result__1)⟩
-private theorem frame625 (le : CC.TempEnv) (value : CC.Val) :
-    (le.set _t'625 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
-    (le.set _t'625 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
-  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'625 ≠ ___a64_fault_tag__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'625 ≠ ___a64_fault_result__1)⟩
 
 private theorem initial_tag (le : CC.TempEnv) (cell : CC.Block) :
     (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).get ___a64_fault_tag__1 = some (CC.Val.Vint 6) := by
@@ -124,10 +124,10 @@ private theorem initial_fault (le : CC.TempEnv) (cell : CC.Block) :
     (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).get ___a64_fault_result__1 = some (CC.Val.Vint 0) := by
   unfold Arm64CiliumCallerConfigBytePrefix.resultEnv
   rw [CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_fault_tag__1 ≠ ___a64_fault_result__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'606 ≠ ___a64_fault_result__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'606 ≠ ___a64_fault_result__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13572 ≠ ___a64_fault_result__1),
-    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13571 ≠ ___a64_fault_result__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'608 ≠ ___a64_fault_result__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'608 ≠ ___a64_fault_result__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13610 ≠ ___a64_fault_result__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13609 ≠ ___a64_fault_result__1),
     CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_reg__78 ≠ ___a64_fault_result__1)]
   exact CC.PTree.gss _ _ _
 
@@ -152,9 +152,9 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic|
-        simp only [s_trusted_arm64_arm64_sim_xdp_591,s_trusted_arm64_arm64_sim_xdp_592,s_trusted_arm64_arm64_sim_xdp_608,
+        simp only [s_trusted_arm64_arm64_sim_xdp_593,s_trusted_arm64_arm64_sim_xdp_594,s_trusted_arm64_arm64_sim_xdp_610,
           CC.doStep,neq4,neq7,eq1,eq0,not_zero,not_cast_zero,temp_value,CC.typeof,
-          (frame624 _ _).1,(frame624 _ _).2,(frame13569 _ _).1,(frame13569 _ _).2,(frame626 _ _).1,(frame626 _ _).2,(frame627 _ _).1,(frame627 _ _).2,(frame625 _ _).1,(frame625 _ _).2,
+          (frame626 _ _).1,(frame626 _ _).2,(frame13607 _ _).1,(frame13607 _ _).2,(frame628 _ _).1,(frame628 _ _).2,(frame629 _ _).1,(frame629 _ _).2,(frame627 _ _).1,(frame627 _ _).2,
           xdp_value $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `block) $(Lean.mkIdent `binding) $(Lean.mkIdent `read),
           (bool_int $(Lean.mkIdent `memory)).1,(bool_int $(Lean.mkIdent `memory)).2,
           (bool_int_literal $(Lean.mkIdent `memory)).1,(bool_int_literal $(Lean.mkIdent `memory)).2,

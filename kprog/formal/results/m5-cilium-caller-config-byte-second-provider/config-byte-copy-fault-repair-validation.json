@@ -1,0 +1,194 @@
+{
+  "utc": "2026-11-30T20:40:24.779561+00:00",
+  "scope": "Actualfocus75 negative111.04429054260254s reports ConfigByteCopy+ConfigByteFault only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL8843charCopy+13463charFault/all5errorheaders/complete short errors/necessary failedstep contexts; FULLnormalizedlog retained with expanded22971charfault error and34204charcopy-error-warning block, no truncatedconsolefullgoalclaim. Read actualPart005593/594/610/671 and prior exactlabel14. Copy669to671 selects original width1 EF_memcpy1-1 branch with actualargs/local38/rawloadbytes-storebytes includingundef-pointerfragments-selfcopy/permissions-all-disjoint-loads-frame/readback, no resultoracle. Fault simultaneous9tempIDs30refs+5privateframenames15refs+3unfoldrefs, total48, bind current prefix608-13610-13609 and actual626-13607-628-629-627/call625/593-594-610. Same26steps realkind6entry+73fromGOT/currentheap/table+XDP reads derived from sameGOTstores/source6/callercontinuations, no externalreturn/faultfreeheapidentity/completedLOAD premise. No newaxiom/premise/model/C/defaultlimits/resources/acceptedcheck replay. FormalofflineLean only; latest20:32 ARM timing+verification permitted undercoordinator/PERF/ARMPERF, x86runs-code frozen. Both earlier linkedtable recovery and ADRPpublication-resume originalinequality retained.",
+  "negative": {
+    "utc": "2026-11-30T20:39:03.583042+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 111.04429054260254,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerConfigByteCopy": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+        "sha256": "8a16a728d95676d87033b276fdb7cc5b2a61f7c5fd2f2dad062cb213adfe8320"
+      },
+      "reported-Arm64CiliumCallerConfigByteFault": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean",
+        "sha256": "313dbcdf258df30993f292a7541106575f54603f0d4b3af3530ffaaef4ec8cf0"
+      }
+    },
+    "log_sha256": "5273e30183c7754bb647ec7ccbdb71119fc54839910f8261515497cd2079a798"
+  },
+  "repairs": {
+    "Arm64CiliumCallerConfigByteCopy": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "31af4295860adc2c691aec1244d65c0029334b32806d59dbc4746ab76cd652d0",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_669": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_671",
+          "count": 1
+        }
+      }
+    },
+    "Arm64CiliumCallerConfigByteFault": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean",
+      "sha256": "ea8fea53c1c2a5a41a5badb047fa94863092748ff298c727d999e169ed6b742c",
+      "bindings": {
+        "_t'624": {
+          "new": "_t'626",
+          "count": 5
+        },
+        "_t'13569": {
+          "new": "_t'13607",
+          "count": 5
+        },
+        "_t'626": {
+          "new": "_t'628",
+          "count": 5
+        },
+        "_t'627": {
+          "new": "_t'629",
+          "count": 5
+        },
+        "_t'625": {
+          "new": "_t'627",
+          "count": 5
+        },
+        "_t'623": {
+          "new": "_t'625",
+          "count": 1
+        },
+        "_t'606": {
+          "new": "_t'608",
+          "count": 2
+        },
+        "_t'13572": {
+          "new": "_t'13610",
+          "count": 1
+        },
+        "_t'13571": {
+          "new": "_t'13609",
+          "count": 1
+        },
+        "frame624": {
+          "new": "frame626",
+          "count": 3
+        },
+        "frame13569": {
+          "new": "frame13607",
+          "count": 3
+        },
+        "frame626": {
+          "new": "frame628",
+          "count": 3
+        },
+        "frame627": {
+          "new": "frame629",
+          "count": 3
+        },
+        "frame625": {
+          "new": "frame627",
+          "count": 3
+        },
+        "s_trusted_arm64_arm64_sim_xdp_591": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_593",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_592": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_594",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_608": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_610",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerConfigByteCopy": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1079866886138916,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "Arm64CiliumCallerConfigByteFault": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean"
+      ],
+      "exit": 0,
+      "seconds": 78.9611268043518,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused76/root/public pending; M5 open."
+}
