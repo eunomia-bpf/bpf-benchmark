@@ -12,16 +12,16 @@ open Arm64CiliumCallerInitializers (Cells)
 
 private theorem select_width (le : CC.TempEnv) (xdp abi : BitVec 8) :
     (Arm64CiliumCallerConfigByteDataSelect.resultEnv le xdp abi).get ___a64_l_width__4 = le.get ___a64_l_width__4 := by
-  change CC.PTree.get ___a64_l_width__4 ((((le.set _t'13542 (.Vint (xdp.setWidth 32))).set _t'687 (.Vint (0#32))).set
-    _t'13534 (.Vint (abi.setWidth 32))).set _t'686 (.Vint (0#32))) = _
+  change CC.PTree.get ___a64_l_width__4 ((((le.set _t'13580 (.Vint (xdp.setWidth 32))).set _t'690 (.Vint (0#32))).set
+    _t'13572 (.Vint (abi.setWidth 32))).set _t'689 (.Vint (0#32))) = _
   simp (disch := decide +kernel) only [CC.PTree.gso]
 private theorem pointer_width (le : CC.TempEnv) (cell src : CC.Block) :
     (Arm64CiliumCallerConfigByteDataPointer.resultEnv le cell src).get ___a64_l_width__4 = le.get ___a64_l_width__4 := by
   let a := le.set ___a64_l_reg__93 (.Vlong (8#64))
-  let b := a.set _t'13503 (.Vptr cell 0)
-  let c := b.set _t'13504 (.Vptr src 0)
-  let d := c.set _t'685 (.Vptr src 0)
-  let f := (d.set _t'685 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
+  let b := a.set _t'13541 (.Vptr cell 0)
+  let c := b.set _t'13542 (.Vptr src 0)
+  let d := c.set _t'688 (.Vptr src 0)
+  let f := (d.set _t'688 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
   change ((f.set ___kprog_a64_lb_addr__8 (.Vptr src 0)).set
     ___kprog_a64_lb_width__8 (.Vint (1#32))).get ___a64_l_width__4 = _
   simp (disch := decide +kernel) only [a,b,c,d,f,CC.PTree.gso]
