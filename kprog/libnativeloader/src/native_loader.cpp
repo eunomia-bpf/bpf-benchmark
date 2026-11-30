@@ -3564,7 +3564,24 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
             "generate-post",arch,native_object_path.string(),symbol_name,(proof_job/"metadata.json").string(),
             (proof_job/"generated").string(),linked.linker.string()};
         const int status = native_loader_detail::run_subprocess(command,proof_job/"generation.log");
-        if (status) fail("B generation failed (status="+std::to_string(status)+"); see "+(proof_job/"generation.log").string());
+        if (status) {
+            std::string reason = "B generation failed (status=" + std::to_string(status) + ")";
+            if (status < 0) reason += ": " + std::string(std::strerror(errno));
+            // /tmp disappears at guest shutdown. Retain both Python's traceback
+            // and captured compiler/linker output in the existing verdict line.
+            for (const auto &path : {proof_job/"generation.log", proof_job/"generated/commands.jsonl"}) {
+                std::ifstream evidence(path);
+                if (!evidence) {
+                    if (path.filename() == "generation.log") reason += "; cannot read " + path.string();
+                    continue;
+                }
+                std::ostringstream text;
+                text << evidence.rdbuf();
+                reason += "\n" + path.filename().string() + ":\n" + text.str();
+                if (evidence.bad()) reason += "\n[evidence read failed]";
+            }
+            fail(reason);
+        }
         std::ifstream input(proof_job/"generated/artifacts.json");
         std::ostringstream artifact_text; artifact_text << input.rdbuf();
         if (!input || input.bad()) fail("read post generation artifacts");
