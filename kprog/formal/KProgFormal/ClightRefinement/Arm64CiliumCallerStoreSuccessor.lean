@@ -14,10 +14,10 @@ open Arm64CiliumCallerInitializers (Cells)
 open Arm64CiliumCallerSPPreindex (delta)
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 s_trusted_arm64_arm64_sim_xdp_150 s_trusted_arm64_arm64_sim_xdp_151
+  .Kloop1 s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147
     (.Kloop1 Arm64CiliumCallerWidthPrefix.body .Sbreak (.Kseq Arm64CiliumCallerWidthPrefix.rest k))
 
-theorem break_source : s_trusted_arm64_arm64_sim_xdp_151 = .Sbreak := rfl
+theorem break_source : s_trusted_arm64_arm64_sim_xdp_147 = .Sbreak := rfl
 
 /-- Leave the two actual loops after the postindex statement has finished. -/
 theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :

@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-30T11:59:47.003847+00:00",
+  "parent_pid": 85178,
+  "parent_controller": "stage2-focus34",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterTail",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "baseline_sha256": "947729655cd4cb1c19774d4ebd32e1bef403f3ae8aa6e2378d057aaa7fbd07f2",
+      "label": "cilium-mov-writer-tail-repair1",
+      "bindings": {
+        "_t'13859": {
+          "new": "_t'13897",
+          "count": 5
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerStoreSuccessor",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean",
+      "baseline_sha256": "f68d0f2e9a6af276781a840289c695f3a3962023450a56f776da706ff7c0ae11",
+      "label": "cilium-store-successor-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_150": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_146",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_151": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_147",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "mov_address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean",
+      "sha256": "a275140bd5e467e93effcb3e269f78610d4004c5e6925c214cd99de4dd155cf0"
+    },
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "postindex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerPostindex.lean",
+      "sha256": "9718bc0975f7eabf3b3bbb32378873a188ee5ee3f5bfff3a0ae8291a114e4b8c"
+    }
+  },
+  "scope": "Fullfocused34 actualnegative36.549s ALL2reports MOVTail/StoreSuccessor. Archive/fsync FULLProvider+ALLreportedfailedsources/terminal/log BEFOREANYedit. MOVTail exactly5SPtemp13859-to13897 and142break-to138reference, actualPart004137rest/138break, retaincurrentSPread/coldbranch/original12steps/3loopexits/cachewordpayloadtagframes/reachedrights/heap/TempEnv/StarE0. StoreSuccessor actualWidthPrefix.next loop146/147, replace150bodyref1 and151breakrefs2; preserveactual5exitsteps/16postindex+exits/fullprovidertrace/arbitraryreturnedheap/allcurrentstore/read/framewitnesses. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "969d14c52c60ec79d72f3b43f1cdd8a6807e07e18f77a3fe0ebd875e67110dcc",
+  "publisher_sha256": "4c4a9674c2d9ba4b7908ad1fd69d34a2e384275cc98ff9cb9521470d3f022b97"
+}
