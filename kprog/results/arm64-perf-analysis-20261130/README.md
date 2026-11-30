@@ -102,3 +102,34 @@ The larger raw shape contributes54.4% of this difference; it plus trace_sys_ente
 The ARM larger raw shape is independently resolved to tracepoint__raw_syscalls__sys_exit by semantic tag63696dbb67b3069f; smaller is entry/tag0de68a30ef7f7a4c. `tracee-current-ELF-provenance.tsv` recomputes the kernel-style map-normalized tags from the current retained ELF and records whole-object hashes. Both ARM symbols match the timed native originals. The current x86 ELF produces tags3c549bd941f8fb07/906a0edf2aca156a, which do **not** match timed tags42088bd94d9b148c/805bc16b4b998d1f. Therefore this step labels the x86 raw portions by relative bytecode shape and does not claim exact source-symbol correspondence from that ELF. The mismatch may involve object version or target CO-RE relocation state; no cause is inferred. ELF symbol size and post-verifier translated length are distinct stages and need not match.
 
 This provenance result narrows the existing artifact dependency: exact x86 raw-wrapper source comparison needs retained load inputs/BPF ELF or installed dumps matching42088bd94d9b148c and805bc16b4b998d1f, in addition to the outstanding ARM installed/proof/plan evidence. Only already-existing evidence is requested. No new runtime capture or production correction is justified by this step alone.
+
+## Fixed-callee call lowering (step 4)
+
+With no newer resume order or artifact locator, this step traces the reference call path and reads selected retained P relocations. `call_lowering.py` reads ELF metadata and `git show` source text only. `helper-call-sites.tsv` records542 CALL26 relocation sites in the11previously audited functions; `helper-call-summary.tsv` partitions them by source lowering. These counts include cold branches, debug paths and work later LTO can remove. They are neither dynamic calls nor a census of installed code or every reachable callee.
+
+`call-lowering-sources.tsv` pins the source hashes and line anchors to reference efda1c107 and its recorded kernel83e0fabe355d6cf682ba9ce2bb575f1ee1214a16:
+
+- ARM main.rs:1429-1434 builds a constant address inx10 with arm64_mov_imm64_sequence and appends BLRx10. The helper address is already known; this is a fixed-callee indirect instruction, **not** runtime helper-ID dispatch or evidence of wrong map binding.
+- ARM rewrite result at main.rs:2804 returns an empty ordinary relocation vector. Loader invoke_native_link requests the relocation file and uploads that output; there is no ordinary call relocation from this ARM rewrite for the kernel to shorten once it knows the installed PC.
+- x86 HelperCallRel32 retains a fixed target in a sideband relocation and emits a direct relative call patched at executable placement.
+- The reference ARM kernel's should_emit_indirect_call at line214 and emit_call at247 choose a direct BL when the target is within the architectural128MiB branch range; otherwise they use address materialization and BLR. The same recorded kernel also supports BPF_NATIVE_RELOC_ARM64_CALL with a range-safe long-call case. Its presence does not prove that the ordinary ARM native-link path emits that relocation: the reference result above is empty.
+
+This is a concrete common linker **codegen-policy asymmetry**, recorded asC3 in findings.tsv. It is not a memory-safety or binding-correctness defect. The design's compilation step3 binds helpers/maps and compares native LTO with kernel do_misc_fixups/JIT. A bound fixed callee can still be called indirectly without violating semantics; the opportunity to use direct calls depends on final placement. A general correction, if later authorized, would preserve target identity to placement, choose direct BL only when in range, and retain a range-safe long call otherwise. It needs no application/program selector. No frozen source or relocation protocol was changed here.
+
+| Retained P function | Ordinary external sites before further LTO | Lookup-plan-dependent sites | Current-task sites inlined by linker | Tail sites inlined by linker |
+|---|---:|---:|---:|---:|
+| BCC sys_enter | 4 | 0 | 0 | 0 |
+| BCC sys_exit | 4 | 3 | 1 | 0 |
+| BCC handle_switch | 6 | 4 | 0 | 0 |
+| BCC fentry_vfs_open | 0 | 0 | 0 | 0 |
+| Cilium cil_from_container | 16 | 6 | 0 | 3 |
+| Katran balancer_ingress | 16 | 66 | 0 | 0 |
+| OTel native_tracer_entry | 41 | 20 | 1 | 2 |
+| Tracee raw syscall exit | 0 | 1 | 2 | 1 |
+| Tracee trace_sys_exit | 17 | 33 | 5 | 0 |
+
+Tetragon's two selected functions and CPU/local-call categories are in the summary table. A map lookup can become inline array code, a typed fixed callee, or a generic helper according to its actual plan. Thus lookup counts are not generic-dispatch counts. Likewise ordinary external counts are not surviving fixed-call counts: for example OTel includes27 trace_printk source relocations, and BCC sys_enter includes the filter_cg branch. Neither is assumed live after frozen-global folding.
+
+The high-priority negative inference is useful: the short Tracee raw-exit P has zero ordinary external call sites. Its two current-task calls have explicit inline handling; tail dispatch has explicit inline handling; its map lookup lies in the compatibility branch shown in code-evidence.md. Therefore ordinary helper-call instruction overhead **in that wrapper** is not an established explanation for the dominant80.20ns contribution gap. Target work remains inclusive and unobserved, and the map branch's frequency is not recorded. Similarly C3 does not explain BCC fentry_vfs_open, which has no call relocation. Their atomic/frame/tail-target candidates and missing installed artifacts remain separate.
+
+No actual run11 native/JIT call span or final selected call instruction is observed. Do not infer that a particular call was in range, that the kernel used BL, or that shortening would deliver a measured benefit. This step adds source-level applicability and excludes an overbroad explanation; it does not close the full runtime cause.

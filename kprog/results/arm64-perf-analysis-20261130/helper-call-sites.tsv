@@ -1,0 +1,543 @@
+app	object	caller	entry_offset	section_offset	word	target	addend	classification
+bcc	syscount.native.o	sys_enter	0x8	0x8	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_enter	0x30	0x30	00000094	bpf_current_task_under_cgroup	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_enter	0x58	0x58	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_enter	0x74	0x74	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_exit	0x2c	0xcc	00000094	bpf_current_task_under_cgroup	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_exit	0x34	0xd4	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_exit	0xc4	0x164	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	syscount.native.o	sys_exit	0xd0	0x170	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_exit	0x124	0x1c4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	syscount.native.o	sys_exit	0x158	0x1f8	00000094	bpf_get_current_task	0	current-task inline
+bcc	syscount.native.o	sys_exit	0x190	0x230	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+bcc	syscount.native.o	sys_exit	0x1ac	0x24c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	runqlat.native.o	handle_switch	0x30	0x30	00000094	bpf_current_task_under_cgroup	0	ordinary external before further LTO: materialize + BLR
+bcc	runqlat.native.o	handle_switch	0x94	0x94	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+bcc	runqlat.native.o	handle_switch	0xb0	0xb0	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+bcc	runqlat.native.o	handle_switch	0xd0	0xd0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	runqlat.native.o	handle_switch	0xdc	0xdc	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+bcc	runqlat.native.o	handle_switch	0x11c	0x11c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	runqlat.native.o	handle_switch	0x1d0	0x1d0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	runqlat.native.o	handle_switch	0x2fc	0x2fc	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+bcc	runqlat.native.o	handle_switch	0x318	0x318	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+bcc	runqlat.native.o	handle_switch	0x428	0x428	00000094	bpf_map_delete_elem	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0xa0	0xdd80	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0xe0	0xddc0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0x130	0xde10	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x148	0xde28	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0x170	0xde50	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x184	0xde64	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0x230	0xdf10	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0x25c	0xdf3c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x350	0xe030	00000094	bpf_perf_event_output	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x374	0xe054	00000094	bpf_skb_pull_data	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x39c	0xe07c	00000094	bpf_skb_pull_data	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x3d0	0xe0b0	00000094	bpf_tail_call	0	tail-call inline
+cilium	bpf_lxc.native.o	cil_from_container	0x44c	0xe12c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+cilium	bpf_lxc.native.o	cil_from_container	0x484	0xe164	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x498	0xe178	00000094	bpf_tail_call	0	tail-call inline
+cilium	bpf_lxc.native.o	cil_from_container	0x4e0	0xe1c0	00000094	bpf_tail_call	0	tail-call inline
+cilium	bpf_lxc.native.o	cil_from_container	0x50c	0xe1ec	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x544	0xe224	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x588	0xe268	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x5c4	0xe2a4	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x5ec	0xe2cc	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x620	0xe300	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x644	0xe324	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x66c	0xe34c	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+cilium	bpf_lxc.native.o	cil_from_container	0x694	0xe374	00000094	bpf_skb_load_bytes	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x44	0x194	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x43c	0x58c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x468	0x5b8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x494	0x5e4	00000094	bpf_get_smp_processor_id	0	CPU inline if layout fact supplied
+katran	balancer.native.o	balancer_ingress	0x4a8	0x5f8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x4c8	0x618	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x504	0x654	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x5f4	0x744	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x680	0x7d0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x704	0x854	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x774	0x8c4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x7a0	0x8f0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x7cc	0x91c	00000094	bpf_get_smp_processor_id	0	CPU inline if layout fact supplied
+katran	balancer.native.o	balancer_ingress	0x7e0	0x930	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x800	0x950	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x83c	0x98c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x8fc	0xa4c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x980	0xad0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x9bc	0xb0c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xa60	0xbb0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xab4	0xc04	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xb18	0xc68	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xb54	0xca4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xc1c	0xd6c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xc34	0xd84	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0xc80	0xdd0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xc8c	0xddc	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0xcdc	0xe2c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xcec	0xe3c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xd08	0xe58	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xd3c	0xe8c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xd60	0xeb0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xd78	0xec8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xda8	0xef8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xddc	0xf2c	00000094	bpf_xdp_adjust_head	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0xe7c	0xfcc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xeb4	0x1004	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xec0	0x1010	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0xf34	0x1084	00000094	<section>	112	local-call relocation; ordinary BL
+katran	balancer.native.o	balancer_ingress	0xf3c	0x108c	00000094	<section>	0	local-call relocation; ordinary BL
+katran	balancer.native.o	balancer_ingress	0xf70	0x10c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xf94	0x10e4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0xfe0	0x1130	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0xff4	0x1144	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1048	0x1198	00000094	bpf_xdp_adjust_head	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1124	0x1274	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x117c	0x12cc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x11a0	0x12f0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x11b4	0x1304	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x129c	0x13ec	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x12a8	0x13f8	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x12f0	0x1440	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1338	0x1488	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x135c	0x14ac	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1370	0x14c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x13dc	0x152c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x13f4	0x1544	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1440	0x1590	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x144c	0x159c	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x149c	0x15ec	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x14ac	0x15fc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x14c8	0x1618	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x14fc	0x164c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1520	0x1670	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1538	0x1688	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1564	0x16b4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1594	0x16e4	00000094	bpf_xdp_adjust_head	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x15d0	0x1720	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1608	0x1758	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1614	0x1764	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1694	0x17e4	00000094	<section>	0	local-call relocation; ordinary BL
+katran	balancer.native.o	balancer_ingress	0x16c8	0x1818	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x16ec	0x183c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1738	0x1888	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x174c	0x189c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1794	0x18e4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x17e4	0x1934	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1804	0x1954	00000094	bpf_xdp_adjust_head	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1820	0x1970	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1860	0x19b0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x18a4	0x19f4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x18dc	0x1a2c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1ac0	0x1c10	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1afc	0x1c4c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1b08	0x1c58	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+katran	balancer.native.o	balancer_ingress	0x1b50	0x1ca0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+katran	balancer.native.o	balancer_ingress	0x1ba0	0x1cf0	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x18	0x1a948	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x28	0x1a958	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x50	0x1a980	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xbc	0x1a9ec	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xdc	0x1aa0c	00000094	bpf_get_current_comm	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xf8	0x1aa28	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x120	0x1aa50	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x148	0x1aa78	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x1b4	0x1aae4	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x1d4	0x1ab04	00000094	bpf_get_current_comm	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x1f0	0x1ab20	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x220	0x1ab50	00000094	bpf_get_stackid	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x240	0x1ab70	00000094	bpf_get_current_task	0	current-task inline
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x344	0x1ac74	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x3c4	0x1acf4	00000094	bpf_get_stackid	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x3e4	0x1ad14	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x41c	0x1ad4c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x45c	0x1ad8c	00000094	bpf_tail_call	0	tail-call inline
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x4a8	0x1add8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x4bc	0x1adec	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x4f4	0x1ae24	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x580	0x1aeb0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x5dc	0x1af0c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x618	0x1af48	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x660	0x1af90	00000094	bpf_tail_call	0	tail-call inline
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x69c	0x1afcc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x6a4	0x1afd4	00000094	bpf_ktime_get_ns	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x794	0x1b0c4	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x7b8	0x1b0e8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x7f4	0x1b124	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x828	0x1b158	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x844	0x1b174	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x8bc	0x1b1ec	00000094	bpf_perf_event_output	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x8e0	0x1b210	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x93c	0x1b26c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x984	0x1b2b4	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x9b8	0x1b2e8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x9cc	0x1b2fc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xa04	0x1b334	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xa18	0x1b348	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xa4c	0x1b37c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xa90	0x1b3c0	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xad4	0x1b404	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xb18	0x1b448	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xb58	0x1b488	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xbb0	0x1b4e0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xc00	0x1b530	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xcb8	0x1b5e8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xcfc	0x1b62c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xd38	0x1b668	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xd74	0x1b6a4	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xdb8	0x1b6e8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xdfc	0x1b72c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xe38	0x1b768	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xe78	0x1b7a8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xec0	0x1b7f0	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xf04	0x1b834	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xf4c	0x1b87c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xf90	0x1b8c0	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0xfd4	0x1b904	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x1014	0x1b944	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x1040	0x1b970	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x10a8	0x1b9d8	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	0x10ec	0x1ba1c	00000094	bpf_trace_printk	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	tracepoint__raw_syscalls__sys_exit	0x20	0x3ae0	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	tracepoint__raw_syscalls__sys_exit	0x34	0x3af4	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	tracepoint__raw_syscalls__sys_exit	0x50	0x3b10	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	tracepoint__raw_syscalls__sys_exit	0x70	0x3b30	00000094	bpf_tail_call	0	tail-call inline
+tracee	tracee.native.o	trace_sys_exit	0x30	0x81a0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x48	0x81b8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x7c	0x81ec	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	trace_sys_exit	0xa8	0x8218	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0xc4	0x8234	00000094	bpf_ktime_get_boot_ns	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0xcc	0x823c	00000094	bpf_get_smp_processor_id	0	CPU inline if layout fact supplied
+tracee	tracee.native.o	trace_sys_exit	0xd4	0x8244	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	trace_sys_exit	0xec	0x825c	00000094	bpf_get_current_task_btf	0	current-task inline
+tracee	tracee.native.o	trace_sys_exit	0xf0	0x8260	00000094	bpf_task_pt_regs	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x134	0x82a4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x160	0x82d0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x180	0x82f0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x194	0x8304	00000094	bpf_get_current_cgroup_id	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x218	0x8388	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x26c	0x83dc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x278	0x83e8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x39c	0x850c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x3b8	0x8528	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x424	0x8594	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x498	0x8608	00000094	bpf_get_current_uid_gid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x4c0	0x8630	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x4d4	0x8644	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x5c4	0x8734	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x5d0	0x8740	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x690	0x8800	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x69c	0x880c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x878	0x89e8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x884	0x89f4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x8c0	0x8a30	00000094	bpf_get_current_comm	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x8e0	0x8a50	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x8ec	0x8a5c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x940	0x8ab0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x94c	0x8abc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x998	0x8b08	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x9a4	0x8b14	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x9f0	0x8b60	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0xa04	0x8b74	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0xa14	0x8b84	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0xa8c	0x8bfc	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	trace_sys_exit	0xa9c	0x8c0c	00000094	bpf_get_current_task	0	current-task inline
+tracee	tracee.native.o	trace_sys_exit	0xab8	0x8c28	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0xb40	0x8cb0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0xc98	0x8e08	00000094	bpf_get_current_uid_gid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0xe80	0x8ff0	00000094	bpf_get_current_uid_gid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0xee4	0x9054	00000094	bpf_get_current_comm	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x1104	0x9274	00000094	bpf_get_stackid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x1138	0x92a8	00000094	bpf_perf_event_output	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x1174	0x92e4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x1190	0x9300	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x11ac	0x931c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x11b8	0x9328	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x11dc	0x934c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x1238	0x93a8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x1244	0x93b4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tracee	tracee.native.o	trace_sys_exit	0x15ec	0x975c	00000094	bpf_get_current_uid_gid	0	ordinary external before further LTO: materialize + BLR
+tracee	tracee.native.o	trace_sys_exit	0x166c	0x97dc	00000094	bpf_get_current_comm	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x28	0xa918	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x40	0xa930	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x64	0xa954	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x80	0xa970	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x9c	0xa98c	00000094	bpf_get_current_cgroup_id	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xb8	0xa9a8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xd8	0xa9c8	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xec	0xa9dc	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x158	0xaa48	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2b0	0xaba0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x320	0xac10	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x33c	0xac2c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x348	0xac38	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x384	0xac74	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x3d4	0xacc4	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x3e4	0xacd4	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x3f8	0xace8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x414	0xad04	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x428	0xad18	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x43c	0xad2c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x4e0	0xadd0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x51c	0xae0c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x568	0xae58	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x5ac	0xae9c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x5c0	0xaeb0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x5d4	0xaec4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x5e8	0xaed8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x5fc	0xaeec	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x610	0xaf00	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x624	0xaf14	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x638	0xaf28	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x64c	0xaf3c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x688	0xaf78	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x6c4	0xafb4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x750	0xb040	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x7bc	0xb0ac	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x828	0xb118	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x85c	0xb14c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x9a8	0xb298	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xa38	0xb328	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xa88	0xb378	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xa98	0xb388	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xaac	0xb39c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xac8	0xb3b8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xadc	0xb3cc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xaf0	0xb3e0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xb94	0xb484	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xbd0	0xb4c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xc1c	0xb50c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xc60	0xb550	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xc74	0xb564	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xc88	0xb578	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xc9c	0xb58c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xcb0	0xb5a0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xcc4	0xb5b4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xcd8	0xb5c8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xcec	0xb5dc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xd00	0xb5f0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xd3c	0xb62c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xd78	0xb668	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xe04	0xb6f4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xe70	0xb760	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xedc	0xb7cc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xf28	0xb818	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xf4c	0xb83c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xf88	0xb878	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0xfbc	0xb8ac	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1108	0xb9f8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1198	0xba88	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x11e8	0xbad8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x11f8	0xbae8	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x120c	0xbafc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1228	0xbb18	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x123c	0xbb2c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1250	0xbb40	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x12f4	0xbbe4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1330	0xbc20	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x137c	0xbc6c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x13c0	0xbcb0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x13d4	0xbcc4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x13e8	0xbcd8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x13fc	0xbcec	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1410	0xbd00	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1424	0xbd14	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1438	0xbd28	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x144c	0xbd3c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1460	0xbd50	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x149c	0xbd8c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x14d8	0xbdc8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1564	0xbe54	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x15d0	0xbec0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x163c	0xbf2c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1688	0xbf78	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x16ac	0xbf9c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x16e8	0xbfd8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x171c	0xc00c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1868	0xc158	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x18f8	0xc1e8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1948	0xc238	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1958	0xc248	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x196c	0xc25c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1988	0xc278	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x199c	0xc28c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x19b0	0xc2a0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1a54	0xc344	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1a90	0xc380	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1adc	0xc3cc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b20	0xc410	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b34	0xc424	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b48	0xc438	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b5c	0xc44c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b70	0xc460	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b84	0xc474	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1b98	0xc488	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1bac	0xc49c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1bc0	0xc4b0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1bfc	0xc4ec	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1c38	0xc528	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1cc4	0xc5b4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1d30	0xc620	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1d9c	0xc68c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1de8	0xc6d8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1e0c	0xc6fc	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1e48	0xc738	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1e7c	0xc76c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x1fc8	0xc8b8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2058	0xc948	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x20a8	0xc998	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x20b8	0xc9a8	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x20cc	0xc9bc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x20e8	0xc9d8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x20fc	0xc9ec	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2110	0xca00	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x21b4	0xcaa4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x21f0	0xcae0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x223c	0xcb2c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2280	0xcb70	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2294	0xcb84	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x22a8	0xcb98	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x22bc	0xcbac	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x22d0	0xcbc0	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x22e4	0xcbd4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x22f8	0xcbe8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x230c	0xcbfc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2320	0xcc10	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x235c	0xcc4c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2398	0xcc88	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2424	0xcd14	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2490	0xcd80	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x24fc	0xcdec	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2548	0xce38	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x256c	0xce5c	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x25a8	0xce98	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x25dc	0xcecc	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x25f8	0xcee8	00000094	bpf_ktime_get_boot_ns	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2608	0xcef8	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x263c	0xcf2c	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2780	0xd070	00000094	bpf_tail_call	0	tail-call inline
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x27d0	0xd0c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x281c	0xd10c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2840	0xd130	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2868	0xd158	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2890	0xd180	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x28b8	0xd1a8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x28e0	0xd1d0	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2908	0xd1f8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2930	0xd220	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2958	0xd248	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2980	0xd270	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x29a8	0xd298	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x29d0	0xd2c0	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x29f8	0xd2e8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2a20	0xd310	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2a48	0xd338	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2a70	0xd360	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2a98	0xd388	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2ac0	0xd3b0	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2ae8	0xd3d8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2b10	0xd400	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2b38	0xd428	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	0x2b60	0xd450	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x30	0x8830	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x44	0x8844	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x68	0x8868	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x84	0x8884	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xc4	0x88c4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xe0	0x88e0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x128	0x8928	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x170	0x8970	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x190	0x8990	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b0	0x89b0	00000094	bpf_ktime_get_boot_ns	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x364	0x8b64	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x39c	0x8b9c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x3d0	0x8bd0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x3e4	0x8be4	00000094	bpf_get_current_task	0	current-task inline
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x414	0x8c14	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x464	0x8c64	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x49c	0x8c9c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x4cc	0x8ccc	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x578	0x8d78	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x5b8	0x8db8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x5e8	0x8de8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x62c	0x8e2c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x668	0x8e68	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x6c8	0x8ec8	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x72c	0x8f2c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x748	0x8f48	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x7b4	0x8fb4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x820	0x9020	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x8a4	0x90a4	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x8c0	0x90c0	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x9dc	0x91dc	00000094	bpf_loop	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xa40	0x9240	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xa54	0x9254	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xa84	0x9284	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xab8	0x92b8	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xb1c	0x931c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xb30	0x9330	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xb60	0x9360	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xb94	0x9394	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xc40	0x9440	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xc58	0x9458	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xc88	0x9488	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xcbc	0x94bc	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xd74	0x9574	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xd8c	0x958c	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xdc0	0x95c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xdf4	0x95f4	00000094	bpf_map_update_elem	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xe74	0x9674	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xeb8	0x96b8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xf20	0x9720	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0xf48	0x9748	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1048	0x9848	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1060	0x9860	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1074	0x9874	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x10b8	0x98b8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1104	0x9904	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x111c	0x991c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1170	0x9970	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x11bc	0x99bc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1204	0x9a04	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1218	0x9a18	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1228	0x9a28	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x12d4	0x9ad4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1328	0x9b28	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x134c	0x9b4c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x13b4	0x9bb4	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x13dc	0x9bdc	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1484	0x9c84	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x149c	0x9c9c	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x14b0	0x9cb0	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x14f0	0x9cf0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1540	0x9d40	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1558	0x9d58	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x15ac	0x9dac	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x15f8	0x9df8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1640	0x9e40	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1654	0x9e54	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x166c	0x9e6c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x167c	0x9e7c	00000094	bpf_probe_read_user	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1750	0x9f50	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x18a8	0xa0a8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x18e0	0xa0e0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1918	0xa118	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1950	0xa150	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1988	0xa188	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x19c0	0xa1c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x19f8	0xa1f8	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1a30	0xa230	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1ac0	0xa2c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1ae0	0xa2e0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b00	0xa300	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b20	0xa320	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b40	0xa340	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b60	0xa360	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1b80	0xa380	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1ba0	0xa3a0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1bc0	0xa3c0	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1cdc	0xa4dc	00000094	memset	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1e6c	0xa66c	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x1e84	0xa684	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x222c	0xaa2c	00000094	bpf_get_current_pid_tgid	0	ordinary external before further LTO: materialize + BLR
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x2244	0xaa44	00000094	bpf_map_lookup_elem	0	lookup plan dependent: inline or fixed/generic callee
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	0x2300	0xab00	00000094	bpf_tail_call	0	tail-call inline

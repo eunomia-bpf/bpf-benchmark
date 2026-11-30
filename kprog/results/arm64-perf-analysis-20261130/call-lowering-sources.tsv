@@ -1,0 +1,5 @@
+revision	path	source_sha256	line_anchors	role
+efda1c107	kprog/x86/native_lab/native_link/src/main.rs	012043810144f28df7a8e5b77ed10866c4ff1cbdec599fc564efd5c3b08eb5d0	fn arm64_helper_call_sequence:1429; relocs: Vec::new(),:2804,2808	arm64_helper_call_sequence; rewrite_arm64 result relocs:Vec::new()
+efda1c107	kprog/x86/native_lab/native_link/src/x86.rs	c94660dcdff05a368bbe411763e094272170040c8a0adf0b0f1d0656cc1c0d8a	HelperCallRel32 { target_addr: u64 }:536	HelperCallRel32; target-address sideband relocation
+efda1c107	kprog/libnativeloader/src/native_loader.cpp	434778d2498af808ae0c077e8670f3672c25d1c45e2ded774db0646a7c434a6b	"LinkerOutput invoke_native_link:3098; argv.push_back(""--output-relocs""):3146"	invoke_native_link requests --output-relocs and retains the result
+83e0fabe355d6cf682ba9ce2bb575f1ee1214a16	arch/arm64/net/bpf_jit_comp.c	e8eaefafcebc59f969747d03b13bfb78d041565ab2c365dc98abbbd5ff5f1dab	static bool should_emit_indirect_call:214; static void emit_call:247; case BPF_NATIVE_RELOC_ARM64_CALL::2074	should_emit_indirect_call/emit_call; BPF_NATIVE_RELOC_ARM64_CALL

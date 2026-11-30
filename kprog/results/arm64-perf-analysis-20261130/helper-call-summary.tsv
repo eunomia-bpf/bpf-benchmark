@@ -1,0 +1,12 @@
+app	object	caller	P_sha256	call26_sites	ordinary_external	lookup_plan_dependent	current_task_inline	tail_inline	CPU_fact_dependent	local_calls	scope
+bcc	syscount.native.o	sys_enter	451da8c258eed4fd6a6d760a984de084bdee6086fa8222b4c3f97385fcaec413	4	4	0	0	0	0	0	pre-load P relocations; not installed or executed call counts
+bcc	syscount.native.o	sys_exit	451da8c258eed4fd6a6d760a984de084bdee6086fa8222b4c3f97385fcaec413	8	4	3	1	0	0	0	pre-load P relocations; not installed or executed call counts
+bcc	vfsstat.native.o	fentry_vfs_open	997c9391c60626bd24fffe2e360f490b92f3df9573f27bf0c2ff103cb2f708f9	0	0	0	0	0	0	0	pre-load P relocations; not installed or executed call counts
+bcc	runqlat.native.o	handle_switch	fd59b3e279d9a3dbe47c855cbc992c49e03928e640b343ddff195783d0b68b6d	10	6	4	0	0	0	0	pre-load P relocations; not installed or executed call counts
+cilium	bpf_lxc.native.o	cil_from_container	4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277	25	16	6	0	3	0	0	pre-load P relocations; not installed or executed call counts
+katran	balancer.native.o	balancer_ingress	385eda53b89158387bebfa8f32a4b074a6d871249fa4c520c238f0ff2f1c626a	87	16	66	0	0	2	3	pre-load P relocations; not installed or executed call counts
+otelcol-ebpf-profiler	otelcol-ebpf-profiler.native.o	native_tracer_entry	58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216	64	41	20	1	2	0	0	pre-load P relocations; not installed or executed call counts
+tracee	tracee.native.o	tracepoint__raw_syscalls__sys_exit	ae156fd7cdb9917dee9368dd4d113aba0df6f3044f3760c0fc8eec5b0cdae77d	4	0	1	2	1	0	0	pre-load P relocations; not installed or executed call counts
+tracee	tracee.native.o	trace_sys_exit	ae156fd7cdb9917dee9368dd4d113aba0df6f3044f3760c0fc8eec5b0cdae77d	56	17	33	5	0	1	0	pre-load P relocations; not installed or executed call counts
+tetragon	bpf_generic_tracepoint_v61.native.o	generic_tracepoint_event	331aee34cda041c57dc5496548c9de69c7f42a219ddf5aec59475b123a122df6	181	118	54	8	1	0	0	pre-load P relocations; not installed or executed call counts
+tetragon	bpf_generic_kprobe_v61.native.o	generic_kprobe_process_filter	4116cc04e187584bae7ccd1f99f4bf275c53405634c54378648c6e1a1cfddab5	103	41	58	3	1	0	0	pre-load P relocations; not installed or executed call counts
