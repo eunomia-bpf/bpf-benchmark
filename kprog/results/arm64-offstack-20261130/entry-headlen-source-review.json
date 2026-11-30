@@ -1,0 +1,543 @@
+{
+  "at": "2026-11-30T21:05:02.667264+00:00",
+  "followed": "resume18:32 packet/SP negative then20:17/20:32 keep094 ARM root ready",
+  "generator_sha256": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1",
+  "test_script_sha256": "bb4135d898fca987df6c7f3fbb9a5d8d99cc3f5e5404672f93e1ebd75085778d",
+  "manifest_sha256": "ee3de799819ac8fab9f5aa7eabe86a98b479d1d756804ae10c0fe6f2c8291f05",
+  "matcher_checks": {
+    "actual_recorded_guard": true,
+    "full_actual_entry_prefix": true,
+    "alternate_entry_before_load": true,
+    "alternate_entry_after_load": true,
+    "alternate_entry_at_compare": true,
+    "alternate_entry_at_branch": true,
+    "changed_context_register": true,
+    "stack_context_alias_mov_sp_x0": true,
+    "stack_context_alias_sub_sp_x0_#0x50": true,
+    "stack_context_alias_sub_sp_sp_x0": true,
+    "stack_context_alias_add_sp_sp_x0": true,
+    "context_write_before_guard": true,
+    "helper_before_guard": true,
+    "intervening_conditional_branch": true,
+    "wrong_context_base": true,
+    "wrong_field_offset": true,
+    "load_writeback": true,
+    "wide_field_pair": true,
+    "reversed_subtraction": true,
+    "wrong_compare_register": true,
+    "signed_branch": true,
+    "data_load_wrong_base": true,
+    "data_load_wrong_field": true,
+    "data_load_narrow": true,
+    "data_load_writeback": true,
+    "inverse_b.cc": true,
+    "inverse_b.lo": true,
+    "scalar_and_pointer_boundaries_including_wrap": true,
+    "context_postindex_load": true,
+    "context_preindex_load": true,
+    "context_pair_second_destination": true,
+    "context_pair_first_destination": true,
+    "context_alias_store": true,
+    "context_postindex_store": true,
+    "stack_from_context_add": true,
+    "stack_narrow_from_context": true,
+    "carry_set_alias": true,
+    "private_stack_preindex_push": true,
+    "private_stack_postindex_load": true
+  },
+  "manifest_rows_without_explicit_symbol": [
+    {
+      "native_object": "bpf_host.native.o",
+      "program": "tail_handle_ipv",
+      "source_map_prefix": "cilium_calls_ho"
+    },
+    {
+      "native_object": "bpf_host.native.o",
+      "program": "tail_handle_ipv",
+      "source_map_prefix": "cilium_calls_ne"
+    },
+    {
+      "native_object": "bpf_lxc.native.o",
+      "program": "tail_handle_ipv",
+      "source_map_prefix": "cilium_calls_0"
+    },
+    {
+      "native_object": "bpf_lxc.native.o",
+      "program": "tail_ipv4_ct_in",
+      "source_map_prefix": "cilium_calls_0"
+    },
+    {
+      "native_object": "bpf_host.native.o",
+      "program": "tail_nodeport_n",
+      "source_map_prefix": "cilium_calls_ho"
+    },
+    {
+      "native_object": "bpf_host.native.o",
+      "program": "tail_nodeport_n",
+      "source_map_prefix": "cilium_calls_ne"
+    },
+    {
+      "native_object": "bpf_lxc.native.o",
+      "program": "tail_nodeport_n",
+      "source_map_prefix": "cilium_calls_0"
+    },
+    {
+      "native_object": "bpf_overlay.native.o",
+      "program": "tail_nodeport_n",
+      "source_map_prefix": "cilium_calls_ov"
+    },
+    {
+      "native_object": "bpf_wireguard.native.o",
+      "program": "tail_nodeport_n",
+      "source_map_prefix": "cilium_calls_wi"
+    },
+    {
+      "native_object": "bpf_xdp.native.o",
+      "prog_type": 6,
+      "program": "tail_nodeport_n"
+    }
+  ],
+  "review": {
+    "kernel_contract": "vendor/linux-framework/include/linux/filter.h:897-903 data_end=data+skb_headlen; guarded size is unsigned len-data_len",
+    "prefix_invariant": "X0 is unchanged; SP starts private. Explicit SP writes must subtract an immediate from SP; legal A64 SP writeback addressing also adds only an immediate. No external store, call or alternate entry is admitted. Existing ABI stack layout and access handling remain unchanged.",
+    "branch_semantics": "The original NZCV test remains a conjunct. Only its successful immediately reached data load is fused; shared label retains the original load for other incoming edges. Packet range uses the same loaded pointer.",
+    "scope": "82 production lines implementing one ISA-wide guard pattern, no app/symbol selection or new product option. Historical diagnostic156766 accepted only the recorded B slice; no full request or ARM kernel acceptance inferred."
+  },
+  "corpus": [
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "cil_from_host",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 1296,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "cil_from_netdev",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 1183,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "cil_host_policy",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 2,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "cil_to_host",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 665,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "cil_to_netdev",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 1180,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_drop_notify",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 162,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_handle_nat_fwd_ipv4",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 1017,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_handle_snat_fwd_ipv4",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 2470,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_icmp6_handle_ns",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 510,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_icmp6_send_time_exceeded",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 318,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_no_service_ipv4",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 490,
+      "matched": null
+    },
+    {
+      "object": "bpf_host.native.o",
+      "symbol": "tail_nodeport_rev_dnat_ipv4",
+      "input_sha256": "7d3884fa08125d44eec2404e9737759304558de76afdeb042f71fe872d245f88",
+      "instruction_count": 710,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "cil_from_container",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 428,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "cil_lxc_policy",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 1021,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "cil_lxc_policy_egress",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 2,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "cil_to_container",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 569,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_drop_notify",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 156,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_handle_arp",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 155,
+      "matched": [
+        35048,
+        42,
+        true,
+        35072,
+        "ARM64_X8"
+      ]
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_icmp6_handle_ns",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 420,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_icmp6_send_time_exceeded",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 318,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_ipv4_ct_egress",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 1265,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_ipv4_policy",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 1380,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_ipv4_to_endpoint",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 1406,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_no_service_ipv4",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 485,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_nodeport_rev_dnat_ipv4",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 667,
+      "matched": null
+    },
+    {
+      "object": "bpf_lxc.native.o",
+      "symbol": "tail_policy_denied_ipv4",
+      "input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "instruction_count": 518,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "cil_from_overlay",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 286,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "cil_to_overlay",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 812,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_drop_notify",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 153,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_handle_ipv4",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 1827,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_handle_nat_fwd_ipv4",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 662,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_handle_snat_fwd_ipv4",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 1449,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_icmp6_send_time_exceeded",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 318,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_no_service_ipv4",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 485,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_nodeport_ipv4_dsr",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 463,
+      "matched": null
+    },
+    {
+      "object": "bpf_overlay.native.o",
+      "symbol": "tail_nodeport_rev_dnat_ipv4",
+      "input_sha256": "62149f02cdca78ab34e6caf72cad4a5c79e1b35b13eaef3b3ba84d2c4d4e1471",
+      "instruction_count": 739,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock4_connect",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 395,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock4_post_bind",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 108,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock4_recvmsg",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 181,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock4_sendmsg",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 389,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock6_connect",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 408,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock6_post_bind",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 169,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock6_recvmsg",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 195,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock6_sendmsg",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 402,
+      "matched": null
+    },
+    {
+      "object": "bpf_sock.native.o",
+      "symbol": "cil_sock_release",
+      "input_sha256": "0c8088cc4b40c6c4f30ac546929bdaac5bf876260a3eacf61d593df6e6e17e03",
+      "instruction_count": 43,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "cil_from_wireguard",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 168,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "cil_to_wireguard",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 816,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_drop_notify",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 240,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_handle_ipv4",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 2237,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_handle_nat_fwd_ipv4",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 657,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_handle_snat_fwd_ipv4",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 85,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_icmp6_send_time_exceeded",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 318,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_no_service_ipv4",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 484,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_nodeport_ipv4_dsr",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 480,
+      "matched": null
+    },
+    {
+      "object": "bpf_wireguard.native.o",
+      "symbol": "tail_nodeport_rev_dnat_ipv4",
+      "input_sha256": "e874dc90d80fdb936c131cb0261667ec453f8e50a04470c412e09d2693a3bd28",
+      "instruction_count": 778,
+      "matched": null
+    },
+    {
+      "object": "bpf_xdp.native.o",
+      "symbol": "cil_xdp_entry",
+      "input_sha256": "a1ae7095ce8e360d8134706272ad5b8d33024678cf059a56f15f7e39fbd6febd",
+      "instruction_count": 203,
+      "matched": null
+    },
+    {
+      "object": "bpf_xdp.native.o",
+      "symbol": "tail_drop_notify",
+      "input_sha256": "a1ae7095ce8e360d8134706272ad5b8d33024678cf059a56f15f7e39fbd6febd",
+      "instruction_count": 218,
+      "matched": null
+    },
+    {
+      "object": "bpf_xdp.native.o",
+      "symbol": "tail_no_service_ipv4",
+      "input_sha256": "a1ae7095ce8e360d8134706272ad5b8d33024678cf059a56f15f7e39fbd6febd",
+      "instruction_count": 482,
+      "matched": null
+    },
+    {
+      "object": "bpf_xdp.native.o",
+      "symbol": "tail_nodeport_rev_dnat_ipv4",
+      "input_sha256": "a1ae7095ce8e360d8134706272ad5b8d33024678cf059a56f15f7e39fbd6febd",
+      "instruction_count": 816,
+      "matched": null
+    },
+    {
+      "object": "cilium_placeholders.native.o",
+      "symbol": "cil_host_policy",
+      "input_sha256": "e8899bc41b3edd5453664f17742ac1f0269deb68a17623d47dcf66159f13eae9",
+      "instruction_count": 2,
+      "matched": null
+    },
+    {
+      "object": "cilium_placeholders.native.o",
+      "symbol": "cil_lxc_policy_egress",
+      "input_sha256": "e8899bc41b3edd5453664f17742ac1f0269deb68a17623d47dcf66159f13eae9",
+      "instruction_count": 2,
+      "matched": null
+    }
+  ],
+  "matched_entries": 1,
+  "scope": "Offline ARM input admission and source review only. Standalone ELF functions, not the native-link request CFG; no B compilation/load, no guest, no x86 workload or execution. Published094 root unchanged; full B/Spark verdicts remain pending."
+}
