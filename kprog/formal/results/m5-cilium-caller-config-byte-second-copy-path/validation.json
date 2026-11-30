@@ -1,0 +1,147 @@
+{
+  "scope": "Actual ORIGINAL secondfinalwidth>=2 conditional selects realwidth1 loop, SAME existing rawbyteStoreBytes witness/local51 memcpy/localread-widen/exits compose11 source steps/StarE0",
+  "parent_commit": "955961c08a185af133756e7c50bc0935678b67b0",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondCopyPath": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyPath.lean",
+      "sha256": "3437ddfaa7530926eac2c17d418720fc73efce3c3e273a4877b541feaaededaf"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-copy-path/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-copy-path/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.1714677810668945,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondCopyPath"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondCopyPath"
+      ],
+      "exit": 0,
+      "seconds": 2.6216657161712646,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7351720333099365,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-copy-path/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-copy-path/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4057259559631348,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1881,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondCopyPath": [
+      "source",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual ORIGINAL secondfinalwidth>=2 conditional selects realwidth1 loop, SAME existing rawbyteStoreBytes witness/local51 memcpy/localread-widen/exits compose11 source steps/StarE0. Realreadable source andwritable dest constructeffectinclselfcopy; retainundefined/fragments/disjointaliases in inheritedrawframes. Exactchoicequotedfromoriginals810 false8/4, actualupstreamendpoint remainsrequired, no selectedbranch/completedRun/nativeagreement/purity/heapidentity oracle. Actualsecondmetadata/W10/world/wholeP/recount remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

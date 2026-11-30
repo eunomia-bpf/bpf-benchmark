@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T01:54:34Z",
+  "old_status": {
+    "utc": "2026-11-30T01:53:19Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:53:19Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T01:53:19Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T01:53:19Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T01:53:19Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T01:53:19Z",
+              "state": "STOP-first-actual-direct1-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "f6b973311fdf507f5beeabdb5a7359bdfd6c53e9d926f005245fc68a0f621fbf",
+  "new_script_sha256": "a70c4a0ca3ca7ee73b7bf989996639dddff88f5b4de5909f1c182b64073a0458",
+  "new_parent_pid": 2946567,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondCopyPath": {
+      "path": "results/m5-cilium-caller-config-byte-second-copy-path/Proof.lean",
+      "sha256": "3437ddfaa7530926eac2c17d418720fc73efce3c3e273a4877b541feaaededaf"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; recover current parent after actualDataTag1 reservedbinder failure only, source unchanged/fullstoppedparentrecords retained."
+}
