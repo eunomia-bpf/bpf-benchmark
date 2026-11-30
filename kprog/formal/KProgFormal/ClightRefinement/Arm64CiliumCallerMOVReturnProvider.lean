@@ -44,8 +44,8 @@ noncomputable def assignValid : CC.Stmt :=
 noncomputable def setBase : CC.Stmt :=
   .Sset ___a64_mat_base__3 (.Evar ___a64_numeric_return CC.tulong)
 noncomputable def returnBody : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'13881 (.Evar ___a64_numeric_return_valid CC.tuchar))
-    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'13881 CC.tuchar) CC.tint)
+  (.Ssequence (.Sset _t'13919 (.Evar ___a64_numeric_return_valid CC.tuchar))
+    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'13919 CC.tuchar) CC.tint)
       (.Ssequence (.Ssequence call assignReturn) assignValid) .Sskip)) setBase
 noncomputable def addValue : CC.Stmt := .Sset ___a64_mat_value__1
   (.Ebinop .Oadd (.Etempvar ___a64_mat_value__1 CC.tulong)
@@ -72,7 +72,7 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq assignReturn (.Kseq assignValid (.Kseq setBase
     (.Kloop1 returnBody .Sbreak (.Kseq addValue (.Kseq storeValue (.Kloop1 body .Sbreak k))))))
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set _t'13881 (CC.Val.Vint (0#32))
+  CC.PTree.set _t'13919 (CC.Val.Vint (0#32))
     (CC.PTree.set ___a64_mat_tag__1 (CC.Val.Vint (10#32))
       (CC.PTree.set ___a64_mat_value__1 (CC.Val.Vlong (0#64)) le))
 
@@ -126,8 +126,8 @@ private theorem eq_ten (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem not_valid (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'13881 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'13881 CC.tuchar) CC.tint) =
+    (read : le.get _t'13919 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'13919 CC.tuchar) CC.tint) =
       some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -158,10 +158,10 @@ theorem execute {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m
       CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ ___a64_mat_value__1) (h1 : id ≠ ___a64_mat_tag__1) (h2 : id ≠ _t'13881) :
+    (h0 : id ≠ ___a64_mat_value__1) (h1 : id ≠ ___a64_mat_tag__1) (h2 : id ≠ _t'13919) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'13881 id _ _ (Ne.symm h2),
+  rw [CC.PTree.gso _t'13919 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_mat_tag__1 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_mat_value__1 id _ _ (Ne.symm h0)]
 
