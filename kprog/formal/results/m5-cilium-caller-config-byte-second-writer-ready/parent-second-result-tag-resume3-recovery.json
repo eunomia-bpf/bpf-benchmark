@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T02:13:27Z",
+  "old_status": {
+    "utc": "2026-11-30T02:12:10Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:12:10Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:12:10Z",
+        "state": "STOP-actual-finisher-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "905386be8316613bed20bcd04877102bf3de5a910128aa1a01dc0aee979135da",
+  "new_script_sha256": "85a16618038b78156d552ee87399e4d933ac0b8ebfdd0be9ac07316154add4b3",
+  "new_parent_pid": 2957054,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondWriterReady": {
+      "path": "results/m5-cilium-caller-config-byte-second-writer-ready/Proof.lean",
+      "sha256": "96da671a4106ad7e57faf977240d73730cd9f3673c9ff42b825311552f390b60"
+    }
+  },
+  "reason": "Parent four proof checks PASS but normal commit refused concurrent HEAD movement; only missing publication recovered. Own FIRSTDirect1 unused and sealed source unchanged; preserve full stopped-parent record, follow new controller without any accepted check replay."
+}
