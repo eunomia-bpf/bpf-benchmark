@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T01:59:12Z",
+  "old_status": {
+    "utc": "2026-11-30T01:57:55Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:57:54Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T01:57:54Z",
+        "state": "STOP-first-actual-direct1-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "4f8992bc95d67bb3faa14dbf8694ec430f30cfc1c73a3222d4d38a7096b75cb7",
+  "new_script_sha256": "8c311d447f2efb3bd6e49a8fde52f30d939ee9b12e66e9183d3565427b0def9d",
+  "new_parent_pid": 2948481,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondCopyRead": {
+      "path": "results/m5-cilium-caller-config-byte-second-copy-read/Proof.lean",
+      "sha256": "42145bbb2a0a43c1749041c257de72cf067781427237b77eb72649d08e8f1921"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; current actualPointer2 exactreachedwidthconditional repair only; source unchanged/fullstoppedparentrecords retained."
+}
