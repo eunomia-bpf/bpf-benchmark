@@ -1,16 +1,16 @@
 {
-  "at": "2026-11-30T22:59:10.156577+00:00",
-  "order": "COORDINATOR2026-11-30T21:17Z",
-  "purpose": "One ARM root for check5 and timing14 afterrun13: shared generation/normalization/bounds lowering, headlen guard and all-six native producers using the common f94376e8ed LSE target. Source-pinned service resources retain workspace WIP separately.",
-  "ready_for_coordinator_check": false,
+  "at": "2026-11-30T23:45:30.624123+00:00",
+  "order": "COORDINATOR2026-11-30T23:17Z",
+  "purpose": "C1/C4 ARM native-link refresh on accepted f030 C2+shared-generation+headlen base; P and service source identities preserved. For coordinator check5 then timing14 afterrun13.",
+  "ready_for_coordinator_check": true,
   "runtime_image": {
     "tag": "bpf-benchmark/runner-runtime:arm64",
-    "id": "sha256:f030f838bc6f2ba29960a1171ad62065a70482e1fe534a030545293781a54c28"
+    "id": "sha256:e91d57c92f0bdc9c3e1d8aa4fd44d32aacc36eb2d47495df01470449db953501"
   },
   "runtime_export": {
     "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
-    "bytes": 714884096,
-    "sha256": "3e0e25ec633f2c5aa051334648982736b6536376c99c44a7be1b824e173c52fe",
+    "bytes": 714857472,
+    "sha256": "4fc67553779966e37a0f29707b831781d0cc1bbdfb62170195a91f08c8e5247a",
     "regular": true
   },
   "canonical_boot_image": {
@@ -76,12 +76,12 @@
     "native_p_stage_files": 119,
     "refreshed_kernel_modules": 787,
     "module_records": 1009,
-    "other_image_records": 19629,
+    "other_image_records": 19627,
     "saved_tar_all_records_equal": 20087,
-    "root_typed_component_records_equal": 458,
+    "root_typed_component_records_equal": 460,
     "config_unchanged": true,
     "frozen_files_equal": 255,
-    "native_p_replaced_files": 112
+    "native_p_replaced_files": 0
   },
   "existing_frozen_check": {
     "entry": "kprog/perf/one-image-arm64/Makefile check",
@@ -92,10 +92,10 @@
     "executor": "Coordinator check5 then timing14 on each Spark after its run13; one guest per machine on CPUs15-19. Existing frozen ARM entries/settings unchanged; the LSE product targets the Spark -cpu host machine."
   },
   "sources": {
-    "loader_build_commit": "5e6c72a5226058ead926c52ed95a71520527641e",
+    "loader_build_commit": "3f247892823da630fdedfcf858abfedce82897ba",
     "both_fixes_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
-    "helper_commit": "18dd4fe58fccb46cafb63818544552e770479bc6",
-    "helper_sha256": "67323ae1d5ddde913d002aaab6f2ae18be65d46443196a9965019995868dc604",
+    "helper_commit": "3f247892823da630fdedfcf858abfedce82897ba",
+    "helper_sha256": "1d0574d8bcc37979732db219d048c04746c0cd8baedd947c5b965f49c8078aba",
     "working_source_hashes": {
       "kprog/libnativeloader/src/native_loader.cpp": "7f0a0359d5b032a1b3cf6514aef74ea127c797d50002e6c79e441d3ec3c8bcc8",
       "kprog/libnativeloader/src/native_loader_trusted.cpp": "974a6fa557f64ca053b025c5d49c3d72b29e0dac7043d94809c12c860124f2a6",
@@ -315,17 +315,18 @@
     },
     "retained_workspace_wip_hashes": {
       "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1"
-    }
+    },
+    "native_link_build_commit": "3f247892823da630fdedfcf858abfedce82897ba"
   },
   "logs": {
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/combined-root-20261130T224741Z",
-    "committed_archive": "kprog/results/arm64-offstack-20261130/combined-root-evidence.tar.gz",
-    "committed_archive_sha256": "f8afd7667791002143924e7bf3dfaafbac48450dbeb61973978423dd7b92ef5e",
-    "archive_bytes": 1778557,
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/linker-root-20261130T233622Z",
+    "committed_archive": "kprog/results/arm64-offstack-20261130/linker-root-evidence.tar.gz",
+    "committed_archive_sha256": "48aacd7fbb309447cfaee4873a6a3436ea3f4c57a97dc4e7f1e51b34202600e6",
+    "archive_bytes": 2845652,
     "readback_equal": true,
-    "independent_collector_sha256": "d15065a49aac0a63952fdc8a359db169daeb9c0aa492462e85269795f5d2d998"
+    "independent_collector_sha256": "d18faace87c53f55c112a813e553fd0acf91d3dfcfb4a39cc0bc12807036958c"
   },
-  "acceptance": "Saved export/root independently accepted:20087 entries,458 typed native/service/loader records,297service resources,202 tracked source resources,119 staged native payload files,1009 module entries/787KO and255 frozen files. Native hashes and static hot LSE evidence are bound to the actual build. Actual B/runtime/timing acceptance remains pending coordinatorcheck5 then14 afterrun13.",
+  "acceptance": "Saved export/root independently accepted:20087 entries,460 typed native/service/loader/linker records,297service resources,202 tracked source resources,119 staged native payload files,1009 module entries/787KO and255 frozen files. Native hashes and static hot LSE evidence are bound to the actual build. Actual B/runtime/timing acceptance remains pending coordinatorcheck5 then14 afterrun13.",
   "native_p": {
     "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/lse-native-20261130T222058Z",
     "worker_commit": "1e1d8c76f36f5a265b65dfded9b2b838638c7578",
@@ -881,18 +882,57 @@
       ]
     },
     "previous_payload_archive": {
-      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/combined-root-20261130T224741Z/previous-loader-files.tar.gz",
-      "bytes": 95993033,
-      "sha256": "1ed381d915ca32c891a6066b7dffc98fb7ff208ce98d378bda6f6f8ab0c41204",
-      "records_equal": 458,
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/linker-root-20261130T233622Z/previous-loader-files.tar.gz",
+      "bytes": 98073214,
+      "sha256": "0e7c0e47c7acec28257c8d0787462b51065143654ca105e85f5b3b8b79e983cc",
+      "records_equal": 460,
       "readback_equal": true
     },
     "scope": "Installed/root/saved-export native bytes equal the actual all-six ARM build. Hot opcode/embedded-attribute comparison is static code evidence; coordinator check5 then14 supplies runtime acceptance."
   },
-  "pending_refresh": {
-    "order": "COORDINATOR2026-11-30T23:17Z",
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/linker-root-20261130T233622Z",
+  "native_link": {
     "source_commit": "3f247892823da630fdedfcf858abfedce82897ba",
-    "description": "C1/C4 ARM linker refresh; old f030 identity retained above until independent collection"
+    "source_sha256": {
+      "kprog/x86/native_lab/native_link/Cargo.lock": "31c9de5a098920f3600c987c85e5a309dde4cd401766e3978eb2965440aca65f",
+      "kprog/x86/native_lab/native_link/Cargo.toml": "52ae348d7ba92c420fa3a3041f8e84a403265082d608d7f71bdcf6384d41705a",
+      "kprog/x86/native_lab/native_link/src/frozen_ir.rs": "0850c790ca18855fa05810fb739935838d2a668346f3d07346323567152eb585",
+      "kprog/x86/native_lab/native_link/src/main.rs": "338433976030aad0f86c0e20d9c88dadab8661bdfbc1fb13cbfb741ce03b24c8",
+      "kprog/x86/native_lab/native_link/src/testdata/tracee-exit-arm64.json": "b0ddf2084a0d7058201127b1983b9357828973c09ff76449edcd1f13ff298e5a",
+      "kprog/x86/native_lab/native_link/src/x86.rs": "c13dd4217d5ae499fb4cb5baa8f500d4d341e980142455a6b2e308048978be5d",
+      "kprog/x86/native_lab/native_link/src/x86_effects.rs": "2a80b0dcab93a2c5ada0d8314a1d37091702e8df9ec262ee2f425ef7d876de22",
+      "kprog/x86/native_lab/native_link/src/x86_readonly_relocs.rs": "7d12f7d75097f43fe54ebdc0dab943a233b4160e6cbfd7e57e88e087444d65dd"
+    },
+    "C1": "aa078ade1d52d68c951119522e209987b044374f",
+    "C4": "9cd68c247e1afc4a8b3ceffc2e72ec616c5cad1c",
+    "source_checks": "91190b9f80e1e22b8868360f9ad4cb6f327541b2",
+    "before": {
+      "bytes": 2761312,
+      "sha256": "abb08519a4612c4430551736bea9f072596c20f2d0444e90463a55b15309ef84"
+    },
+    "after": {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link",
+      "bytes": 2759728,
+      "sha256": "fd73c3c4c00195d031457993634183684fbc36463e4e8389459d21dc0918cdd5",
+      "machine": "EM_AARCH64"
+    },
+    "runtime_copies": [
+      "usr/local/bin/native-link",
+      "workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link"
+    ],
+    "changed_image_records": [
+      "usr/local/bin/native-link",
+      "workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link"
+    ],
+    "build_status": 0,
+    "cli_help_status": 0,
+    "build_log_sha256": "693e1cad597b25ed760a1c8ca42d480205b1eb3377cce867ddd4acecf60b39f2",
+    "help_log_sha256": "3000efbe9caad7c4cea783d058616a44b76f0f7ff1c4b1a172f511e0af39950d",
+    "scope": "Cross-built ARM executable and two saved/root copies, source-bound C1/C4 included. No emitted kernel blob, verifier acceptance or timing demonstrated.",
+    "cargo_lock_sha256": "31c9de5a098920f3600c987c85e5a309dde4cd401766e3978eb2965440aca65f",
+    "previous_host_tool_archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/linker-root-20261130T233622Z/previous-host-native-link.tar.gz",
+      "sha256": "cb155ad113e521b605386ed24d2c2abb773c4356b11d40eb0ec4d492543e4e61",
+      "readback_equal": true
+    }
   }
 }

@@ -147,3 +147,42 @@ Actual bound kernel outputs and check 5/run 14 remain separate receipts.
 For the C1/C4-only refresh, pass the accepted service source cut 5e6c72a522
 as the third worker argument. The linker uses the new HEAD source cut while
 the existing service resources retain their accepted source identities.
+
+
+### C1/C4 root independently accepted (2026-11-30, coordinator 23:17Z)
+
+The same detached PID 241072 finished at 23:38:48Z with status 0.
+ARM Cargo, loader component and ARM tool CLI help all returned 0.
+The saved OCI manifest/config/layers and all 20,087 filesystem records were
+read back independently; the guest root matches 460 typed component records.
+Only the two runtime native-link copies differ from accepted f030. Their ARM
+executable is 2,759,728 bytes, SHA-256
+fd73c3c4c00195d031457993634183684fbc36463e4e8389459d21dc0918cdd5.
+The source cut is 3f247892823da630fdedfcf858abfedce82897ba, including C1
+aa078ade1d and C4 9cd68c247e, with ARMPERF source review 91190b9f80.
+The actual tracked Cargo.lock hash matches the retained dependency receipt.
+
+The new image is e91d57c92f0bdc9c3e1d8aa4fd44d32aacc36eb2d47495df01470449db953501.
+The regular export is 714,857,472 bytes, SHA-256
+4fc67553779966e37a0f29707b831781d0cc1bbdfb62170195a91f08c8e5247a.
+All 119 native P files remain equal to the accepted LSE producer; none was
+replaced by this refresh. The 297 service resources retain source 5e6c72a522
+(202 committed source resources); loader 4bedc576 and bounds tool b9ecf4df
+are unchanged. All 1,009 module records (787 .ko files), canonical kernel
+0977c4b2, image configuration and 255 frozen files were checked.
+
+[linker-root-collected.json](linker-root-collected.json) records the acceptance.
+[linker-root-evidence.tar.gz](linker-root-evidence.tar.gz) contains 21 members,
+2,845,652 bytes, SHA-256
+48aacd7fbb309447cfaee4873a6a3436ea3f4c57a97dc4e7f1e51b34202600e6;
+every archived member was read back against its source hash.
+The prior combined-root evidence is retained separately. Full old component
+and host-tool archives, logs and prior lane handoffs remain in persistent raw
+linker-root-20261130T233622Z.
+
+The payload is ready for the coordinator's check 5, then timing run 14 after
+run 13 on each Spark. This accepts the packaged executable and source identities.
+No generated kernel blob, verifier verdict, dynamic C1/C4 instruction frequency
+or speedup is established by the build/CLI check. ARMPERF's per-fix hot-entry
+table remains source/input prediction until actual bound output/run receipts.
+No guest, emitted P execution, B load or timing was started by PERF.
