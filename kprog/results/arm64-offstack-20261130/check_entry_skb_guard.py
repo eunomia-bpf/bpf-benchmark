@@ -28,7 +28,16 @@ source = scratch / "trusted_arm64.bpf.c"
 obj = scratch / "trusted_arm64.bpf.o"
 native = ROOT / "vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o"
 command = ["aarch64-linux-gnu-objdump", "-dr", "--disassemble=tail_handle_arp", str(native)]
-disassembly = subprocess.check_output(command, text=True)
+if sys.argv[1:] == ["--matcher-only"]:
+    # Keep the recorded semantic fixture stable while the ordinary ARM stage
+    # is rebuilt. The corpus admission below inspects the current stage.
+    fixture = Path("/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/entry-headlen-replay.tar.gz")
+    with tarfile.open(fixture) as saved:
+        members = [m for m in saved if m.name.endswith("/native-arp.disassembly")]
+        assert len(members) == 1
+        disassembly = saved.extractfile(members[0]).read().decode()
+else:
+    disassembly = subprocess.check_output(command, text=True)
 (raw / "native-arp.disassembly").write_text(disassembly)
 actual = {i.addr: i for i in gen.parse_flat_instructions(disassembly)}
 # Preserve the actual load pair, subtraction, compare, branch, data load and
@@ -134,8 +143,8 @@ for name, op, operands in [
     checks[name] = True
 
 if sys.argv[1:] == ["--matcher-only"]:
-    # Inspect existing ARM input objects; the published root remains unchanged.
-    root_native = ROOT / ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/cilium"
+    # Inspect existing ARM component-stage objects; the published root remains unchanged.
+    root_native = ROOT / "vendor/build/native-bpf/arm64/stage/cilium"
     manifest = json.loads((root_native / "manifest.json").read_text())
     entries = sorted({(r["native_object"], r["symbol"]) for r in manifest["objects"] if "symbol" in r})
     corpus = []
@@ -154,6 +163,8 @@ if sys.argv[1:] == ["--matcher-only"]:
                   generator_sha256=hashlib.sha256((ROOT / "kprog/arm64/micro-prog/generate_micro_sim_proofs.py").read_bytes()).hexdigest(),
                   test_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   manifest_sha256=hashlib.sha256((root_native / "manifest.json").read_bytes()).hexdigest(),
+                  fixture=dict(path=str(fixture),sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(),
+                               disassembly_sha256=hashlib.sha256(disassembly.encode()).hexdigest()),
                   matcher_checks=checks, manifest_rows_without_explicit_symbol=[r for r in manifest["objects"] if "symbol" not in r],
                   review=dict(kernel_contract="vendor/linux-framework/include/linux/filter.h:897-903 data_end=data+skb_headlen; guarded size is unsigned len-data_len",
                               prefix_invariant="X0 is unchanged; SP starts private. Explicit SP writes must subtract an immediate from SP; legal A64 SP writeback addressing also adds only an immediate. No external store, call or alternate entry is admitted. Existing ABI stack layout and access handling remain unchanged.",

@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-30T21:18:12.799760+00:00",
+  "source_commit": "5e6c72a5226058ead926c52ed95a71520527641e",
+  "helper_commit": "e2ccb3a003d647b5221b7154b10234b48fd3e319",
+  "helper_sha256": "7b41959fa32001d09ab616b3bced1f17308700276d5261849eaf0eaaac5cab4e",
+  "prior_payload": {
+    "tag": "bpf-benchmark/runner-runtime:arm64",
+    "id": "sha256:53888c44fa736c3e1562489cbfd847c68062ddcce6fa31f8ce3f1157a6141ab0"
+  },
+  "prior_export": {
+    "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+    "bytes": 714850816,
+    "sha256": "b17e42e19cbec91d5f3ac889b8f750b6754173eea997a4406c24215b19bca63c",
+    "regular": true
+  },
+  "current_root_service_files_equal": 298,
+  "canonical_boot_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "component_receipt_sha256": "8618c6884f0791d4574c0a5136f4a9324ecd3619bc6835f362630a03dcfed72e",
+  "pinned_tracked_files": 202,
+  "stage_wip_to_exclude": {
+    "kprog/arm64/arm64_sim_direct.h": {
+      "stage": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+      "accepted_source": "b7c62e6977b0a079830332bcd4c70fbd78432eb0df569428d9c5eb0695ef424c"
+    }
+  },
+  "native_p_files_equal": 119,
+  "frozen_files_equal": 255,
+  "root_replacement_needed": "First collect all-six ARM native rebuild and hot LSE evidence. Existing refresh_post_loader.py currently preserves old image P; extend offline native payload replacement or use ordinary complete image recipe before claiming new P installed. Source pinning must still exclude FORMAL WIP.",
+  "workspace_free_bytes": 3230760960,
+  "order": "COORDINATOR2026-11-30T21:17Z",
+  "next_root": "One root: one-generation + guard5e6c72 + all-six ARM native producers rebuilt with f94376e8ed LSE flags, for check5 then run14 afterrun13."
+}
