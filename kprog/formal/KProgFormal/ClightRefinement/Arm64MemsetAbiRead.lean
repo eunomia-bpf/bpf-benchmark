@@ -126,13 +126,13 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
     (header : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0))
     (value : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
     InternalRun world 11 (.State handler Arm64MemsetArmSelect.abi k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_104 k e (temps le abi kind) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e (temps le abi kind) m) := by
   have carried : (readTemps le abi kind).get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32)) := by
     have byteOther : Arm64Program._t'173 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
     have rootOther : Arm64Program._t'172 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
     simpa only [readTemps,CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ rootOther] using tagged
   have finish : InternalRun world 4 (.State handler guard (.Kseq branch k) e (readTemps le abi kind) m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_104 k e (temps le abi kind) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e (temps le abi kind) m) := by
     rw [guard_source]
     let selected := if kind.setWidth 32 == (1#32) then yes else no
     have safe : InternalState (.State handler selected (.Kseq branch k) e (readTemps le abi kind) m) := by
