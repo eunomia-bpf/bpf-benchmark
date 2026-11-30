@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-30T09:35:34.758067+00:00",
+  "parent_pid": 54653,
+  "parent_controller": "stage2-focus23",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadSpCheck",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadSpCheck.lean",
+      "baseline_sha256": "ba75daf6ecf1106f05303a0b562710170b3e55dd0438b27049db5bdefe6525cc",
+      "label": "memcpy-read-sp-check-repair1",
+      "bindings": {
+        "_t'82": {
+          "new": "_t'83",
+          "count": 3
+        },
+        "_t'83": {
+          "new": "_t'84",
+          "count": 5
+        }
+      }
+    }
+  ],
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "SP_pointer": "_t'83",
+      "SP_word": "_t'84",
+      "condition": "signed base+off<actualSP",
+      "provider": "original kind6 arm remains"
+    }
+  },
+  "scope": "Only eight stale post-read SP bindings: pointer82\u219283(3), word83\u219284(5), simultaneous substitution. Original10-step SP route/base=-32/off0..15/SP=-32 false guard/kind6 provider arm/result copy/currentheap/inputframes/world/model/C/defaultlimits/resources retained. Full original focused23 completion and ALLreported failedsources/log/terminal archived+fsynced BEFORE edits.",
+  "script_sha256": "7bbb6958b0fd59dc7a8ff5dd9cae9c05822d83f56a01367c6128b4feaaea8aa9",
+  "publisher_sha256": "d1aca851a93abe734cab488f0bb2ba6bb00ab1b9c49bc3e1c6a190019587667e"
+}

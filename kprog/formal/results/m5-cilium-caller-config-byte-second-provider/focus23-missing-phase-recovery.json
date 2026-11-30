@@ -1,0 +1,124 @@
+{
+  "utc": "2026-11-30T09:22:20.612640+00:00",
+  "reason": "Actual full focus22 three-failure negative archived. ByteSetup four refs repaired/default direct PASS finite53604 publishes; same finite54369 checks/publishes both R30 tag readers. Only missing focus23 then root1/public1; acceptedDirect2/all prior successful checks retained.",
+  "negative": {
+    "utc": "2026-11-30T09:19:28.930708+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 279.1922323703766,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVR30Tag": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Tag.lean",
+        "sha256": "e78a83b22355f0a7c12924e3bb1e201ce0eb5c97b0886bef0b58981be316ecba"
+      },
+      "reported-Arm64CiliumCallerR30Tag": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerR30Tag.lean",
+        "sha256": "bde7c962c98085b32a4809e870457dff44e015634b57c36dd73b61a4eff56074"
+      },
+      "reported-Arm64MemcpyReadByteSetup": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+        "sha256": "cbd22f6f266bf5af6ef6ecfaf1bb08904171f1efae18fd4b92e9de214bf3d345"
+      }
+    },
+    "log_sha256": "610e96b8ee16a168fc1835876bf5795746e4c0f646244d3b311826e9923ae316"
+  },
+  "repairs": {
+    "Arm64MemcpyReadByteSetup": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+      "sha256": "bd769d2f23d8c394c973c2c29c4e5a2497d7fb59ff33d35cd29a8fc3c128c3f4"
+    },
+    "Arm64CiliumCallerR30Tag": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerR30Tag.lean",
+      "sha256": "a7c0fe6faccf4fb2245eac451a02ab407bbd38bc2c8ed7810e8129af32539041"
+    },
+    "Arm64CiliumCallerMOVR30Tag": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Tag.lean",
+      "sha256": "3eb6f264fe35e2755b0ffb3e719910d4c1ae7d50bd41af50e90d94a447ea8c53"
+    }
+  },
+  "direct_checks": {
+    "memcpy_read_byte_setup_repair": "memcpy-read-byte-setup-repair1",
+    "r30_tag_repair": "cilium-r30-tag-repair1",
+    "mov_r30_tag_repair": "cilium-mov-r30-tag-repair1"
+  },
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "source": "s_kprog_arm64_program_memory_read_37",
+      "first_guard": "_t'56",
+      "second_guard": "_t'57"
+    },
+    "Part003": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd",
+      "pointer": "_t'13921",
+      "byte": "_t'13922",
+      "copy": "_t'155"
+    },
+    "Part004": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334",
+      "pointer": "_t'13921",
+      "byte": "_t'13922",
+      "copy": "_t'155"
+    }
+  },
+  "required_repair_phases": [
+    "provider-memcpy-read-byte-setup-repair-20261130",
+    "provider-r30-tag-pair-repair-20261130"
+  ],
+  "finisher_sha256": "df5760cf837ec3ea76a3865bddd37b5ebb2d000e0f997a9f4582d75263d101e0",
+  "collector_sha256": "a4ad30f5f50ef409c2bb4c0d14ee708d1ec47b2a2a9327b93681b6ce438bed53",
+  "prior_collector_sha256": "698d894b48c662679b9c554c6c4b957772998a35f7bfa76c8daf8e14b15294d7",
+  "controller_sha256": "c70cd0ab9dc6c125ac1a23590d2225ed8885de8ee1d53fccb372e7b760cbf444",
+  "byte_setup_publication": {
+    "utc": "2026-11-30T09:21:26.239714+00:00",
+    "commit": "b68d365b1963b4b4f31877acf57fee7a4109876a",
+    "paths": [
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-complete-failure-record.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-deferred-memcpy-read-byte-setup-control.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-failure.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-failure.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-missing-phase-recovery.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-provider-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-reported-Arm64CiliumCallerMOVR30Tag-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-reported-Arm64CiliumCallerR30Tag-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus22-reported-Arm64MemcpyReadByteSetup-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/memcpy-read-byte-setup-repair-validation.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/memcpy-read-byte-setup-repair1.log.gz"
+    ],
+    "pushed_ancestor": true,
+    "owned_HEAD_index_work_equal": true,
+    "shared_staged_equal": true,
+    "private_index_removed": true,
+    "shared_index_unchanged_during_cleanup": true
+  }
+}

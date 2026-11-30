@@ -54,8 +54,8 @@ private theorem layout :
     CC.fieldOffset world.genv_cenv Arm64Program._sp entryComposite.co_members = .OK (40,.Full) := by
   constructor <;> decide +kernel
 
-private def pointerTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := le.set Arm64Program._t'82 (.Vptr sp 0)
-private def readTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := (pointerTemps le sp).set Arm64Program._t'83 (.Vlong (-32#64))
+private def pointerTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := le.set Arm64Program._t'83 (.Vptr sp 0)
+private def readTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := (pointerTemps le sp).set Arm64Program._t'84 (.Vlong (-32#64))
 def temps (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) : CC.TempEnv :=
   (readTemps le sp).set Arm64Program.___a64_mrd_value (.Vlong value)
 
@@ -78,7 +78,7 @@ private theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   simp only [read,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,pointerTemps,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m sp 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e ((pointerTemps le sp).set Arm64Program._t'83 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e ((pointerTemps le sp).set Arm64Program._t'84 value) m)
     | none => none) = _
   rw [observed]
   rfl
@@ -89,7 +89,7 @@ private theorem below_sp_false : ∀ i : Fin 16,
 private theorem condition_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (i : Fin 16)
     (base : le.get Arm64Program.___a64_mrd_base = some (.Vlong (-32#64)))
     (off : le.get Arm64Program.___a64_memory_off = some (.Vlong (BitVec.ofNat 64 i.val)))
-    (sp : le.get Arm64Program._t'83 = some (.Vlong (-32#64))) :
+    (sp : le.get Arm64Program._t'84 = some (.Vlong (-32#64))) :
     CC.doEvalExpr world e le m condition = some (.Vint 0) := by
   simp only [condition,CC.doEvalExpr,base,off,sp,CC.Cop.semBinaryOperation,
     CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,
@@ -110,8 +110,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (loaded : le.get Arm64Program.___a64_observed = some (.Vlong value)) :
     InternalRun world 10 (.State reader Arm64MemcpyReadIndex.postRead k e le m)
       (.State reader .Sskip k e (temps le sp value) m) := by
-  have kept (key : CC.Ident) (wordOther : Arm64Program._t'83 ≠ key)
-      (pointerOther : Arm64Program._t'82 ≠ key) : (readTemps le sp).get key = le.get key := by
+  have kept (key : CC.Ident) (wordOther : Arm64Program._t'84 ≠ key)
+      (pointerOther : Arm64Program._t'83 ≠ key) : (readTemps le sp).get key = le.get key := by
     simp only [readTemps,pointerTemps,CC.PTree.gso _ _ _ _ wordOther,CC.PTree.gso _ _ _ _ pointerOther]
   have actualBase := (kept _ (by decide +kernel) (by decide +kernel)).trans base
   have actualOff := (kept _ (by decide +kernel) (by decide +kernel)).trans off
@@ -139,7 +139,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 
 theorem kept (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) (key : CC.Ident)
     (resultOther : Arm64Program.___a64_mrd_value ≠ key)
-    (wordOther : Arm64Program._t'83 ≠ key) (pointerOther : Arm64Program._t'82 ≠ key) :
+    (wordOther : Arm64Program._t'84 ≠ key) (pointerOther : Arm64Program._t'83 ≠ key) :
     (temps le sp value).get key = le.get key := by
   simp only [temps,readTemps,pointerTemps,CC.PTree.gso _ _ _ _ resultOther,
     CC.PTree.gso _ _ _ _ wordOther,CC.PTree.gso _ _ _ _ pointerOther]
