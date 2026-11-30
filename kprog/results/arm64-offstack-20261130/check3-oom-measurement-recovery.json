@@ -1,0 +1,131 @@
+{
+  "recorded_at": "2026-11-30T15:42:23.721835+00:00",
+  "followed": "todo.md section0 15:52Z; COORDINATOR resume-msg2026-11-30T15:20Z",
+  "attempt1": {
+    "launch_pid": 128288,
+    "worker_pid": 128289,
+    "status": 1,
+    "compile_started": false,
+    "cause": "Collector required absent /usr/bin/time; FileNotFoundError before clang launch",
+    "inputs_unchanged": true,
+    "archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/real-otel-compile-artifacts.tar.gz",
+      "bytes": 422801,
+      "sha256": "9c22fb9e33fa83477e3448907d9d70fd96b5a02b233eb49f4f291694fc29769d"
+    },
+    "archive_readback_verified": true
+  },
+  "attempt2": {
+    "launch_pid": 129870,
+    "worker_pid": 129871,
+    "status": 1,
+    "compile_started": true,
+    "cause": "Incomplete offline sysroot lacked linux/types.h; clang stopped before a meaningful O1 optimization measurement",
+    "steps": [
+      {
+        "phase": "frontend",
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O1",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_arm64",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "--sysroot=/workspaces/repository/.cache/aarch64-sysroot",
+          "-I",
+          "/workspaces/repository/.cache/aarch64-sysroot/usr/include/aarch64-linux-gnu",
+          "-emit-llvm",
+          "-c",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c",
+          "-o",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc"
+        ],
+        "returncode": 1,
+        "elapsed_seconds": 11.499030776962172,
+        "peak_rss_kib": 1663244,
+        "user_seconds": 10.788018,
+        "system_seconds": 0.581588
+      }
+    ],
+    "stderr": "In file included from /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c:272:\nIn file included from /workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h:7:\n/workspaces/repository/vendor/libbpf/include/uapi/linux/bpf.h:11:10: fatal error: 'linux/types.h' file not found\n   11 | #include <linux/types.h>\n      |          ^~~~~~~~~~~~~~~\n1 error generated.\n",
+    "inputs_unchanged": true,
+    "archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/attempt2/real-otel-compile-artifacts.tar.gz",
+      "bytes": 423379,
+      "sha256": "46b2101079d99d98338b2f5c55cd70df283114a18fcc41027aac9336b4324b58"
+    }
+  },
+  "recovery": {
+    "launch": {
+      "pid": 130540,
+      "started_at": "2026-11-30T15:41:36.512850+00:00",
+      "worker": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/attempt3/real-otel-o1-compile.py",
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/attempt3",
+      "worker_sha256": "27b2706904e6c9e6f6fcba5c4a52e3c7c10154e964ec5095080ca2a29ce443f4",
+      "supersedes": [
+        128288,
+        129870
+      ],
+      "measurement": "Linux wait4 ru_maxrss KiB",
+      "sysroot": "/workspaces/repository/.cache/qemu-arm64-root",
+      "header_preprocess_passed": true,
+      "lock": "image-arm64 SH, canonical guest headers stable",
+      "collect": "Later turn; no compiler policy/image/runtime pass claim"
+    },
+    "actual_worker_pid": 130541,
+    "actual_clang_child_pid": 130542,
+    "observed_command": "/usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc ",
+    "observed_phase": "frontend",
+    "implementation": "subprocess.Popen + Linux os.wait4, exact child exit status and rusage.ru_maxrss KiB; no new package/limit/timeout/compiler policy",
+    "input_hashes_match_original_preparation": true,
+    "actual_guest_header_preflight": {
+      "command": [
+        "/workspaces/repository/kprog/stock-path/bin/clang",
+        "-w",
+        "-g",
+        "-O1",
+        "-mcpu=v4",
+        "-target",
+        "bpf",
+        "-mllvm",
+        "-bpf-stack-size=4096",
+        "-D__TARGET_ARCH_arm64",
+        "-I",
+        "/workspaces/repository/vendor/libbpf/include/uapi",
+        "-I",
+        "/workspaces/repository/vendor/libbpf/src",
+        "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+        "-I",
+        "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+        "-E",
+        "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c",
+        "-o",
+        "/dev/null"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "sysroot": "/workspaces/repository/.cache/qemu-arm64-root",
+      "header_hashes": {
+        "usr/include/linux/types.h": "4152b3c5d095f5cf0adf5cc13ee0670e737eb7c4efef5fa08e9d1eb87e68ed78",
+        "usr/include/aarch64-linux-gnu/asm/types.h": "b6bdcd528bce555b2ecb58e8a1624e3e13e09312c31318023c4e86b957e2b01f",
+        "usr/include/aarch64-linux-gnu/bits/types.h": "371847ed3adab1c19db392034f6a22407d321b1dc5f2440563f4b0b8b6c5386b"
+      }
+    },
+    "status": "running, uncollected; later turn"
+  },
+  "scope": "No conclusion on O1 memory, compile success or B-pass. ARM common flags remain O2. OOM and BCC loop diagnoses in26ed3f8 remain valid. Existing Sparkcheck4/x86check and queued image preserved.",
+  "recovery_archive": {
+    "bytes": 433891,
+    "sha256": "b09eacdfeff72e9b5e05c07da1d01ce2db58eb272ffd95cd0ae9f6304a0de349",
+    "all_member_bytes_readback_verified": true
+  }
+}
