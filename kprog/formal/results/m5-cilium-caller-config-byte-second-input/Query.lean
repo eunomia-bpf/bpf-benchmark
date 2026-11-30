@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondInput.leave
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondInput.leave
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondInput.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondInput.execute

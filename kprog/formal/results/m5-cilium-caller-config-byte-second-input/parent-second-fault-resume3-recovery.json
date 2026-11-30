@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T01:39:40Z",
+  "old_status": {
+    "utc": "2026-11-30T01:38:40Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:38:40Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T01:38:40Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T01:38:40Z",
+          "state": "STOP-first-actual-direct2-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "752ea30e06bacf499d9f58f282c05036f440b91f29e5a6df01f700748f4a4c54",
+  "new_script_sha256": "5cc1a44e4d368d0582da150784b5d77c0a6ee419bde70a2d28933bfc7bc9a9dc",
+  "new_parent_pid": 2938788,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondInput": {
+      "path": "results/m5-cilium-caller-config-byte-second-input/Proof.lean",
+      "sha256": "692343c43322378fdc3708f59a2cfd7eb85e8ea7936d470b0a3acedadea82161"
+    }
+  },
+  "reason": "OwnFIRSTDirect1 unused/currentrecoveredparent only/source unchanged."
+}

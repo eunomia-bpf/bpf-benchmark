@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T01:34:11Z",
+  "old_status": {
+    "utc": "2026-11-30T01:33:14Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:33:14Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T01:33:14Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T01:33:14Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T01:33:14Z",
+            "state": "STOP-first-actual-direct1-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "0a049fdc80839503838085d44e1393109bbfb1c684ab7383e2e00a4e8d4593e2",
+  "new_script_sha256": "e82eba18f058a9b4e4f559842ebafc75ecc90d5b3f8f846c5d1e6fd0157dc179",
+  "new_parent_pid": 2937182,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondInput": {
+      "path": "results/m5-cilium-caller-config-byte-second-input/Proof.lean",
+      "sha256": "692343c43322378fdc3708f59a2cfd7eb85e8ea7936d470b0a3acedadea82161"
+    }
+  },
+  "reason": "OwnFIRSTDirect1 unused; current recoveredparent only, source unchanged/fullstoppedparentrecords retained."
+}
