@@ -94,7 +94,7 @@ theorem scalar_values (le : CC.TempEnv) (value : BitVec 64)
   · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_loss_off__2 (by decide +kernel)).trans inputs.2.1
   · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_mwg_tag__1 (by decide +kernel)).trans inputs.2.2
 
-/-- Prefix/ABI/SP50, address/mask/store52 and actual scalar skip7 compose on
+/-- Prefix/ABI/SP50, address/mask/store52 and actual scalar skip10 compose on
 one exact wordStore. Reached ABI/SP/scalar inputs remain explicit. -/
 theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (scalars : Arm64CiliumCallerEntryScalars.Locals m) (le : CC.TempEnv) (value : BitVec 64)
@@ -106,7 +106,7 @@ theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (stored : le.get ___a64_mwg_value__1 = some (.Vlong value))
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32))) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMOVSTPWriterWord19.Store (before := before) header value,
-      InternalRun ge 109 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix19.stage k (allocation m).1 le before)
+      InternalRun ge 112 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix19.stage k (allocation m).1 le before)
         (.State procedure Arm64CiliumCallerMOVSTPWriterTagIndex19.stage (Arm64CiliumCallerMOVSTPWriterAddress19.continuation (Arm64CiliumCallerMOVSTPWriterPrefix19.continuation k))
           (allocation m).1 (scalarEnv le value) word.after) := by
   have sourceRun := Arm64CiliumCallerMOVSTPWriterSP19.from_prefix (allocation m).1 le before (header.block 6) (scalars.block 0) delta

@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T17:55:32.530232+00:00",
+  "parent_pid": 155206,
+  "parent_controller": "stage2-focus67",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterSuffix19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix19.lean",
+      "baseline_sha256": "d538dabc6a3dc925915aa698f18e7f3e59f9153a9a2e5417e3187a5dec00e323",
+      "label": "cilium-mov-stp-writer-suffix19-repair1",
+      "bindings": {
+        "InternalRun ge 109": {
+          "new": "InternalRun ge 112",
+          "count": 1
+        },
+        "actual scalar skip7 compose": {
+          "new": "actual scalar skip10 compose",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_sp19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP19.lean",
+      "sha256": "27d55120fc017c344adb93767d07308dacfa5f015c0eb26afb50441906373a46"
+    },
+    "writer_mask19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean",
+      "sha256": "72fb71b37ec4c867f34a5b2d65154e78f3f0a8df612315239398a3bcdc1bb10b"
+    },
+    "writer_scalar19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean",
+      "sha256": "86bc45dfe62033e3d4ed2d3e0fefe7136502ccf5d7fa54248f83b3077db4bf2e"
+    },
+    "writer_tail19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail19.lean",
+      "sha256": "6d2bb0f95c2fd355d7cca2b62b0f46eefaec3ec516ef8e265a5f45bd08b23034"
+    },
+    "actual_poststore_branch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus67 negative34.8803277015686s reports MOVSTPWriterSuffix19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL12050charSuffix19/actualcompositionerror/currentSP50-Mask52-Scalar10contracts; actualextra3constant0if-skip alreadyprovedScalar19. Bind one prefix_run InternalRun109to112=50+52+10 plus skip7toskip10comment. Same originalinputs/reachedABI-SP/currentallocationrights-derivedrealword24andtagstores/currentheapframes-word0-word16/sourceenv-values/callercontinuation-Star. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "04a8656930843c672acc91db803a89ca398dbcddca64adaef5ecf674febb7470",
+  "publisher_sha256": "a5e62864a9d1f844cdffd25a08d560ff3415189b035700c2a10818a1f38f1526"
+}
