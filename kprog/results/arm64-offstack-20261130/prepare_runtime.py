@@ -84,10 +84,10 @@ try:
             '-t','bpf-benchmark/runner-runtime:arm64',str(QROOT)])
         export = Path('/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar')
         export.parent.mkdir(parents=True, exist_ok=True)
-        run('image-export', ['docker','save','-o',str(export),
-            'bpf-benchmark/runner-runtime:arm64'])
         canonical = ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'
         previous = dict(path=str(canonical), bytes=canonical.stat().st_size)
+        run('image-export', ['docker','save','-o',str(export),
+            'bpf-benchmark/runner-runtime:arm64'])
         canonical.unlink()
         canonical.symlink_to(export)
         record['image_export'] = dict(path=str(export), canonical=str(canonical), bytes=export.stat().st_size,
@@ -100,10 +100,18 @@ try:
             'bpf-benchmark/runner-runtime:arm64'],text=True).strip()
         record.update(previous_image=previous_image, image=current_image)
         if previous_image != current_image:
-            run('retire-image', ['docker','image','rm','--no-prune',previous_image])
+            inspection = subprocess.run(['docker','image','inspect',previous_image],
+                capture_output=True, text=True)
+            if inspection.returncode == 0:
+                run('retire-image', ['docker','image','rm','--no-prune',previous_image])
+            elif (inspection.returncode == 1 and inspection.stdout.strip() == '[]' and
+                  inspection.stderr.strip() == 'Error response from daemon: No such image: '+previous_image):
+                record['previous_image_already_absent'] = True
+            else:
+                inspection.check_returncode()
             with (ROOT/'kprog/docs/cleanup-log.md').open('a') as log:
                 log.write('\n- '+subprocess.check_output(['date','-u','+%FT%TZ'],text=True).strip()+
-                    ' PERF: retired prior ARM image '+previous_image+' after replacement by '+current_image+
+                    ' PERF: '+('confirmed absence of prior ARM image ' if record.get('previous_image_already_absent') else 'retired prior ARM image ')+previous_image+' after replacement by '+current_image+
                     '; raw root records retained. Runtime receipt '+str(OUT)+'.\n')
         record.update(phase='ready-for-Spark-KVM',status=0)
 except Exception:

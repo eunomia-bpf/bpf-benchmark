@@ -4,12 +4,15 @@ import hashlib
 import json
 import subprocess
 import tarfile
+import sys
 
 HERE = Path(__file__).resolve().parent
-RAW = Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449/runtime')
+RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449/runtime')
 record = json.loads((RAW / 'controller.json').read_text())
 image = json.loads(subprocess.check_output(['docker', 'image', 'inspect',
     'bpf-benchmark/runner-runtime:arm64']))[0]
+if image['Id'] != record['image']:
+    raise RuntimeError('Current ARM image identity differs from controller')
 root = Path('/workspaces/repository/.cache/qemu-arm64-root')
 checked = []
 for row in record['payloads']:
@@ -49,5 +52,6 @@ with tarfile.open(archive) as source:
         payload_count=len(checked), payloads=checked,
         initial_probe='An initial config-digest == image-ID comparison was inapplicable: this Docker store reports an OCI index ID. Verified the actual index -> ARM manifest -> config digest chain and rootfs instead.',
         scope='Archive identity/digests/architecture/layers and all copied root payload bytes verified. Spark KVM execution pending.')
-(HERE / 'runtime-artifact-verification.json').write_text(json.dumps(result, indent=2) + '\n')
+output = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'runtime-artifact-verification.json'
+output.write_text(json.dumps(result, indent=2) + '\n')
 print(json.dumps({k:v for k,v in result.items() if k != 'payloads'}, indent=2))

@@ -1,4 +1,4 @@
-# ARM verified-path handoff — 05:22Z repair; package refresh pending
+# ARM verified-path handoff — 05:22Z repair packaged
 
 Verification only; x86 performance reference remains `d29537538491`.
 The ARM byte arena and local pointer representatives are implemented. The
@@ -9,7 +9,7 @@ checks. Actual ARM verdicts and execution belong to Spark KVM.
 Preparation entry:
 
 ```sh
-make -f kprog/results/arm64-offstack-20261130/Makefile OUTPUT=/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449 runtime
+make -f kprog/results/arm64-offstack-20261130/Makefile OUTPUT=/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-$(date -u +%Y%m%dT%H%M%SZ) runtime
 ```
 
 The finite job takes the coordinator-authorized image-arm64 EX lock (shared image lock returns with timing), rebuilds only ARM verification
@@ -17,19 +17,18 @@ loader products, updates the sole `.cache/qemu-arm64-root` in place, then
 assembles a COPY-only layer into the existing ARM image tag and replaces its
 existing image tar. Native application P and its compile flags are reused.
 Root raw data stays in place. It launches zero ARM guests on the x86 host.
-The 04:49 retry completed with `status: 0`, `phase: ready-for-Spark-KVM`; the 05:22Z init/entry repair is being repackaged. The identifiers below describe that historical package until a new completion is published.
-Image `sha256:d121b2b81550ce0f5a178ace8c481a68b4a29368e733e689c6af5036a4aec516`; export SHA256 `f040526d526cc502c42be00fcdf47099d2ff81ac1dbaee071c4991e27fd7cf17`, 719078912 bytes.
+The 05:30 detached package produced the image/export/root below. Its original controller ended status1 only because retiring the old image returned No such image. Independent identity/layer/digest and all295 payload comparisons passed; old-image absence was confirmed. `runtime-handoff-completion.json` records finalization as ready-for-Spark-KVM/status0 while retaining that original failure unchanged.
+Image `sha256:973c3d94781a6c1999ffb156448106066eba829a2e1de3591bd4bcdfdea31203`; export SHA256 `ad2ba78cae65b3461e5c83c09add6d76e900f6783f240fdf3197e266ffc82ed3`, 719087104 bytes.
 Canonical export is a symlink to `/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar`; transfer it before the container restarts.
 The first disk-full attempt is preserved as `kprog/results/arm64-offstack-20261130/runtime-first-failure`.
-Read `/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449/runtime/controller.json`,
-`finished` and `exit-code`; `status: 0` identifies the completed package.
+Read `/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z/runtime/controller.json` for the retained original failure and `completion-after-absent-image.json` for the independently verified completion; do not relabel the original exit-code1 as0.
 
 Files to transfer into each Spark's existing kprog directory (the same `$W`
 whose `root` and `Image` served run 12):
 
 - `/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image` replaces `$W/Image`.
 - `.cache/qemu-arm64-root/`, restricted to the relative files in
-  `/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449/runtime/payloads.txt`,
+  `/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z/runtime/payloads.txt`,
   updates `$W/root/` in place. This list includes the registered module,
   ARM loader/shared library/linker, verification Python/C headers, pyelftools,
   `qemu-verify-init` and the plain-sh Spark entry. Existing Spark raw outputs stay.
@@ -40,7 +39,7 @@ whose `root` and `Image` served run 12):
 For example, with the coordinator's existing `$SPARK` and `$W` values:
 
 ```sh
-rsync -a --inplace --files-from=/workspaces/kprog-raw/perf/arm64-offstack-20261130/retry-0449/runtime/payloads.txt \
+rsync -a --inplace --files-from=/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z/runtime/payloads.txt \
   /workspaces/repository/.cache/qemu-arm64-root/ "$SPARK:$W/root/"
 rsync -a --inplace /workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image "$SPARK:$W/Image"
 ```
