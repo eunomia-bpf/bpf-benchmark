@@ -61,8 +61,6 @@ use std::path::PathBuf;
 
 mod x86;
 mod frozen_ir;
-mod tail_keys;
-use tail_keys::{key_facts, tail_bounds, KeyStep};
 
 const ARM64_THREAD_INFO_CPU_OFFSET_HELPER_KEY: &str = "__native_arm64_thread_info_cpu_offset";
 const ARM64_BPF_MAP_MAX_ENTRIES_OFFSET_KEY: &str = "__native_arm64_bpf_map_max_entries_offset";
@@ -134,7 +132,6 @@ enum LinkMode {
 #[derive(Clone, Copy, Debug)]
 enum LookupKind {
     Call,
-    ProgArray,
     LpmTrie,
     Hash,
     LruHash,
@@ -332,7 +329,6 @@ fn load_link_side_inputs(args: &Args) -> Result<LinkSideInputs> {
 fn parse_lookup_kind(s: &str) -> Result<LookupKind> {
     match s {
         "call" => Ok(LookupKind::Call),
-        "prog_array" => Ok(LookupKind::ProgArray),
         "lpm12" | "lpm_trie" => Ok(LookupKind::LpmTrie),
         "hash" => Ok(LookupKind::Hash),
         "lru_hash" => Ok(LookupKind::LruHash),
@@ -354,7 +350,7 @@ fn require_call_target(target: u64, context: &str) -> Result<u64> {
 
 fn resolve_lookup_site_target(spec: &LookupSiteSpec, context: &str) -> Result<u64> {
     match spec.kind {
-        LookupKind::Call | LookupKind::ProgArray | LookupKind::LpmTrie => require_call_target(spec.target_addr, context),
+        LookupKind::Call | LookupKind::LpmTrie => require_call_target(spec.target_addr, context),
         LookupKind::Hash
         | LookupKind::LruHash
         | LookupKind::PerCpuHash
@@ -1475,8 +1471,7 @@ fn build_arm64_get_smp_processor_id_inline(
 /// the native frame: the tail-call count is at [x26] (x26 = frame record - 16;
 /// P is built with -ffixed-x26), the frame's five callee-saved pairs lie below
 /// it. A taken tail call leaves P's own frames behind; a refused one falls through.
-fn build_arm64_tail_call_inline(helper_addrs: &HashMap<String, u64>, bounds: Option<bool>) -> Result<Vec<u32>> {
-    if bounds == Some(false) { return Ok(vec![0x2a02_03e2]); }
+fn build_arm64_tail_call_inline(helper_addrs: &HashMap<String, u64>) -> Result<Vec<u32>> {
     let key = |k: &str| -> Result<u32> {
         let v = *helper_addrs.get(k).ok_or_else(|| anyhow!("arm64 bpf_tail_call needs {k}"))?;
         u32::try_from(v).map_err(|_| anyhow!("{k} does not fit u32"))
@@ -1511,12 +1506,7 @@ fn build_arm64_tail_call_inline(helper_addrs: &HashMap<String, u64>, bounds: Opt
         0xd61f_0200,                                             // br x16
     ];
     let out = w.len() as u32;
-    if bounds == Some(true) { w.drain(1..4); }
-    let removed = if bounds == Some(true) { 3 } else { 0 };
-    let out = out - removed as u32;
     for (at, base) in [(3usize, 0x5400_0002u32), (6, 0x5400_0002), (9, 0xb400_000e)] {
-        if at == 3 && removed != 0 { continue; }
-        let at = at - removed;
         w[at] = base | ((out - at as u32) << 5);
     }
     Ok(w)
@@ -1586,7 +1576,6 @@ fn build_arm64_lookup_call_postprocess(spec: &LookupSiteSpec) -> Result<Vec<u32>
     if matches!(
         spec.kind,
         LookupKind::Call
-            | LookupKind::ProgArray
             | LookupKind::LpmTrie
             | LookupKind::Array
             | LookupKind::PerCpuArray
@@ -1623,7 +1612,6 @@ fn build_arm64_lookup_call_postprocess(spec: &LookupSiteSpec) -> Result<Vec<u32>
             words.push(a64_add_shift64(X0, X0, X10, 0)?);
         }
         LookupKind::Call
-        | LookupKind::ProgArray
         | LookupKind::LpmTrie
         | LookupKind::Array
         | LookupKind::PerCpuArray
@@ -2034,49 +2022,6 @@ fn arm64_call_clobber_map_regs(reg_map_names: &mut [Option<String>; 32]) {
 }
 
 /// Register identities are valid only when every incoming path agrees.
-fn arm64_key_facts(bytes: &[u8], relocated: &HashSet<usize>)
-    -> Vec<Option<[Option<tail_keys::KeyRange>; 32]>>
-{
-    let words: Vec<_> = bytes.chunks_exact(4).map(|word| u32::from_le_bytes(word.try_into().unwrap())).collect();
-    let steps: Vec<_> = words.iter().enumerate().map(|(index, &insn)| {
-        let mut step = KeyStep { writes: a64_written_regs(insn), ..KeyStep::default() };
-        if a64_is_bl(insn) || insn & 0xffff_fc1f == 0xd63f_0000 {
-            step.writes.extend(0..19);
-            step.writes.push(30);
-        } else if !relocated.contains(&index) {
-            let dst = (insn & 31) as usize;
-            if insn & 0x7fe0_ffe0 == 0x2a00_03e0 { // MOV Wd,Wm or Xd,Xm
-                let src = ((insn >> 16) & 31) as usize;
-                if src == 31 { step.value = Some((dst, 0)); }
-                else { step.copy = Some((dst, src)); }
-            } else {
-                let op = insn & 0x7f80_0000;
-                let shift = ((insn >> 21) & 3) * 16;
-                let value = if shift < 32 { ((insn >> 5) & 0xffff) << shift } else { 0 };
-                if op == 0x5280_0000 { step.value = Some((dst, value)); } // MOVZ
-                if op == 0x1280_0000 { step.value = Some((dst, !value)); } // MOVN
-                if op == 0x7280_0000 { // MOVK preserves the other low-word bits.
-                    let mask = if shift < 32 { 0xffffu32 << shift } else { 0 };
-                    step.insert = Some((dst, mask, value));
-                }
-            }
-            // WZR/XZR discards writes and never supplies an unknown key.
-            if dst == 31 { step.copy = None; step.value = None; step.insert = None; }
-        }
-        if insn & 0xffff_fc1f == 0xd61f_0000 {
-            step.unknown_jump = true;
-            step.successors.extend(0..words.len());
-        } else if !a64_is_ret(insn) {
-            if !a64_is_uncond_b(insn) && index + 1 < words.len() { step.successors.push(index + 1); }
-            if let Some(target) = a64_branch_target(0, index, insn) {
-                if target % 4 == 0 && target / 4 < words.len() as u64 { step.successors.push((target / 4) as usize); }
-            }
-        }
-        step
-    }).collect();
-    key_facts(&steps)
-}
-
 fn arm64_map_facts(
     bytes: &[u8],
     map_loads: &HashMap<usize, String>,
@@ -2335,13 +2280,6 @@ fn rewrite_arm64_pass(
         }
         let map_facts = if proof_mode { Vec::new() }
             else { arm64_map_facts(&bytes, &map_loads, &lookup_calls, lookup_maps) };
-        let relocated: HashSet<_> = relocs.keys().filter(|(section, address, _)|
-            *section == sym.section_index && *address == sym.address)
-            .map(|(_, _, off)| *off as usize / 4).collect();
-        let key_ranges = if !proof_mode && relocs.iter().any(|((section, address, _), reloc)|
-            *section == sym.section_index && *address == sym.address && reloc.target_name == "bpf_tail_call") {
-            arm64_key_facts(&bytes, &relocated)
-        } else { Vec::new() };
         let mut reg_map_names: [Option<String>; 32] = std::array::from_fn(|_| None);
         for (local_word_index, word) in bytes.chunks_exact(4).enumerate() {
             if any_join || join_words.contains(&local_word_index) {
@@ -2464,9 +2402,7 @@ fn rewrite_arm64_pass(
                             continue;
                         }
                         if reloc.target_name == "bpf_tail_call" {
-                            let map = reg_map_names[1].as_ref().and_then(|name| lookup_maps.get(name));
-                            let key = key_ranges.get(local_word_index).and_then(|facts| facts.as_ref()).and_then(|facts| facts[2]);
-                            for word in build_arm64_tail_call_inline(helper_addrs, tail_bounds(map, key))? {
+                            for word in build_arm64_tail_call_inline(helper_addrs)? {
                                 append_u32(&mut blob, word);
                             }
                             arm64_call_clobber_map_regs(&mut reg_map_names);
@@ -2529,7 +2465,6 @@ fn rewrite_arm64_pass(
                                     continue;
                                 }
                                 LookupKind::Call
-                                | LookupKind::ProgArray
                                 | LookupKind::LpmTrie
                                 | LookupKind::Hash
                                 | LookupKind::LruHash
@@ -3039,33 +2974,6 @@ fn disasm_arm64_words(blob: &[u8]) {
 
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn arm64_constant_tail_bounds_keep_join_uncertainty_and_live_checks() {
-        let mut words = [0x34000060u32, 0x528000c2, 0x14000002, 0x528000e2, 0x94000000, 0xd65f03c0];
-        let facts = |words: &[u32]| arm64_key_facts(&words.iter().flat_map(|w| w.to_le_bytes()).collect::<Vec<_>>(), &HashSet::new());
-        assert_eq!(facts(&words)[4].unwrap()[2], Some((6, 7)));
-        assert_eq!(facts(&words)[5].unwrap()[2], None); // ABI call clobbers W2.
-        words[3] = 0x2a0303e2; // mov w2,w3: one predecessor is unknown.
-        assert_eq!(facts(&words)[4].unwrap()[2], None);
-        let wide = [0x52800022u32, 0x72a00022, 0xd65f03c0]; // MOVZ/MOVK: 0x10001
-        assert_eq!(facts(&wide)[2].unwrap()[2], Some((0x10001, 0x10001)));
-        let helpers = HashMap::from([
-            (ARM64_BPF_MAP_MAX_ENTRIES_OFFSET_KEY.into(), 68),
-            (ARM64_BPF_ARRAY_PTRS_OFFSET_KEY.into(), 304),
-            (ARM64_BPF_PROG_BPF_FUNC_OFFSET_KEY.into(), 72),
-            (ARM64_TAIL_CALL_OFFSET_KEY.into(), 12),
-        ]);
-        let generic = build_arm64_tail_call_inline(&helpers, None).unwrap();
-        let folded = build_arm64_tail_call_inline(&helpers, Some(true)).unwrap();
-        assert_eq!(generic.len(), folded.len() + 3);
-        for live in [0xf86279ee, 0xf9400350, 0xf100861f, 0xf9000350] { assert!(folded.contains(&live)); }
-        for (at, insn) in folded.iter().enumerate().filter(|(_, w)| **w & 0xff000010 == 0x54000000 || **w & 0x7e000000 == 0x34000000) {
-            assert_eq!(a64_branch_target(0, at, *insn), Some(folded.len() as u64 * 4));
-        }
-        assert_eq!(build_arm64_tail_call_inline(&helpers, Some(false)).unwrap(), [0x2a0203e2]);
-        println!("arm64 tail bytes {} -> {}", generic.len()*4, folded.len()*4);
-    }
-
     #[test]
     fn arm64_captured_tracee_exit_keeps_both_pid_inner_lookups_typed() {
         // Exercise the full captured function, including nested joins and calls,

@@ -220,10 +220,6 @@ NativeLinkArgs build_native_link_args(
             }
         }
         auto link_site = make_link_lookup_site(site);
-        if (meta->type == BPF_MAP_TYPE_PROG_ARRAY) {
-            link_site.kind = "prog_array";
-            link_site.max_entries = meta->max_entries;
-        }
         // Preserve the actual loaded type through kernel-stage IR re-emission.
         // The C implementation reads its shape from the bound map and boot BTF.
         if (meta->type == BPF_MAP_TYPE_LPM_TRIE) link_site.kind = "lpm_trie";

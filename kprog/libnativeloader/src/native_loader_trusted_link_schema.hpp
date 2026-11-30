@@ -38,12 +38,11 @@ NativeLinkArgs::LookupSite make_link_lookup_site(
     const CompanionLoad::LookupSite &site, const MapMeta *meta = nullptr)
 {
     return NativeLinkArgs::LookupSite{
-        meta && meta->type == BPF_MAP_TYPE_PROG_ARRAY ? "prog_array" :
-            meta && meta->type == BPF_MAP_TYPE_LPM_TRIE && meta->key_size == 16
+        meta && meta->type == BPF_MAP_TYPE_LPM_TRIE && meta->key_size == 16
             ? "lpm12" : lookup_kind_name(site.kind),
         site.target_addr,
         site.key_offset,
-        meta && meta->type == BPF_MAP_TYPE_PROG_ARRAY ? meta->max_entries : site.max_entries,
+        site.max_entries,
         site.elem_size,
         site.index_mask,
         site.value_offset,

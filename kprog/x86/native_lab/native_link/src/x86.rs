@@ -916,65 +916,6 @@ fn clear_x86_call_clobbered_registers<V>(registers: &mut HashMap<Register, V>) {
 /// Map identities at CFG joins are the intersection of every incoming path.
 /// A lookup returns its own inner-map template; native ABI calls preserve
 /// callee-saved identities, but subregister writes destroy pointer identity.
-fn x86_key_reg(reg: Register) -> Option<usize> {
-    let family = x86_gpr64_family(reg)?;
-    [Register::RAX, Register::RCX, Register::RDX, Register::RBX,
-     Register::RSP, Register::RBP, Register::RSI, Register::RDI,
-     Register::R8, Register::R9, Register::R10, Register::R11,
-     Register::R12, Register::R13, Register::R14, Register::R15]
-        .iter().position(|&reg| reg == family)
-}
-
-fn x86_key_facts(insns: &[Instruction], relocated: &HashSet<u64>)
-    -> HashMap<u64, [Option<tail_keys::KeyRange>; 32]>
-{
-    let positions: HashMap<_, _> = insns.iter().enumerate().map(|(i, x)| (x.ip(), i)).collect();
-    let mut factory = InstructionInfoFactory::new();
-    let steps: Vec<_> = insns.iter().enumerate().map(|(index, insn)| {
-        let mut step = KeyStep::default();
-        for reg in factory.info(insn).used_registers() {
-            if matches!(reg.access(), OpAccess::Write | OpAccess::CondWrite |
-                OpAccess::ReadWrite | OpAccess::ReadCondWrite) {
-                if let Some(reg) = x86_key_reg(reg.register()) { step.writes.push(reg); }
-            }
-        }
-        if matches!(insn.flow_control(), FlowControl::Call | FlowControl::IndirectCall) {
-            step.writes.extend([0, 1, 2, 6, 7, 8, 9, 10, 11]);
-        } else if insn.op0_kind() == OpKind::Register && insn.op0_register().size() >= 4
-            && !(insn.ip()..insn.next_ip()).any(|off| relocated.contains(&off)) {
-            if let Some(dst) = x86_key_reg(insn.op0_register()) {
-                if insn.mnemonic() == Mnemonic::Mov {
-                    if matches!(insn.op1_kind(), OpKind::Immediate32 | OpKind::Immediate32to64 | OpKind::Immediate64) {
-                        step.value = Some((dst, insn.immediate(1) as u32));
-                    } else if insn.op1_kind() == OpKind::Register && insn.op1_register().size() >= 4 {
-                        step.copy = x86_key_reg(insn.op1_register()).map(|src| (dst, src));
-                    }
-                } else if matches!(insn.mnemonic(), Mnemonic::Xor | Mnemonic::Sub)
-                    && insn.op1_kind() == OpKind::Register && insn.op0_register() == insn.op1_register() {
-                    step.value = Some((dst, 0));
-                }
-            }
-        }
-        match insn.flow_control() {
-            FlowControl::Return | FlowControl::Exception => {},
-            FlowControl::IndirectBranch => {
-                step.unknown_jump = true;
-                step.successors.extend(0..insns.len());
-            },
-            flow => {
-                if flow != FlowControl::UnconditionalBranch && index + 1 < insns.len() {
-                    step.successors.push(index + 1);
-                }
-                if matches!(flow, FlowControl::UnconditionalBranch | FlowControl::ConditionalBranch) {
-                    if let Some(&target) = positions.get(&insn.near_branch_target()) { step.successors.push(target); }
-                }
-            },
-        }
-        step
-    }).collect();
-    insns.iter().zip(key_facts(&steps)).filter_map(|(insn, facts)| facts.map(|f| (insn.ip(), f))).collect()
-}
-
 fn x86_map_facts(
     insns: &[Instruction],
     map_loads: &HashMap<u64, String>,
@@ -1258,12 +1199,6 @@ pub(super) fn rewrite_x86(
             map_insns.push(insn);
         }
         let map_facts = x86_map_facts(&map_insns, &map_loads, &lookup_calls, lookup_maps);
-        let relocated: HashSet<_> = elf.section_by_index(sym.section_index)?.relocations()
-            .map(|(offset, _)| offset).collect();
-        let key_ranges = if !proof_mode && helper_call_sites.iter().any(|(site, name)|
-            site.0 == sym.section_index && site.1 == sym.address && name == "bpf_tail_call") {
-            x86_key_facts(&map_insns, &relocated)
-        } else { HashMap::new() };
         let mut decoder = Decoder::with_ip(64, &bytes, sym.address, DecoderOptions::NONE);
         let mut helper_got_registers: HashMap<Register, String> = HashMap::new();
         let mut map_symbol_registers: HashMap<Register, String> = HashMap::new();
@@ -1525,11 +1460,6 @@ pub(super) fn rewrite_x86(
                             &entry_abi_strip.tail_call_cleanup_bytes,
                             entry_abi_strip.tail_call_bpf_rbp_rsp_offset,
                             entry_abi_strip.tail_call_bpf_rbp_is_live,
-                            tail_bounds(
-                                map_facts.get(&(sym.address + local_ip)).and_then(|facts| facts.get(&Register::RSI))
-                                    .and_then(|name| lookup_maps.get(name)),
-                                key_ranges.get(&(sym.address + local_ip)).and_then(|facts| facts[2]),
-                            ),
                         )?.into_iter().enumerate() {
                             push_x86_synthetic(
                                 &mut local,
@@ -1620,7 +1550,6 @@ pub(super) fn rewrite_x86(
                                 continue;
                             }
                             LookupKind::Call
-                            | LookupKind::ProgArray
                             | LookupKind::LpmTrie
                             | LookupKind::Hash
                             | LookupKind::LruHash
@@ -3835,7 +3764,6 @@ fn build_x86_tail_call_inline(
     native_cleanup: &[u8],
     saved_bpf_rbp_rsp_offset: Option<i32>,
     bpf_rbp_is_live: bool,
-    bounds: Option<bool>,
 ) -> Result<Vec<Instruction>> {
     const MAX_TAIL_CALL_CNT: u8 = 33;
     let map_max_entries = x86_required_u32_helper_arg(
@@ -3864,12 +3792,9 @@ fn build_x86_tail_call_inline(
 
     let mut bytes = Vec::new();
     bytes.extend_from_slice(&[0x89, 0xD2]); // mov edx, edx
-    if bounds == Some(false) { return declared_byte_chunks(&bytes); }
-    let jbe_out = if bounds.is_none() {
-        bytes.extend_from_slice(&[0x39, 0x96]); // cmp dword ptr [rsi + disp32], edx
-        bytes.extend_from_slice(&map_max_entries.to_le_bytes());
-        Some(append_x86_jcc_rel32(&mut bytes, 0x86))
-    } else { None };
+    bytes.extend_from_slice(&[0x39, 0x96]); // cmp dword ptr [rsi + disp32], edx
+    bytes.extend_from_slice(&map_max_entries.to_le_bytes());
+    let jbe_out = append_x86_jcc_rel32(&mut bytes, 0x86);
 
     if let Some(offset) = saved_bpf_rbp_rsp_offset {
         bytes.extend_from_slice(&[0x48, 0x8B, 0x84, 0x24]); // mov rax, [rsp + disp32]
@@ -3899,7 +3824,7 @@ fn build_x86_tail_call_inline(
     bytes.extend_from_slice(&[0xFF, 0xE1]); // jmp rcx
 
     let out = bytes.len();
-    if let Some(at) = jbe_out { patch_x86_rel32(&mut bytes, at, out)?; }
+    patch_x86_rel32(&mut bytes, jbe_out, out)?;
     patch_x86_rel32(&mut bytes, jae_out, out)?;
     patch_x86_rel32(&mut bytes, je_out, out)?;
     declared_byte_chunks(&bytes)
@@ -4041,7 +3966,6 @@ fn build_x86_lookup_call_postprocess(spec: &LookupSiteSpec) -> Result<Vec<Instru
     let mut body = Vec::new();
     match spec.kind {
         LookupKind::Call
-        | LookupKind::ProgArray
         | LookupKind::LpmTrie
         | LookupKind::Array
         | LookupKind::PerCpuArray
@@ -4122,74 +4046,6 @@ fn patch_x86_rel8(bytes: &mut [u8], disp_offset: usize, target: usize) -> Result
 
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn captured_constant_tail_keys_fold_only_bounds_and_keep_live_slots() -> Result<()> {
-        let captured = include_bytes!("../../../../results/code-size-parts-20261129/inventory/x86_kvm_corpus_20261128_222958_136811-prog-282-cil_from_contai.jited.bin");
-        let mut insns: Vec<_> = Decoder::with_ip(64, captured, 0, DecoderOptions::NONE).collect();
-        // In this post-link capture these two indirect jumps transfer out of
-        // the caller. They are not unresolved intra-function jump tables.
-        for insn in &mut insns {
-            if [569, 818].contains(&insn.ip()) { insn.set_code(Code::Retnq); }
-        }
-        let facts = x86_key_facts(&insns, &HashSet::new());
-        assert_eq!(facts[&493][2], Some((6, 7)));
-        assert_eq!(facts[&742][2], Some((1, 1)));
-        let helpers = HashMap::from([
-            (X86_BPF_MAP_MAX_ENTRIES_OFFSET_KEY.into(), 68),
-            (X86_BPF_ARRAY_PTRS_OFFSET_KEY.into(), 304),
-            (X86_BPF_PROG_BPF_FUNC_OFFSET_KEY.into(), 72),
-            (X86_TAIL_CALL_OFFSET_KEY.into(), 12),
-        ]);
-        let mut map = generic_lookup_site(1, Some("bound_calls")).unwrap();
-        map.kind = LookupKind::ProgArray;
-        map.max_entries = 50; // captured Cilium definition: CILIUM_CALL_SIZE
-        for (saved, cleanup, old) in [
-            (None, vec![0x48, 0x83, 0xc4, 0x48], captured[493..571].to_vec()),
-            (Some(48), vec![0x48, 0x83, 0xc4, 0x28, 0x41, 0x5c, 0x5d], {
-                let dis = include_str!("../../../../results/code-size-parts-20261129/parts-v1/tetragon-native.dis");
-                let mut bytes = Vec::new();
-                for line in dis.lines() {
-                    let Some((ip, rest)) = line.split_once(':') else { continue };
-                    let Ok(ip) = u64::from_str_radix(ip.trim(), 16) else { continue };
-                    if (12444..12533).contains(&ip) {
-                        bytes.extend(rest.split('\t').nth(1).unwrap().split_whitespace()
-                            .map(|byte| u8::from_str_radix(byte, 16).unwrap()));
-                    }
-                }
-                bytes
-            }),
-        ] {
-            let encode = |bounds| -> Result<Vec<u8>> {
-                let body = build_x86_tail_call_inline(&helpers, 15, &cleanup, saved, saved.is_none(), bounds)?;
-                Ok(BlockEncoder::encode(64, InstructionBlock::new(&body, 0), BlockEncoderOptions::NONE)?.code_buffer)
-            };
-            assert_eq!(encode(None)?, old, "captured tail emitter must match before folding");
-            let folded = encode(tail_bounds(Some(&map), Some((6, 7))))?;
-            assert_eq!(folded.len() + 12, old.len());
-            for live in [&[0x48,0x8b,0x8c,0xd6][..], &[0x48,0x85,0xc9], &[0x48,0x83,0x38,33], &[0x48,0x83,0x00,1]] {
-                assert!(folded.windows(live.len()).any(|bytes| bytes == live));
-            }
-            let branches: Vec<_> = Decoder::with_ip(64, &folded, 0, DecoderOptions::NONE)
-                .filter(|insn| insn.flow_control() == FlowControl::ConditionalBranch).collect();
-            assert_eq!(branches.len(), 2);
-            assert!(branches.iter().all(|insn| insn.near_branch_target() == folded.len() as u64));
-            assert_eq!(encode(tail_bounds(Some(&map), Some((50, 50))))?, [0x89,0xd2]);
-            println!("captured tail bytes {} -> {}", old.len(), folded.len());
-        }
-        map.max_entries = 7;
-        assert_eq!(tail_bounds(Some(&map), Some((6, 7))), None);
-        assert_eq!(tail_bounds(None, Some((1, 1))), None);
-        // Partial writes, relocated immediates and calls must not keep a key.
-        for bytes in [&[0xba,1,0,0,0,0xb2,2,0xc3][..], &[0xba,1,0,0,0,0xe8,0,0,0,0,0xc3]] {
-            let insns: Vec<_> = Decoder::with_ip(64, bytes, 0, DecoderOptions::NONE).collect();
-            let facts = x86_key_facts(&insns, &HashSet::new());
-            assert_eq!(facts[&insns.last().unwrap().ip()][2], None);
-        }
-        let insns: Vec<_> = Decoder::with_ip(64, &[0xba,1,0,0,0,0xc3], 0, DecoderOptions::NONE).collect();
-        assert_eq!(x86_key_facts(&insns, &HashSet::from([1]))[&5][2], None);
-        Ok(())
-    }
-
     use super::*;
 
     fn decode_x86(bytes: &[u8]) -> Result<Vec<Instruction>> {
