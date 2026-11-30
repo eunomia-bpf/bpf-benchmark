@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T15:31:40.443918+00:00",
+  "parent_pid": 127472,
+  "parent_controller": "stage2-focus53",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterSuffix20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix20.lean",
+      "baseline_sha256": "b82f782cd13a634e615cf4e9d83cbb7b34bb75f36ae0283a0289475cc03f9218",
+      "label": "cilium-mov-stp-writer-suffix20-repair1",
+      "bindings": {
+        "InternalRun ge 109": {
+          "new": "InternalRun ge 112",
+          "count": 1
+        },
+        "actual scalar skip7 compose": {
+          "new": "actual scalar skip10 compose",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_sp20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP20.lean",
+      "sha256": "488ab2200fc52844157e1500d11014c32982d1ac84fbc1cc67962e022d30df28"
+    },
+    "writer_mask20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask20.lean",
+      "sha256": "8c9223a38e95531cfe2d999044a9affbfcdb717339303fe87c276b5acc8f114d"
+    },
+    "writer_scalar20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean",
+      "sha256": "db52dc8b6b222694c6f215cce0405fa2c83da74c0b77a2d3e1dab2d2654af5d9"
+    },
+    "writer_tail20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail20.lean",
+      "sha256": "80a7ceafc50c87c79e5119537b2db6fb2d8cfbdb1ae8a173b4b417bae692c5cf"
+    },
+    "actual_writer_source": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus53 negative52.52915167808533s reports MOVSTPWriterSuffix20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLSuffix20/soleactualerror and acceptedSP20-Mask20-Scalar20 compositionalcontracts. Actualprefix50 + address-mask-store52 + scalar10 includingrealconstant0if-skip gives112; updateoneold109bound andoneoldskip7comment. Same explicitcurrentABI-SP-width-offset-value-taginputs/currentallocation-rights/arbitrarycurrenttagword/realword16-then-tagwordstores/wholeheap-accessframe/priorSTRword0-STPword16 reads/originaltailStar composition; no source-run/final-state/providerpuritypremise. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "4f5173259725530860cdcc7b36b56de09b14926726e5bb459b558c0efa586919",
+  "publisher_sha256": "49323b8b670dc6ffbf4f927f9b7e6c5e9f2c628188c419e5502340511dfff823"
+}
