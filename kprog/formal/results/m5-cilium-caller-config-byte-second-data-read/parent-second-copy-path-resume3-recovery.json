@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T02:03:46Z",
+  "old_status": {
+    "utc": "2026-11-30T02:01:44Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:01:44Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:01:44Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:01:44Z",
+          "state": "STOP-first-actual-direct1-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "e9ba5c6ca070976d76af757e1f19b74e92de66e9aaf6628f75e7745c19d44d78",
+  "new_script_sha256": "16de9b223bfadc0820bb09f8cd66bac512996984dd9ab75f7b3a960bc3c46ba9",
+  "new_parent_pid": 2950508,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataRead": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-read/Proof.lean",
+      "sha256": "e7bb22c964b4c7f934dde2924b899cfae17122d12fea88b6337c82737eff0745"
+    }
+  },
+  "reason": "OwnFIRSTDirect1 unused; currentCopy2 actualdoccomment-only repair, sameStoreBytes/sourceunchanged/fullstoppedparentrecords retained."
+}
