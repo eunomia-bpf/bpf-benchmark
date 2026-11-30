@@ -9,13 +9,13 @@ open Arm64CiliumCallerContext (ABI abiType)
 
 noncomputable def after : CC.Stmt := by
   run_tac do
-    let body ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_9287)) none
+    let body ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_9298)) none
     let exposed ← Lean.Meta.withTransparency .all (Lean.Meta.whnf body)
     unless exposed.isAppOfArity ``CC.Stmt.Ssequence 2 do
       throwError "actual helper ABI base sequence changed"
     Lean.Elab.Tactic.closeMainGoal `original_after_helper_abi exposed.getAppArgs[1]!
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_9287 =
+theorem source : s_trusted_arm64_arm64_sim_xdp_9298 =
     .Ssequence (.Sassign (.Evar ___a64_sim_helper_abi_base (CC.tptr CC.tvoid))
       (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType))) after := rfl
 
@@ -44,7 +44,7 @@ theorem storage (m : CC.Mem) : Nonempty (Storage m) := by
 theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
     (access : before.access = (allocation m).2.access) (le : CC.TempEnv) (k : CC.Cont) :
     ∃ afterMem,
-      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1 le before)
+      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
         (.State procedure after k (allocation m).1 le afterMem) ∧
       CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem ∧
       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr abi.block 0) ∧

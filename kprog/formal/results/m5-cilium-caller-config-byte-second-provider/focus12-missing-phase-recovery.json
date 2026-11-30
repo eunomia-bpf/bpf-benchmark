@@ -1,0 +1,93 @@
+{
+  "utc": "2026-11-30T06:20:06.116343+00:00",
+  "scope": "Only missing focused12/root/public after complete actual focused11 failure and 3 narrow direct repairs. Retain accepted ProviderDirect2/all prior checks/defaultlimits.",
+  "helper_entry_publication": {
+    "utc": "2026-11-30T06:18:08.350490+00:00",
+    "commit": "cb772e875794352bf400ec99e52bc8cf0c30a18a",
+    "paths": [
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean",
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-helper-entry-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-mov-helper-setup-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-complete-failure-record.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-deferred-helper-entry-control.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-failure.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-failure.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-missing-phase-recovery.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-provider-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-reported-Arm64CiliumCallerHelperEntry-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-reported-Arm64CiliumCallerMOVHelperSetup-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus11-reported-Arm64MemsetAbiRead-source.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/helper-entry-repair-validation.json"
+    ],
+    "pushed_ancestor": true,
+    "owned_HEAD_index_work_equal": true,
+    "shared_staged_equal": true,
+    "private_index_removed": true,
+    "shared_index_unchanged_during_cleanup": true
+  },
+  "negative": {
+    "utc": "2026-11-30T06:17:07.740814+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 252.9502899646759,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerHelperEntry": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean",
+        "sha256": "bb86a291e7ba9e1074299b2ae2a0e53209a7d98d2a3b65e7f6e41d5271670c0d"
+      },
+      "reported-Arm64CiliumCallerMOVHelperSetup": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean",
+        "sha256": "f89eaeda78be5f4b02386c2bb584401575226203ecd090f9a6dd4a6139589992"
+      },
+      "reported-Arm64MemsetAbiRead": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetAbiRead.lean",
+        "sha256": "8f6158e533abde9cad4aa981e4b556328daa8319558486d3f39b454529f368f7"
+      }
+    },
+    "log_sha256": "227be34321b134339d78cfbe09ecb5a711e610170cc9c0fa6d4c191297c96955"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVHelperSetup": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean",
+      "sha256": "ae74280f1c063158db29ddc8f585be88b6ca1eef112ff63b21eb0b93c8ffa62c"
+    },
+    "Arm64CiliumCallerHelperEntry": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean",
+      "sha256": "20ff7c84ccd27b7154b7665a6bfa86077f35741db299d81882258c974c6e9208"
+    },
+    "Arm64MemsetAbiRead": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemsetAbiRead.lean",
+      "sha256": "5cea2388c22aba48f8f9f042ada757c49505533c9583aff17e3c5025fac591ab"
+    }
+  },
+  "finisher_sha256": "5c66ada33c1b19a46e0b2c80a0c1ee38f454fae138ebc1f25688ca1f29a2edce",
+  "collector_sha256": "5ca15f856ebdc43e24392d53626a40a341bacd415fd46b39101affbca008f517",
+  "prior_collector_sha256": "c6e5efeba924d6ca41f5337e50f301168ae19117a4c4fc0b03a829444d626fdf"
+}
