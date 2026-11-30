@@ -1,0 +1,91 @@
+{
+  "utc": "2026-11-30T07:59:49.018591+00:00",
+  "scope": "Only five actual MemcpyStackRoute source108\u2192107 references; Arm64Program actual107 is the original arm0 selector and SP-load body with unchanged temp27/164, while108 is now tag-alignment predicate. Full focus17 negative archived before edits and pushed ddbbcbb3f77c46c28431447419b3ce0c7af3cac2. Original proof structure, model, C and default limits/resources retained.",
+  "negative": {
+    "utc": "2026-11-30T07:50:30.175317+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 540.5498826503754,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerSPPreindex": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+        "sha256": "e8f77c7eb39ed91a4fb241b03f5b8aad0a04fd89caeb8777e015c46154571cee"
+      },
+      "reported-Arm64MemcpyStackRoute": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyStackRoute.lean",
+        "sha256": "43a2cd0e66b767c5869173758f2571559d186f1bf344490c5a10c99649e22e46"
+      }
+    },
+    "log_sha256": "63c8bd22862714293921f71b23f54aedae2ca14957e7020256899b3f5cd1c74d"
+  },
+  "repairs": {
+    "Arm64MemcpyStackRoute": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyStackRoute.lean",
+      "sha256": "1fba013bda4124d858ee7576cadca0b50e99bc941ace90a3f711f679507b080b",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_108": [
+          "s_kprog_arm64_program_memcpy_107",
+          5
+        ]
+      }
+    }
+  },
+  "receipts": {
+    "Arm64MemcpyStackRoute": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyStackRoute.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyStackRoute.lean"
+      ],
+      "exit": 0,
+      "seconds": 12.417181968688965,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused18/root/public pending; M5 open."
+}
