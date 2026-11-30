@@ -1,0 +1,87 @@
+{
+  "utc": "2026-11-30T13:09:47.291203+00:00",
+  "scope": "Actualfocus39 negative103.766s reports MOVSTPAlignment only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005dispatch585 reaches Part004169 SPread temporary13873; replace exactlysix stale13835refs acrossmask/source/read/resultEnv/tempframe. Same29steps/actualcurrentMint64SPread=-32/alignmentmask15/encodedzero-preindex/skippedoriginalpointerwriter/wholeheap/continuation/currenttemps/frame. Sameworld/model/C/defaultlimits/resources/no newpremise/axiom/successfulcheckreplay.",
+  "negative": {
+    "utc": "2026-11-30T13:09:44.914908+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 103.76605558395386,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVSTPAlignment": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+        "sha256": "04d515791a03b0791aa56e58f0ec3de025e3efccf34b98cff6e2a33bcb49602c"
+      }
+    },
+    "log_sha256": "ffe8714964fac797fd0db4d5ae6a18141d0c214eab1170544c41eb885b7328da"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVSTPAlignment": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "sha256": "9a7c2f3f1df42e6c5f9ac10fe152192ddc2c374d618aa390ab690494d6bdb57f",
+      "bindings": {
+        "_t'13835": {
+          "new": "_t'13873",
+          "count": 6
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerMOVSTPAlignment": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.2991104125976562,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused40/root/public pending; M5 open."
+}

@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T13:09:44.840564+00:00",
+  "parent_pid": 99047,
+  "parent_controller": "stage2-focus39",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPAlignment",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "baseline_sha256": "04d515791a03b0791aa56e58f0ec3de025e3efccf34b98cff6e2a33bcb49602c",
+      "label": "cilium-mov-stp-alignment-repair1",
+      "bindings": {
+        "_t'13835": {
+          "new": "_t'13873",
+          "count": 6
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "stp_guards": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPGuards.lean",
+      "sha256": "5ac5767b32dbfdb77c9d8a6a9e52bd831a445cc53c10c06ff60dae6a6a992211"
+    },
+    "actual_dispatch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "actual_alignment": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "sp_preindex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+      "sha256": "2d13eaff9ecc9ff14ab18b3eb516d15dcef5ed04bcc1c1222005e1c8698b3fa4"
+    },
+    "sp_reader": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean",
+      "sha256": "8e5cc6774e704da864e91c7dd58c8a83624334063fec8b4ace33c303fbc3151f"
+    }
+  },
+  "scope": "Actualfocus39 negative103.766s reports MOVSTPAlignment only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005dispatch585 reaches Part004169 SPread temporary13873; replace exactlysix stale13835refs acrossmask/source/read/resultEnv/tempframe. Same29steps/actualcurrentMint64SPread=-32/alignmentmask15/encodedzero-preindex/skippedoriginalpointerwriter/wholeheap/continuation/currenttemps/frame. Sameworld/model/C/defaultlimits/resources/no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "c229280915d6c06355bb76d237557d3d03bb3d0a82f567229faad90c0a740cdc",
+  "publisher_sha256": "bfa17473808d468b01996da4206147ccca0a43c148e65287bf02c6f5751ee63f"
+}
