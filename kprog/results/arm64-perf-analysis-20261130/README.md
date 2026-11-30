@@ -50,7 +50,7 @@ The copied run11 directory has87files (JSON and logs), no installed instruction 
 
 `static-P-metrics.tsv` covers11selected pre-load functions: SHA256, bytes, static exclusive loops, stack pairs/accesses, calls and selects. Full disassembly stays on container scratch with hashes; `code-evidence.md` retains small excerpts. Stack accesses include useful locals/keys; they are not automatically spills. These are not post-LTO instruction or dynamic-work counts.
 
-- **BCC atomics:** sys_exit P has an acquire/release `ldaxr/add/stlxr/cbnz` count loop at object0x1e0-0x1ec, plus a latency loop. fentry_vfs_open has a relaxed `ldxr/add/stxr/cbnz` loop and no original-P callee-save pair; handle_switch has another exclusive loop. Reference ARM flags use baseline target plus-mtune=neoverse-n1/-mno-outline-atomics/-ffixed-x26, while x86 uses-march=native. The stock ARM JIT selects STADD/LDADDAL if the guest exposes LSE. Without installed JIT bytes/feature evidence, actual per-site LSE use is conditional. The earlier atomic-conclusion.json records why+lse was not adopted: frozen functional Cortex-A57 lacks it. This is a concrete capability/codegen asymmetry, not an established semantic bug, measured cause or authorization to change settings/weaken ordering. Selected Katran/OTel/Tracee entries have no exclusive loops; this explanation does not transfer to them.
+- **BCC atomics:** sys_exit P has an acquire/release `ldaxr/add/stlxr/cbnz` count loop at object0x1e0-0x1ec, plus a latency loop. fentry_vfs_open has a relaxed `ldxr/add/stxr/cbnz` loop and no original-P callee-save pair; handle_switch has another exclusive loop. Reference ARM flags use baseline target plus-mtune=neoverse-n1/-mno-outline-atomics/-ffixed-x26, while x86 uses-march=native. The stock ARM JIT selects STADD/LDADDAL if the guest exposes LSE. Installed JIT bytes remain absent; step5 adds a retained companion boot-probe LSE feature receipt, which supports but does not itself show the exact timed per-site instruction. The earlier atomic-conclusion.json records why+lse was not adopted: frozen functional Cortex-A57 lacks it. This is a concrete capability/codegen asymmetry, not an established semantic bug, measured cause or authorization to change settings/weaken ordering. Selected Katran/OTel/Tracee entries have no exclusive loops; this explanation does not transfer to them.
 
 - **Native ARM entry frame:** run11 source records kernel83e0fabe355d6cf682ba9ce2bb575f1ee1214a16. Reading that revision confirms unconditional five STP/five LDP for x19-x28 in the native path; ordinary JIT follows register use. This is40instruction bytes/80stack bytes of preservation before other entry work, even for small BCC P with no callee-save use. Installed fentry_vfs_open160Bvs88B JIT, sys_enter224vs184, raw-exit368vs352. The linker strips original-P pairs only for x19-x22; larger pairs can remain, e.g.Tetragonx24/x23. Existing size REPORT records8/16B NOP predictions for Tracee/Tetragon. But native tail lowering restores the five pairs fromSP=x26-80. The extra preservation is a source-contract candidate against ordinary native execution, not an independently removable40B or demonstrated ABI failure. A general correction must consider entry/local-call/tail-transfer ABI together.
 
@@ -133,3 +133,36 @@ Tetragon's two selected functions and CPU/local-call categories are in the summa
 The high-priority negative inference is useful: the short Tracee raw-exit P has zero ordinary external call sites. Its two current-task calls have explicit inline handling; tail dispatch has explicit inline handling; its map lookup lies in the compatibility branch shown in code-evidence.md. Therefore ordinary helper-call instruction overhead **in that wrapper** is not an established explanation for the dominant80.20ns contribution gap. Target work remains inclusive and unobserved, and the map branch's frequency is not recorded. Similarly C3 does not explain BCC fentry_vfs_open, which has no call relocation. Their atomic/frame/tail-target candidates and missing installed artifacts remain separate.
 
 No actual run11 native/JIT call span or final selected call instruction is observed. Do not infer that a particular call was in range, that the kernel used BL, or that shortening would deliver a measured benefit. This step adds source-level applicability and excludes an overbroad explanation; it does not close the full runtime cause.
+
+
+## Target-kernel per-CPU semantics and boot features (step 5)
+
+This step reads reference source, existing map-create logs and the retained run11 companion boot probe. It executes no target program or new guest/check. `percpu-source-evidence.md` and `percpu-sources.tsv` pin source excerpts/hashes to efda1c107 and recorded kernel83e0fabe355d6cf682ba9ce2bb575f1ee1214a16.
+
+**VHE-conditional source correctness gap (F3):** ARM native-link's PerCpuArray template (main.rs1506/1539) and PerCpuHash postprocess (1558/1595) unconditionally add the value read fromTPIDR_EL1 to the per-CPU allocation pointer. The same recorded kernel selectsTPIDR_EL2 when ARM64_HAS_VIRT_HOST_EXTN is active: bpf_jit_comp.c505-509 and1258-1264; asm/percpu.h sets/reads the register with the same alternative. Thus, when executing on a VHE kernel requiring the EL2 per-CPU offset, the EL1-only template does not implement the target kernel's per-CPU value-address operation. This is a target-mode correctness condition, not an intrinsic cost of ARM64 or a measured run11 defect.
+
+The recorded kernel already has BPF_NATIVE_RELOC_ARM64_PERCPU (2067-2073) to select the appropriate MRS opcode at load time. The reference ARM rewrite returns an empty ordinary relocation vector, so these hard-coded template words do not acquire that kernel-selected patch through this path. A general correction would use the existing active-kernel relocation/primitive consistently for both templates, preserving per-CPU pointer semantics without application selectors. It is a finding only; no native-link, loader, kernel or flag change was made.
+
+Scope is precise. Loader configure_lookup_site_for_shape maps type6 to PerCpuArray and type5 to PerCpuHash. Type10 LRU_PERCPU_HASH instead calls the kernel's LRU-percpu operation; it is not the hard-coded postprocess above. The reference shared C per-CPU-array routine in inline_array.py82-91 calls bpf_this_cpu_ptr(base), which already delegates CPU-address translation to the kernel. That route must not be incorrectly included in the EL1-only finding. Actual selected run11 lookup descriptors and post-LTO instructions are still missing, so no per-program exposure count is inferred from source sites alone.
+
+`percpu-map-receipts.tsv` groups50 name/type/shape create-receipt groups with source-log locators; `percpu-map-summary.tsv` reports the observed events:
+
+| ARM app | PERCPU_HASH creates | PERCPU_ARRAY creates | LRU_PERCPU_HASH creates (separate kernel-call class) |
+|---|---:|---:|---:|
+| OTel | 0 | 3 | 0 |
+| Tetragon | 3 | 829 | 5 |
+| BCC | 0 | 0 | 0 |
+| Tracee | 0 | 16 | 0 |
+| Cilium | 1 | 8 | 1 |
+| Katran | 0 | 8 | 0 |
+
+These are whole post-load logs and can include repeated instances; they are not hot lookups, program counts or successful typed-link selections. For example Katran's retained per-CPU arrays include stats/reals_stats, and OTel includes per_cpu_records/metrics. BCC has no per-CPU creates in this retained log; these receipts do not support attributing its dominant sys_exit regression toF3.
+
+**New environment evidence refinesC2:** arm64-boot-feature-evidence.tsv records two exact lines and the full-log SHA256 from arm64-spark-run11/spark-9773/logs/kvm-boot-test.log:
+
+- line104: CPU: All CPU(s) started at EL1.
+- line119: CPU features: detected: LSE atomic instructions.
+
+The EL1 boot evidence does not establish VHE exposure for the timing run, soF3 is not assigned as a cause of its ratio. The LSE detection supplies the previously missing capability evidence for the companion run11 environment: on such a kernel, the recorded JIT atomic selector chooses the LSE path, while the baseline-ISA native producer emits the retained LL/SC loops. This strengthensC2's codegen-asymmetry diagnosis. It still does not supply every timed guest's capability state, the installed instructions, dynamic loop frequency/contention, or a cost/speedup measurement. Reading this old probe is not a new boot/check, and no timing was launched.
+
+The installed ARM native/JIT/proof/plan dependency remains. F3 separates a real conditional target-kernel semantic mismatch from the lower ratios measured in the EL1-supported environment; it must not be reported as the explanation of the1.085x result.
