@@ -1,16 +1,16 @@
 arch	version	end	app	per_call	ebpf_ns	native_ns	throughput	defect	apps_with_stats_on	per_call_geomean	defect_free
-arm64	run5	2026-11-23T09:51	OTel	1.004	253.1	252.1	1.013		6	1.126	yes
-arm64	run5	2026-11-23T10:15	BCC	0.952	93.3	98.0	1.011		6	1.126	yes
-arm64	run5	2026-11-23T10:40	Cilium	1.015	1000.6	985.7	1.084		6	1.126	yes
-arm64	run5	2026-11-23T09:53	Tetragon	1.384	446.0	322.2	1.237		6	1.126	yes
-arm64	run5	2026-11-23T10:19	Tracee	1.585	334.1	210.8	1.398		6	1.126	yes
-arm64	run5	2026-11-23T10:44	Katran	0.957	165.3	172.8	1.008		6	1.126	yes
-arm64	run6	2026-11-23T21:21	OTel	1.017	261.8	257.5	1.016		6	1.115	yes
-arm64	run6	2026-11-23T21:46	BCC	0.938	93.0	99.2	0.980		6	1.115	yes
-arm64	run6	2026-11-23T22:11	Cilium	1.017	995.3	978.7	1.050		6	1.115	yes
-arm64	run6	2026-11-23T21:24	Tetragon	1.384	446.8	322.7	1.222		6	1.115	yes
-arm64	run6	2026-11-23T21:50	Tracee	1.534	332.9	217.0	1.404		6	1.115	yes
-arm64	run6	2026-11-23T22:15	Katran	0.932	162.8	174.6	0.991		6	1.115	yes
+arm64	run5	2026-11-23T09:51	OTel	1.004	253.1	252.1	1.013		6	1.126	no
+arm64	run5	2026-11-23T10:15	BCC	0.952	93.3	98.0	1.011		6	1.126	no
+arm64	run5	2026-11-23T10:40	Cilium	1.015	1000.6	985.7	1.084		6	1.126	no
+arm64	run5	2026-11-23T09:53	Tetragon	1.384	446.0	322.2	1.237		6	1.126	no
+arm64	run5	2026-11-23T10:19	Tracee	1.585	334.1	210.8	1.398	runs 5, 6, 8 native read task_struct at wrong offsets: one Tracee code in all three (disassembly sha 7c0ebcb0853f) with no access at 2320/2272/2256/2360, runs 9-11 (eebbca680337) use them 869/482/498/1558 times (coordinator 2026-11-30, kept Spark roots; arm64-spark-run9-20261129)	6	1.126	no
+arm64	run5	2026-11-23T10:44	Katran	0.957	165.3	172.8	1.008		6	1.126	no
+arm64	run6	2026-11-23T21:21	OTel	1.017	261.8	257.5	1.016		6	1.115	no
+arm64	run6	2026-11-23T21:46	BCC	0.938	93.0	99.2	0.980		6	1.115	no
+arm64	run6	2026-11-23T22:11	Cilium	1.017	995.3	978.7	1.050		6	1.115	no
+arm64	run6	2026-11-23T21:24	Tetragon	1.384	446.8	322.7	1.222		6	1.115	no
+arm64	run6	2026-11-23T21:50	Tracee	1.534	332.9	217.0	1.404	runs 5, 6, 8 native read task_struct at wrong offsets: one Tracee code in all three (disassembly sha 7c0ebcb0853f) with no access at 2320/2272/2256/2360, runs 9-11 (eebbca680337) use them 869/482/498/1558 times (coordinator 2026-11-30, kept Spark roots; arm64-spark-run9-20261129)	6	1.115	no
+arm64	run6	2026-11-23T22:15	Katran	0.932	162.8	174.6	0.991		6	1.115	no
 arm64	run7	2026-11-24T05:23	BCC	0.956	93.2	97.5	1.071		4	1.072	yes
 arm64	run7	2026-11-24T04:59	Cilium	1.035	1012.3	978.2	1.124		4	1.072	yes
 arm64	run7	2026-11-24T05:24	Tetragon	1.400	450.4	321.7	1.245		4	1.072	yes
@@ -19,7 +19,7 @@ arm64	run8	2026-11-26T17:12	OTel	1.055	253.6	240.4	0.999		6	1.161	no
 arm64	run8	2026-11-26T17:37	BCC	0.971	94.6	97.5	1.021		6	1.161	no
 arm64	run8	2026-11-26T18:02	Cilium	1.020	988.4	969.4	1.009		6	1.161	no
 arm64	run8	2026-11-26T17:15	Tetragon	1.435	447.8	312.1	1.230		6	1.161	no
-arm64	run8	2026-11-26T17:41	Tracee	1.645	334.2	203.1	1.512	run 8 native read task_struct at wrong offsets (arm64-spark-run9-20261129)	6	1.161	no
+arm64	run8	2026-11-26T17:41	Tracee	1.645	334.2	203.1	1.512	runs 5, 6, 8 native read task_struct at wrong offsets: one Tracee code in all three (disassembly sha 7c0ebcb0853f) with no access at 2320/2272/2256/2360, runs 9-11 (eebbca680337) use them 869/482/498/1558 times (coordinator 2026-11-30, kept Spark roots; arm64-spark-run9-20261129)	6	1.161	no
 arm64	run8	2026-11-26T18:06	Katran	0.993	164.2	165.3	1.015		6	1.161	no
 arm64	run9	2026-11-29T02:59	OTel	1.044	291.3	278.9	1.004		6	1.061	yes
 arm64	run9	2026-11-29T03:24	BCC	0.905	95.2	105.2	1.036		6	1.061	yes

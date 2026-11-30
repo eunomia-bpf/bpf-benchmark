@@ -36,15 +36,15 @@
 | Katran | 0.957x（165.3 / 172.8），1.008 | 0.993x（164.2 / 165.3），1.015 | 0.957x（178.8 / 186.8），1.020 |
 | 几何平均 | 1.126x | 1.161x | 1.085x |
 
-- 几何平均最高的是 run 8（1.161x），它的 Tracee 原生按错误的 task_struct 偏移读，带缺陷标注。缺陷标注为零的版本里最高的是 run 5（1.126x）。run 5–8 都在 CO-RE 头文件路线之前建的，run 5 的 Tracee 偏移是否正确待核对；偏移确认正确的版本里最高的是 run 11（1.085x）。
+- 几何平均最高的是 run 8（1.161x）。run 5、6、8 的 Tracee 原生是同一份代码（反汇编 sha 7c0ebcb0853f），task_struct 按旧偏移 48/40/28/16 读，内核的 2320/2272/2256/2360 一次都没用到；run 9–11 的 Tracee（eebbca680337）用了 869/482/498/1558 次（协调者 11-30 在 Spark 保留的 root 上核对，arm64-tracee-code-20261130.tsv）。所以 run 5、6、8 的 Tracee 数都是缺陷数，这三版都带缺陷标注；六个应用都跑完、缺陷标注为零的版本里最高的是 run 11（83f826c39859，1.085x）。
 - run 9 起两边的绝对时间一起上升（OTel eBPF 253.1 → 292.3 ns），属于 Spark 主机条件的变化，比值按同一次运行的两边算。
 - arm64 每次调用达到 1.2x 的只有 Tetragon、Tracee；OTel、Cilium 在 1.0x 一带，BCC、Katran 在 0.92–0.99x。
 
 ## 和运营者目标的对照（目标原话见 kprog/docs/user-instruction.md）
 
 - 每次调用至少快 20%：x86 最好版本 d29537538491 达到 4 个（Cilium、Tetragon、Tracee、Katran），差 OTel、BCC；arm64 达到 2 个（Tetragon、Tracee）。
-- 吞吐至少好 30%：x86 达到 1 个（Tracee，d29537538491 2.260、4ac11a36f634 2.492）；arm64 run 11 达到 Tetragon 1.427、Tracee 1.558，run 5 达到 Tracee 1.398。
-- native 快 50%（每次调用 ≥1.5x）：x86 Tracee；arm64 Tracee（run 5、run 8）。
+- 吞吐至少好 30%：x86 达到 1 个（Tracee，d29537538491 2.260、4ac11a36f634 2.492）；arm64 run 11 达到 Tetragon 1.427、Tracee 1.558（run 5 的 Tracee 1.398 是缺陷数）。
+- native 快 50%（每次调用 ≥1.5x）：x86 Tracee；arm64 Tracee 只有 run 10 到 1.582x（那一次 Tetragon 内核崩溃、五个应用；run 5、8 的 1.585x、1.645x 是缺陷数）。
 - 代码量少一半：原生 / JIT x86 74–85%、arm64 69–104%，六个应用都在 50% 以上。
 
 ## 冻结
