@@ -50,9 +50,9 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (
 noncomputable def writeContinuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 mainBody .Sbreak (continuation k)
 private noncomputable def widthCont {m : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'598) procedure (allocation m).1 le (.Kseq setWidth (.Kseq main (continuation k)))
+  .Kcall (some _t'600) procedure (allocation m).1 le (.Kseq setWidth (.Kseq main (continuation k)))
 noncomputable def widthEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'598 (.Vint (8#32))).set ___a64_l_width__2 (.Vint (8#32))
+  (le.set _t'600 (.Vint (8#32))).set ___a64_l_width__2 (.Vint (8#32))
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   ((((widthEnv le).set ___kprog_a64_adrp_op (.Vint (38#32))).set ___kprog_a64_adrp_tag
     (.Vint (0#32))).set ___kprog_a64_adrp_tag (.Vint (7#32))).set ___a64_adrp_tag (.Vint (7#32))

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-30T19:36:00.624310+00:00",
+  "parent_pid": 169832,
+  "parent_controller": "stage2-focus72",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVADRPSource",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "baseline_sha256": "a33ec35da6ad24e41e440169215d46960b913157b6c3864a81c53fbb618ae12f",
+      "label": "cilium-mov-adrp-source-repair1",
+      "bindings": {
+        "_t'598": {
+          "new": "_t'600",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "stp_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "sha256": "c2d2679ad93e1e8dc3609d51386fbf37d0fcd1409cc148e0f2b8bf88cf692f19"
+    },
+    "width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "756b5ae553c0d611c14b434fe525bf2566f0412bc92bcd5e17a456ea48416863"
+    },
+    "mov_width_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWidthPrefix.lean",
+      "sha256": "447c7c595e92a8365b4a2651e1b75aaba5fdee09830ab2c665668c8338b2cb40"
+    },
+    "actual_adrp_width": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus72 negative263.2568504810333s reports MOVADRPSource only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL10569charADRPSource/all2errorheaders/necessarywidthReady-widthLeavecontexts/currentPart005586 actualwidthcall-return600 and width2cast; FULL77233char expandedgoal retained in archivedlog, no truncatedconsolefullgoalclaim. Bind2old598to600 refs in widthCont-widthEnv. Same16widthhelper22tagselection39callReady/currentlinkedworld-currentheap/opcode38tag7/originalglobalsymbolblock-and-castchain/X8-pointerwriter-arguments/originalcallercontinuations. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay. OfflineLeanvalidation only; no ISA runtime/timing experiments.",
+  "script_sha256": "a228ce1323b0744edba377920d4a8d600882f9503773ee974d85c4f46204fd54",
+  "publisher_sha256": "9018097dff3220a13184a9ffc2a52a74daa11ed5138c74a73cdf7234f1d2f318"
+}
