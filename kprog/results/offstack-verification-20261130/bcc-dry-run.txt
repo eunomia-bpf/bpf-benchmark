@@ -1,0 +1,13 @@
+make: Entering directory '/workspaces/repository/kprog/libnativeloader'
+install -d "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke" "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/loader-inputs" "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/bounds-inputs" "/var/tmp/kprog-tmp/one-image"
+date -u +%FT%TZ > "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/started"
+set -e; exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -s 9; \
+status=0; taskset -c 16-19 vng --run /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage \
+	--cwd /workspaces/repository --rwdir /workspaces/repository --rwdir /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke --rwdir /var/tmp=/var/tmp/kprog-tmp/one-image \
+	--rodir /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/loader-inputs=/workspaces/.agent-state/kprog-ck/verified-loader/ --rodir /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/bounds-inputs=/workspaces/.agent-state/kprog-ck/verified-compiler \
+	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local --overlay-rwdir /opt \
+	--disable-monitor --verbose --cpus 8 --memory 64G --append 'loglevel=4 panic=30 oops=panic' \
+	--exec 'bash /workspaces/repository/kprog/test/run_checked_otel.sh /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke bcc/set /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/loader-inputs/trusted-native-loader /workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/bounds-inputs/packet-bounds' || status=$?; \
+printf '%s\n' "$status" > "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/exit-code"; date -u +%FT%TZ > "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke/finished"; \
+exit $status
+make: Leaving directory '/workspaces/repository/kprog/libnativeloader'

@@ -21,6 +21,11 @@ else
     module=/workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko
     native_link=/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link
     codex=1
+    # The service links original P outside the application container.
+    # Reference the canonical compiler at the linker's packaged guest path.
+    install -d /opt/bpf-benchmark/native-bpf/x86_64
+    ln -sfn /workspaces/repository/vendor/build/native-bpf/x86/stage/kprog-perf-context-lto \
+        /opt/bpf-benchmark/native-bpf/x86_64/kprog-perf-context-lto
 fi
 export CLANG=/workspaces/repository/kprog/stock-path/bin/clang
 python3 kprog/trusted_service.py --arch "$codex" \

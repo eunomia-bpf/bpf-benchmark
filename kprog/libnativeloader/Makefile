@@ -32,12 +32,11 @@ CHECKED_HOST_CPUS ?= 20-23
 checked-corpus:
 	install -d "$(CHECKED_OUTPUT)" "$(CHECKED_OUTPUT)/loader-inputs" "$(CHECKED_OUTPUT)/bounds-inputs" "$(CHECKED_GUEST_BUILD)"
 	date -u +%FT%TZ > "$(CHECKED_OUTPUT)/started"
-	set -e; exec 8>/workspaces/.agent-state/kprog-lanes/locks/timing; flock -s 8; \
-	exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -s 9; \
+	set -e; exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -s 9; \
 	status=0; taskset -c $(CHECKED_HOST_CPUS) vng --run $(KDIR)/arch/x86/boot/bzImage \
 		--cwd $(REPO_ROOT) --rwdir $(REPO_ROOT) --rwdir $(CHECKED_OUTPUT) --rwdir /var/tmp=$(CHECKED_GUEST_BUILD) \
 		--rodir $(CHECKED_OUTPUT)/loader-inputs=$(dir $(CHECKED_LOADER)) --rodir $(CHECKED_OUTPUT)/bounds-inputs=$(CHECKED_COMPILER_BASE) \
-		--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
+		--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local --overlay-rwdir /opt \
 		--disable-monitor --verbose --cpus 8 --memory 64G --append 'loglevel=4 panic=30 oops=panic' \
 		--exec 'bash $(REPO_ROOT)/kprog/test/run_checked_otel.sh $(CHECKED_OUTPUT) $(CHECKED_APP) $(CHECKED_OUTPUT)/loader-inputs/$(notdir $(CHECKED_LOADER)) $(CHECKED_OUTPUT)/bounds-inputs/packet-bounds' || status=$$?; \
 	printf '%s\n' "$$status" > "$(CHECKED_OUTPUT)/exit-code"; date -u +%FT%TZ > "$(CHECKED_OUTPUT)/finished"; \
