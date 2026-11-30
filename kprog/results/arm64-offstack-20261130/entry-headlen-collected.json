@@ -1,0 +1,235 @@
+{
+  "collected_at": "2026-11-30T18:09:14.265189+00:00",
+  "controller": {
+    "pid": 156766,
+    "started": "2026-11-30T18:00:48.809960+00:00",
+    "status": 0,
+    "input_sha256": {
+      "/workspaces/repository/kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1",
+      "/workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko": "41486e58cab1d6a3c930e9e79ca9043c8d7d32039ae2e9fa7dd20196de4f14bf",
+      "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage": "642c221c45e831f0a459579c4413ea85fb859c0b6433769c680d717724a12e0d"
+    },
+    "command": [
+      "make",
+      "-f",
+      "kprog/results/arm64-offstack-20261130/Makefile",
+      "entry-headlen-check"
+    ],
+    "scope": "ARM-generated diagnostic slice, production loader and canonical stock x86 kernel. No native execution, attach, app benchmark, ARM TCG, performance measurement or complete source239 replay claim.",
+    "inputs_unchanged": true,
+    "finished": "2026-11-30T18:01:02.248029+00:00"
+  },
+  "result": {
+    "recorded_at": "2026-11-30T18:01:01.792942+00:00",
+    "followed": "todo 2026-11-28T15:52Z overridden by resume COORDINATOR2026-11-30T16:17Z",
+    "native_input": {
+      "path": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o",
+      "sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+      "symbol": "tail_handle_arp"
+    },
+    "matcher_checks": {
+      "actual_recorded_guard": true,
+      "full_actual_entry_prefix": true,
+      "alternate_entry_before_load": true,
+      "alternate_entry_after_load": true,
+      "alternate_entry_at_compare": true,
+      "alternate_entry_at_branch": true,
+      "changed_context_register": true,
+      "stack_context_alias_mov_sp_x0": true,
+      "stack_context_alias_sub_sp_x0_#0x50": true,
+      "stack_context_alias_sub_sp_sp_x0": true,
+      "stack_context_alias_add_sp_sp_x0": true,
+      "context_write_before_guard": true,
+      "helper_before_guard": true,
+      "intervening_conditional_branch": true,
+      "wrong_context_base": true,
+      "wrong_field_offset": true,
+      "load_writeback": true,
+      "wide_field_pair": true,
+      "reversed_subtraction": true,
+      "wrong_compare_register": true,
+      "signed_branch": true,
+      "data_load_wrong_base": true,
+      "data_load_wrong_field": true,
+      "data_load_narrow": true,
+      "data_load_writeback": true,
+      "inverse_b.cc": true,
+      "inverse_b.lo": true,
+      "scalar_and_pointer_boundaries_including_wrap": true
+    },
+    "results": [
+      {
+        "mode": "legacy_scalar",
+        "compile_command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O2",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_arm64",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+          "-I",
+          "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+          "-c",
+          "/var/tmp/kprog-tmp/perf/check4-entry-headlen-20261130/trusted_arm64.bpf.c",
+          "-o",
+          "/var/tmp/kprog-tmp/perf/check4-entry-headlen-20261130/trusted_arm64.bpf.o"
+        ],
+        "compile_returncode": 0,
+        "load_return": 1,
+        "verifier_stdout": "",
+        "verifier_log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/legacy_scalar.verifier.log",
+        "source_sha256": "fc227be3e6fbf1c636c318775e7e716c8f095c8d5e0254828d3bad55828c0aa0",
+        "object_sha256": "2d65e560887401e076c2b97c5b0b463c8800a508fd29265b762c4288481029a0",
+        "fd_closed_without_attach": true
+      },
+      {
+        "mode": "existing_guard_pointer_form",
+        "compile_command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O2",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_arm64",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+          "-I",
+          "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+          "-c",
+          "/var/tmp/kprog-tmp/perf/check4-entry-headlen-20261130/trusted_arm64.bpf.c",
+          "-o",
+          "/var/tmp/kprog-tmp/perf/check4-entry-headlen-20261130/trusted_arm64.bpf.o"
+        ],
+        "compile_returncode": 0,
+        "load_return": 0,
+        "verifier_stdout": "stock verifier accepted; descriptor closed; no attach or execution\n",
+        "verifier_log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/existing_guard_pointer_form.verifier.log",
+        "source_sha256": "b2024e17345ddb570ac62ebeafec34c625f4480d43fa4253a36a37f58d87fdbe",
+        "object_sha256": "e1f51d528c276851ef6f5d53a14db109aa29f54dd2cf91824c2260c9a3f84d1c",
+        "fd_closed_without_attach": true
+      }
+    ],
+    "kernel": "7.0.0-rc2+",
+    "verification_path": "production internal::verify_generated_b",
+    "verifier_build_command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-I",
+      "/workspaces/repository/kprog/libnativeloader/include",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/include/uapi",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/src",
+      "/workspaces/repository/kprog/results/arm64-offstack-20261130/verify_generated_slice.cpp",
+      "/workspaces/repository/runner/build-llvmbpf/native_loader/libnative_loader.a",
+      "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a",
+      "-lelf",
+      "-lz",
+      "-ldl",
+      "-o",
+      "/var/tmp/kprog-tmp/perf/check4-entry-headlen-20261130/verify-generated-slice"
+    ],
+    "generator_sha256": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1",
+    "scope": "Recorded native headlen/packet-read diagnostic slice. Same production ARM header, B flags and common generator. Not full original source239/request or canonical Spark acceptance. Production loader creates and binds its ordinary unspecified-input map, relocates B, calls stock verifier and closes all descriptors without attach/execution. Original scalar branch and all emitted register/NZCV operations retained; only proven entry-SKB guard gains its equivalent pointer relation. Full39-program acceptance pending.",
+    "archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/entry-headlen-replay.tar.gz",
+      "bytes": 34243,
+      "sha256": "78e7f5feb95e01faa1b9095b22e124f52e6fb4facd9dab7e3bf3839abb5f3b56"
+    }
+  },
+  "prior_attempts": [
+    {
+      "pid": 152793,
+      "controller": {
+        "pid": 152793,
+        "started": "2026-11-30T17:38:09.079962+00:00",
+        "status": 2,
+        "input_sha256": {
+          "/workspaces/repository/kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "e2a3a6bf019cb96f4f4632d208ba7a45398788bcae6a75b7719e9a9f975284ad",
+          "/workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+          "/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko": "41486e58cab1d6a3c930e9e79ca9043c8d7d32039ae2e9fa7dd20196de4f14bf",
+          "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage": "642c221c45e831f0a459579c4413ea85fb859c0b6433769c680d717724a12e0d"
+        },
+        "command": [
+          "make",
+          "-f",
+          "kprog/results/arm64-offstack-20261130/Makefile",
+          "entry-headlen-check"
+        ],
+        "scope": "ARM-generated diagnostic slice, production loader and canonical stock x86 kernel. No native execution, attach, app benchmark, ARM TCG, performance measurement or complete source239 replay claim.",
+        "inputs_unchanged": true,
+        "finished": "2026-11-30T17:38:19.717984+00:00"
+      },
+      "phase": "before BPF_PROG_LOAD",
+      "reason": "Wrapper selected recorded_headlen, generated function is recorded_headlen_arm64_sim_xdp; both B objects failed entry lookup before verifier.",
+      "archive": {
+        "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/attempt1-entry-name-mismatch.tar.gz",
+        "bytes": 34387,
+        "sha256": "71b07478c0b3cc637351d3ae891333fa6b1f2094a717df7607618693fdd70864",
+        "members": 11,
+        "readback_equal": true
+      }
+    },
+    {
+      "controller": {
+        "pid": 156138,
+        "started": "2026-11-30T17:57:07.259767+00:00",
+        "status": 2,
+        "input_sha256": {
+          "/workspaces/repository/kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "7e0f9b28800e200471aba921712af80ac5e56048d2373b7d451a69e40e63d327",
+          "/workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+          "/workspaces/repository/kinsn/module/x86/build/bpf_x86_native_lab.ko": "41486e58cab1d6a3c930e9e79ca9043c8d7d32039ae2e9fa7dd20196de4f14bf",
+          "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage": "642c221c45e831f0a459579c4413ea85fb859c0b6433769c680d717724a12e0d"
+        },
+        "command": [
+          "make",
+          "-f",
+          "kprog/results/arm64-offstack-20261130/Makefile",
+          "entry-headlen-check"
+        ],
+        "scope": "ARM-generated diagnostic slice, production loader and canonical stock x86 kernel. No native execution, attach, app benchmark, ARM TCG, performance measurement or complete source239 replay claim.",
+        "inputs_unchanged": true,
+        "finished": "2026-11-30T17:57:20.690455+00:00"
+      },
+      "baseline": "Actual stock EACCES packet-offset refusal",
+      "candidate": "Actual stock EACCES after checked data pointer was replaced with a fresh ctx->data load, losing its range.",
+      "archive": {
+        "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130/attempt2-pointer-range-reload.tar.gz",
+        "bytes": 56523,
+        "sha256": "982aa9fef7322bea22c4474bd9e5635fe502aa5cef856ca5938405be71cadbd9",
+        "members": 13,
+        "readback_equal": true
+      }
+    }
+  ],
+  "archive": {
+    "path": "kprog/results/arm64-offstack-20261130/entry-headlen-collected-evidence.tar.gz",
+    "bytes": 137439,
+    "sha256": "191b0b58a7db8e921ecf40fd073ba17eeae7aaaf6c2048fd7201c6c5aa602024",
+    "members": 17,
+    "readback_equal": true
+  },
+  "current_generator_is_uncommitted_candidate": true,
+  "production_publication": false,
+  "arm_payload_refreshed": false,
+  "scope": "Recorded ARM native packet diagnostic slice through production verify_generated_b on the canonical x86 kernel. No attach or native execution. No complete source239 replay, Spark acceptance, 39-program acceptance, safety or performance claim.",
+  "next": "Obtain original source239/post-zz3hVR inputs, complete full-input replay and semantic review before production generator publication and new ARM root acceptance."
+}
