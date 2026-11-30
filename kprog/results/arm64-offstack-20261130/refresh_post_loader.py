@@ -1,4 +1,4 @@
-"""Build the existing ARM post loader and refresh its ordinary runtime artifacts.
+"""Refresh the existing ARM native and post-loader runtime artifacts.
 
 Use the existing build-arm64 recipe (its own image-arm64 lock), then reacquire
 that same lock for offline create/export/import packaging. Never start ARM.
@@ -27,6 +27,7 @@ LIBRARY = ROOT/'runner/build-arm64-llvmbpf/native_loader/libnative_loader.so'
 LIBRARIES = ['usr/local/lib/bpfrejit/libnative_loader.so',
              'workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so']
 BUNDLE_PATH = 'artifacts/user/native-bpf/arm64/kprog-service'
+NATIVE_PATH = 'artifacts/user/native-bpf/arm64'
 TAG = 'bpf-benchmark/runner-runtime:arm64'
 EXPORT = ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'
 OUT = Path(sys.argv[1])
@@ -34,7 +35,7 @@ OUT.mkdir(parents=True,exist_ok=False)
 SCRATCH = Path('/var/tmp/kprog-tmp/perf')/OUT.name
 SCRATCH.mkdir(parents=True,exist_ok=False)
 record = dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),status=None,
-    phase='build-arm64',scope='Existing ARM recipe and offline loader/service artifact packaging only; P producers and refreshed modules preserved',scratch=str(SCRATCH))
+    phase='build-arm64',scope='Existing ARM component recipe and offline native/loader/service packaging. Selected native producer stage is installed; kernel/modules/config/raw preserved.',scratch=str(SCRATCH))
 containers = []
 original_image = None
 export_committed = False
@@ -55,7 +56,7 @@ def producer_hashes():
             if p.is_file() and 'kprog-service' not in p.relative_to(STAGE).parts}
 
 def scoped(name):
-    return name in LIBRARIES or name==BUNDLE_PATH or name.startswith(BUNDLE_PATH+'/')
+    return name in LIBRARIES or name==NATIVE_PATH or name.startswith(NATIVE_PATH+'/')
 
 def entry(member,data):
     return [member.type.decode(),member.mode,member.uid,member.gid,member.linkname,
@@ -131,22 +132,28 @@ try:
         package=SCRATCH/'patch';package.mkdir()
         for name in LIBRARIES:
             dest=package/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(LIBRARY,dest)
+        # Coordinator21:17: install the all-six-app native producer stage
+        # together with the source-pinned loader/service resources.
+        for name,digest in p_hashes.items():
+            source=STAGE/name;dest=package/NATIVE_PATH/name
+            dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
+            assert sha(dest)==digest
         bundle_dest=package/BUNDLE_PATH
         for name in names+['files.json']:
             source=BUNDLE/name;dest=bundle_dest/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
             assert sha(source)==sha(dest)
-        # Include only allowed leaves and the newly introduced bundle directories.
+        # Include the selected native payload and its existing component directories.
         patch=SCRATCH/'loader-service.tar'
         with tarfile.open(patch,'w') as target:
             for name in LIBRARIES:target.add(package/name,arcname=name,recursive=False)
-            target.add(bundle_dest,arcname=BUNDLE_PATH,recursive=True)
+            target.add(package/NATIVE_PATH,arcname=NATIVE_PATH,recursive=True)
         replacements={}
         with tarfile.open(patch) as source:
             for member in source:
                 data=source.extractfile(member).read() if member.isfile() else None
                 replacements[member.name.rstrip('/')]=entry(member,data)
         record.update(phase='image-arm64-package',library=dict(path=str(LIBRARY),bytes=len(library_bytes),sha256=sha(LIBRARY),machine='EM_AARCH64',markers=present),
-            service_files={name:sha(BUNDLE/name) for name in names+['files.json']},service_file_count=len(names),native_p_files_unchanged=len(p_hashes))
+            service_files={name:sha(BUNDLE/name) for name in names+['files.json']},service_file_count=len(names),native_p_stage_files_preserved_during_packaging=len(p_hashes))
         frozen=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text())
         assert all(sha(ROOT/name)==digest for name,digest in frozen.items())
         image=json.loads(run(['docker','image','inspect',TAG]))[0]
@@ -171,6 +178,11 @@ try:
             with tarfile.open(fileobj=importer.stdin,mode='w|') as target,tarfile.open(OUT/'previous-loader-files.tar.gz','w:gz') as previous:
                 before=scan(original,target,patch,previous)
             importer.stdin.close();assert importer.wait()==0
+        previous_p={n[len(NATIVE_PATH)+1:]:v[6] for n,v in before.items()
+                    if n.startswith(NATIVE_PATH+'/') and not n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
+        assert set(previous_p)==set(p_hashes),'Native producer file inventory differs from accepted image'
+        record.update(previous_native_p_hashes=previous_p,
+            native_p_files_replaced=sum(previous_p[n]!=h for n,h in p_hashes.items()))
         expected={name:value for name,value in before.items() if not scoped(name)};expected.update(replacements)
         current=json.loads(run(['docker','image','inspect',TAG]))[0]
         assert current['Architecture']=='arm64' and all(current['Config'].get(k)==v for k,v in config.items())
@@ -181,17 +193,17 @@ try:
             with gzip.open(OUT/(label+'-image-files.json.gz'),'wt') as stream:json.dump(records,stream,sort_keys=True)
         root_raw={str(p):sha(p) for base in [QROOT/'perf-verify',QROOT/'workspaces/repository/corpus/results']
                   if base.exists() for p in base.rglob('*') if p.is_file() and not p.is_symlink()}
-        # A repeat delivery must start from the exact previously accepted bundle.
-        old_bundle = {n:v for n,v in before.items() if n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
-        root_bundle = {str(p.relative_to(QROOT)):sha(p) for p in (QROOT/BUNDLE_PATH).rglob('*') if p.is_file()}
-        assert root_bundle=={n:v[6] for n,v in old_bundle.items()},'Live root bundle differs from accepted image'
-        new_bundle = {n:v for n,v in replacements.items() if n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
-        assert set(old_bundle)<=set(new_bundle),'Delivery unexpectedly removes prior service files'
-        record['added_bundle_files']=sorted(set(new_bundle)-set(old_bundle))
+        # Require the prior root native payload to equal the accepted image.
+        old_native = {n:v for n,v in before.items() if n.startswith(NATIVE_PATH+'/') and v[0]=='0'}
+        root_native = {str(p.relative_to(QROOT)):sha(p) for p in (QROOT/NATIVE_PATH).rglob('*') if p.is_file()}
+        assert root_native=={n:v[6] for n,v in old_native.items()},'Live root native payload differs from accepted image'
+        new_native = {n:v for n,v in replacements.items() if n.startswith(NATIVE_PATH+'/') and v[0]=='0'}
+        assert set(old_native)<=set(new_native),'Delivery unexpectedly removes prior native payload files'
+        record['added_native_payload_files']=sorted(set(new_native)-set(old_native))
         for name in LIBRARIES:
             dest=QROOT/name;assert sha(dest)==before[name][6]
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(LIBRARY,tmp);os.replace(tmp,dest)
-        for name in new_bundle:
+        for name in new_native:
             dest=QROOT/name;dest.parent.mkdir(parents=True,exist_ok=True)
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists()
             shutil.copy2(package/name,tmp);os.replace(tmp,dest)
