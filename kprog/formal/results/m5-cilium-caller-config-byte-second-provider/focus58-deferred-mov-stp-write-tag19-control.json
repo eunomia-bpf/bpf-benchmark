@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T16:25:12.077411+00:00",
+  "parent_pid": 136664,
+  "parent_controller": "stage2-focus58",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriteTag19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag19.lean",
+      "baseline_sha256": "72292e28e2bba8a3136827ea2122c0a7c5a2e7790a08749b57f61bd76739e38a",
+      "label": "cilium-mov-stp-write-tag19-repair1",
+      "bindings": {
+        "_t'13602": {
+          "new": "_t'13640",
+          "count": 6
+        },
+        "_t'13603": {
+          "new": "_t'13641",
+          "count": 5
+        },
+        "_t'543": {
+          "new": "_t'545",
+          "count": 9
+        },
+        "_t543 is assigned twice": {
+          "new": "_t545 is assigned twice",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "actual_scalar19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar19.lean",
+      "sha256": "1043ff4458f3a3f0a6a97d0b355edc171987f3e635b07b00d5193c3de6ae0eaf"
+    },
+    "actual_tag19": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus58 negative131.51885628700256s reports MOVSTPWriteTag19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL11608charWriteTag19/all2errors/currentPart005 GPR19 reg70 branch; bind6old13602pointerrefs to13640/5old13603bytereferences to13641/9old543resultrefs to545 plusassignedtwicecomment. Same21reader/23advance steps/actualtagTable19 slot152 Mint64pointer/currenttagCells19 Mint8unsigned arbitrarytag8/alloriginalcasts-mask/previoussourceword-valueframe/currentwholeheap/no providerpurity/originalSP-otherbranches/five-tempframe/originalcallercontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "d32d737e5d15b378cf835d908028e147dfbb48ab11ab372b5a1f0f4f7185d51d",
+  "publisher_sha256": "1cd522040cef12f4935349887dae528568c9be463d8c5ea759fc59a8223296f6"
+}
