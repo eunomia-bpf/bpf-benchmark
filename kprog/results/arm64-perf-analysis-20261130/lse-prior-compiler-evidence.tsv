@@ -1,0 +1,2 @@
+receipt	sha256	recorded_utc	command	returncode	LSE_asm	scope
+/workspaces/repository/kprog/results/arm64-common-flags-20261126/atomic-probe.json	5e6da3f19cf869a0d83e68269423fc101ea6dd0e90ecafabe6bdadd610d2adde	2026-11-26T21:22:23Z	clang-18 --target=aarch64-linux-gnu -O3 -fPIC -fomit-frame-pointer -mtune=neoverse-n1 -mgeneral-regs-only -mno-outline-atomics -ffixed-x26 -fno-stack-protector -march=armv8-a+lse -x c -S - -o -	0	"ldaddal	x1, x0, [x0]; ldsetal	x1, x0, [x0]; ldclral	x8, x0, [x0]"	prior fixture evidence; no compiler was run in this step
