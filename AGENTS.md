@@ -31,7 +31,7 @@ Operator: "需要有东西冻结并且明确禁止修改, 除了删除死代码.
 - Open for the design's main configuration (LTO, checked-sim-c), since 2026-11-19 (coordinator, after audit 20261118T21Z: its code sat behind the exception process): kprog/trusted_generation.py, kprog/x86/trusted_specializer.py, kprog/x86/compile_sim_ir.cpp, kprog/x86/micro-prog/.
 - Open for records and proofs: kprog/results, kprog/docs, corpus/results, micro/results, kprog/formal.
 - A frozen path opens for a defect class through a line in kprog/docs/freeze-open.tsv: the path, an open-until UTC date, the evidence (run path and log line) and who opened it. tools/freeze-check lets that path take additions until the date; the hourly check reviews every line (coordinator 2026-11-18, after commits that skipped the hooks).
-- Enforced by tools/freeze-check from .git/hooks/pre-commit and pre-push, and by a deletion-only pre-commit hook in the kernel repository. Hooks are never skipped.
+- Enforced by tools/freeze-check from .git/hooks/pre-commit and pre-push, and by a deletion-only pre-commit hook in the kernel repository; since 2026-11-30 that hook also lets the two verifier limit lines BPF_COMPLEXITY_LIMIT_INSNS and MAX_BPF_STACK take a new value (operator: "扩，改, MAX_BPF_STACK 也改; 我们还是用 stock verifier, 只是改了配置, 不改动代码."). Hooks are never skipped.
 - The 05-29 files stay a reference (kprog/results/compare-0529-20261115). Restoring them would bring back the unequal work (OTel context, Katran LRU) and the compile-time IR rewriting the operator removed on 2026-11-15.
 
 ## Working Agreement
