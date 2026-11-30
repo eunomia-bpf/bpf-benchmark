@@ -216,3 +216,30 @@ The Cilium bpf_lxc module retains seq_cst ADDs in __ct_lookup and __policy_accou
 **Keep ARM native emission consistent:** the source locators identify the ARM branch of vendor/bpf/Makefile (shared app flags), kprog/arm64/trusted_specializer.py AARCH64_HELPER_FLAGS (helper/final native emission), and the ARM-only importC flags in kprog/x86/perf_context_lto.cpp. The latter already transfers target-cpu/target-features/tune-cpu from the entry and creates its target machine from those function attributes. A later implementation must carry the same+lse contract through producers and ARM load-time emission, preserving the existing reservedx26/inline-atomic ABI; changing only one helper compiler would not state a coherent policy. Its x86 branch/behavior must remain unchanged. `lse-policy-source-locators.tsv` records the read-only source hashes; no source or freeze-open row was changed in this pre-build step.
 
 Next delivery under coordinator20:32Z is the ARM-only implementation and normal accepted-root/payload handoff, with current artifact provenance and verification receipts. That delivery is **not complete** here. Existing installed-code gaps remain explicit; there is no root, image, timing gain or verifier acceptance implied by this target proposal.
+
+## C2 implementation scope: distinguish actual ARM routes (step 8)
+
+The source-only follow-up narrows step7's list of flag locations. `lse-route-audit.tsv` records the current source hashes, observed HEAD and line anchors. No compiler/build/check/guest/image was run and no production source was edited.
+
+There are two optimization boundaries which must not be conflated:
+
+1. The loader-level call to native_context_lto_object in native_loader_trusted.cpp is inside an x86-only preprocessor block and names the x86 packaged compiler. Its existence alone does not prove that ARM goes through that block.
+2. ARM nevertheless has common frozen-IR re-emission inside native-link. main.rs437-449 calls frozen_ir::specialize and selects `/opt/bpf-benchmark/native-bpf/arm64/kprog-perf-context-lto` from the ELF architecture. frozen_ir.rs reads the proof's embedded .llvmbc and invokes that compiler when frozen values, LPM facts or the XDP condition require it; otherwise it retains the existing P instruction path. This boundary, not the x86-only loader block, is the relevant ARM ISA-attribute transport route.
+
+Both ARM cases consume the producer's target: direct rewriting retains the already compiled P instructions; the common frozen-IR path consumes the producer's embedded frontend attributes. perf_context_lto.cpp128-133 copies the selected entry's target-cpu, target-features, tune-cpu and frame-pointer attributes onto imported helper functions. Its final backend receives the resulting module/function attributes. Thus an all-app ARM producer+lse policy does not require an additional hard-coded ISA choice in that helper importer merely because its C frontend command currently lists the baseline tune. Actual new attributes, inlining and final instructions still need confirmation in the later build; this is source-path evidence, not a generated-object result.
+
+The AARCH64_HELPER_FLAGS block in arm64/trusted_specializer.py belongs to compile_checked_simulator, which compiles the checked B representation into a different native leg. The current production-source reference search finds its definitions and internal uses but no caller from the current post service/loader flow. generate_post uses adapter.specialize on the supplied native input to generate B. Therefore step7's three locations were an audit list, **not a requirement to edit three active C2 paths**. Do not change the unused checked-native policy or any x86 branch just to make the list uniform. If that route becomes active again, its ISA contract needs a separate explicit review.
+
+The minimal supported C2 source scope is the existing ARM arm64/aarch64 branch of vendor/bpf/Makefile's NATIVE_ARCH_CFLAGS, with the already proposed-march=armv8-a+lse. All six native producers inherit it, including Katran's separate warning/ABI variable. The shared x86 branch remains byte-for-byte unchanged. No new policy file, application knob, runtime feature argument or target override is needed for this proposal.
+
+**Correction to an intermediate rebuild concern:** inspecting only the individual pattern-rule prerequisite lists initially suggested that a flag-only edit could retain old objects. The complete Makefile already has an explicit rule near518:
+
+```make
+$(KATRAN_NATIVE_OBJS) $(BCC_NATIVE_OBJS) $(CILIUM_NATIVE_OBJS) $(OTEL_NATIVE_UNIT_OBJS) $(TRACEE_NATIVE_OBJS): Makefile
+```
+
+Tetragon is also a phony rebuild recipe. This is not a newly discovered build bug: the Makefile hash is exactly the hash recorded in step7. Its existing dependency already makes the common flag edit rebuild native objects. **No additional Makefile dependency should be added.** No dry-run/build was used to reach that conclusion; it follows from the complete declared rule graph. Whether a future invocation actually rebuilds and stages every intended object remains a receipt to collect, not a result claimed here.
+
+The native blob cache key includes the native ELF contents in native_loader_trusted.cpp2139. Rebuilding P with changed embedded target attributes therefore changes that input identity; the common IR path likewise consumes those updated bytes. No old cache was deleted or reset. This is source-defined cache invalidation, not evidence that a particular runtime cache was repopulated.
+
+The coordinator20:32Z root/fix handoff remains the next delivery, while this direct user turn still forbids runtime/image/check work. This step supplies the narrower edit scope and transport explanation, with A57 incompatibility, installed-byte gaps and acceptance status unchanged. It does not claim an implemented flag change, an accepted root, or performance/verification improvement.
