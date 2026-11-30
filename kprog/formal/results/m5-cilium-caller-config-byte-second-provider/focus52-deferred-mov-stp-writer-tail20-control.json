@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-30T15:26:16.703877+00:00",
+  "parent_pid": 126368,
+  "parent_controller": "stage2-focus52",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterTail20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail20.lean",
+      "baseline_sha256": "b4ff27e3b6fea2d34e6e9fc830f7b62622f6fd6b4f3b9df82f3fa6431adfd84e",
+      "label": "cilium-mov-stp-writer-tail20-repair1",
+      "bindings": {
+        "_t'13621": {
+          "new": "_t'13659",
+          "count": 6
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_tag20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag20.lean",
+      "sha256": "1037199f918c1a2fdf824b7d205e2f148108b81401d013f8e80dccb77ec13b59"
+    },
+    "writer_address20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress20.lean",
+      "sha256": "2fa6c171153ae1ad60b3e144c5943c5dc7e8b2bf3ac3bd962a84c041593f73c4"
+    },
+    "actual_tag_loop": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus52 negative101.80305743217468s reports MOVSTPWriterTail20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLTail20/all2errors/actualPart005463 rest; bind6 staleSP-read13621refs toactual13659. Same11tailsteps/currentMint64SPread afterrealword16-tagwordstores/SPdelta/currentloss_off=SP+16 false-less-than guard/completeoriginalcoldbyte-writebranch/threeoriginal-loops exit/wholeheap/preservedSPread/currenttagword-original/derivedwritablerights/single-tempframe/Star composition. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "3d460f6d9882775e027f1f9eaaf31a85b208bfc91d9d4d5b204920aa1395d61d",
+  "publisher_sha256": "37bb9149942a2985bb28bb102dd67dca343d11f7cc60cf4c3928aa463d59e400"
+}
