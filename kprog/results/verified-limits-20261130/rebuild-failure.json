@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-30T01:04:36.029935+00:00",
+  "pid": 2920584,
+  "exit_code": 2,
+  "finished": "2026-11-30T01:02:32Z",
+  "kernel": "81458fe47aa821f1dd98a2f493466f4d16ec8eaf",
+  "first_failure": "include/linux/bpf_verifier.h:346: INSN_F_SPI_MASK + 1 >= MAX_BPF_STACK / 8",
+  "stock_mask": 63,
+  "max_stack_bytes_with_stock_encoding": 512,
+  "requested_stack_bytes": 4096,
+  "required_slot_index_bits": 9,
+  "authorized_changes": "Only BPF_COMPLEXITY_LIMIT_INSNS and MAX_BPF_STACK define lines; verifier/JIT source unchanged",
+  "status": "Cannot build requested MAX_BPF_STACK under exactly those two edits; ARM not started; existing images unchanged",
+  "excerpt": [
+    "                 from /workspaces/repository/vendor/linux-framework/include/linux/smp.h:12,",
+    "                 from /workspaces/repository/vendor/linux-framework/include/linux/sched/clock.h:5,",
+    "                 from /workspaces/repository/vendor/linux-framework/kernel/sched/build_policy.c:16:",
+    "/workspaces/repository/vendor/linux-framework/include/linux/build_bug.h:78:41: error: static assertion failed: \"INSN_F_SPI_MASK + 1 >= MAX_BPF_STACK / 8\"",
+    "   78 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)",
+    "      |                                         ^~~~~~~~~~~~~~",
+    "/workspaces/repository/vendor/linux-framework/include/linux/build_bug.h:77:34: note: in expansion of macro \u2018__static_assert\u2019",
+    "   77 | #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)",
+    "      |                                  ^~~~~~~~~~~~~~~",
+    "/workspaces/repository/vendor/linux-framework/include/linux/bpf_verifier.h:346:1: note: in expansion of macro \u2018static_assert\u2019",
+    "  346 | static_assert(INSN_F_SPI_MASK + 1 >= MAX_BPF_STACK / 8);",
+    "      | ^~~~~~~~~~~~~"
+  ]
+}

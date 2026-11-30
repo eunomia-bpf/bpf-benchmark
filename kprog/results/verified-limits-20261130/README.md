@@ -63,3 +63,16 @@ guest/image run started. Final x86 and ARM `vmlinux` mtimes remained November 26
 temporary links/modules may have changed. The canonical rebuild below replaces
 them. Full 26,933,512-byte preflight log remains in the raw directory. Shell syntax
 and the record Makefile dry run pass; future actual rebuild uses the image lock.
+
+Rebuild 2920584 ended at 01:01Z with exit 2 before ARM started. The stock
+header `include/linux/bpf_verifier.h:346` asserts
+`INSN_F_SPI_MASK + 1 >= MAX_BPF_STACK / 8`; its six-bit mask is 0x3f and
+history flags occupy bits 9-11. Hence its unchanged representation permits
+at most 512 bytes. A 4,096-byte frame needs nine slot-index bits. Removing
+the assertion or changing only the mask would not preserve that representation.
+The exact-two-defines order cannot build this source with the requested stack
+increase; reported the concrete constraint in shared COORDINATION.md. Verifier
+and JIT source are unchanged and existing runtime images remain unchanged.
+`rebuild-failure.json` retains the assertion excerpt. Separately repaired the
+observed zero-byte regular `/dev/null` back to character device 1:3, mode 0666;
+`dev-null-repair.json` records the before/after metadata. No rerun was launched.
