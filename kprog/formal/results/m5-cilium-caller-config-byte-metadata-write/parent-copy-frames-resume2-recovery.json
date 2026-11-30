@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T00:32:18Z",
+  "old_status": {
+    "utc": "2026-11-30T00:31:20Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:31:20Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T00:31:20Z",
+        "state": "STOP-first-actual-direct1-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "577036787bda14086ecd52b435df4551c35f366667eb08c9a178210e90b9ebdd",
+  "new_script_sha256": "3b78d8cc1061f3720c57902fcf00976e60347c15506f10b22e7d49be94040415",
+  "new_parent_pid": 2904091,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteMetadataWrite": {
+      "path": "results/m5-cilium-caller-config-byte-metadata-write/Proof.lean",
+      "sha256": "50427aac250cbcd2860a7b3ff8f3b33a31a514736d27cb8e9543e2410050acd6"
+    }
+  },
+  "reason": "Actual Registers1 failed only selected register(0:Fin2)=9 normalization, exact Registers2 repair PASS. Reparent only FIRST-unrun child; own source and all accepted parent phases unchanged."
+}

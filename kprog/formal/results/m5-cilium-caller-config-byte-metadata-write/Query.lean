@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMetadataWrite.read_result
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMetadataWrite.read_result
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMetadataWrite.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteMetadataWrite.execute
