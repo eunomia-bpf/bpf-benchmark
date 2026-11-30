@@ -1,0 +1,164 @@
+{
+  "request_id": 4,
+  "symbol": "execve_send",
+  "capture": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z",
+  "outer_member": "20261127T181144Z/tetragon-observer/service.tar.gz",
+  "request_member": "service/requests/4.success.tar.gz",
+  "processed": 198596,
+  "retained_log_bytes": 16781494,
+  "retained_instruction_lines": 163455,
+  "observed_unique_pcs": 438,
+  "most_observed_pcs": [
+    [
+      4002,
+      4928
+    ],
+    [
+      4003,
+      4928
+    ],
+    [
+      4004,
+      4928
+    ],
+    [
+      3993,
+      4928
+    ],
+    [
+      3994,
+      4928
+    ],
+    [
+      10749,
+      616
+    ],
+    [
+      10750,
+      616
+    ],
+    [
+      10751,
+      616
+    ],
+    [
+      10752,
+      616
+    ],
+    [
+      10753,
+      616
+    ],
+    [
+      10754,
+      616
+    ],
+    [
+      10755,
+      616
+    ]
+  ],
+  "final_verifier_instruction": "3561: (65) if r2 s> 0xffffffff goto pc+179",
+  "verifier_tail": [
+    "3543: (54) w1 &= 255                  ; R1=6",
+    "3544: (16) if w1 == 0xa goto pc+5     ; R1=6",
+    "3545: (bf) r6 = r5                    ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "3546: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+    "3553: (0f) r6 += r8                   ; R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R8=0",
+    "3554: (7b) *(u64 *)(r10 -320) = r5    ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-320=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "3555: (16) if w9 == 0x4 goto pc+7     ; R9=0",
+    "3556: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=5) R10=fp0 fp-288=scalar(id=5)",
+    "3557: (16) if w9 == 0xa goto pc+1     ; R9=0",
+    "3558: (b7) r1 = 0                     ; R1=0",
+    "3559: (bf) r2 = r3                    ; R2=scalar(id=9708) R3=scalar(id=9708)",
+    "3560: (0f) r2 += r1                   ; R1=0 R2=scalar(id=9708+0)",
+    "3561: (65) if r2 s> 0xffffffff goto pc+179",
+    "The sequence of 8193 jumps is too complex.",
+    "verification time 58478211 usec",
+    "stack depth 424+0",
+    "processed 198596 insns (limit 1000000) max_states_per_insn 4 total_states 2735 peak_states 2735 mark_read 0",
+    ""
+  ],
+  "mapped_site": {
+    "section": "tracepoint/trusted/trusted",
+    "entry": "trusted_arm64_arm64_sim_xdp",
+    "pc": 3561,
+    "opcode": 101,
+    "instruction": [
+      101,
+      2,
+      179,
+      -1
+    ],
+    "location": {
+      "path": "/workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-odnq49gp/generated/trusted_arm64.bpf.c",
+      "line": 1187
+    },
+    "disassembly_excerpt": [
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-odnq49gp/generated/trusted_arm64.bpf.c:1187",
+      "    3555:\t16 09 07 00 04 00 00 00\tif w9 == 0x4 goto +0x7 <LBB0_464>",
+      "    3556:\t79 a1 e0 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x120)",
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-odnq49gp/generated/trusted_arm64.bpf.c:1187",
+      "    3557:\t16 09 01 00 0a 00 00 00\tif w9 == 0xa goto +0x1 <LBB0_463>",
+      "    3558:\tb7 01 00 00 00 00 00 00\tr1 = 0x0",
+      "",
+      "0000000000006f38 <LBB0_463>:",
+      "; LBB0_463():",
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-odnq49gp/generated/trusted_arm64.bpf.c:1187",
+      "    3559:\tbf 32 00 00 00 00 00 00\tr2 = r3",
+      "    3560:\t0f 12 00 00 00 00 00 00\tr2 += r1",
+      "    3561:\t65 02 b3 00 ff ff ff ff\tif r2 s> -0x1 goto +0xb3 <LBB0_513>",
+      "    3562:\t05 00 04 00 00 00 00 00\tgoto +0x4 <LBB0_465>",
+      "",
+      "0000000000006f58 <LBB0_464>:",
+      "; LBB0_464():"
+    ],
+    "generated_c_excerpt": [
+      {
+        "line": 1182,
+        "text": "arm64_l_554:"
+      },
+      {
+        "line": 1183,
+        "text": "\t/* 0x554: cinc x0, x29, hi */"
+      },
+      {
+        "line": 1184,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CINC, ARM64_X0, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_COND_HI, 0);"
+      },
+      {
+        "line": 1185,
+        "text": "arm64_l_558:"
+      },
+      {
+        "line": 1186,
+        "text": "\t/* 0x558: tbz x2, #63, 570 <execve_send+0x570> */"
+      },
+      {
+        "line": 1187,
+        "text": "\tARM64_SIM_A64_TBZ(ARM64_X2, 63, 0x558, 0x570, arm64_l_570);"
+      },
+      {
+        "line": 1188,
+        "text": "arm64_l_55c:"
+      },
+      {
+        "line": 1189,
+        "text": "\t/* 0x55c: tbz x2, #63, 588 <execve_send+0x588> */"
+      },
+      {
+        "line": 1190,
+        "text": "\tARM64_SIM_A64_TBZ(ARM64_X2, 63, 0x55c, 0x588, arm64_l_588);"
+      },
+      {
+        "line": 1191,
+        "text": "arm64_l_560:"
+      },
+      {
+        "line": 1192,
+        "text": "\t/* 0x560: cmp w8, #0x8 */"
+      }
+    ],
+    "preceding_native_instruction": "\t/* 0x558: tbz x2, #63, 570 <execve_send+0x570> */"
+  }
+}

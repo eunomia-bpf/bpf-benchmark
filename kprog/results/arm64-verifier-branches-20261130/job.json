@@ -1,0 +1,21 @@
+{
+  "pid": 2938876,
+  "started": "2026-11-30T01:39:58.690407+00:00",
+  "source_commit": "c2972c46464049323136e8b80bc77b379851b95f",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "make",
+    "-f",
+    "kprog/results/arm64-verifier-branches-20261130/Makefile",
+    "diagnose"
+  ],
+  "log": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/job.log",
+  "output": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130",
+  "scope": "Read-only historical ARM branch-state refusal source mapping; no compiler, guest, limit, kernel/image or benchmark changes"
+}

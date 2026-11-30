@@ -1,0 +1,164 @@
+{
+  "request_id": 13,
+  "symbol": "generic_kprobe_process_filter",
+  "capture": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z",
+  "outer_member": "20261127T181144Z/tetragon-observer/service.tar.gz",
+  "request_member": "service/requests/13.failure.tar.gz",
+  "processed": 133973,
+  "retained_log_bytes": 16781494,
+  "retained_instruction_lines": 122555,
+  "observed_unique_pcs": 361,
+  "most_observed_pcs": [
+    [
+      18586,
+      1245
+    ],
+    [
+      18587,
+      1245
+    ],
+    [
+      18588,
+      1245
+    ],
+    [
+      18589,
+      1245
+    ],
+    [
+      18590,
+      1245
+    ],
+    [
+      18591,
+      1245
+    ],
+    [
+      18592,
+      1245
+    ],
+    [
+      18593,
+      1245
+    ],
+    [
+      18594,
+      1245
+    ],
+    [
+      18595,
+      1245
+    ],
+    [
+      18615,
+      1245
+    ],
+    [
+      5081,
+      312
+    ]
+  ],
+  "final_verifier_instruction": "5091: (55) if r1 != 0x0 goto pc+7",
+  "verifier_tail": [
+    " frame1: R0=scalar() R6=fp[0]-344 R10=fp0",
+    "to caller at 5081:",
+    " R0=scalar() R6=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=map_value(map=kprog_unspec,ks=4,vs=8) R8=0 R9=1536 R10=fp0 fp-8=scalar() fp-16=scalar() fp-24=scalar() fp-32=scalar() fp-40=scalar() fp-48=scalar() fp-56=scalar() fp-64=scalar() fp-72=scalar() fp-80=scalar(id=5) fp-96=scalar() fp-104=scalar() fp-112=scalar() fp-120=scalar() fp-128=0 fp-136=???mmmmm fp-144=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-152=scalar(id=8720) fp-160=mmmmmmmm fp-168=scalar(id=8715,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-176=map_value(map=buffer_heap_map,ks=4,vs=4352) fp-184=scalar() fp-192=scalar() fp-200=mmmmmmmm fp-208=scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-216=0000000m fp-224=ctx() fp-296=0 fp-304=0 fp-312=0xa0000 fp-320=0x60000 fp-328=0x6000000000001 fp-336=0 fp-344=mmmmmmmm fp-352=scalar() fp-360=scalar(id=5) fp-368=map_value(map=process_call_he,ks=4,vs=25632,off=24256) fp-376=map_value(map=process_call_he,ks=4,vs=25632) fp-384=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-392=mmmm0 fp-400=scalar(id=8715,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-408=scalar(id=8720) fp-416=322 fp-424=map_value(map=process_call_he,ks=4,vs=25632,off=25232) fp-432=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) fp-440=6 fp-448=map_value(map=process_call_he,ks=4,vs=25632,off=25616) fp-456=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-480=scalar(id=8706,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-496=scalar(id=8706,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+    "5081: (7b) *(u64 *)(r10 -112) = r0    ; R0=scalar(id=8728) R10=fp0 fp-112=scalar(id=8728)",
+    "5082: (79) r1 = *(u64 *)(r10 -320)    ; R1=0x60000 R10=fp0 fp-320=0x60000",
+    "5083: (18) r2 = 0xff00ffffffffffff    ; R2=0xff00ffffffffffff",
+    "5085: (5f) r1 &= r2                   ; R1=0x60000 R2=0xff00ffffffffffff",
+    "5086: (7b) *(u64 *)(r10 -320) = r1    ; R1=0x60000 R10=fp0 fp-320=0x60000",
+    "5087: (bf) r1 = r6                    ; R1=scalar(id=8729,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R6=scalar(id=8729,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "5088: (07) r1 += 8                    ; R1=scalar(id=8729+8,smin=0x8000000000000008,smax=7)",
+    "5089: (a5) if r1 < 0x1000 goto pc+9   ; R1=scalar(id=8729+8,smin=0x8000000000000008,smax=-1,umin=0x8000000000000008,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R6=scalar(id=8729,smax=-9,umin=0x8000000000000000,umax=0xfffffffffffffff7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "5090: (79) r1 = *(u64 *)(r7 +0)       ; R1=scalar() R7=map_value(map=kprog_unspec,ks=4,vs=8)",
+    "5091: (55) if r1 != 0x0 goto pc+7",
+    "The sequence of 8193 jumps is too complex.",
+    "verification time 50724467 usec",
+    "stack depth 496+0",
+    "processed 133973 insns (limit 1000000) max_states_per_insn 4 total_states 2088 peak_states 2088 mark_read 0",
+    ""
+  ],
+  "mapped_site": {
+    "section": "kprobe/trusted",
+    "entry": "trusted_arm64_arm64_sim_xdp",
+    "pc": 5091,
+    "opcode": 85,
+    "instruction": [
+      85,
+      1,
+      7,
+      0
+    ],
+    "location": {
+      "path": "/workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-v07j24gy/generated/trusted_arm64.bpf.c",
+      "line": 1662
+    },
+    "disassembly_excerpt": [
+      "; LBB0_578():",
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-v07j24gy/generated/trusted_arm64.bpf.c:1659",
+      "    5081:\t7b 0a 90 ff 00 00 00 00\t*(u64 *)(r10 - 0x70) = r0",
+      "    5082:\t79 a1 c0 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x140)",
+      "    5083:\t18 02 00 00 ff ff ff ff 00 00 00 00 ff ff 00 ff\tr2 = -0xff000000000001 ll",
+      "    5085:\t5f 21 00 00 00 00 00 00\tr1 &= r2",
+      "    5086:\t7b 1a c0 fe 00 00 00 00\t*(u64 *)(r10 - 0x140) = r1",
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-v07j24gy/generated/trusted_arm64.bpf.c:1662",
+      "    5087:\tbf 61 00 00 00 00 00 00\tr1 = r6",
+      "    5088:\t07 01 00 00 08 00 00 00\tr1 += 0x8",
+      "    5089:\ta5 01 09 00 00 10 00 00\tif r1 < 0x1000 goto +0x9 <LBB0_581>",
+      "    5090:\t79 71 00 00 00 00 00 00\tr1 = *(u64 *)(r7 + 0x0)",
+      "    5091:\t55 01 07 00 00 00 00 00\tif r1 != 0x0 goto +0x7 <LBB0_581>",
+      "    5092:\tbf a1 00 00 00 00 00 00\tr1 = r10",
+      "    5093:\t07 01 00 00 a8 fe ff ff\tr1 += -0x158",
+      "; /workspaces/kprog-raw/perf/arm64-checked-corpus-20261127/20261127T181144Z/tetragon-observer/state/session-xlhs0zrf/requests/request-v07j24gy/generated/trusted_arm64.bpf.c:1662",
+      "    5094:\tbf 62 00 00 00 00 00 00\tr2 = r6"
+    ],
+    "generated_c_excerpt": [
+      {
+        "line": 1657,
+        "text": "arm64_l_75c:"
+      },
+      {
+        "line": 1658,
+        "text": "\t/* 0x75c: str x8, [sp, #176] */"
+      },
+      {
+        "line": 1659,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 176ULL);"
+      },
+      {
+        "line": 1660,
+        "text": "arm64_l_760:"
+      },
+      {
+        "line": 1661,
+        "text": "\t/* 0x760: ldr x8, [x2, #8] */"
+      },
+      {
+        "line": 1662,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);"
+      },
+      {
+        "line": 1663,
+        "text": "\tgoto arm64_l_764;"
+      },
+      {
+        "line": 1664,
+        "text": "arm64_l_764:"
+      },
+      {
+        "line": 1665,
+        "text": "\t/* 0x764: str x8, [sp, #184] */"
+      },
+      {
+        "line": 1666,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 184ULL);"
+      },
+      {
+        "line": 1667,
+        "text": "arm64_l_768:"
+      }
+    ],
+    "preceding_native_instruction": "\t/* 0x760: ldr x8, [x2, #8] */"
+  }
+}

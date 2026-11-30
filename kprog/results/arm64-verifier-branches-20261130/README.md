@@ -18,3 +18,26 @@ generated C statement. ELF objects remain in memory; source is inspected without
 recompilation. Full disassembly and reports stay under the persistent raw output
 directory. Trace counts describe retained log lines, not complete execution or
 program coverage. Any source mapping remains limited to available debug data.
+
+Both captured mappings completed, with verifier/ELF opcode matches:
+
+| Request | Original P | Processed | BPF PC | Captured generated C | Native instruction |
+|---|---|---:|---:|---:|---|
+| 4 | execve_send | 198,596 | 3,561 | line 1,187 | `0x558: tbz x2, #63, 0x570` |
+| 13 | generic_kprobe_process_filter | 133,973 | 5,091 | line 1,662 | `0x760: ldr x8, [x2, #8]` |
+
+The retained traces contain 163,455 instruction lines over 438 distinct PCs
+and 122,555 lines over 361 distinct PCs, respectively. These are counts in
+the bounded retained logs, not total executed instruction counts. The failing
+load's emitted branch reads `kprog_unspec`; the bit-test lowering compares the
+modeled scalar's sign. These locations identify where the limit was reached,
+not a proof that either instruction independently causes the state growth.
+No verifier acceptance or production fix is claimed.
+
+`current-generation` replays these exact captured P bytes and kernel-derived
+map shapes through the current ARM worker and the single ARM BTF. It leaves
+P and compiler flags unchanged and generates B only, without the old native
+simulator compilation stage. Both cases are attempted and failures retained;
+any failed generation returns nonzero. Its output is not a stock-verifier
+verdict. This separates historical B behavior from today's generator before
+changing any common semantics.
