@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-30T05:19:32.705307+00:00",
+  "scope": "Resume only the unused actual negative archive/three reported binding fixes and direct checks. Preserve all reported failures; original successful checks untouched. No new source-semantic/resource/proof-limit change.",
+  "source_baselines": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean": "7ab5cdcf4d47d41c4d031e96db5b7850dd863dad643c9fa090092fd90393835d",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulDispatch.lean": "8add8e2e4c41d92e31f7462620dcd912aad8ba46de3f190e806cb21279cff3d1",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovDestinationSite.lean": "f6bef0d022f1d6485b3cb457f69bc1cbd4f73e1933e9c20881a8a7a6f872797d"
+  },
+  "failed_initial_controller": {
+    "utc": "2026-11-30T05:16:33.620461+00:00",
+    "state": "STOP-actual-continuation-failure",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/continue-reported-focus5-after-terminal-local.py\", line 22, in <module>\n    if result.returncode:raise RuntimeError('actual negative archive/repair payload failed: '+str(result.returncode))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: actual negative archive/repair payload failed: 1\n"
+  },
+  "initial_payload_full_failure": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError: {'Arm64FmovDestinationSite', 'Arm64MulDispatch', 'Arm64CiliumCallerTableWrites'}\n",
+  "initial_source_mutations": false,
+  "payload_sha256": "bbda58a9d4497c063314dcf5a37aeb1be54bb09a6581c90b006ac8660d5cb434",
+  "controller_sha256": "fd4622b797dd09fe9a047746c2e511a40f16b05684e6a1f3d9cec58a4b4ab98e",
+  "publisher_sha256": "f6d25d6be57c1edc59e3520540a62b5a769120134d8c3274e14277e068f14656",
+  "FMOV_actual_source": "Arm64Program.lean original fmov_dest Scall/result and choice use _t2799, previous proof _t2789",
+  "validation": "bash -n and ast.parse pass; only failed setup resumes; all three direct labels unused."
+}

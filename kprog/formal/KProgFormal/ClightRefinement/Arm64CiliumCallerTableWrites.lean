@@ -16,7 +16,7 @@ noncomputable def pair (tags : Bool) : CC.Stmt := by
       let source ← Lean.getConstInfo ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_1701
       Lean.Elab.Tactic.closeMainGoal `original_tag_pair source.value!.getAppArgs[1]!
 
-noncomputable def tempName (tags : Bool) : CC.Ident := if tags then _t'12899 else _t'12900
+noncomputable def tempName (tags : Bool) : CC.Ident := if tags then _t'12937 else _t'12938
 noncomputable def valueType (tags : Bool) : CC.Ty := if tags then CC.tuchar else CC.tptr CC.tvoid
 noncomputable def valueName (tags : Bool) : CC.Ident :=
   if tags then ___a64_l_next_tag else ___a64_l_next_ptr
@@ -194,21 +194,21 @@ private theorem guard_values (le : CC.TempEnv) :
     (Arm64CiliumCallerWriterGuard.temps le).get ___a64_l_next_tag = some (.Vint (9#32)) := by
   unfold Arm64CiliumCallerWriterGuard.temps Arm64CiliumCallerWriterPrefix.temps
   refine ⟨?_,?_,?_⟩
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1593 ≠ ___a64_l_reg__234),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1595 ≠ ___a64_l_reg__234),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1594 ≠ ___a64_l_reg__234),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1600 ≠ ___a64_l_reg__234),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1602 ≠ ___a64_l_reg__234),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1601 ≠ ___a64_l_reg__234),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_tag ≠ ___a64_l_reg__234),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_ptr ≠ ___a64_l_reg__234),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'12904 ≠ ___a64_l_reg__234),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'12942 ≠ ___a64_l_reg__234),
       CC.PTree.gss]
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1593 ≠ ___a64_l_next_ptr),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1595 ≠ ___a64_l_next_ptr),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1594 ≠ ___a64_l_next_ptr),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1600 ≠ ___a64_l_next_ptr),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1602 ≠ ___a64_l_next_ptr),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1601 ≠ ___a64_l_next_ptr),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_tag ≠ ___a64_l_next_ptr),
       CC.PTree.gss]
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1593 ≠ ___a64_l_next_tag),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1595 ≠ ___a64_l_next_tag),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1594 ≠ ___a64_l_next_tag),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1600 ≠ ___a64_l_next_tag),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1602 ≠ ___a64_l_next_tag),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1601 ≠ ___a64_l_next_tag),
       CC.PTree.gss]
 
 /-- The two real pairs are consecutive in1701. Each input table resource
@@ -225,8 +225,8 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
         (.State procedure Arm64CiliumCallerWriterGuard.tableWrites k (allocation m).1
           (Arm64CiliumCallerWriterGuard.temps le) before)
         (.State procedure .Sskip k (allocation m).1
-          (((Arm64CiliumCallerWriterGuard.temps le).set _t'12900 (.Vptr word.block 0)).set
-            _t'12899 (.Vptr tag.block 0)) after) ∧
+          (((Arm64CiliumCallerWriterGuard.temps le).set _t'12938 (.Vptr word.block 0)).set
+            _t'12937 (.Vptr tag.block 0)) after) ∧
       CC.Mem.store .Mint64 before word.block 0 (.Vlong token) = some afterWord ∧
       CC.Mem.store .Mint8unsigned afterWord tag.block 0 (.Vint (9#32)) = some after ∧
       CC.Mem.load .Mint64 after word.block 0 = some (.Vlong token) ∧
@@ -239,7 +239,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
   obtain ⟨afterWord,wordRun,wordStore,wordRead,_,wordFrame,wordAccess,wordNext⟩ :=
     execute_pair false words word wordEntry access
       (Arm64CiliumCallerWriterGuard.temps le) (.Kseq (pair true) k) reg ptr
-  let middle := (Arm64CiliumCallerWriterGuard.temps le).set _t'12900 (.Vptr word.block 0)
+  let middle := (Arm64CiliumCallerWriterGuard.temps le).set _t'12938 (.Vptr word.block 0)
   have middleReg : middle.get ___a64_l_reg__234 = some (.Vlong (30#64)) := by
     rw [CC.PTree.gso _ _ _ _ (by decide +kernel)]
     exact reg
@@ -259,7 +259,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
       (.State procedure Arm64CiliumCallerWriterGuard.tableWrites k (allocation m).1
         (Arm64CiliumCallerWriterGuard.temps le) before)
       (.State procedure .Sskip k (allocation m).1
-        (middle.set _t'12899 (.Vptr tag.block 0)) after) := by
+        (middle.set _t'12937 (.Vptr tag.block 0)) after) := by
     rw [tableWrites_source]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
       (wordRun.trans (.step trivial (CC.doStep_sound _ _ _ _ rfl) tagRun))

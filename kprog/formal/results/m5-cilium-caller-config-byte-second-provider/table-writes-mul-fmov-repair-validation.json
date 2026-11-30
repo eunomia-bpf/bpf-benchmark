@@ -1,0 +1,126 @@
+{
+  "utc": "2026-11-30T05:20:29.686210+00:00",
+  "scope": "Source-grounded TableWrites and MUL identifier corrections after original focused5 terminal and complete failure archival. Original proof structure/resources/default limits retained.",
+  "sources": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean": "0e5aff29168b8833e027fb15e8f4e60ef0271da5442f2853f95a2bad2b3af36b",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulDispatch.lean": "5814c05e087fe84e7f46caa82b94a6059024ea847d62c28846c9e54e8a0936e7",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovDestinationSite.lean": "d2f099d16ed385380421f0a4488ab74b70752d5d4f42eb6fe60cd4f1bc1df343"
+  },
+  "checks": {
+    "table_writes_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.867273330688477,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "mul_dispatch_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MulDispatch.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MulDispatch.lean"
+      ],
+      "exit": 0,
+      "seconds": 9.407069206237793,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "fmov_destination_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64FmovDestinationSite.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64FmovDestinationSite.lean"
+      ],
+      "exit": 0,
+      "seconds": 56.62113666534424,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "failed_focused5": {
+    "requested_command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+    ],
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+    ],
+    "exit": 1,
+    "seconds": 657.2789764404297,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "integration": "Provider focused6/root/public not yet run; M5 remains open.",
+  "control": "focus5-reported-repair-resume1-control.json",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

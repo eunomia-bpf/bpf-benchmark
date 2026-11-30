@@ -102,7 +102,7 @@ def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 
 /-- Exact actual short-circuit comparison temporaries for opcode12. -/
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2827 (.Vint 0)).set Arm64Program._t'2826 (.Vint 0)).set Arm64Program._t'2823 (.Vint 0)).set Arm64Program._t'2824 (.Vint 0)).set Arm64Program._t'2825 (.Vint 0)).set Arm64Program._t'2822 (.Vint 0)).set Arm64Program._t'2815 (.Vint 0)).set Arm64Program._t'2816 (.Vint 1)).set Arm64Program._t'2817 (.Vint 1)).set Arm64Program._t'2818 (.Vint 1)).set Arm64Program._t'2819 (.Vint 1)).set Arm64Program._t'2820 (.Vint 1)).set Arm64Program._t'2821 (.Vint 1)
+  (((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set Arm64Program._t'2836 (.Vint 0)).set Arm64Program._t'2833 (.Vint 0)).set Arm64Program._t'2834 (.Vint 0)).set Arm64Program._t'2835 (.Vint 0)).set Arm64Program._t'2832 (.Vint 0)).set Arm64Program._t'2825 (.Vint 0)).set Arm64Program._t'2826 (.Vint 1)).set Arm64Program._t'2827 (.Vint 1)).set Arm64Program._t'2828 (.Vint 1)).set Arm64Program._t'2829 (.Vint 1)).set Arm64Program._t'2830 (.Vint 1)).set Arm64Program._t'2831 (.Vint 1)
 
 private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
     (widthBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._arm64_width_effective = some widthBlock ∧

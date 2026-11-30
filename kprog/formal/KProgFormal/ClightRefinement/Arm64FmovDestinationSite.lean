@@ -72,10 +72,10 @@ theorem branch_source : branch = .Ssequence indexPrefix
     (.Sifthenelse guard badIndex (.Ssequence (.Sloop body .Sbreak) site)) := rfl
 
 theorem site_source : site = .Ssequence call choice := rfl
-private theorem call_source : call = .Scall (some Arm64Program._t'2789)
+private theorem call_source : call = .Scall (some Arm64Program._t'2799)
     (.Evar Arm64Program._kprog_arm64_fmov_dest (.Tfunction [CC.tulong] CC.tulong CC.cc_default))
     [.Etempvar Arm64Program._aux CC.tuint] := rfl
-private theorem choice_source : choice = .Sifthenelse (.Etempvar Arm64Program._t'2789 CC.tulong)
+private theorem choice_source : choice = .Sifthenelse (.Etempvar Arm64Program._t'2799 CC.tulong)
     vectorStores scalarStore := rfl
 
 private theorem binding : ∃ block,
@@ -86,9 +86,9 @@ private theorem binding : ∃ block,
   all_goals run_tac Arm64ProgramEntryLinked.sourceEquality
 
 def callCont (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) : CC.Cont :=
-  .Kcall (some Arm64Program._t'2789) Arm64Nop.handler e le (.Kseq choice k)
+  .Kcall (some Arm64Program._t'2799) Arm64Nop.handler e le (.Kseq choice k)
 
-def temps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'2789 (.Vlong 1)
+def temps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'2799 (.Vlong 1)
 
 /-- Invoke the linked original Numeric helper with the real uint-to-long cast. -/
 theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
