@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T00:26:43Z",
+  "old_status": {
+    "utc": "2026-11-30T00:25:21Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:25:21Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T00:25:21Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T00:25:21Z",
+          "state": "STOP-first-actual-direct2-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "c5d476dbbbe7a6db5bdbbbbf4c7e9ba39be14b45a5d3c8d207ba73d9e0cc9cb2",
+  "new_script_sha256": "c064a105d8a72fcc04c00329f77c756bb3968ecb403892a326cd071bd5e5bc97",
+  "new_parent_pid": 2900816,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteRegisters": {
+      "path": "results/m5-cilium-caller-config-byte-registers/Proof.lean",
+      "sha256": "2a87b2b1a32604b6f8df1c45976ddd6bf500bbc1a1c3e73114dc3f8e7d788bf5"
+    }
+  },
+  "reason": "Actual scalarhelper Direct2 sole layout200k timeout and Direct3 sole scalar union-offset frontend512recursion; original helper59 already proved. Exact Direct4 only payload equality kernel reflexivity/current-layout reuse/defaultlimits. Reparent ONLY unrun child; immutable source/own FIRSTDirect1 untouched."
+}

@@ -1,0 +1,153 @@
+{
+  "scope": "Actual native LDRB W9 byte and SAME scalar byte/tag0 stores derive complete31GPR/SP/all32vectors/NZCV/CODE9 successor representation",
+  "parent_commit": "9dececc393f08167d5a9fe9a0d1fd73c3fb91ee7",
+  "sources": {
+    "Arm64CiliumCallerConfigByteRegisters": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteRegisters.lean",
+      "sha256": "2a67b0cdc4d66f87c3a8387f6d7ceed2be4b245ddc2e08512ff9848042f96993"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-registers/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-registers/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8455538749694824,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteRegisters"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteRegisters"
+      ],
+      "exit": 0,
+      "seconds": 2.194814443588257,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7022998332977295,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-registers/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-registers/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.44746994972229,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1854,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteRegisters": [
+      "represents"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "2a87b2b1a32604b6f8df1c45976ddd6bf500bbc1a1c3e73114dc3f8e7d788bf5",
+      "exit": 1,
+      "reason": "Actual first native-register relation proof failed only at selected native destination index: frame result retains register(0:Fin2), goal uses9. Unfold the original native register selector in that exact simpa; same complete successor relation, no value/frame/agreement assumptions/defaultlimits."
+    }
+  ],
+  "observations": "Actual native LDRB W9 byte and SAME scalar byte/tag0 stores derive complete31GPR/SP/all32vectors/NZCV/CODE9 successor representation. Other registers transport actual native instruction map; selected zero extension derives from actual native checked read. Actual input relation/header/table/vector observations remain explicit, not final relation or global heap identity. Runtime source/native memory binding, actual provider/copy frames, original CBZ and wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
