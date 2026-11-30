@@ -1,0 +1,23 @@
+{
+  "started": "2026-11-30T06:52:05.165843+00:00",
+  "pid": 17271,
+  "source_commit": "13bc62a62955cd04925ee1df0c2f70cce39fc558",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "-c",
+    "from pathlib import Path\nfrom datetime import datetime,timezone\nimport hashlib,json,os,subprocess,sys\nout=Path(sys.argv[1])\nsource=sys.argv[2]\npaths=json.loads(Path('kprog/results/post-verdict-20261130/source-preflight.json').read_text())['working_sources_sha256']\nr=dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),source_commit=source,status=None,working_sources_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths})\n(out/'controller.json').write_text(json.dumps(r,indent=2)+'\\n')\ntry:\n with (out/'build.log').open('w') as log:\n  r['status']=subprocess.run(['make','-f','kprog/results/post-verdict-20261130/Makefile','build'],stdout=log,stderr=subprocess.STDOUT).returncode\nexcept Exception as error:\n r.update(status=1,error=repr(error))\nr['finished']=datetime.now(timezone.utc).isoformat()\n(out/'controller.json').write_text(json.dumps(r,indent=2)+'\\n')\n(out/'exit-code').write_text(str(r['status'])+'\\n')\nraise SystemExit(r['status'])\n",
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/ordinary-retry-20261130T065205Z",
+    "13bc62a62955cd04925ee1df0c2f70cce39fc558"
+  ],
+  "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/ordinary-retry-20261130T065205Z",
+  "replaces_failed_launch": "/workspaces/kprog-raw/perf/post-verdict-20261130/ordinary-20261130T064747Z",
+  "controller_syntax": "compile-pass-before-launch",
+  "scope": "Same canonical x86/ARM shared+static loaders and existing component client; no P/kernel/framework build or app/ARM execution"
+}

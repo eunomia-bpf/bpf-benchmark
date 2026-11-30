@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-30T06:52:05.162383+00:00",
+  "pid": 16243,
+  "phase": "controller Python parsing before any build",
+  "raw": "/workspaces/kprog-raw/perf/post-verdict-20261130/ordinary-20261130T064747Z",
+  "controller_log": "  File \"<string>\", line 10\n    r['status']=subprocess.run(['make','-f','kprog/results/post-verdict-20261130/Makefile','build'],stdout=log,stderr=subprocess.STD'/workspaces/kprog-raw/perf/post-verdict-20261130/ordinary-20261130T064747Z').returncode\n                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+  "controller_log_sha256": "9a2e91e95b00ced03d8ff771889a62e56a0189b1b4ed8a17f7e17a6b2c22ced6",
+  "controller_receipt_absent": true,
+  "build_log_absent": true,
+  "cause": "Global OUT placeholder replacement also rewrote subprocess.STDOUT",
+  "source_commit": "13bc62a62955cd04925ee1df0c2f70cce39fc558",
+  "production_source_unchanged": true,
+  "prior_started_not_build_success": true
+}
