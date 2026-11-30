@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T15:03:02.367779+00:00",
+  "parent_pid": 120772,
+  "parent_controller": "stage2-focus48",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterMask20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask20.lean",
+      "baseline_sha256": "4c35744fd3b925e6cdb7f915408ffbb6b2fe64c10d95fccd627fba76c1f897ca",
+      "label": "cilium-mov-stp-writer-mask20-repair1",
+      "bindings": {
+        "_t'484": {
+          "new": "_t'486",
+          "count": 21
+        },
+        "_t'485": {
+          "new": "_t'487",
+          "count": 13
+        },
+        "_t'486": {
+          "new": "_t'488",
+          "count": 8
+        },
+        "s_trusted_arm64_arm64_sim_xdp_389": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_385",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_address20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress20.lean",
+      "sha256": "2fa6c171153ae1ad60b3e144c5943c5dc7e8b2bf3ac3bd962a84c041593f73c4"
+    },
+    "actual_mask_constant": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "actual_mask_action_branch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus48 negative184.03989243507385s reports MOVSTPWriterMask20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLMask20/Address20/all6errorpositions; actualPart004385 allones and Part005463 mask/action branch uses486mask/487aligned/488action. Simultaneously bind21-13-8 temporary refs and2 stale389refs to385; old389 is unrelated volatile-store alternative. Same31mask-action/34withstore/18+31+3=52address-write steps,width8/index16/arbitrary64value/allonesmask/alignedaction0/actualfaststore/currentwholeheap-writablerights/alloriginalcoldbranches/fivetempframe. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "8a50ebb7d18c3e9a6411bb92b5def0bb20002912463a70114d304925cc903aef",
+  "publisher_sha256": "49a9ab8771947775677de1cf1a1f5ba072ada6d9a3cdd6b103f2981979ff7a84"
+}
