@@ -54,7 +54,7 @@ theorem row_source (i : Fin 9) : row i = .Sassign (.Evar (name i) (ty i)) (rhs i
   (declaration i).assign_source
 theorem source : Arm64CiliumCallerCB.after =
     ((List.finRange 9).map row).foldr CC.Stmt.Ssequence after := rfl
-theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_9299 := rfl
+theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_9310 := rfl
 
 theorem declared : ∀ i : Fin 9,(name i,ty i) ∈ procedure.fn_vars := by decide +kernel
 theorem names_distinct : ∀ i j : Fin 9,i ≠ j → name i ≠ name j := by decide +kernel

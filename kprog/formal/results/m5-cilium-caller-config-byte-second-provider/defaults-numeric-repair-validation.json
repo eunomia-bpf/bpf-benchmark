@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-30T05:50:15.811696+00:00",
+  "scope": "Original Defaults after-node9310 identified by one read-only actual AST query; FMOV numeric case0 is actual original3553. Only these three stale source-anchor occurrences changed; default limits/resources/models/C/proof structures retained.",
+  "sources": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean": "572a228e2f6985f81bc3591430fbab9576e70f63b6e46349d528ab20c69086b8",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovNumeric.lean": "c5b10acc746707247be0f5a2a0ee8b725038e90a5d5ea6ed2f4f90daa2cf942f"
+  },
+  "checks": {
+    "defaults_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.8758182525634766,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "fmov_numeric_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64FmovNumeric.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64FmovNumeric.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.4370102882385254,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "failed_focused8": {
+    "requested_command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+    ],
+    "command": [
+      "lake",
+      "build",
+      "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+    ],
+    "exit": 1,
+    "seconds": 552.4109265804291,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "integration": "Provider focused9/root/public not yet passed; M5 remains open.",
+  "control": "focus8-deferred-defaults-numeric-control.json",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
