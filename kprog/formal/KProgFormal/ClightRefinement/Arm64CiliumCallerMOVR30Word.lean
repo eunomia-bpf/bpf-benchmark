@@ -50,11 +50,11 @@ private noncomputable def address : CC.Expr := .Ebinop .Oadd (.Evar ___a64_cells
   (.Ecast reg CC.tuchar) (CC.tptr ptrTy)
 noncomputable def pointerExpr : CC.Expr := .Ederef address ptrTy
 noncomputable def wordExpr : CC.Expr :=
-  .Efield (.Ederef (.Etempvar _t'13885 ptrTy) unionTy) _x CC.tulong
+  .Efield (.Ederef (.Etempvar _t'13923 ptrTy) unionTy) _x CC.tulong
 private noncomputable def selected : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'13885 pointerExpr)
-    (.Ssequence (.Sset _t'13886 wordExpr)
-      (.Sset _t'154 (.Ecast (.Etempvar _t'13886 CC.tulong) CC.tulong))))
+  (.Ssequence (.Sset _t'13923 pointerExpr)
+    (.Ssequence (.Sset _t'13924 wordExpr)
+      (.Sset _t'154 (.Ecast (.Etempvar _t'13924 CC.tulong) CC.tulong))))
   (.Sset _t'154 (.Ecast (.Etempvar _t'154 CC.tulong) CC.tulong))
 
 theorem source : stage = .Ssequence (.Sloop (.Ssequence reader afterWord) .Sbreak) rest := rfl
@@ -97,13 +97,13 @@ private theorem field_value (block : CC.Block) :
 /-- The actual exported union field reads the same loaded R30 cell. -/
 theorem word_value {m memory : CC.Mem} (wordCells : Cells false m)
     (stored : CC.Mem.load .Mint64 memory (wordCells.block ⟨30,by decide⟩) 0 = some (.Vlong (0#64)))
-    (le : CC.TempEnv) (read : le.get _t'13885 = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0)) :
+    (le : CC.TempEnv) (read : le.get _t'13923 = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0)) :
     CC.doEvalExpr ge (allocation m).1 le memory wordExpr = some (.Vlong (0#64)) := by
   have cell : CC.doEvalExpr ge (allocation m).1 le memory
-      (.Ederef (.Etempvar _t'13885 ptrTy) unionTy) = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0) := by
+      (.Ederef (.Etempvar _t'13923 ptrTy) unionTy) = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0) := by
     simp only [CC.doEvalExpr,read]
     rfl
-  have cell_type : CC.typeof (.Ederef (.Etempvar _t'13885 ptrTy) unionTy) = unionTy := rfl
+  have cell_type : CC.typeof (.Ederef (.Etempvar _t'13923 ptrTy) unionTy) = unionTy := rfl
   unfold wordExpr
   rw [CC.doEvalExpr,cell,cell_type]
   simp only [field_value]
@@ -142,8 +142,8 @@ noncomputable def resultEnv {m : CC.Mem} (wordCells : Cells false m) (le : CC.Te
   CC.PTree.set ___a64_read_value__1 (CC.Val.Vlong (0#64))
     (CC.PTree.set _t'154 (CC.Val.Vlong (0#64))
       (CC.PTree.set _t'154 (CC.Val.Vlong (0#64))
-        (CC.PTree.set _t'13886 (CC.Val.Vlong (0#64))
-          (CC.PTree.set _t'13885 (CC.Val.Vptr (wordCells.block ⟨30,by decide⟩) 0)
+        (CC.PTree.set _t'13924 (CC.Val.Vlong (0#64))
+          (CC.PTree.set _t'13923 (CC.Val.Vptr (wordCells.block ⟨30,by decide⟩) 0)
             (CC.PTree.set ___a64_l_reg__4 (CC.Val.Vlong (30#64)) le)))))
 
 /-- Original reader consumes exactly the actual selected slot and cell reads. -/
@@ -182,13 +182,13 @@ theorem after_sp {m before : CC.Mem} {header : Header m} {sources : Sources m} {
 
 /-- Exactly five original temporary names change (the original _t154 is assigned twice). -/
 theorem temp_frame {m : CC.Mem} (wordCells : Cells false m) (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ ___a64_l_reg__4) (h1 : id ≠ _t'13885) (h2 : id ≠ _t'13886)
+    (h0 : id ≠ ___a64_l_reg__4) (h1 : id ≠ _t'13923) (h2 : id ≠ _t'13924)
     (h3 : id ≠ _t'154) (h4 : id ≠ ___a64_read_value__1) :
     (resultEnv wordCells le).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_read_value__1 id _ _ (Ne.symm h4),
     CC.PTree.gso _t'154 id _ _ (Ne.symm h3),CC.PTree.gso _t'154 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'13886 id _ _ (Ne.symm h2),CC.PTree.gso _t'13885 id _ _ (Ne.symm h1),
+    CC.PTree.gso _t'13924 id _ _ (Ne.symm h2),CC.PTree.gso _t'13923 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_l_reg__4 id _ _ (Ne.symm h0)]
 
 /-- Enter the actual source group, read its selected R30 word, and retain its real continuation. -/
