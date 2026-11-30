@@ -1,0 +1,60 @@
+{
+  "manifest": "/workspaces/kprog-raw/perf/remove-verification-layer-20261130/artifacts-20261130T054648Z/preserved-image-files.json.gz",
+  "source_root": ".cache/qemu-arm64-root",
+  "files": 19757,
+  "matched": 19753,
+  "mismatches": [
+    {
+      "path": "etc/hosts",
+      "expected": [
+        "0",
+        493,
+        0,
+        0,
+        "",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "actual": "b876a0bbaf79de9251f3a3fe579089941661875e453c2a2d1d21c58738680ed7"
+    },
+    {
+      "path": "var/lib/cilium/bpf/include/bpf/features.h",
+      "expected": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        297,
+        "1693ec0bec730e92a6aa8e240bbcac6471a2ed44023fad0f3efdb9663deb8a33"
+      ],
+      "actual": "0a48e078a3e4b671a7079ee22e0ce458b8d3d57159421d39bb54b06cef650888"
+    },
+    {
+      "path": "var/lib/cilium/bpf/include/bpf/features_skb.h",
+      "expected": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        308,
+        "36aae0083ba840f4b56fb94b3cdb094b7d2d4f920a96db9e2a5396d3ac1571de"
+      ],
+      "actual": "cafad9307518205d5456246937e74822ab6dcc9fc3586945d1335139aac88681"
+    },
+    {
+      "path": "var/lib/cilium/bpf/include/bpf/features_xdp.h",
+      "expected": [
+        "0",
+        420,
+        0,
+        0,
+        "",
+        308,
+        "e3f9a8f7b6165fb8d8b66bf55f65d29b4ecbddffc9312c9dcf60f5a04c142245"
+      ],
+      "actual": "c5d4abfaa278f428fb36d453f9784695b38d214d9cc8362ee6b540b0c6803a6b"
+    }
+  ]
+}
