@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-30T18:08:55.290749+00:00",
+  "parent_pid": 158892,
+  "parent_controller": "stage2-focus70",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPSecondStore",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondStore.lean",
+      "baseline_sha256": "a8c72ce5ca9da73a3670cb465f958b24567f192379c1424af49d64b9b6396219",
+      "label": "cilium-mov-stp-second-store-repair1",
+      "bindings": {
+        "_t'525": {
+          "new": "_t'527",
+          "count": 1
+        },
+        "_t'526": {
+          "new": "_t'528",
+          "count": 1
+        },
+        "_t'535": {
+          "new": "_t'537",
+          "count": 1
+        },
+        "_t'536": {
+          "new": "_t'538",
+          "count": 1
+        },
+        "_t'537": {
+          "new": "_t'539",
+          "count": 1
+        },
+        "_t'538": {
+          "new": "_t'540",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_offset_numeric": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffsetNumeric.lean",
+      "sha256": "e28d66bcdee4290f044b0df412a8d79a30a4660e37ef89763ed570bf23db5681"
+    },
+    "second_offset": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "sha256": "0eb0b357b179fdbee2b60e3850d26af5e981b31877a5959a245f9c07ff3ccef7"
+    },
+    "first_store": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStore.lean",
+      "sha256": "802e64f47e2786d1c46285c3c42abe42735de2ca20f2262f2f30e6963d7ae933"
+    }
+  },
+  "scope": "Actualfocus70 negative10.0650954246521s reports MOVSTPSecondStore only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL9783charSecondStore/actual2476charwidthrewriteerror/currentSecondOffsetNumeric-and-SecondOffsetresultEnvs. Simultaneously bind525to527-526to528-535to537-536to538-537to539-538to540 one each. Sameactualoffset24computation-width8frame/arbitraryincomingtemps/currentheap/GPR19read-materialize-tag-reread/realword24-and-tagstores/currentallocationrights/alloriginalinputs/postindex-callerStar. No newexecutionassumption/premise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "9e1f18cb948b4cc2fd75baf6d9d7cd26fa0eb27a359ed317b8015c34e5dd9716",
+  "publisher_sha256": "b2071fdd058054f3b692856b4bf658b9420228b4eaceaf8d4d75830968f413de"
+}
