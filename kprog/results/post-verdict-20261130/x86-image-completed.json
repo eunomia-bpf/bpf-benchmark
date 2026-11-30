@@ -1,0 +1,49 @@
+{
+  "pid": 19283,
+  "started": "2026-11-30T07:00:15.630155+00:00",
+  "status": 0,
+  "command": [
+    "make",
+    "--no-print-directory",
+    "x86-runner-runtime-image-tar",
+    "-ohost-kinsn-x86",
+    "-ohost-rust-x86",
+    "-ohost-shim-x86",
+    "-ohost-source-apps-x86",
+    "-ohost-runner-x86",
+    "-ohost-micro-programs-x86",
+    "-ohost-stage2-programs-x86",
+    "-ohost-x86-sim-proofs",
+    "-ohost-bpfopt-llvm-x86",
+    "-ohost-native-bpf-x86",
+    "-o/workspaces/repository/vendor/build/x86/linux/arch/x86/boot/bzImage",
+    "HOST_KERNEL_BUILD_DIR_X86=/workspaces/.agent-state/kprog-ck/build-x86",
+    "X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current",
+    "KERNEL_OFFSETS_INPUT=/workspaces/repository/micro/programs/build-x86/kernel_offsets.h",
+    "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+    "ARTIFACT_ROOT=/var/tmp/kprog-tmp/perf/post-verdict-image"
+  ],
+  "phase": "image-component-installed",
+  "frozen_files_unchanged_before": 255,
+  "previous_export": {
+    "path": ".cache/container-images/x86_64-runner-runtime.image.tar",
+    "bytes": 769627648,
+    "sha256": "d56d8c4138b7d81d4f17f6bd162c48943ad1234b2b9f05f1e01e83949672a545"
+  },
+  "recipe_status": 0,
+  "image": {
+    "id": "sha256:7a53df62c8aa55f067cfb50766272cd82f3740d65113e32532082dbe7691863a",
+    "arch": "amd64"
+  },
+  "image_loader_sha256": "7efaa1acdd17e2677070fb5852414c9fe5186732fc669b67ca1e810a645f3055",
+  "installed_specializer_files_equal": 295,
+  "native_p_files_unchanged": 119,
+  "frozen_files_unchanged_after": 255,
+  "new_export": {
+    "path": "/var/tmp/kprog-tmp/perf/post-verdict-image/container-images/x86_64-runner-runtime.image.tar",
+    "bytes": 770371072,
+    "sha256": "6f5d7d3cef3587f112f3764357a53c3f4e0dc4ea442e354b0bca166271555c31"
+  },
+  "canonical_export_symlink": ".cache/container-images/x86_64-runner-runtime.image.tar",
+  "finished": "2026-11-30T07:02:49.634823+00:00"
+}
