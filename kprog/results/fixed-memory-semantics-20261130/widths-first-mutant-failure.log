@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 208, in <module>
+    main()
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 169, in main
+    mutations = check_access_mutations(module)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 119, in check_access_mutations
+    assert actual == expected and actual != wanted, (name, actual, expected)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('load-displacement', [('read', 177, 1)], [('read', 89, 1)])

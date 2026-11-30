@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 229, in <module>
+    main()
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 190, in main
+    mutations = check_call_mutations(module)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 125, in check_call_mutations
+    width = unique(lambda step: step[2] in (0xb4, 0xb7) and step[3] == 2 and step[4] == 1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/formal/tools/check_x86_memory_widths.py", line 117, in unique
+    raise AssertionError(("memory mutation site", candidates))
+AssertionError: ('memory mutation site', [])

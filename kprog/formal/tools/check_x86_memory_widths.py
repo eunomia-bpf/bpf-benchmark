@@ -100,62 +100,30 @@ def instructions_by_function(disassembly):
     return functions
 
 
-def check_call_mutations(module):
-    """Catch ignored callee widths, caller offsets, calls and ELF bindings.
-
-    Mutate instructions in the real compiled byte fixture, in memory only.
-    No separately compiled or copied source/product is needed.
-    """
+def check_access_mutations(module):
+    """Catch changed widths, offsets and removed direct reads in real BPF."""
     entry = "fixed_b8_context"
     wanted = [("read", 88, 1)]
     assert module.accesses(entry) == wanted
-    trace = module.executed
-
-    def unique(predicate):
-        candidates = [step for step in trace if predicate(step)]
-        if len(candidates) != 1:
-            raise AssertionError(("memory mutation site", candidates))
-        return candidates[0]
-
-    def immediate_mutant(step, value):
-        data = bytearray(module.data)
-        struct.pack_into("<i", data, module.file_offset(*step[:2]) + 4, value)
-        return BpfObject(data)
-
-    width = unique(lambda step: step[2] in (0xb4, 0xb7) and step[3] == 2 and step[4] == 1)
-    displacement = unique(lambda step: step[2] in (0xb4, 0xb7) and step[3] == 3 and step[4] == 88)
-    call = unique(lambda step: step[2:4] == (0x85, 0x10))
-    probe = unique(lambda step: step[2:] == (0x85, 0, 113))
+    loads = [step for step in module.executed if step[2] == 0x71]
+    assert len(loads) == 1, ("direct byte read", loads)
+    position = module.file_offset(*loads[0][:2])
     results = {}
-    for name, mutant, expected in (
-        ("callee-width", immediate_mutant(width, 2), [("read", 88, 2)]),
-        ("caller-displacement", immediate_mutant(displacement, 89), [("read", 89, 1)]),
+    for name, offset, value, fmt, expected in (
+        ("load-width", 0, 0x69, "<B", [("read", 88, 2)]),
+        ("load-displacement", 2, 1, "<h", [("read", 89, 1)]),
     ):
-        actual = mutant.accesses(entry)
+        data = bytearray(module.data)
+        struct.pack_into(fmt, data, position + offset, value)
+        actual = BpfObject(data).accesses(entry)
         assert actual == expected and actual != wanted, (name, actual, expected)
         results[name] = actual
-    try:
-        immediate_mutant(displacement, 89).accesses(entry, fixed_displacement=88)
-    except ValueError as error:
-        assert "base/displacement" in str(error), str(error)
-        results["fixed-call-arguments"] = str(error)
-    else:
-        raise AssertionError("memory trace accepted changed fixed-call displacement")
     data = bytearray(module.data)
-    struct.pack_into("<BBhi", data, module.file_offset(*probe[:2]), 0xb7, 0, 0, 0)
+    destination = loads[0][3] & 15
+    struct.pack_into("<BBhi", data, position, 0xb7, destination, 0, 0)
     actual = BpfObject(data).accesses(entry)
-    assert actual == [], ("removed-call", actual)
-    results["removed-call"] = actual
-    data = bytearray(module.data)
-    _, _, relocation = module.relocations[call[:2]]
-    struct.pack_into("<Q", data, relocation + 8, 10)  # Undefined symbol zero.
-    try:
-        BpfObject(data).accesses(entry)
-    except ValueError as error:
-        assert "undefined call target" in str(error), str(error)
-        results["call-relocation"] = str(error)
-    else:
-        raise AssertionError("memory trace accepted undefined call relocation")
+    assert actual == [], ("removed-load", actual)
+    results["removed-load"] = actual
     return results
 
 
@@ -184,12 +152,14 @@ def main():
     if module.entries != expected.keys():
         raise SystemExit(f"memory widths: entry set mismatch: {module.entries ^ expected.keys()}")
     for name, wanted in expected.items():
-        actual = module.accesses(name, fixed_displacement=wanted[0][1] if name in fixed else None)
+        actual = module.accesses(name)
         if actual != wanted:
             raise SystemExit(f"memory widths: {name}: got {actual}, expected {wanted}")
-    mutations = check_call_mutations(module)
-    (args.build_dir / "call-mutations.json").write_text(json.dumps(mutations, indent=2) + "\n")
-    print("x86 BPF memory call mutations: " + json.dumps(mutations, sort_keys=True))
+        if any(step[2] == 0x85 for step in module.executed):
+            raise SystemExit(f"memory widths: {name}: primitive must use direct memory access")
+    mutations = check_access_mutations(module)
+    (args.build_dir / "access-mutations.json").write_text(json.dumps(mutations, indent=2) + "\n")
+    print("x86 BPF memory access mutations: " + json.dumps(mutations, sort_keys=True))
     # The current C preserves literal signed16 offsets and computes other
     # addresses. Check those existing supported cases instead of demanding a
     # removed compile-time refusal. R2 is the fixture's long-long argument.
@@ -222,7 +192,7 @@ def main():
         actual = module.accesses(name)
         if actual != wanted:
             raise SystemExit(f"MOVX memory widths: {name}: got {actual}, expected {wanted}")
-    print("x86 BPF memory widths: ten generic + twenty fixed loads keep exact kind/address/width/count; fixed callee bases/displacements, dynamic and out-of-signed16 computed offsets and twelve actual MOVX handler access widths OK")
+    print("x86 BPF memory widths: ten generic + twenty fixed loads keep exact kind/address/width/count; direct fixed bases/displacements, dynamic and out-of-signed16 computed offsets and twelve actual MOVX handler access widths OK")
 
 
 if __name__ == "__main__":

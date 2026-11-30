@@ -21,8 +21,7 @@ ACCESS(b32, X86_WIDTH_32)
 ACCESS(b64, X86_WIDTH_64)
 ACCESS(default, 0)
 
-/* Separate callers from the production helper so these cases also exercise
- * the ELF call relocations used by the simulator's sectioned BPF entries. */
+/* Keep fixed-displacement entries in a separate executable section. */
 #define FIXED(NAME, WIDTH, OFFSET, SUFFIX)                                \
 __attribute__((used,noinline,section(".text.fixed")))                     \
 __u64 fixed_##NAME##_##SUFFIX(const __u8 *p)                              \
