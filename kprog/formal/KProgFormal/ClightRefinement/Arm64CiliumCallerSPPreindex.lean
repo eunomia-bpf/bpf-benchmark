@@ -49,7 +49,7 @@ theorem branch_source : branch = .Sifthenelse
     (.Ebinop .One (.Etempvar ___a64_l_pp CC.tlong) (.Econst_int (0#32) CC.tint) CC.tint)
     (.Sifthenelse
       (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-      (.Ssequence (.Sset _t'13900 (.Evar ___a64_sp CC.tlong)) call)
+      (.Ssequence (.Sset _t'13938 (.Evar ___a64_sp CC.tlong)) call)
       otherWidth)
     .Sskip := rfl
 
@@ -91,7 +91,7 @@ private theorem bool_one (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (1#32)) CC.tuint memory = some true := ⟨rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  ((le.set _t'137 (.Vlong delta)).set ___a64_l_pp (.Vlong delta)).set _t'13900 (.Vlong (0#64))
+  ((le.set _t'137 (.Vlong delta)).set ___a64_l_pp (.Vlong delta)).set _t'13938 (.Vlong (0#64))
 
 /-- Reach the original pointer writer call with its actual preindex and SP temporaries. -/
 theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)

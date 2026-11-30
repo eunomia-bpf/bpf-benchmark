@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-30T07:45:01.927504+00:00",
+  "parent_pid": 37586,
+  "parent_controller": "stage2-focus17",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerSPPreindex",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+      "baseline_sha256": "e8f77c7eb39ed91a4fb241b03f5b8aad0a04fd89caeb8777e015c46154571cee",
+      "label": "cilium-sp-preindex-repair1",
+      "bindings": {
+        "_t'13900": {
+          "new": "_t'13938",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_export": {
+    "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+    "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334",
+    "source": "Stmt.Sset _t'13938 (Expr.Evar ___a64_sp tlong)",
+    "writer_uses": "Expr.Etempvar _t'13938 tlong"
+  },
+  "scope": "Only two stale preindex SP-load/resultEnv temporaries13900\u2192actual13938. Existing13-step proof, delta, source extraction, memory and world APIs, model/C and original default limits/resources preserved. Do not mutate before original focus17 terminal and complete all reported failure archival.",
+  "script_sha256": "3ebc612ad3c82b7de28b239b69c22468b561c95482f15d98f6273a29bdaeb5da",
+  "publisher_sha256": "75000b2d8aac56e279cd0d745b96a4d35755a0f58c555e90946ca64c05a26218"
+}
