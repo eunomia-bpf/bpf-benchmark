@@ -1,0 +1,4318 @@
+make[1]: Entering directory '/workspaces/repository/kprog/perf/one-image'
+make -C /workspaces/repository host-kernel-x86 HOST_KERNEL_BUILD_DIR_X86=/workspaces/.agent-state/kprog-ck/build-x86 X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current JOBS=3 KERNEL_OFFSETS_INPUT=/workspaces/repository/micro/programs/build-x86/kernel_offsets.h VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux KERNEL_RELEASE=7.0.0-rc2+
+make[2]: Entering directory '/workspaces/repository'
+make -C "/workspaces/repository/vendor/linux-framework" O="/workspaces/.agent-state/kprog-ck/build-x86" ARCH=x86_64 bzImage modules -j"3"
+make[3]: Entering directory '/workspaces/repository/vendor/linux-framework'
+make[4]: Entering directory '/workspaces/.agent-state/kprog-ck/build-x86'
+  GEN     Makefile
+  DESCEND objtool
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  INSTALL libsubcmd_headers
+  CALL    /workspaces/repository/vendor/linux-framework/scripts/checksyscalls.sh
+  CC      kernel/extable.o
+  CC      fs/open.o
+  CC      kernel/sched/build_policy.o
+  CC      arch/x86/net/bpf_jit_comp.o
+  CC      fs/read_write.o
+  AR      arch/x86/net/built-in.a
+  AR      arch/x86/built-in.a
+  CC      ipc/compat.o
+  CC      fs/file_table.o
+  CC      ipc/util.o
+  CC      fs/super.o
+  CC      ipc/msgutil.o
+  CC      ipc/msg.o
+  CC      fs/stat.o
+  CC      ipc/sem.o
+  CC      fs/exec.o
+  CC      kernel/sched/build_utility.o
+  CC      ipc/shm.o
+  CC      fs/pipe.o
+  CC      ipc/syscall.o
+  CC      ipc/mqueue.o
+  CC      fs/namei.o
+  AR      ipc/built-in.a
+  CC      fs/fcntl.o
+  CC      kernel/locking/mutex.o
+  AR      kernel/sched/built-in.a
+  CC      fs/ioctl.o
+  CC      security/keys/gc.o
+  CC      fs/readdir.o
+  AR      kernel/locking/built-in.a
+  CC      kernel/power/qos.o
+  CC      security/keys/key.o
+  CC      fs/select.o
+  CC      kernel/power/main.o
+  CC      security/keys/keyring.o
+  CC      kernel/power/process.o
+  CC      fs/dcache.o
+  CC      security/keys/keyctl.o
+  CC      kernel/power/hibernate.o
+  CC      security/keys/permission.o
+  CC      kernel/power/snapshot.o
+  CC      fs/inode.o
+  CC      security/keys/process_keys.o
+  AR      kernel/power/built-in.a
+  CC      kernel/printk/printk.o
+  CC      security/keys/compat.o
+  AR      security/keys/built-in.a
+  CC      security/commoncap.o
+  CC      fs/attr.o
+  CC      security/lsm_syscalls.o
+  CC      fs/file.o
+  AR      kernel/printk/built-in.a
+  CC      kernel/irq/matrix.o
+  CC      security/min_addr.o
+  CC      security/security.o
+  AR      kernel/irq/built-in.a
+  CC      kernel/rcu/update.o
+  CC      fs/filesystems.o
+  CC      fs/namespace.o
+  CC      kernel/rcu/tree.o
+  CC      fs/xattr.o
+  AR      kernel/rcu/built-in.a
+  CC      security/lsm_notifier.o
+  CC      kernel/dma/mapping.o
+  CC      security/lsm_init.o
+  CC      fs/libfs.o
+  CC      security/inode.o
+  CC      fs/fs-writeback.o
+  CC      security/selinux/avc.o
+  CC      kernel/dma/swiotlb.o
+  AR      kernel/dma/built-in.a
+  CC      kernel/entry/common.o
+  CC      security/selinux/hooks.o
+  CC      kernel/entry/syscall-common.o
+  CC      kernel/entry/syscall_user_dispatch.o
+  CC      fs/splice.o
+  CC      kernel/entry/virt.o
+  AR      kernel/entry/built-in.a
+  CC      kernel/module/main.o
+  CC      security/selinux/selinuxfs.o
+  CC      fs/sync.o
+  CC      fs/utimes.o
+  CC      security/selinux/netlink.o
+  CC      kernel/module/kmod.o
+  CC      fs/d_path.o
+  CC      security/selinux/nlmsgtab.o
+  CC      kernel/module/signing.o
+  CC      security/selinux/netif.o
+  CC      fs/statfs.o
+  AR      kernel/module/built-in.a
+  CC      kernel/kcmp.o
+  CC      security/selinux/netnode.o
+  CC      fs/nsfs.o
+  CC      kernel/freezer.o
+  CC      security/selinux/netport.o
+  CC      fs/fs_context.o
+  CC      kernel/time/time.o
+  CC      security/selinux/status.o
+  CC      fs/fs_parser.o
+  CC      security/selinux/ss/ebitmap.o
+  CC      kernel/time/timer.o
+  CC      fs/fsopen.o
+  CC      security/selinux/ss/sidtab.o
+  CC      fs/init.o
+  CC      kernel/time/hrtimer.o
+  CC      security/selinux/ss/avtab.o
+  CC      fs/kernel_read_file.o
+  CC      security/selinux/ss/policydb.o
+  CC      fs/remap_range.o
+  CC      kernel/time/alarmtimer.o
+  CC      fs/pidfs.o
+  CC      kernel/time/posix-timers.o
+  CC      security/selinux/ss/services.o
+  CC      fs/file_attr.o
+  CC      kernel/time/posix-clock.o
+  CC      fs/nullfs.o
+  CC      kernel/time/itimer.o
+  CC      security/selinux/ss/conditional.o
+  CC      fs/buffer.o
+  CC      kernel/time/tick-common.o
+  CC      security/selinux/ss/mls.o
+  CC      kernel/time/timer_migration.o
+  CC      security/selinux/ss/context.o
+  CC      fs/proc_namespace.o
+  CC      security/selinux/xfrm.o
+  CC      fs/notify/dnotify/dnotify.o
+  AR      kernel/time/built-in.a
+  CC      kernel/futex/syscalls.o
+  AR      fs/notify/dnotify/built-in.a
+  CC      fs/notify/inotify/inotify_user.o
+  CC      security/selinux/netlabel.o
+  AR      kernel/futex/built-in.a
+  CC      kernel/smp.o
+  AR      fs/notify/inotify/built-in.a
+  CC      fs/notify/fanotify/fanotify_user.o
+  CC      security/selinux/ibpkey.o
+  CC      kernel/uid16.o
+  CC      security/selinux/ima.o
+  AR      fs/notify/fanotify/built-in.a
+  AR      fs/notify/built-in.a
+  CC      fs/eventpoll.o
+  CC      kernel/kallsyms.o
+  AR      security/selinux/built-in.a
+  CC      security/lsm_audit.o
+  CC      security/yama/yama_lsm.o
+  CC      fs/anon_inodes.o
+  CC      kernel/acct.o
+  AR      security/yama/built-in.a
+  CC      security/safesetid/lsm.o
+  CC      kernel/kexec_core.o
+  CC      fs/signalfd.o
+  CC      security/safesetid/securityfs.o
+  CC      fs/timerfd.o
+  CC      kernel/kexec.o
+  AR      security/safesetid/built-in.a
+  CC      security/lockdown/lockdown.o
+  CC      fs/eventfd.o
+  CC      kernel/kexec_file.o
+  AR      security/lockdown/built-in.a
+  CC      security/device_cgroup.o
+  CC      fs/userfaultfd.o
+  CC      kernel/compat.o
+  CC      security/bpf/hooks.o
+  CC      kernel/cgroup/cgroup.o
+  AR      security/bpf/built-in.a
+  CC      security/landlock/setup.o
+  CC      fs/aio.o
+  CC      security/landlock/syscalls.o
+  CC      security/landlock/ruleset.o
+  CC      fs/dax.o
+  CC      security/landlock/cred.o
+  CC      security/landlock/task.o
+  CC      kernel/cgroup/rstat.o
+  CC      fs/crypto/policy.o
+  CC      security/landlock/fs.o
+  CC      kernel/cgroup/namespace.o
+  AR      fs/crypto/built-in.a
+  CC      fs/locks.o
+  CC      security/landlock/tsync.o
+  CC      kernel/cgroup/cgroup-v1.o
+  CC      security/landlock/net.o
+  CC      kernel/cgroup/freezer.o
+  CC      security/landlock/audit.o
+  CC      fs/binfmt_elf.o
+  CC      kernel/cgroup/cpuset.o
+  CC      security/landlock/domain.o
+  CC      fs/compat_binfmt_elf.o
+  AR      security/landlock/built-in.a
+  CC      security/integrity/iint.o
+  AR      kernel/cgroup/built-in.a
+  CC      kernel/user_namespace.o
+  CC      security/integrity/integrity_audit.o
+  CC      fs/posix_acl.o
+  CC      security/integrity/digsig.o
+  CC      kernel/pid_namespace.o
+  CC      security/integrity/digsig_asymmetric.o
+  CC      fs/nfs_common/nfs_ssc.o
+  CC      security/integrity/platform_certs/platform_keyring.o
+  CC      kernel/audit.o
+  CC      security/integrity/platform_certs/load_uefi.o
+  AR      fs/nfs_common/built-in.a
+  CC      fs/coredump.o
+  CC      security/integrity/platform_certs/keyring_handler.o
+  CC      security/integrity/ima/ima_fs.o
+  CC      kernel/auditfilter.o
+  CC      fs/fhandle.o
+  CC      security/integrity/ima/ima_queue.o
+  CC      security/integrity/ima/ima_init.o
+  CC      fs/iomap/trace.o
+  CC      kernel/auditsc.o
+  CC      security/integrity/ima/ima_main.o
+  AR      fs/iomap/built-in.a
+  CC      fs/quota/dquot.o
+  CC      kernel/audit_watch.o
+  CC      security/integrity/ima/ima_crypto.o
+  CC      kernel/audit_fsnotify.o
+  CC      security/integrity/ima/ima_api.o
+  CC      fs/quota/quota.o
+  CC      kernel/audit_tree.o
+  CC      security/integrity/ima/ima_policy.o
+  CC      fs/quota/netlink.o
+  CC      kernel/kprobes.o
+  CC      security/integrity/ima/ima_template.o
+  AR      fs/quota/built-in.a
+  CC      fs/proc/task_mmu.o
+  CC      security/integrity/ima/ima_template_lib.o
+  CC      kernel/seccomp.o
+  CC      security/integrity/ima/ima_appraise.o
+  CC      security/integrity/ima/ima_kexec.o
+  CC      fs/proc/root.o
+  CC      kernel/taskstats.o
+  CC      security/integrity/ima/ima_asymmetric_keys.o
+  CC      fs/proc/base.o
+  CC      security/integrity/ima/ima_queue_keys.o
+  CC      kernel/trace/ftrace.o
+  CC      security/integrity/ima/ima_efi.o
+  CC      security/integrity/ima/ima_iint.o
+  CC      fs/proc/fd.o
+  AR      security/integrity/ima/built-in.a
+  AR      security/integrity/built-in.a
+  AR      security/built-in.a
+  CC      fs/proc/proc_sysctl.o
+  CC      crypto/algapi.o
+  CC      kernel/trace/ring_buffer.o
+  CC      crypto/aead.o
+  CC      fs/proc/kcore.o
+  CC      crypto/geniv.o
+  AR      fs/proc/built-in.a
+  CC      fs/kernfs/mount.o
+  CC      fs/kernfs/inode.o
+  CC      crypto/lskcipher.o
+  CC      fs/kernfs/dir.o
+  CC      kernel/trace/trace.o
+  CC      crypto/skcipher.o
+  CC      fs/kernfs/file.o
+  CC      crypto/ahash.o
+  CC      fs/kernfs/symlink.o
+  CC      crypto/shash.o
+  AR      fs/kernfs/built-in.a
+  CC      fs/sysfs/symlink.o
+  CC      fs/sysfs/mount.o
+  CC      crypto/akcipher.o
+  CC      kernel/trace/trace_output.o
+  AR      fs/sysfs/built-in.a
+  CC      fs/devpts/inode.o
+  CC      crypto/sig.o
+  AR      fs/devpts/built-in.a
+  CC      fs/netfs/main.o
+  CC      kernel/trace/trace_stat.o
+  CC      crypto/kpp.o
+  CC      kernel/trace/trace_printk.o
+  CC      crypto/acompress.o
+  CC      fs/netfs/fscache_main.o
+  CC      kernel/trace/trace_pid.o
+  CC      crypto/scompress.o
+  CC      kernel/trace/pid_list.o
+  AR      fs/netfs/built-in.a
+  CC      fs/ext4/super.o
+  CC      kernel/trace/trace_sched_switch.o
+  CC      crypto/algboss.o
+  CC      kernel/trace/trace_functions.o
+  CC      crypto/rng.o
+  CC      kernel/trace/trace_sched_wakeup.o
+  CC [M]  crypto/crypto_user.o
+  CC      kernel/trace/trace_nop.o
+  CC [M]  crypto/authenc.o
+  CC      kernel/trace/trace_stack.o
+  CC      kernel/trace/trace_functions_graph.o
+  CC [M]  crypto/authencesn.o
+  CC [M]  crypto/krb5enc.o
+  CC      kernel/trace/blktrace.o
+  CC [M]  crypto/af_alg.o
+  CC      kernel/trace/fgraph.o
+  CC      fs/ext4/xattr_security.o
+  AR      fs/ext4/built-in.a
+  CC      fs/jbd2/journal.o
+  CC [M]  crypto/algif_hash.o
+  CC      kernel/trace/trace_events.o
+  CC [M]  crypto/algif_skcipher.o
+  CC [M]  crypto/algif_rng.o
+  AR      fs/jbd2/built-in.a
+  CC      fs/ramfs/inode.o
+  CC      kernel/trace/trace_export.o
+  CC [M]  crypto/algif_aead.o
+  CC      fs/ramfs/file-mmu.o
+  CC      kernel/trace/trace_syscalls.o
+  AR      fs/ramfs/built-in.a
+  CC [M]  crypto/krb5/rfc3961_simplified.o
+  CC      fs/hugetlbfs/inode.o
+  CC      kernel/trace/trace_event_perf.o
+  LD [M]  crypto/krb5/krb5.o
+  AR      crypto/built-in.a
+  CC      kernel/bpf/core.o
+  AR      fs/hugetlbfs/built-in.a
+  CC      kernel/trace/trace_events_filter.o
+  CC      fs/autofs/init.o
+  CC      fs/autofs/inode.o
+  CC      fs/autofs/root.o
+  CC      kernel/trace/trace_events_trigger.o
+  CC      kernel/bpf/syscall.o
+  CC      fs/autofs/symlink.o
+  CC      fs/autofs/waitq.o
+  CC      kernel/trace/trace_eprobe.o
+  CC      fs/autofs/expire.o
+  CC      kernel/trace/bpf_trace.o
+  CC      fs/autofs/dev-ioctl.o
+  AR      fs/autofs/built-in.a
+  CC      fs/overlayfs/super.o
+  CC      kernel/bpf/verifier.o
+  CC      fs/overlayfs/inode.o
+  CC      kernel/trace/trace_kprobe.o
+  CC      fs/overlayfs/file.o
+  CC      fs/overlayfs/dir.o
+  CC      kernel/trace/error_report-traces.o
+  CC      fs/overlayfs/readdir.o
+  CC      kernel/trace/power-traces.o
+  CC      fs/overlayfs/copy_up.o
+  CC      kernel/trace/rpm-traces.o
+  CC      fs/overlayfs/params.o
+  AR      fs/overlayfs/built-in.a
+  CC      kernel/trace/trace_dynevent.o
+  CC      fs/xfs/xfs_trace.o
+  CC      kernel/trace/trace_probe.o
+  CC      kernel/trace/trace_uprobe.o
+  CC      kernel/bpf/inode.o
+  AR      kernel/trace/built-in.a
+  CC      block/bdev.o
+  CC      kernel/bpf/helpers.o
+  CC      block/blk-core.o
+  CC      kernel/bpf/log.o
+  CC      block/blk-ioc.o
+  CC      kernel/bpf/token.o
+  CC      kernel/bpf/liveness.o
+  CC      block/ioprio.o
+  CC      block/blk-iocost.o
+  CC      kernel/bpf/bpf_iter.o
+  CC      kernel/bpf/map_iter.o
+  CC      fs/xfs/xfs_iops.o
+  CC      kernel/bpf/task_iter.o
+  CC      block/kyber-iosched.o
+  CC      kernel/bpf/prog_iter.o
+  CC      block/blk-wbt.o
+  CC      kernel/bpf/link_iter.o
+  CC      fs/xfs/xfs_super.o
+  CC      kernel/bpf/hashtab.o
+  AR      block/built-in.a
+  CC      kernel/bpf/arraymap.o
+  AR      fs/xfs/built-in.a
+  CC      fs/9p/vfs_super.o
+  CC      kernel/bpf/lpm_trie.o
+  CC      io_uring/io_uring.o
+  CC      fs/9p/vfs_inode.o
+  CC      kernel/bpf/map_in_map.o
+  CC      fs/9p/vfs_inode_dotl.o
+  CC      kernel/bpf/bloom_filter.o
+  CC      fs/9p/vfs_addr.o
+  CC      kernel/bpf/local_storage.o
+  CC      fs/9p/vfs_file.o
+  CC      io_uring/notif.o
+  CC      kernel/bpf/queue_stack_maps.o
+  CC      fs/9p/vfs_dir.o
+  CC      kernel/bpf/ringbuf.o
+  CC      io_uring/poll.o
+  CC      fs/9p/vfs_dentry.o
+  CC      fs/9p/v9fs.o
+  CC      kernel/bpf/bpf_insn_array.o
+  CC      io_uring/wait.o
+  CC      fs/9p/fid.o
+  CC      kernel/bpf/bpf_local_storage.o
+  CC      fs/9p/xattr.o
+  CC      io_uring/uring_cmd.o
+  CC      kernel/bpf/bpf_task_storage.o
+  AR      fs/9p/built-in.a
+  CC      fs/debugfs/inode.o
+  CC      io_uring/sqpoll.o
+  CC      kernel/bpf/bpf_inode_storage.o
+  CC      fs/debugfs/file.o
+  CC      kernel/bpf/disasm.o
+  CC      io_uring/register.o
+  CC      kernel/bpf/mprog.o
+  AR      fs/debugfs/built-in.a
+  CC      fs/tracefs/inode.o
+  CC      kernel/bpf/trampoline.o
+  CC      fs/tracefs/event_inode.o
+  CC      io_uring/truncate.o
+  CC      io_uring/zcrx.o
+  AR      fs/tracefs/built-in.a
+  CC      fs/pstore/inode.o
+  CC      kernel/bpf/btf.o
+  AR      fs/pstore/built-in.a
+  CC      fs/zonefs/super.o
+  CC      io_uring/napi.o
+  AR      fs/zonefs/built-in.a
+  CC      fs/bpf_fs_kfuncs.o
+  CC      io_uring/net.o
+  CC [M]  fs/binfmt_misc.o
+  CC [M]  fs/configfs/mount.o
+  CC      io_uring/cmd_net.o
+  LD [M]  fs/configfs/configfs.o
+  CC [M]  fs/squashfs/super.o
+  LD [M]  fs/squashfs/squashfs.o
+  CC      kernel/bpf/memalloc.o
+  CC      io_uring/bpf_filter.o
+  CC [M]  fs/fat/cache.o
+  CC [M]  fs/fat/dir.o
+  CC      kernel/bpf/rqspinlock.o
+  AR      io_uring/built-in.a
+  CC      kernel/bpf/stream.o
+  CC      kernel/events/core.o
+  CC      kernel/bpf/arena.o
+  CC [M]  fs/fat/fatent.o
+  CC      kernel/bpf/range_tree.o
+  CC [M]  fs/fat/file.o
+  CC      kernel/bpf/dispatcher.o
+  CC [M]  fs/fat/inode.o
+  CC      kernel/bpf/devmap.o
+  CC [M]  fs/fat/misc.o
+  CC      kernel/bpf/cpumap.o
+  CC [M]  fs/fat/nfs.o
+  CC      kernel/bpf/offload.o
+  CC [M]  fs/fat/namei_vfat.o
+  CC      kernel/events/ring_buffer.o
+  CC [M]  fs/fat/namei_msdos.o
+  CC      kernel/bpf/net_namespace.o
+  LD [M]  fs/fat/fat.o
+  LD [M]  fs/fat/vfat.o
+  LD [M]  fs/fat/msdos.o
+  CC [M]  fs/exfat/super.o
+  CC      kernel/events/callchain.o
+  CC      kernel/bpf/tcx.o
+  CC [M]  fs/exfat/file.o
+  CC      kernel/events/hw_breakpoint.o
+  CC      kernel/bpf/stackmap.o
+  LD [M]  fs/exfat/exfat.o
+  CC [M]  fs/isofs/inode.o
+  CC      kernel/events/uprobes.o
+  CC      kernel/bpf/cgroup_iter.o
+  CC      kernel/bpf/bpf_cgrp_storage.o
+  LD [M]  fs/isofs/isofs.o
+  CC [M]  fs/nfs/client.o
+  CC      kernel/bpf/cgroup.o
+  AR      kernel/events/built-in.a
+  CC      lib/kobject_uevent.o
+  CC [M]  fs/nfs/dir.o
+  CC      lib/maple_tree.o
+  CC      kernel/bpf/reuseport_array.o
+  CC      kernel/bpf/bpf_struct_ops.o
+  CC [M]  fs/nfs/file.o
+  CC      kernel/bpf/cpumask.o
+  CC      kernel/bpf/bpf_lsm_proto.o
+  CC      kernel/bpf/bpf_lsm.o
+  CC [M]  fs/nfs/getroot.o
+  CC      lib/vsprintf.o
+  CC [M]  fs/nfs/inode.o
+  CC      kernel/bpf/crypto.o
+  CC [M]  kernel/bpf/preload/bpf_preload_kern.o
+  LD [M]  kernel/bpf/preload/bpf_preload.o
+  CC      kernel/bpf/relo_core.o
+  CC      lib/dynamic_debug.o
+  CC [M]  fs/nfs/super.o
+  CC      kernel/bpf/btf_iter.o
+  CC      kernel/bpf/btf_relocate.o
+  CC      lib/nlattr.o
+  CC [M]  fs/nfs/io.o
+  CC      kernel/bpf/kmem_cache_iter.o
+  CC      kernel/bpf/dmabuf_iter.o
+  CC      lib/dynamic_queue_limits.o
+  CC [M]  fs/nfs/direct.o
+  AR      kernel/bpf/built-in.a
+  CC      kernel/context_tracking.o
+  CC      lib/dim/net_dim.o
+  CC      kernel/rseq.o
+  AR      lib/dim/built-in.a
+  CC [M]  fs/nfs/pagelist.o
+  AR      kernel/built-in.a
+  AR      lib/lib.a
+  GEN     kernel/kheaders_data.tar.xz
+  AR      lib/built-in.a
+  CC [M]  fs/nfsd/trace.o
+  CC [M]  fs/nfs/read.o
+  CC [M]  fs/nfs/symlink.o
+  CC [M]  fs/nfs/unlink.o
+  CC [M]  fs/nfs/write.o
+  CC [M]  fs/nfsd/nfssvc.o
+  CC [M]  fs/nfsd/nfsctl.o
+  CC [M]  fs/nfs/namespace.o
+  CC [M]  fs/nfs/mount_clnt.o
+  CC [M]  fs/nfsd/nfsfh.o
+  CC [M]  fs/nfs/nfstrace.o
+  CC [M]  fs/nfsd/vfs.o
+  CC [M]  fs/nfsd/export.o
+  CC [M]  fs/nfs/export.o
+  CC [M]  fs/nfsd/auth.o
+  CC [M]  fs/nfsd/lockd.o
+  CC [M]  fs/nfs/sysfs.o
+  CC [M]  fs/nfsd/nfscache.o
+  CC [M]  fs/nfs/fs_context.o
+  CC [M]  fs/nfsd/stats.o
+  CC [M]  fs/nfsd/filecache.o
+  CC [M]  fs/nfs/sysctl.o
+  CC [M]  fs/nfs/fscache.o
+  CC [M]  fs/nfsd/nfs3proc.o
+  CC [M]  fs/nfs/nfs3super.o
+  CC [M]  fs/nfsd/nfs3xdr.o
+  CC [M]  fs/nfs/nfs3client.o
+  CC [M]  fs/nfsd/netlink.o
+  CC [M]  fs/nfs/nfs3proc.o
+  CC [M]  fs/nfsd/nfs3acl.o
+  CC [M]  fs/nfsd/nfs4proc.o
+  CC [M]  fs/nfs/nfs3xdr.o
+  CC [M]  fs/nfs/nfs3acl.o
+  CC [M]  fs/nfsd/nfs4xdr.o
+  CC [M]  fs/nfs/nfs4proc.o
+  CC [M]  fs/nfsd/nfs4state.o
+  CC [M]  kernel/kheaders.o
+  CC [M]  fs/lockd/clntlock.o
+  CC [M]  fs/lockd/clntproc.o
+  CC [M]  fs/nfs/nfs4xdr.o
+  CC [M]  fs/lockd/clntxdr.o
+  CC [M]  fs/lockd/host.o
+  CC [M]  fs/nfsd/nfs4idmap.o
+  CC [M]  fs/lockd/svc.o
+  CC [M]  fs/nfsd/nfs4acl.o
+  CC [M]  fs/lockd/svclock.o
+  CC [M]  fs/nfsd/nfs4callback.o
+  CC [M]  fs/nfs/nfs4state.o
+  CC [M]  fs/lockd/svcshare.o
+  CC [M]  fs/nfsd/nfs4recover.o
+  CC [M]  fs/lockd/svcproc.o
+  CC [M]  fs/nfs/nfs4renewd.o
+  CC [M]  fs/nfsd/nfs4xdr_gen.o
+  CC [M]  fs/lockd/svcsubs.o
+  CC [M]  fs/nfs/nfs4super.o
+  CC [M]  fs/nfsd/debugfs.o
+  CC [M]  fs/lockd/mon.o
+  CC [M]  fs/nfs/nfs4file.o
+  LD [M]  fs/nfsd/nfsd.o
+  CC [M]  fs/smb/client/trace.o
+  CC [M]  fs/lockd/trace.o
+  CC [M]  fs/nfs/delegation.o
+  CC [M]  fs/lockd/xdr.o
+  CC [M]  fs/lockd/netlink.o
+  CC [M]  fs/lockd/clnt4xdr.o
+  CC [M]  fs/nfs/nfs4idmap.o
+  CC [M]  fs/lockd/xdr4.o
+  CC [M]  fs/smb/client/cifsfs.o
+  CC [M]  fs/lockd/svc4proc.o
+  CC [M]  fs/nfs/callback.o
+  CC [M]  fs/smb/client/cifs_debug.o
+  LD [M]  fs/lockd/lockd.o
+  CC      arch/x86/lib/msr.o
+  CC [M]  fs/nfs/callback_xdr.o
+  CC [M]  fs/smb/client/connect.o
+  AR      arch/x86/lib/built-in.a
+  CC [M]  fs/smb/client/dir.o
+  CC [M]  fs/nfs/callback_proc.o
+  CC [M]  fs/ntfs3/super.o
+  CC [M]  fs/nfs/nfs4namespace.o
+  CC [M]  fs/smb/client/file.o
+  LD [M]  fs/ntfs3/ntfs3.o
+  CC [M]  fs/smb/client/inode.o
+  CC [M]  fs/nfs/nfs4getroot.o
+  CC [M]  fs/nfs/nfs4client.o
+  CC [M]  fs/nfs/nfs4session.o
+  CC [M]  fs/smb/client/link.o
+  CC      drivers/pci/proc.o
+  CC      drivers/pci/pci-sysfs.o
+  CC [M]  fs/smb/client/misc.o
+  CC [M]  fs/nfs/dns_resolve.o
+  CC [M]  fs/nfs/nfs4trace.o
+  CC      drivers/pci/trace.o
+  CC [M]  fs/smb/client/netmisc.o
+  AR      drivers/pci/built-in.a
+  CC      drivers/idle/intel_idle.o
+  CC [M]  fs/smb/client/smbencrypt.o
+  CC [M]  fs/smb/client/transport.o
+  AR      drivers/idle/built-in.a
+  CC      drivers/acpi/tables.o
+  CC      drivers/acpi/osl.o
+  CC [M]  fs/smb/client/cached_dir.o
+  CC      drivers/acpi/sleep.o
+  CC [M]  fs/smb/client/cifs_unicode.o
+  CC [M]  fs/nfs/pnfs.o
+  CC [M]  fs/smb/client/cifsencrypt.o
+  CC      drivers/acpi/event.o
+  CC [M]  fs/smb/client/readdir.o
+  CC      drivers/acpi/processor_idle.o
+  CC [M]  fs/smb/client/ioctl.o
+  CC [M]  fs/nfs/pnfs_dev.o
+  CC [M]  drivers/acpi/acpi_pad.o
+  CC [M]  fs/smb/client/sess.o
+  AR      drivers/acpi/built-in.a
+  CC      drivers/clk/clk.o
+  CC [M]  fs/smb/client/export.o
+  CC [M]  fs/nfs/pnfs_nfs.o
+  CC [M]  fs/smb/client/unc.o
+  CC [M]  fs/smb/client/smb2ops.o
+  CC [M]  fs/nfs/nfs4sysctl.o
+  AR      drivers/clk/built-in.a
+  CC      drivers/xen/events/events_base.o
+  CC [M]  fs/nfs/nfs42proc.o
+  AR      drivers/xen/events/built-in.a
+  CC [M]  drivers/xen/xenfs/super.o
+  CC [M]  fs/smb/client/smb2maperror.o
+  CC [M]  fs/nfs/nfs42xattr.o
+  LD [M]  drivers/xen/xenfs/xenfs.o
+  AR      drivers/xen/built-in.a
+  CC      drivers/tty/sysrq.o
+  CC [M]  fs/smb/client/smb2transport.o
+  CC [M]  fs/nfs/filelayout/filelayout.o
+  CC      drivers/tty/serial/serial_core.o
+  CC [M]  fs/smb/client/smb2misc.o
+  CC [M]  fs/nfs/filelayout/filelayoutdev.o
+  CC [M]  fs/smb/client/smb2pdu.o
+  LD [M]  fs/nfs/filelayout/nfs_layout_nfsv41_files.o
+  CC [M]  fs/nfs/blocklayout/blocklayout.o
+  AR      drivers/tty/serial/built-in.a
+  AR      drivers/tty/built-in.a
+  CC      drivers/char/mem.o
+  CC [M]  fs/nfs/blocklayout/dev.o
+  CC      drivers/char/random.o
+  CC [M]  fs/nfs/blocklayout/extent_tree.o
+  CC      drivers/char/tpm/eventlog/common.o
+  CC [M]  fs/smb/client/smb2inode.o
+  CC [M]  fs/nfs/blocklayout/rpc_pipefs.o
+  CC      drivers/char/tpm/eventlog/tpm1.o
+  LD [M]  fs/nfs/blocklayout/blocklayoutdriver.o
+  CC [M]  fs/nfs/flexfilelayout/flexfilelayout.o
+  CC      drivers/char/tpm/eventlog/tpm2.o
+  CC [M]  fs/smb/client/smb2file.o
+  CC      drivers/char/tpm/eventlog/acpi.o
+  AR      drivers/char/tpm/built-in.a
+  AR      drivers/char/built-in.a
+  CC      drivers/iommu/intel/iommu.o
+  CC [M]  fs/smb/client/cifsacl.o
+  CC [M]  fs/nfs/flexfilelayout/flexfilelayoutdev.o
+  LD [M]  fs/nfs/flexfilelayout/nfs_layout_flexfiles.o
+  LD [M]  fs/nfs/nfs.o
+  LD [M]  fs/nfs/nfsv3.o
+  LD [M]  fs/nfs/nfsv4.o
+  CC [M]  fs/smb/client/fs_context.o
+  CC      drivers/iommu/intel/pasid.o
+  CC      drivers/iommu/intel/nested.o
+  CC [M]  drivers/gpu/drm/drm_drv.o
+  CC [M]  fs/smb/client/dns_resolve.o
+  CC      drivers/iommu/intel/cache.o
+  CC [M]  fs/smb/client/asn1.o
+  CC      drivers/iommu/intel/prq.o
+  CC [M]  drivers/gpu/drm/drm_gem.o
+  CC [M]  fs/smb/client/namespace.o
+  CC      drivers/iommu/intel/dmar.o
+  CC [M]  fs/smb/client/reparse.o
+  CC [M]  drivers/gpu/drm/drm_trace_points.o
+  CC [M]  drivers/gpu/drm/drm_gem_shmem_helper.o
+  CC      drivers/iommu/intel/trace.o
+  CC [M]  fs/smb/client/xattr.o
+  CC      drivers/iommu/intel/irq_remapping.o
+  CC [M]  drivers/gpu/drm/ttm/ttm_tt.o
+  CC [M]  fs/smb/client/cifs_spnego.o
+  CC      drivers/iommu/intel/perfmon.o
+  CC [M]  drivers/gpu/drm/ttm/ttm_pool.o
+  CC [M]  fs/smb/client/dfs_cache.o
+  AR      drivers/iommu/intel/built-in.a
+  CC      drivers/iommu/iommu-traces.o
+  CC [M]  drivers/gpu/drm/ttm/ttm_backup.o
+  CC [M]  fs/smb/client/dfs.o
+  AR      drivers/iommu/built-in.a
+  CC      net/devres.o
+  LD [M]  drivers/gpu/drm/ttm/ttm.o
+  CC [M]  fs/smb/client/cifssmb.o
+  CC      net/socket.o
+  CC [M]  drivers/gpu/drm/i915/i915_driver.o
+  CC [M]  drivers/gpu/drm/i915/i915_drm_client.o
+  CC [M]  drivers/gpu/drm/i915/i915_edram.o
+  CC      net/core/sock.o
+  CC [M]  fs/smb/client/smb1debug.o
+  CC [M]  drivers/gpu/drm/i915/i915_freq.o
+  CC [M]  fs/smb/client/smb1encrypt.o
+  CC [M]  drivers/gpu/drm/i915/i915_getparam.o
+  CC [M]  fs/smb/client/smb1maperror.o
+  CC [M]  drivers/gpu/drm/i915/i915_gmch.o
+  CC [M]  drivers/gpu/drm/i915/i915_ioctl.o
+  CC [M]  fs/smb/client/smb1misc.o
+  CC [M]  drivers/gpu/drm/i915/i915_irq.o
+  CC [M]  fs/smb/client/smb1ops.o
+  CC      net/core/skbuff.o
+  CC [M]  drivers/gpu/drm/i915/i915_mitigations.o
+  CC [M]  fs/smb/client/smb1session.o
+  CC [M]  drivers/gpu/drm/i915/i915_module.o
+  CC [M]  drivers/gpu/drm/i915/i915_params.o
+  CC [M]  fs/smb/client/smb1transport.o
+  CC [M]  drivers/gpu/drm/i915/i915_pci.o
+  LD [M]  fs/smb/client/cifs.o
+  CC [M]  drivers/gpu/drm/i915/i915_switcheroo.o
+  CC [M]  fs/ufs/super.o
+  CC [M]  drivers/gpu/drm/i915/i915_sysfs.o
+  LD [M]  fs/ufs/ufs.o
+  CC [M]  fs/fuse/trace.o
+  CC [M]  drivers/gpu/drm/i915/i915_utils.o
+  CC      net/core/datagram.o
+  CC [M]  fs/fuse/dir.o
+  CC [M]  drivers/gpu/drm/i915/intel_clock_gating.o
+  CC [M]  drivers/gpu/drm/i915/intel_device_info.o
+  CC [M]  fs/fuse/inode.o
+  CC      net/core/stream.o
+  CC [M]  drivers/gpu/drm/i915/intel_memory_region.o
+  CC [M]  drivers/gpu/drm/i915/intel_pcode.o
+  CC [M]  fs/fuse/control.o
+  CC      net/core/scm.o
+  CC [M]  drivers/gpu/drm/i915/intel_region_ttm.o
+  CC [M]  fs/fuse/virtio_fs.o
+  CC [M]  drivers/gpu/drm/i915/intel_runtime_pm.o
+  CC      net/core/gen_stats.o
+  LD [M]  fs/fuse/fuse.o
+  LD [M]  fs/fuse/virtiofs.o
+  CC [M]  fs/udf/super.o
+  CC [M]  drivers/gpu/drm/i915/intel_step.o
+  CC      net/core/gen_estimator.o
+  CC [M]  drivers/gpu/drm/i915/intel_uncore.o
+  LD [M]  fs/udf/udf.o
+  CC [M]  fs/cachefiles/cache.o
+  CC      net/core/net_namespace.o
+  CC [M]  fs/cachefiles/daemon.o
+  CC [M]  drivers/gpu/drm/i915/intel_uncore_trace.o
+  CC [M]  fs/cachefiles/interface.o
+  CC [M]  drivers/gpu/drm/i915/intel_wakeref.o
+  CC [M]  fs/cachefiles/io.o
+  CC      net/core/secure_seq.o
+  CC [M]  drivers/gpu/drm/i915/vlv_iosf_sb.o
+  CC [M]  fs/cachefiles/key.o
+  CC [M]  drivers/gpu/drm/i915/vlv_suspend.o
+  CC [M]  fs/cachefiles/main.o
+  CC      net/core/flow_dissector.o
+  CC [M]  drivers/gpu/drm/i915/i915_mm.o
+  CC [M]  drivers/gpu/drm/i915/i915_ioc32.o
+  CC [M]  fs/cachefiles/namei.o
+  CC [M]  drivers/gpu/drm/i915/i915_debugfs.o
+  CC      net/core/sysctl_net_core.o
+  CC [M]  fs/cachefiles/security.o
+  CC [M]  drivers/gpu/drm/i915/i915_debugfs_params.o
+  CC [M]  fs/cachefiles/volume.o
+  CC [M]  fs/cachefiles/xattr.o
+  CC [M]  drivers/gpu/drm/i915/i915_pmu.o
+  CC      net/core/dev.o
+  LD [M]  fs/cachefiles/cachefiles.o
+  CC [M]  drivers/gpu/drm/i915/i915_display_pc8.o
+  CC [M]  fs/btrfs/super.o
+  CC [M]  drivers/gpu/drm/i915/i915_hdcp_gsc.o
+  CC [M]  drivers/gpu/drm/i915/i915_initial_plane.o
+  CC [M]  drivers/gpu/drm/i915/i915_panic.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen2_engine_cs.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen6_engine_cs.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen6_ppgtt.o
+  CC [M]  fs/btrfs/xattr.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen7_renderclear.o
+  CC [M]  fs/btrfs/ioctl.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen8_engine_cs.o
+  CC      net/core/dev_api.o
+  CC [M]  drivers/gpu/drm/i915/gt/gen8_ppgtt.o
+  CC      net/core/dev_addr_lists.o
+  LD [M]  fs/btrfs/btrfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_breadcrumbs.o
+  CC [M]  fs/ceph/super.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_context.o
+  CC      net/core/dst.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_context_sseu.o
+  CC [M]  fs/ceph/inode.o
+  CC      net/core/netevent.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_engine_cs.o
+  CC      net/core/neighbour.o
+  CC [M]  fs/ceph/dir.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_engine_heartbeat.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_engine_pm.o
+  CC [M]  fs/ceph/file.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_engine_user.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_execlists_submission.o
+  CC      net/core/rtnetlink.o
+  CC [M]  fs/ceph/locks.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ggtt.o
+  CC [M]  fs/ceph/addr.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ggtt_fencing.o
+  CC [M]  fs/ceph/ioctl.o
+  CC      net/core/utils.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt.o
+  CC [M]  fs/ceph/export.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_buffer_pool.o
+  CC      net/core/link_watch.o
+  CC [M]  fs/ceph/caps.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_ccs_mode.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_clock_utils.o
+  CC      net/core/filter.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_debugfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_engines_debugfs.o
+  CC [M]  fs/ceph/snap.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_irq.o
+  CC [M]  fs/ceph/xattr.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_mcr.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_pm.o
+  CC [M]  fs/ceph/quota.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_pm_debugfs.o
+  CC [M]  fs/ceph/io.o
+  CC [M]  fs/ceph/mds_client.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_pm_irq.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_requests.o
+  CC      net/core/sock_diag.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_sysfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.o
+  CC      net/core/dev_ioctl.o
+  CC [M]  fs/ceph/mdsmap.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gtt.o
+  CC [M]  fs/ceph/debugfs.o
+  CC      net/core/tso.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_llc.o
+  CC [M]  fs/ceph/metric.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_lrc.o
+  CC [M]  fs/ceph/cache.o
+  CC      net/core/sock_reuseport.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_migrate.o
+  CC [M]  fs/ceph/acl.o
+  CC [M]  fs/ceph/crypto.o
+  CC      net/core/fib_notifier.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_mocs.o
+  LD [M]  fs/ceph/ceph.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ppgtt.o
+  CC [M]  fs/efivarfs/super.o
+  CC      net/core/xdp.o
+  LD [M]  fs/efivarfs/efivarfs.o
+  CC [M]  fs/erofs/super.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_rc6.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_region_lmem.o
+  CC [M]  fs/erofs/xattr.o
+  CC      net/core/flow_offload.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_renderstate.o
+  LD [M]  fs/erofs/erofs.o
+  AR      fs/built-in.a
+  CC      net/core/gro.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_reset.o
+  CC      drivers/connector/cn_queue.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ring.o
+  CC      drivers/connector/connector.o
+  CC      net/core/netdev-genl.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ring_submission.o
+  CC      drivers/connector/cn_proc.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_rps.o
+  CC      net/core/netdev-genl-gen.o
+  AR      drivers/connector/built-in.a
+  CC [M]  drivers/gpu/drm/virtio/virtgpu_trace_points.o
+  CC      net/core/gso.o
+  LD [M]  drivers/gpu/drm/virtio/virtio-gpu.o
+  CC      net/core/net-sysfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_sa_media.o
+  CC      net/compat.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_sseu.o
+  CC      net/core/hotdata.o
+  CC      net/llc/llc_core.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_sseu_debugfs.o
+  CC      net/core/netdev_config.o
+  CC      net/llc/llc_input.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_timeline.o
+  CC      net/core/netdev_rx_queue.o
+  CC      net/llc/llc_output.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_tlb.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_wopcm.o
+  CC      net/core/netdev_queues.o
+  AR      net/llc/built-in.a
+  CC      net/core/page_pool.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_workarounds.o
+  CC [M]  drivers/gpu/drm/i915/gt/shmem_utils.o
+  CC      drivers/base/core.o
+  CC      net/core/page_pool_user.o
+  CC [M]  drivers/gpu/drm/i915/gt/sysfs_engines.o
+  CC      net/core/net-procfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_ggtt_gmch.o
+  CC      net/core/fib_rules.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_busy.o
+  CC      drivers/base/syscore.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_clflush.o
+  CC      drivers/base/property.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_context.o
+  CC      net/core/net-traces.o
+  CC      drivers/base/devtmpfs.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_create.o
+  CC      drivers/base/power/qos.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_dmabuf.o
+  CC      drivers/base/power/main.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_domain.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_execbuffer.o
+  CC      drivers/base/power/wakeup.o
+  CC      net/core/timestamping.o
+  AR      drivers/base/power/built-in.a
+  CC      drivers/base/firmware_loader/fallback_table.o
+  CC      net/core/ptp_classifier.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_internal.o
+  CC      drivers/base/firmware_loader/main.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_lmem.o
+  CC      net/core/netprio_cgroup.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_mman.o
+  CC      drivers/base/firmware_loader/fallback.o
+  CC      net/core/netclassid_cgroup.o
+  CC      drivers/base/firmware_loader/sysfs.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_object.o
+  AR      drivers/base/firmware_loader/built-in.a
+  CC      drivers/base/trace.o
+  CC      net/core/lwtunnel.o
+  AR      drivers/base/built-in.a
+  CC      net/ethernet/eth.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_object_frontbuffer.o
+  CC      net/core/lwt_bpf.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_pages.o
+  AR      net/ethernet/built-in.a
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_phys.o
+  CC      net/core/dst_cache.o
+  CC      net/core/gro_cells.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_pm.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_region.o
+  LD [M]  drivers/gpu/drm/drm.o
+  CC      net/core/failover.o
+  CC      net/core/skmsg.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_shmem.o
+  CC [M]  drivers/block/nbd.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_shrinker.o
+  CC      net/core/sock_map.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_stolen.o
+  CC [M]  drivers/block/rbd.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_throttle.o
+  CC      net/core/bpf_sk_storage.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_tiling.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_ttm.o
+  CC      net/core/devmem.o
+  CC [M]  drivers/block/drbd/drbd_bitmap.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_ttm_move.o
+  CC [M]  net/core/pktgen.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_ttm_pm.o
+  CC [M]  drivers/block/drbd/drbd_proc.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_userptr.o
+  CC [M]  drivers/block/drbd/drbd_worker.o
+  CC [M]  net/core/selftests.o
+  CC [M]  drivers/gpu/drm/i915/gem/i915_gem_wait.o
+  CC [M]  drivers/gpu/drm/i915/i915_active.o
+  AR      net/core/built-in.a
+  CC      net/802/psnap.o
+  CC [M]  drivers/block/drbd/drbd_receiver.o
+  CC [M]  drivers/gpu/drm/i915/i915_cmd_parser.o
+  CC      net/802/stp.o
+  CC [M]  drivers/gpu/drm/i915/i915_gem.o
+  CC [M]  net/802/garp.o
+  CC [M]  drivers/gpu/drm/i915/i915_gem_evict.o
+  CC [M]  net/802/mrp.o
+  CC [M]  drivers/gpu/drm/i915/i915_gem_gtt.o
+  CC [M]  drivers/block/drbd/drbd_req.o
+  AR      net/802/built-in.a
+  CC [M]  drivers/gpu/drm/i915/i915_gem_ww.o
+  CC      net/sched/sch_generic.o
+  CC [M]  drivers/gpu/drm/i915/i915_query.o
+  CC [M]  drivers/block/drbd/drbd_actlog.o
+  CC [M]  drivers/gpu/drm/i915/i915_request.o
+  CC      net/sched/sch_mq.o
+  CC [M]  drivers/block/drbd/drbd_main.o
+  CC [M]  drivers/gpu/drm/i915/i915_scheduler.o
+  CC      net/sched/sch_frag.o
+  CC [M]  drivers/gpu/drm/i915/i915_trace_points.o
+  CC      net/sched/sch_api.o
+  CC [M]  drivers/gpu/drm/i915/i915_vma.o
+  CC [M]  drivers/block/drbd/drbd_nl.o
+  CC      net/sched/sch_blackhole.o
+  CC [M]  drivers/gpu/drm/i915/i915_vma_resource.o
+  CC      net/sched/cls_api.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.o
+  CC [M]  drivers/block/drbd/drbd_state.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.o
+  CC      net/sched/act_api.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_debugfs.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_gsc_uc_heci_cmd_submit.o
+  CC [M]  drivers/block/drbd/drbd_nla.o
+  CC [M]  drivers/block/drbd/drbd_debugfs.o
+  CC      net/sched/sch_fifo.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_ads.o
+  CC      net/sched/sch_ingress.o
+  LD [M]  drivers/block/drbd/drbd.o
+  CC [M]  drivers/block/null_blk/zoned.o
+  CC      net/sched/bpf_qdisc.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_capture.o
+  LD [M]  drivers/block/null_blk/null_blk.o
+  CC      arch/x86/power/cpu.o
+  CC      net/sched/ematch.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_ct.o
+  AR      arch/x86/power/built-in.a
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_debugfs.o
+  CC [M]  net/sched/act_police.o
+  CC [M]  net/sched/act_gact.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_fw.o
+  LD [M]  drivers/gpu/drm/drm_shmem_helper.o
+  CC [M]  net/sched/act_mirred.o
+  CC      net/netlink/af_netlink.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.o
+  CC [M]  net/sched/act_sample.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_log.o
+  CC [M]  net/sched/act_nat.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_log_debugfs.o
+  CC      net/netlink/genetlink.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_rc.o
+  CC [M]  net/sched/act_pedit.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_slpc.o
+  CC [M]  net/sched/act_simple.o
+  CC      net/netlink/policy.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_guc_submission.o
+  CC [M]  net/sched/act_skbedit.o
+  CC [M]  net/netlink/diag.o
+  CC [M]  net/sched/act_csum.o
+  AR      net/netlink/built-in.a
+  LD [M]  net/netlink/netlink_diag.o
+  CC [M]  net/sched/act_vlan.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_huc.o
+  CC [M]  net/sched/act_bpf.o
+  CC      net/bpf/test_run.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_huc_debugfs.o
+  CC [M]  net/sched/act_connmark.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_huc_fw.o
+  CC [M]  net/sched/sch_htb.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_uc.o
+  CC      net/bpf/bpf_dummy_struct_ops.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_uc_debugfs.o
+  AR      net/bpf/built-in.a
+  CC [M]  net/sched/sch_hfsc.o
+  CC      net/ethtool/ioctl.o
+  CC [M]  drivers/gpu/drm/i915/gt/uc/intel_uc_fw.o
+  CC [M]  net/sched/sch_red.o
+  CC [M]  drivers/gpu/drm/i915/gt/intel_gsc.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_bo.o
+  CC [M]  net/sched/sch_gred.o
+  CC      net/ethtool/common.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_dpt.o
+  CC [M]  net/sched/sch_sfb.o
+  CC      net/ethtool/netlink.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_dsb_buffer.o
+  CC [M]  net/sched/sch_sfq.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_fb_bo.o
+  CC      net/ethtool/bitset.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_fb_pin.o
+  CC [M]  net/sched/sch_tbf.o
+  CC      net/ethtool/strset.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_fbc.o
+  CC [M]  net/sched/sch_teql.o
+  CC      net/ethtool/linkinfo.o
+  CC [M]  net/sched/sch_prio.o
+  CC      net/ethtool/linkmodes.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_overlay.o
+  CC [M]  net/sched/sch_multiq.o
+  CC      net/ethtool/rss.o
+  CC [M]  net/sched/sch_netem.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_fbdev.o
+  CC      net/ethtool/linkstate.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_fbdev_fb.o
+  CC [M]  net/sched/sch_drr.o
+  CC      net/ethtool/debug.o
+  CC [M]  drivers/gpu/drm/i915/display/intel_display_trace.o
+  CC [M]  net/sched/sch_plug.o
+  CC      net/ethtool/wol.o
+  CC [M]  net/sched/sch_mqprio.o
+  CC      net/ethtool/features.o
+  CC      net/ethtool/privflags.o
+  CC [M]  net/sched/sch_mqprio_lib.o
+  CC [M]  drivers/gpu/drm/i915/i915_perf.o
+  CC      net/ethtool/rings.o
+  CC [M]  net/sched/sch_choke.o
+  CC      net/ethtool/channels.o
+  CC [M]  net/sched/sch_qfq.o
+  CC      net/ethtool/coalesce.o
+  CC [M]  drivers/gpu/drm/i915/pxp/intel_pxp.o
+  CC [M]  net/sched/sch_codel.o
+  CC      net/ethtool/pause.o
+  CC [M]  drivers/gpu/drm/i915/pxp/intel_pxp_huc.o
+  CC [M]  drivers/gpu/drm/i915/pxp/intel_pxp_tee.o
+  CC      net/ethtool/eee.o
+  CC [M]  net/sched/sch_fq_codel.o
+  CC      net/ethtool/tsinfo.o
+  CC [M]  drivers/gpu/drm/i915/i915_gpu_error.o
+  CC [M]  net/sched/sch_cake.o
+  CC      net/ethtool/cabletest.o
+  CC [M]  drivers/gpu/drm/i915/i915_vgpu.o
+  CC      net/ethtool/tunnels.o
+  CC [M]  drivers/gpu/drm/i915/i915_hwmon.o
+  CC [M]  net/sched/sch_fq.o
+  CC      net/ethtool/fec.o
+  LD [M]  drivers/gpu/drm/i915/i915.o
+  CC [M]  net/sched/sch_hhf.o
+  CC      net/ethtool/eeprom.o
+  CC      net/ethtool/stats.o
+  CC [M]  net/sched/sch_pie.o
+  CC      drivers/dax/super.o
+  CC      net/ethtool/phc_vclocks.o
+  CC [M]  net/sched/sch_cbs.o
+  CC [M]  drivers/dax/pmem.o
+  CC      net/ethtool/mm.o
+  AR      drivers/dax/built-in.a
+  LD [M]  drivers/dax/dax_pmem.o
+  CC [M]  net/sched/cls_u32.o
+  CC      drivers/dma-buf/dma-buf.o
+  CC      net/ethtool/module.o
+  CC [M]  net/sched/cls_route.o
+  CC      drivers/dma-buf/dma-fence.o
+  CC      net/ethtool/cmis_fw_update.o
+  CC [M]  net/sched/cls_fw.o
+  CC      net/ethtool/cmis_cdb.o
+  AR      drivers/dma-buf/built-in.a
+  CC [M]  drivers/scsi/scsi.o
+  CC [M]  net/sched/cls_basic.o
+  CC      net/ethtool/pse-pd.o
+  CC [M]  net/sched/cls_flow.o
+  CC [M]  drivers/scsi/scsi_transport_iscsi.o
+  CC      net/ethtool/plca.o
+  CC [M]  net/sched/cls_cgroup.o
+  CC      net/ethtool/phy.o
+  CC [M]  net/sched/cls_bpf.o
+  CC      net/ethtool/tsconfig.o
+  CC      net/ethtool/mse.o
+  CC [M]  net/sched/cls_flower.o
+  CC [M]  drivers/scsi/libiscsi.o
+  AR      net/ethtool/built-in.a
+  CC [M]  drivers/scsi/libiscsi_tcp.o
+  CC [M]  net/sched/em_cmp.o
+  CC [M]  drivers/scsi/iscsi_tcp.o
+  CC [M]  net/sched/em_nbyte.o
+  CC [M]  drivers/scsi/sd_zbc.o
+  CC [M]  net/sched/em_u32.o
+  CC      net/netfilter/core.o
+  LD [M]  drivers/scsi/scsi_mod.o
+  CC [M]  net/sched/em_meta.o
+  LD [M]  drivers/scsi/sd_mod.o
+  CC      drivers/nvme/host/core.o
+  CC      net/netfilter/nf_log.o
+  CC [M]  net/sched/em_text.o
+  CC [M]  net/sched/em_ipset.o
+  CC      net/netfilter/nf_queue.o
+  CC [M]  net/sched/em_ipt.o
+  CC [M]  drivers/nvme/host/tcp.o
+  CC      net/netfilter/nf_sockopt.o
+  AR      net/sched/built-in.a
+  CC      net/netfilter/utils.o
+  CC      drivers/net/loopback.o
+  CC      net/netfilter/nf_bpf_link.o
+  AR      drivers/nvme/host/built-in.a
+  LD [M]  drivers/nvme/host/nvme-tcp.o
+  AR      drivers/nvme/built-in.a
+  CC      net/netfilter/nf_conntrack_core.o
+  CC      net/netfilter/nf_conntrack_standalone.o
+  CC      drivers/net/phy/stubs.o
+  CC      drivers/net/phy/mii_timestamper.o
+  CC      net/netfilter/nf_conntrack_expect.o
+  CC [M]  drivers/net/phy/mdio_bus.o
+  CC      net/ipv4/route.o
+  CC      net/netfilter/nf_conntrack_helper.o
+  CC [M]  drivers/net/phy/mdio_device.o
+  CC      net/netfilter/nf_conntrack_proto.o
+  CC [M]  drivers/net/phy/phy.o
+  CC      net/ipv4/inetpeer.o
+  CC      net/netfilter/nf_conntrack_proto_generic.o
+  CC [M]  drivers/net/phy/phy-c45.o
+  CC      net/ipv4/protocol.o
+  CC      net/netfilter/nf_conntrack_proto_tcp.o
+  CC      net/ipv4/ip_input.o
+  CC [M]  drivers/net/phy/phy-core.o
+  CC      net/netfilter/nf_conntrack_proto_udp.o
+  CC      net/netfilter/nf_conntrack_proto_icmp.o
+  CC [M]  drivers/net/phy/phy_device.o
+  CC      net/ipv4/ip_fragment.o
+  CC      net/netfilter/nf_conntrack_extend.o
+  CC      net/ipv4/ip_forward.o
+  CC      net/netfilter/nf_conntrack_acct.o
+  CC [M]  drivers/net/phy/linkmode.o
+  CC      net/netfilter/nf_conntrack_seqadj.o
+  CC      net/ipv4/ip_options.o
+  CC [M]  drivers/net/phy/phy_link_topology.o
+  CC      net/netfilter/nf_conntrack_proto_icmpv6.o
+  CC [M]  drivers/net/phy/phy_caps.o
+  CC      net/ipv4/ip_output.o
+  CC      net/netfilter/nf_conntrack_timeout.o
+  CC [M]  drivers/net/phy/mdio_bus_provider.o
+  CC      net/netfilter/nf_conntrack_timestamp.o
+  CC [M]  drivers/net/phy/phy_port.o
+  CC      net/ipv4/ip_sockglue.o
+  CC      net/netfilter/nf_conntrack_ecache.o
+  CC [M]  drivers/net/phy/swphy.o
+  CC      net/netfilter/nf_conntrack_labels.o
+  CC [M]  drivers/net/phy/mdio_devres.o
+  CC      net/ipv4/inet_hashtables.o
+  CC      net/netfilter/nf_conntrack_ovs.o
+  CC [M]  drivers/net/phy/fixed_phy.o
+  CC      net/netfilter/nf_conntrack_proto_sctp.o
+  CC [M]  drivers/net/phy/realtek/realtek_main.o
+  CC      net/ipv4/inet_timewait_sock.o
+  CC      net/netfilter/nf_conntrack_proto_gre.o
+  LD [M]  drivers/net/phy/realtek/realtek.o
+  AR      drivers/net/phy/built-in.a
+  LD [M]  drivers/net/phy/mdio-bus.o
+  LD [M]  drivers/net/phy/libphy.o
+  CC [M]  drivers/net/mdio/acpi_mdio.o
+  CC      net/ipv4/inet_connection_sock.o
+  CC      net/netfilter/nf_conntrack_bpf.o
+  CC [M]  drivers/net/mdio/fwnode_mdio.o
+  CC      net/netfilter/x_tables.o
+  CC      drivers/net/tun.o
+  CC      net/ipv4/tcp.o
+  CC      net/netfilter/xt_tcpudp.o
+  CC      net/netfilter/nf_hooks_lwtunnel.o
+  CC      drivers/net/veth.o
+  CC [M]  net/netfilter/nfnetlink.o
+  CC      net/ipv4/tcp_input.o
+  CC      drivers/net/virtio_net.o
+  CC [M]  net/netfilter/nfnetlink_acct.o
+  CC [M]  net/netfilter/nfnetlink_queue.o
+  CC [M]  net/netfilter/nfnetlink_log.o
+  CC      drivers/net/ethernet/amazon/ena/ena_netdev.o
+  CC      net/ipv4/tcp_output.o
+  CC [M]  net/netfilter/nfnetlink_osf.o
+  CC      drivers/net/ethernet/amazon/ena/ena_com.o
+  CC [M]  net/netfilter/nf_conntrack_netlink.o
+  CC      net/ipv4/tcp_timer.o
+  CC      drivers/net/ethernet/amazon/ena/ena_eth_com.o
+  CC [M]  net/netfilter/nfnetlink_cttimeout.o
+  CC      drivers/net/ethernet/amazon/ena/ena_ethtool.o
+  CC      net/ipv4/tcp_ipv4.o
+  CC [M]  net/netfilter/nfnetlink_cthelper.o
+  CC      drivers/net/ethernet/amazon/ena/ena_xdp.o
+  CC [M]  net/netfilter/nf_conntrack_amanda.o
+  CC      drivers/net/ethernet/amazon/ena/ena_phc.o
+  CC [M]  net/netfilter/nf_conntrack_ftp.o
+  CC      drivers/net/ethernet/amazon/ena/ena_devlink.o
+  CC      net/ipv4/tcp_minisocks.o
+  CC      drivers/net/ethernet/amazon/ena/ena_debugfs.o
+  CC [M]  net/netfilter/nf_conntrack_h323_main.o
+  AR      drivers/net/ethernet/amazon/ena/built-in.a
+  AR      drivers/net/ethernet/amazon/built-in.a
+  CC [M]  drivers/net/ethernet/intel/libie/rx.o
+  CC      net/ipv4/tcp_cong.o
+  LD [M]  drivers/net/ethernet/intel/libie/libie.o
+  CC [M]  drivers/net/ethernet/intel/libeth/rx.o
+  CC [M]  net/netfilter/nf_conntrack_irc.o
+  CC      net/ipv4/tcp_metrics.o
+  CC [M]  drivers/net/ethernet/intel/libeth/tx.o
+  CC [M]  net/netfilter/nf_conntrack_broadcast.o
+  CC      net/ipv4/tcp_fastopen.o
+  LD [M]  drivers/net/ethernet/intel/libeth/libeth.o
+  CC [M]  drivers/net/ethernet/intel/e1000/e1000_main.o
+  CC [M]  net/netfilter/nf_conntrack_netbios_ns.o
+  CC      net/ipv4/tcp_recovery.o
+  CC [M]  net/netfilter/nf_conntrack_snmp.o
+  CC      net/ipv4/tcp_ulp.o
+  CC [M]  net/netfilter/nf_conntrack_pptp.o
+  CC [M]  drivers/net/ethernet/intel/e1000/e1000_hw.o
+  CC      net/ipv4/tcp_offload.o
+  CC [M]  net/netfilter/nf_conntrack_sane.o
+  CC [M]  net/netfilter/nf_conntrack_sip.o
+  CC [M]  drivers/net/ethernet/intel/e1000/e1000_ethtool.o
+  CC      net/ipv4/tcp_plb.o
+  CC [M]  drivers/net/ethernet/intel/e1000/e1000_param.o
+  CC      net/ipv4/datagram.o
+  CC [M]  net/netfilter/nf_conntrack_tftp.o
+  LD [M]  drivers/net/ethernet/intel/e1000/e1000.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/82571.o
+  CC      net/ipv4/raw.o
+  CC [M]  net/netfilter/nf_log_syslog.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/ich8lan.o
+  CC [M]  net/netfilter/nf_nat_core.o
+  CC      net/ipv4/udp.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/80003es2lan.o
+  CC [M]  net/netfilter/nf_nat_proto.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/mac.o
+  CC [M]  net/netfilter/nf_nat_helper.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/manage.o
+  CC      net/ipv4/udplite.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/nvm.o
+  CC [M]  net/netfilter/nf_nat_redirect.o
+  CC      net/ipv4/udp_offload.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/phy.o
+  CC [M]  net/netfilter/nf_nat_masquerade.o
+  CC      net/ipv4/arp.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/param.o
+  CC [M]  net/netfilter/nf_nat_ovs.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/ethtool.o
+  CC      net/ipv4/icmp.o
+  CC [M]  net/netfilter/nf_nat_bpf.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/netdev.o
+  CC [M]  net/netfilter/nf_nat_amanda.o
+  CC [M]  net/netfilter/nf_nat_ftp.o
+  CC      net/ipv4/devinet.o
+  CC [M]  net/netfilter/nf_nat_irc.o
+  CC [M]  net/netfilter/nf_nat_sip.o
+  CC      net/ipv4/af_inet.o
+  CC [M]  net/netfilter/nf_nat_tftp.o
+  CC [M]  drivers/net/ethernet/intel/e1000e/ptp.o
+  CC [M]  net/netfilter/nf_synproxy_core.o
+  LD [M]  drivers/net/ethernet/intel/e1000e/e1000e.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb_main.o
+  CC      net/ipv4/igmp.o
+  CC [M]  net/netfilter/nf_conncount.o
+  CC [M]  net/netfilter/nf_dup_netdev.o
+  CC      net/ipv4/fib_frontend.o
+  CC [M]  net/netfilter/nf_tables_core.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb_ethtool.o
+  CC      net/ipv4/fib_semantics.o
+  CC [M]  net/netfilter/nf_tables_api.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_82575.o
+  CC      net/ipv4/fib_trie.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_mac.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_nvm.o
+  CC      net/ipv4/fib_notifier.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_phy.o
+  CC      net/ipv4/inet_fragment.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_mbx.o
+  CC [M]  drivers/net/ethernet/intel/igb/e1000_i210.o
+  CC [M]  net/netfilter/nft_chain_filter.o
+  CC      net/ipv4/ping.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb_ptp.o
+  CC [M]  net/netfilter/nf_tables_trace.o
+  CC      net/ipv4/ip_tunnel_core.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb_hwmon.o
+  CC [M]  net/netfilter/nft_immediate.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb_xsk.o
+  CC [M]  net/netfilter/nft_cmp.o
+  CC      net/ipv4/gre_offload.o
+  LD [M]  drivers/net/ethernet/intel/igb/igb.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_main.o
+  CC [M]  net/netfilter/nft_range.o
+  CC      net/ipv4/metrics.o
+  CC [M]  net/netfilter/nft_bitwise.o
+  CC      net/ipv4/netlink.o
+  CC [M]  net/netfilter/nft_byteorder.o
+  CC      net/ipv4/nexthop.o
+  CC [M]  net/netfilter/nft_payload.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_mac.o
+  CC [M]  net/netfilter/nft_lookup.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_i225.o
+  CC      net/ipv4/udp_tunnel_stub.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_base.o
+  CC [M]  net/netfilter/nft_dynset.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_nvm.o
+  CC      net/ipv4/sysctl_net_ipv4.o
+  CC [M]  net/netfilter/nft_meta.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_phy.o
+  CC      net/ipv4/proc.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_diag.o
+  CC [M]  net/netfilter/nft_rt.o
+  CC      net/ipv4/fib_rules.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_ethtool.o
+  CC [M]  net/netfilter/nft_exthdr.o
+  CC      net/ipv4/ipmr.o
+  CC [M]  net/netfilter/nft_last.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_ptp.o
+  CC [M]  net/netfilter/nft_counter.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_dump.o
+  CC [M]  net/netfilter/nft_objref.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_tsn.o
+  CC [M]  net/netfilter/nft_inner.o
+  CC      net/ipv4/ipmr_base.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc_xdp.o
+  CC [M]  net/netfilter/nft_chain_route.o
+  CC      net/ipv4/syncookies.o
+  LD [M]  drivers/net/ethernet/intel/igc/igc.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_main.o
+  CC [M]  net/netfilter/nf_tables_offload.o
+  CC [M]  net/netfilter/nft_set_hash.o
+  CC      net/ipv4/netfilter.o
+  CC [M]  net/netfilter/nft_set_bitmap.o
+  CC      net/ipv4/netfilter/nf_defrag_ipv4.o
+  CC [M]  net/netfilter/nft_set_rbtree.o
+  CC [M]  net/ipv4/netfilter/nf_socket_ipv4.o
+  CC [M]  net/netfilter/nft_set_pipapo.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_common.o
+  CC [M]  net/ipv4/netfilter/nf_tproxy_ipv4.o
+  CC [M]  net/netfilter/nft_set_pipapo_avx2.o
+  CC [M]  net/ipv4/netfilter/nf_reject_ipv4.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_ethtool.o
+  CC [M]  net/netfilter/nft_ct_fast.o
+  CC [M]  net/ipv4/netfilter/nf_nat_h323.o
+  CC [M]  net/netfilter/nft_compat.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_82599.o
+  CC [M]  net/ipv4/netfilter/nf_nat_pptp.o
+  CC [M]  net/netfilter/nft_connlimit.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_82598.o
+  CC [M]  net/ipv4/netfilter/nf_nat_snmp_basic_main.o
+  CC [M]  net/netfilter/nft_numgen.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_phy.o
+  CC [M]  net/ipv4/netfilter/nft_reject_ipv4.o
+  CC [M]  net/netfilter/nft_ct.o
+  CC [M]  net/ipv4/netfilter/nft_fib_ipv4.o
+  CC [M]  net/netfilter/nft_flow_offload.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_sriov.o
+  CC [M]  net/ipv4/netfilter/nft_dup_ipv4.o
+  CC [M]  net/netfilter/nft_limit.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_mbx.o
+  CC [M]  net/ipv4/netfilter/ipt_ah.o
+  CC [M]  net/netfilter/nft_nat.o
+  CC [M]  net/ipv4/netfilter/ipt_rpfilter.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_x540.o
+  CC [M]  net/netfilter/nft_queue.o
+  CC [M]  net/ipv4/netfilter/ipt_ECN.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_x550.o
+  CC [M]  net/netfilter/nft_quota.o
+  CC [M]  net/ipv4/netfilter/ipt_REJECT.o
+  CC [M]  net/netfilter/nft_reject.o
+  CC [M]  net/ipv4/netfilter/ipt_SYNPROXY.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_lib.o
+  CC [M]  net/netfilter/nft_reject_inet.o
+  CC [M]  net/ipv4/netfilter/arpt_mangle.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.o
+  CC [M]  net/netfilter/nft_tunnel.o
+  CC [M]  net/ipv4/netfilter/nf_dup_ipv4.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.o
+  CC [M]  net/netfilter/nft_log.o
+  AR      net/ipv4/netfilter/built-in.a
+  LD [M]  net/ipv4/netfilter/nf_nat_snmp_basic.o
+  CC      net/ipv4/tcp_cubic.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_e610.o
+  CC [M]  net/netfilter/nft_masq.o
+  CC      net/ipv4/tcp_bpf.o
+  CC [M]  net/netfilter/nft_redir.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/devlink/devlink.o
+  CC [M]  net/netfilter/nft_hash.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_fw_update.o
+  CC      net/ipv4/udp_bpf.o
+  CC [M]  net/netfilter/nft_fib.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/devlink/region.o
+  CC      net/ipv4/cipso_ipv4.o
+  CC [M]  net/netfilter/nft_fib_inet.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_sysfs.o
+  CC [M]  net/netfilter/nft_fib_netdev.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_debugfs.o
+  CC      net/ipv4/xfrm4_policy.o
+  CC [M]  net/netfilter/nft_socket.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.o
+  CC      net/ipv4/xfrm4_state.o
+  CC [M]  net/netfilter/nft_osf.o
+  CC      net/ipv4/xfrm4_input.o
+  LD [M]  drivers/net/ethernet/intel/ixgbe/ixgbe.o
+  CC [M]  drivers/net/ethernet/intel/ixgbevf/vf.o
+  CC [M]  net/netfilter/nft_tproxy.o
+  CC [M]  drivers/net/ethernet/intel/ixgbevf/mbx.o
+  CC      net/ipv4/xfrm4_output.o
+  CC [M]  net/netfilter/nft_xfrm.o
+  CC [M]  drivers/net/ethernet/intel/ixgbevf/ethtool.o
+  CC      net/ipv4/xfrm4_protocol.o
+  CC [M]  net/netfilter/nft_synproxy.o
+  CC [M]  drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.o
+  CC      net/ipv4/bpf_tcp_ca.o
+  CC [M]  net/netfilter/nft_chain_nat.o
+  CC [M]  net/ipv4/ip_tunnel.o
+  CC [M]  net/netfilter/nft_dup_netdev.o
+  CC [M]  net/netfilter/nft_fwd_netdev.o
+  CC [M]  drivers/net/ethernet/intel/ixgbevf/ipsec.o
+  CC [M]  net/netfilter/nf_flow_table_core.o
+  CC [M]  net/ipv4/ipip.o
+  LD [M]  drivers/net/ethernet/intel/ixgbevf/ixgbevf.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_main.o
+  CC [M]  net/ipv4/fou_core.o
+  CC [M]  net/netfilter/nf_flow_table_ip.o
+  CC [M]  net/ipv4/fou_nl.o
+  CC [M]  net/ipv4/fou_bpf.o
+  CC [M]  net/netfilter/nf_flow_table_path.o
+  CC [M]  net/ipv4/gre_demux.o
+  CC [M]  net/netfilter/nf_flow_table_offload.o
+  CC [M]  net/ipv4/ip_gre.o
+  CC [M]  net/netfilter/nf_flow_table_xdp.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_ethtool.o
+  CC [M]  net/netfilter/nf_flow_table_bpf.o
+  CC [M]  net/ipv4/udp_tunnel_core.o
+  CC [M]  net/netfilter/nf_flow_table_inet.o
+  CC [M]  net/ipv4/udp_tunnel_nic.o
+  CC [M]  net/netfilter/xt_mark.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_adminq.o
+  CC [M]  net/netfilter/xt_connmark.o
+  CC [M]  net/ipv4/ip_vti.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_common.o
+  CC [M]  net/netfilter/xt_set.o
+  CC [M]  net/ipv4/ah4.o
+  CC [M]  net/netfilter/xt_nat.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_nvm.o
+  CC [M]  net/netfilter/xt_AUDIT.o
+  CC [M]  net/ipv4/esp4.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_debugfs.o
+  CC [M]  net/netfilter/xt_CHECKSUM.o
+  CC [M]  net/netfilter/xt_CLASSIFY.o
+  CC [M]  net/ipv4/esp4_offload.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_diag.o
+  CC [M]  net/netfilter/xt_CONNSECMARK.o
+  CC [M]  net/ipv4/ipcomp.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_txrx.o
+  CC [M]  net/netfilter/xt_CT.o
+  CC [M]  net/ipv4/xfrm4_tunnel.o
+  CC [M]  net/netfilter/xt_DSCP.o
+  CC [M]  net/ipv4/tunnel4.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_ptp.o
+  CC [M]  net/netfilter/xt_HL.o
+  CC [M]  net/ipv4/inet_diag.o
+  CC [M]  net/netfilter/xt_HMARK.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_ddp.o
+  CC [M]  net/netfilter/xt_LOG.o
+  CC [M]  net/ipv4/tcp_diag.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_client.o
+  CC [M]  net/netfilter/xt_NETMAP.o
+  CC [M]  net/ipv4/udp_diag.o
+  CC [M]  net/netfilter/xt_NFLOG.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.o
+  CC [M]  net/ipv4/raw_diag.o
+  CC [M]  net/netfilter/xt_NFQUEUE.o
+  CC [M]  net/ipv4/tcp_bbr.o
+  CC [M]  net/netfilter/xt_RATEEST.o
+  CC [M]  net/ipv4/tcp_bic.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_xsk.o
+  CC [M]  net/netfilter/xt_REDIRECT.o
+  CC [M]  net/ipv4/tcp_dctcp.o
+  CC [M]  net/netfilter/xt_MASQUERADE.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e_devlink.o
+  CC [M]  net/netfilter/xt_SECMARK.o
+  CC [M]  net/ipv4/tcp_westwood.o
+  LD [M]  drivers/net/ethernet/intel/i40e/i40e.o
+  CC [M]  net/netfilter/xt_TPROXY.o
+  CC [M]  net/ipv4/tcp_highspeed.o
+  CC [M]  net/netfilter/xt_TCPMSS.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/main.o
+  CC [M]  net/ipv4/tcp_hybla.o
+  CC [M]  net/netfilter/xt_TCPOPTSTRIP.o
+  CC [M]  net/ipv4/tcp_htcp.o
+  CC [M]  net/netfilter/xt_TEE.o
+  CC [M]  net/ipv4/tcp_vegas.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/cmd.o
+  CC [M]  net/netfilter/xt_IDLETIMER.o
+  CC [M]  net/ipv4/tcp_veno.o
+  CC [M]  net/netfilter/xt_addrtype.o
+  CC [M]  net/ipv4/tcp_scalable.o
+  CC [M]  net/netfilter/xt_bpf.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/debugfs.o
+  CC [M]  net/ipv4/tcp_lp.o
+  CC [M]  net/netfilter/xt_cluster.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fw.o
+  CC [M]  net/netfilter/xt_comment.o
+  CC [M]  net/ipv4/tcp_yeah.o
+  CC [M]  net/netfilter/xt_connbytes.o
+  CC [M]  net/ipv4/tcp_illinois.o
+  CC [M]  net/netfilter/xt_connlabel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/eq.o
+  AR      net/ipv4/built-in.a
+  LD [M]  net/ipv4/fou.o
+  LD [M]  net/ipv4/gre.o
+  LD [M]  net/ipv4/udp_tunnel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/uar.o
+  CC [M]  net/netfilter/xt_connlimit.o
+  CC [M]  net/netfilter/xt_conntrack.o
+  CC [M]  net/netfilter/xt_cpu.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/pagealloc.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/health.o
+  CC [M]  net/netfilter/xt_devgroup.o
+  CC [M]  net/netfilter/xt_dscp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/mcg.o
+  CC [M]  net/netfilter/xt_ecn.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/cq.o
+  CC [M]  net/netfilter/xt_esp.o
+  CC      drivers/net/xen-netfront.o
+  CC [M]  net/netfilter/xt_hashlimit.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/alloc.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/port.o
+  CC [M]  net/netfilter/xt_helper.o
+  CC [M]  net/netfilter/xt_hl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/mr.o
+  CC [M]  net/netfilter/xt_ipcomp.o
+  CC [M]  net/netfilter/xt_iprange.o
+  CC [M]  net/netfilter/xt_ipvs.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/pd.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/transobj.o
+  CC [M]  net/netfilter/xt_l2tp.o
+  CC [M]  net/netfilter/xt_length.o
+  CC      net/xfrm/xfrm_policy.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/vport.o
+  CC [M]  net/netfilter/xt_limit.o
+  CC [M]  net/netfilter/xt_mac.o
+  CC [M]  net/netfilter/xt_multiport.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sriov.o
+  CC [M]  net/netfilter/xt_nfacct.o
+  CC      net/xfrm/xfrm_state.o
+  CC [M]  net/netfilter/xt_osf.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.o
+  CC [M]  net/netfilter/xt_owner.o
+  CC [M]  net/netfilter/xt_cgroup.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fs_core.o
+  CC [M]  net/netfilter/xt_physdev.o
+  CC      net/xfrm/xfrm_input.o
+  CC [M]  net/netfilter/xt_pkttype.o
+  CC [M]  net/netfilter/xt_policy.o
+  CC      net/xfrm/xfrm_output.o
+  CC [M]  net/netfilter/xt_quota.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/pci_irq.o
+  CC [M]  net/netfilter/xt_rateest.o
+  CC      net/xfrm/xfrm_sysctl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fs_counters.o
+  CC [M]  net/netfilter/xt_realm.o
+  CC      net/xfrm/xfrm_replay.o
+  CC [M]  net/netfilter/xt_recent.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fs_ft_pool.o
+  CC [M]  net/netfilter/xt_sctp.o
+  CC      net/xfrm/xfrm_device.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/rl.o
+  CC [M]  net/netfilter/xt_socket.o
+  CC      net/xfrm/xfrm_nat_keepalive.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lag/debugfs.o
+  CC [M]  net/netfilter/xt_state.o
+  CC      net/xfrm/xfrm_proc.o
+  CC [M]  net/netfilter/xt_statistic.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lag/lag.o
+  CC [M]  net/netfilter/xt_string.o
+  CC      net/xfrm/xfrm_state_bpf.o
+  CC [M]  net/netfilter/xt_tcpmss.o
+  CC [M]  net/xfrm/xfrm_algo.o
+  CC [M]  net/netfilter/xt_time.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/dev.o
+  CC [M]  net/xfrm/xfrm_user.o
+  CC [M]  net/netfilter/xt_u32.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/events.o
+  CC [M]  net/netfilter/ipset/ip_set_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/wq.o
+  CC [M]  net/xfrm/xfrm_ipcomp.o
+  CC [M]  net/netfilter/ipset/ip_set_getport.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/gid.o
+  CC [M]  net/xfrm/xfrm_interface_bpf.o
+  CC [M]  net/netfilter/ipset/pfxlen.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.o
+  CC [M]  net/xfrm/xfrm_interface_core.o
+  CC [M]  net/netfilter/ipset/ip_set_bitmap_ip.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/pci_vsc.o
+  AR      net/xfrm/built-in.a
+  LD [M]  net/xfrm/xfrm_interface.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/dm.o
+  CC [M]  net/netfilter/ipset/ip_set_bitmap_ipmac.o
+  CC [M]  net/netfilter/ipvs/ip_vs_conn.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/fs_ttc.o
+  CC [M]  net/netfilter/ipset/ip_set_bitmap_port.o
+  CC [M]  net/netfilter/ipvs/ip_vs_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/fs_tracepoint.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ip.o
+  CC [M]  net/netfilter/ipvs/ip_vs_ctl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/fw_tracer.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ipmac.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/crdump.o
+  CC [M]  net/netfilter/ipvs/ip_vs_sched.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ipmark.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/devlink.o
+  CC [M]  net/netfilter/ipvs/ip_vs_xmit.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/rsc_dump.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ipport.o
+  CC [M]  net/netfilter/ipvs/ip_vs_app.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/reporter_vnic.o
+  CC [M]  net/netfilter/ipvs/ip_vs_sync.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fw_reset.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ipportip.o
+  CC [M]  net/netfilter/ipvs/ip_vs_est.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/qos.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/tout.o
+  CC [M]  net/netfilter/ipvs/ip_vs_proto.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_ipportnet.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/aso.o
+  CC [M]  net/netfilter/ipvs/ip_vs_pe.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/wc.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_mac.o
+  CC [M]  net/netfilter/ipvs/ip_vs_proto_tcp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fs_pool.o
+  CC [M]  net/netfilter/ipvs/ip_vs_proto_udp.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_net.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.o
+  CC [M]  net/netfilter/ipvs/ip_vs_proto_ah_esp.o
+  CC [M]  net/netfilter/ipvs/ip_vs_proto_sctp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/rqt.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_netport.o
+  CC [M]  net/netfilter/ipvs/ip_vs_nfct.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/tir.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/rss.o
+  CC [M]  net/netfilter/ipvs/ip_vs_rr.o
+  CC [M]  net/netfilter/ipvs/ip_vs_wrr.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_netiface.o
+  CC [M]  net/netfilter/ipvs/ip_vs_lc.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/channels.o
+  CC [M]  net/netfilter/ipvs/ip_vs_wlc.o
+  CC [M]  net/netfilter/ipvs/ip_vs_fo.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_main.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_netnet.o
+  CC [M]  net/netfilter/ipvs/ip_vs_ovf.o
+  CC [M]  net/netfilter/ipvs/ip_vs_lblc.o
+  CC [M]  net/netfilter/ipvs/ip_vs_lblcr.o
+  CC [M]  net/netfilter/ipset/ip_set_hash_netportnet.o
+  CC [M]  net/netfilter/ipvs/ip_vs_dh.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_common.o
+  CC [M]  net/netfilter/ipvs/ip_vs_sh.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_fs.o
+  CC [M]  net/netfilter/ipset/ip_set_list_set.o
+  CC [M]  net/netfilter/ipvs/ip_vs_mh.o
+  LD [M]  net/netfilter/ipset/ip_set.o
+  CC [M]  net/netfilter/ipvs/ip_vs_sed.o
+  CC      net/unix/af_unix.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.o
+  CC [M]  net/netfilter/ipvs/ip_vs_nq.o
+  CC [M]  net/netfilter/ipvs/ip_vs_ftp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_tx.o
+  CC      net/unix/garbage.o
+  CC [M]  net/netfilter/ipvs/ip_vs_pe_sip.o
+  CC      net/unix/sysctl_net_unix.o
+  LD [M]  net/netfilter/ipvs/ip_vs.o
+  AR      net/netfilter/built-in.a
+  LD [M]  net/netfilter/nf_conntrack_h323.o
+  LD [M]  net/netfilter/nf_nat.o
+  LD [M]  net/netfilter/nf_tables.o
+  LD [M]  net/netfilter/nf_flow_table.o
+  CC      net/unix/unix_bpf.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_rx.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_dim.o
+  CC [M]  net/unix/diag.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_txrx.o
+  AR      net/unix/built-in.a
+  LD [M]  net/unix/unix_diag.o
+  CC      net/ipv6/af_inet6.o
+  CC      net/ipv6/anycast.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/xdp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_stats.o
+  CC      net/ipv6/ip6_output.o
+  CC      net/ipv6/ip6_input.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_selftest.o
+  CC      drivers/net/net_failover.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/port.o
+  CC      net/ipv6/addrconf.o
+  CC      net/ipv6/addrlabel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/monitor_stats.o
+  CC [M]  drivers/net/ethernet/mellanox/mlxfw/mlxfw_fsm.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/health.o
+  CC [M]  drivers/net/ethernet/mellanox/mlxfw/mlxfw_mfa2.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.o
+  LD [M]  drivers/net/ethernet/mellanox/mlxfw/mlxfw.o
+  CC [M]  drivers/net/dummy.o
+  CC      net/ipv6/route.o
+  CC      net/ipv6/ip6_fib.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/params.o
+  CC      net/packet/af_packet.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.o
+  CC      net/ipv6/ipv6_sockglue.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.o
+  CC [M]  net/packet/diag.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.o
+  CC      net/ipv6/ndisc.o
+  AR      net/packet/built-in.a
+  LD [M]  net/packet/af_packet_diag.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.o
+  CC      net/bridge/br.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/devlink.o
+  CC      net/ipv6/udp.o
+  CC      net/bridge/br_device.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/ptp.o
+  CC      net/bridge/br_fdb.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/qos.o
+  CC      net/ipv6/udplite.o
+  CC      net/ipv6/raw.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/htb.o
+  CC      net/bridge/br_forward.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/trap.o
+  CC      net/bridge/br_if.o
+  CC      net/ipv6/icmp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/fs_tt_redirect.o
+  CC      net/bridge/br_input.o
+  CC      net/ipv6/mcast.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/selq.o
+  CC      net/bridge/br_ioctl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/crypto.o
+  CC      net/bridge/br_stp.o
+  CC      net/ipv6/reassembly.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/sd.o
+  CC      net/bridge/br_stp_bpdu.o
+  CC      net/ipv6/tcp_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/pcie_cong_event.o
+  CC      net/bridge/br_stp_if.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_arfs.o
+  CC      net/bridge/br_stp_timer.o
+  CC      net/ipv6/ping.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.o
+  CC      net/bridge/br_netlink.o
+  CC      net/ipv6/exthdrs.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_dcbnl.o
+  CC      net/bridge/br_netlink_tunnel.o
+  CC      net/bridge/br_arp_nd_proxy.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.o
+  CC      net/ipv6/datagram.o
+  CC      net/bridge/br_sysfs_if.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lag/mp.o
+  CC      net/bridge/br_sysfs_br.o
+  CC      net/ipv6/ip6_flowlabel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lag/port_sel.o
+  CC      net/bridge/br_nf_core.o
+  CC      net/ipv6/inet6_connection_sock.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/geneve.o
+  CC      net/bridge/br_multicast.o
+  CC      net/ipv6/udp_offload.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/port_tun.o
+  CC      net/ipv6/seg6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_rep.o
+  CC      net/ipv6/fib6_notifier.o
+  CC      net/ipv6/rpl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/rep/bond.o
+  CC      net/bridge/br_mdb.o
+  CC      net/ipv6/ioam6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/mod_hdr.o
+  CC      net/bridge/br_multicast_eht.o
+  CC      net/ipv6/sysctl_net_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/mapping.o
+  CC      net/bridge/br_vlan.o
+  CC      net/ipv6/ip6mr.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lag/mpesw.o
+  CC      net/bridge/br_vlan_tunnel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/eswitch.o
+  CC      net/ipv6/xfrm6_policy.o
+  CC      net/bridge/br_vlan_options.o
+  CC      net/ipv6/xfrm6_state.o
+  CC      net/bridge/br_mst.o
+  CC      net/ipv6/xfrm6_input.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.o
+  CC      net/bridge/br_switchdev.o
+  CC      net/ipv6/xfrm6_output.o
+  CC [M]  net/bridge/netfilter/nft_reject_bridge.o
+  CC      net/ipv6/xfrm6_protocol.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads_termtbl.o
+  CC [M]  net/bridge/netfilter/ebt_802_3.o
+  CC      net/ipv6/netfilter.o
+  CC [M]  net/bridge/netfilter/ebt_among.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/ecpf.o
+  CC [M]  net/bridge/netfilter/ebt_arp.o
+  CC      net/ipv6/fib6_rules.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/rdma.o
+  CC [M]  net/bridge/netfilter/ebt_ip.o
+  CC      net/ipv6/proc.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/legacy.o
+  CC [M]  net/bridge/netfilter/ebt_ip6.o
+  CC [M]  net/bridge/netfilter/ebt_limit.o
+  CC      net/ipv6/syncookies.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/adj_vport.o
+  CC [M]  net/bridge/netfilter/ebt_mark_m.o
+  CC      net/ipv6/calipso.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.o
+  CC [M]  net/bridge/netfilter/ebt_pkttype.o
+  CC [M]  net/bridge/netfilter/ebt_stp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/vporttbl.o
+  CC      net/ipv6/seg6_iptunnel.o
+  CC [M]  net/bridge/netfilter/ebt_vlan.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/qos.o
+  CC [M]  net/bridge/netfilter/ebt_arpreply.o
+  CC      net/ipv6/seg6_local.o
+  CC [M]  net/bridge/netfilter/ebt_mark.o
+  CC [M]  net/bridge/netfilter/ebt_dnat.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec.o
+  CC      net/ipv6/seg6_hmac.o
+  CC [M]  net/bridge/netfilter/ebt_redirect.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/acl/helper.o
+  CC [M]  net/bridge/netfilter/ebt_snat.o
+  CC      net/ipv6/netfilter/nf_defrag_ipv6_hooks.o
+  CC [M]  net/bridge/netfilter/ebt_log.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_lgcy.o
+  CC [M]  net/bridge/netfilter/ebt_nflog.o
+  CC      net/ipv6/netfilter/nf_conntrack_reasm.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_ofld.o
+  CC [M]  net/bridge/br_netfilter_hooks.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_lgcy.o
+  CC [M]  net/ipv6/netfilter/nf_socket_ipv6.o
+  CC [M]  net/bridge/br_netfilter_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_ofld.o
+  CC [M]  net/ipv6/netfilter/nf_tproxy_ipv6.o
+  AR      net/bridge/built-in.a
+  LD [M]  net/bridge/br_netfilter.o
+  CC [M]  net/ipv6/netfilter/nf_reject_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/bridge.o
+  CC [M]  net/ipv6/netfilter/nf_dup_ipv6.o
+  CC [M]  net/ipv6/netfilter/nft_reject_ipv6.o
+  CC [M]  drivers/net/ethernet/realtek/r8169_main.o
+  CC [M]  net/ipv6/netfilter/nft_dup_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/bridge_mcast.o
+  CC [M]  net/ipv6/netfilter/nft_fib_ipv6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/esw/bridge_debugfs.o
+  CC [M]  net/ipv6/netfilter/ip6t_ah.o
+  CC [M]  drivers/net/ethernet/realtek/r8169_phy_config.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en/rep/bridge.o
+  CC [M]  net/ipv6/netfilter/ip6t_eui64.o
+  LD [M]  drivers/net/ethernet/realtek/r8169.o
+  CC [M]  net/ipv6/netfilter/ip6t_frag.o
+  CC      net/devlink/core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/mpfs.o
+  CC [M]  net/ipv6/netfilter/ip6t_ipv6header.o
+  CC [M]  net/ipv6/netfilter/ip6t_mh.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.o
+  CC      net/devlink/netlink.o
+  CC [M]  net/ipv6/netfilter/ip6t_hbh.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/clock.o
+  CC      net/devlink/netlink_gen.o
+  CC [M]  net/ipv6/netfilter/ip6t_rpfilter.o
+  CC      net/devlink/dev.o
+  CC [M]  net/ipv6/netfilter/ip6t_rt.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.o
+  CC [M]  net/ipv6/netfilter/ip6t_srh.o
+  CC      net/devlink/port.o
+  CC [M]  net/ipv6/netfilter/ip6t_REJECT.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/ipoib/ethtool.o
+  CC [M]  net/ipv6/netfilter/ip6t_SYNPROXY.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.o
+  CC      net/devlink/sb.o
+  AR      net/ipv6/netfilter/built-in.a
+  CC      net/ipv6/addrconf_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fpga/cmd.o
+  CC      net/devlink/dpipe.o
+  CC      net/ipv6/exthdrs_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fpga/core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fpga/conn.o
+  CC      net/ipv6/ip6_checksum.o
+  CC      net/devlink/resource.o
+  CC      net/ipv6/ip6_icmp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/fpga/sdk.o
+  CC      net/devlink/param.o
+  CC      net/ipv6/output_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.o
+  CC      net/devlink/region.o
+  CC      net/ipv6/protocol.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.o
+  CC      net/ipv6/ip6_offload.o
+  CC      net/devlink/health.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_stats.o
+  CC      net/ipv6/exthdrs_offload.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.o
+  CC      net/ipv6/inet6_hashtables.o
+  CC      net/devlink/trap.o
+  CC      net/ipv6/mcast_snoop.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.o
+  CC      net/devlink/rate.o
+  CC [M]  net/ipv6/ah6.o
+  CC      net/devlink/linecard.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/ipsec_fs_roce.o
+  CC [M]  net/ipv6/esp6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_stats.o
+  AR      net/devlink/built-in.a
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/fs_tcp.o
+  CC [M]  net/ipv6/esp6_offload.o
+  CC [M]  net/ipv6/ipcomp6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.o
+  CC [M]  net/ipv6/xfrm6_tunnel.o
+  CC [M]  net/ipv6/tunnel6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.o
+  CC [M]  drivers/net/ifb.o
+  CC [M]  net/ipv6/mip6.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.o
+  CC      net/strparser/strparser.o
+  CC [M]  net/ipv6/ip6_vti.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_domain.o
+  AR      net/strparser/built-in.a
+  CC [M]  drivers/usb/host/xhci-trace.o
+  CC [M]  net/ipv6/sit.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_table.o
+  CC [M]  net/ipv6/ip6_tunnel.o
+  LD [M]  drivers/usb/host/xhci-hcd.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_matcher.o
+  CC [M]  drivers/usb/core/devio.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_rule.o
+  CC [M]  drivers/usb/core/trace.o
+  CC [M]  net/ipv6/ip6_gre.o
+  LD [M]  drivers/usb/core/usbcore.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_icm_pool.o
+  CC [M]  drivers/usb/usbip/usbip_common.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_buddy.o
+  CC [M]  net/ipv6/fou6.o
+  LD [M]  drivers/usb/usbip/usbip-core.o
+  CC [M]  net/ipv6/ip6_udp_tunnel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ste.o
+  CC [M]  drivers/net/macvlan.o
+  CC [M]  net/ipv6/ila/ila_main.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_send.o
+  CC [M]  net/ipv6/ila/ila_common.o
+  CC [M]  net/ipv6/ila/ila_lwt.o
+  CC      net/8021q/vlan_core.o
+  CC [M]  net/ipv6/ila/ila_xlat.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ste_v0.o
+  CC [M]  net/8021q/vlan.o
+  LD [M]  net/ipv6/ila/ila.o
+  AR      net/ipv6/built-in.a
+  CC [M]  net/8021q/vlan_dev.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ste_v1.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ste_v2.o
+  CC [M]  net/8021q/vlan_netlink.o
+  CC      drivers/rtc/interface.o
+  CC [M]  net/8021q/vlan_gvrp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ste_v3.o
+  CC [M]  net/8021q/vlan_mvrp.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_cmd.o
+  CC [M]  net/8021q/vlanproc.o
+  AR      drivers/rtc/built-in.a
+  CC [M]  drivers/net/macvtap.o
+  AR      net/8021q/built-in.a
+  LD [M]  net/8021q/8021q.o
+  CC      net/netlabel/netlabel_user.o
+  CC      net/netlabel/netlabel_kapi.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_fw.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_action.o
+  CC      net/netlabel/netlabel_domainhash.o
+  CC [M]  drivers/i2c/i2c-core-base.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_definer.o
+  CC      net/netlabel/netlabel_addrlist.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_ptrn.o
+  CC      net/netlabel/netlabel_mgmt.o
+  CC [M]  drivers/i2c/i2c-core-smbus.o
+  CC      net/netlabel/netlabel_unlabeled.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_arg.o
+  LD [M]  drivers/i2c/i2c-core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/dr_dbg.o
+  CC      net/9p/client.o
+  CC      net/netlabel/netlabel_cipso_v4.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/sws/fs_dr.o
+  CC      net/netlabel/netlabel_calipso.o
+  CC      net/9p/trans_fd.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/lib/smfs.o
+  AR      net/netlabel/built-in.a
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/cmd.o
+  CC      net/9p/trans_virtio.o
+  CC [M]  drivers/net/mdio.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/context.o
+  CC      net/dcb/dcbnl.o
+  AR      net/9p/built-in.a
+  CC [M]  drivers/net/tap.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/pat_arg.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/buddy.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/pool.o
+  CC      net/dcb/dcbevent.o
+  CC      net/sysctl_net.o
+  AR      net/dcb/built-in.a
+  CC [M]  drivers/net/geneve.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/table.o
+  CC [M]  net/mpls/mpls_gso.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/action.o
+  CC [M]  net/mpls/af_mpls.o
+  CC [M]  net/mpls/mpls_iptunnel.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/matcher.o
+  LD [M]  net/mpls/mpls_router.o
+  CC      net/switchdev/switchdev.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/send.o
+  CC [M]  drivers/media/v4l2-core/v4l2-trace.o
+  AR      net/switchdev/built-in.a
+  CC      net/l3mdev/l3mdev.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/definer.o
+  LD [M]  drivers/media/v4l2-core/videodev.o
+  CC [M]  drivers/net/nlmon.o
+  AR      net/l3mdev/built-in.a
+  CC      net/xdp/xsk.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/bwc.o
+  CC      drivers/ptp/ptp_clock.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/debug.o
+  CC      net/xdp/xdp_umem.o
+  AR      drivers/ptp/built-in.a
+  CC      net/xdp/xsk_queue.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/vport.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/bwc_complex.o
+  CC      net/xdp/xskmap.o
+  CC      net/xdp/xsk_buff_pool.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws_pools.o
+  CC      net/mptcp/protocol.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.o
+  AR      net/xdp/built-in.a
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/steering/hws/action_ste_pool.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/vhca_event.o
+  CC [M]  drivers/net/vrf.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.o
+  CC      net/mptcp/subflow.o
+  CC      net/mptcp/options.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/irq_affinity.o
+  CC      net/mptcp/token.o
+  CC      drivers/thermal/thermal_core.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/cmd.o
+  CC      net/mptcp/crypto.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/hw_table.o
+  CC      drivers/thermal/thermal_netlink.o
+  CC      net/mptcp/ctrl.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.o
+  CC      drivers/thermal/intel/therm_throt.o
+  CC      net/mptcp/pm.o
+  AR      drivers/thermal/intel/built-in.a
+  AR      drivers/thermal/built-in.a
+  CC      net/mptcp/diag.o
+  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/hwmon.o
+  CC      net/handshake/alert.o
+  CC      net/mptcp/mib.o
+  LD [M]  drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.o
+  CC      net/mptcp/pm_netlink.o
+  CC      net/handshake/genl.o
+  AR      drivers/net/ethernet/built-in.a
+  CC [M]  drivers/net/bonding/bond_main.o
+  CC      net/handshake/netlink.o
+  CC      net/mptcp/sockopt.o
+  CC      net/handshake/request.o
+  CC      net/mptcp/pm_userspace.o
+  CC      net/handshake/tlshd.o
+  CC [M]  drivers/net/bonding/bond_3ad.o
+  CC      net/mptcp/fastopen.o
+  CC      net/handshake/trace.o
+  CC [M]  drivers/net/bonding/bond_alb.o
+  CC      net/mptcp/sched.o
+  AR      net/handshake/built-in.a
+  CC      net/mptcp/mptcp_pm_gen.o
+  CC      net/shaper/shaper.o
+  CC [M]  drivers/net/bonding/bond_sysfs.o
+  CC      net/mptcp/pm_kernel.o
+  CC [M]  drivers/net/bonding/bond_sysfs_slave.o
+  CC      net/shaper/shaper_nl_gen.o
+  AR      net/shaper/built-in.a
+  CC      net/mptcp/syncookies.o
+  CC [M]  drivers/net/bonding/bond_debugfs.o
+  CC      drivers/watchdog/watchdog_core.o
+  CC [M]  drivers/net/bonding/bond_netlink.o
+  CC      net/mptcp/bpf.o
+  AR      drivers/watchdog/built-in.a
+  CC [M]  net/mptcp/mptcp_diag.o
+  CC [M]  drivers/net/bonding/bond_options.o
+  CC [M]  drivers/net/ipvlan/ipvlan_core.o
+  AR      net/mptcp/built-in.a
+  CC [M]  net/tls/tls_main.o
+  CC [M]  drivers/net/bonding/bond_procfs.o
+  CC [M]  drivers/net/ipvlan/ipvlan_main.o
+  CC [M]  net/tls/tls_sw.o
+  LD [M]  drivers/net/bonding/bonding.o
+  CC [M]  net/tls/tls_proc.o
+  CC [M]  drivers/net/ipvlan/ipvlan_l3s.o
+  CC [M]  drivers/net/ipvlan/ipvtap.o
+  CC [M]  net/tls/trace.o
+  LD [M]  drivers/net/ipvlan/ipvlan.o
+  CC [M]  drivers/net/wireguard/main.o
+  CC [M]  drivers/md/dm-ima.o
+  CC [M]  net/tls/tls_strp.o
+  CC [M]  drivers/net/wireguard/noise.o
+  CC [M]  drivers/md/dm-ioctl.o
+  CC [M]  net/tls/tls_device.o
+  CC [M]  drivers/net/wireguard/device.o
+  CC [M]  drivers/net/wireguard/peer.o
+  CC [M]  drivers/md/dm-crypt.o
+  CC [M]  net/tls/tls_device_fallback.o
+  CC [M]  drivers/net/wireguard/timers.o
+  CC [M]  drivers/net/wireguard/queueing.o
+  CC [M]  drivers/md/dm-log-userspace-transfer.o
+  LD [M]  net/tls/tls.o
+  CC [M]  net/key/af_key.o
+  CC [M]  drivers/net/wireguard/send.o
+  CC [M]  drivers/md/dm-verity-target.o
+  CC [M]  drivers/net/wireguard/receive.o
+  CC [M]  drivers/md/bcache/trace.o
+  CC [M]  net/can/af_can.o
+  CC [M]  drivers/net/wireguard/socket.o
+  CC [M]  net/can/proc.o
+  CC [M]  drivers/net/wireguard/peerlookup.o
+  LD [M]  drivers/md/bcache/bcache.o
+  LD [M]  drivers/md/dm-mod.o
+  LD [M]  drivers/md/dm-log-userspace.o
+  LD [M]  drivers/md/dm-verity.o
+  CC [M]  drivers/net/wireguard/allowedips.o
+  CC [M]  net/can/raw.o
+  CC [M]  net/sunrpc/clnt.o
+  CC [M]  drivers/net/wireguard/ratelimiter.o
+  CC [M]  net/can/bcm.o
+  CC [M]  drivers/net/wireguard/cookie.o
+  CC [M]  net/can/gw.o
+  CC [M]  drivers/net/wireguard/netlink.o
+  CC [M]  net/sunrpc/xprt.o
+  LD [M]  net/can/can.o
+  LD [M]  net/can/can-raw.o
+  LD [M]  net/can/can-bcm.o
+  LD [M]  net/can/can-gw.o
+  CC [M]  drivers/net/wireguard/generated/netlink.o
+  CC [M]  drivers/net/team/team_core.o
+  LD [M]  drivers/net/wireguard/wireguard.o
+  CC [M]  drivers/net/vxlan/vxlan_core.o
+  CC [M]  net/sunrpc/socklib.o
+  CC [M]  drivers/net/team/team_nl.o
+  CC [M]  net/sunrpc/xprtsock.o
+  CC [M]  drivers/net/team/team_mode_broadcast.o
+  CC [M]  drivers/net/team/team_mode_roundrobin.o
+  CC [M]  drivers/net/team/team_mode_activebackup.o
+  CC [M]  drivers/net/vxlan/vxlan_multicast.o
+  CC [M]  net/sunrpc/sched.o
+  CC [M]  drivers/net/team/team_mode_loadbalance.o
+  CC [M]  drivers/net/vxlan/vxlan_vnifilter.o
+  LD [M]  drivers/net/team/team.o
+  CC [M]  net/sctp/sm_statetable.o
+  CC [M]  drivers/net/vxlan/vxlan_mdb.o
+  CC [M]  net/sctp/sm_statefuns.o
+  LD [M]  drivers/net/vxlan/vxlan.o
+  CC [M]  drivers/net/can/vcan.o
+  CC [M]  drivers/net/can/dev/skb.o
+  CC [M]  net/sctp/sm_sideeffect.o
+  CC [M]  drivers/net/can/dev/calc_bittiming.o
+  CC [M]  net/sunrpc/auth.o
+  CC [M]  net/sctp/protocol.o
+  CC [M]  drivers/net/can/dev/bittiming.o
+  CC [M]  drivers/net/can/dev/dev.o
+  CC [M]  net/sctp/endpointola.o
+  CC [M]  net/sunrpc/auth_null.o
+  CC [M]  net/sctp/associola.o
+  CC [M]  drivers/net/can/dev/length.o
+  CC [M]  net/sunrpc/auth_tls.o
+  CC [M]  net/sunrpc/auth_unix.o
+  CC [M]  drivers/net/can/dev/netlink.o
+  CC [M]  net/sctp/transport.o
+  CC [M]  net/sunrpc/svc.o
+  LD [M]  drivers/net/can/dev/can-dev.o
+  CC [M]  drivers/net/ppp/ppp_generic.o
+  CC [M]  net/sctp/chunk.o
+  CC [M]  net/sctp/sm_make_chunk.o
+  CC [M]  net/sunrpc/svcsock.o
+  CC [M]  drivers/net/ppp/ppp_async.o
+  CC [M]  net/sctp/ulpevent.o
+  CC [M]  drivers/net/ppp/ppp_synctty.o
+  CC [M]  net/sunrpc/svcauth.o
+  CC [M]  net/sctp/inqueue.o
+  CC [M]  drivers/net/ppp/pppox.o
+  CC [M]  net/sctp/outqueue.o
+  CC [M]  drivers/net/ppp/pppoe.o
+  CC [M]  net/sunrpc/svcauth_unix.o
+  CC [M]  net/sctp/ulpqueue.o
+  CC [M]  drivers/net/slip/slhc.o
+  CC [M]  net/sunrpc/addr.o
+  CC [M]  net/sctp/tsnmap.o
+  CC [M]  drivers/net/vmxnet3/vmxnet3_drv.o
+  CC [M]  net/sctp/bind_addr.o
+  CC [M]  net/sunrpc/rpcb_clnt.o
+  CC [M]  net/sctp/socket.o
+  CC [M]  net/sunrpc/timer.o
+  CC [M]  drivers/net/vmxnet3/vmxnet3_ethtool.o
+  CC [M]  net/sunrpc/xdr.o
+  CC [M]  drivers/net/vmxnet3/vmxnet3_xdp.o
+  LD [M]  drivers/net/vmxnet3/vmxnet3.o
+  CC [M]  drivers/net/xen-netback/netback.o
+  CC [M]  net/sunrpc/sunrpc_syms.o
+  CC [M]  net/sctp/primitive.o
+  CC [M]  net/sctp/output.o
+  CC [M]  drivers/net/xen-netback/xenbus.o
+  CC [M]  net/sunrpc/cache.o
+  CC [M]  drivers/net/xen-netback/interface.o
+  CC [M]  net/sctp/input.o
+  CC [M]  drivers/net/xen-netback/hash.o
+  CC [M]  net/sunrpc/rpc_pipe.o
+  CC [M]  net/sctp/debug.o
+  CC [M]  drivers/net/xen-netback/rx.o
+  CC [M]  net/sctp/stream.o
+  LD [M]  drivers/net/xen-netback/xen-netback.o
+  CC [M]  net/sunrpc/sysfs.o
+  CC [M]  drivers/net/netdevsim/netdev.o
+  CC [M]  net/sctp/auth.o
+  CC [M]  net/sunrpc/svc_xprt.o
+  CC [M]  drivers/net/netdevsim/dev.o
+  CC [M]  net/sctp/offload.o
+  CC [M]  drivers/net/netdevsim/ethtool.o
+  CC [M]  net/sctp/stream_sched.o
+  CC [M]  net/sunrpc/xprtmultipath.o
+  CC [M]  net/sctp/stream_sched_prio.o
+  CC [M]  drivers/net/netdevsim/fib.o
+  CC [M]  net/sunrpc/debugfs.o
+  CC [M]  net/sctp/stream_sched_rr.o
+  CC [M]  net/sunrpc/backchannel_rqst.o
+  CC [M]  net/sctp/stream_sched_fc.o
+  CC [M]  drivers/net/netdevsim/bus.o
+  CC [M]  net/sunrpc/stats.o
+  CC [M]  net/sctp/stream_interleave.o
+  CC [M]  drivers/net/netdevsim/health.o
+  CC [M]  drivers/net/netdevsim/hwstats.o
+  CC [M]  net/sctp/proc.o
+  CC [M]  net/sunrpc/sysctl.o
+  CC [M]  net/sctp/sysctl.o
+  CC [M]  drivers/net/netdevsim/udp_tunnels.o
+  CC [M]  net/sunrpc/auth_gss/auth_gss.o
+  CC [M]  net/sctp/ipv6.o
+  CC [M]  drivers/net/netdevsim/bpf.o
+  CC [M]  drivers/net/netdevsim/ipsec.o
+  CC [M]  net/sctp/diag.o
+  CC [M]  net/sunrpc/auth_gss/gss_mech_switch.o
+  CC [M]  drivers/net/netdevsim/psample.o
+  LD [M]  net/sctp/sctp.o
+  LD [M]  net/sctp/sctp_diag.o
+  CC [M]  net/sunrpc/auth_gss/svcauth_gss.o
+  CC [M]  net/sunrpc/auth_gss/gss_rpc_upcall.o
+  LD [M]  drivers/net/netdevsim/netdevsim.o
+  AR      drivers/net/built-in.a
+  CC      drivers/cpufreq/cpufreq.o
+  CC [M]  net/rds/af_rds.o
+  CC [M]  net/sunrpc/auth_gss/gss_rpc_xdr.o
+  CC [M]  net/rds/bind.o
+  CC      drivers/cpufreq/amd-pstate.o
+  CC [M]  net/sunrpc/auth_gss/trace.o
+  CC [M]  net/rds/cong.o
+  CC      drivers/cpufreq/amd-pstate-trace.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_mech.o
+  CC [M]  net/rds/connection.o
+  CC      drivers/cpufreq/intel_pstate.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_seal.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_unseal.o
+  CC [M]  net/rds/info.o
+  AR      drivers/cpufreq/built-in.a
+  CC      drivers/cpuidle/cpuidle.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_wrap.o
+  CC [M]  net/rds/message.o
+  CC      drivers/cpuidle/governors/haltpoll.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_crypto.o
+  AR      drivers/cpuidle/governors/built-in.a
+  AR      drivers/cpuidle/built-in.a
+  CC      drivers/firmware/efi/efi.o
+  CC [M]  net/sunrpc/auth_gss/gss_krb5_keys.o
+  CC [M]  net/rds/recv.o
+  LD [M]  net/sunrpc/auth_gss/auth_rpcgss.o
+  LD [M]  net/sunrpc/auth_gss/rpcsec_gss_krb5.o
+  LD [M]  net/sunrpc/sunrpc.o
+  AR      drivers/firmware/efi/built-in.a
+  AR      drivers/firmware/built-in.a
+  CC [M]  net/rds/send.o
+  CC      drivers/hid/hid-core.o
+  CC [M]  net/rds/stats.o
+  CC      drivers/hid/hid-input.o
+  CC      drivers/hid/hid-quirks.o
+  CC [M]  net/rds/sysctl.o
+  CC [M]  net/rds/threads.o
+  CC [M]  net/tipc/addr.o
+  CC      drivers/hid/hid-debug.o
+  CC [M]  net/tipc/bcast.o
+  CC [M]  net/rds/transport.o
+  CC      drivers/hid/hidraw.o
+  CC [M]  net/tipc/bearer.o
+  CC [M]  drivers/hid/uhid.o
+  CC [M]  net/rds/loop.o
+  CC [M]  net/tipc/core.o
+  CC [M]  drivers/hid/hid-generic.o
+  CC [M]  net/rds/page.o
+  CC [M]  net/tipc/link.o
+  CC [M]  drivers/hid/hid-multitouch.o
+  CC [M]  net/rds/rdma.o
+  CC [M]  drivers/hid/usbhid/hid-core.o
+  CC [M]  net/rds/tcp.o
+  CC [M]  net/tipc/discover.o
+  LD [M]  drivers/hid/usbhid/usbhid.o
+  AR      drivers/hid/built-in.a
+  CC      drivers/ras/ras.o
+  CC [M]  net/tipc/msg.o
+  CC [M]  net/rds/tcp_connect.o
+  CC [M]  net/tipc/name_distr.o
+  AR      drivers/ras/built-in.a
+  CC [M]  drivers/nvdimm/core.o
+  CC [M]  net/rds/tcp_listen.o
+  CC [M]  net/tipc/subscr.o
+  CC [M]  drivers/nvdimm/bus.o
+  CC [M]  net/rds/tcp_recv.o
+  CC [M]  net/tipc/monitor.o
+  CC [M]  drivers/nvdimm/dimm_devs.o
+  CC [M]  net/rds/tcp_send.o
+  CC [M]  net/tipc/name_table.o
+  CC [M]  net/rds/tcp_stats.o
+  CC [M]  drivers/nvdimm/nd_perf.o
+  CC [M]  net/tipc/net.o
+  LD [M]  net/rds/rds.o
+  LD [M]  net/rds/rds_tcp.o
+  CC [M]  drivers/nvdimm/dimm.o
+  CC [M]  drivers/ata/libata-core.o
+  CC [M]  net/tipc/netlink.o
+  CC [M]  drivers/nvdimm/region_devs.o
+  CC [M]  net/tipc/netlink_compat.o
+  CC [M]  drivers/nvdimm/region.o
+  CC [M]  net/tipc/node.o
+  CC [M]  drivers/nvdimm/namespace_devs.o
+  LD [M]  drivers/ata/libata.o
+  CC [M]  drivers/nvdimm/label.o
+  CC [M]  net/tipc/socket.o
+  CC [M]  net/tipc/eth_media.o
+  CC [M]  drivers/nvdimm/badrange.o
+  CC [M]  drivers/target/target_core_configfs.o
+  CC [M]  drivers/nvdimm/claim.o
+  CC [M]  drivers/nvdimm/btt_devs.o
+  CC [M]  drivers/target/target_core_device.o
+  CC [M]  net/tipc/topsrv.o
+  CC [M]  drivers/nvdimm/pfn_devs.o
+  CC [M]  net/tipc/group.o
+  CC [M]  drivers/nvdimm/dax_devs.o
+  CC [M]  drivers/target/target_core_fabric_configfs.o
+  CC [M]  net/tipc/trace.o
+  CC [M]  drivers/nvdimm/security.o
+  CC [M]  drivers/target/target_core_hba.o
+  CC [M]  drivers/nvdimm/pmem.o
+  CC [M]  net/tipc/udp_media.o
+  CC [M]  drivers/target/target_core_tpg.o
+  CC [M]  drivers/nvdimm/btt.o
+  CC [M]  net/tipc/sysctl.o
+  CC [M]  drivers/target/target_core_transport.o
+  LD [M]  drivers/nvdimm/libnvdimm.o
+  LD [M]  drivers/nvdimm/nd_pmem.o
+  CC [M]  net/tipc/crypto.o
+  LD [M]  drivers/nvdimm/nd_btt.o
+  CC [M]  net/tipc/diag.o
+  CC [M]  net/ceph/ceph_common.o
+  LD [M]  net/tipc/tipc_diag.o
+  LD [M]  net/tipc/tipc.o
+  CC [M]  net/ceph/messenger.o
+  CC [M]  net/psample/psample.o
+  CC [M]  drivers/target/target_core_user.o
+  CC [M]  net/ife/ife.o
+  CC [M]  net/ceph/messenger_v1.o
+  CC [M]  drivers/target/iscsi/iscsi_target_login.o
+  CC [M]  drivers/target/iscsi/iscsi_target_nego.o
+  CC [M]  net/ceph/messenger_v2.o
+  CC [M]  drivers/vfio/vfio_main.o
+  CC [M]  drivers/target/iscsi/iscsi_target_util.o
+  CC [M]  drivers/vfio/pci/mlx5/main.o
+  LD [M]  net/ceph/libceph.o
+  CC [M]  drivers/target/iscsi/iscsi_target.o
+  CC [M]  net/openvswitch/actions.o
+  CC [M]  drivers/vfio/pci/mlx5/cmd.o
+  CC [M]  net/openvswitch/datapath.o
+  CC [M]  drivers/target/iscsi/iscsi_target_configfs.o
+  LD [M]  drivers/vfio/pci/mlx5/mlx5-vfio-pci.o
+  LD [M]  drivers/vfio/vfio.o
+  CC [M]  net/vmw_vsock/af_vsock.o
+  CC [M]  net/openvswitch/dp_notify.o
+  CC [M]  net/openvswitch/flow.o
+  LD [M]  drivers/target/iscsi/iscsi_target_mod.o
+  LD [M]  drivers/target/target_core_mod.o
+  CC [M]  drivers/hwmon/hwmon.o
+  CC [M]  net/vmw_vsock/af_vsock_tap.o
+  CC [M]  net/openvswitch/flow_netlink.o
+  CC [M]  net/vmw_vsock/vsock_addr.o
+  CC [M]  drivers/infiniband/core/packer.o
+  CC [M]  net/vmw_vsock/vsock_bpf.o
+  CC [M]  drivers/infiniband/core/ud_header.o
+  CC [M]  net/openvswitch/flow_table.o
+  CC [M]  net/vmw_vsock/diag.o
+  CC [M]  net/vmw_vsock/vmci_transport.o
+  CC [M]  drivers/infiniband/core/verbs.o
+  CC [M]  net/openvswitch/meter.o
+  CC [M]  net/vmw_vsock/vmci_transport_notify.o
+  CC [M]  net/openvswitch/openvswitch_trace.o
+  CC [M]  net/vmw_vsock/vmci_transport_notify_qstate.o
+  CC [M]  drivers/infiniband/core/cq.o
+  CC [M]  net/openvswitch/vport.o
+  CC [M]  net/vmw_vsock/virtio_transport.o
+  CC [M]  net/vmw_vsock/virtio_transport_common.o
+  CC [M]  drivers/infiniband/core/rw.o
+  CC [M]  net/openvswitch/vport-internal_dev.o
+  CC [M]  net/openvswitch/vport-netdev.o
+  CC [M]  drivers/infiniband/core/sysfs.o
+  CC [M]  net/vmw_vsock/vsock_loopback.o
+  CC [M]  net/openvswitch/conntrack.o
+  LD [M]  net/vmw_vsock/vsock.o
+  LD [M]  net/vmw_vsock/vsock_diag.o
+  LD [M]  net/vmw_vsock/vmw_vsock_vmci_transport.o
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport.o
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport_common.o
+  CC [M]  net/openvswitch/vport-vxlan.o
+  CC [M]  drivers/infiniband/core/device.o
+  CC [M]  drivers/infiniband/hw/mlx5/ah.o
+  CC [M]  net/openvswitch/vport-geneve.o
+  CC [M]  net/openvswitch/vport-gre.o
+  CC [M]  drivers/infiniband/hw/mlx5/cmd.o
+  LD [M]  net/openvswitch/openvswitch.o
+  CC [M]  drivers/infiniband/core/cache.o
+  CC [M]  net/nsh/nsh.o
+  CC [M]  drivers/infiniband/hw/mlx5/cong.o
+  AR      net/built-in.a
+  CC [M]  drivers/infiniband/hw/mlx5/counters.o
+  CC [M]  drivers/infiniband/core/netlink.o
+  CC [M]  drivers/vhost/net.o
+  CC [M]  drivers/infiniband/hw/mlx5/cq.o
+  CC [M]  drivers/infiniband/core/roce_gid_mgmt.o
+  CC [M]  drivers/vhost/vsock.o
+  CC [M]  drivers/infiniband/hw/mlx5/data_direct.o
+  CC [M]  drivers/infiniband/core/mr_pool.o
+  LD [M]  drivers/vhost/vhost_net.o
+  LD [M]  drivers/vhost/vhost_vsock.o
+  CC [M]  drivers/infiniband/hw/mlx5/dm.o
+  AR      drivers/built-in.a
+  CC [M]  drivers/infiniband/core/addr.o
+  CC [M]  drivers/infiniband/hw/mlx5/dmah.o
+  CC [M]  drivers/infiniband/hw/mlx5/doorbell.o
+  CC [M]  drivers/infiniband/hw/mlx5/fs.o
+  CC [M]  drivers/infiniband/hw/mlx5/gsi.o
+  CC [M]  drivers/infiniband/core/sa_query.o
+  CC [M]  drivers/infiniband/hw/mlx5/ib_virt.o
+  CC [M]  drivers/infiniband/hw/mlx5/mad.o
+  CC [M]  drivers/infiniband/core/multicast.o
+  CC [M]  drivers/infiniband/core/mad.o
+  CC [M]  drivers/infiniband/hw/mlx5/main.o
+  CC [M]  drivers/infiniband/hw/mlx5/mem.o
+  CC [M]  drivers/infiniband/hw/mlx5/mr.o
+  CC [M]  drivers/infiniband/core/smi.o
+  CC [M]  drivers/infiniband/hw/mlx5/qp.o
+  CC [M]  drivers/infiniband/core/agent.o
+  CC [M]  drivers/infiniband/hw/mlx5/qpc.o
+  CC [M]  drivers/infiniband/core/mad_rmpp.o
+  CC [M]  drivers/infiniband/hw/mlx5/restrack.o
+  CC [M]  drivers/infiniband/core/nldev.o
+  CC [M]  drivers/infiniband/core/restrack.o
+  CC [M]  drivers/infiniband/hw/mlx5/srq.o
+  CC [M]  drivers/infiniband/core/counters.o
+  CC [M]  drivers/infiniband/hw/mlx5/srq_cmd.o
+  CC [M]  drivers/infiniband/hw/mlx5/umr.o
+  CC [M]  drivers/infiniband/core/ib_core_uverbs.o
+  CC [M]  drivers/infiniband/core/trace.o
+  CC [M]  drivers/infiniband/hw/mlx5/wr.o
+  CC [M]  drivers/infiniband/hw/mlx5/odp.o
+  CC [M]  drivers/infiniband/core/lag.o
+  CC [M]  drivers/infiniband/core/security.o
+  CC [M]  drivers/infiniband/hw/mlx5/ib_rep.o
+  CC [M]  drivers/infiniband/hw/mlx5/devx.o
+  CC [M]  drivers/infiniband/core/cm.o
+  CC [M]  drivers/infiniband/core/cm_trace.o
+  CC [M]  drivers/infiniband/hw/mlx5/qos.o
+  CC [M]  drivers/infiniband/hw/mlx5/std_types.o
+  CC [M]  drivers/infiniband/core/iwcm.o
+  LD [M]  drivers/infiniband/hw/mlx5/mlx5_ib.o
+  CC [M]  drivers/infiniband/core/iwpm_util.o
+  CC [M]  drivers/infiniband/core/iwpm_msg.o
+  CC [M]  drivers/infiniband/core/cma.o
+  CC [M]  drivers/infiniband/core/cma_trace.o
+  CC [M]  drivers/infiniband/core/cma_configfs.o
+  CC [M]  drivers/infiniband/core/user_mad.o
+  CC [M]  drivers/infiniband/core/uverbs_main.o
+  CC [M]  drivers/infiniband/core/uverbs_cmd.o
+  CC [M]  drivers/infiniband/core/uverbs_marshall.o
+  CC [M]  drivers/infiniband/core/rdma_core.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types.o
+  CC [M]  drivers/infiniband/core/uverbs_ioctl.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_cq.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_dmabuf.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_dmah.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_flow_action.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_dm.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_mr.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_counters.o
+  CC [M]  drivers/infiniband/core/uverbs_uapi.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_device.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_async_fd.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_srq.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_wq.o
+  CC [M]  drivers/infiniband/core/uverbs_std_types_qp.o
+  CC [M]  drivers/infiniband/core/umem.o
+  CC [M]  drivers/infiniband/core/umem_dmabuf.o
+  CC [M]  drivers/infiniband/core/umem_odp.o
+  CC [M]  drivers/infiniband/core/ucma.o
+  LD [M]  drivers/infiniband/core/ib_core.o
+  LD [M]  drivers/infiniband/core/ib_cm.o
+  LD [M]  drivers/infiniband/core/iw_cm.o
+  LD [M]  drivers/infiniband/core/rdma_cm.o
+  LD [M]  drivers/infiniband/core/ib_umad.o
+  LD [M]  drivers/infiniband/core/ib_uverbs.o
+  LD [M]  drivers/infiniband/core/rdma_ucm.o
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  GEN     .vmlinux.objs
+  MODPOST Module.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  BTF     .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  BTFIDS  vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  CC      arch/x86/boot/version.o
+  VOFFSET arch/x86/boot/compressed/../voffset.h
+  OBJCOPY arch/x86/boot/compressed/vmlinux.bin
+  RELOCS  arch/x86/boot/compressed/vmlinux.relocs
+  CC      arch/x86/boot/compressed/kaslr.o
+  CC      arch/x86/boot/compressed/misc.o
+  GZIP    arch/x86/boot/compressed/vmlinux.bin.gz
+  LD [M]  arch/x86/crypto/twofish-x86_64.ko
+  LD [M]  arch/x86/crypto/twofish-x86_64-3way.ko
+  BTF [M] arch/x86/crypto/twofish-x86_64.ko
+  BTF [M] arch/x86/crypto/twofish-x86_64-3way.ko
+  LD [M]  arch/x86/crypto/twofish-avx-x86_64.ko
+  LD [M]  arch/x86/crypto/serpent-sse2-x86_64.ko
+  BTF [M] arch/x86/crypto/twofish-avx-x86_64.ko
+  BTF [M] arch/x86/crypto/serpent-sse2-x86_64.ko
+  LD [M]  arch/x86/crypto/serpent-avx-x86_64.ko
+  LD [M]  arch/x86/crypto/serpent-avx2.ko
+  BTF [M] arch/x86/crypto/serpent-avx-x86_64.ko
+  BTF [M] arch/x86/crypto/serpent-avx2.ko
+  LD [M]  arch/x86/crypto/des3_ede-x86_64.ko
+  LD [M]  arch/x86/crypto/camellia-x86_64.ko
+  BTF [M] arch/x86/crypto/des3_ede-x86_64.ko
+  BTF [M] arch/x86/crypto/camellia-x86_64.ko
+  LD [M]  arch/x86/crypto/camellia-aesni-avx-x86_64.ko
+  LD [M]  arch/x86/crypto/camellia-aesni-avx2.ko
+  BTF [M] arch/x86/crypto/camellia-aesni-avx-x86_64.ko
+  BTF [M] arch/x86/crypto/camellia-aesni-avx2.ko
+  LD [M]  arch/x86/crypto/blowfish-x86_64.ko
+  LD [M]  arch/x86/crypto/cast5-avx-x86_64.ko
+  BTF [M] arch/x86/crypto/blowfish-x86_64.ko
+  BTF [M] arch/x86/crypto/cast5-avx-x86_64.ko
+  LD [M]  arch/x86/crypto/cast6-avx-x86_64.ko
+  LD [M]  arch/x86/crypto/ghash-clmulni-intel.ko
+  BTF [M] arch/x86/crypto/cast6-avx-x86_64.ko
+  BTF [M] arch/x86/crypto/ghash-clmulni-intel.ko
+  LD [M]  arch/x86/platform/intel/iosf_mbi.ko
+  LD [M]  arch/x86/kvm/kvm.ko
+  BTF [M] arch/x86/platform/intel/iosf_mbi.ko
+  BTF [M] arch/x86/kvm/kvm.ko
+  LD [M]  arch/x86/kvm/kvm-intel.ko
+  BTF [M] arch/x86/kvm/kvm-intel.ko
+  LD [M]  arch/x86/kvm/kvm-amd.ko
+  BTF [M] arch/x86/kvm/kvm-amd.ko
+  LD [M]  kernel/bpf/preload/bpf_preload.ko
+  BTF [M] kernel/bpf/preload/bpf_preload.ko
+  LD [M]  kernel/kheaders.ko
+  BTF [M] kernel/kheaders.ko
+  LD [M]  fs/nfs_common/nfs_acl.ko
+  BTF [M] fs/nfs_common/nfs_acl.ko
+  LD [M]  fs/nfs_common/grace.ko
+  LD [M]  fs/quota/quota_v2.ko
+  BTF [M] fs/nfs_common/grace.ko
+  BTF [M] fs/quota/quota_v2.ko
+  LD [M]  fs/quota/quota_tree.ko
+  LD [M]  fs/nls/nls_cp437.ko
+  BTF [M] fs/quota/quota_tree.ko
+  BTF [M] fs/nls/nls_cp437.ko
+  LD [M]  fs/nls/nls_cp737.ko
+  LD [M]  fs/nls/nls_cp775.ko
+  BTF [M] fs/nls/nls_cp737.ko
+  BTF [M] fs/nls/nls_cp775.ko
+  LD [M]  fs/nls/nls_cp850.ko
+  BTF [M] fs/nls/nls_cp850.ko
+  LD [M]  fs/nls/nls_cp852.ko
+  BTF [M] fs/nls/nls_cp852.ko
+  LD [M]  fs/nls/nls_cp855.ko
+  LD [M]  fs/nls/nls_cp857.ko
+  BTF [M] fs/nls/nls_cp855.ko
+  BTF [M] fs/nls/nls_cp857.ko
+  LD [M]  fs/nls/nls_cp860.ko
+  LD [M]  fs/nls/nls_cp861.ko
+  BTF [M] fs/nls/nls_cp860.ko
+  BTF [M] fs/nls/nls_cp861.ko
+  LD [M]  fs/nls/nls_cp862.ko
+  LD [M]  fs/nls/nls_cp863.ko
+  BTF [M] fs/nls/nls_cp862.ko
+  BTF [M] fs/nls/nls_cp863.ko
+  LD [M]  fs/nls/nls_cp864.ko
+  LD [M]  fs/nls/nls_cp865.ko
+  BTF [M] fs/nls/nls_cp864.ko
+  BTF [M] fs/nls/nls_cp865.ko
+  LD [M]  fs/nls/nls_cp866.ko
+  BTF [M] fs/nls/nls_cp866.ko
+  LD [M]  fs/nls/nls_cp869.ko
+  BTF [M] fs/nls/nls_cp869.ko
+  LD [M]  fs/nls/nls_cp874.ko
+  LD [M]  fs/nls/nls_cp932.ko
+  BTF [M] fs/nls/nls_cp874.ko
+  BTF [M] fs/nls/nls_cp932.ko
+  LD [M]  fs/nls/nls_euc-jp.ko
+  LD [M]  fs/nls/nls_cp936.ko
+  BTF [M] fs/nls/nls_cp936.ko
+  BTF [M] fs/nls/nls_euc-jp.ko
+  LD [M]  fs/nls/nls_cp949.ko
+  LD [M]  fs/nls/nls_cp950.ko
+  BTF [M] fs/nls/nls_cp950.ko
+  BTF [M] fs/nls/nls_cp949.ko
+  LD [M]  fs/nls/nls_cp1250.ko
+  LD [M]  fs/nls/nls_cp1251.ko
+  BTF [M] fs/nls/nls_cp1250.ko
+  BTF [M] fs/nls/nls_cp1251.ko
+  LD [M]  fs/nls/nls_ascii.ko
+  LD [M]  fs/nls/nls_iso8859-1.ko
+  BTF [M] fs/nls/nls_ascii.ko
+  BTF [M] fs/nls/nls_iso8859-1.ko
+  LD [M]  fs/nls/nls_iso8859-2.ko
+  LD [M]  fs/nls/nls_iso8859-3.ko
+  BTF [M] fs/nls/nls_iso8859-2.ko
+  BTF [M] fs/nls/nls_iso8859-3.ko
+  LD [M]  fs/nls/nls_iso8859-4.ko
+  LD [M]  fs/nls/nls_iso8859-5.ko
+  BTF [M] fs/nls/nls_iso8859-5.ko
+  BTF [M] fs/nls/nls_iso8859-4.ko
+  LD [M]  fs/nls/nls_iso8859-6.ko
+  LD [M]  fs/nls/nls_iso8859-7.ko
+  BTF [M] fs/nls/nls_iso8859-6.ko
+  BTF [M] fs/nls/nls_iso8859-7.ko
+  LD [M]  fs/nls/nls_cp1255.ko
+  LD [M]  fs/nls/nls_iso8859-9.ko
+  BTF [M] fs/nls/nls_cp1255.ko
+  BTF [M] fs/nls/nls_iso8859-9.ko
+  LD [M]  fs/nls/nls_iso8859-13.ko
+  LD [M]  fs/nls/nls_iso8859-14.ko
+  BTF [M] fs/nls/nls_iso8859-13.ko
+  BTF [M] fs/nls/nls_iso8859-14.ko
+  LD [M]  fs/nls/nls_iso8859-15.ko
+  LD [M]  fs/nls/nls_koi8-r.ko
+  BTF [M] fs/nls/nls_iso8859-15.ko
+  BTF [M] fs/nls/nls_koi8-r.ko
+  MKPIGGY arch/x86/boot/compressed/piggy.S
+  AS      arch/x86/boot/compressed/piggy.o
+  LD      arch/x86/boot/compressed/vmlinux
+  LD [M]  fs/nls/nls_koi8-u.ko
+  LD [M]  fs/nls/nls_koi8-ru.ko
+  BTF [M] fs/nls/nls_koi8-u.ko
+  BTF [M] fs/nls/nls_koi8-ru.ko
+  ZOFFSET arch/x86/boot/zoffset.h
+  OBJCOPY arch/x86/boot/vmlinux.bin
+  AS      arch/x86/boot/header.o
+  LD      arch/x86/boot/setup.elf
+  LD [M]  fs/nls/nls_utf8.ko
+  LD [M]  fs/nls/mac-celtic.ko
+  OBJCOPY arch/x86/boot/setup.bin
+  BTF [M] fs/nls/nls_utf8.ko
+  BUILD   arch/x86/boot/bzImage
+  BTF [M] fs/nls/mac-celtic.ko
+Kernel: arch/x86/boot/bzImage is ready  (#33)
+  LD [M]  fs/nls/mac-centeuro.ko
+  BTF [M] fs/nls/mac-centeuro.ko
+  LD [M]  fs/nls/mac-croatian.ko
+  LD [M]  fs/nls/mac-cyrillic.ko
+  BTF [M] fs/nls/mac-croatian.ko
+  BTF [M] fs/nls/mac-cyrillic.ko
+  LD [M]  fs/nls/mac-gaelic.ko
+  BTF [M] fs/nls/mac-gaelic.ko
+  LD [M]  fs/nls/mac-greek.ko
+  LD [M]  fs/nls/mac-iceland.ko
+  BTF [M] fs/nls/mac-greek.ko
+  BTF [M] fs/nls/mac-iceland.ko
+  LD [M]  fs/nls/mac-inuit.ko
+  BTF [M] fs/nls/mac-inuit.ko
+  LD [M]  fs/nls/mac-romanian.ko
+  LD [M]  fs/nls/mac-roman.ko
+  BTF [M] fs/nls/mac-romanian.ko
+  BTF [M] fs/nls/mac-roman.ko
+  LD [M]  fs/nls/mac-turkish.ko
+  BTF [M] fs/nls/mac-turkish.ko
+  LD [M]  fs/nls/nls_ucs2_utils.ko
+  LD [M]  fs/pstore/ramoops.ko
+  BTF [M] fs/nls/nls_ucs2_utils.ko
+  BTF [M] fs/pstore/ramoops.ko
+  LD [M]  fs/binfmt_misc.ko
+  BTF [M] fs/binfmt_misc.ko
+  LD [M]  fs/configfs/configfs.ko
+  LD [M]  fs/squashfs/squashfs.ko
+  BTF [M] fs/configfs/configfs.ko
+  BTF [M] fs/squashfs/squashfs.ko
+  LD [M]  fs/fat/fat.ko
+  BTF [M] fs/fat/fat.ko
+  LD [M]  fs/fat/vfat.ko
+  BTF [M] fs/fat/vfat.ko
+  LD [M]  fs/fat/msdos.ko
+  BTF [M] fs/fat/msdos.ko
+  LD [M]  fs/isofs/isofs.ko
+  BTF [M] fs/isofs/isofs.ko
+  LD [M]  fs/nfs/nfsv4.ko
+  LD [M]  fs/nfs/filelayout/nfs_layout_nfsv41_files.ko
+  BTF [M] fs/nfs/filelayout/nfs_layout_nfsv41_files.ko
+  LD [M]  fs/nfs/blocklayout/blocklayoutdriver.ko
+  BTF [M] fs/nfs/blocklayout/blocklayoutdriver.ko
+  BTF [M] fs/nfs/nfsv4.ko
+  LD [M]  fs/nfs/flexfilelayout/nfs_layout_flexfiles.ko
+  BTF [M] fs/nfs/flexfilelayout/nfs_layout_flexfiles.ko
+  LD [M]  fs/nfsd/nfsd.ko
+  BTF [M] fs/nfsd/nfsd.ko
+  LD [M]  fs/lockd/lockd.ko
+  BTF [M] fs/lockd/lockd.ko
+  LD [M]  fs/smb/common/cifs_md4.ko
+  BTF [M] fs/smb/common/cifs_md4.ko
+  LD [M]  fs/smb/client/cifs.ko
+  LD [M]  fs/ntfs3/ntfs3.ko
+  BTF [M] fs/ntfs3/ntfs3.ko
+  LD [M]  fs/ufs/ufs.ko
+  BTF [M] fs/smb/client/cifs.ko
+  BTF [M] fs/ufs/ufs.ko
+  LD [M]  fs/fuse/fuse.ko
+  LD [M]  fs/fuse/cuse.ko
+  BTF [M] fs/fuse/cuse.ko
+  BTF [M] fs/fuse/fuse.ko
+  LD [M]  fs/fuse/virtiofs.ko
+  BTF [M] fs/fuse/virtiofs.ko
+  LD [M]  fs/udf/udf.ko
+  BTF [M] fs/udf/udf.ko
+  LD [M]  fs/cachefiles/cachefiles.ko
+  BTF [M] fs/cachefiles/cachefiles.ko
+  LD [M]  fs/btrfs/btrfs.ko
+  LD [M]  fs/ceph/ceph.ko
+  LD [M]  fs/efivarfs/efivarfs.ko
+  BTF [M] fs/ceph/ceph.ko
+  BTF [M] fs/efivarfs/efivarfs.ko
+  BTF [M] fs/btrfs/btrfs.ko
+  LD [M]  fs/erofs/erofs.ko
+  BTF [M] fs/erofs/erofs.ko
+  LD [M]  security/keys/trusted-keys/trusted.ko
+  BTF [M] security/keys/trusted-keys/trusted.ko
+  LD [M]  security/keys/encrypted-keys/encrypted-keys.ko
+  BTF [M] security/keys/encrypted-keys/encrypted-keys.ko
+  LD [M]  crypto/asymmetric_keys/pkcs8_key_parser.ko
+  BTF [M] crypto/asymmetric_keys/pkcs8_key_parser.ko
+  LD [M]  crypto/asymmetric_keys/pkcs7_test_key.ko
+  BTF [M] crypto/asymmetric_keys/pkcs7_test_key.ko
+  LD [M]  crypto/echainiv.ko
+  LD [M]  crypto/crypto_user.ko
+  BTF [M] crypto/echainiv.ko
+  LD [M]  crypto/cmac.ko
+  BTF [M] crypto/crypto_user.ko
+  BTF [M] crypto/cmac.ko
+  LD [M]  crypto/xcbc.ko
+  BTF [M] crypto/xcbc.ko
+  LD [M]  crypto/md4.ko
+  BTF [M] crypto/md4.ko
+  LD [M]  crypto/rmd160.ko
+  BTF [M] crypto/rmd160.ko
+  LD [M]  crypto/wp512.ko
+  BTF [M] crypto/wp512.ko
+  LD [M]  crypto/blake2b.ko
+  LD [M]  crypto/pcbc.ko
+  BTF [M] crypto/blake2b.ko
+  BTF [M] crypto/pcbc.ko
+  LD [M]  crypto/lrw.ko
+  LD [M]  crypto/gcm.ko
+  LD [M]  crypto/ccm.ko
+  BTF [M] crypto/lrw.ko
+  BTF [M] crypto/gcm.ko
+  BTF [M] crypto/ccm.ko
+  LD [M]  crypto/chacha20poly1305.ko
+  LD [M]  crypto/pcrypt.ko
+  BTF [M] crypto/chacha20poly1305.ko
+  LD [M]  crypto/des_generic.ko
+  BTF [M] crypto/pcrypt.ko
+  BTF [M] crypto/des_generic.ko
+  LD [M]  crypto/fcrypt.ko
+  LD [M]  crypto/blowfish_generic.ko
+  BTF [M] crypto/fcrypt.ko
+  LD [M]  crypto/blowfish_common.ko
+  BTF [M] crypto/blowfish_generic.ko
+  BTF [M] crypto/blowfish_common.ko
+  LD [M]  crypto/twofish_generic.ko
+  BTF [M] crypto/twofish_generic.ko
+  LD [M]  crypto/twofish_common.ko
+  LD [M]  crypto/serpent_generic.ko
+  BTF [M] crypto/twofish_common.ko
+  BTF [M] crypto/serpent_generic.ko
+  LD [M]  crypto/camellia_generic.ko
+  LD [M]  crypto/cast_common.ko
+  LD [M]  crypto/cast5_generic.ko
+  BTF [M] crypto/camellia_generic.ko
+  BTF [M] crypto/cast_common.ko
+  BTF [M] crypto/cast5_generic.ko
+  LD [M]  crypto/cast6_generic.ko
+  LD [M]  crypto/arc4.ko
+  LD [M]  crypto/tea.ko
+  BTF [M] crypto/cast6_generic.ko
+  BTF [M] crypto/arc4.ko
+  BTF [M] crypto/tea.ko
+  LD [M]  crypto/khazad.ko
+  LD [M]  crypto/anubis.ko
+  LD [M]  crypto/seed.ko
+  BTF [M] crypto/khazad.ko
+  BTF [M] crypto/anubis.ko
+  BTF [M] crypto/seed.ko
+  LD [M]  crypto/chacha.ko
+  LD [M]  crypto/michael_mic.ko
+  LD [M]  crypto/crc32-cryptoapi.ko
+  BTF [M] crypto/chacha.ko
+  BTF [M] crypto/michael_mic.ko
+  BTF [M] crypto/crc32-cryptoapi.ko
+  LD [M]  crypto/authenc.ko
+  LD [M]  crypto/authencesn.ko
+  BTF [M] crypto/authenc.ko
+  LD [M]  crypto/krb5enc.ko
+  BTF [M] crypto/authencesn.ko
+  BTF [M] crypto/krb5enc.ko
+  LD [M]  crypto/lz4.ko
+  BTF [M] crypto/lz4.ko
+  LD [M]  crypto/lz4hc.ko
+  BTF [M] crypto/lz4hc.ko
+  LD [M]  crypto/xxhash_generic.ko
+  BTF [M] crypto/xxhash_generic.ko
+  LD [M]  crypto/af_alg.ko
+  LD [M]  crypto/algif_hash.ko
+  BTF [M] crypto/af_alg.ko
+  BTF [M] crypto/algif_hash.ko
+  LD [M]  crypto/algif_skcipher.ko
+  BTF [M] crypto/algif_skcipher.ko
+  LD [M]  crypto/algif_rng.ko
+  LD [M]  crypto/algif_aead.ko
+  BTF [M] crypto/algif_rng.ko
+  BTF [M] crypto/algif_aead.ko
+  LD [M]  crypto/zstd.ko
+  BTF [M] crypto/zstd.ko
+  LD [M]  crypto/essiv.ko
+  LD [M]  crypto/xor.ko
+  BTF [M] crypto/xor.ko
+  BTF [M] crypto/essiv.ko
+  LD [M]  crypto/async_tx/async_tx.ko
+  BTF [M] crypto/async_tx/async_tx.ko
+  LD [M]  crypto/async_tx/async_memcpy.ko
+  LD [M]  crypto/async_tx/async_xor.ko
+  BTF [M] crypto/async_tx/async_memcpy.ko
+  LD [M]  crypto/async_tx/async_pq.ko
+  BTF [M] crypto/async_tx/async_xor.ko
+  BTF [M] crypto/async_tx/async_pq.ko
+  LD [M]  crypto/async_tx/async_raid6_recov.ko
+  BTF [M] crypto/async_tx/async_raid6_recov.ko
+  LD [M]  crypto/krb5/krb5.ko
+  BTF [M] crypto/krb5/krb5.ko
+  LD [M]  lib/crc/crc-itu-t.ko
+  BTF [M] lib/crc/crc-itu-t.ko
+  LD [M]  lib/crypto/libarc4.ko
+  LD [M]  lib/crypto/libblake2b.ko
+  LD [M]  lib/crypto/libchacha.ko
+  BTF [M] lib/crypto/libarc4.ko
+  BTF [M] lib/crypto/libblake2b.ko
+  BTF [M] lib/crypto/libchacha.ko
+  LD [M]  lib/crypto/libchacha20poly1305.ko
+  LD [M]  lib/crypto/libcurve25519.ko
+  BTF [M] lib/crypto/libchacha20poly1305.ko
+  LD [M]  lib/crypto/libdes.ko
+  BTF [M] lib/crypto/libcurve25519.ko
+  BTF [M] lib/crypto/libdes.ko
+  LD [M]  lib/crypto/libpoly1305.ko
+  LD [M]  lib/zstd/zstd_compress.ko
+  LD [M]  lib/test_lockup.ko
+  BTF [M] lib/crypto/libpoly1305.ko
+  BTF [M] lib/test_lockup.ko
+  BTF [M] lib/zstd/zstd_compress.ko
+  LD [M]  lib/reed_solomon/reed_solomon.ko
+  LD [M]  lib/lz4/lz4_compress.ko
+  BTF [M] lib/reed_solomon/reed_solomon.ko
+  BTF [M] lib/lz4/lz4_compress.ko
+  LD [M]  lib/lz4/lz4hc_compress.ko
+  BTF [M] lib/lz4/lz4hc_compress.ko
+  LD [M]  lib/lz4/lz4_decompress.ko
+  BTF [M] lib/lz4/lz4_decompress.ko
+  LD [M]  lib/raid6/raid6_pq.ko
+  BTF [M] lib/raid6/raid6_pq.ko
+  LD [M]  lib/ts_kmp.ko
+  BTF [M] lib/ts_kmp.ko
+  LD [M]  lib/ts_bm.ko
+  BTF [M] lib/ts_bm.ko
+  LD [M]  lib/ts_fsm.ko
+  BTF [M] lib/ts_fsm.ko
+  LD [M]  lib/lru_cache.ko
+  BTF [M] lib/lru_cache.ko
+  LD [M]  lib/asn1_encoder.ko
+  LD [M]  drivers/pci/hotplug/cpcihp_generic.ko
+  BTF [M] lib/asn1_encoder.ko
+  BTF [M] drivers/pci/hotplug/cpcihp_generic.ko
+  LD [M]  drivers/pci/hotplug/acpiphp_ibm.ko
+  BTF [M] drivers/pci/hotplug/acpiphp_ibm.ko
+  LD [M]  drivers/pci/pci-stub.ko
+  LD [M]  drivers/video/backlight/lcd.ko
+  BTF [M] drivers/pci/pci-stub.ko
+  BTF [M] drivers/video/backlight/lcd.ko
+  LD [M]  drivers/video/backlight/backlight.ko
+  BTF [M] drivers/video/backlight/backlight.ko
+  LD [M]  drivers/video/fbdev/core/fb.ko
+  LD [M]  drivers/video/fbdev/core/cfbfillrect.ko
+  BTF [M] drivers/video/fbdev/core/cfbfillrect.ko
+  BTF [M] drivers/video/fbdev/core/fb.ko
+  LD [M]  drivers/video/fbdev/core/cfbcopyarea.ko
+  BTF [M] drivers/video/fbdev/core/cfbcopyarea.ko
+  LD [M]  drivers/video/fbdev/core/cfbimgblt.ko
+  LD [M]  drivers/video/fbdev/core/fb_io_fops.ko
+  BTF [M] drivers/video/fbdev/core/cfbimgblt.ko
+  BTF [M] drivers/video/fbdev/core/fb_io_fops.ko
+  LD [M]  drivers/video/fbdev/core/sysfillrect.ko
+  BTF [M] drivers/video/fbdev/core/sysfillrect.ko
+  LD [M]  drivers/video/fbdev/core/syscopyarea.ko
+  LD [M]  drivers/video/fbdev/core/sysimgblt.ko
+  BTF [M] drivers/video/fbdev/core/syscopyarea.ko
+  BTF [M] drivers/video/fbdev/core/sysimgblt.ko
+  LD [M]  drivers/video/fbdev/core/fb_sys_fops.ko
+  BTF [M] drivers/video/fbdev/core/fb_sys_fops.ko
+  LD [M]  drivers/char/ipmi/ipmi_msghandler.ko
+  LD [M]  drivers/char/ipmi/ipmi_devintf.ko
+  BTF [M] drivers/char/ipmi/ipmi_devintf.ko
+  BTF [M] drivers/char/ipmi/ipmi_msghandler.ko
+  LD [M]  drivers/char/ipmi/ipmi_si.ko
+  BTF [M] drivers/char/ipmi/ipmi_si.ko
+  LD [M]  drivers/char/ipmi/ipmi_ssif.ko
+  LD [M]  drivers/char/ipmi/ipmi_watchdog.ko
+  BTF [M] drivers/char/ipmi/ipmi_watchdog.ko
+  BTF [M] drivers/char/ipmi/ipmi_ssif.ko
+  LD [M]  drivers/char/ipmi/ipmi_poweroff.ko
+  LD [M]  drivers/acpi/acpi_ipmi.ko
+  BTF [M] drivers/char/ipmi/ipmi_poweroff.ko
+  BTF [M] drivers/acpi/acpi_ipmi.ko
+  LD [M]  drivers/acpi/ac.ko
+  BTF [M] drivers/acpi/ac.ko
+  LD [M]  drivers/acpi/button.ko
+  LD [M]  drivers/acpi/video.ko
+  BTF [M] drivers/acpi/button.ko
+  BTF [M] drivers/acpi/video.ko
+  LD [M]  drivers/acpi/thermal.ko
+  BTF [M] drivers/acpi/thermal.ko
+  LD [M]  drivers/acpi/acpi_pad.ko
+  BTF [M] drivers/acpi/acpi_pad.ko
+  LD [M]  drivers/acpi/acpi_extlog.ko
+  BTF [M] drivers/acpi/acpi_extlog.ko
+  LD [M]  drivers/dma/ioat/ioatdma.ko
+  BTF [M] drivers/dma/ioat/ioatdma.ko
+  LD [M]  drivers/virtio/virtio_mmio.ko
+  BTF [M] drivers/virtio/virtio_mmio.ko
+  LD [M]  drivers/virtio/virtio_balloon.ko
+  BTF [M] drivers/virtio/virtio_balloon.ko
+  LD [M]  drivers/virtio/virtio_mem.ko
+  BTF [M] drivers/virtio/virtio_mem.ko
+  LD [M]  drivers/virtio/virtio_dma_buf.ko
+  BTF [M] drivers/virtio/virtio_dma_buf.ko
+  LD [M]  drivers/xen/xen-pciback/xen-pciback.ko
+  BTF [M] drivers/xen/xen-pciback/xen-pciback.ko
+  LD [M]  drivers/xen/xen-evtchn.ko
+  BTF [M] drivers/xen/xen-evtchn.ko
+  LD [M]  drivers/xen/xen-gntdev.ko
+  BTF [M] drivers/xen/xen-gntdev.ko
+  LD [M]  drivers/xen/xen-gntalloc.ko
+  BTF [M] drivers/xen/xen-gntalloc.ko
+  LD [M]  drivers/xen/xenfs/xenfs.ko
+  BTF [M] drivers/xen/xenfs/xenfs.ko
+  LD [M]  drivers/xen/xen-privcmd.ko
+  BTF [M] drivers/xen/xen-privcmd.ko
+  LD [M]  drivers/tty/serial/8250/8250_exar.ko
+  BTF [M] drivers/tty/serial/8250/8250_exar.ko
+  LD [M]  drivers/char/agp/intel-gtt.ko
+  BTF [M] drivers/char/agp/intel-gtt.ko
+  LD [M]  drivers/char/nvram.ko
+  BTF [M] drivers/char/nvram.ko
+  LD [M]  drivers/char/hw_random/rng-core.ko
+  BTF [M] drivers/char/hw_random/rng-core.ko
+  LD [M]  drivers/char/hw_random/intel-rng.ko
+  BTF [M] drivers/char/hw_random/intel-rng.ko
+  LD [M]  drivers/char/hw_random/amd-rng.ko
+  BTF [M] drivers/char/hw_random/amd-rng.ko
+  LD [M]  drivers/char/hangcheck-timer.ko
+  BTF [M] drivers/char/hangcheck-timer.ko
+  LD [M]  drivers/iommu/virtio-iommu.ko
+  BTF [M] drivers/iommu/virtio-iommu.ko
+  LD [M]  drivers/gpu/drm/clients/drm_client_lib.ko
+  BTF [M] drivers/gpu/drm/clients/drm_client_lib.ko
+  LD [M]  drivers/gpu/drm/display/drm_display_helper.ko
+  BTF [M] drivers/gpu/drm/display/drm_display_helper.ko
+  LD [M]  drivers/gpu/drm/sysfb/drm_sysfb_helper.ko
+  BTF [M] drivers/gpu/drm/sysfb/drm_sysfb_helper.ko
+  LD [M]  drivers/gpu/drm/sysfb/simpledrm.ko
+  BTF [M] drivers/gpu/drm/sysfb/simpledrm.ko
+  LD [M]  drivers/gpu/drm/tiny/bochs.ko
+  BTF [M] drivers/gpu/drm/tiny/bochs.ko
+  LD [M]  drivers/gpu/drm/drm.ko
+  LD [M]  drivers/gpu/drm/drm_panel_orientation_quirks.ko
+  BTF [M] drivers/gpu/drm/drm_panel_orientation_quirks.ko
+  BTF [M] drivers/gpu/drm/drm.ko
+  LD [M]  drivers/gpu/drm/drm_buddy.ko
+  BTF [M] drivers/gpu/drm/drm_buddy.ko
+  LD [M]  drivers/gpu/drm/drm_shmem_helper.ko
+  BTF [M] drivers/gpu/drm/drm_shmem_helper.ko
+  LD [M]  drivers/gpu/drm/drm_ttm_helper.ko
+  BTF [M] drivers/gpu/drm/drm_ttm_helper.ko
+  LD [M]  drivers/gpu/drm/drm_kms_helper.ko
+  BTF [M] drivers/gpu/drm/drm_kms_helper.ko
+  LD [M]  drivers/gpu/drm/ttm/ttm.ko
+  LD [M]  drivers/gpu/drm/i915/i915.ko
+  BTF [M] drivers/gpu/drm/ttm/ttm.ko
+  LD [M]  drivers/gpu/drm/vmwgfx/vmwgfx.ko
+  LD [M]  drivers/gpu/drm/virtio/virtio-gpu.ko
+  BTF [M] drivers/gpu/drm/vmwgfx/vmwgfx.ko
+  BTF [M] drivers/gpu/drm/virtio/virtio-gpu.ko
+  LD [M]  drivers/block/brd.ko
+  BTF [M] drivers/block/brd.ko
+  LD [M]  drivers/block/nbd.ko
+  LD [M]  drivers/block/drbd/drbd.ko
+  BTF [M] drivers/block/nbd.ko
+  BTF [M] drivers/block/drbd/drbd.ko
+  LD [M]  drivers/block/rbd.ko
+  BTF [M] drivers/block/rbd.ko
+  BTF [M] drivers/gpu/drm/i915/i915.ko
+  LD [M]  drivers/block/zram/zram.ko
+  BTF [M] drivers/block/zram/zram.ko
+  LD [M]  drivers/block/null_blk/null_blk.ko
+  BTF [M] drivers/block/null_blk/null_blk.ko
+  LD [M]  drivers/misc/eeprom/eeprom_93cx6.ko
+  BTF [M] drivers/misc/eeprom/eeprom_93cx6.ko
+  LD [M]  drivers/misc/vmw_balloon.ko
+  BTF [M] drivers/misc/vmw_balloon.ko
+  LD [M]  drivers/misc/vmw_vmci/vmw_vmci.ko
+  BTF [M] drivers/misc/vmw_vmci/vmw_vmci.ko
+  LD [M]  drivers/mfd/mfd-core.ko
+  BTF [M] drivers/mfd/mfd-core.ko
+  LD [M]  drivers/mfd/lpc_sch.ko
+  BTF [M] drivers/mfd/lpc_sch.ko
+  LD [M]  drivers/mfd/lpc_ich.ko
+  BTF [M] drivers/mfd/lpc_ich.ko
+  LD [M]  drivers/dax/device_dax.ko
+  BTF [M] drivers/dax/device_dax.ko
+  LD [M]  drivers/dax/kmem.ko
+  BTF [M] drivers/dax/kmem.ko
+  LD [M]  drivers/dax/dax_pmem.ko
+  BTF [M] drivers/dax/dax_pmem.ko
+  LD [M]  drivers/scsi/scsi_mod.ko
+  BTF [M] drivers/scsi/scsi_mod.ko
+  LD [M]  drivers/scsi/scsi_common.ko
+  BTF [M] drivers/scsi/scsi_common.ko
+  LD [M]  drivers/scsi/raid_class.ko
+  LD [M]  drivers/scsi/scsi_transport_iscsi.ko
+  BTF [M] drivers/scsi/raid_class.ko
+  BTF [M] drivers/scsi/scsi_transport_iscsi.ko
+  LD [M]  drivers/scsi/scsi_transport_sas.ko
+  BTF [M] drivers/scsi/scsi_transport_sas.ko
+  LD [M]  drivers/scsi/libiscsi.ko
+  BTF [M] drivers/scsi/libiscsi.ko
+  LD [M]  drivers/scsi/libiscsi_tcp.ko
+  BTF [M] drivers/scsi/libiscsi_tcp.ko
+  LD [M]  drivers/scsi/iscsi_tcp.ko
+  BTF [M] drivers/scsi/iscsi_tcp.ko
+  LD [M]  drivers/scsi/iscsi_boot_sysfs.ko
+  BTF [M] drivers/scsi/iscsi_boot_sysfs.ko
+  LD [M]  drivers/scsi/smartpqi/smartpqi.ko
+  BTF [M] drivers/scsi/smartpqi/smartpqi.ko
+  LD [M]  drivers/scsi/mpt3sas/mpt3sas.ko
+  BTF [M] drivers/scsi/mpt3sas/mpt3sas.ko
+  LD [M]  drivers/scsi/virtio_scsi.ko
+  BTF [M] drivers/scsi/virtio_scsi.ko
+  LD [M]  drivers/scsi/vmw_pvscsi.ko
+  LD [M]  drivers/scsi/xen-scsifront.ko
+  BTF [M] drivers/scsi/vmw_pvscsi.ko
+  BTF [M] drivers/scsi/xen-scsifront.ko
+  LD [M]  drivers/scsi/st.ko
+  LD [M]  drivers/scsi/sd_mod.ko
+  BTF [M] drivers/scsi/st.ko
+  BTF [M] drivers/scsi/sd_mod.ko
+  LD [M]  drivers/scsi/sr_mod.ko
+  LD [M]  drivers/scsi/sg.ko
+  BTF [M] drivers/scsi/sr_mod.ko
+  BTF [M] drivers/scsi/sg.ko
+  LD [M]  drivers/scsi/ch.ko
+  LD [M]  drivers/nvme/host/nvme-fabrics.ko
+  BTF [M] drivers/scsi/ch.ko
+  BTF [M] drivers/nvme/host/nvme-fabrics.ko
+  LD [M]  drivers/nvme/host/nvme-tcp.ko
+  LD [M]  drivers/net/phy/mdio-bus.ko
+  BTF [M] drivers/nvme/host/nvme-tcp.ko
+  LD [M]  drivers/net/phy/libphy.ko
+  BTF [M] drivers/net/phy/mdio-bus.ko
+  BTF [M] drivers/net/phy/libphy.ko
+  LD [M]  drivers/net/phy/mdio_devres.ko
+  LD [M]  drivers/net/phy/fixed_phy.ko
+  BTF [M] drivers/net/phy/mdio_devres.ko
+  BTF [M] drivers/net/phy/fixed_phy.ko
+  LD [M]  drivers/net/phy/realtek/realtek.ko
+  BTF [M] drivers/net/phy/realtek/realtek.ko
+  LD [M]  drivers/net/mdio/acpi_mdio.ko
+  LD [M]  drivers/net/mdio/fwnode_mdio.ko
+  BTF [M] drivers/net/mdio/acpi_mdio.ko
+  BTF [M] drivers/net/mdio/fwnode_mdio.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie.ko
+  BTF [M] drivers/net/ethernet/intel/libie/libie.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie_adminq.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie_fwlog.ko
+  BTF [M] drivers/net/ethernet/intel/libie/libie_adminq.ko
+  BTF [M] drivers/net/ethernet/intel/libie/libie_fwlog.ko
+  LD [M]  drivers/net/ethernet/intel/libeth/libeth.ko
+  BTF [M] drivers/net/ethernet/intel/libeth/libeth.ko
+  LD [M]  drivers/net/ethernet/intel/e1000/e1000.ko
+  LD [M]  drivers/net/ethernet/intel/e1000e/e1000e.ko
+  BTF [M] drivers/net/ethernet/intel/e1000/e1000.ko
+  BTF [M] drivers/net/ethernet/intel/e1000e/e1000e.ko
+  LD [M]  drivers/net/ethernet/intel/igb/igb.ko
+  BTF [M] drivers/net/ethernet/intel/igb/igb.ko
+  LD [M]  drivers/net/ethernet/intel/igc/igc.ko
+  BTF [M] drivers/net/ethernet/intel/igc/igc.ko
+  LD [M]  drivers/net/ethernet/intel/ixgbe/ixgbe.ko
+  LD [M]  drivers/net/ethernet/intel/ixgbevf/ixgbevf.ko
+  BTF [M] drivers/net/ethernet/intel/ixgbe/ixgbe.ko
+  BTF [M] drivers/net/ethernet/intel/ixgbevf/ixgbevf.ko
+  LD [M]  drivers/net/ethernet/intel/i40e/i40e.ko
+  LD [M]  drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
+  BTF [M] drivers/net/ethernet/intel/i40e/i40e.ko
+  LD [M]  drivers/net/ethernet/mellanox/mlxfw/mlxfw.ko
+  BTF [M] drivers/net/ethernet/mellanox/mlxfw/mlxfw.ko
+  LD [M]  drivers/net/ethernet/realtek/r8169.ko
+  BTF [M] drivers/net/ethernet/realtek/r8169.ko
+  LD [M]  drivers/net/bonding/bonding.ko
+  BTF [M] drivers/net/bonding/bonding.ko
+  LD [M]  drivers/net/ipvlan/ipvlan.ko
+  BTF [M] drivers/net/ipvlan/ipvlan.ko
+  BTF [M] drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
+  LD [M]  drivers/net/ipvlan/ipvtap.ko
+  BTF [M] drivers/net/ipvlan/ipvtap.ko
+  LD [M]  drivers/net/dummy.ko
+  BTF [M] drivers/net/dummy.ko
+  LD [M]  drivers/net/wireguard/wireguard.ko
+  LD [M]  drivers/net/ifb.ko
+  BTF [M] drivers/net/ifb.ko
+  BTF [M] drivers/net/wireguard/wireguard.ko
+  LD [M]  drivers/net/macvlan.ko
+  BTF [M] drivers/net/macvlan.ko
+  LD [M]  drivers/net/macvtap.ko
+  BTF [M] drivers/net/macvtap.ko
+  LD [M]  drivers/net/mdio.ko
+  BTF [M] drivers/net/mdio.ko
+  LD [M]  drivers/net/team/team.ko
+  BTF [M] drivers/net/team/team.ko
+  LD [M]  drivers/net/team/team_mode_broadcast.ko
+  BTF [M] drivers/net/team/team_mode_broadcast.ko
+  LD [M]  drivers/net/team/team_mode_roundrobin.ko
+  BTF [M] drivers/net/team/team_mode_roundrobin.ko
+  LD [M]  drivers/net/team/team_mode_activebackup.ko
+  BTF [M] drivers/net/team/team_mode_activebackup.ko
+  LD [M]  drivers/net/team/team_mode_loadbalance.ko
+  BTF [M] drivers/net/team/team_mode_loadbalance.ko
+  LD [M]  drivers/net/tap.ko
+  BTF [M] drivers/net/tap.ko
+  LD [M]  drivers/net/vxlan/vxlan.ko
+  BTF [M] drivers/net/vxlan/vxlan.ko
+  LD [M]  drivers/net/geneve.ko
+  BTF [M] drivers/net/geneve.ko
+  LD [M]  drivers/net/nlmon.ko
+  BTF [M] drivers/net/nlmon.ko
+  LD [M]  drivers/net/vrf.ko
+  BTF [M] drivers/net/vrf.ko
+  LD [M]  drivers/net/can/dev/can-dev.ko
+  BTF [M] drivers/net/can/dev/can-dev.ko
+  LD [M]  drivers/net/can/vcan.ko
+  BTF [M] drivers/net/can/vcan.ko
+  LD [M]  drivers/net/ppp/ppp_generic.ko
+  LD [M]  drivers/net/ppp/ppp_async.ko
+  BTF [M] drivers/net/ppp/ppp_async.ko
+  BTF [M] drivers/net/ppp/ppp_generic.ko
+  LD [M]  drivers/net/ppp/bsd_comp.ko
+  LD [M]  drivers/net/ppp/ppp_deflate.ko
+  BTF [M] drivers/net/ppp/bsd_comp.ko
+  BTF [M] drivers/net/ppp/ppp_deflate.ko
+  LD [M]  drivers/net/ppp/ppp_mppe.ko
+  BTF [M] drivers/net/ppp/ppp_mppe.ko
+  LD [M]  drivers/net/ppp/ppp_synctty.ko
+  BTF [M] drivers/net/ppp/ppp_synctty.ko
+  LD [M]  drivers/net/ppp/pppox.ko
+  BTF [M] drivers/net/ppp/pppox.ko
+  LD [M]  drivers/net/ppp/pppoe.ko
+  BTF [M] drivers/net/ppp/pppoe.ko
+  LD [M]  drivers/net/slip/slhc.ko
+  BTF [M] drivers/net/slip/slhc.ko
+  LD [M]  drivers/net/vmxnet3/vmxnet3.ko
+  BTF [M] drivers/net/vmxnet3/vmxnet3.ko
+  LD [M]  drivers/net/xen-netback/xen-netback.ko
+  BTF [M] drivers/net/xen-netback/xen-netback.ko
+  LD [M]  drivers/net/netdevsim/netdevsim.ko
+  BTF [M] drivers/net/netdevsim/netdevsim.ko
+  LD [M]  drivers/cdrom/cdrom.ko
+  BTF [M] drivers/cdrom/cdrom.ko
+  LD [M]  drivers/usb/host/ehci-hcd.ko
+  BTF [M] drivers/usb/host/ehci-hcd.ko
+  LD [M]  drivers/usb/host/ehci-pci.ko
+  BTF [M] drivers/usb/host/ehci-pci.ko
+  LD [M]  drivers/usb/host/ehci-platform.ko
+  BTF [M] drivers/usb/host/ehci-platform.ko
+  LD [M]  drivers/usb/host/ohci-hcd.ko
+  BTF [M] drivers/usb/host/ohci-hcd.ko
+  LD [M]  drivers/usb/host/ohci-pci.ko
+  BTF [M] drivers/usb/host/ohci-pci.ko
+  LD [M]  drivers/usb/host/ohci-platform.ko
+  BTF [M] drivers/usb/host/ohci-platform.ko
+  LD [M]  drivers/usb/host/uhci-hcd.ko
+  BTF [M] drivers/usb/host/uhci-hcd.ko
+  LD [M]  drivers/usb/host/xhci-hcd.ko
+  BTF [M] drivers/usb/host/xhci-hcd.ko
+  LD [M]  drivers/usb/host/xhci-pci.ko
+  BTF [M] drivers/usb/host/xhci-pci.ko
+  LD [M]  drivers/usb/host/xhci-plat-hcd.ko
+  BTF [M] drivers/usb/host/xhci-plat-hcd.ko
+  LD [M]  drivers/usb/common/usb-common.ko
+  LD [M]  drivers/usb/core/usbcore.ko
+  BTF [M] drivers/usb/common/usb-common.ko
+  LD [M]  drivers/usb/mon/usbmon.ko
+  BTF [M] drivers/usb/core/usbcore.ko
+  BTF [M] drivers/usb/mon/usbmon.ko
+  LD [M]  drivers/usb/class/cdc-acm.ko
+  BTF [M] drivers/usb/class/cdc-acm.ko
+  LD [M]  drivers/usb/storage/uas.ko
+  BTF [M] drivers/usb/storage/uas.ko
+  LD [M]  drivers/usb/storage/usb-storage.ko
+  LD [M]  drivers/usb/serial/usbserial.ko
+  BTF [M] drivers/usb/serial/usbserial.ko
+  BTF [M] drivers/usb/storage/usb-storage.ko
+  LD [M]  drivers/usb/serial/cp210x.ko
+  BTF [M] drivers/usb/serial/cp210x.ko
+  LD [M]  drivers/usb/serial/ftdi_sio.ko
+  LD [M]  drivers/usb/usbip/usbip-core.ko
+  BTF [M] drivers/usb/serial/ftdi_sio.ko
+  BTF [M] drivers/usb/usbip/usbip-core.ko
+  LD [M]  drivers/usb/usbip/vhci-hcd.ko
+  BTF [M] drivers/usb/usbip/vhci-hcd.ko
+  LD [M]  drivers/usb/usbip/usbip-host.ko
+  LD [M]  drivers/input/keyboard/atkbd.ko
+  BTF [M] drivers/usb/usbip/usbip-host.ko
+  BTF [M] drivers/input/keyboard/atkbd.ko
+  LD [M]  drivers/input/mouse/psmouse.ko
+  BTF [M] drivers/input/mouse/psmouse.ko
+  LD [M]  drivers/input/misc/uinput.ko
+  BTF [M] drivers/input/misc/uinput.ko
+  LD [M]  drivers/input/sparse-keymap.ko
+  BTF [M] drivers/input/sparse-keymap.ko
+  LD [M]  drivers/input/vivaldi-fmap.ko
+  BTF [M] drivers/input/vivaldi-fmap.ko
+  LD [M]  drivers/input/mousedev.ko
+  BTF [M] drivers/input/mousedev.ko
+  LD [M]  drivers/i2c/algos/i2c-algo-bit.ko
+  BTF [M] drivers/i2c/algos/i2c-algo-bit.ko
+  LD [M]  drivers/i2c/busses/i2c-i801.ko
+  BTF [M] drivers/i2c/busses/i2c-i801.ko
+  LD [M]  drivers/i2c/busses/i2c-piix4.ko
+  BTF [M] drivers/i2c/busses/i2c-piix4.ko
+  LD [M]  drivers/i2c/i2c-core.ko
+  BTF [M] drivers/i2c/i2c-core.ko
+  LD [M]  drivers/i2c/i2c-smbus.ko
+  LD [M]  drivers/media/mc/mc.ko
+  BTF [M] drivers/i2c/i2c-smbus.ko
+  BTF [M] drivers/media/mc/mc.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-async.ko
+  BTF [M] drivers/media/v4l2-core/v4l2-async.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-fwnode.ko
+  BTF [M] drivers/media/v4l2-core/v4l2-fwnode.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-dv-timings.ko
+  BTF [M] drivers/media/v4l2-core/v4l2-dv-timings.ko
+  LD [M]  drivers/media/v4l2-core/videodev.ko
+  BTF [M] drivers/media/v4l2-core/videodev.ko
+  LD [M]  drivers/pps/clients/pps-ldisc.ko
+  BTF [M] drivers/pps/clients/pps-ldisc.ko
+  LD [M]  drivers/pps/clients/pps-gpio.ko
+  BTF [M] drivers/pps/clients/pps-gpio.ko
+  LD [M]  drivers/ptp/ptp_kvm.ko
+  BTF [M] drivers/ptp/ptp_kvm.ko
+  LD [M]  drivers/thermal/intel/x86_pkg_temp_thermal.ko
+  LD [M]  drivers/watchdog/softdog.ko
+  BTF [M] drivers/thermal/intel/x86_pkg_temp_thermal.ko
+  BTF [M] drivers/watchdog/softdog.ko
+  LD [M]  drivers/md/linear.ko
+  BTF [M] drivers/md/linear.ko
+  LD [M]  drivers/md/raid0.ko
+  LD [M]  drivers/md/raid1.ko
+  BTF [M] drivers/md/raid0.ko
+  BTF [M] drivers/md/raid1.ko
+  LD [M]  drivers/md/raid10.ko
+  BTF [M] drivers/md/raid10.ko
+  LD [M]  drivers/md/raid456.ko
+  LD [M]  drivers/md/bcache/bcache.ko
+  BTF [M] drivers/md/raid456.ko
+  BTF [M] drivers/md/bcache/bcache.ko
+  LD [M]  drivers/md/dm-mod.ko
+  BTF [M] drivers/md/dm-mod.ko
+  LD [M]  drivers/md/dm-bufio.ko
+  BTF [M] drivers/md/dm-bufio.ko
+  LD [M]  drivers/md/dm-bio-prison.ko
+  BTF [M] drivers/md/dm-bio-prison.ko
+  LD [M]  drivers/md/dm-crypt.ko
+  LD [M]  drivers/md/dm-delay.ko
+  BTF [M] drivers/md/dm-crypt.ko
+  BTF [M] drivers/md/dm-delay.ko
+  LD [M]  drivers/md/dm-dust.ko
+  BTF [M] drivers/md/dm-dust.ko
+  LD [M]  drivers/md/dm-flakey.ko
+  LD [M]  drivers/md/dm-multipath.ko
+  BTF [M] drivers/md/dm-flakey.ko
+  BTF [M] drivers/md/dm-multipath.ko
+  LD [M]  drivers/md/dm-round-robin.ko
+  BTF [M] drivers/md/dm-round-robin.ko
+  LD [M]  drivers/md/dm-queue-length.ko
+  BTF [M] drivers/md/dm-queue-length.ko
+  LD [M]  drivers/md/dm-service-time.ko
+  BTF [M] drivers/md/dm-service-time.ko
+  LD [M]  drivers/md/dm-snapshot.ko
+  BTF [M] drivers/md/dm-snapshot.ko
+  LD [M]  drivers/md/persistent-data/dm-persistent-data.ko
+  LD [M]  drivers/md/dm-mirror.ko
+  BTF [M] drivers/md/dm-mirror.ko
+  BTF [M] drivers/md/persistent-data/dm-persistent-data.ko
+  LD [M]  drivers/md/dm-log.ko
+  BTF [M] drivers/md/dm-log.ko
+  LD [M]  drivers/md/dm-region-hash.ko
+  LD [M]  drivers/md/dm-log-userspace.ko
+  BTF [M] drivers/md/dm-region-hash.ko
+  BTF [M] drivers/md/dm-log-userspace.ko
+  LD [M]  drivers/md/dm-zero.ko
+  BTF [M] drivers/md/dm-zero.ko
+  LD [M]  drivers/md/dm-raid.ko
+  LD [M]  drivers/md/dm-thin-pool.ko
+  BTF [M] drivers/md/dm-raid.ko
+  BTF [M] drivers/md/dm-thin-pool.ko
+  LD [M]  drivers/md/dm-verity.ko
+  BTF [M] drivers/md/dm-verity.ko
+  LD [M]  drivers/md/dm-cache.ko
+  LD [M]  drivers/md/dm-cache-smq.ko
+  BTF [M] drivers/md/dm-cache-smq.ko
+  BTF [M] drivers/md/dm-cache.ko
+  LD [M]  drivers/md/dm-log-writes.ko
+  BTF [M] drivers/md/dm-log-writes.ko
+  LD [M]  drivers/md/dm-integrity.ko
+  BTF [M] drivers/md/dm-integrity.ko
+  LD [M]  drivers/edac/i5100_edac.ko
+  BTF [M] drivers/edac/i5100_edac.ko
+  LD [M]  drivers/edac/i5400_edac.ko
+  BTF [M] drivers/edac/i5400_edac.ko
+  LD [M]  drivers/edac/i7300_edac.ko
+  BTF [M] drivers/edac/i7300_edac.ko
+  LD [M]  drivers/edac/i7core_edac.ko
+  BTF [M] drivers/edac/i7core_edac.ko
+  LD [M]  drivers/edac/sb_edac.ko
+  BTF [M] drivers/edac/sb_edac.ko
+  LD [M]  drivers/edac/pnd2_edac.ko
+  LD [M]  drivers/edac/e752x_edac.ko
+  BTF [M] drivers/edac/pnd2_edac.ko
+  BTF [M] drivers/edac/e752x_edac.ko
+  LD [M]  drivers/edac/i82975x_edac.ko
+  BTF [M] drivers/edac/i82975x_edac.ko
+  LD [M]  drivers/edac/i3000_edac.ko
+  BTF [M] drivers/edac/i3000_edac.ko
+  LD [M]  drivers/edac/i3200_edac.ko
+  BTF [M] drivers/edac/i3200_edac.ko
+  LD [M]  drivers/edac/ie31200_edac.ko
+  BTF [M] drivers/edac/ie31200_edac.ko
+  LD [M]  drivers/edac/x38_edac.ko
+  BTF [M] drivers/edac/x38_edac.ko
+  LD [M]  drivers/edac/amd64_edac.ko
+  BTF [M] drivers/edac/amd64_edac.ko
+  LD [M]  drivers/edac/skx_edac.ko
+  BTF [M] drivers/edac/skx_edac.ko
+  LD [M]  drivers/edac/skx_edac_common.ko
+  BTF [M] drivers/edac/skx_edac_common.ko
+  LD [M]  drivers/cpufreq/cpufreq_powersave.ko
+  BTF [M] drivers/cpufreq/cpufreq_powersave.ko
+  LD [M]  drivers/cpufreq/cpufreq_userspace.ko
+  BTF [M] drivers/cpufreq/cpufreq_userspace.ko
+  LD [M]  drivers/cpufreq/cpufreq_ondemand.ko
+  BTF [M] drivers/cpufreq/cpufreq_ondemand.ko
+  LD [M]  drivers/cpufreq/cpufreq_conservative.ko
+  BTF [M] drivers/cpufreq/cpufreq_conservative.ko
+  LD [M]  drivers/cpufreq/acpi-cpufreq.ko
+  BTF [M] drivers/cpufreq/acpi-cpufreq.ko
+  LD [M]  drivers/cpufreq/pcc-cpufreq.ko
+  BTF [M] drivers/cpufreq/pcc-cpufreq.ko
+  LD [M]  drivers/firmware/dmi-sysfs.ko
+  BTF [M] drivers/firmware/dmi-sysfs.ko
+  LD [M]  drivers/hid/uhid.ko
+  BTF [M] drivers/hid/uhid.ko
+  LD [M]  drivers/hid/hid-generic.ko
+  BTF [M] drivers/hid/hid-generic.ko
+  LD [M]  drivers/hid/hid-multitouch.ko
+  BTF [M] drivers/hid/hid-multitouch.ko
+  LD [M]  drivers/hid/usbhid/usbhid.ko
+  BTF [M] drivers/hid/usbhid/usbhid.ko
+  LD [M]  drivers/platform/x86/wmi-bmof.ko
+  BTF [M] drivers/platform/x86/wmi-bmof.ko
+  LD [M]  drivers/platform/wmi/wmi.ko
+  BTF [M] drivers/platform/wmi/wmi.ko
+  LD [M]  drivers/virt/vboxguest/vboxguest.ko
+  BTF [M] drivers/virt/vboxguest/vboxguest.ko
+  LD [M]  drivers/virt/coco/guest/tsm_report.ko
+  BTF [M] drivers/virt/coco/guest/tsm_report.ko
+  LD [M]  drivers/virt/coco/sev-guest/sev-guest.ko
+  BTF [M] drivers/virt/coco/sev-guest/sev-guest.ko
+  LD [M]  drivers/ras/amd/atl/amd_atl.ko
+  BTF [M] drivers/ras/amd/atl/amd_atl.ko
+  LD [M]  drivers/ras/amd/fmpm.ko
+  BTF [M] drivers/ras/amd/fmpm.ko
+  LD [M]  drivers/nvdimm/libnvdimm.ko
+  BTF [M] drivers/nvdimm/libnvdimm.ko
+  LD [M]  drivers/nvdimm/nd_pmem.ko
+  LD [M]  drivers/nvdimm/nd_btt.ko
+  BTF [M] drivers/nvdimm/nd_pmem.ko
+  BTF [M] drivers/nvdimm/nd_btt.ko
+  LD [M]  drivers/nvdimm/nd_e820.ko
+  BTF [M] drivers/nvdimm/nd_e820.ko
+  LD [M]  drivers/nvdimm/ramdax.ko
+  LD [M]  drivers/ata/libata.ko
+  BTF [M] drivers/nvdimm/ramdax.ko
+  BTF [M] drivers/ata/libata.ko
+  LD [M]  drivers/ata/ahci.ko
+  LD [M]  drivers/ata/libahci.ko
+  BTF [M] drivers/ata/ahci.ko
+  BTF [M] drivers/ata/libahci.ko
+  LD [M]  drivers/ata/ata_piix.ko
+  BTF [M] drivers/ata/ata_piix.ko
+  LD [M]  drivers/target/target_core_mod.ko
+  LD [M]  drivers/target/target_core_iblock.ko
+  BTF [M] drivers/target/target_core_iblock.ko
+  BTF [M] drivers/target/target_core_mod.ko
+  LD [M]  drivers/target/target_core_file.ko
+  BTF [M] drivers/target/target_core_file.ko
+  LD [M]  drivers/target/target_core_user.ko
+  BTF [M] drivers/target/target_core_user.ko
+  LD [M]  drivers/target/loopback/tcm_loop.ko
+  LD [M]  drivers/target/iscsi/iscsi_target_mod.ko
+  BTF [M] drivers/target/loopback/tcm_loop.ko
+  BTF [M] drivers/target/iscsi/iscsi_target_mod.ko
+  LD [M]  drivers/uio/uio.ko
+  BTF [M] drivers/uio/uio.ko
+  LD [M]  drivers/uio/uio_pdrv_genirq.ko
+  BTF [M] drivers/uio/uio_pdrv_genirq.ko
+  LD [M]  drivers/uio/uio_dmem_genirq.ko
+  LD [M]  drivers/uio/uio_pci_generic.ko
+  BTF [M] drivers/uio/uio_dmem_genirq.ko
+  BTF [M] drivers/uio/uio_pci_generic.ko
+  LD [M]  drivers/vfio/vfio.ko
+  BTF [M] drivers/vfio/vfio.ko
+  LD [M]  drivers/vfio/vfio_iommu_type1.ko
+  BTF [M] drivers/vfio/vfio_iommu_type1.ko
+  LD [M]  drivers/vfio/pci/vfio-pci-core.ko
+  BTF [M] drivers/vfio/pci/vfio-pci-core.ko
+  LD [M]  drivers/vfio/pci/vfio-pci.ko
+  BTF [M] drivers/vfio/pci/vfio-pci.ko
+  LD [M]  drivers/vfio/pci/mlx5/mlx5-vfio-pci.ko
+  BTF [M] drivers/vfio/pci/mlx5/mlx5-vfio-pci.ko
+  LD [M]  drivers/input/serio/serio.ko
+  BTF [M] drivers/input/serio/serio.ko
+  LD [M]  drivers/input/serio/i8042.ko
+  BTF [M] drivers/input/serio/i8042.ko
+  LD [M]  drivers/input/serio/serport.ko
+  BTF [M] drivers/input/serio/serport.ko
+  LD [M]  drivers/input/serio/libps2.ko
+  BTF [M] drivers/input/serio/libps2.ko
+  LD [M]  drivers/hwmon/hwmon.ko
+  BTF [M] drivers/hwmon/hwmon.ko
+  LD [M]  drivers/hwmon/acpi_power_meter.ko
+  BTF [M] drivers/hwmon/acpi_power_meter.ko
+  LD [M]  drivers/hwmon/coretemp.ko
+  BTF [M] drivers/hwmon/coretemp.ko
+  LD [M]  drivers/hwmon/k10temp.ko
+  BTF [M] drivers/hwmon/k10temp.ko
+  LD [M]  drivers/infiniband/core/ib_core.ko
+  LD [M]  drivers/infiniband/core/ib_cm.ko
+  BTF [M] drivers/infiniband/core/ib_cm.ko
+  BTF [M] drivers/infiniband/core/ib_core.ko
+  LD [M]  drivers/infiniband/core/iw_cm.ko
+  BTF [M] drivers/infiniband/core/iw_cm.ko
+  LD [M]  drivers/infiniband/core/rdma_cm.ko
+  BTF [M] drivers/infiniband/core/rdma_cm.ko
+  LD [M]  drivers/infiniband/core/ib_umad.ko
+  BTF [M] drivers/infiniband/core/ib_umad.ko
+  LD [M]  drivers/infiniband/core/ib_uverbs.ko
+  LD [M]  drivers/infiniband/core/rdma_ucm.ko
+  BTF [M] drivers/infiniband/core/rdma_ucm.ko
+  LD [M]  drivers/infiniband/hw/mlx5/mlx5_ib.ko
+  BTF [M] drivers/infiniband/core/ib_uverbs.ko
+  BTF [M] drivers/infiniband/hw/mlx5/mlx5_ib.ko
+  LD [M]  drivers/dca/dca.ko
+  BTF [M] drivers/dca/dca.ko
+  LD [M]  drivers/vhost/vhost_net.ko
+  LD [M]  drivers/vhost/vhost_vsock.ko
+  BTF [M] drivers/vhost/vhost_net.ko
+  BTF [M] drivers/vhost/vhost_vsock.ko
+  LD [M]  drivers/vhost/vhost.ko
+  LD [M]  drivers/vhost/vhost_iotlb.ko
+  BTF [M] drivers/vhost/vhost_iotlb.ko
+  BTF [M] drivers/vhost/vhost.ko
+  LD [M]  net/core/pktgen.ko
+  BTF [M] net/core/pktgen.ko
+  LD [M]  net/core/selftests.ko
+  BTF [M] net/core/selftests.ko
+  LD [M]  net/802/garp.ko
+  BTF [M] net/802/garp.ko
+  LD [M]  net/802/mrp.ko
+  BTF [M] net/802/mrp.ko
+  LD [M]  net/sched/act_police.ko
+  LD [M]  net/sched/act_gact.ko
+  BTF [M] net/sched/act_police.ko
+  BTF [M] net/sched/act_gact.ko
+  LD [M]  net/sched/act_mirred.ko
+  BTF [M] net/sched/act_mirred.ko
+  LD [M]  net/sched/act_sample.ko
+  LD [M]  net/sched/act_nat.ko
+  BTF [M] net/sched/act_sample.ko
+  BTF [M] net/sched/act_nat.ko
+  LD [M]  net/sched/act_pedit.ko
+  BTF [M] net/sched/act_pedit.ko
+  LD [M]  net/sched/act_simple.ko
+  LD [M]  net/sched/act_skbedit.ko
+  BTF [M] net/sched/act_simple.ko
+  BTF [M] net/sched/act_skbedit.ko
+  LD [M]  net/sched/act_csum.ko
+  BTF [M] net/sched/act_csum.ko
+  LD [M]  net/sched/act_vlan.ko
+  BTF [M] net/sched/act_vlan.ko
+  LD [M]  net/sched/act_bpf.ko
+  BTF [M] net/sched/act_bpf.ko
+  LD [M]  net/sched/act_connmark.ko
+  BTF [M] net/sched/act_connmark.ko
+  LD [M]  net/sched/sch_htb.ko
+  BTF [M] net/sched/sch_htb.ko
+  LD [M]  net/sched/sch_hfsc.ko
+  BTF [M] net/sched/sch_hfsc.ko
+  LD [M]  net/sched/sch_red.ko
+  BTF [M] net/sched/sch_red.ko
+  LD [M]  net/sched/sch_gred.ko
+  BTF [M] net/sched/sch_gred.ko
+  LD [M]  net/sched/sch_sfb.ko
+  BTF [M] net/sched/sch_sfb.ko
+  LD [M]  net/sched/sch_sfq.ko
+  BTF [M] net/sched/sch_sfq.ko
+  LD [M]  net/sched/sch_tbf.ko
+  BTF [M] net/sched/sch_tbf.ko
+  LD [M]  net/sched/sch_teql.ko
+  BTF [M] net/sched/sch_teql.ko
+  LD [M]  net/sched/sch_prio.ko
+  BTF [M] net/sched/sch_prio.ko
+  LD [M]  net/sched/sch_multiq.ko
+  BTF [M] net/sched/sch_multiq.ko
+  LD [M]  net/sched/sch_netem.ko
+  BTF [M] net/sched/sch_netem.ko
+  LD [M]  net/sched/sch_drr.ko
+  BTF [M] net/sched/sch_drr.ko
+  LD [M]  net/sched/sch_plug.ko
+  BTF [M] net/sched/sch_plug.ko
+  LD [M]  net/sched/sch_mqprio.ko
+  BTF [M] net/sched/sch_mqprio.ko
+  LD [M]  net/sched/sch_mqprio_lib.ko
+  BTF [M] net/sched/sch_mqprio_lib.ko
+  LD [M]  net/sched/sch_choke.ko
+  BTF [M] net/sched/sch_choke.ko
+  LD [M]  net/sched/sch_qfq.ko
+  BTF [M] net/sched/sch_qfq.ko
+  LD [M]  net/sched/sch_codel.ko
+  BTF [M] net/sched/sch_codel.ko
+  LD [M]  net/sched/sch_fq_codel.ko
+  BTF [M] net/sched/sch_fq_codel.ko
+  LD [M]  net/sched/sch_cake.ko
+  BTF [M] net/sched/sch_cake.ko
+  LD [M]  net/sched/sch_fq.ko
+  BTF [M] net/sched/sch_fq.ko
+  LD [M]  net/sched/sch_hhf.ko
+  BTF [M] net/sched/sch_hhf.ko
+  LD [M]  net/sched/sch_pie.ko
+  BTF [M] net/sched/sch_pie.ko
+  LD [M]  net/sched/sch_cbs.ko
+  BTF [M] net/sched/sch_cbs.ko
+  LD [M]  net/sched/cls_u32.ko
+  BTF [M] net/sched/cls_u32.ko
+  LD [M]  net/sched/cls_route.ko
+  BTF [M] net/sched/cls_route.ko
+  LD [M]  net/sched/cls_fw.ko
+  BTF [M] net/sched/cls_fw.ko
+  LD [M]  net/sched/cls_basic.ko
+  BTF [M] net/sched/cls_basic.ko
+  LD [M]  net/sched/cls_flow.ko
+  BTF [M] net/sched/cls_flow.ko
+  LD [M]  net/sched/cls_cgroup.ko
+  BTF [M] net/sched/cls_cgroup.ko
+  LD [M]  net/sched/cls_bpf.ko
+  BTF [M] net/sched/cls_bpf.ko
+  LD [M]  net/sched/cls_flower.ko
+  BTF [M] net/sched/cls_flower.ko
+  LD [M]  net/sched/em_cmp.ko
+  BTF [M] net/sched/em_cmp.ko
+  LD [M]  net/sched/em_nbyte.ko
+  BTF [M] net/sched/em_nbyte.ko
+  LD [M]  net/sched/em_u32.ko
+  BTF [M] net/sched/em_u32.ko
+  LD [M]  net/sched/em_meta.ko
+  BTF [M] net/sched/em_meta.ko
+  LD [M]  net/sched/em_text.ko
+  BTF [M] net/sched/em_text.ko
+  LD [M]  net/sched/em_ipset.ko
+  BTF [M] net/sched/em_ipset.ko
+  LD [M]  net/sched/em_ipt.ko
+  BTF [M] net/sched/em_ipt.ko
+  LD [M]  net/netlink/netlink_diag.ko
+  BTF [M] net/netlink/netlink_diag.ko
+  LD [M]  net/netfilter/nfnetlink.ko
+  BTF [M] net/netfilter/nfnetlink.ko
+  LD [M]  net/netfilter/nfnetlink_acct.ko
+  BTF [M] net/netfilter/nfnetlink_acct.ko
+  LD [M]  net/netfilter/nfnetlink_queue.ko
+  BTF [M] net/netfilter/nfnetlink_queue.ko
+  LD [M]  net/netfilter/nfnetlink_log.ko
+  BTF [M] net/netfilter/nfnetlink_log.ko
+  LD [M]  net/netfilter/nfnetlink_osf.ko
+  BTF [M] net/netfilter/nfnetlink_osf.ko
+  LD [M]  net/netfilter/nf_conntrack_netlink.ko
+  BTF [M] net/netfilter/nf_conntrack_netlink.ko
+  LD [M]  net/netfilter/nfnetlink_cttimeout.ko
+  BTF [M] net/netfilter/nfnetlink_cttimeout.ko
+  LD [M]  net/netfilter/nfnetlink_cthelper.ko
+  BTF [M] net/netfilter/nfnetlink_cthelper.ko
+  LD [M]  net/netfilter/nf_conntrack_amanda.ko
+  BTF [M] net/netfilter/nf_conntrack_amanda.ko
+  LD [M]  net/netfilter/nf_conntrack_ftp.ko
+  BTF [M] net/netfilter/nf_conntrack_ftp.ko
+  LD [M]  net/netfilter/nf_conntrack_h323.ko
+  BTF [M] net/netfilter/nf_conntrack_h323.ko
+  LD [M]  net/netfilter/nf_conntrack_irc.ko
+  BTF [M] net/netfilter/nf_conntrack_irc.ko
+  LD [M]  net/netfilter/nf_conntrack_broadcast.ko
+  BTF [M] net/netfilter/nf_conntrack_broadcast.ko
+  LD [M]  net/netfilter/nf_conntrack_netbios_ns.ko
+  BTF [M] net/netfilter/nf_conntrack_netbios_ns.ko
+  LD [M]  net/netfilter/nf_conntrack_snmp.ko
+  BTF [M] net/netfilter/nf_conntrack_snmp.ko
+  LD [M]  net/netfilter/nf_conntrack_pptp.ko
+  BTF [M] net/netfilter/nf_conntrack_pptp.ko
+  LD [M]  net/netfilter/nf_conntrack_sane.ko
+  BTF [M] net/netfilter/nf_conntrack_sane.ko
+  LD [M]  net/netfilter/nf_conntrack_sip.ko
+  BTF [M] net/netfilter/nf_conntrack_sip.ko
+  LD [M]  net/netfilter/nf_conntrack_tftp.ko
+  BTF [M] net/netfilter/nf_conntrack_tftp.ko
+  LD [M]  net/netfilter/nf_log_syslog.ko
+  BTF [M] net/netfilter/nf_log_syslog.ko
+  LD [M]  net/netfilter/nf_nat.ko
+  BTF [M] net/netfilter/nf_nat.ko
+  LD [M]  net/netfilter/nf_nat_amanda.ko
+  BTF [M] net/netfilter/nf_nat_amanda.ko
+  LD [M]  net/netfilter/nf_nat_ftp.ko
+  BTF [M] net/netfilter/nf_nat_ftp.ko
+  LD [M]  net/netfilter/nf_nat_irc.ko
+  BTF [M] net/netfilter/nf_nat_irc.ko
+  LD [M]  net/netfilter/nf_nat_sip.ko
+  BTF [M] net/netfilter/nf_nat_sip.ko
+  LD [M]  net/netfilter/nf_nat_tftp.ko
+  BTF [M] net/netfilter/nf_nat_tftp.ko
+  LD [M]  net/netfilter/nf_synproxy_core.ko
+  LD [M]  net/netfilter/nf_conncount.ko
+  BTF [M] net/netfilter/nf_synproxy_core.ko
+  BTF [M] net/netfilter/nf_conncount.ko
+  LD [M]  net/netfilter/nf_dup_netdev.ko
+  BTF [M] net/netfilter/nf_dup_netdev.ko
+  LD [M]  net/netfilter/nf_tables.ko
+  LD [M]  net/netfilter/nft_compat.ko
+  BTF [M] net/netfilter/nft_compat.ko
+  LD [M]  net/netfilter/nft_connlimit.ko
+  BTF [M] net/netfilter/nft_connlimit.ko
+  BTF [M] net/netfilter/nf_tables.ko
+  LD [M]  net/netfilter/nft_numgen.ko
+  BTF [M] net/netfilter/nft_numgen.ko
+  LD [M]  net/netfilter/nft_ct.ko
+  BTF [M] net/netfilter/nft_ct.ko
+  LD [M]  net/netfilter/nft_flow_offload.ko
+  BTF [M] net/netfilter/nft_flow_offload.ko
+  LD [M]  net/netfilter/nft_limit.ko
+  LD [M]  net/netfilter/nft_nat.ko
+  BTF [M] net/netfilter/nft_limit.ko
+  BTF [M] net/netfilter/nft_nat.ko
+  LD [M]  net/netfilter/nft_queue.ko
+  BTF [M] net/netfilter/nft_queue.ko
+  LD [M]  net/netfilter/nft_quota.ko
+  BTF [M] net/netfilter/nft_quota.ko
+  LD [M]  net/netfilter/nft_reject.ko
+  BTF [M] net/netfilter/nft_reject.ko
+  LD [M]  net/netfilter/nft_reject_inet.ko
+  BTF [M] net/netfilter/nft_reject_inet.ko
+  LD [M]  net/netfilter/nft_tunnel.ko
+  BTF [M] net/netfilter/nft_tunnel.ko
+  LD [M]  net/netfilter/nft_log.ko
+  BTF [M] net/netfilter/nft_log.ko
+  LD [M]  net/netfilter/nft_masq.ko
+  BTF [M] net/netfilter/nft_masq.ko
+  LD [M]  net/netfilter/nft_redir.ko
+  BTF [M] net/netfilter/nft_redir.ko
+  LD [M]  net/netfilter/nft_hash.ko
+  BTF [M] net/netfilter/nft_hash.ko
+  LD [M]  net/netfilter/nft_fib.ko
+  BTF [M] net/netfilter/nft_fib.ko
+  LD [M]  net/netfilter/nft_fib_inet.ko
+  BTF [M] net/netfilter/nft_fib_inet.ko
+  LD [M]  net/netfilter/nft_fib_netdev.ko
+  BTF [M] net/netfilter/nft_fib_netdev.ko
+  LD [M]  net/netfilter/nft_socket.ko
+  BTF [M] net/netfilter/nft_socket.ko
+  LD [M]  net/netfilter/nft_osf.ko
+  BTF [M] net/netfilter/nft_osf.ko
+  LD [M]  net/netfilter/nft_tproxy.ko
+  BTF [M] net/netfilter/nft_tproxy.ko
+  LD [M]  net/netfilter/nft_xfrm.ko
+  BTF [M] net/netfilter/nft_xfrm.ko
+  LD [M]  net/netfilter/nft_synproxy.ko
+  BTF [M] net/netfilter/nft_synproxy.ko
+  LD [M]  net/netfilter/nft_chain_nat.ko
+  BTF [M] net/netfilter/nft_chain_nat.ko
+  LD [M]  net/netfilter/nft_dup_netdev.ko
+  BTF [M] net/netfilter/nft_dup_netdev.ko
+  LD [M]  net/netfilter/nft_fwd_netdev.ko
+  BTF [M] net/netfilter/nft_fwd_netdev.ko
+  LD [M]  net/netfilter/nf_flow_table.ko
+  BTF [M] net/netfilter/nf_flow_table.ko
+  LD [M]  net/netfilter/nf_flow_table_inet.ko
+  BTF [M] net/netfilter/nf_flow_table_inet.ko
+  LD [M]  net/netfilter/xt_mark.ko
+  BTF [M] net/netfilter/xt_mark.ko
+  LD [M]  net/netfilter/xt_connmark.ko
+  BTF [M] net/netfilter/xt_connmark.ko
+  LD [M]  net/netfilter/xt_set.ko
+  BTF [M] net/netfilter/xt_set.ko
+  LD [M]  net/netfilter/xt_nat.ko
+  BTF [M] net/netfilter/xt_nat.ko
+  LD [M]  net/netfilter/xt_AUDIT.ko
+  BTF [M] net/netfilter/xt_AUDIT.ko
+  LD [M]  net/netfilter/xt_CHECKSUM.ko
+  BTF [M] net/netfilter/xt_CHECKSUM.ko
+  LD [M]  net/netfilter/xt_CLASSIFY.ko
+  BTF [M] net/netfilter/xt_CLASSIFY.ko
+  LD [M]  net/netfilter/xt_CONNSECMARK.ko
+  BTF [M] net/netfilter/xt_CONNSECMARK.ko
+  LD [M]  net/netfilter/xt_CT.ko
+  BTF [M] net/netfilter/xt_CT.ko
+  LD [M]  net/netfilter/xt_DSCP.ko
+  BTF [M] net/netfilter/xt_DSCP.ko
+  LD [M]  net/netfilter/xt_HL.ko
+  BTF [M] net/netfilter/xt_HL.ko
+  LD [M]  net/netfilter/xt_HMARK.ko
+  BTF [M] net/netfilter/xt_HMARK.ko
+  LD [M]  net/netfilter/xt_LOG.ko
+  BTF [M] net/netfilter/xt_LOG.ko
+  LD [M]  net/netfilter/xt_NETMAP.ko
+  BTF [M] net/netfilter/xt_NETMAP.ko
+  LD [M]  net/netfilter/xt_NFLOG.ko
+  BTF [M] net/netfilter/xt_NFLOG.ko
+  LD [M]  net/netfilter/xt_NFQUEUE.ko
+  BTF [M] net/netfilter/xt_NFQUEUE.ko
+  LD [M]  net/netfilter/xt_RATEEST.ko
+  BTF [M] net/netfilter/xt_RATEEST.ko
+  LD [M]  net/netfilter/xt_REDIRECT.ko
+  BTF [M] net/netfilter/xt_REDIRECT.ko
+  LD [M]  net/netfilter/xt_MASQUERADE.ko
+  BTF [M] net/netfilter/xt_MASQUERADE.ko
+  LD [M]  net/netfilter/xt_SECMARK.ko
+  BTF [M] net/netfilter/xt_SECMARK.ko
+  LD [M]  net/netfilter/xt_TPROXY.ko
+  BTF [M] net/netfilter/xt_TPROXY.ko
+  LD [M]  net/netfilter/xt_TCPMSS.ko
+  BTF [M] net/netfilter/xt_TCPMSS.ko
+  LD [M]  net/netfilter/xt_TCPOPTSTRIP.ko
+  LD [M]  net/netfilter/xt_TEE.ko
+  BTF [M] net/netfilter/xt_TCPOPTSTRIP.ko
+  BTF [M] net/netfilter/xt_TEE.ko
+  LD [M]  net/netfilter/xt_IDLETIMER.ko
+  BTF [M] net/netfilter/xt_IDLETIMER.ko
+  LD [M]  net/netfilter/xt_addrtype.ko
+  LD [M]  net/netfilter/xt_bpf.ko
+  BTF [M] net/netfilter/xt_bpf.ko
+  BTF [M] net/netfilter/xt_addrtype.ko
+  LD [M]  net/netfilter/xt_cluster.ko
+  BTF [M] net/netfilter/xt_cluster.ko
+  LD [M]  net/netfilter/xt_comment.ko
+  LD [M]  net/netfilter/xt_connbytes.ko
+  BTF [M] net/netfilter/xt_comment.ko
+  BTF [M] net/netfilter/xt_connbytes.ko
+  LD [M]  net/netfilter/xt_connlabel.ko
+  BTF [M] net/netfilter/xt_connlabel.ko
+  LD [M]  net/netfilter/xt_connlimit.ko
+  BTF [M] net/netfilter/xt_connlimit.ko
+  LD [M]  net/netfilter/xt_conntrack.ko
+  BTF [M] net/netfilter/xt_conntrack.ko
+  LD [M]  net/netfilter/xt_cpu.ko
+  BTF [M] net/netfilter/xt_cpu.ko
+  LD [M]  net/netfilter/xt_devgroup.ko
+  BTF [M] net/netfilter/xt_devgroup.ko
+  LD [M]  net/netfilter/xt_dscp.ko
+  BTF [M] net/netfilter/xt_dscp.ko
+  LD [M]  net/netfilter/xt_ecn.ko
+  BTF [M] net/netfilter/xt_ecn.ko
+  LD [M]  net/netfilter/xt_esp.ko
+  BTF [M] net/netfilter/xt_esp.ko
+  LD [M]  net/netfilter/xt_hashlimit.ko
+  BTF [M] net/netfilter/xt_hashlimit.ko
+  LD [M]  net/netfilter/xt_helper.ko
+  BTF [M] net/netfilter/xt_helper.ko
+  LD [M]  net/netfilter/xt_hl.ko
+  BTF [M] net/netfilter/xt_hl.ko
+  LD [M]  net/netfilter/xt_ipcomp.ko
+  BTF [M] net/netfilter/xt_ipcomp.ko
+  LD [M]  net/netfilter/xt_iprange.ko
+  BTF [M] net/netfilter/xt_iprange.ko
+  LD [M]  net/netfilter/xt_ipvs.ko
+  LD [M]  net/netfilter/xt_l2tp.ko
+  BTF [M] net/netfilter/xt_ipvs.ko
+  BTF [M] net/netfilter/xt_l2tp.ko
+  LD [M]  net/netfilter/xt_length.ko
+  BTF [M] net/netfilter/xt_length.ko
+  LD [M]  net/netfilter/xt_limit.ko
+  LD [M]  net/netfilter/xt_mac.ko
+  BTF [M] net/netfilter/xt_limit.ko
+  BTF [M] net/netfilter/xt_mac.ko
+  LD [M]  net/netfilter/xt_multiport.ko
+  BTF [M] net/netfilter/xt_multiport.ko
+  LD [M]  net/netfilter/xt_nfacct.ko
+  LD [M]  net/netfilter/xt_osf.ko
+  BTF [M] net/netfilter/xt_nfacct.ko
+  BTF [M] net/netfilter/xt_osf.ko
+  LD [M]  net/netfilter/xt_owner.ko
+  BTF [M] net/netfilter/xt_owner.ko
+  LD [M]  net/netfilter/xt_cgroup.ko
+  BTF [M] net/netfilter/xt_cgroup.ko
+  LD [M]  net/netfilter/xt_physdev.ko
+  BTF [M] net/netfilter/xt_physdev.ko
+  LD [M]  net/netfilter/xt_pkttype.ko
+  BTF [M] net/netfilter/xt_pkttype.ko
+  LD [M]  net/netfilter/xt_policy.ko
+  BTF [M] net/netfilter/xt_policy.ko
+  LD [M]  net/netfilter/xt_quota.ko
+  BTF [M] net/netfilter/xt_quota.ko
+  LD [M]  net/netfilter/xt_rateest.ko
+  BTF [M] net/netfilter/xt_rateest.ko
+  LD [M]  net/netfilter/xt_realm.ko
+  BTF [M] net/netfilter/xt_realm.ko
+  LD [M]  net/netfilter/xt_recent.ko
+  BTF [M] net/netfilter/xt_recent.ko
+  LD [M]  net/netfilter/xt_sctp.ko
+  BTF [M] net/netfilter/xt_sctp.ko
+  LD [M]  net/netfilter/xt_socket.ko
+  BTF [M] net/netfilter/xt_socket.ko
+  LD [M]  net/netfilter/xt_state.ko
+  BTF [M] net/netfilter/xt_state.ko
+  LD [M]  net/netfilter/xt_statistic.ko
+  BTF [M] net/netfilter/xt_statistic.ko
+  LD [M]  net/netfilter/xt_string.ko
+  BTF [M] net/netfilter/xt_string.ko
+  LD [M]  net/netfilter/xt_tcpmss.ko
+  BTF [M] net/netfilter/xt_tcpmss.ko
+  LD [M]  net/netfilter/xt_time.ko
+  LD [M]  net/netfilter/xt_u32.ko
+  BTF [M] net/netfilter/xt_time.ko
+  BTF [M] net/netfilter/xt_u32.ko
+  LD [M]  net/netfilter/ipset/ip_set.ko
+  BTF [M] net/netfilter/ipset/ip_set.ko
+  LD [M]  net/netfilter/ipset/ip_set_bitmap_ip.ko
+  LD [M]  net/netfilter/ipset/ip_set_bitmap_ipmac.ko
+  BTF [M] net/netfilter/ipset/ip_set_bitmap_ip.ko
+  BTF [M] net/netfilter/ipset/ip_set_bitmap_ipmac.ko
+  LD [M]  net/netfilter/ipset/ip_set_bitmap_port.ko
+  BTF [M] net/netfilter/ipset/ip_set_bitmap_port.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ip.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ip.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ipmac.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ipmac.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ipmark.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ipmark.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ipport.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ipport.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ipportip.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ipportip.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_ipportnet.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_ipportnet.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_mac.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_net.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_mac.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_net.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_netport.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_netport.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_netiface.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_netnet.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_netiface.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_netnet.ko
+  LD [M]  net/netfilter/ipset/ip_set_hash_netportnet.ko
+  BTF [M] net/netfilter/ipset/ip_set_hash_netportnet.ko
+  LD [M]  net/netfilter/ipset/ip_set_list_set.ko
+  BTF [M] net/netfilter/ipset/ip_set_list_set.ko
+  LD [M]  net/netfilter/ipvs/ip_vs.ko
+  BTF [M] net/netfilter/ipvs/ip_vs.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_rr.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_rr.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_wrr.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_wrr.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_lc.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_lc.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_wlc.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_fo.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_wlc.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_fo.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_ovf.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_ovf.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_lblc.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_lblcr.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_lblc.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_lblcr.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_dh.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_dh.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_sh.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_mh.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_sh.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_mh.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_sed.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_sed.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_nq.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_ftp.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_nq.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_ftp.ko
+  LD [M]  net/netfilter/ipvs/ip_vs_pe_sip.ko
+  BTF [M] net/netfilter/ipvs/ip_vs_pe_sip.ko
+  LD [M]  net/ipv4/netfilter/nf_socket_ipv4.ko
+  LD [M]  net/ipv4/netfilter/nf_tproxy_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nf_socket_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nf_tproxy_ipv4.ko
+  LD [M]  net/ipv4/netfilter/nf_reject_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nf_reject_ipv4.ko
+  LD [M]  net/ipv4/netfilter/nf_nat_h323.ko
+  LD [M]  net/ipv4/netfilter/nf_nat_pptp.ko
+  BTF [M] net/ipv4/netfilter/nf_nat_h323.ko
+  BTF [M] net/ipv4/netfilter/nf_nat_pptp.ko
+  LD [M]  net/ipv4/netfilter/nf_nat_snmp_basic.ko
+  BTF [M] net/ipv4/netfilter/nf_nat_snmp_basic.ko
+  LD [M]  net/ipv4/netfilter/nft_reject_ipv4.ko
+  LD [M]  net/ipv4/netfilter/nft_fib_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nft_reject_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nft_fib_ipv4.ko
+  LD [M]  net/ipv4/netfilter/nft_dup_ipv4.ko
+  BTF [M] net/ipv4/netfilter/nft_dup_ipv4.ko
+  LD [M]  net/ipv4/netfilter/ipt_ah.ko
+  LD [M]  net/ipv4/netfilter/ipt_rpfilter.ko
+  BTF [M] net/ipv4/netfilter/ipt_ah.ko
+  BTF [M] net/ipv4/netfilter/ipt_rpfilter.ko
+  LD [M]  net/ipv4/netfilter/ipt_ECN.ko
+  BTF [M] net/ipv4/netfilter/ipt_ECN.ko
+  LD [M]  net/ipv4/netfilter/ipt_REJECT.ko
+  LD [M]  net/ipv4/netfilter/ipt_SYNPROXY.ko
+  BTF [M] net/ipv4/netfilter/ipt_REJECT.ko
+  BTF [M] net/ipv4/netfilter/ipt_SYNPROXY.ko
+  LD [M]  net/ipv4/netfilter/arpt_mangle.ko
+  BTF [M] net/ipv4/netfilter/arpt_mangle.ko
+  LD [M]  net/ipv4/netfilter/nf_dup_ipv4.ko
+  LD [M]  net/ipv4/ip_tunnel.ko
+  BTF [M] net/ipv4/netfilter/nf_dup_ipv4.ko
+  BTF [M] net/ipv4/ip_tunnel.ko
+  LD [M]  net/ipv4/ipip.ko
+  BTF [M] net/ipv4/ipip.ko
+  LD [M]  net/ipv4/fou.ko
+  LD [M]  net/ipv4/gre.ko
+  BTF [M] net/ipv4/fou.ko
+  BTF [M] net/ipv4/gre.ko
+  LD [M]  net/ipv4/ip_gre.ko
+  BTF [M] net/ipv4/ip_gre.ko
+  LD [M]  net/ipv4/udp_tunnel.ko
+  BTF [M] net/ipv4/udp_tunnel.ko
+  LD [M]  net/ipv4/ip_vti.ko
+  BTF [M] net/ipv4/ip_vti.ko
+  LD [M]  net/ipv4/ah4.ko
+  BTF [M] net/ipv4/ah4.ko
+  LD [M]  net/ipv4/esp4.ko
+  LD [M]  net/ipv4/esp4_offload.ko
+  BTF [M] net/ipv4/esp4.ko
+  BTF [M] net/ipv4/esp4_offload.ko
+  LD [M]  net/ipv4/ipcomp.ko
+  LD [M]  net/ipv4/xfrm4_tunnel.ko
+  BTF [M] net/ipv4/ipcomp.ko
+  LD [M]  net/ipv4/tunnel4.ko
+  BTF [M] net/ipv4/xfrm4_tunnel.ko
+  BTF [M] net/ipv4/tunnel4.ko
+  LD [M]  net/ipv4/inet_diag.ko
+  LD [M]  net/ipv4/tcp_diag.ko
+  LD [M]  net/ipv4/udp_diag.ko
+  BTF [M] net/ipv4/tcp_diag.ko
+  BTF [M] net/ipv4/inet_diag.ko
+  BTF [M] net/ipv4/udp_diag.ko
+  LD [M]  net/ipv4/raw_diag.ko
+  LD [M]  net/ipv4/tcp_bbr.ko
+  LD [M]  net/ipv4/tcp_bic.ko
+  BTF [M] net/ipv4/raw_diag.ko
+  BTF [M] net/ipv4/tcp_bbr.ko
+  BTF [M] net/ipv4/tcp_bic.ko
+  LD [M]  net/ipv4/tcp_dctcp.ko
+  LD [M]  net/ipv4/tcp_westwood.ko
+  BTF [M] net/ipv4/tcp_dctcp.ko
+  LD [M]  net/ipv4/tcp_highspeed.ko
+  BTF [M] net/ipv4/tcp_westwood.ko
+  BTF [M] net/ipv4/tcp_highspeed.ko
+  LD [M]  net/ipv4/tcp_hybla.ko
+  LD [M]  net/ipv4/tcp_htcp.ko
+  LD [M]  net/ipv4/tcp_vegas.ko
+  BTF [M] net/ipv4/tcp_hybla.ko
+  BTF [M] net/ipv4/tcp_htcp.ko
+  BTF [M] net/ipv4/tcp_vegas.ko
+  LD [M]  net/ipv4/tcp_veno.ko
+  LD [M]  net/ipv4/tcp_scalable.ko
+  LD [M]  net/ipv4/tcp_lp.ko
+  BTF [M] net/ipv4/tcp_veno.ko
+  BTF [M] net/ipv4/tcp_scalable.ko
+  BTF [M] net/ipv4/tcp_lp.ko
+  LD [M]  net/ipv4/tcp_yeah.ko
+  LD [M]  net/ipv4/tcp_illinois.ko
+  LD [M]  net/xfrm/xfrm_algo.ko
+  BTF [M] net/ipv4/tcp_yeah.ko
+  BTF [M] net/ipv4/tcp_illinois.ko
+  BTF [M] net/xfrm/xfrm_algo.ko
+  LD [M]  net/xfrm/xfrm_user.ko
+  BTF [M] net/xfrm/xfrm_user.ko
+  LD [M]  net/xfrm/xfrm_ipcomp.ko
+  LD [M]  net/xfrm/xfrm_interface.ko
+  BTF [M] net/xfrm/xfrm_interface.ko
+  BTF [M] net/xfrm/xfrm_ipcomp.ko
+  LD [M]  net/unix/unix_diag.ko
+  BTF [M] net/unix/unix_diag.ko
+  LD [M]  net/ipv6/netfilter/nf_socket_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nf_socket_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nf_tproxy_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nf_tproxy_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nf_reject_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nf_reject_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nf_dup_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nft_reject_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nf_dup_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nft_reject_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nft_dup_ipv6.ko
+  BTF [M] net/ipv6/netfilter/nft_dup_ipv6.ko
+  LD [M]  net/ipv6/netfilter/nft_fib_ipv6.ko
+  LD [M]  net/ipv6/netfilter/ip6t_ah.ko
+  BTF [M] net/ipv6/netfilter/nft_fib_ipv6.ko
+  BTF [M] net/ipv6/netfilter/ip6t_ah.ko
+  LD [M]  net/ipv6/netfilter/ip6t_eui64.ko
+  BTF [M] net/ipv6/netfilter/ip6t_eui64.ko
+  LD [M]  net/ipv6/netfilter/ip6t_frag.ko
+  BTF [M] net/ipv6/netfilter/ip6t_frag.ko
+  LD [M]  net/ipv6/netfilter/ip6t_ipv6header.ko
+  BTF [M] net/ipv6/netfilter/ip6t_ipv6header.ko
+  LD [M]  net/ipv6/netfilter/ip6t_mh.ko
+  BTF [M] net/ipv6/netfilter/ip6t_mh.ko
+  LD [M]  net/ipv6/netfilter/ip6t_hbh.ko
+  BTF [M] net/ipv6/netfilter/ip6t_hbh.ko
+  LD [M]  net/ipv6/netfilter/ip6t_rpfilter.ko
+  BTF [M] net/ipv6/netfilter/ip6t_rpfilter.ko
+  LD [M]  net/ipv6/netfilter/ip6t_rt.ko
+  BTF [M] net/ipv6/netfilter/ip6t_rt.ko
+  LD [M]  net/ipv6/netfilter/ip6t_srh.ko
+  BTF [M] net/ipv6/netfilter/ip6t_srh.ko
+  LD [M]  net/ipv6/netfilter/ip6t_REJECT.ko
+  BTF [M] net/ipv6/netfilter/ip6t_REJECT.ko
+  LD [M]  net/ipv6/netfilter/ip6t_SYNPROXY.ko
+  BTF [M] net/ipv6/netfilter/ip6t_SYNPROXY.ko
+  LD [M]  net/ipv6/ah6.ko
+  BTF [M] net/ipv6/ah6.ko
+  LD [M]  net/ipv6/esp6.ko
+  BTF [M] net/ipv6/esp6.ko
+  LD [M]  net/ipv6/esp6_offload.ko
+  BTF [M] net/ipv6/esp6_offload.ko
+  LD [M]  net/ipv6/ipcomp6.ko
+  BTF [M] net/ipv6/ipcomp6.ko
+  LD [M]  net/ipv6/xfrm6_tunnel.ko
+  BTF [M] net/ipv6/xfrm6_tunnel.ko
+  LD [M]  net/ipv6/tunnel6.ko
+  BTF [M] net/ipv6/tunnel6.ko
+  LD [M]  net/ipv6/mip6.ko
+  BTF [M] net/ipv6/mip6.ko
+  LD [M]  net/ipv6/ila/ila.ko
+  BTF [M] net/ipv6/ila/ila.ko
+  LD [M]  net/ipv6/ip6_vti.ko
+  LD [M]  net/ipv6/sit.ko
+  BTF [M] net/ipv6/ip6_vti.ko
+  BTF [M] net/ipv6/sit.ko
+  LD [M]  net/ipv6/ip6_tunnel.ko
+  BTF [M] net/ipv6/ip6_tunnel.ko
+  LD [M]  net/ipv6/ip6_gre.ko
+  BTF [M] net/ipv6/ip6_gre.ko
+  LD [M]  net/ipv6/fou6.ko
+  BTF [M] net/ipv6/fou6.ko
+  LD [M]  net/ipv6/ip6_udp_tunnel.ko
+  BTF [M] net/ipv6/ip6_udp_tunnel.ko
+  LD [M]  net/packet/af_packet_diag.ko
+  BTF [M] net/packet/af_packet_diag.ko
+  LD [M]  net/bridge/netfilter/nft_reject_bridge.ko
+  BTF [M] net/bridge/netfilter/nft_reject_bridge.ko
+  LD [M]  net/bridge/netfilter/ebt_802_3.ko
+  BTF [M] net/bridge/netfilter/ebt_802_3.ko
+  LD [M]  net/bridge/netfilter/ebt_among.ko
+  BTF [M] net/bridge/netfilter/ebt_among.ko
+  LD [M]  net/bridge/netfilter/ebt_arp.ko
+  BTF [M] net/bridge/netfilter/ebt_arp.ko
+  LD [M]  net/bridge/netfilter/ebt_ip.ko
+  BTF [M] net/bridge/netfilter/ebt_ip.ko
+  LD [M]  net/bridge/netfilter/ebt_ip6.ko
+  LD [M]  net/bridge/netfilter/ebt_limit.ko
+  BTF [M] net/bridge/netfilter/ebt_ip6.ko
+  BTF [M] net/bridge/netfilter/ebt_limit.ko
+  LD [M]  net/bridge/netfilter/ebt_mark_m.ko
+  BTF [M] net/bridge/netfilter/ebt_mark_m.ko
+  LD [M]  net/bridge/netfilter/ebt_pkttype.ko
+  LD [M]  net/bridge/netfilter/ebt_stp.ko
+  BTF [M] net/bridge/netfilter/ebt_pkttype.ko
+  LD [M]  net/bridge/netfilter/ebt_vlan.ko
+  BTF [M] net/bridge/netfilter/ebt_stp.ko
+  BTF [M] net/bridge/netfilter/ebt_vlan.ko
+  LD [M]  net/bridge/netfilter/ebt_arpreply.ko
+  BTF [M] net/bridge/netfilter/ebt_arpreply.ko
+  LD [M]  net/bridge/netfilter/ebt_mark.ko
+  BTF [M] net/bridge/netfilter/ebt_mark.ko
+  LD [M]  net/bridge/netfilter/ebt_dnat.ko
+  BTF [M] net/bridge/netfilter/ebt_dnat.ko
+  LD [M]  net/bridge/netfilter/ebt_redirect.ko
+  BTF [M] net/bridge/netfilter/ebt_redirect.ko
+  LD [M]  net/bridge/netfilter/ebt_snat.ko
+  BTF [M] net/bridge/netfilter/ebt_snat.ko
+  LD [M]  net/bridge/netfilter/ebt_log.ko
+  BTF [M] net/bridge/netfilter/ebt_log.ko
+  LD [M]  net/bridge/netfilter/ebt_nflog.ko
+  BTF [M] net/bridge/netfilter/ebt_nflog.ko
+  LD [M]  net/bridge/br_netfilter.ko
+  BTF [M] net/bridge/br_netfilter.ko
+  LD [M]  net/8021q/8021q.ko
+  BTF [M] net/8021q/8021q.ko
+  LD [M]  net/mpls/mpls_gso.ko
+  BTF [M] net/mpls/mpls_gso.ko
+  LD [M]  net/mpls/mpls_router.ko
+  BTF [M] net/mpls/mpls_router.ko
+  LD [M]  net/mpls/mpls_iptunnel.ko
+  BTF [M] net/mpls/mpls_iptunnel.ko
+  LD [M]  net/mptcp/mptcp_diag.ko
+  BTF [M] net/mptcp/mptcp_diag.ko
+  LD [M]  net/tls/tls.ko
+  BTF [M] net/tls/tls.ko
+  LD [M]  net/key/af_key.ko
+  BTF [M] net/key/af_key.ko
+  LD [M]  net/can/can.ko
+  BTF [M] net/can/can.ko
+  LD [M]  net/can/can-raw.ko
+  BTF [M] net/can/can-raw.ko
+  LD [M]  net/can/can-bcm.ko
+  BTF [M] net/can/can-bcm.ko
+  LD [M]  net/can/can-gw.ko
+  BTF [M] net/can/can-gw.ko
+  LD [M]  net/sunrpc/sunrpc.ko
+  LD [M]  net/sunrpc/auth_gss/auth_rpcgss.ko
+  BTF [M] net/sunrpc/auth_gss/auth_rpcgss.ko
+  LD [M]  net/sunrpc/auth_gss/rpcsec_gss_krb5.ko
+  BTF [M] net/sunrpc/auth_gss/rpcsec_gss_krb5.ko
+  BTF [M] net/sunrpc/sunrpc.ko
+  LD [M]  net/sctp/sctp.ko
+  LD [M]  net/sctp/sctp_diag.ko
+  BTF [M] net/sctp/sctp_diag.ko
+  BTF [M] net/sctp/sctp.ko
+  LD [M]  net/rds/rds.ko
+  BTF [M] net/rds/rds.ko
+  LD [M]  net/rds/rds_tcp.ko
+  BTF [M] net/rds/rds_tcp.ko
+  LD [M]  net/tipc/tipc.ko
+  LD [M]  net/tipc/tipc_diag.ko
+  BTF [M] net/tipc/tipc_diag.ko
+  LD [M]  net/dns_resolver/dns_resolver.ko
+  BTF [M] net/dns_resolver/dns_resolver.ko
+  BTF [M] net/tipc/tipc.ko
+  LD [M]  net/ceph/libceph.ko
+  LD [M]  net/psample/psample.ko
+  BTF [M] net/psample/psample.ko
+  BTF [M] net/ceph/libceph.ko
+  LD [M]  net/ife/ife.ko
+  LD [M]  net/openvswitch/openvswitch.ko
+  BTF [M] net/ife/ife.ko
+  BTF [M] net/openvswitch/openvswitch.ko
+  LD [M]  net/openvswitch/vport-vxlan.ko
+  BTF [M] net/openvswitch/vport-vxlan.ko
+  LD [M]  net/openvswitch/vport-geneve.ko
+  BTF [M] net/openvswitch/vport-geneve.ko
+  LD [M]  net/openvswitch/vport-gre.ko
+  LD [M]  net/vmw_vsock/vsock.ko
+  BTF [M] net/openvswitch/vport-gre.ko
+  BTF [M] net/vmw_vsock/vsock.ko
+  LD [M]  net/vmw_vsock/vsock_diag.ko
+  BTF [M] net/vmw_vsock/vsock_diag.ko
+  LD [M]  net/vmw_vsock/vmw_vsock_vmci_transport.ko
+  BTF [M] net/vmw_vsock/vmw_vsock_vmci_transport.ko
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport.ko
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport_common.ko
+  BTF [M] net/vmw_vsock/vmw_vsock_virtio_transport.ko
+  BTF [M] net/vmw_vsock/vmw_vsock_virtio_transport_common.ko
+  LD [M]  net/vmw_vsock/vsock_loopback.ko
+  BTF [M] net/vmw_vsock/vsock_loopback.ko
+  LD [M]  net/nsh/nsh.ko
+  LD [M]  virt/lib/irqbypass.ko
+  BTF [M] net/nsh/nsh.ko
+  BTF [M] virt/lib/irqbypass.ko
+  LD [M]  fs/exfat/exfat.ko
+  LD [M]  fs/nfs/nfs.ko
+  LD [M]  fs/nfs/nfsv3.ko
+  BTF [M] fs/exfat/exfat.ko
+  BTF [M] fs/nfs/nfsv3.ko
+  BTF [M] fs/nfs/nfs.ko
+make[4]: Leaving directory '/workspaces/.agent-state/kprog-ck/build-x86'
+make[3]: Leaving directory '/workspaces/repository/vendor/linux-framework'
+make -C "/workspaces/repository/vendor/linux-framework" O="/workspaces/.agent-state/kprog-ck/build-x86" ARCH=x86_64 INSTALL_MOD_PATH="/workspaces/.agent-state/kprog-ck/build-x86/modules-install" INSTALL_MOD_STRIP=1 DEPMOD=true modules_install >/dev/null
+make[2]: Leaving directory '/workspaces/repository'
+make[1]: Leaving directory '/workspaces/repository/kprog/perf/one-image'

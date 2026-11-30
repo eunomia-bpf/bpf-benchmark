@@ -3,6 +3,7 @@ SHELL := /bin/bash
 ROOT := /workspaces/repository
 BASE := /workspaces/.agent-state/kprog-ck
 OUTPUT ?= /workspaces/kprog-raw/perf/kernel-selftests-20261130
+SUITES ?= test_verifier test_progs
 
 .PHONY: build fixtures run headers
 build:
@@ -17,11 +18,16 @@ headers:
 	python3 kprog/results/kernel-selftests-20261130/kfunc_headers.py "$(OUTPUT)"
 
 fixtures:
+	$(MAKE) -C "$(BASE)/build-x86" \
+	M="$(ROOT)/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods" \
+	MO="$(BASE)/kernel-selftests-x86/test_kmods" modules
+	for name in bpf_testmod bpf_test_no_cfi bpf_test_modorder_x bpf_test_modorder_y bpf_test_rqspinlock; do \
+	ln -sfn "test_kmods/$$name.ko" "$(BASE)/kernel-selftests-x86/$$name.ko"; done
 	$(MAKE) -C vendor/linux-framework/tools/testing/selftests/bpf \
 	OUTPUT="$(BASE)/kernel-selftests-x86" O="$(BASE)/build-x86" \
 	KDIR="$(BASE)/build-x86" VMLINUX_BTF="$(BASE)/build-x86/vmlinux" \
 	CLANG=clang-18 LLVM_CONFIG=llvm-config-18 -j2 \
-	$(addprefix $(BASE)/kernel-selftests-x86/,bpf_testmod.ko bpf_test_no_cfi.ko bpf_test_modorder_x.ko bpf_test_modorder_y.ko bpf_test_rqspinlock.ko urandom_read liburandom_read.so sign-file uprobe_multi)
+	$(addprefix $(BASE)/kernel-selftests-x86/,urandom_read liburandom_read.so sign-file uprobe_multi)
 
 run:
 	install -d "$(OUTPUT)/run"
@@ -31,5 +37,5 @@ run:
 	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
 	--disable-monitor --cpus 4 --memory 8G \
 	--append 'loglevel=4 panic=30 oops=panic' \
-	--exec 'bash $(ROOT)/kprog/results/kernel-selftests-20261130/guest.sh $(OUTPUT)/run' \
+	--exec 'bash $(ROOT)/kprog/results/kernel-selftests-20261130/guest.sh $(OUTPUT)/run $(SUITES)' \
 	> "$(OUTPUT)/run/guest.log" 2>&1

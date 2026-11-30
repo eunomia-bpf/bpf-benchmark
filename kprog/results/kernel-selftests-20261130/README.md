@@ -34,3 +34,5 @@ absent from this vmlinux contribute no declaration. It changes no kernel,
 bpftool or stock-test source, and missing declarations still fail compilation.
 Its emitted count and before/after header hashes are recorded for review.
 The resumed build and guest execution have not yet completed.
+
+The retry reached a separate canonical-configuration issue: `progs/bpf_smc.c` requires `struct net.smc` and `struct smc_hs_ctrl`, both absent from this kernel BTF. `build-smc-failure/` retains its complete build output and exit code 2. The built `test_verifier` can run explicitly with `SUITES=test_verifier`; full `test_progs` remains pending. Suite selection is recorded in the Make invocation, and all selected test output and statuses are retained.

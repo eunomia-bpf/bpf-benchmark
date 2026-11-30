@@ -1,0 +1,20 @@
+{
+  "pid": 3085637,
+  "utc": "2026-11-30T02:58:37.391116+00:00",
+  "command": [
+    "taskset",
+    "-c",
+    "16-19",
+    "prlimit",
+    "--as=51539607552",
+    "--",
+    "make",
+    "-f",
+    "kprog/results/kernel-selftests-20261130/Makefile",
+    "build",
+    "OUTPUT=/workspaces/kprog-raw/perf/kernel-selftests-20261130/retry-btf"
+  ],
+  "raw": "/workspaces/kprog-raw/perf/kernel-selftests-20261130/retry-btf",
+  "preflight": "committed build script bash -n; same canonical output, generated272actualBTFprototypes",
+  "stage": "Build retry only; no selftest pass yet"
+}

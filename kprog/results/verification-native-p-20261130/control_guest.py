@@ -1,8 +1,7 @@
 """Catch installing I(P) after B passes instead of installing the submitted P.
 
 Use the real service, specializer, verifier, native loader and TEST_RUN client.
-This routing regression uses the last built kernel; raised-limit coverage is
-separate and currently cannot build because of the stock stack-index encoding.
+The enclosing Make target selects the canonical kernel and runtime fixture.
 """
 import io
 import json
@@ -16,6 +15,12 @@ ROOT = Path('/workspaces/repository')
 BASE = Path('/workspaces/.agent-state/kprog-ck')
 out = Path(sys.argv[1])
 native = Path(sys.argv[2]) if len(sys.argv) > 2 else BASE / 'verified-loader/trusted-native.o'
+if len(sys.argv) > 2:
+    # Embedded frontend IR uses the linker's established packaged compiler path.
+    # The fixture guest overlays /opt and references the one existing compiler.
+    compiler = Path('/opt/bpf-benchmark/native-bpf/x86_64/kprog-perf-context-lto')
+    compiler.parent.mkdir(parents=True, exist_ok=True)
+    compiler.symlink_to(ROOT / 'vendor/build/native-bpf/x86/stage/kprog-perf-context-lto')
 cases = []
 for kind in ('xdp', 'tc'):
     case = out / kind

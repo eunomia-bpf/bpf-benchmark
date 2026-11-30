@@ -24,7 +24,7 @@ control:
 	exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -n -s 9; \
 	taskset -c 16-19 vng --run "$(BASE)/build-x86/arch/x86/boot/bzImage" \
 	--cwd "$(ROOT)" --rwdir "$(ROOT)" --rwdir "$(OUTPUT)" \
-	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
+	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local --overlay-rwdir /opt \
 	--disable-monitor --cpus 2 --memory 4G \
 	--append 'loglevel=4 panic=30 oops=panic' \
 	--exec 'python3 $(ROOT)/kprog/results/verification-native-p-20261130/control_guest.py $(OUTPUT)/control $(NATIVE)' \
