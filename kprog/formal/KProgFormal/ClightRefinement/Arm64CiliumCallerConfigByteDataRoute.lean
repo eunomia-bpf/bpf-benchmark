@@ -51,7 +51,7 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont :=
 theorem source : Arm64CiliumCallerConfigByteFaultExit.data =
     .Ssequence guards (.Ssequence preupdate (.Ssequence (.Sloop readBody .Sbreak) rest)) ∧
     readBody = .Ssequence offset (.Ssequence addOff (.Ssequence tag tail)) ∧
-    tag = .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_633 s_trusted_arm64_arm64_sim_xdp_634) .Sbreak := ⟨rfl,rfl,rfl⟩
+    tag = .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_635 s_trusted_arm64_arm64_sim_xdp_636) .Sbreak := ⟨rfl,rfl,rfl⟩
 
 private def proveComponent : Lean.Elab.Tactic.TacticM Unit := do
   let originalGoal ← Lean.Elab.Tactic.getMainGoal

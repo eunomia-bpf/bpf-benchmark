@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-30T20:50:41.169765+00:00",
+  "parent_pid": 200637,
+  "parent_controller": "stage2-focus77",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteCopyPath",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyPath.lean",
+      "baseline_sha256": "82528bf3e44c85c63fe2bbfd8f15d3ffbc72477f6f2422cad88fb308dd8896c4",
+      "label": "cilium-config-byte-copy-path-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_669": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_671",
+          "count": 4
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerConfigByteDataRoute",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean",
+      "baseline_sha256": "8e2495b07aacd5f7fedcf85134a5dfdf15a69089b241d77a0ad74606c86d5f96",
+      "label": "cilium-config-byte-data-route-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_633": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_635",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_634": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_636",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "copy_read": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "sha256": "646b3da890f55eb7be31c0ec0271cbd0a1d43941580b37c2b41ecd2d0bd99cc7"
+    },
+    "copy": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "31af4295860adc2c691aec1244d65c0029334b32806d59dbc4746ab76cd652d0"
+    },
+    "fault_exit": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFaultExit.lean",
+      "sha256": "c4517e3197ae54a9b1d94e1cfc243ee08e654955c5c140ba7b9be2d4821e465d"
+    },
+    "actual_statements": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "actual_tag_loop": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "Actualfocus77 negative8.845791101455688s reports ConfigByteCopyPath+ConfigByteDataRoute only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL5662charCopyPath+10771charDataRoute/all7errorheaders/complete short errors/necessarysource mismatch contexts; FULLremaining14956charDataRoute error-info block archived, no truncatedconsolefullblockclaim. ReadFULLactualPart005671/635/636 and currentPart034tagloop635-636 plusFaultExit.data definition. CopyPath669to671x4; DataRoute633to635x1/634to636x1. Same originalwidth1branch-selection+realmemcpy+unsignedread-extension+bothloopexits/SAMErawstorebytes witness/currentheap/writable/readbyte conditions; same guards-preupdate-address-offset executions derive offsetzero onarbitrarypostproviderheap before originalborrowedtagtable. Component tactic/180bound/defaultlimits unchanged. No newaxiom/premise/model/C/resources/acceptedcheck replay. FormalofflineLean only; latest20:32 ARMtiming+verification permitted undercoordinator/PERF/ARMPERF, x86runs-code frozen. BOTH earlier linkedtable recovery and ADRPpublication-resume originalinequality retained.",
+  "script_sha256": "2dcab735409ea1a14331e16e1c69b8051356253edf1c88e0631a6dfd034873eb",
+  "publisher_sha256": "d8f56057b10ad9bc2f83515a399d52db9ac03d1d7c8b813a08883c04454dc1bd"
+}

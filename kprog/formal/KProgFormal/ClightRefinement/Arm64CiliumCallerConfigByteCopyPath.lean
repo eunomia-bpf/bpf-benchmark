@@ -12,7 +12,7 @@ private structure Parts where
   other : CC.Stmt
 private noncomputable def parts : Parts := by
   run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_669)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_671)) none
     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
     unless node.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "original width1/2 copy selection changed"
     Lean.Elab.Tactic.closeMainGoal `actual_byte_copy_choice
@@ -23,7 +23,7 @@ private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
 private noncomputable def condition : CC.Expr := by run_tac cache (← `(parts.condition))
 private noncomputable def other : CC.Stmt := by run_tac cache (← `(parts.other))
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_669 =
+theorem source : s_trusted_arm64_arm64_sim_xdp_671 =
     .Sifthenelse condition other Arm64CiliumCallerConfigByteCopy.one := rfl
 private theorem condition_value (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (width : le.get ___kprog_a64_lb_width__8 = some (.Vint (1#32))) :
@@ -49,13 +49,13 @@ theorem execute {before : CC.Mem} {src dst : CC.Block} (e : CC.Env) (le : CC.Tem
     (width : le.get ___kprog_a64_lb_width__8 = some (.Vint (1#32))) :
     ∃ effect : Arm64CiliumCallerConfigByteCopy.Stores before src dst,
       effect.value = .Byte value ∧
-      CC.Star (CC.Step2 ge) (.State procedure s_trusted_arm64_arm64_sim_xdp_669 k e le before) CC.E0
+      CC.Star (CC.Step2 ge) (.State procedure s_trusted_arm64_arm64_sim_xdp_671 k e le before) CC.E0
         (.State procedure .Sskip k e (Arm64CiliumCallerConfigByteCopyRead.resultEnv le value) effect.after) := by
   obtain ⟨effect⟩ := Arm64CiliumCallerConfigByteCopy.stores (.Byte value) read right
   have same : effect.value = .Byte value := by
     have equal := effect.read.symm.trans read
     exact List.cons.inj (Option.some.inj equal) |>.1
-  have choose : InternalRun ge 1 (.State procedure s_trusted_arm64_arm64_sim_xdp_669 k e le before)
+  have choose : InternalRun ge 1 (.State procedure s_trusted_arm64_arm64_sim_xdp_671 k e le before)
       (.State procedure Arm64CiliumCallerConfigByteCopy.one k e le before) := by
     rw [source]
     refine InternalRun.step trivial (CC.doStep_sound _ _ _ _ ?_) (.refl _)
