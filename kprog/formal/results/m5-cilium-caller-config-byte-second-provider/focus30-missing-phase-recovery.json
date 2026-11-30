@@ -1,0 +1,103 @@
+{
+  "utc": "2026-11-30T11:05:26.021096+00:00",
+  "reason": "NonMOVdirect4 PASS98.325s/pushed035c65f617/all19paths independently audited. SourcePrefix1c07f97eb2 retained. MOV73359 FIRSTunuseddirect1 binds sameactual76/valid13901/3+35=38 steps with exactzero_type and72-stepmask composition; waits/validates nonMOVpublication, checks/publishes. Samefocus30/root/public STILLunused. Onlymissing samefocus30 after ALL3pubs/seals/directPASS; no focused31/successfulcheck replay. All3firstNonMOVnegatives and actualstagequery preserved.",
+  "negative": {
+    "utc": "2026-11-30T10:44:39.084846+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 391.42093992233276,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVMemoryWriterUnmaterialize": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+        "sha256": "c0f54ed2a3690f4e4d9e8cddb9ec3c34b5ab8e5076c66a080ab14e0d654cea69"
+      },
+      "reported-Arm64CiliumCallerMemoryWriterUnmaterialize": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+        "sha256": "9906747d49937db9b590173a5b1f63ef2817c4588ebe8743bb4404bbf7e21dcc"
+      },
+      "reported-Arm64MemcpyTransferSourcePrefix": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourcePrefix.lean",
+        "sha256": "138da6259eee4e293eaf4933a61e4e499f40dde1cb778141ce679566a7b31dc2"
+      }
+    },
+    "log_sha256": "a651c4cfc6a97d09f27cdc0b14c6757d06cae8ac96b5e4d56042b138bcfd2a50"
+  },
+  "repairs": {
+    "Arm64MemcpyTransferSourcePrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyTransferSourcePrefix.lean",
+      "sha256": "dcea21969d8d19d2f9a714b30d3bf41b0a2c1960d6da55153ad37040d608a982"
+    },
+    "Arm64CiliumCallerMemoryWriterUnmaterialize": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+      "sha256": "c7df82fdc53c91f5ac97edf0f90b5fbfd3d546fa0deec486ba44c3255344581d"
+    },
+    "Arm64CiliumCallerMOVMemoryWriterUnmaterialize": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+      "sha256": "d2a3cca032239665dfaee49778c08d03fc286e963193d3ab0a0c178c497b715f"
+    }
+  },
+  "direct_checks": {
+    "memcpy_transfer_source_prefix_repair": "memcpy-transfer-source-prefix-repair1",
+    "writer_unmaterialize_repair": "cilium-writer-unmaterialize-repair4",
+    "mov_writer_unmaterialize_repair": "cilium-mov-writer-unmaterialize-repair1"
+  },
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "unmaterialize": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    },
+    "writer": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "required_repair_phases": [
+    "provider-transfer-source-prefix-repair-20261130",
+    "provider-writer-unmaterialize-repair-20261130",
+    "provider-mov-writer-unmaterialize-repair-20261130"
+  ],
+  "finisher_sha256": "f0ec02779c6cab95eea6cf631c1b6265761310b77c4005c2631ddf924f895146",
+  "collector_sha256": "c53be4dcddf232760b2ce951202625379f890be0e29e67d6993518b36a41b060",
+  "prior_collector_sha256": "9897bb72ec06c81bffd5e393d3b9a1d7f5e8283dc4d27034dd12be675d95a23f",
+  "controller_sha256": "d8cf38e932a8063f90b2128071565dc74b91d1ef406f7b63a61e285bd64a11a2",
+  "repair_launch": {
+    "utc": "2026-11-30T11:04:36.635218+00:00",
+    "pid": 73359,
+    "script": "repair-mov-writer-unmaterialize-after-zero-type-local.py",
+    "script_sha256": "af00a75d0ac9655d7859d079a5732ee3572c996c8a6039ff1464d91929be7b1f",
+    "parent_pid": 72434,
+    "first_direct_unused": true,
+    "repaired_sha256": "d2a3cca032239665dfaee49778c08d03fc286e963193d3ab0a0c178c497b715f"
+  },
+  "prior_recovery_sha256": "56247970320fee36b47ad085d6daf3c57ef3104fee197e3d39473d7349a0a354"
+}

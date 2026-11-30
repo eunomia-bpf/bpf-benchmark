@@ -41,12 +41,13 @@ private def parts : Parts := by
     let load ← peel pair[1]! ``CC.Stmt.Sbuiltin 4
     let tag ← peel rest[1]! ``CC.Stmt.Sset 2
     let payload ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyTransferSourceAddress.payload)) none) ``CC.Stmt.Ssequence 2
-    let selector ← peel payload[0]! ``CC.Stmt.Sifthenelse 3
+    let guarded ← peel payload[0]! ``CC.Stmt.Ssequence 2
+    let selector ← peel guarded[0]! ``CC.Stmt.Sifthenelse 3
     let setter ← peel selector[2]! ``CC.Stmt.Sset 2
-    let guard ← peel payload[1]! ``CC.Stmt.Sifthenelse 3
+    let guard ← peel guarded[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_source_tag
       (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,body[0]!,index[1]!,body[1]!,rest[0]!,pair[0]!,pair[1]!,
-        load[3]!,rest[1]!,tag[1]!,payload[0]!,selector[0]!,selector[1]!,selector[2]!,setter[1]!,payload[1]!,guard[1]!])
+        load[3]!,rest[1]!,tag[1]!,guarded[0]!,selector[0]!,selector[1]!,selector[2]!,setter[1]!,guarded[1]!,guard[1]!])
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_source_tag_part
@@ -74,7 +75,10 @@ private theorem source : Arm64MemcpyTransferSourceAddress.tagLoop = .Sloop body 
     tagSet = .Sset Arm64Program.___a64_mt_tag tagValue ∧
     load = .Sbuiltin (some Arm64Program._t'74) (.EF_vload .Mint64)
       [CC.tptr (CC.tvolatile CC.tulong)] loadArgs := ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
-private theorem payload_source : Arm64MemcpyTransferSourceAddress.payload = .Ssequence selector payloadGuard ∧
+private def emptyGuard : CC.Stmt :=
+  .Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip
+private theorem payload_source : Arm64MemcpyTransferSourceAddress.payload =
+    .Ssequence (.Ssequence selector payloadGuard) emptyGuard ∧
     selector = .Sifthenelse selectorTest selectorYes selectorNo ∧
     selectorNo = .Sset Arm64Program._t'76 selectorValue ∧
     payloadGuard = .Sifthenelse (.Etempvar Arm64Program._t'76 CC.tint) payloadYes .Sskip := ⟨rfl,rfl,rfl,rfl⟩
@@ -247,20 +251,23 @@ private theorem selector_no_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k 
     CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.cmpu,CC.Integers.MI.cmpu,
     CC.Integers.Int.eq,CC.Integers.MI.eq,CC.Integers.Int.zero,CC.Integers.MI.zero,CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse]
 private theorem leave (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (tags : CC.Block) (i : Fin 16) :
-    InternalRun world 7
+    InternalRun world 10
       (.State handler .Sskip (Arm64MemcpyTransferSourceAddress.continuation k) e (tagTemps le i tags) m)
       (.State handler Arm64MemcpyTransferCopyTag.tagStore k e (temps le i tags) m) := by
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   rw [payload_source.1]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ (selector_step e _ m _ (CC.PTree.gss _ _ _))) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ (selector_no_step e _ m _ (CC.PTree.gss _ _ _))) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   rw [payload_source.2.2.2]
-  refine .step (mid := .State handler .Sskip (Arm64MemcpyTransferCopyGates.continuation k) e (temps le i tags) m)
+  refine .step (mid := .State handler .Sskip (.Kseq emptyGuard (Arm64MemcpyTransferCopyGates.continuation k)) e (temps le i tags) m)
     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [CC.doStep,CC.doEvalExpr,temps,CC.PTree.gss]
     rfl
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
 /-- Real source-tag word0 makes both original tag4/tag10 payload tests

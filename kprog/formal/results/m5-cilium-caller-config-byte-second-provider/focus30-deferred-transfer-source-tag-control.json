@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T11:11:13.743697+00:00",
+  "parent_pid": 73517,
+  "parent_controller": "stage2-focus30-resume3",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferSourceTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceTag.lean",
+      "baseline_sha256": "657ec737f98fb7380b0b8c8fb3654e509220c93910280ee695dd175ad0457aee",
+      "label": "memcpy-transfer-source-tag-repair1",
+      "bindings": {
+        "    let payload \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(Arm64MemcpyTransferSourceAddress.payload)) none) ``CC.Stmt.Ssequence 2": {
+          "new": "    let payload \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(Arm64MemcpyTransferSourceAddress.payload)) none) ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel payload[0]! ``CC.Stmt.Ssequence 2",
+          "count": 1
+        },
+        "let selector \u2190 peel payload[0]! ``CC.Stmt.Sifthenelse 3": {
+          "new": "let selector \u2190 peel guarded[0]! ``CC.Stmt.Sifthenelse 3",
+          "count": 1
+        },
+        "let guard \u2190 peel payload[1]! ``CC.Stmt.Sifthenelse 3": {
+          "new": "let guard \u2190 peel guarded[1]! ``CC.Stmt.Sifthenelse 3",
+          "count": 1
+        },
+        "load[3]!,rest[1]!,tag[1]!,payload[0]!,selector[0]!,selector[1]!,selector[2]!,setter[1]!,payload[1]!,guard[1]!]": {
+          "new": "load[3]!,rest[1]!,tag[1]!,guarded[0]!,selector[0]!,selector[1]!,selector[2]!,setter[1]!,guarded[1]!,guard[1]!]",
+          "count": 1
+        },
+        "private theorem payload_source : Arm64MemcpyTransferSourceAddress.payload = .Ssequence selector payloadGuard \u2227": {
+          "new": "private def emptyGuard : CC.Stmt :=\n  .Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip\nprivate theorem payload_source : Arm64MemcpyTransferSourceAddress.payload =\n    .Ssequence (.Ssequence selector payloadGuard) emptyGuard \u2227",
+          "count": 1
+        },
+        "private theorem leave (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (tags : CC.Block) (i : Fin 16) :\n    InternalRun world 7\n      (.State handler .Sskip (Arm64MemcpyTransferSourceAddress.continuation k) e (tagTemps le i tags) m)\n      (.State handler Arm64MemcpyTransferCopyTag.tagStore k e (temps le i tags) m) := by\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  rw [payload_source.1]\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ (selector_step e _ m _ (CC.PTree.gss _ _ _))) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ (selector_no_step e _ m _ (CC.PTree.gss _ _ _))) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  rw [payload_source.2.2.2]\n  refine .step (mid := .State handler .Sskip (Arm64MemcpyTransferCopyGates.continuation k) e (temps le i tags) m)\n    trivial (CC.doStep_sound _ _ _ _ ?_) ?_\n  \u00b7 simp only [CC.doStep,CC.doEvalExpr,temps,CC.PTree.gss]\n    rfl\n  exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)\n\n": {
+          "new": "private theorem leave (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (tags : CC.Block) (i : Fin 16) :\n    InternalRun world 10\n      (.State handler .Sskip (Arm64MemcpyTransferSourceAddress.continuation k) e (tagTemps le i tags) m)\n      (.State handler Arm64MemcpyTransferCopyTag.tagStore k e (temps le i tags) m) := by\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  rw [payload_source.1]\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ (selector_step e _ m _ (CC.PTree.gss _ _ _))) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ (selector_no_step e _ m _ (CC.PTree.gss _ _ _))) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  rw [payload_source.2.2.2]\n  refine .step (mid := .State handler .Sskip (.Kseq emptyGuard (Arm64MemcpyTransferCopyGates.continuation k)) e (temps le i tags) m)\n    trivial (CC.doStep_sound _ _ _ _ ?_) ?_\n  \u00b7 simp only [CC.doStep,CC.doEvalExpr,temps,CC.PTree.gss]\n    rfl\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_\n  exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)\n\n",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "source_address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceAddress.lean",
+      "sha256": "e7754d16054f9e9fb517bdf2f1eefa763de5f26fa096a78d893629be620587e4"
+    }
+  },
+  "scope": "Bind actual SourceTag payload Ssequence(Ssequence selector guard)(constant0if/skip), not oldpair. Existing17-field extractor order unchanged, peel extra guarded pair. Retain real index/header648/volatileMint64 tagword load/tagBytes-derived word0/shifts/casts/tag4-tag10false tests/currentpacketheap; execute actual3extra trailing steps, leave10=old7+3; publicStar relations unchanged. FULLfocused30terminal/log/Provider/ALLreportedfailedsources archive+fsync BEFORE edit, including later failures. Same Step2/world/model/C/defaultprooflimits/resources/no newload premise/axiom or successfulcheck replay.",
+  "script_sha256": "1cec56ae46bf7bdbcefe22e4f3b175b852dc66461b1df55f935782ea27fae7cd",
+  "publisher_sha256": "946c56982c0cfee16002735cf99344ca563055ab2989158aae8820f5053509f7"
+}
