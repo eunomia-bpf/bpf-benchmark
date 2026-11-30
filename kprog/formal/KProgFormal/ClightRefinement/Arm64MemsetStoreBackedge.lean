@@ -56,7 +56,7 @@ private theorem rest_source : rest = .Ssequence read guard := rfl
 private theorem selected_source : selected = .Ssequence init loop := rfl
 private theorem loop_source : loop = .Sloop body increment := rfl
 private theorem body_source : body = .Ssequence Arm64Program.s_kprog_arm64_program_memset_78
-  Arm64Program.s_kprog_arm64_program_memset_101 := rfl
+  Arm64Program.s_kprog_arm64_program_memset_100 := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment (.Kloop1 lossBody .Sbreak k)
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
@@ -113,7 +113,7 @@ private theorem select_loss (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (Arm64MemsetStoreRoute.lossOffset i)))
     (hsp : le.get Arm64Program._t'99 = some (.Vlong 0)) :
     InternalRun world 8 (.State handler guard (.Kloop1 lossBody .Sbreak k) e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_101 (continuation k) e
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e
         (le.set Arm64Program.___a64_loss_i (.Vint 0)) m) := by
   have neg : CC.Integers.MI.lt (Arm64MemsetStoreRoute.lossOffset i) (0#64) = true := negative i
   apply internalRun_of_steps
@@ -138,7 +138,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (observed : CC.Mem.load .Mint64 m sp 0 = some (.Vlong 0)) :
     InternalRun world 17
       (.State handler .Sskip (Arm64MemsetStoreRoute.continuation (Arm64MemsetLossSetup.continuation k)) e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_101 (continuation k) e (temps le sp) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e (temps le sp) m) := by
   have spRun : InternalRun world 6
       (.State handler Arm64MemsetLossSetup.afterStore (.Kloop1 lossBody .Sbreak k) e le m)
       (.State handler guard (.Kloop1 lossBody .Sbreak k) e
@@ -184,7 +184,7 @@ theorem with_stores {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal init
     (tagBytes : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m view.tags.block (j.val : Int) = some (.Vint 0)) :
     ∃ tagged after,
       CC.Star (CC.Step2 world) (.State handler Arm64MemsetLossSetup.store (Arm64MemsetLossSetup.continuation k) e le m) CC.E0
-        (.State handler Arm64Program.s_kprog_arm64_program_memset_101 (continuation k) e
+        (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e
           (temps (Arm64MemsetStoreExecution.temps view le i byte) storage.sp.block) after) ∧
       CC.Mem.store .Mint64 m view.tags.block 8 (.Vlong 0) = some tagged ∧
       CC.Mem.store .Mint8unsigned tagged view.stack.block ((Arm64MemsetStoreExecution.index i).val : Int)
