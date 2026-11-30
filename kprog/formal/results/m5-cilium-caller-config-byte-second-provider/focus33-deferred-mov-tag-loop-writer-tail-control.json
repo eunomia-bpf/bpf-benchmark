@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-30T11:42:04.048565+00:00",
+  "parent_pid": 81188,
+  "parent_controller": "stage2-focus33",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterTagLoop",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTagLoop.lean",
+      "baseline_sha256": "90341a2d6f57acbd8c32b7bb2f1915717a216fb9b91469dad71e87a142ff2c7e",
+      "label": "cilium-mov-writer-tag-loop-repair1",
+      "bindings": {
+        "noncomputable def shift : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_79": {
+          "new": "noncomputable def shift : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none\n    let shifted \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do\n      throwError \"actual caller tag shift changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_tag_shift shifted.getAppArgs[0]!",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterTail",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTail.lean",
+      "baseline_sha256": "eb04049ecc4005c5767b038f6ba45f91755ef8a3473e8105e4d658058978ce2c",
+      "label": "cilium-writer-tail-repair1",
+      "bindings": {
+        "_t'13859": {
+          "new": "_t'13897",
+          "count": 5
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "caller_shift": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    },
+    "caller_tail": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean",
+      "sha256": "720fa36849983f7dc03e58d128fcb8c4f75950f3aa1099054abd3c59dba04efb"
+    },
+    "mov_tag": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTag.lean",
+      "sha256": "e501b95b041bef8f3ad3a702cea13817245688be9e8b43ab80a688419631e352"
+    },
+    "tag_loop": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTagLoop.lean",
+      "sha256": "9b55472b3ca146fbbb841847d2ca6bf582d8719cacf6add884a59254a8f0dd8d"
+    }
+  },
+  "scope": "Wait SAME81188 focused33 FULLterminal; ifnegative archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit includinglaterfailures. MOVTagLoop actualPart00378firstchild shift (not79pointer), retains originalrflSloop/indexshift7steps/currenttagword/bothvolatilebuiltins/writable/store/frame/StarE0. Tail actualPart004137 rest readsSP into13897, comparesloss_off toSAMEtemp; replace5old13859refs and old142loopbreakref with actual138. Keepactualcoldbranch, 12originaltailsteps/3loopexits/currentSPread/storeframes/cachewordpayloadtagwitnesses/heap/TempEnv unchanged. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "ace4cfe5b72d1020f11c07419fe48ec7a863975439ded1a17112448d2dec09a8",
+  "publisher_sha256": "f2013c9e87b2e97e8d6c303a589dd8334f5113023d3db7c5ff00eb200a3f9e0d"
+}
