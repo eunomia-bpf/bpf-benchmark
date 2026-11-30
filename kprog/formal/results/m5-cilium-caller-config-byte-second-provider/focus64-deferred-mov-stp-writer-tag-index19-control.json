@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-30T17:12:39.967209+00:00",
+  "parent_pid": 145144,
+  "parent_controller": "stage2-focus64",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterTagIndex19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex19.lean",
+      "baseline_sha256": "c2fdd66b297d0e1d973f910b1a0b952d7362fadb4b6fa9c3c4fd7b7c2bd799cc",
+      "label": "cilium-mov-stp-writer-tag-index19-repair1",
+      "bindings": {
+        "___ti__14": {
+          "new": "___ti__16",
+          "count": 9
+        },
+        "theorem after_source : after = .Ssequence s_trusted_arm64_arm64_sim_xdp_503\n    s_trusted_arm64_arm64_sim_xdp_504 := rfl": {
+          "new": "theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_504 := rfl",
+          "count": 1
+        },
+        "InternalRun ge 14": {
+          "new": "InternalRun ge 17",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "actual_writer_scalar19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean",
+      "sha256": "86bc45dfe62033e3d4ed2d3e0fefe7136502ccf5d7fa54248f83b3077db4bf2e"
+    },
+    "actual_tag_index19": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus64 negative30.48167848587036s reports MOVSTPWriterTagIndex19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL5195charTagIndex19/all7errorheaders and necessarybody/execution/compositioncontexts; FULL34942-38680char expandedgoals retained in complete archivedlog, no truncatedconsolefullgoalclaim. CurrentPart005575 actualindexloop ti16/shift503/after504; bind9ti14refs to16, after_source actual504 not old503-504pair, fromscalar17=10+7. Same7tagheader/index24-to3/shift24/currentwholeheap/originalrealTagRMWsource/two-tempframe/exactloop-callercontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "78c8081822fe48359c7ea09fe25e9462fe6e3da7c0173f527c6abbfed04e0f66",
+  "publisher_sha256": "a2357477eed99f0ddc45c591f631a640f8f9ff4987d9c26d48c3c793902771b4"
+}

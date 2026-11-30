@@ -30,14 +30,13 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 
 theorem source : stage = .Sloop body .Sbreak := rfl
 theorem body_source : body = .Ssequence
-    (.Sset ___ti__14 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__4 CC.tulong) CC.tulong)
+    (.Sset ___ti__16 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__4 CC.tulong) CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong))
     (.Ssequence (.Sset ___ts__12 (.Ecast
-      (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__14 CC.tulong)
+      (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__16 CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) CC.tuint)) after) := rfl
-theorem after_source : after = .Ssequence s_trusted_arm64_arm64_sim_xdp_503
-    s_trusted_arm64_arm64_sim_xdp_504 := rfl
+theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_504 := rfl
 
 private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) :
@@ -46,16 +45,16 @@ private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,index]
   rfl
 private theorem shift_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (index : le.get ___ti__14 = some (.Vlong (3#64))) :
+    (index : le.get ___ti__16 = some (.Vlong (3#64))) :
     CC.doEvalExpr ge e le memory (.Ecast
-      (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__14 CC.tulong)
+      (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__16 CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) CC.tuint) = some (.Vint (24#32)) := by
   simp only [CC.doEvalExpr,index]
   rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set ___ts__12 (CC.Val.Vint (24#32)) (CC.PTree.set ___ti__14 (CC.Val.Vlong (3#64)) le)
+  CC.PTree.set ___ts__12 (CC.Val.Vint (24#32)) (CC.PTree.set ___ti__16 (CC.Val.Vlong (3#64)) le)
 
 /-- The original index34 computes tag-word index3 and byte shift24 in seven
 internal steps, preserving the whole heap and the exact loop continuation. -/
@@ -69,17 +68,17 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       index,CC.PTree.gss,resultEnv,continuation,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (index : id ≠ ___ti__14) (shift : id ≠ ___ts__12) :
+    (index : id ≠ ___ti__16) (shift : id ≠ ___ts__12) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso ___ts__12 id _ _ (Ne.symm shift),CC.PTree.gso ___ti__14 id _ _ (Ne.symm index)]
+  rw [CC.PTree.gso ___ts__12 id _ _ (Ne.symm shift),CC.PTree.gso ___ti__16 id _ _ (Ne.symm index)]
 
 theorem values (le : CC.TempEnv) :
-    (resultEnv le).get ___ti__14 = some (.Vlong (3#64)) ∧
+    (resultEnv le).get ___ti__16 = some (.Vlong (3#64)) ∧
     (resultEnv le).get ___ts__12 = some (.Vint (24#32)) := by
   constructor
   · unfold resultEnv
-    rw [CC.PTree.gso ___ts__12 ___ti__14 _ _ (by decide +kernel),CC.PTree.gss]
+    rw [CC.PTree.gso ___ts__12 ___ti__16 _ _ (by decide +kernel),CC.PTree.gss]
   · exact CC.PTree.gss _ _ _
 
 /-- The actual scalar skip and original tag-loop header compose on the same
@@ -87,7 +86,7 @@ heap, retaining the complete tagged branch and all real tag-store source. -/
 theorem from_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32)))
     (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
-    InternalRun ge 14
+    InternalRun ge 17
       (.State procedure Arm64CiliumCallerMOVSTPWriterScalar19.stage k e le memory)
       (.State procedure after (continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterScalar19.resultEnv le)) memory) := by
