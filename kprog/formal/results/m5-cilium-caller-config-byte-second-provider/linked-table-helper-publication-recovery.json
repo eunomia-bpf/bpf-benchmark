@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T12:27:25.389902+00:00",
+  "original_proof_commit": "3a2b8ef3291ec8ba3003998c03a048a9fafed30f",
+  "concurrent_peer_commit": "80da16e0a9afd0e5dd137837f8d5f88af87ef36a",
+  "original_owned_paths": [
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-table-writes-repair1.log.gz",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-helper-setup-repair1.log.gz",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus35-linked-table-helper-repair-control.json",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-repair-validation.json"
+  ],
+  "actual_failure": "Private-index commit succeeded; concurrent coordinator commit based on old shared index reverted all6formal paths; after-owned refresh cached patch changed whileHEAD advanced. Restore only identical checked6ownedblobs atop currentHEAD; preservefreeze-open and allnonowned indexrows. No Leancheck/import/query replay.",
+  "original_shared_before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "original_shared_after_sha256": "5ff3b42088661ce912462bf4e14044833be7a73a00999d62837e1ee937ee9a0c",
+  "current_head": "80da16e0a9afd0e5dd137837f8d5f88af87ef36a",
+  "owned_blob_sha256": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean": "0fa09afa2b4181c086c049eca2e05167ab89bde951eb833e2e4c068d7e5a7185",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean": "3730c8f274532ac0dd8dce77d63d4dfbdf2faa51a5a622a63fe3475c7287ff43",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-table-writes-repair1.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-helper-setup-repair1.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus35-linked-table-helper-repair-control.json": "4bea90156f1ae2a0473f16a76e53f0e6ec71fc72e9eea5c258f8fae67b51b456",
+    "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-repair-validation.json": "2f18fd88562b76a82dc68463d9d096bad0f16d92e869111a4226d615e20fb9d4"
+  },
+  "scope": "Normal additional private-index commit required because descendantpeercommit reverted ownblobs; no reset/revert/amend/peer-path edit."
+}
