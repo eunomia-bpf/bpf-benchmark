@@ -53,7 +53,62 @@ def entry_pairs(code):
     mask = sum(1 << i for i, (s, l) in enumerate(zip(saves, loads)) if s or l) if valid else 0
     return hex(mask), len(positions) if valid else 0, ','.join(positions), valid
 
-cache = {}; result = []; sites = []
+def kernel_extra_pairs(code):
+    """Source candidate only: offset higher-register prologue pairs."""
+    ws = words(code); pairs = []; saves = [0] * 6; loads = [0] * 6
+    def pair(u):
+        if u & 0x7c000000 != 0x28000000 or u & 0xc0000000 != 0x80000000 or (u >> 5) & 31 != 31:
+            return None
+        return bool((u >> 22) & 1), u & 31, (u >> 10) & 31
+    def reg(r): return 19 <= r <= 30
+    prefix = 0; prefix_writeback = False
+    for i, u in enumerate(ws):
+        v = pair(u)
+        if v is not None and not v[0] and reg(v[1]) and reg(v[2]):
+            prefix_writeback |= ((u >> 23) & 3) != 2
+        elif u == 0xd503201f or u & 0xff8003ff == 0xd10003ff:
+            pass
+        elif u & 0xffc00000 == 0xf9000000 and (u >> 5) & 31 == 31 and reg(u & 31):
+            pass
+        elif u & 0xff8003ff == 0x910003fd:
+            return dict(prefix_words=prefix,higher_pair_stores='',higher_pair_loads='',candidate_store_offsets='',candidate_restore_offsets='',candidate_NOP_words=0,classification='frame-pointer prologue; preserve existing entry',scope='retained original P source candidate only')
+        else:
+            break
+        prefix = i + 1
+    for i, u in enumerate(ws):
+        v = pair(u)
+        if v is None: continue
+        load, a, b = v; pairs.append((i, u, load, a, b))
+        for r in [a, b]:
+            if 23 <= r <= 28: (loads if load else saves)[r - 23] += 1
+    def terminal_restore(i):
+        for u in ws[i + 1:]:
+            if u & 0xfffffc1f == 0xd65f0000:
+                return (u >> 5) & 31 == 30
+            if u == 0xd503201f or u & 0xff8003ff == 0x910003ff: continue
+            v = pair(u)
+            if v is not None and v[0] and (u >> 23) & 3 == 2 and reg(v[1]) and reg(v[2]): continue
+            if u & 0xffc00000 == 0xf9400000 and (u >> 5) & 31 == 31 and reg(u & 31): continue
+            return False
+        return False
+    candidate_stores = []; candidate_loads = []
+    regular = all((a == 0 and b == 0) or (a == 1 and b > 0) for a, b in zip(saves, loads))
+    reason = 'no matching higher prologue pair'
+    if prefix_writeback: reason = 'non-offset prologue pair; preserve existing frame'
+    elif not regular: reason = 'additional/unmatched higher-register pair accesses; preserve body spills'
+    else:
+        for i, u, load, a, b in pairs:
+            if i >= prefix or load or (u >> 23) & 3 != 2: continue
+            if not all(23 <= r <= 28 for r in [a, b]): continue
+            matching = [j for j, v, is_load, _, _ in pairs if is_load and (v & ~(1 << 22)) == u]
+            if not matching or not all(terminal_restore(j) for j in matching):
+                candidate_stores = []; candidate_loads = []; reason = 'nonterminal or unmatched restore; preserve existing entry'
+                break
+            candidate_stores.append(i); candidate_loads.extend(matching)
+        if candidate_stores: reason = 'full-kernel-frame-bound extra-entry save candidate only'
+    return dict(prefix_words=prefix,higher_pair_stores=','.join(map(str,saves)),higher_pair_loads=','.join(map(str,loads)),candidate_store_offsets=','.join(hex(i * 4) for i in candidate_stores),candidate_restore_offsets=','.join(hex(i * 4) for i in candidate_loads),candidate_NOP_words=len(candidate_stores)+len(set(candidate_loads)),classification=reason,scope='retained original P only; not proof-mode modification, final link output or memory-op timing')
+
+cache = {}; result = []; sites = []; extra_results = []
 for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\t'):
     path = BASE / metric['app'] / metric['object']
     if path not in cache: cache[path] = read_object(path)
@@ -98,11 +153,14 @@ for metric in csv.DictReader((OUT / 'static-P-metrics.tsv').open(), delimiter='\
     elif blrs or brs or unresolved or exits: verdict = 'no named tail found; opaque control flow prevents a no-tail conclusion'
     else: verdict = 'no named tail/opaque branch in retained direct-call closure; candidate only, not final-P eligibility proof'
     result.append(dict(app=metric['app'],entry=metric['symbol'],object=str(path),object_sha256=digest,reachable_functions=len(seen),direct_call_sites=direct_calls,call_free_seed_candidate=ordinary_seed,named_tail_sites=len(tails),indirect_BLR_sites=len(blrs),indirect_BR_sites=len(brs),unresolved_direct_calls=len(unresolved),direct_branch_exit_sites=len(exits),external_call_names=','.join(sorted(set(external))),entry_pair_matcher_mask=mask,entry_pair_matcher_nop_words=nops,entry_pair_offsets=offsets,entry_pair_matcher_valid=pair_valid,classification=verdict,scope='retained run11 P before final LTO; not loaded B metadata, installed bytes, dynamic reachability or time'))
+    extra_results.append(dict(app=metric['app'],entry=metric['symbol'],object=str(path),object_sha256=digest,symbol_sha256=hashlib.sha256(funcs[entry][1]).hexdigest(),**kernel_extra_pairs(funcs[entry][1])))
     for kind, records in [('named tail', tails), ('indirect BLR', blrs), ('indirect BR', brs), ('unresolved direct call', unresolved), ('direct branch exit', exits)]:
         for caller, pc, detail in records:
             sites.append(dict(app=metric['app'],entry=metric['symbol'],caller=caller,object_pc=pc,kind=kind,detail=detail,object_sha256=digest))
 write('entry-tail-scope.tsv', result)
 write('entry-tail-boundaries.tsv', sites)
+write('entry-extra-save-scope.tsv', extra_results)
+for r in extra_results: print('EXTRA',r['app'],r['entry'],r['candidate_NOP_words'],r['classification'])
 for r in result:
     print(r['app'], r['entry'], 'functions', r['reachable_functions'], 'calls', r['direct_call_sites'], 'call-free seed', r['call_free_seed_candidate'], 'tail', r['named_tail_sites'], 'BLR/BR', r['indirect_BLR_sites'], r['indirect_BR_sites'], 'mask', r['entry_pair_matcher_mask'])
 

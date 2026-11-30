@@ -1985,6 +1985,85 @@ fn arm64_callee_saved_bit_index(reg: u32) -> Option<usize> {
     }
 }
 
+// The canonical native kernel frame owns x19-x28. This kernel-only extension
+// leaves proof emission and LR pairs unchanged and trims offset prologue pairs.
+fn arm64_kernel_extra_entry_nops(
+    elf: &object::File,
+    entry: &SymInfo,
+    bytes: &[u8],
+) -> Result<HashSet<usize>> {
+    let words: Vec<u32> = bytes.chunks_exact(4)
+        .map(|word| u32::from_le_bytes(word.try_into().unwrap())).collect();
+    let frame_reg = |reg: u32| (19..=30).contains(&reg);
+    let single_stack = |word: u32, load: bool| {
+        word & 0xffc0_0000 == (if load { 0xf940_0000 } else { 0xf900_0000 })
+            && (word >> 5) & 31 == 31 && frame_reg(word & 31)
+    };
+    let mut prefix = 0;
+    for (index, &word) in words.iter().enumerate() {
+        if let Some((false, a, b)) = arm64_stp_ldp_pair_regs(word) {
+            if !frame_reg(a) || !frame_reg(b) { break; }
+            if (word >> 23) & 3 != 2 { return Ok(HashSet::new()); }
+        } else if word == A64_NOP || word & 0xff80_03ff == 0xd100_03ff
+            || single_stack(word, false) {
+        } else if word & 0xff80_03ff == 0x9100_03fd {
+            return Ok(HashSet::new());
+        } else {
+            break;
+        }
+        prefix = index + 1;
+    }
+    let mut pairs = Vec::new();
+    let mut saves = [0usize; 6];
+    let mut loads = [0usize; 6];
+    for (index, &word) in words.iter().enumerate() {
+        let Some((load, a, b)) = arm64_stp_ldp_pair_regs(word) else { continue; };
+        pairs.push((index, word, load, a, b));
+        for reg in [a, b] {
+            if (23..=28).contains(&reg) {
+                if load { loads[(reg - 23) as usize] += 1; }
+                else { saves[(reg - 23) as usize] += 1; }
+            }
+        }
+    }
+    if saves.iter().zip(loads.iter()).any(|(&s, &l)|
+        !((s == 0 && l == 0) || (s == 1 && l > 0))) {
+        return Ok(HashSet::new());
+    }
+    let terminal_restore = |start: usize| -> Result<bool> {
+        for (index, &word) in words.iter().enumerate().skip(start + 1) {
+            if a64_is_ret(word) { return Ok((word >> 5) & 31 == 30); }
+            if a64_is_uncond_b(word) {
+                if let Some(target) = a64_branch_target(entry.address, index, word) {
+                    return arm64_is_return_trampoline_target(elf, entry.section_index, target);
+                }
+                return Ok(false);
+            }
+            if word == A64_NOP || word & 0xff80_03ff == 0x9100_03ff
+                || single_stack(word, true) { continue; }
+            if let Some((true, a, b)) = arm64_stp_ldp_pair_regs(word) {
+                if (word >> 23) & 3 == 2 && frame_reg(a) && frame_reg(b) { continue; }
+            }
+            return Ok(false);
+        }
+        Ok(false)
+    };
+    let mut out = HashSet::new();
+    for &(index, word, load, a, b) in &pairs {
+        if index >= prefix || load || (word >> 23) & 3 != 2
+            || !(23..=28).contains(&a) || !(23..=28).contains(&b) { continue; }
+        let restores: Vec<usize> = pairs.iter().filter_map(|&(i, w, load, _, _)|
+            (load && w & !(1u32 << 22) == word).then_some(i)).collect();
+        if restores.is_empty() { return Ok(HashSet::new()); }
+        for &restore in &restores {
+            if !terminal_restore(restore)? { return Ok(HashSet::new()); }
+        }
+        out.insert(index);
+        out.extend(restores);
+    }
+    Ok(out)
+}
+
 fn arm64_branch_target_word(
     addr_word_offset: &HashMap<(object::SectionIndex, u64), usize>,
     sym_end_word_offset: &HashMap<(object::SectionIndex, u64), usize>,
@@ -2250,11 +2329,15 @@ fn rewrite_arm64_pass(
                 sym.name
             );
         }
-        let entry_abi_strip = if is_entry && !(proof_mode && preserve_entry_abi) {
+        let mut entry_abi_strip = if is_entry && !(proof_mode && preserve_entry_abi) {
             plan_arm64_entry_abi_strip(&bytes)?
         } else {
             Arm64EntryAbiStrip::default()
         };
+        if is_entry && !proof_mode {
+            entry_abi_strip.nop_word_indices.extend(
+                arm64_kernel_extra_entry_nops(elf, sym, &bytes)?);
+        }
         if is_entry {
             callee_saved_mask = entry_abi_strip.callee_saved_mask;
         }
