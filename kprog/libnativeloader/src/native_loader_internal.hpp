@@ -101,6 +101,8 @@ std::string libbpf_error_string(int error_code);
 
 bpf_map_info load_map_info(int map_fd);
 
+bool map_fd_frozen(int map_fd);
+
 std::string load_prog_btf_symbol_name(int program_fd,
                                       const bpf_prog_info &base_info);
 

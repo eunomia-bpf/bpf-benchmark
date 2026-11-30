@@ -293,8 +293,7 @@ void ensure_debugfs_mounted()
 
 uint64_t lookup_native_lab_ptr_by_fd(int map_fd,
                                      const char *path,
-                                     const char *label,
-                                     bool *immutable = nullptr)
+                                     const char *label)
 {
     ensure_debugfs_mounted();
     int fd = open(path, O_RDWR | O_CLOEXEC);
@@ -337,13 +336,6 @@ uint64_t lookup_native_lab_ptr_by_fd(int map_fd,
     if (errno != 0 || end == response || value == 0) {
         fail(std::string("native_kernel: invalid ") + label + " response: " + response);
     }
-    if (immutable) {
-        char *last = nullptr;
-        const auto flag = std::strtoul(end, &last, 10);
-        if (last == end || flag > 1)
-            fail(std::string("native_kernel: invalid immutable-map metadata: ") + response);
-        *immutable = flag != 0;
-    }
     return static_cast<uint64_t>(value);
 }
 
@@ -353,10 +345,10 @@ uint64_t lookup_kernel_map_ptr_by_fd(int map_fd)
         map_fd, kNativeLabTarget.map_ptr_path, "map_ptr");
 }
 
-uint64_t lookup_kernel_map_value_ptr_by_fd(int map_fd, bool *immutable = nullptr)
+uint64_t lookup_kernel_map_value_ptr_by_fd(int map_fd)
 {
     return lookup_native_lab_ptr_by_fd(
-        map_fd, kNativeLabTarget.map_value_ptr_path, "map_value_ptr", immutable);
+        map_fd, kNativeLabTarget.map_value_ptr_path, "map_value_ptr");
 }
 
 constexpr size_t kRelocRecordBytes = 16;
@@ -921,7 +913,11 @@ uint64_t lookup_array_value_addr_if_direct(const bpf_map_info &info, int map_fd,
     if (info.type != BPF_MAP_TYPE_ARRAY || info.max_entries != 1) {
         return 0;
     }
-    return lookup_kernel_map_value_ptr_by_fd(map_fd, immutable);
+    // The frozen module returns an address only. Immutability is a property
+    // of this pinned map fd, exactly as in the ordinary native loader.
+    if (immutable)
+        *immutable = (info.map_flags & BPF_F_RDONLY_PROG) && internal::map_fd_frozen(map_fd);
+    return lookup_kernel_map_value_ptr_by_fd(map_fd);
 }
 
 MapMeta load_map_meta_from_fd(int map_fd)

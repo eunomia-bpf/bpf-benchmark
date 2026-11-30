@@ -1,0 +1,504 @@
+{
+  "at": "2026-11-30T12:45:34.464805+00:00",
+  "order": "COORDINATOR2026-11-30T12:22Z",
+  "cause": "Checked helper expected address+immutable flag, but frozen x86/ARM map_value_ptr protocol is address-only.",
+  "fix": "Parse address-only response and reuse original internal::map_fd_frozen(map_fd) plus bpf_map_info BPF_F_RDONLY_PROG. No module/protocol/P change; never infer immutability merely from missing flag.",
+  "source_sha256": {
+    "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+    "kprog/libnativeloader/src/native_loader_trusted.cpp": "67ee5428113a2326f1ddf5905ffce048da732958326c5de16e7db5271b1d0667",
+    "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610"
+  },
+  "actual_response_validation": {
+    "response_fixture": {
+      "file": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check2/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_652145/details/shim-logs/bcc__set.post_rejit.log",
+      "verdict": {
+        "source_prog_id": 93,
+        "native_prog_id": 128,
+        "b_prog_id": 0,
+        "b_stock_passed": false,
+        "evidence": "/tmp/kprog-verdicts/post-i1nlB3",
+        "verification_error": "native_kernel: invalid immutable-map metadata: 0xffff8000835c6000\n"
+      },
+      "response": "0xffff8000835c6000\n"
+    },
+    "before_exact_error_reproduced": true,
+    "after_address_only_accepted": true,
+    "readonly_and_frozen_both_required_cases": 4,
+    "invalid_pointer_still_rejected": true,
+    "checks": [
+      {
+        "command": [
+          "g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-x86",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      },
+      {
+        "command": [
+          "g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-x86",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader_trusted.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      },
+      {
+        "command": [
+          "aarch64-linux-gnu-g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-arm64",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-isystem",
+          "/workspaces/repository/.cache/aarch64-sysroot/usr/include",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      },
+      {
+        "command": [
+          "aarch64-linux-gnu-g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-arm64",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-isystem",
+          "/workspaces/repository/.cache/aarch64-sysroot/usr/include",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader_trusted.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      }
+    ],
+    "scope": "Actual production parser blocks with captured Spark response; mocked I/O only, no kernel/module/BPF execution; bothISA full source syntax."
+  },
+  "arm_real_object_validation": {
+    "cases": [
+      {
+        "app": "bcc",
+        "source_bpf": "vendor/build/.bcc-libbpf/arm64/output/opensnoop.bpf.o",
+        "native": "vendor/build/native-bpf/arm64/stage/bcc/opensnoop.native.o",
+        "symbol": "tracepoint__syscalls__sys_enter_openat",
+        "link": {
+          "command": [
+            "kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "vendor/build/native-bpf/arm64/stage/bcc/opensnoop.native.o",
+            "--symbol",
+            "tracepoint__syscalls__sys_enter_openat",
+            "--mode",
+            "proof",
+            "--preserve-entry-abi",
+            "--output",
+            "/var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/bcc/trusted_arm64.proof.o"
+          ],
+          "status": 0,
+          "stderr": "native-link: arm64 entry=tracepoint__syscalls__sys_enter_openat (176 bytes), 1 reachable symbol(s) total\n  - tracepoint__syscalls__sys_enter_openat (vaddr 0xb0, 176 bytes) [entry]\nnative-link: wrote proof object 180 bytes, 11 reloc(s) -> /var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/bcc/trusted_arm64.proof.o\n"
+        },
+        "selected_real_map_global_aliases": [
+          "start",
+          "targ_pid",
+          "targ_tgid",
+          "targ_uid"
+        ],
+        "selected_metadata": [
+          {
+            "name": "start",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 1,
+            "max_entries": 10240,
+            "key_size": 4,
+            "value_size": 16
+          },
+          {
+            "name": "targ_pid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 0
+          },
+          {
+            "name": "targ_tgid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 4
+          },
+          {
+            "name": "targ_uid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 8
+          }
+        ],
+        "render_success": true,
+        "source_bpf_sha256": "34c994c52804c7d771f69c16aa16299d61210d85753e58e185ab00c7fcd0947e",
+        "native_sha256": "78c471cf9729b1651542f232298ccb1e003e6a9cfe0405a48dab9111d20b1f33"
+      },
+      {
+        "app": "cilium",
+        "source_bpf": "vendor/bpf/cilium/bpf/bpf_xdp.o",
+        "native": "vendor/build/native-bpf/arm64/stage/cilium/bpf_xdp.native.o",
+        "symbol": "cil_xdp_entry",
+        "link": {
+          "command": [
+            "kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "vendor/build/native-bpf/arm64/stage/cilium/bpf_xdp.native.o",
+            "--symbol",
+            "cil_xdp_entry",
+            "--mode",
+            "proof",
+            "--preserve-entry-abi",
+            "--output",
+            "/var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/cilium/trusted_arm64.proof.o"
+          ],
+          "status": 0,
+          "stderr": "native-link: arm64 entry=cil_xdp_entry (812 bytes), 1 reachable symbol(s) total\n  - cil_xdp_entry (vaddr 0x46d0, 812 bytes) [entry]\nnative-link: wrote proof object 820 bytes, 26 reloc(s) -> /var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/cilium/trusted_arm64.proof.o\n"
+        },
+        "selected_real_map_global_aliases": [
+          "__config_enable_xdp_prefilter",
+          "__config_tracing_ip_option_type",
+          "cilium_cidr_v4_dyn",
+          "cilium_cidr_v4_fix",
+          "cilium_percpu_trace_id",
+          "cilium_xdp_scratch"
+        ],
+        "selected_metadata": [
+          {
+            "name": "__config_enable_xdp_prefilter",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 182,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 142
+          },
+          {
+            "name": "__config_tracing_ip_option_type",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 182,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 99
+          },
+          {
+            "name": "cilium_cidr_v4_dyn",
+            "value_offset": null,
+            "map_flags": 129,
+            "map_type": 11,
+            "key_size": 8,
+            "value_size": 1,
+            "max_entries": 1024
+          },
+          {
+            "name": "cilium_cidr_v4_fix",
+            "value_offset": null,
+            "map_flags": 129,
+            "map_type": 1,
+            "key_size": 8,
+            "value_size": 1,
+            "max_entries": 1024
+          },
+          {
+            "name": "cilium_percpu_trace_id",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 6,
+            "max_entries": 1,
+            "key_size": 4,
+            "value_size": 8
+          },
+          {
+            "name": "cilium_xdp_scratch",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 28,
+            "max_entries": 1
+          }
+        ],
+        "render_success": true,
+        "source_bpf_sha256": "06e95ed7a0f427018caca3397e2759f3d22f75056ca673d016e687eef7e3f128",
+        "native_sha256": "a1ae7095ce8e360d8134706272ad5b8d33024678cf059a56f15f7e39fbd6febd"
+      }
+    ],
+    "scope": "Actual staged ARM native objects and existing original-BPF build object map/global layouts; original Cilium build cache is not asserted identical to dynamic Spark compile. Source-layout offsets only; no dummy map shapes, no BPF/ARM execution."
+  },
+  "x86_real_object_validation": {
+    "cases": [
+      {
+        "app": "otel",
+        "source_bpf": "vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/tracer.ebpf.amd64",
+        "native": "vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+        "symbol": "read_task_struct",
+        "link": {
+          "command": [
+            "kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+            "--symbol",
+            "read_task_struct",
+            "--mode",
+            "proof",
+            "--preserve-entry-abi",
+            "--output",
+            "/var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-otel/trusted_x86.proof.o"
+          ],
+          "status": 0,
+          "stderr": "native-link: entry=read_task_struct (503 bytes), 1 reachable symbol(s) total\n  - read_task_struct (vaddr 0x0, 503 bytes) [entry]\nnative-link: wrote proof object 507 bytes, 6 reloc(s) -> /var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-otel/trusted_x86.proof.o\n"
+        },
+        "selected_real_map_global_aliases": [
+          "system_analysis",
+          "with_debug_output"
+        ],
+        "selected_metadata": [
+          {
+            "name": "system_analysis",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 144,
+            "max_entries": 1
+          },
+          {
+            "name": "with_debug_output",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 44,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 40
+          }
+        ],
+        "render_success": true,
+        "source_bpf_sha256": "8e9a95e69b663b96050c39f77c96e02c6b2f3bdbd1b38987d7b56039e09dba85",
+        "native_sha256": "6dc562d4d3e945060eeb4d96164cf29801bafccbaf03b8183eca847f750f902d"
+      },
+      {
+        "app": "bcc",
+        "source_bpf": "vendor/build/.bcc-libbpf/x86/output/opensnoop.bpf.o",
+        "native": "vendor/build/native-bpf/x86/stage/bcc/opensnoop.native.o",
+        "symbol": "tracepoint__syscalls__sys_enter_openat",
+        "link": {
+          "command": [
+            "kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "vendor/build/native-bpf/x86/stage/bcc/opensnoop.native.o",
+            "--symbol",
+            "tracepoint__syscalls__sys_enter_openat",
+            "--mode",
+            "proof",
+            "--preserve-entry-abi",
+            "--output",
+            "/var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-bcc/trusted_x86.proof.o"
+          ],
+          "status": 0,
+          "stderr": "native-link: entry=tracepoint__syscalls__sys_enter_openat (148 bytes), 1 reachable symbol(s) total\n  - tracepoint__syscalls__sys_enter_openat (vaddr 0x0, 148 bytes) [entry]\nnative-link: wrote proof object 152 bytes, 7 reloc(s) -> /var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-bcc/trusted_x86.proof.o\n"
+        },
+        "selected_real_map_global_aliases": [
+          "start",
+          "targ_pid",
+          "targ_tgid",
+          "targ_uid"
+        ],
+        "selected_metadata": [
+          {
+            "name": "start",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 1,
+            "max_entries": 10240,
+            "key_size": 4,
+            "value_size": 16
+          },
+          {
+            "name": "targ_pid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 0
+          },
+          {
+            "name": "targ_tgid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 4
+          },
+          {
+            "name": "targ_uid",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 13,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 8
+          }
+        ],
+        "render_success": true,
+        "source_bpf_sha256": "34c994c52804c7d771f69c16aa16299d61210d85753e58e185ab00c7fcd0947e",
+        "native_sha256": "8ca8be698f0d334c7c77627daa2fbf596ee1815d942c39a4be68e87b71b9cdd9"
+      },
+      {
+        "app": "cilium",
+        "source_bpf": "vendor/bpf/cilium/bpf/bpf_xdp.o",
+        "native": "vendor/build/native-bpf/x86/stage/cilium/bpf_xdp.native.o",
+        "symbol": "cil_xdp_entry",
+        "link": {
+          "command": [
+            "kprog/x86/native_lab/native_link/target/release/native-link",
+            "--input",
+            "vendor/build/native-bpf/x86/stage/cilium/bpf_xdp.native.o",
+            "--symbol",
+            "cil_xdp_entry",
+            "--mode",
+            "proof",
+            "--preserve-entry-abi",
+            "--output",
+            "/var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-cilium/trusted_x86.proof.o"
+          ],
+          "status": 0,
+          "stderr": "native-link: entry=cil_xdp_entry (904 bytes), 1 reachable symbol(s) total\n  - cil_xdp_entry (vaddr 0x0, 904 bytes) [entry]\nnative-link: wrote proof object 908 bytes, 17 reloc(s) -> /var/tmp/kprog-tmp/perf/immutable-map-protocol-20261130/x86-cilium/trusted_x86.proof.o\n"
+        },
+        "selected_real_map_global_aliases": [
+          "__config_enable_xdp_prefilter",
+          "__config_tracing_ip_option_type",
+          "cilium_cidr_v4_dyn",
+          "cilium_cidr_v4_fix",
+          "cilium_percpu_trace_id",
+          "cilium_xdp_scratch"
+        ],
+        "selected_metadata": [
+          {
+            "name": "__config_enable_xdp_prefilter",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 182,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 142
+          },
+          {
+            "name": "__config_tracing_ip_option_type",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 182,
+            "max_entries": 1,
+            "map_flags": 128,
+            "value_offset": 99
+          },
+          {
+            "name": "cilium_cidr_v4_dyn",
+            "value_offset": null,
+            "map_flags": 129,
+            "map_type": 11,
+            "key_size": 8,
+            "value_size": 1,
+            "max_entries": 1024
+          },
+          {
+            "name": "cilium_cidr_v4_fix",
+            "value_offset": null,
+            "map_flags": 129,
+            "map_type": 1,
+            "key_size": 8,
+            "value_size": 1,
+            "max_entries": 1024
+          },
+          {
+            "name": "cilium_percpu_trace_id",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 6,
+            "max_entries": 1,
+            "key_size": 4,
+            "value_size": 8
+          },
+          {
+            "name": "cilium_xdp_scratch",
+            "value_offset": null,
+            "map_flags": 0,
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 28,
+            "max_entries": 1
+          }
+        ],
+        "render_success": true,
+        "source_bpf_sha256": "06e95ed7a0f427018caca3397e2759f3d22f75056ca673d016e687eef7e3f128",
+        "native_sha256": "85249129a9ed9b7c8043eeb8bd3685e8b3e83fcbeac337f94b5a65f0d5af27fa"
+      }
+    ],
+    "scope": "Actual staged x86 native objects and existing original-BPF build object map/global layouts; original Cilium build cache is not asserted identical to dynamic Spark compile. Source-layout offsets only; no dummy map shapes, no BPF/ARM execution."
+  },
+  "prior_Otel_real_layout_validation": "proof-global-bindings.json: actual source offset32/native8; exact source ELF embedded in delivered ARM app at27570176",
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/immutable-map-protocol-logs.tar.gz",
+    "bytes": 837670,
+    "sha256": "6cce36c65f4b3eae7ac5e9ee5cc994c7fb99b061220a979093a1cadfb1cf24f8",
+    "member_files": 19
+  },
+  "scope": "BothISA parser/code syntax and actual object source-map renders. Cilium original BPF build-cache layout not asserted identical to Spark dynamic compile. Full guest B flags/whole-app coverage still require fresh components and coordinator KVM.",
+  "pending": "92356 completed sourceb16 binding-only ARM refresh not yet collected; immutable fix is newer and needs its own component build + delivery before rerunning as both-fixed."
+}
