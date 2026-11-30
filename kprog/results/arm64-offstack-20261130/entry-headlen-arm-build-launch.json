@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-30T21:08:41.695554+00:00",
+  "pid": 207770,
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "sh",
+    "-c",
+    "date -u +%FT%TZ > /workspaces/kprog-raw/perf/arm64-offstack-20261130/entry-headlen-arm-component-20261130T210841Z/started-at\nmake -f kprog/results/post-verdict-20261130/Makefile build-arm64\nrc=$?\nprintf '%s\\n' \"$rc\" > /workspaces/kprog-raw/perf/arm64-offstack-20261130/entry-headlen-arm-component-20261130T210841Z/exit-code\ndate -u +%FT%TZ > /workspaces/kprog-raw/perf/arm64-offstack-20261130/entry-headlen-arm-component-20261130T210841Z/finished-at\nexit \"$rc\""
+  ],
+  "source_commit": "5e6c72a5226058ead926c52ed95a71520527641e",
+  "source_sha256_before": {
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1",
+    "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+    "kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+    "kprog/arm64/trusted_specializer.py": "b0123c6b8dd16888781116c842d167fe0718b19a03d1f90b79a73c496a398848",
+    "kprog/libnativeloader/CMakeLists.txt": "163dfb3286f9f2d7bdeb5419253dae2b79ffb71a2fd5c90ea140667b28d6d7a6",
+    "kprog/libnativeloader/package_service.py": "a8ed5c3c44a270d661b7cdfc4847ea0a2bb9eef05c887ea01d8116b197b75814"
+  },
+  "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/entry-headlen-arm-component-20261130T210841Z",
+  "accepted_root_before": {
+    "loader_sha256": "4bedc5765e09c0e914b36e76a457a7b4345acec03fdd4b40abd87c4e0b5bfb4a",
+    "generator_sha256": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+    "image": "sha256:53888c44fa736c3e1562489cbfd847c68062ddcce6fa31f8ce3f1157a6141ab0",
+    "export_sha256_reference": "b17e42e19cbec91d5f3ac889b8f750b6754173eea997a4406c24215b19bca63c"
+  },
+  "scope": "Existing ARM-only component build-arm64 target under its image-arm64 EX lock; replaces derived component-stage service in place. No x86 build/check, native producer/P compile, guest, B load, timing, canonical guest-root/image/export replacement. Component stage may contain FORMAL header WIP; later root delivery must pin tracked resources to selected committed source while preserving workspace WIP. Collect this same finite job next turn; component success is not new payload acceptance."
+}
