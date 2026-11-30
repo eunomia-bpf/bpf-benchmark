@@ -1,16 +1,17 @@
 {
-  "at": "2026-11-30T14:41:55.451374+00:00",
+  "at": "2026-11-30T14:52:16.083036+00:00",
   "order": "COORDINATOR2026-11-30T14:23Z",
-  "purpose": "BOTH common source fixes: proof-undefined companion map/global bindings using original DATASEC/BTF offsets; address-only native-map pointer protocol with source readonly AND fdinfo frozen immutability. Supersedes binding-only ffe5 maintenance baseline.",
-  "ready_for_coordinator_check": false,
+  "purpose": "Common map update/delete targets from existing original-program helper_targets; includes prior proof/global binding and immutable fixes. No direct-module/init/P/framework change.",
+  "ready_for_coordinator_check": true,
   "runtime_image": {
     "tag": "bpf-benchmark/runner-runtime:arm64",
-    "id": "sha256:3a7805bcf2518988d86ba0301c0c71ae3aa40139ca0744e099c4dc33ac51e6d0"
+    "id": "sha256:67ca19e0c308f5945b4cec76419c8a727343fde0dad1af98722e285105d7338f"
   },
   "runtime_export": {
     "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
-    "bytes": 714775552,
-    "sha256": "9df2601040ad39fdd96eaa5a62d70462c9777717801cadc9f52a9c56b153eddb"
+    "bytes": 714775040,
+    "sha256": "89eb20576a5b97497f700283148cfbf704069e8686b02722015eb13200ad99d5",
+    "regular": true
   },
   "canonical_boot_image": {
     "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
@@ -20,8 +21,8 @@
   "guest_root": "/workspaces/repository/.cache/qemu-arm64-root",
   "loader": {
     "elf_machine": "EM_AARCH64",
-    "bytes": 1194480,
-    "sha256": "2ed30804cc85d327753166ad371fcd85c06fe94461b8822383b5151ac15fad1a",
+    "bytes": 1194440,
+    "sha256": "d70f85b07c7dd2a2909a99e1cc83b52f1c5da2abe4d82067c789a99e695bd6ee",
     "root_copies": [
       "/workspaces/repository/.cache/qemu-arm64-root/usr/local/lib/bpfrejit/libnative_loader.so",
       "/workspaces/repository/.cache/qemu-arm64-root/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
@@ -32,7 +33,8 @@
       "b_stock_passed": true,
       "evidence read failed": true,
       "open post native proof": true,
-      "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+      "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true,
+      "native_loader: map helper unavailable for original program": true
     },
     "saved_tar_copies_markers": {
       "usr/local/lib/bpfrejit/libnative_loader.so": {
@@ -41,7 +43,8 @@
         "b_stock_passed": true,
         "evidence read failed": true,
         "open post native proof": true,
-        "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+        "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true,
+        "native_loader: map helper unavailable for original program": true
       },
       "workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": {
         "kprog-verdict ": true,
@@ -49,10 +52,12 @@
         "b_stock_passed": true,
         "evidence read failed": true,
         "open post native proof": true,
-        "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+        "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true,
+        "native_loader: map helper unavailable for original program": true
       }
     },
-    "obsolete_immutable_error_absent": true
+    "obsolete_immutable_error_absent": true,
+    "legacy_map_operation_debugfs_paths_absent": true
   },
   "service": {
     "root_path": "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service",
@@ -79,58 +84,36 @@
     "workload_seconds": 10,
     "bpf_stats": true,
     "apps": 6,
-    "executor": "Coordinator existing KVM Spark check3 route: OTel/BCC/Cilium on9773; Tetragon/Tracee/Katran on d5fe after old check1"
+    "executor": "Coordinator next copy using existing frozen Spark KVM entry; currentcheck3 on copied2ed308 root continues unchanged."
   },
   "sources": {
-    "loader_build_commit": "21438459f9a2c6ee75121c9984de715b0df598c9",
+    "loader_build_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
     "both_fixes_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
-    "helper_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
+    "helper_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
     "helper_sha256": "e1427040c98f82095b9ed90fc43f238a1d10a28663d08d7f345208818d906c9e",
     "working_source_hashes": {
       "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
-      "kprog/libnativeloader/src/native_loader_trusted.cpp": "67ee5428113a2326f1ddf5905ffce048da732958326c5de16e7db5271b1d0667",
+      "kprog/libnativeloader/src/native_loader_trusted.cpp": "974a6fa557f64ca053b025c5d49c3d72b29e0dac7043d94809c12c860124f2a6",
       "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610",
       "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
-      "kprog/libnativeloader/CMakeLists.txt": "1e0feb4669207b83569ae864310d6dfd0ff2e589b73b7d2627b2e6eeeec5b24f",
-      "kprog/libnativeloader/package_service.py": "6b3cbecb63938d78cda57c82989628670b475ce3cff1a6dc827ba6d6cc3a41ec",
+      "kprog/libnativeloader/CMakeLists.txt": "b5c3876d828da9b5c2a5bf1720280d65ee0502e6ed59e83eecff1356686fc244",
+      "kprog/libnativeloader/package_service.py": "c777cb56e049e72784f481474d295026d6d46880f287323cf2f1753b879cabb7",
       "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
       "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
       "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572"
-    }
+    },
+    "map_helper_target_fix_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53"
   },
   "logs": {
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/both-fixes-refresh-20261130T132042Z",
-    "committed_archive": "kprog/results/arm64-offstack-20261130/both-fixes-refresh-full-logs.tar.gz",
-    "committed_archive_sha256": "c5a6bc8bf4cc40e3165a8b872005e29d28b0092f599c0f9daf22ee8461eec97e",
-    "archive_bytes": 3341630,
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z",
+    "committed_archive": "kprog/results/arm64-offstack-20261130/map-helper-refresh-full-logs.tar.gz",
+    "committed_archive_sha256": "c26da5aa13ec33be406be31a58ab032a7f96a0594693edd9b985ece557e64558",
+    "archive_bytes": 3344956,
     "readback_equal": true,
     "independent_collectors_sha256": {
-      "independent-collector-main.py": "924795681ff90019bf294d1adbc8fc16d2ab82421dfc9ba62b63d7d5f55f99a7",
-      "independent-collector-layer.py": "e5512d47ed4ef7c30f9fa2cf51fe8cf40fd8ff2ceb90f14edc7d6ddc18c402f8"
+      "independent-collector-main.py": "b3fe6726bf574f618f22a917b42b4c693667e1b880166b27b99a6d78cc96bdc9",
+      "independent-collector-layer.py": "79f0c9a2ec3b9e62da86a7467a3e1d0797b775fd7ee948324cf8ad2e120b177b"
     }
   },
-  "acceptance": "Last accepted3a7805/2ed308 payload is running on copied Sparks in check3. Workspace map-helper corrective refresh117213 in progress; current root/tag/export may change. Wait independent successor acceptance and new published identities before another copy.",
-  "pending_refresh": {
-    "at": "2026-11-30T14:41:23.878287+00:00",
-    "pid": 117213,
-    "order": "COORDINATOR2026-11-30T14:23Z",
-    "source_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
-    "source_sha256": "e1427040c98f82095b9ed90fc43f238a1d10a28663d08d7f345208818d906c9e",
-    "command": [
-      "setsid",
-      "nohup",
-      "prlimit",
-      "--as=51539607552",
-      "taskset",
-      "-c",
-      "16,18",
-      "python3",
-      "kprog/results/arm64-offstack-20261130/refresh_post_loader.py",
-      "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z"
-    ],
-    "output": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z",
-    "log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z.log",
-    "scope": "Common map-helper target fix from sourcea7ce, existing ARM component/root/image helper from accepted3a7805 baseline; no module/init/P/framework changes, no ARM execution. Existing Sparkcheck3 uses already-copied2ed308 payload and continues. Next independent acceptance required before coordinator new copy.",
-    "collection": "Next turn collect SAME job build.log/result.json/exit-code/import.log; independently check verdict strings/hashes/regular export/P+module preservation and publish Spark payload identities before claiming delivery"
-  }
+  "acceptance": "Corrective helper-target ARM loader/root/image/regular-export independently accepted. All20085 saved records/330typed rootcomponents/298componenthashes/source9/P119/module1009-787KO/frozen255 verified. Actual source25/other B flags require coordinator new copy and existing frozen Spark entry; currentcheck3 copiedold2ed root continues. No ARM execution or new runtime Bpass inferred here."
 }
