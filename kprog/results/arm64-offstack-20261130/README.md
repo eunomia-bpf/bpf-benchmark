@@ -126,3 +126,20 @@ Launched combined-root job228535 at2026-11-30T22:47:41.742914+00:00, source5e6c7
 Collected SAME228535 actual0, finished22:50:00Z. Independent collector matches the saved OCI index/manifest/config/layer hashes and all20087 filesystem records,458 typed rootnative/service/loader records,119 staged native payload files to220117native_after and previous119 toitsnative_before.112native files replaced.297service resources/202committed5e6c72 source resources,1009module entries/787KO and255frozen files verified;19629 otherimage records/config preserved. The actual prior458-record native/loader/service archive read back againstbefore-image records; its full raw bytes staypersistent. FORMALheader0694204d staysworking, deliveredsourcepinb7c62e69 excludes it.
 
 Newaccepted ARM imagesha256:f030f838bc6f2ba29960a1171ad62065a70482e1fe534a030545293781a54c28; regular export714884096B/SHA3e0e25ec633f2c5aa051334648982736b6536376c99c44a7be1b824e173c52fe. CanonicalImage0977c4b2/loader4bedc576 retained. The16-member compact combined-root evidence1778557B/SHAf8afd7667791002143924e7bf3dfaafbac48450dbeb61973978423dd7b92ef5e read back equal. post-loader-refresh-payloads.json is nowready=true and binds actualnewP hashes and hot LSE/embedded-attribute evidence, plus sharedgeneration andheadlenguard5e6c72, forcoordinatorcheck5 thenrun14 afterrun13 perSpark. This is savedartifact acceptance. Actual newB verdicts/runtime/timing acceptance remain coordinator work; no speedup/allpass/full safety claim. C4/C1 source proposals are not included.
+
+
+### C1/C4 linker refresh queued (coordinator 23:17Z)
+
+The accepted C2 root f030f838bc6f remains the baseline. ARMPERF source checks
+and the LSE hot-entry join are published in 91190b9f80; C1 aa078ade1d and
+C4 9cd68c247e are ready for the next ARM component build. The refresh worker
+now cross-builds native-link with the existing runner Cargo recipe and packages
+both runtime linker copies along with the existing loader/service component.
+It preserves the 119 P files, kernel/modules, frozen files and image configuration,
+and records source hashes plus the previous host tool archive. An ARM CLI help
+invocation checks the cross-built executable; it does not execute generated P.
+
+This is the build procedure, not acceptance of a new image or proof of emitted
+C1/C4 behavior. Collect the detached job on the next turn, independently inspect
+the saved image/root/export and update the payload before coordinator handoff.
+Actual bound kernel outputs and check 5/run 14 remain separate receipts.

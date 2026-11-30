@@ -1,6 +1,7 @@
 """Refresh the existing ARM native and post-loader runtime artifacts.
 
-Use the existing build-arm64 recipe (its own image-arm64 lock), then reacquire
+Build the ARM linker using the existing cross-Cargo recipe, build the
+existing loader component (its own image-arm64 lock), then reacquire
 that same lock for offline create/export/import packaging. Never start ARM.
 """
 from datetime import datetime, timezone
@@ -24,8 +25,12 @@ QROOT = ROOT/'.cache/qemu-arm64-root'
 STAGE = ROOT/'vendor/build/native-bpf/arm64/stage'
 BUNDLE = STAGE/'kprog-service'
 LIBRARY = ROOT/'runner/build-arm64-llvmbpf/native_loader/libnative_loader.so'
+LINKER = ROOT/'kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link'
+LINKER_PATHS = ['usr/local/bin/native-link',
+    'workspaces/repository/kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link']
 LIBRARIES = ['usr/local/lib/bpfrejit/libnative_loader.so',
              'workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so']
+RUNTIME_FILES = {**{n:LIBRARY for n in LIBRARIES}, **{n:LINKER for n in LINKER_PATHS}}
 BUNDLE_PATH = 'artifacts/user/native-bpf/arm64/kprog-service'
 NATIVE_PATH = 'artifacts/user/native-bpf/arm64'
 TAG = 'bpf-benchmark/runner-runtime:arm64'
@@ -56,7 +61,7 @@ def producer_hashes():
             if p.is_file() and 'kprog-service' not in p.relative_to(STAGE).parts}
 
 def scoped(name):
-    return name in LIBRARIES or name==NATIVE_PATH or name.startswith(NATIVE_PATH+'/')
+    return name in RUNTIME_FILES or name==NATIVE_PATH or name.startswith(NATIVE_PATH+'/')
 
 def entry(member,data):
     return [member.type.decode(),member.mode,member.uid,member.gid,member.linkname,
@@ -90,6 +95,44 @@ try:
     head=run(['git','rev-parse',sys.argv[2] if len(sys.argv)>2 else 'HEAD'])
     for name,digest in source_hashes.items():
         assert hashlib.sha256(subprocess.check_output(['git','show',head+':'+name])).hexdigest()==digest,name
+    crate = 'kprog/x86/native_lab/native_link/'
+    source_names = run(['git','ls-files','--',crate+'Cargo.toml',crate+'Cargo.lock',crate+'src']).splitlines()
+    linker_sources = {name:sha(ROOT/name) for name in source_names}
+    assert linker_sources
+    for name,digest in linker_sources.items():
+        assert hashlib.sha256(subprocess.check_output(['git','show',head+':'+name])).hexdigest()==digest,name
+    record['native_link_sources'] = linker_sources
+    with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        record['native_link_before'] = dict(bytes=LINKER.stat().st_size,sha256=sha(LINKER))
+        with tarfile.open(OUT/'previous-host-native-link.tar.gz','w:gz') as previous:
+            previous.add(LINKER,arcname='native-link',recursive=False)
+        env = os.environ.copy()
+        env['CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER'] = 'aarch64-linux-gnu-gcc'
+        sysroot = ROOT/'.cache/aarch64-sysroot'
+        env['CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS'] = (
+            f'-C link-arg=--sysroot={sysroot} -C link-arg=-L{sysroot}/usr/lib/aarch64-linux-gnu '
+            f'-C link-arg=-Wl,-rpath-link={sysroot}/usr/lib/aarch64-linux-gnu')
+        cargo = ['cargo','build','--release','--target','aarch64-unknown-linux-gnu',
+                 '--manifest-path',str(ROOT/crate/'Cargo.toml')]
+        record.update(phase='arm64-native-link-build',cargo_command=cargo,
+                      cargo_cross_environment={k:v for k,v in env.items() if k.startswith('CARGO_TARGET_AARCH64_')})
+        save()
+        with (OUT/'native-link-build.log').open('w') as log:
+            rc = subprocess.run(cargo,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,
+                stdout=log,stderr=subprocess.STDOUT).returncode
+        record['native_link_build_status'] = rc
+        assert rc==0,'ARM native-link cross build failed'
+        assert {n:sha(ROOT/n) for n in linker_sources}==linker_sources
+        with LINKER.open('rb') as stream:assert ELFFile(stream)['e_machine']=='EM_AARCH64'
+        # Execute the tool's CLI only, never an emitted P or a guest.
+        with (OUT/'native-link-help.log').open('w') as log:
+            rc = subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',
+                str(LINKER),'--help'],stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT).returncode
+        record['native_link_help_status'] = rc
+        assert rc==0,'ARM native-link CLI failed'
+        record['native_link'] = dict(path=str(LINKER),bytes=LINKER.stat().st_size,
+                                    sha256=sha(LINKER),machine='EM_AARCH64')
     p_hashes=producer_hashes();assert len(p_hashes)==119
     record.update(source_commit=head,working_source_hashes=source_hashes,native_p_hashes=p_hashes)
     save()
@@ -104,6 +147,8 @@ try:
         fcntl.flock(lock,fcntl.LOCK_EX)
         assert {name:sha(ROOT/name) for name in inputs}==source_hashes
         assert producer_hashes()==p_hashes
+        assert sha(LINKER)==record['native_link']['sha256']
+        assert {n:sha(ROOT/n) for n in linker_sources}==linker_sources
         with LIBRARY.open('rb') as stream:assert ELFFile(stream)['e_machine']=='EM_AARCH64'
         markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed','evidence read failed','open post native proof',
                  '/opt/bpf-benchmark/native-bpf/arm64/kprog-service']
@@ -130,8 +175,8 @@ try:
         assert 'kprog/trusted_service.py' in names and 'kprog/libnativeloader/src/native_loader.cpp' in names
         assert sha(BUNDLE/'kprog/libnativeloader/src/native_loader.cpp')==source_hashes['kprog/libnativeloader/src/native_loader.cpp']
         package=SCRATCH/'patch';package.mkdir()
-        for name in LIBRARIES:
-            dest=package/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(LIBRARY,dest)
+        for name,source in RUNTIME_FILES.items():
+            dest=package/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
         # Coordinator21:17: install the all-six-app native producer stage
         # together with the source-pinned loader/service resources.
         for name,digest in p_hashes.items():
@@ -145,7 +190,7 @@ try:
         # Include the selected native payload and its existing component directories.
         patch=SCRATCH/'loader-service.tar'
         with tarfile.open(patch,'w') as target:
-            for name in LIBRARIES:target.add(package/name,arcname=name,recursive=False)
+            for name in RUNTIME_FILES:target.add(package/name,arcname=name,recursive=False)
             target.add(package/NATIVE_PATH,arcname=NATIVE_PATH,recursive=True)
         replacements={}
         with tarfile.open(patch) as source:
@@ -200,9 +245,9 @@ try:
         new_native = {n:v for n,v in replacements.items() if n.startswith(NATIVE_PATH+'/') and v[0]=='0'}
         assert set(old_native)<=set(new_native),'Delivery unexpectedly removes prior native payload files'
         record['added_native_payload_files']=sorted(set(new_native)-set(old_native))
-        for name in LIBRARIES:
+        for name,source in RUNTIME_FILES.items():
             dest=QROOT/name;assert sha(dest)==before[name][6]
-            tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(LIBRARY,tmp);os.replace(tmp,dest)
+            tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(source,tmp);os.replace(tmp,dest)
         for name in new_native:
             dest=QROOT/name;dest.parent.mkdir(parents=True,exist_ok=True)
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists()
@@ -219,7 +264,7 @@ try:
         record.update(status=0,phase='post-loader-and-service-packaged',image=current['Id'],config_equal=True,
             unchanged_image_records=sum(not scoped(n) for n in before),replacement_records=len(replacements),
             preserved_module_ko_count=sum(n.startswith('artifacts/lib/modules/') and n.endswith('.ko') for n in before),
-            root_raw_files_preserved=len(root_raw),frozen_files_equal=len(frozen),export=dict(path=str(EXPORT),bytes=EXPORT.stat().st_size,sha256=digest),no_arm_execution=True)
+            root_raw_files_preserved=len(root_raw),frozen_files_equal=len(frozen),export=dict(path=str(EXPORT),bytes=EXPORT.stat().st_size,sha256=digest),no_guest_or_emitted_p_execution=True,arm64_linker_cli_only=True)
 except Exception:
     record.update(status=1,error=traceback.format_exc())
     if original_image and not export_committed:
