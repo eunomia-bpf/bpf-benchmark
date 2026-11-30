@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T02:23:02Z",
+  "old_status": {
+    "utc": "2026-11-30T02:22:23Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:22:23Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:22:23Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:22:23Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:22:23Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:22:23Z",
+              "state": "STOP-first-actual-direct1-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "16f6e849d9fde919d517e7b535b5d8b11d8c999cadb3faad422575e1c5c5d28f",
+  "new_script_sha256": "6e9e3329771fcc3b38659b965200fcbab9115293f06a5c6242f7fff5c3eb83c5",
+  "new_parent_pid": 2965076,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondReadWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-read-write/Proof.lean",
+      "sha256": "61bcd99274456eeed118a167d282c83cefda3fa3306050fe37336ef9b5757486"
+    }
+  },
+  "reason": "Actual Write1 execution boundary mismatch FULLsource/log/terminal archived. Only actual boundary repaired Write2/defaultlimits. Own FIRSTDirect1 unused/sealed source unchanged; preserve full stopped-parent record and follow actual current controller/check labels."
+}

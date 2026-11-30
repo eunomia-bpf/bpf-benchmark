@@ -1,0 +1,153 @@
+{
+  "scope": "Compose actual second data dispatch/pointer/local51 raw memcpy/unsigned byte read/metadata/preserve0/W10 writer into original post statement",
+  "parent_commit": "2e456f290568462af6d758f4dfb89c965d57c8b0",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondReadWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondReadWrite.lean",
+      "sha256": "e34454e7b497d840135e1b8392513181a72aea3051d1c4a78a8b18e094d06891"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-read-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-read-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.29860782623291,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondReadWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondReadWrite"
+      ],
+      "exit": 0,
+      "seconds": 2.68215012550354,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6901321411132812,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-read-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-read-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.489558696746826,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1891,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondReadWrite": [
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "61bcd99274456eeed118a167d282c83cefda3fa3306050fe37336ef9b5757486",
+      "exit": 1,
+      "reason": "Actual final composed star starts at SecondDataTag.rest but theorem retained first DataTag.rest. Correct ONLY reported initial statement namespace; reached environments, actualcopy/stores/prefixes/defaultlimits unchanged."
+    }
+  ],
+  "observations": "Compose actual second data dispatch/pointer/local51 raw memcpy/unsigned byte read/metadata/preserve0/W10 writer into original post statement. Every post-copy header/table/tag/SP read and write right derived from SAME actual StoreBytes and actual local51 allocation separation. Live width5 proved from exact original result temporaries. No after-copy frame/complete LOAD Run/providerpurity/afterRep/nativeagreement input. Native physical Region pair/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
