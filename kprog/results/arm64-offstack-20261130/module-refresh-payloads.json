@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-30T09:54:14.969467+00:00",
+  "followed": "COORDINATOR2026-11-30T09:18Z",
+  "purpose": "Existing ordinary ARM runtime artifact identities for coordinator frozen check; no new entry or run script",
+  "runtime_image": {
+    "tag": "bpf-benchmark/runner-runtime:arm64",
+    "id": "sha256:b251839630200df5306547b8c1490809d305a2864fc837090fd7f666065bef66"
+  },
+  "runtime_export": {
+    "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+    "bytes": 714089984,
+    "sha256": "f584dc85914501c5f65e625dba37b6db0109255480223d015b239134c17a7401"
+  },
+  "canonical_boot_image": {
+    "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
+    "bytes": 42609152,
+    "sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265"
+  },
+  "root": {
+    "path": "/workspaces/repository/.cache/qemu-arm64-root",
+    "module_records_equal": 1009,
+    "kernel_module_ko_count": 787
+  },
+  "preload": {
+    "path": "/workspaces/repository/.cache/qemu-arm64-root/artifacts/lib/modules/7.0.0-rc2+/kernel/kernel/bpf/preload/bpf_preload.ko",
+    "sha256": "260938154d876e02d33f990c9e58f0f72b3a8aa3dde9a7b3f82f495d45c1fcd1",
+    "btf_sha256": "b03a26c33b7d4ccd631104cc221fbcc9f9570eb98cdbc6621476c0b906a9852b"
+  },
+  "frozen_entry": "kprog/perf/one-image-arm64/Makefile check",
+  "source_build_commit": "325fef6cfed78a843327527851a9041743bf8dfe",
+  "frozen_files_unchanged": 255,
+  "logs": {
+    "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/module-refresh-20261130T094836Z",
+    "committed_archive_sha256": "226ce3136bd56933e7302bed13b746cc1758c6e7747d909e8c9c00d2bc44c22c"
+  },
+  "acceptance": "Offline artifact accepted only; coordinator real Spark frozen check still required; loader unchanged, per-program B verdict flags NOT established",
+  "constraints": "No ARM/TCG execution on x86, no framework/settings/P producer change, no separate verification layer"
+}
