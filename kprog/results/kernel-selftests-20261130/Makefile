@@ -44,7 +44,7 @@ run:
 	taskset -c 16-19 vng --run "$(BASE)/build-x86/arch/x86/boot/bzImage" \
 	--cwd "$(ROOT)" --rwdir "$(ROOT)" --rwdir "$(BASE)/kernel-selftests-x86" --rwdir "$(OUTPUT)" \
 	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
-	--disable-monitor --cpus 4 --memory 8G \
+	--disable-monitor --verbose --cpus 4 --memory 8G \
 	--append 'loglevel=4 panic=30 oops=panic' \
 	--exec 'bash $(ROOT)/kprog/results/kernel-selftests-20261130/guest.sh $(OUTPUT)/run $(SUITES)' \
 	> "$(OUTPUT)/run/guest.log" 2>&1

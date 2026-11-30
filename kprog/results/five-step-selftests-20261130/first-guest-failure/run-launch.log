@@ -1,0 +1,9 @@
+install -d "/workspaces/kprog-raw/perf/five-step-selftests-20261130"
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -s 9; \
+taskset -c 16-19 vng --run /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage \
+--cwd /workspaces/repository --rwdir /workspaces/repository --rwdir "/workspaces/kprog-raw/perf/five-step-selftests-20261130" \
+--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
+--disable-monitor --cpus 2 --memory 8G --append 'loglevel=4 panic=30 oops=panic' \
+--exec 'bash /workspaces/repository/kprog/results/five-step-selftests-20261130/guest.sh /workspaces/kprog-raw/perf/five-step-selftests-20261130/submissions' \
+> "/workspaces/kprog-raw/perf/five-step-selftests-20261130/guest.log" 2>&1
+make: *** [kprog/results/five-step-selftests-20261130/Makefile:18: run] Error 255

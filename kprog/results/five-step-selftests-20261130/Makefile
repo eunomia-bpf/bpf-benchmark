@@ -19,6 +19,10 @@ run:
 	taskset -c 16-19 vng --run $(BASE)/build-x86/arch/x86/boot/bzImage \
 	--cwd $(ROOT) --rwdir $(ROOT) --rwdir "$(OUTPUT)" \
 	--overlay-rwdir /tmp --overlay-rwdir /run --overlay-rwdir /usr/local \
-	--disable-monitor --cpus 2 --memory 8G --append 'loglevel=4 panic=30 oops=panic' \
+	--disable-monitor --verbose --cpus 2 --memory 8G --append 'loglevel=4 panic=30 oops=panic' \
 	--exec 'bash $(ROOT)/kprog/results/five-step-selftests-20261130/guest.sh $(OUTPUT)/submissions' \
 	> "$(OUTPUT)/guest.log" 2>&1
+
+.PHONY: archive-catalog
+archive-catalog:
+	bash kprog/results/five-step-selftests-20261130/archive_catalog.sh

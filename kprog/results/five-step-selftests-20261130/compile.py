@@ -28,12 +28,14 @@ Usage: selftests.py [--arch x86|arm64] [--progs DIR] [--out DIR] [--limit N] [--
 """
 
 import argparse
+import gzip
 import json
 import os
 import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 DEFAULT_PROGS = (ROOT / "vendor/linux-framework/tools/testing/selftests/bpf/progs")
@@ -222,6 +224,9 @@ def main(argv):
     progs = pathlib.Path(args.progs)
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    diagnostic_root = pathlib.Path('/workspaces/kprog-raw/perf/five-step-selftests-20261130')
+    diagnostic_root.mkdir(parents=True, exist_ok=True)
+    diagnostic_dir = pathlib.Path(tempfile.mkdtemp(prefix='compiler-diagnostics-', dir=diagnostic_root))
     clang = os.environ.get("CLANG") or "/usr/lib/llvm-18/bin/clang"
     bpf_dir = progs.parent
     # vmlinux.h is dumped from the same kernel the harness runs against
@@ -287,11 +292,18 @@ def main(argv):
         if ok and src not in companions:
             companions[src] = compile_bpf(src, bpf, includes, "/usr/bin/clang-20", args.arch)
         bpf_ok, bpf_err = companions.get(src, (False, "native compile failed"))
+        def diagnostic(kind, message):
+            if not message:
+                return ""
+            path = diagnostic_dir / (src.stem + '__' + r['program'] + '.' + kind + '.stderr.gz')
+            with gzip.open(path, 'wt', compresslevel=1) as stream:
+                stream.write(message)
+            return str(path)
         compiled[(src.name, r["program"])] = dict(
             ok=ok, obj=str(obj) if ok else None,
             bpf=str(bpf) if bpf_ok else None,
-            error=err if not ok else "",
-            bpf_error=(bpf_err if not bpf_ok else ""),
+            error=diagnostic('native', err) if not ok else "",
+            bpf_error=diagnostic('bpf', bpf_err) if not bpf_ok else "",
             symbols=symbols(obj) if ok else [])
         (out / "progress.json").write_text(json.dumps(dict(completed=len(compiled), total=counts["c"], last=r["program"]))+"\n")
     for r in rows:
@@ -300,9 +312,9 @@ def main(argv):
         r["bpf_object"] = info.get("bpf")
         r["entry"] = r["program"] in info.get("symbols", [])
         if not info.get("ok"):
-            r["compile_error"] = info.get("error", "")
+            r["compile_error_log"] = info.get("error", "")
         if info.get("ok") and not r["bpf_object"]:
-            r["bpf_error"] = info.get("bpf_error", "")
+            r["bpf_error_log"] = info.get("bpf_error", "")
 
     counts["files"] = len({k[0] for k in compiled})
     counts["files_compiled"] = len({k[0] for k, v in compiled.items()

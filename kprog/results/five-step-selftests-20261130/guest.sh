@@ -3,6 +3,8 @@ set -euo pipefail
 output=${1:?output required}
 install -d "$output"
 date -u +%FT%TZ > "$output/started"
+install -d /sys/fs/bpf
+mount -t bpf bpf /sys/fs/bpf
 insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko
 ulimit -l unlimited
 status=0

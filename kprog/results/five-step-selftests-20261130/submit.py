@@ -549,7 +549,9 @@ def main(argv):
         payload = dict(counts=agreement(results, len(catalog)), programs=results,
                        skipped=[], invocation=vars(args),
                        source_scope="Direct native P with source_prog_id 0; maps/BTF, stock verification, installed-stage agreement and positive native TEST_RUN outcomes")
-        (out / "submissions.json").write_text(json.dumps(payload, indent=2) + "\n")
+        temporary = out / "submissions.json.tmp"
+        temporary.write_text(json.dumps(payload, indent=2) + "\n")
+        temporary.replace(out / "submissions.json")
     try:
         for row in work:
             native = pathlib.Path(args.table) / (
