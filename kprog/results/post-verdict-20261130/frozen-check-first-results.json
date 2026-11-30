@@ -1,0 +1,74 @@
+{
+  "collected": "2026-11-30T07:11:31.019873+00:00",
+  "controller_status": 0,
+  "raw": "/workspaces/kprog-raw/perf/post-verdict-20261130/frozen-check-20261130T070501Z",
+  "apps": [
+    {
+      "at": "2026-11-30T07:05:25Z",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "rc": 2,
+      "run": null
+    },
+    {
+      "at": "2026-11-30T07:05:55Z",
+      "app": "bcc/set",
+      "rc": 2,
+      "run": null
+    },
+    {
+      "at": "2026-11-30T07:06:26Z",
+      "app": "cilium/agent",
+      "rc": 2,
+      "run": null
+    },
+    {
+      "at": "2026-11-30T07:07:00Z",
+      "app": "tetragon/observer",
+      "rc": 2,
+      "run": null
+    },
+    {
+      "at": "2026-11-30T07:07:29Z",
+      "app": "tracee/monitor",
+      "rc": 2,
+      "run": null
+    },
+    {
+      "at": "2026-11-30T07:07:50Z",
+      "app": "katran",
+      "rc": 2,
+      "run": null
+    }
+  ],
+  "phase": "image install before application/B generation",
+  "error": "image tar does not exist: /var/tmp/runtime.image.tar",
+  "per_program_flags": [],
+  "cause": "Canonical image export was an absolute symlink into host /var/tmp; frozen entry remaps guest /var/tmp to STATE/var-tmp, so the guest cannot resolve that target.",
+  "frozen_files_unchanged": 255,
+  "logs": {
+    "/workspaces/kprog-raw/one-image-runs/20261130T070501Z-check-otelcol-ebpf-profiler_profiling.log": {
+      "bytes": 1918,
+      "sha256": "701dfb1cf0300186c0d92fe81423195c06f70fb224132383e56eafd727f965e6"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T070525Z-check-bcc_set.log": {
+      "bytes": 1876,
+      "sha256": "fc44bfe1e6dcdd6977b20db346860daa4e1f2cd38f5c5687088700f59523b2ce"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T070555Z-check-cilium_agent.log": {
+      "bytes": 1884,
+      "sha256": "fd00e2feed27d50a2b9ade5f959b74b1170f86731fe195e382ff199112b66b6d"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T070626Z-check-tetragon_observer.log": {
+      "bytes": 1891,
+      "sha256": "d6654c2c0e7f7491c3060d0c6de585f6eaa70707da77b1512e6af538e7662867"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T070700Z-check-tracee_monitor.log": {
+      "bytes": 1886,
+      "sha256": "55331f5ea8a51d45222fbafdbd292dd21b63ca3f55a07cf90b16d8f56f336565"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T070729Z-check-katran.log": {
+      "bytes": 1878,
+      "sha256": "bf5dc105c44fc5cbdb1ef5e1e9799bb63d57c017a5ea86a5d499a05e6d925729"
+    }
+  }
+}
