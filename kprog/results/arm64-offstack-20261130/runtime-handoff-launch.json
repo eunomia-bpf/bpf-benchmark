@@ -1,0 +1,22 @@
+{
+  "started": "2026-11-30T05:30:49.977426+00:00",
+  "pid": 3148624,
+  "source_commit": "5c939a9109dc60bddc8416646379e26efe9299c1",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "make",
+    "-f",
+    "kprog/results/arm64-offstack-20261130/Makefile",
+    "OUTPUT=/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z",
+    "runtime"
+  ],
+  "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z",
+  "controller": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/handoff-20261130T053049Z/runtime/controller.json",
+  "scope": "Newest resume05:22Z ARM handoff repair; image-arm64 lock, canonical root and single image export, no ARM execution or kernel rebuild. Spark Image identity mismatch remains separate."
+}
