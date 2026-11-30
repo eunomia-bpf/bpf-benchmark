@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-30T07:22:36.334457+00:00",
+  "parent_pid": 29064,
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVPrefix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPrefix.lean",
+      "baseline_sha256": "b205b8fc1d0398bc3f6554d7f3a7fb72973babc40cded2bc9af06f559a8451f6",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_586": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_588",
+          "count": 4
+        },
+        "s_trusted_arm64_arm64_sim_xdp_587": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_589",
+          "count": 2
+        },
+        "_t'599": {
+          "new": "_t'601",
+          "count": 2
+        },
+        "_t'603": {
+          "new": "_t'605",
+          "count": 2
+        },
+        "_t'600": {
+          "new": "_t'602",
+          "count": 1
+        }
+      },
+      "label": "cilium-mov-prefix-repair1"
+    },
+    {
+      "module": "Arm64CiliumCallerOperandGuard",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerOperandGuard.lean",
+      "baseline_sha256": "abd39ce13e9c05bd5883e74b036c940cd57cc1c13129bf42f34a4adc90e97e50",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_150": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_146",
+          "count": 5
+        },
+        "s_trusted_arm64_arm64_sim_xdp_151": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_147",
+          "count": 3
+        }
+      },
+      "label": "cilium-operand-guard-repair1"
+    },
+    {
+      "module": "Arm64MemsetTagTransferLoop",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagTransferLoop.lean",
+      "baseline_sha256": "18829fec3ff5b234478d236fdfed0dc7cbe2b6ee554de59935469f9d02fd3032",
+      "bindings": {
+        "s_kprog_arm64_program_memset_105": {
+          "new": "s_kprog_arm64_program_memset_104",
+          "count": 3
+        },
+        "s_kprog_arm64_program_memset_106": {
+          "new": "s_kprog_arm64_program_memset_105",
+          "count": 5
+        }
+      },
+      "label": "memset-tag-transfer-loop-repair1"
+    }
+  ],
+  "scope": "Preserve original focused15, archive FULL ALL actually reported negatives+Provider before only actual observed binding repairs/direct/defaults/private publication. No exact-errorcount gate or accepted phase replay.",
+  "actual_sources": {
+    "mov_label": "Clight/Arm64CiliumCallerParts/Part034.lean:10123-10126 loop588/589",
+    "mov_body": "Part005.lean:10011 width601/path605/pointer602;589Sbreak",
+    "operand": "Reused actual width AST inspect-width-next-source-once receipt146/147",
+    "tag_selector": "Clight/Arm64Program.lean original selector false104/aligned-temp79, guarded writer105"
+  },
+  "script_sha256": "5d69032f86286962f82c76f70837c051b997ce700a9cfc778c3a83eeb2f34b1c",
+  "publisher_sha256": "f038d81f7a057e136ec4eff08adcf452bef3e310228f8da8ff55339371a609c8"
+}

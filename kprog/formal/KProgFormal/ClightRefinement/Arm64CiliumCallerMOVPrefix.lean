@@ -8,7 +8,7 @@ open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 
-noncomputable def loop : CC.Stmt := .Sloop s_trusted_arm64_arm64_sim_xdp_586 s_trusted_arm64_arm64_sim_xdp_587
+noncomputable def loop : CC.Stmt := .Sloop s_trusted_arm64_arm64_sim_xdp_588 s_trusted_arm64_arm64_sim_xdp_589
 
 /-- Locate the ORIGINAL inline MOV in the actual complete caller export. -/
 theorem source : (CC.findLabel _arm64_l_c procedure.fn_body .Kstop).map Prod.fst = some loop := by
@@ -36,7 +36,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "original MOV source changed"
       pure node.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_586)) none) ``CC.Stmt.Ssequence 2
+    let root ← peel (← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_588)) none) ``CC.Stmt.Ssequence 2
     let pair ← peel root[0]! ``CC.Stmt.Ssequence 2
     let rest ← peel root[1]! ``CC.Stmt.Ssequence 2
     let branch ← peel rest[1]! ``CC.Stmt.Sifthenelse 3
@@ -58,23 +58,23 @@ private noncomputable def readers : CC.Stmt := by run_tac cache (← `(parts.rea
 noncomputable def pointer : CC.Stmt := by run_tac cache (← `(parts.pointer))
 private noncomputable def tag : CC.Stmt := by run_tac cache (← `(parts.tag))
 private noncomputable def writer : CC.Stmt := by run_tac cache (← `(parts.writer))
-private theorem body_source : s_trusted_arm64_arm64_sim_xdp_586 = .Ssequence pair rest := rfl
+private theorem body_source : s_trusted_arm64_arm64_sim_xdp_588 = .Ssequence pair rest := rfl
 private theorem pair_source : pair = .Ssequence width setWidth := rfl
 private theorem rest_source : rest = .Ssequence path branch := rfl
 private theorem yes_source : yes = .Ssequence readers writer := rfl
 private theorem readers_source : readers = .Ssequence pointer tag := rfl
 
 private noncomputable def outer (k : CC.Cont) : CC.Cont :=
-  .Kloop1 s_trusted_arm64_arm64_sim_xdp_586 s_trusted_arm64_arm64_sim_xdp_587 k
+  .Kloop1 s_trusted_arm64_arm64_sim_xdp_588 s_trusted_arm64_arm64_sim_xdp_589 k
 private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'599) procedure e le (.Kseq setWidth (.Kseq rest (outer k)))
+  .Kcall (some _t'601) procedure e le (.Kseq setWidth (.Kseq rest (outer k)))
 private noncomputable def widthTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'599 (.Vint (8#32))).set ___a64_l_width__3 (.Vint (8#32))
+  (le.set _t'601 (.Vint (8#32))).set ___a64_l_width__3 (.Vint (8#32))
 private noncomputable def pathCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'603) procedure e (widthTemps le) (.Kseq branch (outer k))
-noncomputable def temps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set _t'603 (.Vlong 1)
+  .Kcall (some _t'605) procedure e (widthTemps le) (.Kseq branch (outer k))
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set _t'605 (.Vlong 1)
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'600) procedure e (temps le) (.Kseq tag (.Kseq writer (outer k)))
+  .Kcall (some _t'602) procedure e (temps le) (.Kseq tag (.Kseq writer (outer k)))
 
 private theorem unshadowed {world : CC.CGenv} {args : List CC.Val} {before allocated : CC.Mem}
     {e : CC.Env} {le : CC.TempEnv}

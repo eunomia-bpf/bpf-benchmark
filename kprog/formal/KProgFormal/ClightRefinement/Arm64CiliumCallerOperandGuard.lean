@@ -17,7 +17,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual initial operand guard changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_150)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_146)) none
     let outer ← peel original ``CC.Stmt.Ssequence 2
     let loop ← peel outer[0]! ``CC.Stmt.Sloop 2
     let sequence ← peel loop[0]! ``CC.Stmt.Ssequence 2
@@ -33,7 +33,7 @@ noncomputable def unsupported : CC.Stmt := .Sloop
   (.Scall none (.Evar _arm64_sim_unsupported_opcode
     (.Tfunction [] CC.tvoid CC.cc_default)) []) .Sbreak
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_150 = .Ssequence guard after := rfl
+theorem source : s_trusted_arm64_arm64_sim_xdp_146 = .Ssequence guard after := rfl
 theorem guard_source : guard = .Sloop
     (.Ssequence
       (.Ssequence
@@ -87,9 +87,9 @@ theorem guard_execute_in (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memo
 theorem execute_in (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun world 15 (.State procedure Arm64CiliumCallerWidthPrefix.next k e le memory)
       (.State procedure after
-        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_150 s_trusted_arm64_arm64_sim_xdp_151 k)
+        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147 k)
         e (resultEnv le) memory) := by
-  let rest := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_150 s_trusted_arm64_arm64_sim_xdp_151 k
+  let rest := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147 k
   have leave : InternalRun world 1
       (.State procedure .Sskip (.Kseq after rest) e (resultEnv le) memory)
       (.State procedure after rest e (resultEnv le) memory) :=
@@ -114,7 +114,7 @@ theorem guard_execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.C
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun ge 15 (.State procedure Arm64CiliumCallerWidthPrefix.next k e le memory)
       (.State procedure after
-        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_150 s_trusted_arm64_arm64_sim_xdp_151 k)
+        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147 k)
         e (resultEnv le) memory) :=
   execute_in ge e le memory k
 
