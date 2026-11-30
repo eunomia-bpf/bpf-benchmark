@@ -1223,18 +1223,30 @@ struct CompanionLoad {
     std::unordered_map<uint32_t, NativeLinkArgs::MapOps> map_ops;
 };
 
-void add_hash_map_ops(CompanionLoad &load, const MapMeta &meta, int map_fd)
+uint64_t helper_kernel_addr(int helper_id, const CompanionLoad &load)
+{
+    const char *symbol = helper_symbol_for_id(helper_id);
+    if (load.context_helpers) {
+        for (const auto &[name, address] : *load.context_helpers)
+            if (symbol && name == symbol && address) return address;
+        fail("native_loader: map helper unavailable for original program");
+    }
+    const uint64_t address = helper_kernel_addr(helper_id);
+    if (!address) fail("native_loader: map helper missing from kernel symbols");
+    return address;
+}
+
+void add_hash_map_ops(CompanionLoad &load, const MapMeta &meta)
 {
     if (meta.type != BPF_MAP_TYPE_HASH && meta.type != BPF_MAP_TYPE_PERCPU_HASH &&
         meta.type != BPF_MAP_TYPE_LRU_HASH && meta.type != BPF_MAP_TYPE_LRU_PERCPU_HASH)
         return;
     auto [entry, inserted] = load.map_ops.try_emplace(meta.kernel_id);
     if (!inserted) return;
-    const std::string root = kNativeLabTarget.debugfs_dir;
-    entry->second.update = lookup_native_lab_ptr_by_fd(map_fd,
-        (root + "/map_update_elem").c_str(), "map_update_elem");
-    entry->second.remove = lookup_native_lab_ptr_by_fd(map_fd,
-        (root + "/map_delete_elem").c_str(), "map_delete_elem");
+    // The frozen direct-native module exposes program helper prototypes via
+    // helper_targets; per-map update/delete debugfs queries belong to kinsn.
+    entry->second.update = helper_kernel_addr(BPF_FUNC_map_update_elem, load);
+    entry->second.remove = helper_kernel_addr(BPF_FUNC_map_delete_elem, load);
 }
 
 void add_exact_map_meta(CompanionLoad &load, const MapMeta &meta)
@@ -2000,7 +2012,7 @@ CompanionLoad load_from_loaded_program_fd(int program_fd,
         MapMeta meta = load_map_meta_from_fd(map_fd);
         add_map_meta(out, meta);
         add_exact_map_meta(out, meta);
-        add_hash_map_ops(out, meta, map_fd);
+        add_hash_map_ops(out, meta);
         close(map_fd);
     }
     const auto map_ptr_end = std::chrono::steady_clock::now();
@@ -2098,10 +2110,7 @@ CompanionLoad load_from_loaded_program_fd(int program_fd,
                 const bool update = call.helper_id == BPF_FUNC_map_update_elem;
                 auto &target = update ? ops.update : ops.remove;
                 if (!target) {
-                    const std::string path = std::string(kNativeLabTarget.debugfs_dir) +
-                        (update ? "/map_update_elem" : "/map_delete_elem");
-                    target = lookup_native_lab_ptr_by_fd(call.map_fd, path.c_str(),
-                        update ? "map_update_elem" : "map_delete_elem");
+                    target = helper_kernel_addr(call.helper_id, out);
                 }
             }
         }
@@ -2909,7 +2918,7 @@ native_loader::LoadedProgram load_trusted_worker(const native_loader::FdLoadOpti
         const auto map = load_map_meta_from_fd(fd->get());
         add_map_meta(companion, map);
         add_map_symbol_alias_meta(companion, binding.native_symbol, map);
-        add_hash_map_ops(companion, map, fd->get());
+        add_hash_map_ops(companion, map);
         if (binding.value_offset) {
             if (!map.value_addr || *binding.value_offset >= map.value_size)
                 fail("trusted direct map value exceeds the original map");

@@ -1,0 +1,326 @@
+{
+  "at": "2026-11-30T14:38:01.581936+00:00",
+  "followed": "todo15:52/newestresume2026-11-30T14:23Z; also14:22Z ARM bundle dependency audit",
+  "actual_Spark_evidence": "Coordinator14:23: source20/native24/B23 read_task_struct stock passed on accepted2ed308 payload; source25/native26/B0 failed opening /sys/kernel/debug/bpf_arm64_native_lab/map_update_elem. No local reproduction of ARM kernel acceptance claimed.",
+  "cause": "Both frozen ISA entries build direct-native/bpf_x86_native_lab.c (arm64 Kbuild output rename). Actual delivered ARM module rodata has helper_targets but no map_update_elem/map_delete_elem debugfs names. The checked kinsn module source has those separate endpoints, and trusted loader incorrectly used that interface eagerly for hash maps. Existing helper_targets successfully queries actual get_func_proto targets for original program before this point; mount/root path is already working.",
+  "fix": "Common trusted loader uses existing CompanionLoad.context_helpers targets by helper identity for map update/delete and all hash-map variants. When original-program table exists, missing/zero target fails without falling back; native-context-only legacy path uses existing kernel-symbol lookup. Both eager map bindings and source-helper callsites share resolver. No module/debugfs protocol/init/ordinary P/compiler/linker/framework/settings change.",
+  "source_sha256": {
+    "kprog/libnativeloader/src/native_loader_trusted.cpp": "974a6fa557f64ca053b025c5d49c3d72b29e0dac7043d94809c12c860124f2a6"
+  },
+  "validation": {
+    "resolver_status": 0,
+    "scope": "Exact production block + isolated protocol fixtures only; numeric targets are sentinels, never invoked or asserted actual kernel addresses. No live ARM/BPF verification claim.",
+    "syntax": [
+      {
+        "arch": "build-llvmbpf",
+        "command": [
+          "g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-x86",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-O3",
+          "-DNDEBUG",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader_trusted.cpp"
+        ],
+        "status": 0
+      },
+      {
+        "arch": "build-arm64-llvmbpf",
+        "command": [
+          "aarch64-linux-gnu-g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-arm64",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-isystem",
+          "/workspaces/repository/.cache/aarch64-sysroot/usr/include",
+          "-O3",
+          "-DNDEBUG",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader_trusted.cpp"
+        ],
+        "status": 0
+      }
+    ]
+  },
+  "ARM_bundle_audit": {
+    "scope": "Delivered ARM service295 inventory + normal ordinary generate-post source and actual ARM ELF dependency closure; static host reads only, no ARM execution. Optional compile broker/checked-native leg is outside this ordinary B path.",
+    "bundle": {
+      "path": "/artifacts/user/native-bpf/arm64/kprog-service",
+      "resource_count": 295,
+      "manifest_sha256": "3db502a870129bf1602ea885ea793752faa5a62e513c12d414f4c86622be2bc1",
+      "normal_compile_tools": [
+        "/usr/bin/python3",
+        "/usr/lib/llvm-18/bin/clang",
+        "/usr/local/bin/native-link"
+      ],
+      "standalone_llc_needed": false,
+      "reason": "ARM specialize runs native-link then stock wrapper Clang frontend and backend directly; x86-only MIR/llc backend is not called here."
+    },
+    "ELF_dependency_closure": {
+      "/usr/local/lib/bpfrejit/libnative_loader.so": {
+        "bytes": 1194480,
+        "sha256": "2ed30804cc85d327753166ad371fcd85c06fe94461b8822383b5151ac15fad1a",
+        "needed": {
+          "libelf.so.1": "/usr/lib/aarch64-linux-gnu/libelf-0.190.so",
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libstdc++.so.6": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+        "bytes": 203968,
+        "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd",
+        "needed": {}
+      },
+      "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+        "bytes": 1722920,
+        "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6",
+        "needed": {
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+        "bytes": 133696,
+        "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33": {
+        "bytes": 2633224,
+        "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4",
+        "needed": {
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libm.so.6": {
+        "bytes": 591800,
+        "sha256": "1bd8c762a2d70a2f6520469f5e014f3ac993bc0e924c7c6eb4cfdfd5e6acfc3b",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libz.so.1.3": {
+        "bytes": 133272,
+        "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libelf-0.190.so": {
+        "bytes": 133648,
+        "sha256": "b4acf57576cf8d2588aeb116231feb2797b27174e9c30f5c0f0dbe9e5eec2fd5",
+        "needed": {
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libzstd.so.1": "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5": {
+        "bytes": 657432,
+        "sha256": "fe726238b170b83aa83bf1f8a79109b8b61b9eb45234304511d093bbe5f5fb20",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/local/bin/native-link": {
+        "bytes": 2761312,
+        "sha256": "abb08519a4612c4430551736bea9f072596c20f2d0444e90463a55b15309ef84",
+        "needed": {
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6"
+        }
+      },
+      "/usr/lib/llvm-18/bin/clang": {
+        "bytes": 136448,
+        "sha256": "6d99f6207153b8b2063ace5d2a6177debaf6a6b6f31649e03afac07b98ba0b4d",
+        "needed": {
+          "libclang-cpp.so.18.1": "/usr/lib/llvm-18/lib/libclang-cpp.so.18.1",
+          "libLLVM.so.18.1": "/usr/lib/llvm-18/lib/libLLVM.so.1",
+          "libstdc++.so.6": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/llvm-18/lib/libLLVM.so.1": {
+        "bytes": 119188504,
+        "sha256": "73ea0b844d87d6e30bc84473b319776f8d44258bf927574d2ea46557d625e4e5",
+        "needed": {
+          "libffi.so.8": "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4",
+          "libedit.so.2": "/usr/lib/aarch64-linux-gnu/libedit.so.2.0.72",
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libzstd.so.1": "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5",
+          "libtinfo.so.6": "/usr/lib/aarch64-linux-gnu/libtinfo.so.6.4",
+          "libxml2.so.2": "/usr/lib/aarch64-linux-gnu/libxml2.so.2.9.14",
+          "libstdc++.so.6": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libxml2.so.2.9.14": {
+        "bytes": 2102064,
+        "sha256": "7740d5c135a38eb40877605dffbb0099c667ec7fdbf1f63346957fb7336712dd",
+        "needed": {
+          "libicuuc.so.74": "/usr/lib/aarch64-linux-gnu/libicuuc.so.74.2",
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "liblzma.so.5": "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5": {
+        "bytes": 198584,
+        "sha256": "50e9207a39bea9767f8ceaf464655953622ac3bac7ac5d24433f207f810cbd80",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libicuuc.so.74.2": {
+        "bytes": 2230272,
+        "sha256": "9d58137df08c36a03417445cc39576b0a95b538bdf0733f5455d2255deb9b799",
+        "needed": {
+          "libicudata.so.74": "/usr/lib/aarch64-linux-gnu/libicudata.so.74.2",
+          "libstdc++.so.6": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libicudata.so.74.2": {
+        "bytes": 30803584,
+        "sha256": "96b1154b9ab94cfc908c0fe745edc128ee3f67e444c66e2d7a9cf06664df9255",
+        "needed": {}
+      },
+      "/usr/lib/aarch64-linux-gnu/libtinfo.so.6.4": {
+        "bytes": 265416,
+        "sha256": "2d2f2bb5a2dd09a3f54dfe7847a7f601203a0e3fed210cb58df740d07989f554",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libedit.so.2.0.72": {
+        "bytes": 265352,
+        "sha256": "75eadb6987cba7386d6b3c41e29155aea0a94f35bc5b01293b8bdaabbe3b81f8",
+        "needed": {
+          "libtinfo.so.6": "/usr/lib/aarch64-linux-gnu/libtinfo.so.6.4",
+          "libbsd.so.0": "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1": {
+        "bytes": 133944,
+        "sha256": "6c5348ee0e1777f13e148b7492fa311b6f65adb0dc21a001a67ebc18948e6b3e",
+        "needed": {
+          "libmd.so.0": "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0": {
+        "bytes": 67584,
+        "sha256": "30d117046ce9405745e0d0d4722cff121f532913180bbb9425b38d076319ac08",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4": {
+        "bytes": 67944,
+        "sha256": "9dd873a938c4d7df76912d01f6a28aa4aa73d583bd20485a0dbfe5aa9673a191",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/llvm-18/lib/libclang-cpp.so.18.1": {
+        "bytes": 65250704,
+        "sha256": "4b90ea39673bd9797138a72d0b2b69c16ea02c09f15359546a3b8ac647fcac28",
+        "needed": {
+          "libLLVM.so.18.1": "/usr/lib/llvm-18/lib/libLLVM.so.1",
+          "libstdc++.so.6": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libgcc_s.so.1": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/bin/python3.12": {
+        "bytes": 7845048,
+        "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+        "needed": {
+          "libm.so.6": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libexpat.so.1": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1": {
+        "bytes": 198720,
+        "sha256": "39117ed92c981f19559b968f5f9b8ae65937194ac41a8dceda8039ae6a47de58",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      }
+    },
+    "headers": {
+      "/usr/include/aarch64-linux-gnu/asm/types.h": "b6bdcd528bce555b2ecb58e8a1624e3e13e09312c31318023c4e86b957e2b01f",
+      "/usr/include/linux/types.h": "4152b3c5d095f5cf0adf5cc13ee0670e737eb7c4efef5fa08e9d1eb87e68ed78",
+      "/usr/lib/llvm-18/lib/clang/18/include/stdint.h": "7ce5540d5fb6e8da9760928e76cbdd5ebef329d701ad598d30d8e6f9d5d78b34"
+    },
+    "module": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/artifacts/kinsn/bpf_arm64_native_lab.ko",
+      "sha256": "3fd5babfb56aca8bc2354eb7f16f02a1cb95264b6a2c04b55fd3a297150ef136",
+      "helper_targets_rodata_present": true,
+      "map_update_delete_debugfs_names_absent": true,
+      "source": "one-image-arm64 module -> direct-native/Kbuild maps arm64 output to bpf_x86_native_lab.c; same directory exposes helper_targets only, not checked-kinsn map-op endpoints."
+    },
+    "runtime_evidence": "Coordinator14:23 actual Spark source20/native24/B23 passed on this payload; remaining programs/runtime acceptance pending. Not inferred from static audit."
+  },
+  "frozen_files_equal": 255,
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/map-helper-targets-resolution-full-logs.tar.gz",
+    "bytes": 96914,
+    "sha256": "6bfabe15b765f579135f51fee93034703caabe10e88e83a53a111ff83b90b541",
+    "members": 11,
+    "readback_equal": true
+  },
+  "review": "Only trusted loader implementation changes. Both ISA syntax pass; exact old production block reproduces reported path/ENOENT in isolated I/O fixture, new production block tests four hash types/update+delete/cache/array/unavailable/zero/legacy cases. Sentinel values are never invoked or asserted real kernel addresses. Runtime verification requires new built payload and coordinator Spark flags.",
+  "next": "Build/package successor ARM loader using existing helper and publish independently accepted payload in later turn. Retarget existing still-queued x86 image107354 to this required common-source revision before it builds; preserve old launch/controller/logs, no interruption of currentcheck102869. Frozen image recipe remains unchanged."
+}
