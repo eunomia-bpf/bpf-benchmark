@@ -51,7 +51,7 @@ theorem source (k : CC.Cont) :
     Arm64CiliumCallerConfigByteDataRoute.continuation k = .Kseq Arm64CiliumCallerConfigByteDataRoute.tail (afterRead k) ∧
     rest = .Ssequence (.Sloop metadataBody .Sbreak) writer ∧
     metadataBody = .Ssequence offset (.Ssequence addOff (.Ssequence tag tail)) ∧
-    tag = .Sloop s_trusted_arm64_arm64_sim_xdp_689 s_trusted_arm64_arm64_sim_xdp_690 := ⟨rfl,rfl,rfl,rfl⟩
+    tag = .Sloop s_trusted_arm64_arm64_sim_xdp_691 s_trusted_arm64_arm64_sim_xdp_692 := ⟨rfl,rfl,rfl,rfl⟩
 
 private def proveOffset : Lean.Elab.Tactic.TacticM Unit := do
   let originalGoal ← Lean.Elab.Tactic.getMainGoal
