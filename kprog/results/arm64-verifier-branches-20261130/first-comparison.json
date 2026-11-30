@@ -1,0 +1,54 @@
+[
+  {
+    "request_id": 13,
+    "symbol": "generic_kprobe_process_filter",
+    "input_p_unchanged": true,
+    "input_map_metadata_unchanged": true,
+    "target_btf": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+    "generated_c_unchanged": true,
+    "executable_sections": [
+      {
+        "section": ".text",
+        "old_instructions": 30,
+        "current_instructions": 30,
+        "identical": true,
+        "first_different_byte": null
+      },
+      {
+        "section": "kprobe/trusted",
+        "old_instructions": 18586,
+        "current_instructions": 18925,
+        "identical": false,
+        "first_different_byte": 1481
+      }
+    ],
+    "all_executable_sections_unchanged": false,
+    "qualification": "Executable equality is not full verifier-input identity: BTF, relocations, running kernel and live maps still matter; no acceptance claim"
+  },
+  {
+    "request_id": 4,
+    "symbol": "execve_send",
+    "input_p_unchanged": true,
+    "input_map_metadata_unchanged": true,
+    "target_btf": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+    "generated_c_unchanged": true,
+    "executable_sections": [
+      {
+        "section": ".text",
+        "old_instructions": 30,
+        "current_instructions": 30,
+        "identical": true,
+        "first_different_byte": null
+      },
+      {
+        "section": "tracepoint/trusted/trusted",
+        "old_instructions": 10749,
+        "current_instructions": 10871,
+        "identical": false,
+        "first_different_byte": 2
+      }
+    ],
+    "all_executable_sections_unchanged": false,
+    "qualification": "Executable equality is not full verifier-input identity: BTF, relocations, running kernel and live maps still matter; no acceptance claim"
+  }
+]

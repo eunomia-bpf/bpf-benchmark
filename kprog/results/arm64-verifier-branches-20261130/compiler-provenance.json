@@ -1,0 +1,15 @@
+{
+  "observation": "First replay used host x86 include directory; captured ARM broker used canonical ARM sysroot",
+  "old": [
+    "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+    "-I",
+    "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu"
+  ],
+  "first_replay": [
+    "-I",
+    "/usr/include/x86_64-linux-gnu"
+  ],
+  "cause": "ARM worker b_flags default uses host sysconfig MULTIARCH if KPROG_ARM64_SYSROOT unset",
+  "correction": "Replay fixture sets existing KPROG_ARM64_SYSROOT to canonical root; no production flag or P change",
+  "retention": "First generation, command logs, comparison and full archive retained; no verification verdict inferred"
+}

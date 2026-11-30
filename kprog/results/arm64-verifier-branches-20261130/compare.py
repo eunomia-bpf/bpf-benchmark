@@ -48,7 +48,11 @@ def main():
                 old_p = request.extractfile('request/kernel.native.o').read()
                 old_c = request.extractfile('request/generated/trusted_arm64.bpf.c').read()
                 metadata = json.load(request.extractfile('request/generation.metadata.json'))
+                old_commands = [json.loads(line)['command'] for line in request.extractfile(
+                    'request/generated/commands.jsonl').read().decode().splitlines()]
             artifacts = row['artifacts']
+            current_commands = [json.loads(line)['command'] for line in
+                (Path(artifacts['simulator_object']).parent / 'commands.jsonl').read_text().splitlines()]
             new_b = Path(artifacts['simulator_object']).read_bytes()
             old_sections, new_sections = executable_sections(old_b), executable_sections(new_b)
             sections = []
@@ -70,6 +74,7 @@ def main():
                           Path(artifacts['simulator_source']).read_bytes() == old_c,
                           executable_sections=sections, all_executable_sections_unchanged=
                           old_sections == new_sections,
+                          captured_commands=old_commands, current_commands=current_commands,
                           qualification='Executable equality is not full verifier-input identity: BTF, relocations, running kernel and live maps still matter; no acceptance claim')
             rows.append(record)
     if {r['request_id'] for r in rows} != {4, 13}:

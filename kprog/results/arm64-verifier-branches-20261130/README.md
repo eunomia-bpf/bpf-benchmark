@@ -49,3 +49,15 @@ the canonical ARM target BTF. The commands/artifacts remain in the persistent
 `compare-generation` compares executable sections, input identity, and generated
 C against the archived requests. Executable equality alone does not establish
 equality of BTF/relocations or a new verdict under a running kernel.
+
+First comparison: both P inputs, captured metadata and generated C are
+byte-equal. B's `.text` subprogram is unchanged; its main sections differ
+(request 13: 18,586 to 18,925 instructions; request 4: 10,749 to 10,871).
+These B instruction counts describe verifier inputs, not native code-size work.
+Compiler provenance exposes a fixture difference: host Python selected
+`/usr/include/x86_64-linux-gnu`, while the captured broker used the canonical
+ARM sysroot. Thus the executable delta cannot be attributed solely to generator
+source changes. Preserve the comparison and first outputs, set the existing
+`KPROG_ARM64_SYSROOT` to that same ARM root in the replay fixture, and repeat
+the two inputs in a fresh output directory. Production worker flags and P stay
+unchanged. `compare-generation` now also retains both recorded command streams.

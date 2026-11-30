@@ -24,6 +24,8 @@ def main():
     from trusted_service import adapter
     worker = adapter(2)
     os.environ['CLANG'] = str(ROOT / 'kprog/stock-path/bin/clang')
+    # Match the ARM compiler broker: host Python's MULTIARCH is x86_64.
+    os.environ['KPROG_ARM64_SYSROOT'] = str(ROOT / '.cache/qemu-arm64-root')
     spec = importlib.util.spec_from_file_location('archived_service_reader',
         ROOT / 'kprog/results/verified-load-failures-20261129/review.py')
     reader = importlib.util.module_from_spec(spec)
