@@ -1,0 +1,7 @@
+# Native post verification integration — 2026-11-30
+
+Follow coordinator05:37Z item2. The normal loader keeps its P link/upload path, asks the existing kernel-backed trusted service for B only, records source/native program IDs and the stock-verifier flag in existing stderr, then installs the same original P regardless of the verdict. Missing verification infrastructure is an explicit false/error flag, not a checked pass. No application wrapper, framework/entry setting or P compiler flag changes.
+
+`make -f kprog/results/post-verdict-20261130/Makefile build` rebuilds existing canonical x86/ARM loader products and packages the worker as part of the existing native component stage, then rebuilds the existing small component client. Compiler jobs use the existing image locks. This is not an application or benchmark launcher. Actual compilation, module endpoint availability and framework acceptance remain pending until receipts are collected.
+
+The ordinary direct-native module currently lacks native_submit/specializer. C/coordinator has the common-module capability handoff; native post must not enable old REQUIRE_BOUND_PROOF flags, replace the module, accept producer proofs/paths or add a benchmark layer. The per-request verdict-only field is internal service metadata over the same immutable kernel capsule. The loader passes the registered service capability and a private readiness descriptor to its worker. All compiler/service failures remain visible in per-program flags and service records; eval still uses original P.
