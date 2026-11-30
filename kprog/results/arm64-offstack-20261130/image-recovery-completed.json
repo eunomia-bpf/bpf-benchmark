@@ -1,0 +1,79 @@
+{
+  "pid": 45432,
+  "started": "2026-11-30T08:27:25.476639+00:00",
+  "status": 0,
+  "phase": "regular-export-and-arm-tag-restored",
+  "scope": "No ARM execution; no x86 image/global image lock/framework change",
+  "original_image": "sha256:530f71c27381fbee107eb42433b6e4367800ac24fc30a949eeac288c2f1f2bd5",
+  "original_config": {
+    "Env": [
+      "PATH=/workspaces/repository/runner/build-llvmbpf:/workspaces/repository/runner/build-arm64-llvmbpf:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "DEBIAN_FRONTEND=noninteractive",
+      "BPFREJIT_IMAGE_WORKSPACE=/workspaces/repository",
+      "BPFREJIT_REPO_ARTIFACT_ROOT=/artifacts/user/repo-artifacts/arm64",
+      "BPFREJIT_NATIVE_LOADER_SO=/usr/local/lib/bpfrejit/libnative_loader.so",
+      "PYTHONPATH=/workspaces/repository",
+      "RUN_TARGET_ARCH=arm64"
+    ],
+    "Cmd": [
+      "/bin/bash"
+    ],
+    "WorkingDir": "/workspaces/repository",
+    "Labels": {
+      "org.opencontainers.image.version": "24.04"
+    }
+  },
+  "original_manifest_sha256": "1553567878ad0ce571bb68100f3c20fe82b314152a9886a35f0e82e01c1eefc6",
+  "lost_export": {
+    "target": "/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar",
+    "original": {
+      "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+      "bytes": 714029056,
+      "sha256": "968d890c31a54314b0aafbc7d6fa0454e508fd19aa4946bcfdf5ef4b62ad9626"
+    }
+  },
+  "exact_recovered_overrides": {
+    "etc/hosts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "var/lib/cilium/bpf/include/bpf/features.h": "1693ec0bec730e92a6aa8e240bbcac6471a2ed44023fad0f3efdb9663deb8a33",
+    "var/lib/cilium/bpf/include/bpf/features_skb.h": "36aae0083ba840f4b56fb94b3cdb094b7d2d4f920a96db9e2a5396d3ac1571de",
+    "var/lib/cilium/bpf/include/bpf/features_xdp.h": "e3f9a8f7b6165fb8d8b66bf55f65d29b4ecbddffc9312c9dcf60f5a04c142245"
+  },
+  "commands": [
+    [
+      "docker",
+      "image",
+      "inspect",
+      "bpf-benchmark/runner-runtime:arm64"
+    ],
+    [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "bpf-benchmark/runner-runtime:arm64"
+    ],
+    [
+      "docker",
+      "rm",
+      "236411e9251482a89dda5de645e1ae0d793a434d68c9bf85bb84cb849d5eea9a"
+    ],
+    [
+      "docker",
+      "save",
+      "-o",
+      "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar.recovering",
+      "bpf-benchmark/runner-runtime:arm64"
+    ]
+  ],
+  "image": "sha256:1a2235fd25d67a2381f54879a968cf9bfe860c046792a8b9795444c15449eccc",
+  "architecture": "arm64",
+  "matched_image_records": 19757,
+  "config_equal": true,
+  "export": {
+    "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+    "bytes": 714037760,
+    "sha256": "ab05bbca6fb8b2079aac325f1175770eaf6b5e39c75bd70f6cd644a8b2bd1717"
+  },
+  "provenance": "Filesystem records match old image; import creation/layer metadata and image ID are new. Original tar was lost; no byte-identity claim for that tar.",
+  "finished": "2026-11-30T08:28:51.306444+00:00"
+}
