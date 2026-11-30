@@ -33,15 +33,15 @@ private noncomputable def zero : CC.Stmt := by run_tac cache (← `(parts.zero))
 private noncomputable def choice : CC.Stmt := by run_tac cache (← `(parts.choice))
 private noncomputable def cold : CC.Stmt := by run_tac cache (← `(parts.cold))
 private noncomputable def decision : CC.Stmt := by run_tac cache (← `(parts.decision))
-noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'743 (.Vint (0#32))
+noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'746 (.Vint (0#32))
 private noncomputable def constantGuard : CC.Expr := .Ebinop .Ole
   (.Econst_int (CC.Integers.Int.repr 96) CC.tint) (.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tint
-private noncomputable def castFlag : CC.Expr := .Ecast (.Etempvar _t'743 CC.tint) CC.tuchar
+private noncomputable def castFlag : CC.Expr := .Ecast (.Etempvar _t'746 CC.tint) CC.tuchar
 
 theorem source : Arm64CiliumCallerConfigByteCBZCall.tail = .Ssequence guard choice ∧
-    guard = .Sifthenelse constantGuard (.Sset _t'743
+    guard = .Sifthenelse constantGuard (.Sset _t'746
       (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint)) zero ∧
-    zero = .Sset _t'743 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tint) ∧
+    zero = .Sset _t'746 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tint) ∧
     choice = .Sifthenelse castFlag cold decision ∧
     decision = .Sifthenelse (.Etempvar ___a64_l_taken CC.tint) (.Sgoto _arm64_l_60) .Sskip := ⟨rfl,rfl,rfl,rfl,rfl⟩
 private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -79,7 +79,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (
     InternalRun ge 6 (.State procedure Arm64CiliumCallerConfigByteCBZCall.tail k e le memory)
       (.State procedure (if byte = 0#8 then .Sgoto _arm64_l_60 else .Sskip) k e (resultEnv le) memory) := by
   have kept : (resultEnv le).get ___a64_l_taken = some (.Vint (answer byte)) :=
-    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'743 ≠ ___a64_l_taken)).trans read
+    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'746 ≠ ___a64_l_taken)).trans read
   have selected : InternalRun ge 1 (.State procedure decision k e (resultEnv le) memory)
       (.State procedure (if byte = 0#8 then .Sgoto _arm64_l_60 else .Sskip) k e (resultEnv le) memory) := by
     by_cases yes : byte = 0#8
@@ -95,7 +95,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (
       · exact .refl _
   exact (first e le memory k).trans selected
 
-theorem frame (le : CC.TempEnv) (id : CC.Ident) (other : id ≠ _t'743) :
+theorem frame (le : CC.TempEnv) (id : CC.Ident) (other : id ≠ _t'746) :
     (resultEnv le).get id = le.get id := CC.PTree.gso _ _ _ _ other.symm
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZSelect
