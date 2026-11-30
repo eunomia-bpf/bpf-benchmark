@@ -1,0 +1,137 @@
+{
+  "at": "2026-11-30T12:29:42.722672+00:00",
+  "order": "COORDINATOR2026-11-30T12:18Z",
+  "problem": "B proof references original globals omitted by P final map-patches after frozen-data folding; ordinary post metadata was restricted to P map symbols.",
+  "fix": "B metadata unions P maps with proof undefined symbols that already have original companion map/BTF aliases; same source DATASEC offsets and live map fd pinning, bothISAs/allapps. Use published cache proof path on both hit/miss; no native-offset guessing.",
+  "source_cpp_sha256": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+  "reproduction": {
+    "source_elf": "/workspaces/repository/vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/tracer.ebpf.arm64",
+    "source_elf_sha256": "fe17ac5a0f0f59135de15e6f7b3313f83c8ec7fd50319e646d4bbc9b9c173f96",
+    "native_elf": "/workspaces/repository/vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+    "native_elf_sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+    "entry": "read_task_struct",
+    "source_section": ".rodata.var",
+    "source_value_size": 36,
+    "source_symbol_offset": 32,
+    "native_symbol_offset": 8,
+    "system_analysis_shape_from_original_BTF": {
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 144,
+      "max_entries": 1,
+      "map_flags": 0
+    },
+    "before_error": "native relocation lacks an original map declaration: ['with_debug_output']",
+    "after_render_success": true,
+    "generated_source": "/var/tmp/kprog-tmp/perf/arm64-global-data-20261130/real-read-task.bpf.c",
+    "binding_authority": "Existing loader source_data_symbol_offset uses original kernel DATASEC BTF; native offset8 must not replace original offset32. Metadata real shape from source ELF/BTF and live Spark MAP_CREATE, not synthetic.",
+    "scope": "Host-only real ELF/map-layout proof generation/render. Actual guest program/map IDs stay live-kernel owned; no ARM/BPF execution or verifier pass claimed."
+  },
+  "cpp_validation": {
+    "actual_proof_selected_symbols": [
+      "system_analysis",
+      "with_debug_output"
+    ],
+    "unprovided_alias_not_fabricated": true,
+    "checks": [
+      {
+        "command": [
+          "g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-x86",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      },
+      {
+        "command": [
+          "aarch64-linux-gnu-g++",
+          "-Dnative_loader_shared_EXPORTS",
+          "-I/workspaces/repository/kprog/libnativeloader/include",
+          "-I/workspaces/repository/micro/programs/build-arm64",
+          "-I/artifacts/kernel",
+          "-isystem",
+          "/workspaces/repository/runner/build-arm64-llvmbpf/vendor/libbpf/prefix/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include",
+          "-isystem",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-isystem",
+          "/workspaces/repository/.cache/aarch64-sysroot/usr/include",
+          "-std=gnu++20",
+          "-fPIC",
+          "-fsyntax-only",
+          "kprog/libnativeloader/src/native_loader.cpp"
+        ],
+        "status": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "p_cached_proof_without_preserve_abi_selection": [
+    "system_analysis",
+    "with_debug_output"
+  ],
+  "test_expectation_note": "Initial probe expected only with_debug_output; actual ELF also genuinely references system_analysis. Corrected expected set from real relocations, no production relaxation.",
+  "spark_check1": [
+    {
+      "file": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773/results/arm64_qemu_corpus_19700101_000002_174875/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "sha256": "4ea9a8c7bdd64eef371a336c374eb5b39015d144be24993e7cac1ad318c7212f",
+      "verdicts": 13,
+      "passed": 0,
+      "errors": [
+        "B generation failed (status=1)"
+      ]
+    },
+    {
+      "file": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773/results/arm64_qemu_corpus_19700101_000002_195354/details/shim-logs/bcc__set.post_rejit.log",
+      "sha256": "087d26e2ef83e8bbe74f01374d4e6d841f229cc1d16494009dc95239f73902c2",
+      "verdicts": 23,
+      "passed": 0,
+      "errors": [
+        "B generation failed (status=1)",
+        "native_kernel: invalid immutable-map metadata: 0xffff800085cac000\n"
+      ]
+    },
+    {
+      "file": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773/results/arm64_qemu_corpus_19700101_000002_352957/details/shim-logs/cilium__agent.post_rejit.log",
+      "sha256": "053a4df16074ca07b2a92705225068b58750ac68909974f76ca83482539cdcc8",
+      "verdicts": 99,
+      "passed": 0,
+      "errors": [
+        "B generation failed (status=1)",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c0b25130\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c0b2eb30\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c183c530\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c2141330\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c2150b30\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff0000c2fa9530\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff00011c29d330\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff00012a6ed330\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff800083566000\n",
+        "native_kernel: invalid immutable-map metadata: 0xffff8000cb9d6000\n",
+        "open /sys/kernel/debug/bpf_arm64_native_lab/map_update_elem: No such file or directory"
+      ]
+    }
+  ],
+  "first_reason_scope": "Confirms reported OTel read_task_struct missing-global cause only. Remaining per-program check2 reasons and real verifier results pending.",
+  "runtime_acceptance": "Pending full offline B compilation and rebuilt ARM artifact/Spark check; no ARM execution or BPF load here.",
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/proof-global-bindings-logs.tar.gz",
+    "sha256": "ecf2bb3944b328dcc78ab3087e5a467fe98c59ca1b0d01b55548647f330995ab",
+    "bytes": 1685454,
+    "member_files": 11
+  }
+}

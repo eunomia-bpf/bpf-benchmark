@@ -104,7 +104,7 @@ try:
         assert {name:sha(ROOT/name) for name in inputs}==source_hashes
         assert producer_hashes()==p_hashes
         with LIBRARY.open('rb') as stream:assert ELFFile(stream)['e_machine']=='EM_AARCH64'
-        markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed','evidence read failed',
+        markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed','evidence read failed','open post native proof',
                  '/opt/bpf-benchmark/native-bpf/arm64/kprog-service']
         library_bytes=LIBRARY.read_bytes()
         present={value:value.encode() in library_bytes for value in markers};assert all(present.values()),present

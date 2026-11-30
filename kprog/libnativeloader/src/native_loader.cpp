@@ -2011,6 +2011,7 @@ struct LinkedBlob {
     std::vector<uint8_t> load_sites;
     std::vector<std::string> map_symbols;
     std::filesystem::path linker;
+    std::filesystem::path proof_object_path;
 };
 
 struct CompanionLoad {
@@ -3222,6 +3223,7 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
         };
         auto map_patches = read_map_patch_file(source.map_patches);
         linked.linker = link_args.linker;
+        linked.proof_object_path = cache.proof;
         for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
         linked.relocated_map_ids =
             collect_relocated_map_ids(map_patches, companion.map_addr_ids);
@@ -3249,6 +3251,7 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
     };
     auto map_patches = read_map_patch_file(source.map_patches);
     linked.linker = link_args.linker;
+    linked.proof_object_path = cache.proof;
     for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
     linked.relocated_map_ids =
         collect_relocated_map_ids(map_patches, companion.map_addr_ids);
@@ -3272,6 +3275,37 @@ inline void post_json_string(std::ostream &out, const std::string &text)
         else out << c;
     }
     out << '"';
+}
+
+// B retains the original proof's globals even when P folds their frozen
+// values. Reuse only aliases already resolved from the source map/BTF; native
+// ELF offsets can differ from the source DATASEC layout.
+std::set<std::string> post_proof_map_symbols(
+    const std::filesystem::path &path,
+    const std::unordered_map<std::string, uint32_t> &map_ids)
+{
+    ScopedFd fd(open(path.c_str(), O_RDONLY | O_CLOEXEC));
+    if (fd.get() < 0) fail("open post native proof: " + std::string(std::strerror(errno)));
+    std::unique_ptr<Elf, decltype(&elf_end)> elf(elf_begin(fd.get(), ELF_C_READ, nullptr), elf_end);
+    if (!elf) fail("read post native proof ELF");
+    std::set<std::string> result;
+    Elf_Scn *section = nullptr;
+    while ((section = elf_nextscn(elf.get(), section))) {
+        GElf_Shdr header{};
+        if (!gelf_getshdr(section, &header)) fail("read post native proof section");
+        if (header.sh_type != SHT_SYMTAB || !header.sh_entsize) continue;
+        Elf_Data *data = elf_getdata(section, nullptr);
+        if (!data) fail("read post native proof symbols");
+        for (size_t index = 0; index < header.sh_size / header.sh_entsize; ++index) {
+            GElf_Sym symbol{};
+            if (!gelf_getsym(data, static_cast<int>(index), &symbol))
+                fail("read post native proof symbol");
+            if (symbol.st_shndx != SHN_UNDEF) continue;
+            const char *name = elf_strptr(elf.get(), header.sh_link, symbol.st_name);
+            if (name && map_ids.contains(name)) result.insert(name);
+        }
+    }
+    return result;
 }
 
 struct LoadedStub {
@@ -3524,7 +3558,8 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         verification.attach_btf_id = options.attach_btf_id ? options.attach_btf_id : prog_info.attach_btf_id;
         verification.attach_btf_obj_id = options.attach_btf_obj_id ? options.attach_btf_obj_id : prog_info.attach_btf_obj_id;
         std::vector<std::unique_ptr<ScopedFd>> maps;
-        const std::set<std::string> symbols(linked.map_symbols.begin(), linked.map_symbols.end());
+        auto symbols = post_proof_map_symbols(linked.proof_object_path, companion.map_addr_ids);
+        symbols.insert(linked.map_symbols.begin(), linked.map_symbols.end());
         for (const auto &name : symbols) {
             const auto id = companion.map_addr_ids.at(name);
             const auto source = std::find_if(companion.maps.begin(),companion.maps.end(),
