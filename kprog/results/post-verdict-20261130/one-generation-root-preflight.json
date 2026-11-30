@@ -1,0 +1,54 @@
+{
+  "source_commit": "0942897f3095200e5d83456af1e73405b8b0782b",
+  "stage_files": 297,
+  "tracked_source_files": 202,
+  "workspace_differences_preserved": {
+    "kprog/arm64/arm64_sim_direct.h": {
+      "accepted_sha256": "b7c62e6977b0a079830332bcd4c70fbd78432eb0df569428d9c5eb0695ef424c",
+      "working_sha256": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1"
+    },
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": {
+      "accepted_sha256": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+      "working_sha256": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1"
+    }
+  },
+  "added_manifest_files": [
+    "kprog/x86/packet_bounds_ir.cpp",
+    "packet-bounds"
+  ],
+  "scope": "Read-only exact accepted source-cut plan. Root job will pin only component-stage resource bytes; workspace WIP stays in place. Untracked third-party/submodule resources retain their recorded build hashes.",
+  "arm_tool_needed_libraries": {
+    "libLLVM.so.18.1": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libLLVM.so.18.1",
+      "resolved": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/llvm-18/lib/libLLVM.so.1",
+      "bytes": 119188504,
+      "sha256": "73ea0b844d87d6e30bc84473b319776f8d44258bf927574d2ea46557d625e4e5"
+    },
+    "libstdc++.so.6": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libstdc++.so.6",
+      "resolved": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "bytes": 2633224,
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    "libgcc_s.so.1": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "resolved": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "bytes": 133696,
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    "libc.so.6": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "resolved": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "bytes": 1722920,
+      "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6"
+    },
+    "ld-linux-aarch64.so.1": {
+      "path": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "resolved": "/workspaces/repository/.cache/qemu-arm64-root/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "bytes": 203968,
+      "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+    }
+  },
+  "missing_needed_libraries": [],
+  "dynamic_scope": "Direct ELF dependencies resolved to AArch64 files inside accepted root; no ARM executable run and no transitive/version-symbol or live acceptance claim."
+}

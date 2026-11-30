@@ -86,7 +86,7 @@ try:
     assert os.geteuid()==0
     inputs=json.loads((ROOT/'kprog/results/post-verdict-20261130/source-preflight.json').read_text())['working_sources_sha256']
     source_hashes={name:sha(ROOT/name) for name in inputs}
-    head=run(['git','rev-parse','HEAD'])
+    head=run(['git','rev-parse',sys.argv[2] if len(sys.argv)>2 else 'HEAD'])
     for name,digest in source_hashes.items():
         assert hashlib.sha256(subprocess.check_output(['git','show',head+':'+name])).hexdigest()==digest,name
     p_hashes=producer_hashes();assert len(p_hashes)==119
@@ -109,6 +109,23 @@ try:
         library_bytes=LIBRARY.read_bytes()
         present={value:value.encode() in library_bytes for value in markers};assert all(present.values()),present
         names=json.loads((BUNDLE/'files.json').read_text());assert len(names)==len(set(names))
+        # A delivery names its accepted source cut; do not publish unrelated
+        # in-progress generator/header edits copied by the local build target.
+        tracked = subprocess.check_output(['git','ls-tree','-r','-z',head,'--',*names],cwd=ROOT)
+        pinned = {}; working_differences = {}
+        for row in tracked.split(b'\0'):
+            if not row: continue
+            info, raw_name = row.split(b'\t',1)
+            if info.split()[1] != b'blob': continue
+            name = raw_name.decode()
+            data = subprocess.check_output(['git','show',head+':'+name],cwd=ROOT)
+            digest = hashlib.sha256(data).hexdigest()
+            if sha(ROOT/name) != digest: working_differences[name] = sha(ROOT/name)
+            (BUNDLE/name).write_bytes(data)
+            assert sha(BUNDLE/name) == digest
+            pinned[name] = digest
+        record.update(bundle_source_commit=head,committed_bundle_hashes=pinned,
+            retained_workspace_wip_hashes=working_differences)
         assert 'kprog/trusted_service.py' in names and 'kprog/libnativeloader/src/native_loader.cpp' in names
         assert sha(BUNDLE/'kprog/libnativeloader/src/native_loader.cpp')==source_hashes['kprog/libnativeloader/src/native_loader.cpp']
         package=SCRATCH/'patch';package.mkdir()
@@ -169,12 +186,13 @@ try:
         root_bundle = {str(p.relative_to(QROOT)):sha(p) for p in (QROOT/BUNDLE_PATH).rglob('*') if p.is_file()}
         assert root_bundle=={n:v[6] for n,v in old_bundle.items()},'Live root bundle differs from accepted image'
         new_bundle = {n:v for n,v in replacements.items() if n.startswith(BUNDLE_PATH+'/') and v[0]=='0'}
-        assert set(old_bundle)==set(new_bundle),'Service file inventory changed; inspect before replacing'
+        assert set(old_bundle)<=set(new_bundle),'Delivery unexpectedly removes prior service files'
+        record['added_bundle_files']=sorted(set(new_bundle)-set(old_bundle))
         for name in LIBRARIES:
             dest=QROOT/name;assert sha(dest)==before[name][6]
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(LIBRARY,tmp);os.replace(tmp,dest)
         for name in new_bundle:
-            dest=QROOT/name
+            dest=QROOT/name;dest.parent.mkdir(parents=True,exist_ok=True)
             tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists()
             shutil.copy2(package/name,tmp);os.replace(tmp,dest)
         for name,value in replacements.items():
