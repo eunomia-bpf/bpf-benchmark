@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T02:13:27Z",
+  "old_status": {
+    "utc": "2026-11-30T02:12:10Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:12:10Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:12:10Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:12:10Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:12:10Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:12:10Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T02:12:10Z",
+                "state": "STOP-actual-finisher-failure",
+                "returncode": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "6ad03c1b0cfd5a3902e496eff2e36ae01e67b22108c6dceacbb89765032c43db",
+  "new_script_sha256": "6e13384467c65765244c8250236ed588083a10d819ebf11e570425469b50ef0e",
+  "new_parent_pid": 2957062,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondCopyFrames": {
+      "path": "results/m5-cilium-caller-config-byte-second-copy-frames/Proof.lean",
+      "sha256": "479938768c2c78244f6389e8d281f8e44cea5b3de59d0c38f0b92715f73fff3c"
+    }
+  },
+  "reason": "Parent four proof checks PASS but normal commit refused concurrent HEAD movement; only missing publication recovered. Own FIRSTDirect1 unused and sealed source unchanged; preserve full stopped-parent record, follow new controller without any accepted check replay."
+}

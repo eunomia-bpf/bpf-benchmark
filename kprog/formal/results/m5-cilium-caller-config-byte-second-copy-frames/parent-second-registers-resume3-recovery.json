@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T02:23:02Z",
+  "old_status": {
+    "utc": "2026-11-30T02:22:23Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:22:23Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:22:23Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:22:23Z",
+          "state": "STOP-first-actual-direct1-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "6704302c3f090e2bda7fb18e8cc00a565ff3490db501d0026b0c6dcdcd8eb3c7",
+  "new_script_sha256": "3d1551a0d715e0cd51de355543ac533b1356f07d72f7fef463a6dc71f12aaef4",
+  "new_parent_pid": 2965072,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondCopyFrames": {
+      "path": "results/m5-cilium-caller-config-byte-second-copy-frames/Proof.lean",
+      "sha256": "479938768c2c78244f6389e8d281f8e44cea5b3de59d0c38f0b92715f73fff3c"
+    }
+  },
+  "reason": "Actual Write1 execution boundary mismatch FULLsource/log/terminal archived. Only actual boundary repaired Write2/defaultlimits. Own FIRSTDirect1 unused/sealed source unchanged; preserve full stopped-parent record and follow actual current controller/check labels."
+}
