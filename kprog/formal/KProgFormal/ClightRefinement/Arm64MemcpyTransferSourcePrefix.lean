@@ -8,7 +8,7 @@ namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferSourcePrefix
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
-/-- One original body110 reaches its genuine source-tag loop through all
+/-- One original body109 reaches its genuine source-tag loop through all
 actual pointer/tag readers and the actual source and destination
 guards. The source address and every retained observation belong to this
 same reached packet, heap and caller frame. -/
@@ -23,7 +23,7 @@ theorem execute {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (Arm64MemcpyTransferLoop.position i))) :
     ∃ nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m nextLe,
       InternalRun world 172
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_110 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
+        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
         (.State handler Arm64MemcpyTransferSourceAddress.tagLoop (Arm64MemcpyTransferSourceAddress.continuation k)
           (Arm64MemcpySource.allocation calleeBefore).1 nextLe m) ∧
       nextLe.get Arm64Program.___a64_mt_src = some (.Vlong (Arm64MemcpyTransferSourceAddress.position i)) ∧

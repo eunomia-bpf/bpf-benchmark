@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-30T10:40:34.539653+00:00",
+  "parent_pid": 69236,
+  "parent_controller": "stage2-focus29",
+  "parent_script_sha256": "20c03b438be8f31460f2bcd19faa7641486c802421e911a89e193fc63dce0d0a",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferSourcePrefix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourcePrefix.lean",
+      "baseline_sha256": "138da6259eee4e293eaf4933a61e4e499f40dde1cb778141ce679566a7b31dc2",
+      "label": "memcpy-transfer-source-prefix-repair1",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_110": {
+          "new": "s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        },
+        "body110": {
+          "new": "body109",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "guard": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferGuardPrefix.lean",
+      "sha256": "15deb338893cacdc1bbe47fa89abc5ec9142e723a45778c488873acd87130974"
+    },
+    "source_address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceAddress.lean",
+      "sha256": "e7754d16054f9e9fb517bdf2f1eefa763de5f26fa096a78d893629be620587e4"
+    }
+  },
+  "scope": "Only one actual SourcePrefix memcpy110->109 reference plus body109 comment, confirmed actual Program109 and accepted GuardPrefix/SourceAddress composition. Preserve original172-step linked tag/pointer/SP and source/destination guards, same current packet/heap/callerframe/sourceaddress/observations/world/model/C/defaultlimits/resources. WAIT exact existing focused29 parent69236; FULLterminal/log/Provider/ALLreportedfailedsources archived+fsynced BEFORE edits, including any later reported failures. Do not infer full failure set from partial diagnostics; no acceptedcheck replay. Missing focused30/root/public need actual full failure review/repairs before continuation.",
+  "script_sha256": "46b95c85d140f235a593ef7b408eae69694ce7ef857096937045a3e3e5bb2500",
+  "publisher_sha256": "ffebb68dc55f5ff6596b2753cb9cc2c7c4ccf272e322831820462dc1b5a42b9f"
+}
