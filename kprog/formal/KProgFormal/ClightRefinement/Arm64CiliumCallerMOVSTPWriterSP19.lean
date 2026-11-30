@@ -9,17 +9,17 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMOVSTPWriterGuard19.after
 noncomputable def after : CC.Stmt :=
-  .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_496 s_trusted_arm64_arm64_sim_xdp_573) .Sbreak
+  .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_495 s_trusted_arm64_arm64_sim_xdp_575) .Sbreak
 
 theorem source : stage = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-        (.Sset _t'552 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-        (.Sset _t'552 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
-      (.Sset ___a64_mwr_bsrc__2 (.Ecast (.Ecast (.Etempvar _t'552 CC.tuint) CC.tuchar) CC.tuchar)))
+        (.Sset _t'554 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+        (.Sset _t'554 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
+      (.Sset ___a64_mwr_bsrc__2 (.Ecast (.Ecast (.Etempvar _t'554 CC.tuint) CC.tuchar) CC.tuchar)))
     (.Ssequence (.Sset ___a64_mwr_base__2 (.Evar ___a64_sp CC.tlong))
       (.Ssequence (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_mwr_bsrc__2 CC.tuchar)
-        (.Econst_int (0#32) CC.tuint) CC.tint) s_trusted_arm64_arm64_sim_xdp_495 .Sskip) after)) := rfl
+        (.Econst_int (0#32) CC.tuint) CC.tint) s_trusted_arm64_arm64_sim_xdp_494 .Sskip) after)) := rfl
 
 theorem sp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block) (sp : BitVec 64)
     (binding : e.get ___a64_sp = some (block,CC.tlong))
@@ -40,9 +40,9 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
       (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint) = some (.Vint (0#32)) := rfl
 private theorem source_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'552 = some (.Vint (0#32))) :
+    (read : le.get _t'554 = some (.Vint (0#32))) :
     CC.doEvalExpr ge e le memory
-      (.Ecast (.Ecast (.Etempvar _t'552 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
+      (.Ecast (.Ecast (.Etempvar _t'554 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem pointer_false (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
@@ -60,7 +60,7 @@ private theorem bool_false (memory : CC.Mem) :
 
 noncomputable def resultEnv (le : CC.TempEnv) (sp : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_mwr_base__2 (CC.Val.Vlong sp)
-    (CC.PTree.set ___a64_mwr_bsrc__2 (CC.Val.Vint (0#32)) (CC.PTree.set _t'552 (CC.Val.Vint (0#32)) le))
+    (CC.PTree.set ___a64_mwr_bsrc__2 (CC.Val.Vint (0#32)) (CC.PTree.set _t'554 (CC.Val.Vint (0#32)) le))
 
 /-- Thirteen actual steps select the original register32 source, read the real
 post-provider SP, and skip the pointer alternative to the original address loop. -/
@@ -73,7 +73,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
       CC.doEvalExpr ge e temps memory (.Evar ___a64_sp CC.tlong) = some (.Vlong sp) :=
     sp_value e temps memory block sp binding read
   have sourceFrame : ∀ v w, (CC.PTree.set ___a64_mwr_base__2 v (CC.PTree.set ___a64_mwr_bsrc__2 w
-      (CC.PTree.set _t'552 (.Vint (0#32)) le))).get ___a64_mwr_bsrc__2 = some w := by
+      (CC.PTree.set _t'554 (.Vint (0#32)) le))).get ___a64_mwr_bsrc__2 = some w := by
     intro v w
     rw [CC.PTree.gso ___a64_mwr_base__2 ___a64_mwr_bsrc__2 _ _ (by decide +kernel),CC.PTree.gss]
   apply internalRun_of_steps
@@ -84,20 +84,20 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
       eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (sp : BitVec 64) (id : CC.Ident)
-    (h0 : id ≠ _t'552) (h1 : id ≠ ___a64_mwr_bsrc__2) (h2 : id ≠ ___a64_mwr_base__2) :
+    (h0 : id ≠ _t'554) (h1 : id ≠ ___a64_mwr_bsrc__2) (h2 : id ≠ ___a64_mwr_base__2) :
     (resultEnv le sp).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mwr_base__2 id _ _ (Ne.symm h2),
-    CC.PTree.gso ___a64_mwr_bsrc__2 id _ _ (Ne.symm h1),CC.PTree.gso _t'552 id _ _ (Ne.symm h0)]
+    CC.PTree.gso ___a64_mwr_bsrc__2 id _ _ (Ne.symm h1),CC.PTree.gso _t'554 id _ _ (Ne.symm h0)]
 
 theorem values (le : CC.TempEnv) (sp : BitVec 64) :
-    (resultEnv le sp).get _t'552 = some (.Vint (0#32)) ∧
+    (resultEnv le sp).get _t'554 = some (.Vint (0#32)) ∧
     (resultEnv le sp).get ___a64_mwr_bsrc__2 = some (.Vint (0#32)) ∧
     (resultEnv le sp).get ___a64_mwr_base__2 = some (.Vlong sp) := by
   refine ⟨?_,?_,?_⟩
   · unfold resultEnv
-    rw [CC.PTree.gso ___a64_mwr_base__2 _t'552 _ _ (by decide +kernel),
-      CC.PTree.gso ___a64_mwr_bsrc__2 _t'552 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso ___a64_mwr_base__2 _t'554 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_mwr_bsrc__2 _t'554 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_mwr_base__2 ___a64_mwr_bsrc__2 _ _ (by decide +kernel)]

@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T16:39:45.664485+00:00",
+  "parent_pid": 140400,
+  "parent_controller": "stage2-focus61",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterSP19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP19.lean",
+      "baseline_sha256": "c3ba663e68ae565cd1f7c0a9d571c3d526995cf936797d581636fc734eec5251",
+      "label": "cilium-mov-stp-writer-sp19-repair1",
+      "bindings": {
+        "_t'552": {
+          "new": "_t'554",
+          "count": 12
+        },
+        "s_trusted_arm64_arm64_sim_xdp_495": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_494",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_496": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_495",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_573": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_575",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "actual_writer_guard19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard19.lean",
+      "sha256": "2b85d84a19b1ff4c3fa7c801412aa328ac8521d35ad2c1e3587ab6ece1edd8e9"
+    },
+    "actual_tag19": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus61 negative3.7464849948883057s reports MOVSTPWriterSP19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL7292charWriterSP19/all2errors/currentPart005 actualSPbsrc554/coldbranch494/address495-loop575. Simultaneous552to554 twelve refs plus495to494-496to495-573to575 one each. Same13SP/37guardprefix+13SP50/currentMint64SPload-arbitrarySP64/bsrc0/originalpointeralternative/currentwholeheap/three-tempframe/originaladdressloop-callercontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "72b7941e932c7da7b83fa2ec073bb968168c88d3159c5c400701e88c02f5ba91",
+  "publisher_sha256": "22f41354529bfbf367818f23e48ef34b227fe7d6a831bbb004a9e6800d8d96a2"
+}
