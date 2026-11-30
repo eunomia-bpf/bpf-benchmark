@@ -153,7 +153,7 @@ def adapter(arch):
     return worker
 
 
-def load_service_artifacts(args, worker, fd, request, actual, envelope, artifacts, job):
+def load_service_artifacts(args, fd, request, actual, envelope, artifacts, job):
     """Keep verification, trusted compilation, linking and installation ordered."""
     mode = getattr(args, 'execution_mode', 'submitted-native')
     def load(phase, candidate):
@@ -194,11 +194,9 @@ def load_service_artifacts(args, worker, fd, request, actual, envelope, artifact
             return dict(load('load-direct', artifacts), execution_path='direct-native',
                 b_generated=failure['stage'] != 'generation', b_stock_passed=False,
                 simulator_failure=failure)
-        artifacts = worker.compile_checked_simulator(artifacts, args.native_link, args.sim_native_compiler,
-            context_compiler=getattr(args,'sim_context_compiler',None),
-            public_layout=getattr(args,'sim_public_layout',None),
-            physical_layout=getattr(args,'sim_physical_layout',None))
-        return dict(load('load', artifacts), execution_path='checked-sim-c',
+        # B supplies the verdict; execute the submitted P through its native
+        # link path. Recompiling the simulator here would execute I(P) instead.
+        return dict(load('load-direct', artifacts), execution_path='checked-sim-c',
             b_generated=True, b_stock_passed=True)
     return load('load', artifacts)
 
@@ -243,11 +241,6 @@ def serve(args):
                     if isa == 'x86':
                         source_paths.extend([ROOT/'kprog/kernel_function_abi.py',
                             ROOT/'kprog/x86/micro-prog/kfunc_codegen.py', ROOT/'kprog/x86/micro-prog/x86_abi.py'])
-                    if args.execution_mode == 'checked-sim-c':
-                        source_paths.extend([args.sim_native_compiler, ROOT/'kprog/x86/compile_sim_ir.cpp'])
-                        if args.sim_context_compiler:
-                            source_paths.extend([args.sim_context_compiler,args.sim_public_layout,args.sim_physical_layout,
-                                ROOT/'kprog/build/socket-context-lower.cpp'])
                     if args.sim_bounds_compiler:
                         source_paths.extend([args.sim_bounds_compiler,ROOT/'kprog/x86/packet_bounds_ir.cpp'])
                     identities={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
@@ -262,7 +255,7 @@ def serve(args):
                             native_proof_object='', simulator_object='', simulator_program='',
                             simulator_failure=dict(stage='generation', error=str(error),
                                 traceback=traceback.format_exc()))
-                    completion = load_service_artifacts(args,worker,fd,request,actual,envelope,artifacts,job)
+                    completion = load_service_artifacts(args,fd,request,actual,envelope,artifacts,job)
                     record.update(completion)
                 except Exception as error:
                     record.update(status=-errno.EINVAL if isinstance(error,(ValueError,KeyError,UnicodeError)) else -errno.EIO,
@@ -314,15 +307,8 @@ def run_application(args):
                     '--state',str(private/'requests'),'--native-link',str(args.native_link),
                     '--loader',str(args.loader),
                     '--execution-mode',getattr(args,'execution_mode','submitted-native'),
-                    *(['--sim-native-compiler',str(args.sim_native_compiler)]
-                      if getattr(args,'sim_native_compiler',None) else []),
-                    *[value for option,attribute in (
-                        ('--sim-context-compiler','sim_context_compiler'),
-                        ('--sim-public-layout','sim_public_layout'),
-                        ('--sim-physical-layout','sim_physical_layout'),
-                        ('--sim-bounds-compiler','sim_bounds_compiler'))
-                      if getattr(args,attribute,None)
-                      for value in (option,str(getattr(args,attribute)))]],stdout=subprocess.PIPE,
+                    *(['--sim-bounds-compiler',str(args.sim_bounds_compiler)]
+                      if args.sim_bounds_compiler else [])],stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,text=True,start_new_session=True)
                 line=service.stdout.readline()
                 log.write(line);log.flush()
@@ -382,19 +368,11 @@ def main():
     parser.add_argument('--native-link',type=Path,required=True)
     parser.add_argument('--loader',type=Path,required=True)
     parser.add_argument('--execution-mode',choices=('submitted-native','checked-sim-c'),default='submitted-native')
-    parser.add_argument('--sim-native-compiler',type=Path)
-    parser.add_argument('--sim-context-compiler',type=Path)
-    parser.add_argument('--sim-public-layout',type=Path)
-    parser.add_argument('--sim-physical-layout',type=Path)
     parser.add_argument('--sim-bounds-compiler',type=Path)
     parser.add_argument('--module',type=Path)
     parser.add_argument('--results',type=Path)
     parser.add_argument('--run',nargs=argparse.REMAINDER)
     args=parser.parse_args()
-    if args.execution_mode == 'checked-sim-c' and not args.sim_native_compiler:
-        parser.error('checked-sim-c requires --sim-native-compiler')
-    if args.sim_context_compiler and (not args.sim_public_layout or not args.sim_physical_layout):
-        parser.error('--sim-context-compiler requires public and physical layouts')
     if args.sim_bounds_compiler and args.arch != 1:
         parser.error('--sim-bounds-compiler requires --arch 1')
     if args.run is not None:

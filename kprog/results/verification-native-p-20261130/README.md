@@ -1,0 +1,24 @@
+# Verification verdict followed by native P
+
+Following the verification-only 2026-11-30T00:41Z order and operator's words
+recorded in `todo.md:22` and `user-instruction.md:405-406`: verification supplies
+a verdict; then the submitted native P runs. No performance test belongs here.
+
+The registered service instead compiled the checked simulator to native after
+B passed, changing the program sent through the execution path. Remove that
+branch and its unused native-simulator compiler/layout CLI options. Preserve
+the existing original-P loader and the `b_generated` / `b_stock_passed` verdicts.
+`execution_path: checked-sim-c` remains the existing label for a successful
+C-generated B verdict, not an indication that the simulator executes. Evaluation
+after a rejected B retains its existing failure record and original-P route.
+
+`make -f kprog/results/verification-native-p-20261130/Makefile control` runs real
+XDP and TC kernel/service controls on CPUs 16-19 under image SH. It reuses the
+canonical trusted-native object, client, module and loader. The client calls
+BPF_PROG_TEST_RUN and requires native retval 2; the archive must also show a
+successful actual B verification followed by original-P `load-direct`, without
+native-simulator compilation. This catches the wrong execution branch.
+
+The last built x86 kernel is used for this routing regression. This is neither
+raised-limit acceptance nor six-app coverage; the requested stack increase is
+currently blocked by the stock kernel's six-bit stack-history representation.

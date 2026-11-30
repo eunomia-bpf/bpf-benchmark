@@ -7,10 +7,8 @@ bounds=${4:-/workspaces/.agent-state/kprog-ck/verified-compiler/packet-bounds}
 # Both ISAs share the host compiler tools; loaders, layouts and modules
 # use the canonical products for their architecture.
 arch=${5:-x86}
-verified_base=/workspaces/.agent-state/kprog-ck/verified-compiler
 if [ "$arch" = arm64 ]; then
     loader=${3:-/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/trusted-native-loader}
-    layout_base=$verified_base/arm64
     bounds_args=()
     endpoint=/sys/kernel/debug/bpf_arm64_native_lab/specializer
     module=/workspaces/.agent-state/kprog-ck/verified-module/arm64/bpf_arm64_native_lab.ko
@@ -18,7 +16,6 @@ if [ "$arch" = arm64 ]; then
     codex=2
 else
     loader=${3:-/workspaces/.agent-state/kprog-ck/verified-loader/trusted-native-loader}
-    layout_base=$verified_base
     bounds_args=(--sim-bounds-compiler "$bounds")
     endpoint=/sys/kernel/debug/bpf_x86_native_lab/specializer
     module=/workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko
@@ -33,9 +30,5 @@ python3 kprog/trusted_service.py --arch "$codex" \
     --native-link "$native_link" \
     --loader "$loader" \
     --execution-mode checked-sim-c \
-    --sim-native-compiler "$verified_base/compile-sim-ir" \
-    --sim-context-compiler "$verified_base/context-lower" \
-    --sim-public-layout "$layout_base/public-layout.json" \
-    --sim-physical-layout "$layout_base/physical-layout.json" \
     "${bounds_args[@]}" \
     --run python3 /workspaces/repository/kprog/test/verified_corpus.py "$app" 1 10 1
