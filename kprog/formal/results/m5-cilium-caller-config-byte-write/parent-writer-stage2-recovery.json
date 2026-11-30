@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T00:24:58Z",
+  "old_status": {
+    "utc": "2026-11-30T00:23:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:23:41Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "8c831d489e6b4944fc2eeffa780654406854d088af91634118cc9dd2dcf20db2",
+  "new_script_sha256": "e404b502edd92ed9d186a90839cdc240ed2aae287a2c26a253a3d7324b6fb555",
+  "new_parent_pid": 2900342,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteWrite": {
+      "path": "results/m5-cilium-caller-config-byte-write/Proof.lean",
+      "sha256": "93538b228678bf75afeea45e9cb42233392b989e23c0adac8d5050353821db7f"
+    }
+  },
+  "reason": "Actual parent scalar-helper Direct1 failed only ambiguous GprLayout; exact Direct2 repair launched. Reparent only unrun child, preserve own immutable source and unused FIRST Direct1. Parent public/imported proof checks never replay."
+}
