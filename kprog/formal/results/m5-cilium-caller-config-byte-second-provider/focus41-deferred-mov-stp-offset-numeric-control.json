@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-30T13:20:46.764937+00:00",
+  "parent_pid": 102711,
+  "parent_controller": "stage2-focus41",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPMemOffsetNumeric",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean",
+      "baseline_sha256": "fcd4abaf04d462ba3b2bdbf03de373a92c645398ad945bb9ebf3f4310a1b65c6",
+      "label": "cilium-mov-stp-offset-numeric-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_370": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_366",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_371": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_367",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_372": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_368",
+          "count": 1
+        },
+        "_t'465": {
+          "new": "_t'467",
+          "count": 30
+        },
+        "_t'466": {
+          "new": "_t'468",
+          "count": 28
+        },
+        "_t'467": {
+          "new": "_t'469",
+          "count": 25
+        },
+        "_t'468": {
+          "new": "_t'470",
+          "count": 17
+        },
+        "_t'456": {
+          "new": "_t'458",
+          "count": 1
+        },
+        "s371 cast-immediate": {
+          "new": "s367 cast-immediate",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "mem_offset": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean",
+      "sha256": "03548b05fe6133f3e9fd26c125ad5d1aac6d514f36880afff1d3362654e6b373"
+    },
+    "actual_numeric": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "actual_reached_body": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus41 negative9.547s reports MOVSTPMemOffsetNumeric only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 numericbody uses467468469470 flags/base temps, Part004366367368 zero/cast-immediate/indexadd branches; rebindold465466467468 and370371372 simultaneously, oneoldinput456-to458 read agreesactualMemOffset.resultEnv. Counts30/28/25/17 flags-base, defs1/2/1/input1/comment1. Same44numericsteps+6leave=50, withprior29=79/currentcompleteheap/realencodedprepost0-noindex0/cast-immediate16/base16-result16-off16/GPR20reader/continuations unchanged. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "9fcb422f1b2413b0b50502a2ee99a6568813b779c3740762cfde07fa7a140bbd",
+  "publisher_sha256": "f394b6d745d3bb17195ced6cf16ad423eade6d2a83b8f0f0f273b0f66b0b07ce"
+}
