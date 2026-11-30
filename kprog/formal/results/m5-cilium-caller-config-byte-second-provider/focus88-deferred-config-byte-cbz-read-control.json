@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T23:15:22.592713+00:00",
+  "parent_pid": 234552,
+  "parent_controller": "stage2-focus88",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteCBZRead",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZRead.lean",
+      "baseline_sha256": "5573016ec415c02076f1c1c9a2c752b8cdf79e97568904bf320eaa24c875ea38",
+      "label": "cilium-config-byte-cbz-read-repair1",
+      "bindings": {
+        "_t'741": {
+          "new": "_t'744",
+          "count": 6
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "cbz_entry": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZEntry.lean",
+      "sha256": "78c8bf26f683582943af01d0b0a6aaf3b94d19ade2a02137680628cee4c86fef"
+    },
+    "write_frames": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFrames.lean",
+      "sha256": "4abcc4f6bc2f792c7393a45144a6e69a7c2028a33cdb14c7c0c6dac872baf2a1"
+    },
+    "stores": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWrite.lean",
+      "sha256": "93538b228678bf75afeea45e9cb42233392b989e23c0adac8d5050353821db7f"
+    },
+    "reader_layout": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean",
+      "sha256": "d2754b9f5e6556bc3a5fb9aec24058b09633a3e78e2d6e8308a30e57a6c0ac63"
+    },
+    "actual_cbz_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "Actualfocus88 negative137.62491607666016s reports ConfigByteCBZRead only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL9109charCBZRead/all4prooferrorheaders/complete345-363-309-437char errorcontexts; noFULL546170charlogreadclaim. ReviewedactualPart034 exactlabel18 W9readcall-result744/setRead-originaluint32-uint64casts/branch context. One tempID6refs741to744 only. Same1realcall-entry+73importedoriginalscalarreader+4realreturn-caststeps=78/actualcurrentthreeunitcallee-unshadowedFunctionEntry/SAMEactualW9Stores-derivedstoredbyte-tag0/currenteffect.afterheap/originalentry-index9arguments/uint32thenuint64casts/reachactualbranch-test-body-originalcontrolframes. No selectedCBZoutcome/completedreader/newpremise/C/model/axiom/defaultlimit-resourcechange/acceptedcheck replay. FormalofflineLean only; retain all3publication recovery-resume-retry audits/explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "script_sha256": "f912dd6b9223b1cb92cace7ca4aa996a7f95c52f7f3938420fe4a15a7c719266",
+  "publisher_sha256": "0bef02b0c18a1255359c9d3f6b2c115930c10d0108898203b108c0c8c8dec579"
+}

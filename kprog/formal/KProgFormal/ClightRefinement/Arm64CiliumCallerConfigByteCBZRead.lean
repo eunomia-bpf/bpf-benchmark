@@ -34,13 +34,13 @@ private noncomputable def readerType : CC.Ty := .Tfunction
 private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
 private theorem call_source : Arm64CiliumCallerConfigByteCBZEntry.readCall =
-    .Scall (some _t'741) (.Evar _kprog_arm64_program_read readerType) [entryExpr,.Econst_int (9#32) CC.tuint] := rfl
+    .Scall (some _t'744) (.Evar _kprog_arm64_program_read readerType) [entryExpr,.Econst_int (9#32) CC.tuint] := rfl
 private theorem set_source : Arm64CiliumCallerConfigByteCBZEntry.setRead =
-    .Sset ___a64_l_value__1 (.Ecast (.Ecast (.Etempvar _t'741 CC.tulong) CC.tuint) CC.tulong) := rfl
+    .Sset ___a64_l_value__1 (.Ecast (.Ecast (.Etempvar _t'744 CC.tulong) CC.tuint) CC.tulong) := rfl
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'741) procedure e le (Arm64CiliumCallerConfigByteCBZEntry.continuation k)
+  .Kcall (some _t'744) procedure e le (Arm64CiliumCallerConfigByteCBZEntry.continuation k)
 noncomputable def resultEnv (le : CC.TempEnv) (byte : BitVec 8) : CC.TempEnv :=
-  (le.set _t'741 (.Vlong (byte.setWidth 64))).set ___a64_l_value__1 (.Vlong (byte.setWidth 64))
+  (le.set _t'744 (.Vlong (byte.setWidth 64))).set ___a64_l_value__1 (.Vlong (byte.setWidth 64))
 
 private theorem ready {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) (entry : CC.Block)
@@ -89,8 +89,8 @@ private theorem cast_sem : ∀ byte : BitVec 8,
     (CC.Cop.semCast (.Vlong (byte.setWidth 64)) CC.tulong CC.tuint CC.Mem.empty).bind
       (fun v => CC.Cop.semCast v CC.tuint CC.tulong CC.Mem.empty) = some (.Vlong (byte.setWidth 64)) := by decide +kernel
 private theorem cast_value (byte : BitVec 8) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'741 = some (.Vlong (byte.setWidth 64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Ecast (.Etempvar _t'741 CC.tulong) CC.tuint) CC.tulong) =
+    (read : le.get _t'744 = some (.Vlong (byte.setWidth 64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Ecast (.Etempvar _t'744 CC.tulong) CC.tuint) CC.tulong) =
       some (.Vlong (byte.setWidth 64)) := by
   simp only [CC.doEvalExpr,read]
   exact cast_sem byte
