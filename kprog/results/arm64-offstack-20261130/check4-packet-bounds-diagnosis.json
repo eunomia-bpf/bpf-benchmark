@@ -1,0 +1,1138 @@
+{
+  "recorded_at": "2026-11-30T16:46:59.938263+00:00",
+  "followed": "todo.md section0 15:52Z; latestresume COORDINATOR2026-11-30T16:17Z packet-first order",
+  "check4_input": {
+    "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_354958/details/shim-logs/cilium__agent.post_rejit.log",
+    "sha256": "a360986eca2819f9f70050e0ee1cdfa38492a74f6ef3cf8a551c24114e0755f4",
+    "bytes": 1265011,
+    "total_verdicts": 55,
+    "passed": 10
+  },
+  "class_census": {
+    "recorded_at": "2026-11-30T16:34:21Z",
+    "input": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_354958/details/shim-logs/cilium__agent.post_rejit.log",
+    "entries": [
+      {
+        "source": 239,
+        "native": 240,
+        "type": 3,
+        "name": "tail_handle_arp",
+        "tag": "b765989f1c3ad949",
+        "jited_len": 1128,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "403: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "404: (55) if r2 != 0x0 goto pc+71     ; R2=0",
+          "405: (69) r2 = *(u16 *)(r1 +20)",
+          "invalid access to packet, off=20 size=2, R1(id=0,off=20,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 588 usec",
+          "stack depth 24+0",
+          "processed 374 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 238,
+        "native": 242,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "854ce87f335884f1",
+        "jited_len": 1544,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "1006: (79) r2 = *(u64 *)(r8 +0)       ; R2=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+          "1007: (55) if r2 != 0x0 goto pc+3     ; R2=0",
+          "1008: (61) r1 = *(u32 *)(r9 +16)",
+          "invalid access to packet, off=30 size=4, R9(id=0,off=30,r=0)",
+          "R9 offset is outside of the packet",
+          "verification time 1020 usec",
+          "stack depth 56",
+          "processed 941 insns (limit 16777216) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0"
+        ]
+      },
+      {
+        "source": 243,
+        "native": 247,
+        "type": 3,
+        "name": "tail_nodeport_n",
+        "tag": "115c9faa5d66d7f4",
+        "jited_len": 9552,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "251: (b7) r2 = 0                      ; R2=0",
+          "252: (55) if r4 != 0x0 goto pc+2      ; R4=0",
+          "253: (69) r2 = *(u16 *)(r3 +4)",
+          "invalid access to packet, off=18 size=2, R3(id=0,off=18,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 1716 usec",
+          "stack depth 136+0",
+          "processed 239 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 246,
+        "native": 252,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "0c4d509e86c07e4b",
+        "jited_len": 6944,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "428: (55) if r3 != 0x0 goto pc+4      ; R3=0",
+          "429: (79) r3 = *(u64 *)(r10 -112)     ; R3=pkt(r=0) R10=fp0 fp-112=pkt(r=0)",
+          "430: (61) r8 = *(u32 *)(r3 +30)",
+          "invalid access to packet, off=30 size=4, R3(id=0,off=30,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 1805 usec",
+          "stack depth 152+0",
+          "processed 414 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 253,
+        "native": 256,
+        "type": 3,
+        "name": "tail_ipv4_polic",
+        "tag": "5cc8eaf564b252b1",
+        "jited_len": 6080,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "300: (79) r2 = *(u64 *)(r1 +0)        ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R2=scalar()",
+          "301: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "302: (69) r4 = *(u16 *)(r7 +20)",
+          "invalid access to packet, off=20 size=2, R7(id=0,off=20,r=0)",
+          "R7 offset is outside of the packet",
+          "verification time 1496 usec",
+          "stack depth 136+0",
+          "processed 290 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 257,
+        "native": 260,
+        "type": 3,
+        "name": "tail_nodeport_r",
+        "tag": "d6d2e172087596dd",
+        "jited_len": 4152,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "303: (b7) r4 = 0                      ; R4=0",
+          "304: (55) if r5 != 0x0 goto pc+2      ; R5=0",
+          "305: (69) r4 = *(u16 *)(r1 +18)",
+          "invalid access to packet, off=18 size=2, R1(id=0,off=18,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 863 usec",
+          "stack depth 136+0",
+          "processed 297 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 259,
+        "native": 262,
+        "type": 3,
+        "name": "cil_to_netdev",
+        "tag": "ab17e2c18c1d9042",
+        "jited_len": 5728,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "211: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "212: (55) if r2 != 0x0 goto pc+4      ; R2=0",
+          "213: (69) r5 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 1476 usec",
+          "stack depth 136+0",
+          "processed 204 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 261,
+        "native": 264,
+        "type": 3,
+        "name": "tail_ipv4_ct_in",
+        "tag": "efbd688ee1f0f73a",
+        "jited_len": 6192,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "634: (b7) r4 = 0                      ; R4=0",
+          "635: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "636: (71) r4 = *(u8 *)(r5 +23)",
+          "invalid access to packet, off=23 size=1, R5(id=0,off=23,r=0)",
+          "R5 offset is outside of the packet",
+          "verification time 1702 usec",
+          "stack depth 104",
+          "processed 1102 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0"
+        ]
+      },
+      {
+        "source": 265,
+        "native": 266,
+        "type": 3,
+        "name": "tail_ipv4_to_en",
+        "tag": "27ca8e01b35b0dd7",
+        "jited_len": 6424,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "494: (55) if r4 != 0x0 goto pc+4      ; R4=0",
+          "495: (79) r3 = *(u64 *)(r10 -120)     ; R3=pkt(r=0) R10=fp0 fp-120=pkt(r=0)",
+          "496: (61) r3 = *(u32 *)(r3 +26)",
+          "invalid access to packet, off=26 size=4, R3(id=0,off=26,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 3129 usec",
+          "stack depth 144+0",
+          "processed 1530 insns (limit 16777216) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0"
+        ]
+      },
+      {
+        "source": 267,
+        "native": 268,
+        "type": 3,
+        "name": "cil_from_contai",
+        "tag": "5aab4cb104333426",
+        "jited_len": 1392,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "207: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "208: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "209: (69) r5 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 595 usec",
+          "stack depth 112",
+          "processed 199 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 263,
+        "native": 270,
+        "type": 3,
+        "name": "tail_handle_sna",
+        "tag": "ae490db4c8a04446",
+        "jited_len": 13376,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "449: (55) if r3 != 0x0 goto pc+3      ; R3=0",
+          "450: (79) r3 = *(u64 *)(r10 -72)      ; R3=pkt(off=14,r=0) R10=fp0 fp-72=pkt(off=14,r=0)",
+          "451: (71) r4 = *(u8 *)(r3 +9)",
+          "invalid access to packet, off=23 size=1, R3(id=0,off=23,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 3839 usec",
+          "stack depth 128",
+          "processed 1459 insns (limit 16777216) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+        ]
+      },
+      {
+        "source": 269,
+        "native": 275,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "0481c3c74a1a5681",
+        "jited_len": 7176,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "213: (79) r3 = *(u64 *)(r3 +0)        ; R3=scalar()",
+          "214: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "215: (69) r4 = *(u16 *)(r2 +20)",
+          "invalid access to packet, off=20 size=2, R2(id=0,off=20,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 1026 usec",
+          "stack depth 120",
+          "processed 202 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 274,
+        "native": 277,
+        "type": 3,
+        "name": "cil_from_host",
+        "tag": "9b28ec2d81652ae1",
+        "jited_len": 4496,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "731: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "732: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "733: (69) r4 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 1219 usec",
+          "stack depth 128+0",
+          "processed 255 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 276,
+        "native": 279,
+        "type": 3,
+        "name": "tail_ipv4_ct_eg",
+        "tag": "4c9130241f09acf5",
+        "jited_len": 6376,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "637: (b7) r4 = 0                      ; R4=0",
+          "638: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "639: (71) r4 = *(u8 *)(r5 +23)",
+          "invalid access to packet, off=23 size=1, R5(id=0,off=23,r=0)",
+          "R5 offset is outside of the packet",
+          "verification time 1869 usec",
+          "stack depth 104",
+          "processed 1149 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0"
+        ]
+      },
+      {
+        "source": 280,
+        "native": 281,
+        "type": 3,
+        "name": "tail_no_service",
+        "tag": "9c2de255a63b2f76",
+        "jited_len": 3200,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "409: (b7) r2 = 0                      ; R2=0",
+          "410: (55) if r1 != 0x0 goto pc+3      ; R1=0",
+          "411: (61) r2 = *(u32 *)(r9 +26)",
+          "invalid access to packet, off=26 size=4, R9(id=0,off=26,r=0)",
+          "R9 offset is outside of the packet",
+          "verification time 618 usec",
+          "stack depth 80+0",
+          "processed 399 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 278,
+        "native": 283,
+        "type": 3,
+        "name": "tail_nodeport_n",
+        "tag": "895bc75433df429c",
+        "jited_len": 6792,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "505: (55) if r4 != 0x0 goto pc+3      ; R4=0",
+          "506: (79) r2 = *(u64 *)(r10 -88)      ; R2=pkt(off=14,r=0) R10=fp0 fp-88=pkt(off=14,r=0)",
+          "507: (69) r2 = *(u16 *)(r2 +4)",
+          "invalid access to packet, off=18 size=2, R2(id=0,off=18,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 1383 usec",
+          "stack depth 152+0",
+          "processed 322 insns (limit 16777216) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"
+        ]
+      },
+      {
+        "source": 282,
+        "native": 285,
+        "type": 3,
+        "name": "cil_to_containe",
+        "tag": "eff795f4319fd42b",
+        "jited_len": 2184,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "211: (b7) r6 = 0                      ; R6=0",
+          "212: (55) if r4 != 0x0 goto pc+2      ; R4=0",
+          "213: (69) r6 = *(u16 *)(r3 +12)",
+          "invalid access to packet, off=12 size=2, R3(id=0,off=12,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 653 usec",
+          "stack depth 112",
+          "processed 203 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 289,
+        "native": 292,
+        "type": 3,
+        "name": "cil_lxc_policy",
+        "tag": "52497018fcb6fd94",
+        "jited_len": 6824,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "220: (79) r3 = *(u64 *)(r3 +0)        ; R3=scalar()",
+          "221: (55) if r3 != 0x0 goto pc+119    ; R3=0",
+          "222: (69) r7 = *(u16 *)(r2 +12)",
+          "invalid access to packet, off=12 size=2, R2(id=0,off=12,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 827 usec",
+          "stack depth 112",
+          "processed 212 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 291,
+        "native": 294,
+        "type": 3,
+        "name": "tail_no_service",
+        "tag": "705fe169db33280d",
+        "jited_len": 3216,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "426: (b7) r4 = 0                      ; R4=0",
+          "427: (55) if r2 != 0x0 goto pc+6      ; R2=0",
+          "428: (61) r0 = *(u32 *)(r8 +12)",
+          "invalid access to packet, off=26 size=4, R8(id=0,off=26,r=0)",
+          "R8 offset is outside of the packet",
+          "verification time 583 usec",
+          "stack depth 80+0",
+          "processed 413 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 293,
+        "native": 296,
+        "type": 3,
+        "name": "cil_lxc_policy",
+        "tag": "52497018fcb6fd94",
+        "jited_len": 6824,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "220: (79) r3 = *(u64 *)(r3 +0)        ; R3=scalar()",
+          "221: (55) if r3 != 0x0 goto pc+119    ; R3=0",
+          "222: (69) r7 = *(u16 *)(r2 +12)",
+          "invalid access to packet, off=12 size=2, R2(id=0,off=12,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 818 usec",
+          "stack depth 112",
+          "processed 212 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 297,
+        "native": 298,
+        "type": 3,
+        "name": "tail_handle_arp",
+        "tag": "b765989f1c3ad949",
+        "jited_len": 1128,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "403: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "404: (55) if r2 != 0x0 goto pc+71     ; R2=0",
+          "405: (69) r2 = *(u16 *)(r1 +20)",
+          "invalid access to packet, off=20 size=2, R1(id=0,off=20,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 630 usec",
+          "stack depth 24+0",
+          "processed 374 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 302,
+        "native": 303,
+        "type": 3,
+        "name": "cil_from_contai",
+        "tag": "5aab4cb104333426",
+        "jited_len": 1392,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "207: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "208: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "209: (69) r5 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 586 usec",
+          "stack depth 112",
+          "processed 199 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 304,
+        "native": 305,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "0481c3c74a1a5681",
+        "jited_len": 7176,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "213: (79) r3 = *(u64 *)(r3 +0)        ; R3=scalar()",
+          "214: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "215: (69) r4 = *(u16 *)(r2 +20)",
+          "invalid access to packet, off=20 size=2, R2(id=0,off=20,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 1031 usec",
+          "stack depth 120",
+          "processed 202 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 295,
+        "native": 307,
+        "type": 3,
+        "name": "tail_handle_sna",
+        "tag": "ae490db4c8a04446",
+        "jited_len": 13400,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "449: (55) if r3 != 0x0 goto pc+3      ; R3=0",
+          "450: (79) r3 = *(u64 *)(r10 -72)      ; R3=pkt(off=14,r=0) R10=fp0 fp-72=pkt(off=14,r=0)",
+          "451: (71) r4 = *(u8 *)(r3 +9)",
+          "invalid access to packet, off=23 size=1, R3(id=0,off=23,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 3860 usec",
+          "stack depth 128",
+          "processed 1459 insns (limit 16777216) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+        ]
+      },
+      {
+        "source": 306,
+        "native": 309,
+        "type": 3,
+        "name": "tail_no_service",
+        "tag": "9c2de255a63b2f76",
+        "jited_len": 3200,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "409: (b7) r2 = 0                      ; R2=0",
+          "410: (55) if r1 != 0x0 goto pc+3      ; R1=0",
+          "411: (61) r2 = *(u32 *)(r9 +26)",
+          "invalid access to packet, off=26 size=4, R9(id=0,off=26,r=0)",
+          "R9 offset is outside of the packet",
+          "verification time 585 usec",
+          "stack depth 80+0",
+          "processed 399 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 308,
+        "native": 311,
+        "type": 3,
+        "name": "cil_from_host",
+        "tag": "9b28ec2d81652ae1",
+        "jited_len": 4496,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "731: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "732: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "733: (69) r4 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 1250 usec",
+          "stack depth 128+0",
+          "processed 255 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 310,
+        "native": 316,
+        "type": 3,
+        "name": "tail_ipv4_ct_eg",
+        "tag": "4c9130241f09acf5",
+        "jited_len": 6376,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "637: (b7) r4 = 0                      ; R4=0",
+          "638: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "639: (71) r4 = *(u8 *)(r5 +23)",
+          "invalid access to packet, off=23 size=1, R5(id=0,off=23,r=0)",
+          "R5 offset is outside of the packet",
+          "verification time 1856 usec",
+          "stack depth 104",
+          "processed 1149 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0"
+        ]
+      },
+      {
+        "source": 317,
+        "native": 318,
+        "type": 3,
+        "name": "tail_nodeport_r",
+        "tag": "d6d2e172087596dd",
+        "jited_len": 4152,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "303: (b7) r4 = 0                      ; R4=0",
+          "304: (55) if r5 != 0x0 goto pc+2      ; R5=0",
+          "305: (69) r4 = *(u16 *)(r1 +18)",
+          "invalid access to packet, off=18 size=2, R1(id=0,off=18,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 891 usec",
+          "stack depth 136+0",
+          "processed 297 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+        ]
+      },
+      {
+        "source": 315,
+        "native": 320,
+        "type": 3,
+        "name": "tail_nodeport_n",
+        "tag": "895bc75433df429c",
+        "jited_len": 6792,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "505: (55) if r4 != 0x0 goto pc+3      ; R4=0",
+          "506: (79) r2 = *(u64 *)(r10 -88)      ; R2=pkt(off=14,r=0) R10=fp0 fp-88=pkt(off=14,r=0)",
+          "507: (69) r2 = *(u16 *)(r2 +4)",
+          "invalid access to packet, off=18 size=2, R2(id=0,off=18,r=0)",
+          "R2 offset is outside of the packet",
+          "verification time 1393 usec",
+          "stack depth 152+0",
+          "processed 322 insns (limit 16777216) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"
+        ]
+      },
+      {
+        "source": 319,
+        "native": 324,
+        "type": 3,
+        "name": "tail_ipv4_polic",
+        "tag": "5cc8eaf564b252b1",
+        "jited_len": 6080,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "300: (79) r2 = *(u64 *)(r1 +0)        ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R2=scalar()",
+          "301: (55) if r2 != 0x0 goto pc+2      ; R2=0",
+          "302: (69) r4 = *(u16 *)(r7 +20)",
+          "invalid access to packet, off=20 size=2, R7(id=0,off=20,r=0)",
+          "R7 offset is outside of the packet",
+          "verification time 1507 usec",
+          "stack depth 136+0",
+          "processed 290 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 323,
+        "native": 329,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "854ce87f335884f1",
+        "jited_len": 1544,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "1006: (79) r2 = *(u64 *)(r8 +0)       ; R2=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+          "1007: (55) if r2 != 0x0 goto pc+3     ; R2=0",
+          "1008: (61) r1 = *(u32 *)(r9 +16)",
+          "invalid access to packet, off=30 size=4, R9(id=0,off=30,r=0)",
+          "R9 offset is outside of the packet",
+          "verification time 1027 usec",
+          "stack depth 56",
+          "processed 941 insns (limit 16777216) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0"
+        ]
+      },
+      {
+        "source": 328,
+        "native": 331,
+        "type": 3,
+        "name": "cil_to_containe",
+        "tag": "eff795f4319fd42b",
+        "jited_len": 2184,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "211: (b7) r6 = 0                      ; R6=0",
+          "212: (55) if r4 != 0x0 goto pc+2      ; R4=0",
+          "213: (69) r6 = *(u16 *)(r3 +12)",
+          "invalid access to packet, off=12 size=2, R3(id=0,off=12,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 694 usec",
+          "stack depth 112",
+          "processed 203 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 332,
+        "native": 333,
+        "type": 3,
+        "name": "tail_ipv4_ct_in",
+        "tag": "efbd688ee1f0f73a",
+        "jited_len": 6192,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "634: (b7) r4 = 0                      ; R4=0",
+          "635: (55) if r3 != 0x0 goto pc+2      ; R3=0",
+          "636: (71) r4 = *(u8 *)(r5 +23)",
+          "invalid access to packet, off=23 size=1, R5(id=0,off=23,r=0)",
+          "R5 offset is outside of the packet",
+          "verification time 1649 usec",
+          "stack depth 104",
+          "processed 1102 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0"
+        ]
+      },
+      {
+        "source": 334,
+        "native": 337,
+        "type": 3,
+        "name": "tail_ipv4_to_en",
+        "tag": "27ca8e01b35b0dd7",
+        "jited_len": 6424,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "494: (55) if r4 != 0x0 goto pc+4      ; R4=0",
+          "495: (79) r3 = *(u64 *)(r10 -120)     ; R3=pkt(r=0) R10=fp0 fp-120=pkt(r=0)",
+          "496: (61) r3 = *(u32 *)(r3 +26)",
+          "invalid access to packet, off=26 size=4, R3(id=0,off=26,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 3128 usec",
+          "stack depth 144+0",
+          "processed 1530 insns (limit 16777216) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0"
+        ]
+      },
+      {
+        "source": 336,
+        "native": 339,
+        "type": 3,
+        "name": "tail_nodeport_n",
+        "tag": "115c9faa5d66d7f4",
+        "jited_len": 9552,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "251: (b7) r2 = 0                      ; R2=0",
+          "252: (55) if r4 != 0x0 goto pc+2      ; R4=0",
+          "253: (69) r2 = *(u16 *)(r3 +4)",
+          "invalid access to packet, off=18 size=2, R3(id=0,off=18,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 1683 usec",
+          "stack depth 136+0",
+          "processed 239 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 342,
+        "native": 343,
+        "type": 3,
+        "name": "cil_to_netdev",
+        "tag": "ab17e2c18c1d9042",
+        "jited_len": 5728,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "211: (79) r2 = *(u64 *)(r2 +0)        ; R2=scalar()",
+          "212: (55) if r2 != 0x0 goto pc+4      ; R2=0",
+          "213: (69) r5 = *(u16 *)(r1 +12)",
+          "invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)",
+          "R1 offset is outside of the packet",
+          "verification time 1448 usec",
+          "stack depth 136+0",
+          "processed 204 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+        ]
+      },
+      {
+        "source": 338,
+        "native": 345,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "0c4d509e86c07e4b",
+        "jited_len": 6944,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "428: (55) if r3 != 0x0 goto pc+4      ; R3=0",
+          "429: (79) r3 = *(u64 *)(r10 -112)     ; R3=pkt(r=0) R10=fp0 fp-112=pkt(r=0)",
+          "430: (61) r8 = *(u32 *)(r3 +30)",
+          "invalid access to packet, off=30 size=4, R3(id=0,off=30,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 1825 usec",
+          "stack depth 152+0",
+          "processed 414 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+        ]
+      },
+      {
+        "source": 351,
+        "native": 352,
+        "type": 3,
+        "name": "tail_handle_ipv",
+        "tag": "854ce87f335884f1",
+        "jited_len": 1544,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": true,
+        "error_tail": [
+          "1006: (79) r2 = *(u64 *)(r8 +0)       ; R2=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+          "1007: (55) if r2 != 0x0 goto pc+3     ; R2=0",
+          "1008: (61) r1 = *(u32 *)(r9 +16)",
+          "invalid access to packet, off=30 size=4, R9(id=0,off=30,r=0)",
+          "R9 offset is outside of the packet",
+          "verification time 1036 usec",
+          "stack depth 56",
+          "processed 941 insns (limit 16777216) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0"
+        ]
+      },
+      {
+        "source": 353,
+        "native": 354,
+        "type": 3,
+        "name": "tail_handle_sna",
+        "tag": "ae490db4c8a04446",
+        "jited_len": 13400,
+        "has_packet_end": false,
+        "has_skb_cast": true,
+        "has_len112_and116": false,
+        "error_tail": [
+          "449: (55) if r3 != 0x0 goto pc+3      ; R3=0",
+          "450: (79) r3 = *(u64 *)(r10 -72)      ; R3=pkt(off=14,r=0) R10=fp0 fp-72=pkt(off=14,r=0)",
+          "451: (71) r4 = *(u8 *)(r3 +9)",
+          "invalid access to packet, off=23 size=1, R3(id=0,off=23,r=0)",
+          "R3 offset is outside of the packet",
+          "verification time 3848 usec",
+          "stack depth 128",
+          "processed 1459 insns (limit 16777216) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0"
+        ]
+      }
+    ]
+  },
+  "first_case": {
+    "source_prog_id": 239,
+    "native_prog_id": 240,
+    "program": "tail_handle_arp",
+    "source_fd": 162,
+    "native_fd": 200,
+    "source_tag": "b765989f1c3ad949",
+    "native_tag": "acce632fa2867084",
+    "original_xlated_len": 1616,
+    "native_jited_len": 992,
+    "evidence": "/tmp/kprog-verdicts/post-zz3hVR",
+    "source_object": "/tmp/bpfrejit_1841_6c3bec81c4732d06.bpf",
+    "native_input_object": "vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o",
+    "native_input_sha256": "4e9e646eec460acb32b6d0eb305b0598159c984ed7b074edfd47a8e3dbece277",
+    "equal_delivered_arm_payload": true,
+    "staged_symbol_bytes": 620,
+    "native_disassembly_command": [
+      "aarch64-linux-gnu-objdump",
+      "-dr",
+      "--disassemble=tail_handle_arp",
+      "vendor/build/native-bpf/arm64/stage/cilium/bpf_lxc.native.o"
+    ],
+    "verifier_path": "B104 cast_to_kern_ctx -> B138/139 len112,data_len116 -> B140 subtraction32 -> B143 mask lowbit -> B144 unsignedheadlen>=42 -> B400 ctx.data -> B405 load16 packet+20, range0 -> EACCES"
+  },
+  "finding": "All39packet-offset rejections areTC/SKB, none oftheirlogs containsa pkt_end fact. The first recorded native guard protects the load using skb_headlen=len-data_len; B reads these as kernel-struct scalars then reads a separately typed public packet pointer. The verifier cannot relate that scalar guard to packet range.",
+  "kernel_relation": "Canonical kernel bpf_compute_data_pointers sets data_end=skb->data+skb_headlen(skb); skb_headlen returns len-data_len. Thus ((headlen & ~1U)>41) and data+42<=data_end describe the same valid SKB guard. A faithful generator/model repair must preserve that relation through the existing native control flow, including context provenance and flags.",
+  "source_snapshots": {
+    "vendor/linux-framework/include/linux/filter.h:897": {
+      "file_sha256": "c854908814c2145d2a9626dfde62945041235f2d41be0e27b8cf9d2150a8e440",
+      "snapshot": "filter.h.897.txt",
+      "lines": [
+        897,
+        905
+      ]
+    },
+    "vendor/linux-framework/include/linux/skbuff.h:2531": {
+      "file_sha256": "18e1f61e7930ce5c4d071904f350ab760a437b0ad6b39b6c537a5cbe88d71ea5",
+      "snapshot": "skbuff.h.2531.txt",
+      "lines": [
+        2531,
+        2535
+      ]
+    },
+    "kprog/arm64/arm64_sim_local_bpf.h:380": {
+      "file_sha256": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "snapshot": "arm64_sim_local_bpf.h.380.txt",
+      "lines": [
+        380,
+        390
+      ]
+    },
+    "kprog/arm64/arm64_sim_local_bpf.h:1338": {
+      "file_sha256": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "snapshot": "arm64_sim_local_bpf.h.1338.txt",
+      "lines": [
+        1338,
+        1352
+      ]
+    }
+  },
+  "offline_stock_verifier": {
+    "recorded_at": "2026-11-30T16:41:25.642012+00:00",
+    "kernel": "7.3.0-070300rc3-generic",
+    "btf_sha256": "c8a7be82cb874dc0fbe7432501f344605f906a95353e8ff42a7d8bed9f3247e4",
+    "btf_offsets": {
+      "skb_len": 112,
+      "skb_data_len": 116,
+      "public_data": 76,
+      "public_data_end": 80
+    },
+    "kfunc_btf_id": 100248,
+    "syscall": "x86_64 SYS_bpf321 BPF_PROG_LOAD5",
+    "results": [
+      {
+        "name": "recorded_skb_length_slice",
+        "instructions": [
+          [
+            191,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            133,
+            0,
+            2,
+            0,
+            100248
+          ],
+          [
+            97,
+            1,
+            0,
+            112,
+            0
+          ],
+          [
+            97,
+            2,
+            0,
+            116,
+            0
+          ],
+          [
+            28,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            24,
+            2,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            95,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            37,
+            1,
+            0,
+            2,
+            41
+          ],
+          [
+            183,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            149,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            97,
+            1,
+            6,
+            76,
+            0
+          ],
+          [
+            105,
+            2,
+            1,
+            20,
+            0
+          ],
+          [
+            183,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "bytecode_hex": "bf160000000000008520000098870100610170000000000061027400000000001c2100000000000018020000feffffff00000000000000005f210000000000002501020029000000b700000000000000950000000000000061614c00000000006912140000000000b7000000000000009500000000000000",
+        "sha256": "281691862a792bc19cb1fc38a51bfc8337636f90f3dc2311890417d5aac06a24",
+        "load_return": -1,
+        "errno": 13,
+        "error": "Permission denied",
+        "verifier_log": "0: R1=ctx() R10=fp0\n0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()\n1: (85) call bpf_cast_to_kern_ctx#100248      ; R0=trusted_ptr_sk_buff()\n2: (61) r1 = *(u32 *)(r0 +112)        ; R0=trusted_ptr_sk_buff() R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n3: (61) r2 = *(u32 *)(r0 +116)        ; R0=trusted_ptr_sk_buff() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n4: (1c) w1 -= w2                      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n5: (18) r2 = 0xfffffffe               ; R2=0xfffffffe\n7: (5f) r1 &= r2                      ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xfffffffe))\n8: (25) if r1 > 0x29 goto pc+2 11: R6=ctx() R10=fp0\n11: (61) r1 = *(u32 *)(r6 +76)        ; R1=pkt(r=0) R6=ctx()\n12: (69) r2 = *(u16 *)(r1 +20)\ninvalid access to packet, off=20 size=2, R1(id=0,off=20,r=0)\nR1 min value is outside of the allowed memory range\n\nVerification failed: Memory Safety: Access outside bounds\n\nReason:\n  The verifier cannot prove offset + access_size <= object_size. Here, the minimal bound for a\n  memory access is 20 and is outside of the object of size 0. R1 is pkt; offset is constant 20;\n  access_size is 2; object_size is 0.\n\nAt:\n  insn 12\n       | ^-- error: access may be outside object bounds\n  Instruction context:\n      10 | (95) exit\n      11 | (61) r1 = *(u32 *)(r6 +76)\n  >>> 12 | (69) r2 = *(u16 *)(r1 +20)\n      13 | (b7) r0 = 0\n      14 | (95) exit\n\nCausal path:\n  insn 11\n       | ^-- update: R1 changed from uninitialized value to pkt at offset 0\n  Instruction context:\n       9 | (b7) r0 = 0\n      10 | (95) exit\n  >>> 11 | (61) r1 = *(u32 *)(r6 +76)\n      12 | (69) r2 = *(u16 *)(r1 +20)\n      13 | (b7) r0 = 0\n\nSuggestion:\n  Add or adjust a bounds check that proves offset + access_size stays within the object.\n\nverification time 147 usec\nstack depth max 0\nsubprog 0 (<unknown>) main insns_self 12 insns_total 12 stack 0\nprocessed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n",
+        "scope": "Derived diagnostic slice of recorded source239/B138-144,B400,B405; host BTF-relocated field/kfunc IDs. Not the full original generated B and not canonical guest acceptance."
+      },
+      {
+        "name": "kernel_relation_guard_slice",
+        "instructions": [
+          [
+            191,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            97,
+            1,
+            6,
+            76,
+            0
+          ],
+          [
+            97,
+            2,
+            6,
+            80,
+            0
+          ],
+          [
+            191,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            7,
+            3,
+            0,
+            0,
+            42
+          ],
+          [
+            45,
+            3,
+            2,
+            3,
+            0
+          ],
+          [
+            105,
+            2,
+            1,
+            20,
+            0
+          ],
+          [
+            183,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            149,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            183,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "bytecode_hex": "bf1600000000000061614c00000000006162500000000000bf13000000000000070300002a0000002d230300000000006912140000000000b7000000000000009500000000000000b7000000000000009500000000000000",
+        "sha256": "139e819142a5be439d29fe47f6463378555c7fbba75121c06d5b3f8b906d6357",
+        "load_return": 3,
+        "errno": 0,
+        "error": null,
+        "verifier_log": "verification time 64 usec\nstack depth max 0\nsubprog 0 (<unknown>) main insns_self 11 insns_total 11 stack 0\nprocessed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n",
+        "scope": "Derived diagnostic slice of recorded source239/B138-144,B400,B405; host BTF-relocated field/kfunc IDs. Not the full original generated B and not canonical guest acceptance.",
+        "closed_without_attach": true
+      }
+    ],
+    "interpretation": "No program attached or executed. Full original request capture still required; negative slice EACCES packet-range rejection and positive slice load would support the precise lost-invariant diagnosis. Any permission/kfunc failure is a preflight blocker, not reproduced packet rejection."
+  },
+  "replay_scope": "Derived15-insn recorded diagnostic slice reproduces first rejection onexistinghost7.3.0generic stockverifier; equivalent11-insn kernel-relation guard loads successfully, FDclosed withoutattach/execution. Fieldoffsets match239; kfuncIDrelocatedviahostBTF. This is not the full original B, canonicalguest replay, generatorfix, or39programacceptance.",
+  "full_input_dependency": {
+    "returned_root": "check4 root currentlycontains corpuslogs only, no tmp request/evidence bundle",
+    "requested_via": "BOTHCOORDINATION at2026-11-30T16:34:21Z",
+    "needed": [
+      "/tmp/kprog-verdicts/post-zz3hVR metadata/nativeELF/generatedC+BPF/proof/mapvalues-helperbindings",
+      "/tmp/bpfrejit_1841_6c3bec81c4732d06.bpf",
+      "equivalentretainedguest/cacheinputs iforiginaltmpgone"
+    ],
+    "status": "Requestsent; investigate retainedequivalentsthen fullreplay. No syntheticmapshapes or samebytesclaim."
+  },
+  "status": "Cause and stock-verifier slice reproduced; common semantic repair/full actual request replay still pending",
+  "scope": "No productioncode/flags/P/image/framework/guest8G/kernel/module/FORMAL changed. No program attached/executed. Latest order preserves currentcheck4 and nextacceptedroot check5 coordinator-owned.",
+  "archive": {
+    "bytes": 190728,
+    "sha256": "50c27241b6bb96284d168b8b88131bb0e80ba51a280bf490f6dd8146284b9760",
+    "all_members_readback_verified": true,
+    "members": 13
+  }
+}
