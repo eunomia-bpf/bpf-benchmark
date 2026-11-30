@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-30T08:40:15.644118+00:00",
+  "parent_pid": 42670,
+  "parent_controller": "stage2-focus20",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadAbiContext",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadAbiContext.lean",
+      "baseline_sha256": "a6f7b868b74d8bb9942e7679170f46b0f3d5bf87affb7041a94ecff3ebdc23da",
+      "label": "memcpy-read-abi-context-repair1",
+      "bindings": {
+        "_t'116": {
+          "new": "_t'118",
+          "count": 6
+        },
+        "_t'117": {
+          "new": "_t'119",
+          "count": 5
+        },
+        "_t'62": {
+          "new": "_t'63",
+          "count": 2
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerLinkedSPCall",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean",
+      "baseline_sha256": "c83a63010832e77ae3771c3364460302d1c1694e3bbe4cf36462d5287b5feb8c",
+      "label": "cilium-linked-sp-call-repair1",
+      "bindings": {
+        "_t'13900": {
+          "new": "_t'13938",
+          "count": 3
+        }
+      }
+    }
+  ],
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "abi_pointer": "_t'118",
+      "abi_byte": "_t'119",
+      "condition": "_t'63"
+    },
+    "SP": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334",
+      "source": "Stmt.Sset _t'13938 (Expr.Evar ___a64_sp tlong)",
+      "writer_uses": "Expr.Etempvar _t'13938 tlong"
+    }
+  },
+  "scope": "Only13 ReadAbiContext pointer116\u2192118(6), byte117\u2192119(5), condition62\u219263(2) refs and3 LinkedSPCall13900\u219213938 refs. Actual export inspected; original11-step ABI route/arbitrary ABI byte alternatives/tag4 false conjunct/linked-world internal writer resolution/currentheap/world APIs/model/C/defaultlimits/resources preserved. Archive full actual focus20 negative ALLreported sources before edits.",
+  "script_sha256": "343f5730d4f76ba6464f8c368e5202975e0db596577be1609ce83b007a0c63fc",
+  "publisher_sha256": "2d366f359e7fa63cdcc440cbc1192b5cba67cb538b9d836324d87f8aecab3e06"
+}

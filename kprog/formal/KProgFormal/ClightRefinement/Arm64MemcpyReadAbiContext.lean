@@ -67,7 +67,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0)) :
     CC.doStep world (.State reader root k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'116 (.Vptr abi 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'118 (.Vptr abi 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -76,28 +76,28 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 704 = some (.Vptr abi 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (abi : CC.Block) (kind : BitVec 8)
-    (hptr : le.get Arm64Program._t'116 = some (.Vptr abi 0))
+    (hptr : le.get Arm64Program._t'118 = some (.Vptr abi 0))
     (read : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
     CC.doStep world (.State reader byte k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'117 (.Vint (kind.setWidth 32))) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'119 (.Vint (kind.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m abi 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'117 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'119 value) m)
     | none => none) = _
   rw [read]
 
 private def readTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (le.set Arm64Program._t'116 (.Vptr abi 0)).set Arm64Program._t'117 (.Vint (kind.setWidth 32))
+  (le.set Arm64Program._t'118 (.Vptr abi 0)).set Arm64Program._t'119 (.Vint (kind.setWidth 32))
 
 def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (readTemps le abi kind).set Arm64Program._t'62 (.Vint 0)
+  (readTemps le abi kind).set Arm64Program._t'63 (.Vint 0)
 
 /-- These three actual setters retain every other caller temporary. -/
 theorem kept (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) (key : CC.Ident)
-    (conditionOther : Arm64Program._t'62 ≠ key)
-    (byteOther : Arm64Program._t'117 ≠ key)
-    (pointerOther : Arm64Program._t'116 ≠ key) :
+    (conditionOther : Arm64Program._t'63 ≠ key)
+    (byteOther : Arm64Program._t'119 ≠ key)
+    (pointerOther : Arm64Program._t'118 ≠ key) :
     (temps le abi kind).get key = le.get key := by
   simp only [temps,readTemps,CC.PTree.gso _ _ _ _ conditionOther,
     CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ pointerOther]
@@ -117,7 +117,7 @@ private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
   rw [rest_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State reader .Sskip (.Kseq guard (.Kseq branch k)) e (readTemps le abi kind) m)
-    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'116 (.Vptr abi 0)) m
+    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'118 (.Vptr abi 0)) m
       (.Kseq guard (.Kseq branch k)) abi kind (by simp only [CC.PTree.gss]) value)) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
@@ -142,8 +142,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
     InternalRun world 11 (.State reader Arm64MemcpyReadContext.fallback k e le m)
       (.State reader stack k e (temps le abi kind) m) := by
   have carried : (readTemps le abi kind).get Arm64Program.___a64_memory_tag = some (.Vint ((4#8).setWidth 32)) := by
-    have byteOther : Arm64Program._t'117 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
-    have rootOther : Arm64Program._t'116 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
+    have byteOther : Arm64Program._t'119 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
+    have rootOther : Arm64Program._t'118 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
     simpa only [readTemps,CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ rootOther] using tagged
   have finish : InternalRun world 4 (.State reader guard (.Kseq branch k) e (readTemps le abi kind) m)
       (.State reader stack k e (temps le abi kind) m) := by

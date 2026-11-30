@@ -23,13 +23,13 @@ theorem header_value (world : CC.CGenv) {m : CC.Mem} (header : Header m) (le : C
 theorem payload_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e (Arm64CiliumCallerSPPreindex.resultEnv le) memory payloadExpr =
       some (.Vlong Arm64CiliumCallerSPPreindex.delta) := by
-  have different : _t'13900 ≠ ___a64_l_pp := by decide +kernel
-  have spRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get _t'13900 =
+  have different : _t'13938 ≠ ___a64_l_pp := by decide +kernel
+  have spRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get _t'13938 =
       some (.Vlong (0#64)) := CC.PTree.gss _ _ _
   have ppRead : (Arm64CiliumCallerSPPreindex.resultEnv le).get ___a64_l_pp =
       some (.Vlong Arm64CiliumCallerSPPreindex.delta) := by
     unfold Arm64CiliumCallerSPPreindex.resultEnv
-    rw [CC.PTree.gso _t'13900 ___a64_l_pp _ _ different]
+    rw [CC.PTree.gso _t'13938 ___a64_l_pp _ _ different]
     exact CC.PTree.gss _ _ _
   simp only [payloadExpr,CC.doEvalExpr,spRead,ppRead]
   rfl
