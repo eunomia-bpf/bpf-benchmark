@@ -6,7 +6,8 @@ tests=/workspaces/.agent-state/kprog-ck/kernel-selftests-x86
 cd "$tests"
 date -u +%FT%TZ > "$output/started"
 uname -a > "$output/uname.txt"
-install -d /sys/fs/bpf
+exec > "$output/setup.log" 2>&1
+mkdir -p /sys/fs/bpf
 mount -t bpf bpf /sys/fs/bpf
 ulimit -l unlimited
 failed=0
