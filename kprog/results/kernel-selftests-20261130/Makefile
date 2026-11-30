@@ -4,10 +4,11 @@ ROOT := /workspaces/repository
 BASE := /workspaces/.agent-state/kprog-ck
 OUTPUT ?= /workspaces/kprog-raw/perf/kernel-selftests-20261130
 SUITES ?= test_verifier test_progs
+SELFTEST_LLVM ?= 20
 
 .PHONY: build fixtures run headers smc-header
 build:
-	OUTPUT="$(OUTPUT)" bash kprog/results/kernel-selftests-20261130/build.sh
+	OUTPUT="$(OUTPUT)" SELFTEST_LLVM="$(SELFTEST_LLVM)" bash kprog/results/kernel-selftests-20261130/build.sh
 
 headers:
 	$(CC) -Wall -Wextra -Werror -O2 \
@@ -34,7 +35,7 @@ fixtures:
 	$(MAKE) -C vendor/linux-framework/tools/testing/selftests/bpf \
 	OUTPUT="$(BASE)/kernel-selftests-x86" O="$(BASE)/build-x86" \
 	KDIR="$(BASE)/build-x86" VMLINUX_BTF="$(BASE)/build-x86/vmlinux" \
-	CLANG=clang-18 LLVM_CONFIG=llvm-config-18 -j2 \
+	CLANG=clang-$(SELFTEST_LLVM) LLVM_CONFIG=llvm-config-$(SELFTEST_LLVM) -j2 \
 	$(addprefix $(BASE)/kernel-selftests-x86/,urandom_read liburandom_read.so sign-file uprobe_multi)
 
 run:

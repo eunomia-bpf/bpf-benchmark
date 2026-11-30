@@ -50,3 +50,10 @@ The resulting header passed the original SMC failure. The next build found
 implicit kfunc auxiliary arguments; the generated declarations now apply
 the source registration's `KF_IMPLICIT_ARGS` convention. Earlier build
 failures and the SMC header diff remain in the result directory.
+
+The next stock build reached `verifier_ldsx.c`, whose `addr_space_cast`
+assembly is rejected by LLVM18. LLVM20 from the configured Ubuntu package
+source compiled that exact object successfully (`ldsx-llvm20.log`). The
+selftest-only entry now selects LLVM20; existing native/B verification and
+benchmark compiler paths retain LLVM18. `llvm18-asm-failure/` and the package
+installation logs retain the preceding failure and setup.
