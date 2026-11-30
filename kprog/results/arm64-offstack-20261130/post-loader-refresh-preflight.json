@@ -1,0 +1,39 @@
+{
+  "order": "COORDINATOR2026-11-30T10:18Z",
+  "helper_sha256": "5c8a199452171fe0acbe29e27f3392fa278aae174351b88832a143f2830131b9",
+  "helper_bytes": 12502,
+  "syntax_compile_passed": true,
+  "build_command": [
+    "make",
+    "-f",
+    "kprog/results/post-verdict-20261130/Makefile",
+    "build-arm64"
+  ],
+  "build_recipe_sha256": "29a4f0123fc49fa22f8015485047a75c6586820b672e8a48ecdafa44d278f1f6",
+  "locking": "Existing recipe image-arm64 lock, reacquire image-arm64 for packaging; no global x86 image lock",
+  "expected_image": "b251839630200df5306547b8c1490809d305a2864fc837090fd7f666065bef66",
+  "old_libraries": {
+    "usr/local/lib/bpfrejit/libnative_loader.so": [
+      "0",
+      493,
+      0,
+      0,
+      "",
+      1057384,
+      "5cfb3a747368ed2978dcd38219347dbfbf4bfe1ee2acd6b03bd1b1d82bb74f9d"
+    ],
+    "workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": [
+      "0",
+      493,
+      0,
+      0,
+      "",
+      1191640,
+      "8ee89dde14f211a1321a1e81233eae05fab859b5046a5350abb29be4dcc07f43"
+    ]
+  },
+  "artifact_changes": "Two already-existing runtime loader copies and required CMake-packaged kprog-service bundle only",
+  "preservation": "119 native P producer stage files; all non-loader/service image records/config; refreshed787modules; root raw/frozen255 files; x86 image untouched",
+  "validation": "EM_AARCH64 shared product, exact HEAD working sources, presence of verdict/sink/flag/bundle strings, every service manifest hash in image/root",
+  "execution": "Finite setsid/nohup build+package job; collect same job in later turn; no ARM execution/BPF load/new framework entry"
+}

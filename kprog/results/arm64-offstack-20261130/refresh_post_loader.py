@@ -1,0 +1,197 @@
+"""Build the existing ARM post loader and refresh its ordinary runtime artifacts.
+
+Use the existing build-arm64 recipe (its own image-arm64 lock), then reacquire
+that same lock for offline create/export/import packaging. Never start ARM.
+"""
+from datetime import datetime, timezone
+import fcntl
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import traceback
+from elftools.elf.elffile import ELFFile
+
+ROOT = Path('/workspaces/repository')
+HERE = ROOT/'kprog/results/arm64-offstack-20261130'
+QROOT = ROOT/'.cache/qemu-arm64-root'
+STAGE = ROOT/'vendor/build/native-bpf/arm64/stage'
+BUNDLE = STAGE/'kprog-service'
+LIBRARY = ROOT/'runner/build-arm64-llvmbpf/native_loader/libnative_loader.so'
+LIBRARIES = ['usr/local/lib/bpfrejit/libnative_loader.so',
+             'workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so']
+BUNDLE_PATH = 'artifacts/user/native-bpf/arm64/kprog-service'
+TAG = 'bpf-benchmark/runner-runtime:arm64'
+EXPORT = ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True,exist_ok=False)
+SCRATCH = Path('/var/tmp/kprog-tmp/perf')/OUT.name
+SCRATCH.mkdir(parents=True,exist_ok=False)
+record = dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),status=None,
+    phase='build-arm64',scope='Existing ARM recipe and offline loader/service artifact packaging only; P producers and refreshed modules preserved',scratch=str(SCRATCH))
+containers = []
+original_image = None
+export_committed = False
+
+def sha(path):
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream,'sha256').hexdigest()
+
+def save():
+    (OUT/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+
+def run(command):
+    record.setdefault('commands',[]).append(command)
+    return subprocess.check_output(command,text=True,stderr=subprocess.STDOUT).strip()
+
+def producer_hashes():
+    return {str(p.relative_to(STAGE)):sha(p) for p in STAGE.rglob('*')
+            if p.is_file() and 'kprog-service' not in p.relative_to(STAGE).parts}
+
+def scoped(name):
+    return name in LIBRARIES or name==BUNDLE_PATH or name.startswith(BUNDLE_PATH+'/')
+
+def entry(member,data):
+    return [member.type.decode(),member.mode,member.uid,member.gid,member.linkname,
+            member.size,hashlib.sha256(data).hexdigest() if data is not None else None]
+
+def scan(container,target=None,patch=None,old_files=None):
+    process = subprocess.Popen(['docker','export',container],stdout=subprocess.PIPE)
+    records = {}
+    with tarfile.open(fileobj=process.stdout,mode='r|') as source:
+        for member in source:
+            name=member.name.removeprefix('./').rstrip('/')
+            data=source.extractfile(member).read() if member.isfile() else None
+            records[name]=entry(member,data)
+            if target is not None:
+                if scoped(name):
+                    if old_files is not None:old_files.addfile(member,io.BytesIO(data) if data is not None else None)
+                    continue
+                target.addfile(member,io.BytesIO(data) if data is not None else None)
+    process.stdout.close();assert process.wait()==0
+    if target is not None:
+        with tarfile.open(patch) as source:
+            for member in source:
+                data=source.extractfile(member).read() if member.isfile() else None
+                target.addfile(member,io.BytesIO(data) if data is not None else None)
+    return records
+
+try:
+    assert os.geteuid()==0
+    inputs=json.loads((ROOT/'kprog/results/post-verdict-20261130/source-preflight.json').read_text())['working_sources_sha256']
+    source_hashes={name:sha(ROOT/name) for name in inputs}
+    head=run(['git','rev-parse','HEAD'])
+    for name,digest in source_hashes.items():
+        assert hashlib.sha256(subprocess.check_output(['git','show',head+':'+name])).hexdigest()==digest,name
+    p_hashes=producer_hashes();assert len(p_hashes)==119
+    record.update(source_commit=head,working_source_hashes=source_hashes,native_p_hashes=p_hashes)
+    save()
+    build=['make','-f','kprog/results/post-verdict-20261130/Makefile','build-arm64']
+    record['commands'].append(build)
+    with (OUT/'build.log').open('w') as log:
+        build_status=subprocess.run(build,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT).returncode
+    record['build_status']=build_status;assert build_status==0,'Existing ARM component recipe failed'
+    # The recipe releases its own image-arm64 lock at completion. Reacquire for
+    # packaging and check exact source/product bytes before touching artifacts.
+    with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        assert {name:sha(ROOT/name) for name in inputs}==source_hashes
+        assert producer_hashes()==p_hashes
+        with LIBRARY.open('rb') as stream:assert ELFFile(stream)['e_machine']=='EM_AARCH64'
+        markers=['kprog-verdict ','kprog-verdict log open failed','b_stock_passed',
+                 '/opt/bpf-benchmark/native-bpf/arm64/kprog-service']
+        library_bytes=LIBRARY.read_bytes()
+        present={value:value.encode() in library_bytes for value in markers};assert all(present.values()),present
+        names=json.loads((BUNDLE/'files.json').read_text());assert len(names)==len(set(names))
+        assert 'kprog/trusted_service.py' in names and 'kprog/libnativeloader/src/native_loader.cpp' in names
+        assert sha(BUNDLE/'kprog/libnativeloader/src/native_loader.cpp')==source_hashes['kprog/libnativeloader/src/native_loader.cpp']
+        package=SCRATCH/'patch';package.mkdir()
+        for name in LIBRARIES:
+            dest=package/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(LIBRARY,dest)
+        bundle_dest=package/BUNDLE_PATH
+        for name in names+['files.json']:
+            source=BUNDLE/name;dest=bundle_dest/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
+            assert sha(source)==sha(dest)
+        # Include only allowed leaves and the newly introduced bundle directories.
+        patch=SCRATCH/'loader-service.tar'
+        with tarfile.open(patch,'w') as target:
+            for name in LIBRARIES:target.add(package/name,arcname=name,recursive=False)
+            target.add(bundle_dest,arcname=BUNDLE_PATH,recursive=True)
+        replacements={}
+        with tarfile.open(patch) as source:
+            for member in source:
+                data=source.extractfile(member).read() if member.isfile() else None
+                replacements[member.name.rstrip('/')]=entry(member,data)
+        record.update(phase='image-arm64-package',library=dict(path=str(LIBRARY),bytes=len(library_bytes),sha256=sha(LIBRARY),machine='EM_AARCH64',markers=present),
+            service_files={name:sha(BUNDLE/name) for name in names+['files.json']},service_file_count=len(names),native_p_files_unchanged=len(p_hashes))
+        frozen=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text())
+        assert all(sha(ROOT/name)==digest for name,digest in frozen.items())
+        image=json.loads(run(['docker','image','inspect',TAG]))[0]
+        original_image=image['Id'];assert original_image=='sha256:b251839630200df5306547b8c1490809d305a2864fc837090fd7f666065bef66'
+        config=image['Config'];assert set(config)<={'Env','Cmd','Entrypoint','WorkingDir','User','Labels','Volumes','ExposedPorts'}
+        assert not config.get('Volumes') and not config.get('ExposedPorts')
+        assert EXPORT.is_file() and not EXPORT.is_symlink()
+        record.update(previous_image=original_image,original_config=config,previous_export=dict(bytes=EXPORT.stat().st_size,sha256=sha(EXPORT)))
+        assert record['previous_export']['sha256']=='f584dc85914501c5f65e625dba37b6db0109255480223d015b239134c17a7401'
+        original=run(['docker','create','--platform','linux/arm64',original_image]);containers.append(original)
+        changes=[]
+        for value in config.get('Env',[]):changes+=['--change','ENV '+value]
+        for key in ['Cmd','Entrypoint']:
+            if config.get(key) is not None:changes+=['--change',key.upper()+' '+json.dumps(config[key])]
+        for key,directive in [('WorkingDir','WORKDIR'),('User','USER')]:
+            if config.get(key):changes+=['--change',directive+' '+config[key]]
+        for key,value in config.get('Labels',{}).items():changes+=['--change','LABEL '+key+'='+json.dumps(value)]
+        save()
+        with (OUT/'import.log').open('w') as log:
+            importer=subprocess.Popen(['docker','import','--platform','linux/arm64',*changes,'-',TAG],stdin=subprocess.PIPE,stdout=log,stderr=subprocess.STDOUT)
+            with tarfile.open(fileobj=importer.stdin,mode='w|') as target,tarfile.open(OUT/'previous-loader-files.tar.gz','w:gz') as previous:
+                before=scan(original,target,patch,previous)
+            importer.stdin.close();assert importer.wait()==0
+        expected={name:value for name,value in before.items() if not scoped(name)};expected.update(replacements)
+        current=json.loads(run(['docker','image','inspect',TAG]))[0]
+        assert current['Architecture']=='arm64' and all(current['Config'].get(k)==v for k,v in config.items())
+        rebuilt=run(['docker','create','--platform','linux/arm64',current['Id']]);containers.append(rebuilt)
+        actual=scan(rebuilt);assert actual==expected,'Loader/service replacements or preserved image records differ'
+        assert all(actual[name]==value for name,value in before.items() if name.startswith('artifacts/lib/modules/'))
+        for label,records in [('before',before),('after',actual)]:
+            with gzip.open(OUT/(label+'-image-files.json.gz'),'wt') as stream:json.dump(records,stream,sort_keys=True)
+        root_raw={str(p):sha(p) for base in [QROOT/'perf-verify',QROOT/'workspaces/repository/corpus/results']
+                  if base.exists() for p in base.rglob('*') if p.is_file() and not p.is_symlink()}
+        assert not (QROOT/BUNDLE_PATH).exists(),'Unexpected live root service bundle; inspect instead of replacing blindly'
+        for name in LIBRARIES:
+            dest=QROOT/name;assert sha(dest)==before[name][6]
+            tmp=dest.with_name(dest.name+'.refreshing-'+str(os.getpid()));assert not tmp.exists();shutil.copy2(LIBRARY,tmp);os.replace(tmp,dest)
+        shutil.copytree(bundle_dest,QROOT/BUNDLE_PATH,symlinks=True)
+        for name,value in replacements.items():
+            path=QROOT/name
+            if value[0]=='0':assert sha(path)==value[6],name
+        for name,value in before.items():
+            if name.startswith('artifacts/lib/modules/') and value[0]=='0':assert sha(QROOT/name)==value[6],name
+        assert all(sha(Path(name))==digest for name,digest in root_raw.items())
+        assert producer_hashes()==p_hashes and all(sha(ROOT/name)==digest for name,digest in frozen.items())
+        tmp=EXPORT.with_name(EXPORT.name+'.tmp');assert not tmp.exists()
+        run(['docker','save','-o',str(tmp),TAG]);digest=sha(tmp);os.replace(tmp,EXPORT);export_committed=True
+        record.update(status=0,phase='post-loader-and-service-packaged',image=current['Id'],config_equal=True,
+            unchanged_image_records=sum(not scoped(n) for n in before),replacement_records=len(replacements),
+            preserved_module_ko_count=sum(n.startswith('artifacts/lib/modules/') and n.endswith('.ko') for n in before),
+            root_raw_files_preserved=len(root_raw),frozen_files_equal=len(frozen),export=dict(path=str(EXPORT),bytes=EXPORT.stat().st_size,sha256=digest),no_arm_execution=True)
+except Exception:
+    record.update(status=1,error=traceback.format_exc())
+    if original_image and not export_committed:
+        try:run(['docker','tag',original_image,TAG])
+        except Exception:record['tag_restore_error']=traceback.format_exc()
+finally:
+    for container in containers:
+        try:run(['docker','rm',container])
+        except Exception:record.setdefault('container_cleanup_errors',[]).append(traceback.format_exc())
+    if record.get('container_cleanup_errors'):record.update(status=1,phase='container-cleanup-failed')
+    record['finished']=datetime.now(timezone.utc).isoformat();save()
+    (OUT/'exit-code').write_text(str(record['status'])+'\n')
+print(json.dumps({k:v for k,v in record.items() if k not in ['native_p_hashes','service_files']},indent=2))
+raise SystemExit(record['status'])
