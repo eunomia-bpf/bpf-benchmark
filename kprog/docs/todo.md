@@ -18,6 +18,7 @@
 4. 两种配置分别报告：主配置（验证加链接时优化）和直接原生（对照）。
 
 ## 三、不允许改动的（运营者原话）
+- 运营者 2026-11-30T00:0xZ（逐字）：“明确记住, x86 的冻结, 不允许跑, 不允许改代码, 就必须用这个版本?”——x86 的性能就是 d29537538491（源码 28feb1363，11-29 10:01:47Z 建，10:26Z–15:46Z 计时，Tetragon 16:17Z 同一镜像重跑）那张表：OTel 1.026x、BCC 1.075x、Cilium 1.297x、Tetragon 1.299x、Tracee 2.476x、Katran 1.202x（kprog/results/timing-summary-20261129）。x86 计时和代码改动全部停在这里；运营者 11-29T23:3xZ 起性能和 perf 相关的全部冻结（“所有性能和 perf 相关的冻结”），formal 继续（“formal 可以继续做”）。
 
 - benchmark 框架和设置（runner/、corpus/、micro/、e2e/、kprog/perf/one-image/Makefile）：“整个 benchmark 框架不是说都不允许改动???”（11-20），“不许改 bench 除非我同意”（11-15）。
 - 论文、故事、设计：保持原样（11-09、11-15）。
