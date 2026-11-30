@@ -1,0 +1,95 @@
+{
+  "utc": "2026-11-30T04:59:13.007425+00:00",
+  "reason": "Control stopped before focused4 because direct guard1 reported the actual four-part reflexivity conjunction. Full failed source/log/terminal retained; restore its original four witnesses and retain successful MOV direct1 without replay.",
+  "failed_guard1": {
+    "requested_command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.960111141204834,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "guard1_source_sha256": "bcf0f72b7a627bb79d7f325d7b16055a8b6173af33798bc5fa1835731bae24be",
+  "accepted_guard2": {
+    "requested_command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.8391928672790527,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "accepted_mov1": {
+    "requested_command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean"
+    ],
+    "exit": 0,
+    "seconds": 14.525946140289307,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "guard_final_sha256": "1a73862dae3c2ce02a7c7fa2b5f8f86630c79d7049af5ede8a7d18596d4afa6e",
+  "controller_sha256": "472a6d94adb46c17f8dddab0955ed59946db477e01722d0829a943b5acb61986",
+  "finisher_sha256": "2b7d44805b356e7b31ca76e09dacf409631d42640923c42f919f887435b9c412"
+}

@@ -1,0 +1,83 @@
+{
+  "utc": "2026-11-30T05:00:22.089283+00:00",
+  "scope": "Update stale exported temporary identifiers only in the actual reported Guard and MOV dispatcher proofs; original proof structure, original exported C AST, resources and proof limits preserved.",
+  "source_changes": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean": "1a73862dae3c2ce02a7c7fa2b5f8f86630c79d7049af5ede8a7d18596d4afa6e",
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean": "063969a44f598a9937c92580c340f9e178320a552ccff897b43f892aaeed921e"
+  },
+  "bindings": {
+    "WriterGuard": {
+      "_t'12904": "_t'12942",
+      "_t'1594": "_t'1601",
+      "_t'1595": "_t'1602",
+      "_t'1593": "_t'1600"
+    },
+    "MOV dispatch": {
+      "_t'2827": "_t'2837",
+      "_t'2826": "_t'2836"
+    }
+  },
+  "checks": {
+    "writer_guard_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8391928672790527,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "mov_dispatch_repair": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean"
+      ],
+      "exit": 0,
+      "seconds": 14.525946140289307,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "negative": "Complete failed focus3 and guard-repair1 source/log/terminal retained. The final guard preserves its original four reflexivity witnesses.",
+  "integration": "focused4 running; root/public not yet passed, M5 open",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
