@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-30T21:23:32.241977+00:00",
+  "parent_pid": 213000,
+  "parent_controller": "stage2-focus81",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteDataRead",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean",
+      "baseline_sha256": "7031f9dbe6921c03b037ec59bf01f9d698914a1563e72bc8e944c45563c5b588",
+      "label": "cilium-config-byte-data-read-repair1",
+      "bindings": {
+        "_t'13542": {
+          "new": "_t'13580",
+          "count": 1
+        },
+        "_t'13534": {
+          "new": "_t'13572",
+          "count": 1
+        },
+        "_t'687": {
+          "new": "_t'690",
+          "count": 1
+        },
+        "_t'686": {
+          "new": "_t'689",
+          "count": 1
+        },
+        "_t'13503": {
+          "new": "_t'13541",
+          "count": 1
+        },
+        "_t'13504": {
+          "new": "_t'13542",
+          "count": 1
+        },
+        "_t'685": {
+          "new": "_t'688",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "data_select": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataSelect.lean",
+      "sha256": "6c1969c005a43145266ba6153ec132d429d0cfb336ee4cfb976438168f81bd8e"
+    },
+    "data_pointer": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataPointer.lean",
+      "sha256": "c3aee4c44be603d149df2849de1b422c78251469986b80de3112233950de1336"
+    },
+    "copy_path": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyPath.lean",
+      "sha256": "9648abb8750a7971ec3f43891f50bd62ad294af214efb2d6001bbdeceefece9f"
+    },
+    "copy_read": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "sha256": "646b3da890f55eb7be31c0ec0271cbd0a1d43941580b37c2b41ecd2d0bd99cc7"
+    }
+  },
+  "scope": "Actualfocus81 negative46.279526710510254s reports ConfigByteDataRead only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL9440charDataRead/all4prooferrorheaders/completeTypeMismatchandrecDepthcontexts; do notclaim huge536259charlog readFULL. Compare acceptedDataSelect actualafterXDP/resultEnv andDataPointer actualpointerEnv/resultEnv definitions. Simultaneous7tempIDs8refs only:13542to13580x1/13534to13572x1/687to690x1/686to689x1/13503to13541x1/13504to13542x1/685to688x2; overlap13542 handledsimultaneously. Sameexactprivateenvironment equalities/originaldispatch21-pointer34-memcpyread11-continuation13/currentarbitrarypostproviderheap/readandwritablelocalbinding/SAMEstorebyteswitness-postmemory/realMint8runtimeobservations/13originalscalar-assignments-loop-switch-exits/originalcallercontinuations. No newreadresult/selectedbranch/completedreader premise/heapidentity/C/model/axiom/defaultlimits-resources or acceptedcheck replay; specifically no maxRecDepth increase. FormalofflineLean only; retain all3publication recovery-resume-retry audits/explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "script_sha256": "561ce041b3b879de2a46f6eb124cc7097379c1b9beb450738eb99833eeccc298",
+  "publisher_sha256": "e69df30bfedce1580b4fd71723763b863b246b58e76009019ef827b3cd3a2327"
+}

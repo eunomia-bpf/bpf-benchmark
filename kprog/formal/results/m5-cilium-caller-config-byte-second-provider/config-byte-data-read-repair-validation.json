@@ -1,0 +1,111 @@
+{
+  "utc": "2026-11-30T21:23:35.149788+00:00",
+  "scope": "Actualfocus81 negative46.279526710510254s reports ConfigByteDataRead only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL9440charDataRead/all4prooferrorheaders/completeTypeMismatchandrecDepthcontexts; do notclaim huge536259charlog readFULL. Compare acceptedDataSelect actualafterXDP/resultEnv andDataPointer actualpointerEnv/resultEnv definitions. Simultaneous7tempIDs8refs only:13542to13580x1/13534to13572x1/687to690x1/686to689x1/13503to13541x1/13504to13542x1/685to688x2; overlap13542 handledsimultaneously. Sameexactprivateenvironment equalities/originaldispatch21-pointer34-memcpyread11-continuation13/currentarbitrarypostproviderheap/readandwritablelocalbinding/SAMEstorebyteswitness-postmemory/realMint8runtimeobservations/13originalscalar-assignments-loop-switch-exits/originalcallercontinuations. No newreadresult/selectedbranch/completedreader premise/heapidentity/C/model/axiom/defaultlimits-resources or acceptedcheck replay; specifically no maxRecDepth increase. FormalofflineLean only; retain all3publication recovery-resume-retry audits/explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "negative": {
+    "utc": "2026-11-30T21:23:32.313213+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 46.279526710510254,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerConfigByteDataRead": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean",
+        "sha256": "7031f9dbe6921c03b037ec59bf01f9d698914a1563e72bc8e944c45563c5b588"
+      }
+    },
+    "log_sha256": "730796a9639360e549ce60364891968494c04ffabb82219b3bb08c49d2ec512c"
+  },
+  "repairs": {
+    "Arm64CiliumCallerConfigByteDataRead": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean",
+      "sha256": "48fd78b120919de4e47fdadb76334924dc708ee4a31d86ae7de87c402d387fe3",
+      "bindings": {
+        "_t'13542": {
+          "new": "_t'13580",
+          "count": 1
+        },
+        "_t'13534": {
+          "new": "_t'13572",
+          "count": 1
+        },
+        "_t'687": {
+          "new": "_t'690",
+          "count": 1
+        },
+        "_t'686": {
+          "new": "_t'689",
+          "count": 1
+        },
+        "_t'13503": {
+          "new": "_t'13541",
+          "count": 1
+        },
+        "_t'13504": {
+          "new": "_t'13542",
+          "count": 1
+        },
+        "_t'685": {
+          "new": "_t'688",
+          "count": 2
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerConfigByteDataRead": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.7563226222991943,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused82/root/public pending; M5 open."
+}
