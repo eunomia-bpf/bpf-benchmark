@@ -1,0 +1,149 @@
+{
+  "scope": "actual original metadata tag read to scalar load tag and writer continuation",
+  "parent_commit": "88138f699cfede45dcc2f8768c9f39d3d5b60221",
+  "sources": {
+    "Arm64CiliumCallerConfigByteResultTag": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteResultTag.lean",
+      "sha256": "2fc9bed3ec9d78c08b6992dff502a23abdf260a91945fe7d7d26d1c706332f9a"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-result-tag/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-result-tag/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.388272523880005,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteResultTag"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteResultTag"
+      ],
+      "exit": 0,
+      "seconds": 4.911132097244263,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.408146381378174,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-result-tag/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-result-tag/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.140329360961914,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1849,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteResultTag": [
+      "source",
+      "execute",
+      "value",
+      "frame"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual original thirdX8tagtable read21 +metadata source3 selector22 +3structural +original708defaultswitch10 +metadataLoopExit3 compose59internal source transitions from689/690 tooriginalwriter continuation. Currentpostcopyheap slot/tag6 loads derive loadtag0; sameheap and actualloadedvalue/livewidth frames retained throughoriginalresultEnv. Originalcoldbranches retained/current3unitge. No metadataresult/purity/frame/heapidentity/readerRun/nativeagreementoracle. Actualpreserveflag/W9write/nativebyteevent/runtimeworld/CBZ/wholeP remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
