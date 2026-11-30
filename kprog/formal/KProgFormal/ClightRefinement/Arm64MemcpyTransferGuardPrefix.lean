@@ -8,7 +8,7 @@ namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferGuardPrefix
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
-/-- One actual body110 execution carries the same complete packet through
+/-- One actual body109 execution carries the same complete packet through
 the R1 tag/source-SP readers, R0 destination-SP reader, alignment and length
 setters, and original copy selector. Each stage consumes the preceding
 stage's actual current witness, reached heap and returned temporaries. -/
@@ -23,7 +23,7 @@ theorem execute {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (Arm64MemcpyTransferLoop.position i))) :
     ∃ nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m nextLe,
       InternalRun world 132
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_110 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
+        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
         (.State handler Arm64MemcpyTransferCopyGates.copyBody (Arm64MemcpyTransferCopyGates.continuation k)
           (Arm64MemcpySource.allocation calleeBefore).1 nextLe m) ∧
       nextLe.get Arm64Program._t'84 = some (.Vint 1) ∧

@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-30T10:36:32.559983+00:00",
+  "parent_pid": 67942,
+  "parent_controller": "stage2-focus28",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferGuardPrefix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferGuardPrefix.lean",
+      "baseline_sha256": "d69e83470306a6d18125f9dd261c6916f2fa974832cae26bb1a1bf36d7d4621b",
+      "label": "memcpy-transfer-guard-prefix-repair1",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_110": {
+          "new": "s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        },
+        "body110": {
+          "new": "body109",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterAddress",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean",
+      "baseline_sha256": "769e4d4cf23e10dbda88e721fd853eb3dd9d72a29cc82084dc645171f7de4f9d",
+      "label": "cilium-memory-writer-address-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 2
+        },
+        "_t'13900": {
+          "new": "_t'13938",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterAddress",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean",
+      "baseline_sha256": "90c05621d129df29f4a1f4d718f7cd6536146e6d802ba6e6ddc5d8449d2611ca",
+      "label": "cilium-mov-memory-writer-address-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "preindex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+      "sha256": "2d13eaff9ecc9ff14ab18b3eb516d15dcef5ed04bcc1c1222005e1c8698b3fa4"
+    }
+  },
+  "scope": "Only ten stale actual refs plus body109 comment: GuardPrefix memcpy110->109(one); each WriterAddress SPloop141->137(2)/backedge142->138(2); nonMOV preindex frame13900->13938(one). Actual Program109/Part004137loss_off,width,value,index,stw_width loop and138break plus current SPPreindex.resultEnv confirmed. Preserve132-step actual tag/source/destinationSP/alignment/length/copy selector/currentpacket observations/temp84,18-step signedaddress,width8,value/index setup,95-stepnonMOVcomposition,width temporary frames/indexzero/no doublepreindex/actual provider SP/ABI/cacheheap-rights/world/model/C/defaultlimits/resources. FULLfocused28terminal/Provider/ALLfailedsources/log/receipt archived+fsynced before edits; no acceptedcheck replay.",
+  "script_sha256": "80a82ef6be7254adbe06e3441eb19f1acbfb156ef9cbbb9b6945174bd2510df8",
+  "publisher_sha256": "e532c31279af17a78552f4ee21a5b4ff9a7891a6208c42447249f95bf00f6e62"
+}

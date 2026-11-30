@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-30T10:32:47.465700+00:00",
+  "reason": "Actual full focused26 three-failure terminal/log/Provider/ALLfailedsources archived and independently verified before edits. Finite67515 checks/publishes only5 actual bindings and one body109 comment; original proofs/defaults retained. Only missing focused27/root1/public1, acceptedDirect2/all successes retained.",
+  "negative": {
+    "utc": "2026-11-30T10:32:12.898261+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 59.816349267959595,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVMemoryWriterSP": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean",
+        "sha256": "53806d7dcd098573ac64497bee84416ad5d6046c63e25f19240d9e41f3f0e694"
+      },
+      "reported-Arm64CiliumCallerMemoryWriterSP": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterSP.lean",
+        "sha256": "09b9db5d3b5293dd1e5fea1a8fd32bedcba62a11b7a3d8922578ac2dd446a819"
+      },
+      "reported-Arm64MemcpyTransferCopyPrefix": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferCopyPrefix.lean",
+        "sha256": "f1747c1bfd0de483f07e90861312b090e5e76de9f54af2346e075d61cd6745ab"
+      }
+    },
+    "log_sha256": "636b45a28a91722cf00ffefb30fadaee2415b1aec956847242c2707f55eaa942"
+  },
+  "repairs": {
+    "Arm64MemcpyTransferCopyPrefix": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyTransferCopyPrefix.lean",
+      "sha256": "ca40eeee3fc23fc5dc9844e215b98675ff64a3add1c7c74f5ad99073f2e59d57"
+    },
+    "Arm64CiliumCallerMemoryWriterSP": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterSP.lean",
+      "sha256": "845e9d9945f6a902473970bda0f413cdecd251ed6360a92d7e35a4f84f7c6a12"
+    },
+    "Arm64CiliumCallerMOVMemoryWriterSP": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean",
+      "sha256": "8e5cc6774e704da864e91c7dd58c8a83624334063fec8b4ace33c303fbc3151f"
+    }
+  },
+  "direct_checks": {
+    "memcpy_transfer_copy_prefix_repair": "memcpy-transfer-copy-prefix-repair1",
+    "memory_writer_sp_repair": "cilium-memory-writer-sp-repair1",
+    "mov_memory_writer_sp_repair": "cilium-mov-memory-writer-sp-repair1"
+  },
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "required_repair_phases": [
+    "provider-copy-prefix-writer-sp-repair-20261130"
+  ],
+  "finisher_sha256": "07e5de0e5de036b4e4b31007d1e557dd8c8a13e2fbc41f6b18ad253dc7cff4fa",
+  "collector_sha256": "ab90095c08d353238c0875d3154e116894ac6ff20332a4fdd9855907b1418961",
+  "prior_collector_sha256": "2a9b9016b75c58ad6efddd7dbec296d2db41c75e492d05b34dcf03a737807a7a",
+  "controller_sha256": "3616d12fdc1477e9c44c440e60a970d8f6930c51edd95d7e36754a7e1f4a38f1",
+  "repair_launch": {
+    "utc": "2026-11-30T10:32:12.832658+00:00",
+    "pid": 67515,
+    "script": "repair-copy-prefix-writer-sp-after-focus27-local.py",
+    "script_sha256": "0296ed3f89281c60132beb952032bc005b8b654bc7d7a550838679fd022d2c0c",
+    "publisher_sha256": "11087785345cbada82494a07290153d3c20c222b380a1f243368ff9c4abe5bbe"
+  }
+}

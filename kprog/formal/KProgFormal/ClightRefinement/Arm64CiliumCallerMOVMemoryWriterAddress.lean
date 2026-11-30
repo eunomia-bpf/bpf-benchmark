@@ -22,7 +22,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual original stack store address changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_141)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_137)) none
     let offset ← peel original ``CC.Stmt.Ssequence 2
     let width ← peel offset[1]! ``CC.Stmt.Ssequence 2
     let value ← peel width[1]! ``CC.Stmt.Ssequence 2
@@ -34,14 +34,14 @@ private noncomputable def parts : Parts := by
       (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,outer[1]!,storeWidth[1]!])
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMemoryWriterSP.after
-noncomputable def body : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_141
+noncomputable def body : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_137
 noncomputable def innerBody : CC.Stmt := parts.innerBody
 noncomputable def rest : CC.Stmt := parts.rest
 noncomputable def after : CC.Stmt := parts.after
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 innerBody .Sbreak (.Kseq rest (.Kloop1 body s_trusted_arm64_arm64_sim_xdp_142 k))
+  .Kloop1 innerBody .Sbreak (.Kseq rest (.Kloop1 body s_trusted_arm64_arm64_sim_xdp_138 k))
 
-theorem source : stage = .Sloop body s_trusted_arm64_arm64_sim_xdp_142 := rfl
+theorem source : stage = .Sloop body s_trusted_arm64_arm64_sim_xdp_138 := rfl
 theorem body_source : body = .Ssequence
     (.Sset ___a64_loss_off (.Ebinop .Oadd (.Etempvar ___a64_mwr_base CC.tlong)
       (.Etempvar ___a64_mwr_off CC.tlong) CC.tlong))
