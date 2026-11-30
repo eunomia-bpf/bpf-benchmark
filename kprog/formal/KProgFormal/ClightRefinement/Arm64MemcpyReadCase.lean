@@ -22,10 +22,10 @@ def temps (le : CC.TempEnv) (i : Fin 16) (stack sp : CC.Block) (byte : BitVec 8)
 private theorem read_kept (le : CC.TempEnv) (i : Fin 16) (stack : CC.Block) (byte : BitVec 8) (key : CC.Ident)
     (observedOther : Arm64Program.___a64_observed ≠ key)
     (valueOther : Arm64Program.___a64_str_value ≠ key)
-    (byteOther : Arm64Program._t'47 ≠ key) (pointerOther : Arm64Program._t'91 ≠ key)
-    (secondOther : Arm64Program._t'56 ≠ key) (firstOther : Arm64Program._t'55 ≠ key)
+    (byteOther : Arm64Program._t'48 ≠ key) (pointerOther : Arm64Program._t'92 ≠ key)
+    (secondOther : Arm64Program._t'57 ≠ key) (firstOther : Arm64Program._t'56 ≠ key)
     (widthOther : Arm64Program.___a64_str_width ≠ key)
-    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'93 ≠ key) :
+    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'95 ≠ key) :
     (observedTemps le i stack byte).get key = le.get key :=
   (Arm64MemcpyReadObserve.kept _ _ key observedOther).trans
     ((Arm64MemcpyReadByte.kept _ stack byte key valueOther byteOther pointerOther).trans

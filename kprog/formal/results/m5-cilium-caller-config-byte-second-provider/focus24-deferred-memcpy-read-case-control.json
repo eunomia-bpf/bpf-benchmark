@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-30T10:02:00.282501+00:00",
+  "parent_pid": 57397,
+  "parent_controller": "stage2-focus24",
+  "parent_script_sha256": "cc8182cf701b3d4406878170c0b6d6e320445c21c7965c5bde9cb885852d6c27",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadCase",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadCase.lean",
+      "baseline_sha256": "c48b8488b559b7fa4a8088aa497625d89f6fd52363b7f9ddd407b5f82dd6dd3b",
+      "label": "memcpy-read-case-repair1",
+      "bindings": {
+        "_t'47": {
+          "new": "_t'48",
+          "count": 1
+        },
+        "_t'91": {
+          "new": "_t'92",
+          "count": 1
+        },
+        "_t'56": {
+          "new": "_t'57",
+          "count": 1
+        },
+        "_t'55": {
+          "new": "_t'56",
+          "count": 1
+        },
+        "_t'93": {
+          "new": "_t'95",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "Arm64MemcpyReadByte": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean",
+      "sha256": "7a2c9a84e8756e54cbb84a6352a748fadd3b225f3fa2580b123e78c86508f25f"
+    },
+    "Arm64MemcpyReadByteSetup": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+      "sha256": "bd769d2f23d8c394c973c2c29c4e5a2497d7fb59ff33d35cd29a8fc3c128c3f4"
+    },
+    "Arm64MemcpyReadIndex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean",
+      "sha256": "e2799f7716fe3506f81c5795f53fd3c07a93d952cb702a3bb707f49c1a18ccc5"
+    }
+  },
+  "scope": "Only five stale ReadCase read_kept exclusion bindings: byte47->48, pointer91->92, second56->57, first55->56, bias93->95, simultaneous replacement, confirmed by current ReadByte/ByteSetup/Index kept interfaces. Preserve complete actual width1 stack-read composition, previous real memset byte, both header loads, index/bias, guards, original switch exit, actual SP check, heap/packet frames/world/model/C/default limits. Full terminal focused24 and ALL reported failed sources plus Provider/log/receipt archived and fsynced BEFORE edits; accepted checks retained.",
+  "script_sha256": "c19a5707d7a5cd001ad02c41da232b28e66327a833a46264f8614d1ba1686e7f",
+  "publisher_sha256": "debaaa34a0ed78125aa5ebddca7d178d99a1b8c0eff0c3fa1ae75425cbb37553"
+}
