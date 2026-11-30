@@ -280,3 +280,31 @@ Accordingly, **C1 remains a source cost/policy finding, not a confirmed current 
 A general change would need to account for wrapper-owned writes and the state abandoned by successful tails, including reachable local functions, while preserving stock/native target entry and final-return behavior. That requirement follows from the existing ABI; it is not a new workload gate or per-app policy. No kernel, linker or loader change is made in this step, and no quantified cost is assigned to these saves. C2 remains committed but unbuilt at f94376e8ed; no root or runtime acceptance is implied.
 
 The C2 summary row is also brought forward to step9: the common Spark LSE source policy is implemented and unbuilt, rather than still awaiting ARM target authorization. Its runtime and A57-compatibility limits remain explicit.
+
+
+## Return-transfer ownership across proof and kernel modes (step 11)
+
+C4's two adjacent x0-to-x7 transfers come from different layers, and the linker word also serves a proof-object layout contract. `return-boundary-evidence.tsv` pins 12 source blocks, including the recorded run11 sources and current loader/generator routes. Each cited reference block is identical in the current checkout. This step reads source only; it does not invoke native-link, a compiler, simulator, verifier, guest or image tool.
+
+The source-defined normal-return sequence is:
+
+```text
+P entry return -> linker return trampoline: MOV x7, x0
+              -> kernel blob continuation: MOV x7, x0
+              -> kernel epilogue restores -> MOV x0, x7 -> RET
+```
+
+The first two moves have the same source/destination and no intervening operation in the composed source. The epilogue's final x7-to-x0 move is a separate conversion back to the kernel caller ABI. Successful tail transfers bypass this normal-return continuation; local function returns still use the native return instruction. No execution frequency or timing cost follows from this source trace.
+
+| Input/mode | Current entry-return handling | Boundary that must be preserved |
+|---|---|---|
+| Proof extraction without preserve-entry-abi, used by the loader entry-proof helper | Entry RET becomes a branch to the final MOV word. Local-function RET is retained. | The proof exports a named four-byte __native_link_arm64_ret_trampoline at blob_len-4. |
+| Proof extraction with preserve-entry-abi, used by checked ARM specialization | The entry RET stays native. A final MOV and named four-byte symbol are still emitted, even when the ordinary entry return does not reach them. | Preserving this route is distinct from assuming that every proof entry already branches to the trampoline. |
+| Kernel linking of a prepared proof | A preserved entry RET is redirected; an entry branch to the old named trampoline is recognized and redirected to the new trampoline. | Both proof forms converge on the kernel continuation. Conditional branches to the named trampoline are explicitly refused; local returns remain separate. |
+| Frozen-IR re-emission | Generates another proof through the same native-link path and forwards preserve-entry-abi when requested. | Retain the two proof forms through re-emission, rather than treating only the original object path. |
+
+This narrows C4's possible correction: **the existing kernel continuation can remain the owner of x0-to-x7 transfer**, while a future ARM kernel-mode linker can branch to that continuation without emitting its duplicate final MOV. Proof-mode layout must retain its four-byte symbol/word contract unless its consumers are deliberately changed together. A global deletion of append_u32(A64_MOV_X7_X0) would also alter proof metadata because arm64_proof_symbols locates its trampoline with checked_sub(4); it is not justified by observing duplicate moves in the installed composition. Removing the kernel transfer instead would assume every uploaded native body already supplies x7, changing the current kernel entry contract. The kernel is therefore the narrower existing owner to retain.
+
+The candidate kernel-mode-only change would make a rewritten entry exit target the end of the blob, where bpf_native_jit emits the existing transfer before build_epilogue. That is a proposed placement contract, not an emitted/accepted artifact in this step. Its later implementation must preserve entry-exit branch placement, local RET behavior, both proof forms and the source-to-native boundary. No proof marker, linker, kernel, loader, cache or runtime payload was changed here. There is no claim that the timed run11 final blob was captured, that its jited length would shrink by exactly four bytes after all layout effects, or that this instruction explains a measured nanosecond gap.
+
+C4 remains a redundant source instruction with a specific common ARM correction scope, not a safety bug. The design.md return-register rule and Boundary Rules require preserving the existing return mapping. C1's fixed frame and tail ABI are left intact. C2 remains committed but unbuilt at f94376e8ed; its accepted-root/payload handoff still needs later permitted build and verification work.
