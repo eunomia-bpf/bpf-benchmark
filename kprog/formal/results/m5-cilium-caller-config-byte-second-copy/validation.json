@@ -1,0 +1,154 @@
+{
+  "scope": "Actual ORIGINAL second width1 memcpy builtin from s810 realnested8/4/2 dispatch, originallocal51/sourcepointer/offset arguments; matureCC memcpy relation uses SAME existing rawStoreBytes effect inclundef/fragments/selfcopy",
+  "parent_commit": "9ddd66342c49ffc9af562e36b96b6d4a92ed5ad3",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondCopy": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean",
+      "sha256": "211c5e3b98d73d5fbe2ae753b0be20f3a9294044c56a2c6c5093cd74f08c4448"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-copy/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-copy/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.411916494369507,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondCopy"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondCopy"
+      ],
+      "exit": 0,
+      "seconds": 2.8862669467926025,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 4.062175750732422,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-copy/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-copy/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.6061878204345703,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1879,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondCopy": [
+      "source",
+      "builtin"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "982e55449f7866524d5fe197b86c82743038a4540242089b15185a9b740f9350",
+      "exit": 1,
+      "reason": "Actual Copy1 soleparsernegative: doccomment attachedto open command is not allowed. FULL79line immutable/fullavailablelog/terminal retained RAW+repo. ONLYchange explanatorycomment marker to ordinaryblockcomment before sameopen Stores; actualAST/arguments/memcpy1/SAMEStoreBytes/default200k512 unchanged."
+    }
+  ],
+  "observations": "Actual ORIGINAL second width1 memcpy builtin from s810 realnested8/4/2 dispatch, originallocal51/sourcepointer/offset arguments; matureCC memcpy relation uses SAME existing rawStoreBytes effect inclundef/fragments/selfcopy. Reuses published originalStores access/frontier/disjointload/caller/readback proofs withoutduplicatingmemorysemantics. No nativebyteagreement/externalresult/providerpurity/frame/heapidentity oracle. Secondsourcepath/read/copyframes/metadata/W10/world/wholeP/recount remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
