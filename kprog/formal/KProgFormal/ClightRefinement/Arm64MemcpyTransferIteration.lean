@@ -79,7 +79,7 @@ theorem execute (le : CC.TempEnv) (k : CC.Cont) (i : Fin 16) (addresses : Arm64R
       prior.counter prior.length prior.destination
     have first : CC.Star (CC.Step2 world)
         (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_110 (Arm64MemcpyTransferLoop.continuation k)
+        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 (Arm64MemcpyTransferLoop.continuation k)
           (Arm64MemcpySource.allocation calleeBefore).1 (Arm64MemcpyTransferLoop.temps le i) before) := by
       simpa only [chosen,ite_true] using setupRun.sound
     obtain ⟨after,bodyLe,bodyCurrent,bodyRun,_stored,frame,flagAfter,frontier,counter,dst,len,_atRead⟩ :=

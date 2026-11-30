@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-30T11:36:06.510720+00:00",
+  "parent_pid": 79493,
+  "parent_controller": "stage2-focus32",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferIteration",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferIteration.lean",
+      "baseline_sha256": "0028c36561ea3c9b835f73a56c2b34c7cbf739f46ea5a3f8126f4dfce84589f5",
+      "label": "memcpy-transfer-iteration-repair1",
+      "bindings": {
+        "Arm64Program.s_kprog_arm64_program_memcpy_110": {
+          "new": "Arm64Program.s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterTagLoop",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTagLoop.lean",
+      "baseline_sha256": "ada280cff6f947f56d707823e7d267366390427c3a3a4a7b53cbb70e4d2ea370",
+      "label": "cilium-writer-tag-loop-repair1",
+      "bindings": {
+        "noncomputable def shift : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_79": {
+          "new": "noncomputable def shift : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none\n    let shifted \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do\n      throwError \"actual caller tag shift changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_tag_shift shifted.getAppArgs[0]!",
+          "count": 1
+        },
+        "Compose the actual164-step cache/word prefix": {
+          "new": "Compose the actual167-step cache/word prefix",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTag.lean",
+      "baseline_sha256": "c4bf09cc003d9aad2ea0022e813a4fba740d087e6ba1caba2e5b566943a25937",
+      "label": "cilium-mov-writer-tag-repair1",
+      "bindings": {
+        "    let original \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_80)) none)": {
+          "new": "    let shifted \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none)\n    let original \u2190 peel shifted[1]!",
+          "count": 1
+        },
+        "noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_80": {
+          "new": "noncomputable def statement : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none\n    let shifted \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do\n      throwError \"actual caller tag shift continuation changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_tag_statement shifted.getAppArgs[1]!",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller_tag": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    },
+    "caller_loop": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    },
+    "tag": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+      "sha256": "c9945c286ceb57ad57ee7b34b421d9ea3a9d0d875ba552f487330cdc0c9c5faa"
+    },
+    "unmaterialize": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+      "sha256": "c7df82fdc53c91f5ac97edf0f90b5fbfd3d546fa0deec486ba44c3255344581d"
+    },
+    "active_body": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+      "sha256": "b76bdc155b08bafb540d1c2e7ab34bbcd74f03790808e16c14f27e6193a19d34"
+    }
+  },
+  "scope": "Fullfocused32 actualexit1/112.386s reportsALL3 Iteration/TagLoop/MOVTag. Archive/fsync FULLProvider+ALLreportedfailedsources/terminal/log BEFORE ANYedit. Iteration oneoldmemcpy110-to109reference retains actualactive/inactive iteration and typedcurrentflag/frame. TagLoop shift extracted actualPart00378 firstchild, originalPart004 Sloop(Ssequence77 78) remains source-rfl, original7-step prepare/counter/shift derivation and both realvolatilebuiltins/currentword/permission/frame/storewitnesses unchanged; inheritedprefixcomment167. MOVTag sameactualPart00378 AFTERshift tail as acceptednonMOVTag (pointer___tp/load176/copy___tv/tag10store), preserve4fieldorder/rflsource/currentwordload/writable/allocation/cachewordpayloadframe/frontier/StarE0. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "f1e38a5f0031ec8f57fc52a5f819b9902b162b71ccda61f4dfade3bbb7607e5b",
+  "publisher_sha256": "efed4eded535b276ccb08fd7b48ea0461304edc8b911ae415cdaf219a45ca20b"
+}

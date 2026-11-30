@@ -24,13 +24,20 @@ private noncomputable def parts : Parts := by
       unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do
         throwError "actual caller tag read-modify-write source changed"
       pure node.getAppArgs
-    let original ← peel (← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_80)) none)
+    let shifted ← peel (← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_78)) none)
+    let original ← peel shifted[1]!
     let rest ← peel original[1]!
     let loaded ← peel rest[0]!
     Lean.Elab.Tactic.closeMainGoal `actual_tag_parts
       (← Lean.Meta.mkAppM ``Parts.mk #[original[0]!,loaded[0]!,loaded[1]!,rest[1]!])
 
-noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_80
+noncomputable def statement : CC.Stmt := by
+  run_tac do
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_78)) none
+    let shifted ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
+    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do
+      throwError "actual caller tag shift continuation changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_tag_statement shifted.getAppArgs[1]!
 noncomputable def pointer : CC.Stmt := parts.pointer
 noncomputable def load : CC.Stmt := parts.load
 noncomputable def copy : CC.Stmt := parts.copy

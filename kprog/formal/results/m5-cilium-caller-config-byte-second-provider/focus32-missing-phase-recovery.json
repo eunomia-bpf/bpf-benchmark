@@ -1,0 +1,112 @@
+{
+  "utc": "2026-11-30T11:32:13.469241+00:00",
+  "reason": "Fullfocus31negative215.662s ALL3sources+Provider archivedbeforeedits/pusheda364cedeaf; ActiveBodydirect1PASS1.666s/audited; MOVPayloaddirect1PASS100.707s/Tagdirect1PASS52.137s SAME78377publishing. Exactfinitewait thenALLpublications/seals/direct/log audits, onlymissing32/root/public; no acceptedcheck replay.",
+  "negative": {
+    "utc": "2026-11-30T11:25:45.086725+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 215.66248893737793,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVMemoryWriterPayload": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+        "sha256": "ac15907111dd30dedc173232724637358385c8eb935d51a9382540004e58e804"
+      },
+      "reported-Arm64CiliumCallerMemoryWriterTag": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+        "sha256": "1ea19e7cdc4ae2d8b4c3c639e72ffb2bfc3290c2afa0e87cc9638430d04a1660"
+      },
+      "reported-Arm64MemcpyTransferActiveBody": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+        "sha256": "aeab951eeb61ee2579a382a567c40989180049538e3464b86ba6fb72226fd155"
+      }
+    },
+    "log_sha256": "22e5bca25cb65b91c06dc5a238d68b304ca9325ac843f2bceeb5de59c4a02a10"
+  },
+  "repairs": {
+    "Arm64MemcpyTransferActiveBody": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+      "sha256": "b76bdc155b08bafb540d1c2e7ab34bbcd74f03790808e16c14f27e6193a19d34"
+    },
+    "Arm64CiliumCallerMOVMemoryWriterPayload": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+      "sha256": "743e0f77ba95313d60ce94f3278cde60d829d70fbc2f1f9968971977c2c7a679"
+    },
+    "Arm64CiliumCallerMemoryWriterTag": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+      "sha256": "c9945c286ceb57ad57ee7b34b421d9ea3a9d0d875ba552f487330cdc0c9c5faa"
+    }
+  },
+  "direct_checks": {
+    "memcpy_transfer_active_body_repair": "memcpy-transfer-active-body-repair1",
+    "mov_writer_payload_repair": "cilium-mov-writer-payload-repair1",
+    "writer_tag_repair": "cilium-writer-tag-repair1"
+  },
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "source_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourcePrefix.lean",
+      "sha256": "dcea21969d8d19d2f9a714b30d3bf41b0a2c1960d6da55153ad37040d608a982"
+    },
+    "tag_store": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferTagStore.lean",
+      "sha256": "ee0bb7fe59de74aac1e6bc7a0208d016847dcc4e10bd2cd1c77e5e1349897333"
+    },
+    "export": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    },
+    "mov_unmaterialize": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+      "sha256": "d2a3cca032239665dfaee49778c08d03fc286e963193d3ab0a0c178c497b715f"
+    },
+    "payload": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+      "sha256": "b008054ea5c0417e6cfddab80edf718c6cc39843059eae05caba2c55e76a56ff"
+    }
+  },
+  "required_repair_phases": [
+    "provider-transfer-active-body-repair-20261130",
+    "provider-writer-payload-tag-repair-20261130"
+  ],
+  "finisher_sha256": "7595b3dad5adec14c7aea258590f04d2c29320720849e722b7601149eb9c0764",
+  "collector_sha256": "72a7bd7b847faf508fb8652213ea7468bf146e5447055fab86ca8fb541c77ce5",
+  "prior_collector_sha256": "1bf82574e8f842c256ba5023ff8eb1d719b6dd65cfddfa4dae51a2636298b13e",
+  "controller_sha256": "3e06498ede21a50e7cb7c1718714c4982df298d065e2e447a222cbb9a3854dc1",
+  "repair_launch": {
+    "utc": "2026-11-30T11:27:47.492052+00:00",
+    "pid": 78377,
+    "script": "repair-writer-payload-tag-after-focus31-local.py",
+    "script_sha256": "b361bd61576953a9a3fa9298fc1a9f64f017a823e781b95726bde8372594f9a2",
+    "publisher_sha256": "570f50bd12efa1349c6273403d796e810e809e7ca2cc71233cbe4d6f07b403ae",
+    "publication_parent_pid": 77725
+  }
+}

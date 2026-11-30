@@ -12,7 +12,13 @@ noncomputable def statement : CC.Stmt := Arm64CiliumCallerMemoryWriterUnmaterial
 noncomputable def index : CC.Stmt := .Sset ___ti
   (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tulong)
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong)
-noncomputable def shift : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_79
+noncomputable def shift : CC.Stmt := by
+  run_tac do
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_78)) none
+    let shifted ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
+    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do
+      throwError "actual caller tag shift changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_tag_shift shifted.getAppArgs[0]!
 noncomputable def body : CC.Stmt :=
   .Ssequence index (.Ssequence shift Arm64CiliumCallerMemoryWriterTag.statement)
 
@@ -114,7 +120,7 @@ theorem data_values {m before : CC.Mem} {header : Storage m} {base original : Bi
   · exact (Arm64CiliumCallerMemoryWriterTag.bound_frame tag (header.binding 1)
       (by decide +kernel) .Mint64 0).trans payload.read
 
-/-- Compose the actual164-step cache/word prefix, real payload store and
+/-- Compose the actual167-step cache/word prefix, real payload store and
 the complete original tag loop. All three concrete stores are retained. -/
 theorem from_payload {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.Locals m}
     {base original : BitVec 64}
