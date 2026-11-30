@@ -1,0 +1,149 @@
+{
+  "scope": "Actual CURRENT3unit scalar program_read lookup/FunctionEntry unshadowed/originalW9call1 +imported original scalarreader73 on SAMEactual byte/tag0stores +realreturn/originaluint32-to-uint64cast4 =78source transitions to originalbranch-test body",
+  "parent_commit": "76547f150d0b21492c00536baf9b334b72c06afc",
+  "sources": {
+    "Arm64CiliumCallerConfigByteCBZRead": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZRead.lean",
+      "sha256": "5573016ec415c02076f1c1c9a2c752b8cdf79e97568904bf320eaa24c875ea38"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-read/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-cbz-read/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 150.26198935508728,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZRead"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCBZRead"
+      ],
+      "exit": 0,
+      "seconds": 140.46562457084656,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.7225253582000732,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-read/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-cbz-read/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.566931962966919,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1863,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteCBZRead": [
+      "callee_lookup",
+      "helper",
+      "execute",
+      "value"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Actual CURRENT3unit scalar program_read lookup/FunctionEntry unshadowed/originalW9call1 +imported original scalarreader73 on SAMEactual byte/tag0stores +realreturn/originaluint32-to-uint64cast4 =78source transitions to originalbranch-test body. Byte-derived scalar tag0 GPR read from actual writeframes, no scalarreturn/readerRun/cacheavailability/afterRep/nativeagreement oracle. Originalbranch helper/CBZ bothoutcomes/secondbyte reached fallthrough and invocationFFIworld/wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
