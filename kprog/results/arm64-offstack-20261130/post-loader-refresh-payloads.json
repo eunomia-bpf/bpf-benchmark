@@ -1,15 +1,15 @@
 {
-  "at": "2026-11-30T11:47:33.710817+00:00",
-  "order": "COORDINATOR2026-11-30T11:21Z",
-  "purpose": "ARM post-verdict delivery retaining full generation and compiler error text; supersedes prior54f72d78 loader payload; generation status1 cause remains unconfirmed",
+  "at": "2026-11-30T13:20:03.558736+00:00",
+  "order": "COORDINATOR2026-11-30T13:17Z",
+  "purpose": "MAINTENANCE BASELINE ONLY: independently accepted sourceb16 proof/global-binding fix. Immutable protocol fix NOT installed here yet. Coordinator check3 must wait for successor BOTH-FIX payload.",
   "runtime_image": {
     "tag": "bpf-benchmark/runner-runtime:arm64",
-    "id": "sha256:b131da176350151ee62afc8dc58cdaf244ca31bfa8a3e1d629344258f6475efd"
+    "id": "sha256:ffe5a80dc26f47efb3984e47b4de8ece05ef5ff5bc753489b3486bda6d4ef3c5"
   },
   "runtime_export": {
     "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
-    "bytes": 714774016,
-    "sha256": "73bb2ebfd5d6968abbdf6dda2df0e3fb50b31074fa53d1c582894293b245efe3"
+    "bytes": 714775040,
+    "sha256": "299ae63c1cb24b51d7e89c86156093f0ff6f9a420e4b7bcd9246229d7e7d7d3b"
   },
   "canonical_boot_image": {
     "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
@@ -19,8 +19,8 @@
   "guest_root": "/workspaces/repository/.cache/qemu-arm64-root",
   "loader": {
     "elf_machine": "EM_AARCH64",
-    "bytes": 1194336,
-    "sha256": "45b022578979e7216fee8c4cbc0abf59e72ad7ad485241cc63980cb8790ff8e4",
+    "bytes": 1194488,
+    "sha256": "f841a0e14eb45115df3fcf9a9150db8a29c48a851881be804a4bf2f635f87fe0",
     "root_copies": [
       "/workspaces/repository/.cache/qemu-arm64-root/usr/local/lib/bpfrejit/libnative_loader.so",
       "/workspaces/repository/.cache/qemu-arm64-root/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so"
@@ -30,6 +30,7 @@
       "kprog-verdict log open failed": true,
       "b_stock_passed": true,
       "evidence read failed": true,
+      "open post native proof": true,
       "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
     },
     "saved_tar_copies_markers": {
@@ -38,6 +39,7 @@
         "kprog-verdict log open failed": true,
         "b_stock_passed": true,
         "evidence read failed": true,
+        "open post native proof": true,
         "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
       },
       "workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": {
@@ -45,6 +47,7 @@
         "kprog-verdict log open failed": true,
         "b_stock_passed": true,
         "evidence read failed": true,
+        "open post native proof": true,
         "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
       }
     }
@@ -62,7 +65,8 @@
     "other_image_records": 19755,
     "config_unchanged": true,
     "frozen_files_equal": 255,
-    "x86_image_export_unchanged": true
+    "x86_image_export_unchanged": false,
+    "x86_artifact": "Authorized successor97526 accepted003e9583d7; currentb5f3/regular4581, not old7a53/6f5."
   },
   "existing_frozen_check": {
     "entry": "kprog/perf/one-image-arm64/Makefile check",
@@ -73,14 +77,17 @@
     "executor": "KVM on two Sparks, coordinator existing run5-12 route"
   },
   "sources": {
-    "loader_build_commit": "b2bca001fb4aa07ac5748d72d481f5cfb9f2dd75",
-    "helper_commit": "992586288d1b093bab797ec95f6bcc6cb0bf5668",
-    "helper_sha256": "f67958949c8dac90a76696c05f08226b9d7def7c7d81a2f2c86201d95ff7f4e8",
-    "loader_cpp_sha256": "f0927d3f39f63af5e1e855ceef8b6fd5cbfafeaea2c41dd1c6074222a8d30fbf"
+    "loader_build_commit": "b16fe6df072a727d82b22c07c38fc48460d6055f",
+    "helper_commit": "b16fe6df072a727d82b22c07c38fc48460d6055f",
+    "helper_sha256": "e1427040c98f82095b9ed90fc43f238a1d10a28663d08d7f345208818d906c9e",
+    "loader_cpp_sha256": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434"
   },
   "logs": {
-    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/retained-error-refresh-retry-20261130T114141Z",
-    "committed_archive_sha256": "371ae291e2d9989df3e7f68253bca57ec4dfaa33dbd9cd0f97faa36627a98ab2"
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/proof-global-refresh-20261130T123132Z",
+    "committed_archive": "kprog/results/arm64-offstack-20261130/proof-global-partial-refresh-full-logs.tar.gz",
+    "committed_archive_sha256": "61613e392e104bfa3889c2638eaff1aea4718472f5fdcf78428296e03dcb8f06",
+    "readback_equal": true
   },
-  "acceptance": "HEAD ARM component build and root/image/regular-export artifact delivery accepted. Actual per-program flags, app outcomes and BTF warning absence require coordinator real Spark run; no ARM execution performed here."
+  "acceptance": "PARTIAL artifact acceptance only. Two root copies and298 saved component file hashes equal archived binding-only SO f841a0e1/sourceb16. P119/module1009/787KO/19755other/frozen255 preserved. NOT ready for new Sparkcheck3; immutable fix ARMso2ed308 must be packaged and independently accepted first.",
+  "ready_for_coordinator_check": false
 }

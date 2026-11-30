@@ -1,0 +1,69 @@
+{
+  "at": "2026-11-30T13:19:18.569324+00:00",
+  "job_pid": 92356,
+  "job_status": 0,
+  "build_status": 0,
+  "source_commit": "b16fe6df072a727d82b22c07c38fc48460d6055f",
+  "library": {
+    "path": "/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so",
+    "bytes": 1194488,
+    "sha256": "f841a0e14eb45115df3fcf9a9150db8a29c48a851881be804a4bf2f635f87fe0",
+    "machine": "EM_AARCH64",
+    "markers": {
+      "kprog-verdict ": true,
+      "kprog-verdict log open failed": true,
+      "b_stock_passed": true,
+      "evidence read failed": true,
+      "open post native proof": true,
+      "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+    }
+  },
+  "image": "sha256:ffe5a80dc26f47efb3984e47b4de8ece05ef5ff5bc753489b3486bda6d4ef3c5",
+  "export": {
+    "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+    "bytes": 714775040,
+    "sha256": "299ae63c1cb24b51d7e89c86156093f0ff6f9a420e4b7bcd9246229d7e7d7d3b"
+  },
+  "export_regular": true,
+  "oci_descriptor": {
+    "mediaType": "application/vnd.oci.image.manifest.v1+json",
+    "digest": "sha256:ffe5a80dc26f47efb3984e47b4de8ece05ef5ff5bc753489b3486bda6d4ef3c5",
+    "size": 407,
+    "annotations": {
+      "io.containerd.image.name": "docker.io/bpf-benchmark/runner-runtime:arm64",
+      "org.opencontainers.image.ref.name": "arm64"
+    }
+  },
+  "oci_config_sha256": "50a788ad62da551f0c8d9cd22e29ae97aa66b94b9d4d13844fa6dff3e1dcf1c6",
+  "config_equal": true,
+  "unchanged_image_records_equal": 19755,
+  "preserved_module_records_equal": 1009,
+  "preserved_module_ko_count": 787,
+  "native_p_stage_files_equal": 119,
+  "root_loader_copies_equal": 2,
+  "service_resource_files_equal": 295,
+  "service_manifest_equal": true,
+  "saved_tar_component_file_hashes_equal": 298,
+  "saved_tar_loader_marker_presence": {
+    "usr/local/lib/bpfrejit/libnative_loader.so": {
+      "kprog-verdict ": true,
+      "kprog-verdict log open failed": true,
+      "b_stock_passed": true,
+      "evidence read failed": true,
+      "open post native proof": true,
+      "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+    },
+    "workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so": {
+      "kprog-verdict ": true,
+      "kprog-verdict log open failed": true,
+      "b_stock_passed": true,
+      "evidence read failed": true,
+      "open post native proof": true,
+      "/opt/bpf-benchmark/native-bpf/arm64/kprog-service": true
+    }
+  },
+  "frozen_files_equal": 255,
+  "x86_image_and_export_match_independently_accepted_both_fix": true,
+  "arm_runtime_acceptance": "PENDING coordinator real Spark frozen check for per-program flags; no ARM execution during delivery",
+  "scope": "PARTIAL binding fix ONLY sourceb16; independent archived component/root/image/regular-export accepted as maintenance baseline. NOT both-fix payload, NOT ready for coordinatorcheck3. Next install source4aaf/ARMso2ed308 using same maintenance helper."
+}
