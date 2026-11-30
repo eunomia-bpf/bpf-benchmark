@@ -1,0 +1,7 @@
+index	ELF_word	tag_normalized_word	opcode	dst	src	offset	imm	meaning
+0	b701000001000000	b701000001000000	0xb7	1	0	0	1	move constant1 to BPF R1
+1	1802000000000000	1822000000000000	0x18	2	0	0	0	LD_IMM64 map-value stats (first slot)
+2	0000000000000000	0000000000000000	0x0	0	0	0	0	LD_IMM64 second slot
+3	db12180000000000	db12180000000000	0xdb	2	1	24	0	atomic64 ADD at stats+24; result not fetched
+4	b700000000000000	b700000000000000	0xb7	0	0	0	0	move constant0 to BPF R0
+5	9500000000000000	9500000000000000	0x95	0	0	0	0	exit
