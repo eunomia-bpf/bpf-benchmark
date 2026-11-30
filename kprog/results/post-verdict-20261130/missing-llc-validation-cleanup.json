@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-30T13:49:52.971451+00:00",
+  "scope": "Remove only rebuildable validation scratch after committed archive/readback and per-file source comparison; all Workspace raw evidence/archives and active check102869/queuedimage107354 untouched.",
+  "removed": "/var/tmp/kprog-tmp/perf/missing-llc-20261130",
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/missing-llc-runtime-validation-full-logs.tar.gz",
+    "sha256": "82b8d7ebedc27a0ed5565ffef47c51477edae4d1ca8780b770fe174f50654d26",
+    "readback_equal": true
+  },
+  "generated_work_files_equal_to_raw_and_archive": [
+    {
+      "name": "real-maps.bpf.before.mir",
+      "bytes": 264777,
+      "sha256": "08d2f47ad00d127219b9d8ef480cac80d1f34566bb765ba6a9e7a786b4967df4"
+    },
+    {
+      "name": "real-maps.bpf.i",
+      "bytes": 3915378,
+      "sha256": "fd43feaadb96f0f938c2cc1b4b601db9d87c9e27227ff6d253707e7db85b7d68"
+    },
+    {
+      "name": "real-maps.bpf.o",
+      "bytes": 42216,
+      "sha256": "dd595461ec6cd067f999853f5251210e1a3d4824b503c86e185aa196b35c05a5"
+    },
+    {
+      "name": "real-maps.bpf.c",
+      "bytes": 7800,
+      "sha256": "f96394d34f6c329ddace35f75ecf77533fc6dc6585e23f63085ea6468cece72a"
+    },
+    {
+      "name": "commands.jsonl",
+      "bytes": 2033,
+      "sha256": "fd22a56d0f4df44104101bc779dac5e139bc3ac7836b3332812cf0d9cd87d4ef"
+    },
+    {
+      "name": "real-maps.bpf.packed.mir",
+      "bytes": 264777,
+      "sha256": "08d2f47ad00d127219b9d8ef480cac80d1f34566bb765ba6a9e7a786b4967df4"
+    },
+    {
+      "name": "compile-real-bcc.py",
+      "bytes": 810,
+      "sha256": "06222b18d164dbe97c55b9770af3e831aef50abbc3e01ae94d3947eaed68459f"
+    },
+    {
+      "name": "real-maps.bpf.packed.lowering.json",
+      "bytes": 224,
+      "sha256": "fa5b6afef560c071b9bccb43497eb62c3fdf6b8f6deb928a67876fc707858c66"
+    }
+  ],
+  "component_source_copies_equal": [
+    {
+      "arch": "x86",
+      "source_copy_files_equal": 296,
+      "manifest_sha256": "83d13d48510ea9fb2fd944aa1c24339ee637c176770a4bea302e4ce6adcd8c2a",
+      "wrong_isa_llc_absent": null
+    },
+    {
+      "arch": "arm64",
+      "source_copy_files_equal": 295,
+      "manifest_sha256": "3db502a870129bf1602ea885ea793752faa5a62e513c12d414f4c86622be2bc1",
+      "wrong_isa_llc_absent": true
+    }
+  ],
+  "source_fix_sha256": {
+    "kprog/libnativeloader/CMakeLists.txt": "b5c3876d828da9b5c2a5bf1720280d65ee0502e6ed59e83eecff1356686fc244",
+    "kprog/libnativeloader/package_service.py": "c777cb56e049e72784f481474d295026d6d46880f287323cf2f1753b879cabb7",
+    "kprog/x86/trusted_specializer.py": "2d27350c2c672a6aaadcf768277c0ef232f948a638f9bd400d2dd4dba3f4589e"
+  },
+  "active_runtime_images_changed": false
+}
