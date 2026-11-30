@@ -1,0 +1,100 @@
+{
+  "pid": 3152767,
+  "status": 0,
+  "phase": "withdrawn-layer-removed",
+  "scope": "Remove05:37Z withdrawn entry only; no ARM execution or framework change",
+  "commands": [
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "docker",
+      "image",
+      "inspect",
+      "bpf-benchmark/runner-runtime:arm64"
+    ],
+    [
+      "docker",
+      "create",
+      "sha256:973c3d94781a6c1999ffb156448106066eba829a2e1de3591bd4bcdfdea31203"
+    ],
+    [
+      "docker",
+      "image",
+      "inspect",
+      "bpf-benchmark/runner-runtime:arm64"
+    ],
+    [
+      "docker",
+      "create",
+      "sha256:530f71c27381fbee107eb42433b6e4367800ac24fc30a949eeac288c2f1f2bd5"
+    ],
+    [
+      "docker",
+      "rm",
+      "8a4fb5377ae0d441fd162cc74a30fa04953cc61257da78995ccfcb51a0fa7fdb",
+      "ae306a1657be82a43c753da301878c837b960f70328014df4c5bcd3e49ac58e6"
+    ],
+    [
+      "docker",
+      "save",
+      "-o",
+      "/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar",
+      "bpf-benchmark/runner-runtime:arm64"
+    ],
+    [
+      "docker",
+      "image",
+      "rm",
+      "--no-prune",
+      "sha256:973c3d94781a6c1999ffb156448106066eba829a2e1de3591bd4bcdfdea31203"
+    ]
+  ],
+  "source_commit": "3f95f17a02cfcffe1fdc33497feeffe37f7dcb5c",
+  "previous_image": "sha256:973c3d94781a6c1999ffb156448106066eba829a2e1de3591bd4bcdfdea31203",
+  "original_config": {
+    "Env": [
+      "PATH=/workspaces/repository/runner/build-llvmbpf:/workspaces/repository/runner/build-arm64-llvmbpf:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "DEBIAN_FRONTEND=noninteractive",
+      "BPFREJIT_IMAGE_WORKSPACE=/workspaces/repository",
+      "BPFREJIT_REPO_ARTIFACT_ROOT=/artifacts/user/repo-artifacts/arm64",
+      "BPFREJIT_NATIVE_LOADER_SO=/usr/local/lib/bpfrejit/libnative_loader.so",
+      "PYTHONPATH=/workspaces/repository",
+      "RUN_TARGET_ARCH=arm64"
+    ],
+    "Cmd": [
+      "/bin/bash"
+    ],
+    "WorkingDir": "/workspaces/repository",
+    "Labels": {
+      "org.opencontainers.image.version": "24.04"
+    }
+  },
+  "removed_root_paths": [
+    "qemu-verify-init",
+    "workspaces/repository/kprog/results/arm64-offstack-20261130/spark-verify.sh",
+    "workspaces/repository/kprog/test/run_checked_otel.sh",
+    "workspaces/repository/kprog/test/verified_corpus.py"
+  ],
+  "root_raw_files_byte_equal": 36,
+  "original_container": "8a4fb5377ae0d441fd162cc74a30fa04953cc61257da78995ccfcb51a0fa7fdb",
+  "removed_image_paths": [
+    "qemu-verify-init",
+    "workspaces/repository/kprog/results/arm64-offstack-20261130/Spark.mk",
+    "workspaces/repository/kprog/results/arm64-offstack-20261130/spark-verify.sh",
+    "workspaces/repository/kprog/test/run_checked_otel.sh",
+    "workspaces/repository/kprog/test/verified_corpus.py"
+  ],
+  "image": "sha256:530f71c27381fbee107eb42433b6e4367800ac24fc30a949eeac288c2f1f2bd5",
+  "rebuilt_container": "ae306a1657be82a43c753da301878c837b960f70328014df4c5bcd3e49ac58e6",
+  "image_files_preserved": 19757,
+  "export": {
+    "path": "/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar",
+    "bytes": 714029056,
+    "sha256": "968d890c31a54314b0aafbc7d6fa0454e508fd19aa4946bcfdf5ef4b62ad9626"
+  },
+  "frozen_source_files_byte_equal": 255,
+  "finished": "2026-11-30T05:48:18.083925+00:00"
+}
