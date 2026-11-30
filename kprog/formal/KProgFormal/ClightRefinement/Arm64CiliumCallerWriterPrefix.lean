@@ -18,9 +18,9 @@ noncomputable def guard : CC.Stmt := by
 noncomputable def regSet : CC.Stmt :=
   .Sset ___a64_l_reg__234 (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong)
 noncomputable def lrRead : CC.Stmt :=
-  .Sset _t'12904 (.Evar ___a64_lr CC.tulong)
+  .Sset _t'12942 (.Evar ___a64_lr CC.tulong)
 noncomputable def ptrExpr : CC.Expr :=
-  .Ecast (.Ecast (.Ecast (.Etempvar _t'12904 CC.tulong) CC.tlong)
+  .Ecast (.Ecast (.Ecast (.Etempvar _t'12942 CC.tulong) CC.tlong)
     (CC.tptr CC.tvoid)) (CC.tptr CC.tvoid)
 noncomputable def ptrSet : CC.Stmt := .Sset ___a64_l_next_ptr ptrExpr
 noncomputable def tagSet : CC.Stmt :=
@@ -36,7 +36,7 @@ theorem rest_source : Arm64CiliumCallerWriter.rest = .Ssequence regSet afterReg 
     Lean.Elab.Tactic.replaceMainGoal []
 
 noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set ___a64_l_reg__234 (.Vlong (30#64))).set _t'12904 (.Vlong token)).set
+  (((le.set ___a64_l_reg__234 (.Vlong (30#64))).set _t'12942 (.Vlong token)).set
     ___a64_l_next_ptr (.Vlong token)).set ___a64_l_next_tag (.Vint (9#32))
 
 /-- Twelve original setup steps,using the actual preceding LR store. The
@@ -48,7 +48,7 @@ theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm
       (.State procedure Arm64CiliumCallerWriter.rest k (allocation m).1 le after)
       (.State procedure guard k (allocation m).1 (temps le) after) := by
   let a := le.set ___a64_l_reg__234 (.Vlong (30#64))
-  let b := a.set _t'12904 (.Vlong token)
+  let b := a.set _t'12942 (.Vlong token)
   let c := b.set ___a64_l_next_ptr (.Vlong token)
   have regValue : CC.doEvalExpr world (allocation m).1 le after
       (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) = some (.Vlong (30#64)) := rfl
