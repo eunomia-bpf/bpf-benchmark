@@ -107,3 +107,29 @@ creating another linker build. Native-simulator compiler/layout options removed
 in af28a8bb8 are no longer dependencies of the verified service. This is a
 concrete packaging inventory, not a complete dependency closure or a ready ARM
 verification image; no ARM executable or guest was run during inspection.
+
+Coordinator 2026-11-30T02:11Z A/B supersedes the blocked 4096-byte stack
+selection: kernel `7647a62dea39` restores 512 and sets pending-state limit
+65,536, retaining 16M processed instructions. This is four times the next
+power of two above the censored 8,193 refusal, a provisional headroom choice
+until new verdicts establish actual need. History masks, bitfields, assertions,
+verifier logic and JIT stay as they were. `selection-0211.json` records the
+choice; the old selection and failure logs remain intact. The canonical
+x86/ARM64 kernel/module rebuild runs as PID 2962982, logs in persistent
+`rebuild-0211/`; image packaging and acceptance have not completed.
+
+Order C uses existing `BPFREJIT_CORPUS_REJIT_TIMEOUT` and
+`BPFREJIT_CORPUS_APP_TIMEOUT`. The verification-only harness now defaults
+them to 21,600 and 23,400 seconds, including when Make exports empty values;
+explicit nonempty settings remain effective. The longest retained full
+controller span is 17,737 seconds, including work beyond loadtime. Driver
+parsing confirms the selected values and unchanged generic defaults
+900/1800. This requires no corpus driver or benchmark setting change.
+`verification-budget.json` retains the exact historical controller paths.
+
+The matching-sysroot offline replay of the two ARM branch-state cases runs
+as PID 2978012 (`sysroot-replay-launch.json`). Neither its generation nor the
+kernel rebuild is an application acceptance result. Class F still needs a
+common off-stack B representation; image packaging, both-ISA six-app
+verification and kernel test_verifier/test_progs remain open. ARM execution
+uses Spark KVM only; no TCG or timing ran in this step.
