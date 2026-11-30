@@ -87,3 +87,23 @@ The current root contains six functional captures written after the previous
 preservation; retain these and root control files before a future refresh.
 Preservation alone does not prepare a rebuilt kernel/image or establish ARM
 verified-path coverage. The old TCG control files are archived as evidence only.
+
+ARM preservation completed at 01:27Z: 37 files (817,641 uncompressed bytes)
+and two symlinks archived, all members byte-equal; 153 additional files match
+persistent host copies. The latter includes all 36 files of the six current
+functional captures. Archive and exact locators are committed in the capture
+directory above; the root and its originals remain unchanged.
+
+The read-only `arm-root-preparation.json` identifies a packaging gap: this is
+an ordinary native root, with no kprog service/generator tree, registered
+module path, or trusted-loader CLI at the active verified entry paths. Its
+installed native-link and loader library are present. The packaged module
+comes from `perf/direct-native`; it has the same bpf_arm64_native_lab name as
+the registered module but does not provide the service endpoints. A future
+verification startup must load the matching registered module in its clean
+guest. Prepare kprog runtime sources/headers and the trusted-loader CLI in the
+existing root/image; the existing installed linker can be referenced without
+creating another linker build. Native-simulator compiler/layout options removed
+in af28a8bb8 are no longer dependencies of the verified service. This is a
+concrete packaging inventory, not a complete dependency closure or a ready ARM
+verification image; no ARM executable or guest was run during inspection.
