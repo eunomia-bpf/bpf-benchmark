@@ -161,7 +161,7 @@ theorem from_abi {m before : CC.Mem} (base : Arm64CiliumCallerABIBase.Storage m)
     (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) (le : CC.TempEnv) (k : CC.Cont)
     (input : le.get _ctx = some (.Vptr ctx ofs)) :
     ∃ finalMem,InternalRun ge 12
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1 le before)
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
         (.State procedure after k (allocation m).1 le finalMem) ∧
       (∀ i : Fin 3,CC.Mem.load (chunk i) finalMem (resource.block i) 0 = some (value ctx ofs i)) ∧
       CC.Mem.load .Mint64 finalMem base.block 0 = some (.Vptr abi.block 0) ∧
