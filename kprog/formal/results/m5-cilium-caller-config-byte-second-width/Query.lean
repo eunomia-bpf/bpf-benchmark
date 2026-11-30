@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.source
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.value
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.value
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.frame
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth.frame

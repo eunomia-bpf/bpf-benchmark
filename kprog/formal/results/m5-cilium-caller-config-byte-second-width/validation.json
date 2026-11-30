@@ -1,0 +1,162 @@
+{
+  "scope": "Original label1c actualsecond-byte width call/currentlinked widthhelper6 andactualreturn/cast4 compose11 source transitions to originalmemory/faultbody onSAMEheap",
+  "parent_commit": "75703ec887aff9c3fc68422c716e0b387fe1c776",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondWidth": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean",
+      "sha256": "3b5cbffbe20936dafa2e0dd5c8318ba536ce97f4856015de71549fe35fcd6445"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-width/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-width/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 83.46214127540588,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWidth"
+      ],
+      "exit": 0,
+      "seconds": 82.8727810382843,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6959590911865234,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-width/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-width/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3481264114379883,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1870,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondWidth": [
+      "source",
+      "execute",
+      "value",
+      "frame"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "7f0118f2161e41591d0bd9fb01c483fb37d004314f5d02c6f73999eed3379cab",
+      "exit": 1,
+      "reason": "Actual completeWidth1 reports quotedlocal k in continuation and downstream finalstate mismatch containing failedcontinuation. FULL98line immutable/fullavailablelog/terminal kept. ONLY reference existing local k with Lean.mkIdent in actualfallCont quotation; same11 transitions/endpoints/default200k512/no widthreturn/helperRun premise. Inspect any residual finalgoal only afternewactualcheck."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "b75caa46123ac1de3c19a76d950128a051b312cfa77c572723f0ec37a1ee4a64",
+      "exit": 1,
+      "reason": "Actual Width2 now resolvesquotedk and provescall/helper/fourreturns, failsONLYfinalcontinuation: cached tail retained KseqfallMemory alreadyconsumed by fourthtransition. FULL2immutable/fullavailablelog/terminal kept. ONLY quote actualtail after BOTHoriginalKseqframes, actualsame11steps/currentheap/width/default200k512 unchanged. No extraRun/continuation premise."
+    }
+  ],
+  "observations": "Original label1c actualsecond-byte width call/currentlinked widthhelper6 andactualreturn/cast4 compose11 source transitions to originalmemory/faultbody onSAMEheap. Derive width1 and preserve allotherlivetemps, no widthreturn/helperRun/providerpurity oracle. Only actualnonzero CBZ reaches this source continuation. Original second-provider/BOTHfaultoutcomes/dataread/W10 and wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

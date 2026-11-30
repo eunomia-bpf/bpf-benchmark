@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T01:34:10Z",
+  "old_status": {
+    "utc": "2026-11-30T01:33:14Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:33:14Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "961823e0e65b997fa3319c772ce69fa6d97e2dd750b0143c7a77ea586a7077b2",
+  "new_script_sha256": "db1e9b635e3655ad408891dbea4c62d74090e1dcc22b77b9275dfea70be31487",
+  "new_parent_pid": 2936704,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondWidth": {
+      "path": "results/m5-cilium-caller-config-byte-second-width/Proof.lean",
+      "sha256": "7f0118f2161e41591d0bd9fb01c483fb37d004314f5d02c6f73999eed3379cab"
+    }
+  },
+  "reason": "OwnFIRSTDirect1 unused; current actualnative2 equality-normalization repair, source unchanged/fullparentrecovery retained."
+}
