@@ -1,0 +1,146 @@
+{
+  "scope": "Pair actual second original read/metadata/W10 stores with actual second native LDRB ONLY on reached nonzero firstbyte CBZ fallthrough",
+  "parent_commit": "19f77892aa198633da46e09773741d5ee10a368c",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondPair": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPair.lean",
+      "sha256": "7699b23309bb3851bf93ab4d0621f4d49ebd94ef4fc94e39bcca541eb3da23f1"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-pair/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-pair/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8827548027038574,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondPair"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondPair"
+      ],
+      "exit": 0,
+      "seconds": 63.86616325378418,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 1426.6736481189728,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-pair/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-pair/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3290622234344482,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1892,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondPair": [
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Pair actual second original read/metadata/W10 stores with actual second native LDRB ONLY on reached nonzero firstbyte CBZ fallthrough. Existing NativeSecond execution derives PC28; source current Region derives byte/readpermission/initialization and actual ordered event. Current representation yields physical X8, transported backwards through actual firstload/branch to invoke real ordered chain. SAME local51 copy and W10stores derive complete31GPR/SP/vectors/NZCV/CODE9 successor, no input afterRep/nativeagreement/providerpurity/heapidentity oracle. Runtimeworld/wholeP/recount remain M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
