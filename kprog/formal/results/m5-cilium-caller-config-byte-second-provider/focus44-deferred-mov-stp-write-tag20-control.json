@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T14:22:14.898125+00:00",
+  "parent_pid": 111735,
+  "parent_controller": "stage2-focus44",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriteTag20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean",
+      "baseline_sha256": "640e0249feeec525fe863aef9e8947c28e6d028068b23eace26298394e9b2623",
+      "label": "cilium-mov-stp-write-tag20-repair1",
+      "bindings": {
+        "_t'13641": {
+          "new": "_t'13679",
+          "count": 6
+        },
+        "_t'13642": {
+          "new": "_t'13680",
+          "count": 5
+        },
+        "_t'473": {
+          "new": "_t'475",
+          "count": 9
+        },
+        "_t155 is assigned twice": {
+          "new": "_t475 is assigned twice",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "scalar20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar20.lean",
+      "sha256": "24bf6aec7e6d329a5222f0c6a309ced035b9e348dd8239cc1b6e0f42c3001006"
+    },
+    "actual_reader": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "allocation": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean",
+      "sha256": "6e6fdcc6736f181bd215067f49cb6afeb4309c2cfde0a13bcd658e02d81577af"
+    }
+  },
+  "scope": "Actualfocus44 negative192.398s reports MOVSTPWriteTag20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 writer-source-tag-reread uses13679pointer/13680byte/475result; rebindexact6/5/9 stale13641/13642/473refs acrosssource/read/resultEnv/frame andcorrectold155comment. Same21readersteps/1enter+21+1=23advance/realTableMint64slot20-offset160/currentCellsMint8unsigned/arbitrarytag8/tagmask-casts/wholeheap/coldSP-otherbranches/callercontinuation/five-tempframe/preservedmwg-wordvalue. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "c3cb7fe0ac5fa322827ed0173dd719cbd278ab55a012502ee12413152227c3f1",
+  "publisher_sha256": "e830a7b0c2de088ded0b66a2a75f0e814cf6838ce4e84a43a2dd1033b77a29a4"
+}
