@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-30T03:07:52Z",
+  "pid": 3091753,
+  "raw": "/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke",
+  "source_commit": "81950fb390",
+  "kernel_commit": "7647a62dea39",
+  "command": [
+    "prlimit",
+    "--as=103079215104",
+    "--",
+    "make",
+    "-C",
+    "kprog/libnativeloader",
+    "checked-corpus",
+    "CHECKED_APP=bcc/set",
+    "CHECKED_HOST_CPUS=16-19",
+    "CHECKED_OUTPUT=/workspaces/kprog-raw/perf/offstack-verification-20261130/bcc-smoke"
+  ],
+  "launch": "setsid nohup; stdin /dev/null; stdout/stderr launch.log",
+  "guest": "8vCPU/64GiB existing verification entry; hostCPU16-19; imageSH; outer AS96GiB",
+  "scope": "One existing functional application check; retain verification counts and raw logs; performance reference d29537538491 frozen",
+  "preflight": "bash -n; make -n committed bcc-dry-run.txt; canonical kernel and loader; completed actual offstack XDP/TC stock acceptance/native controls",
+  "collect": "exit-code,finished,service.tar.gz,raw corpus results and per-request B verdicts"
+}
