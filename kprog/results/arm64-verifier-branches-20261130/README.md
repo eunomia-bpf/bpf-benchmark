@@ -61,3 +61,11 @@ source changes. Preserve the comparison and first outputs, set the existing
 `KPROG_ARM64_SYSROOT` to that same ARM root in the replay fixture, and repeat
 the two inputs in a fresh output directory. Production worker flags and P stay
 unchanged. `compare-generation` now also retains both recorded command streams.
+
+Matching-sysroot replay 2978012 completed generation and comparison for both
+requests. P, map metadata and generated C remain identical to the historical
+capture. Executable B is byte-equal to the first host-header replay and still
+differs from the historical B. Thus changing the sysroot does not explain the
+executable delta in these cases. The retained command streams still differ in
+broker versus direct compilation; compiler identity and full verifier inputs
+remain to isolate. This is generation evidence, without a new stock verdict.

@@ -1,0 +1,343 @@
+[
+  {
+    "request_id": 13,
+    "symbol": "generic_kprobe_process_filter",
+    "request_member": "service/requests/13.failure.tar.gz",
+    "capture": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z",
+    "source_revision": "8c078a9a5d9c44ec226478191f3ed731966bbf37",
+    "scope": "Current common B generation for captured P; no native-simulator compile, verifier verdict, guest or performance result",
+    "status": "generated",
+    "artifacts": {
+      "native_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/13/generated/request.native.o",
+      "native_proof_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/13/generated/trusted_arm64.proof.o",
+      "simulator_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/13/generated/trusted_arm64.bpf.o",
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "simulator_source": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/13/generated/trusted_arm64.bpf.c",
+      "simulator_frontend": {
+        "path": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/13/generated/trusted_arm64.bpf.frontend.bc"
+      },
+      "context_kind": "raw",
+      "maps": [
+        {
+          "name": "execve_map",
+          "value_offset": null,
+          "map_type": 1,
+          "max_entries": 32768,
+          "value_size": 896,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "string_postfix_maps",
+          "value_offset": null,
+          "map_type": 12,
+          "max_entries": 8,
+          "value_size": 4,
+          "key_size": 4,
+          "map_flags": 0,
+          "inner_map": {
+            "map_type": 11,
+            "max_entries": 1,
+            "value_size": 1,
+            "key_size": 132,
+            "map_flags": 1
+          }
+        },
+        {
+          "name": "string_maps_heap",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 16384,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_mbset_gen",
+          "value_offset": null,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 8,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "filter_map",
+          "value_offset": null,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 4096,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 132,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "process_call_heap",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 25632,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_mbset_map",
+          "value_offset": null,
+          "map_type": 1,
+          "max_entries": 1024,
+          "value_size": 8,
+          "key_size": 256,
+          "map_flags": 0
+        },
+        {
+          "name": "kprobe_calls",
+          "value_offset": null,
+          "map_type": 3,
+          "max_entries": 13,
+          "value_size": 4,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "value_offset": null,
+          "map_type": 10,
+          "max_entries": 1024,
+          "value_size": 4,
+          "key_size": 12,
+          "map_flags": 0
+        },
+        {
+          "name": "CONFIG_ITER_NUM",
+          "value_offset": 0,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 2,
+          "key_size": 4,
+          "map_flags": 1152
+        },
+        {
+          "name": "buffer_heap_map",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 4352,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_parents_bin",
+          "value_offset": null,
+          "map_type": 9,
+          "max_entries": 1,
+          "value_size": 792,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "value_offset": 1,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 2,
+          "key_size": 4,
+          "map_flags": 1152
+        },
+        {
+          "name": "tg_mb_paths",
+          "value_offset": null,
+          "map_type": 12,
+          "max_entries": 10,
+          "value_size": 4,
+          "key_size": 4,
+          "map_flags": 0,
+          "inner_map": {
+            "map_type": 1,
+            "max_entries": 1,
+            "value_size": 1,
+            "key_size": 256,
+            "map_flags": 0
+          }
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "value_offset": null,
+          "map_type": 2,
+          "max_entries": 10,
+          "value_size": 12,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "string_prefix_maps",
+          "value_offset": null,
+          "map_type": 12,
+          "max_entries": 8,
+          "value_size": 4,
+          "key_size": 4,
+          "map_flags": 0,
+          "inner_map": {
+            "map_type": 11,
+            "max_entries": 1,
+            "value_size": 1,
+            "key_size": 260,
+            "map_flags": 1
+          }
+        }
+      ],
+      "kernel_btf": "/sys/kernel/btf/vmlinux",
+      "symbol": "generic_kprobe_process_filter",
+      "native_sha256": "2442ee2e5fc59051649df3e094c5a836c64793283d5e6a3b19dcf37ed8148976"
+    }
+  },
+  {
+    "request_id": 4,
+    "symbol": "execve_send",
+    "request_member": "service/requests/4.success.tar.gz",
+    "capture": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z",
+    "source_revision": "8c078a9a5d9c44ec226478191f3ed731966bbf37",
+    "scope": "Current common B generation for captured P; no native-simulator compile, verifier verdict, guest or performance result",
+    "status": "generated",
+    "artifacts": {
+      "native_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/4/generated/request.native.o",
+      "native_proof_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/4/generated/trusted_arm64.proof.o",
+      "simulator_object": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/4/generated/trusted_arm64.bpf.o",
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "simulator_source": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/4/generated/trusted_arm64.bpf.c",
+      "simulator_frontend": {
+        "path": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/sysroot-replay/current-generation/4/generated/trusted_arm64.bpf.frontend.bc"
+      },
+      "context_kind": "raw",
+      "maps": [
+        {
+          "name": "execve_map",
+          "value_offset": null,
+          "map_type": 1,
+          "max_entries": 32768,
+          "value_size": 896,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_mbset_map",
+          "value_offset": null,
+          "map_type": 1,
+          "max_entries": 1024,
+          "value_size": 8,
+          "key_size": 256,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "value_offset": null,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 48,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 6224,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "value_offset": null,
+          "map_type": 4,
+          "max_entries": 4,
+          "value_size": 4,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "CONFIG_ITER_NUM",
+          "value_offset": 0,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 3,
+          "key_size": 4,
+          "map_flags": 1152
+        },
+        {
+          "name": "tg_stats_map",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 14336,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_binary_heap",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 792,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "value_offset": null,
+          "map_type": 10,
+          "max_entries": 1024,
+          "value_size": 4,
+          "key_size": 12,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_parents_bin",
+          "value_offset": null,
+          "map_type": 9,
+          "max_entries": 1,
+          "value_size": 792,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "value_offset": 1,
+          "map_type": 2,
+          "max_entries": 1,
+          "value_size": 3,
+          "key_size": 4,
+          "map_flags": 1152
+        },
+        {
+          "name": "buffer_heap_map",
+          "value_offset": null,
+          "map_type": 6,
+          "max_entries": 1,
+          "value_size": 4352,
+          "key_size": 4,
+          "map_flags": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "value_offset": null,
+          "map_type": 27,
+          "max_entries": 262144,
+          "value_size": 0,
+          "key_size": 0,
+          "map_flags": 0
+        }
+      ],
+      "kernel_btf": "/sys/kernel/btf/vmlinux",
+      "symbol": "execve_send",
+      "native_sha256": "29ffdcc3745af8c8a4f08194679577982b87b75d8ac224d9691e913f70cfb444"
+    }
+  }
+]
