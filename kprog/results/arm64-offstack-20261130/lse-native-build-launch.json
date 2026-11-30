@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-30T22:20:58.226057+00:00",
+  "pid": 220117,
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "python3",
+    "-B",
+    "/workspaces/repository/kprog/results/arm64-offstack-20261130/build_lse_native.py",
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/lse-native-20261130T222058Z"
+  ],
+  "worker_commit": "1e1d8c76f36f5a265b65dfded9b2b838638c7578",
+  "worker_sha256": "03aeac01482503edaa6fb53ebc6fc6ad1ec2b1b192c3ab59fe78c7c670d5c00a",
+  "source_sha256_before": {
+    "kprog/results/arm64-offstack-20261130/build_lse_native.py": "03aeac01482503edaa6fb53ebc6fc6ad1ec2b1b192c3ab59fe78c7c670d5c00a",
+    "kprog/results/arm64-offstack-20261130/check_entry_skb_guard.py": "3f38b277111f75d7dae24268932e16baf6af76b27a10614b77abe43e2420cbeb",
+    "kprog/results/arm64-perf-analysis-20261130/lse-hot-functions.tsv": "a843b4a920dc41e402909d46ff2bab528f9f233e5123800ce80dfeab4748c281",
+    "vendor/bpf/Makefile": "7005187c76aaa2951b56dd530578a52b29bfcd976141f1b7904e1034e5113397",
+    "vendor/bpf/core-answers.py": "28030643b6ddf8087160f4de14859c06159dedfd5d8a242f4f4ab38e774b4fd6",
+    "vendor/bpf/core-compat.h": "1272352faee1886a8a1909eb8090c980b5d33ae0e61284a9f085cbfa2c61e900",
+    "vendor/bpf/native_compat.h": "906737856b4c533575095e11e090b125ed6bc95a676bd9087411234b44d74494",
+    "kprog/perf/one-image-arm64/Makefile": "68fbf37a8272ea9ffb59f447f1042c1a2048b4a88a451eb0da3fd959180d925c",
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "d303aa69f717bf83863be0e97ccd15c624c1fc8d240c4ea600edf43c36861ba1"
+  },
+  "guard_commit": "5e6c72a5226058ead926c52ed95a71520527641e",
+  "lse_flags_commit": "f94376e8ed7b80a23e1ef83b88a959c6015f398a",
+  "order": "COORDINATOR2026-11-30T21:17Z",
+  "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/lse-native-20261130T222058Z",
+  "scope": "All-six ARM producer native target under image-arm64 EX using accepted kernel prerequisite. Retains before archive and before/after hot LSE/IR evidence; canonical root/image/export/kernel unchanged. No x86 producer/runtime, guest or timing. Collect SAME finite job in a later turn; build success does not establish combined-root or Spark acceptance."
+}
