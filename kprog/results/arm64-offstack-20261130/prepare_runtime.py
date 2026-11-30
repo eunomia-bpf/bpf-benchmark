@@ -39,8 +39,8 @@ try:
         run('loader-build', ['make','-f',str(HERE/'Makefile'),'loader-build'])
         record['phase'] = 'root-update'
         paths = set()
-        for pattern in ['kprog/*.py','kprog/arm64/*.py','kprog/arm64/micro-prog/*.py',
-                        'kprog/x86/micro-prog/*.py','kprog/formal/generated/*.h',
+        for pattern in ['kprog/*.py','kprog/arm64/*.py','kprog/arm64/*.h','kprog/arm64/micro-prog/*.py',
+                        'kprog/x86/micro-prog/*.py','kprog/formal/generated/*.h','kprog/formal/c/*.h',
                         'vendor/libbpf/src/*.h','vendor/libbpf/include/**/*.h']:
             paths.update(p for p in ROOT.glob(pattern) if p.is_file())
         paths.update(ROOT/p for p in ['kprog/arm64/arm64_sim.h','kprog/arm64/arm64_sim_local_bpf.h',
@@ -50,6 +50,11 @@ try:
             'kprog/results/arm64-offstack-20261130/Spark.mk'])
         for path in sorted(paths):
             copy(path, str(path.relative_to(Path('/'))))
+        dirty = subprocess.check_output(['git','diff','--name-only','--',
+            *(str(p.relative_to(ROOT)) for p in sorted(paths))], cwd=ROOT, text=True)
+        record['runtime_source_working_changes'] = dirty.splitlines()
+        (OUT/'runtime-source-working.patch').write_bytes(subprocess.check_output(
+            ['git','diff','--',*(str(p.relative_to(ROOT)) for p in sorted(paths))],cwd=ROOT))
         arm_build = ROOT/'runner/build-arm64-llvmbpf/native_loader'
         for name in ['trusted-native-loader','trusted-service-client','libnative_loader.so']:
             copy(arm_build/name, str((arm_build/name).relative_to(Path('/'))))

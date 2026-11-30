@@ -409,3 +409,12 @@ Tracee	1.793x	1.901x（0.948x） == 你要想办法每个程序确保用到最�
 - 收到于 2026-11-30T02:xxZ 前后（记录时间 2026-11-30T02:13Z），读完协调者 01:30Z 的报告（集群 Codex 85%、约 04:30Z 用满）后：“满了可以切换本地的 codex .记住”
 
 - 2026-11-30T02:11Z coordinator order (verification only): "MAX_BPF_STACK: back to 512 in the kernel (one value change; the hook admits it)." "BPF_COMPLEXITY_LIMIT_INSNS stays at your measured 16M." "BPF_COMPLEXITY_LIMIT_JMP_SEQ (the 8193 pending-state refusals) is the same kind of limit: raise it from the measured need plus headroom; the kernel hook now admits that define line too. Then build both kernels and images." Verification gets the longer loadtime budget through the existing driver option; timing retains the 900 s default. Class F is to be fixed in common generated B storage, without verifier logic changes.
+
+## COORDINATOR 2026-11-30T03:16Z — verification continuation (verbatim)
+
+COORDINATOR 2026-11-30T03:16Z. STOP belongs to the operator and the coordinator; the coordinator removed the one you wrote at 03:08Z. Operator rule "禁止有 lane 在等待": while the BCC job (PID 3091753) runs, keep working, and collect BCC in a later turn when it has ended. Work for now, verification only:
+1. arm64: the same off-stack simulator state for the ARM generation, then the ARM root and image for the coordinator to run the arm64 verified-path checks on the Sparks under KVM (write the exact Spark command and the files to copy into perf/spark-verify-request.md).
+2. Tetragon and Tracee on x86 after BCC: start their verified-path runs back to back on CPUs 16-19 (image SH) as soon as the guest is free, with the same 6-hour startup budget.
+3. test_progs: build it against the canonical kernel BTF; the SMC types come from the kernel's own vmlinux BTF (CONFIG_SMC or the generated vmlinux.h), with no kernel feature change; then run it and list pass, fail and skip, naming the tests that encode the old 512-byte and 1M limits.
+4. The kernel selftest programs through the five-step path (11-08: 1 of 239 reached native) rerun on x86 once 1-3 are moving.
+Performance stays frozen; the x86 performance version stays d29537538491.
