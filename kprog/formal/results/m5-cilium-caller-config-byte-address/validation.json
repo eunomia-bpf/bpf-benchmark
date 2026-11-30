@@ -1,0 +1,160 @@
+{
+  "scope": "Actual original header/separate borrowed pointer and tag-table loads derive current X8 source pointer/tag6 observation",
+  "parent_commit": "ca9328d5c5b5db7f312b6e01e3dda134b3cb814e",
+  "sources": {
+    "Arm64CiliumCallerConfigByteAddress": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteAddress.lean",
+      "sha256": "c21b47d6eb212daa6a8d0df08997a9f9bdb29938fac91c537deb9d087cd1e149"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-address/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-address/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8612160682678223,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress"
+      ],
+      "exit": 0,
+      "seconds": 2.213585138320923,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.725902795791626,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-address/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-address/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5189015865325928,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1859,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteAddress": [
+      "read8",
+      "base"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "e0b47645a63df5a56dbbc68120b48ab9174a231699ced8da80966d83e2d674d9",
+      "exit": 1,
+      "reason": "Actual Address1 derived actual X8 source/tag6 but subst does not normalize congrArg Prod.fst equality. Give that exact projection explicit Vptr=value type before subst, preserving same physical-address proof/defaults/no new premises. FULL original source/log/terminal preserved."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "82e0ad56daf972e71ec120d99df6d89ec21a46b7dff2382a864a4b1c16c3ae92",
+      "exit": 1,
+      "reason": "Actual Address2 passed typed value projection/subst; only source tag6 narrowing remains syntactically setWidth8(6#32) versus6#8. Add checked literal rfl normalization in that exact simpa; same tag-injection/address argument/default limits."
+    }
+  ],
+  "observations": "Actual original header/separate borrowed pointer and tag-table loads derive current X8 source pointer/tag6 observation. Current complete input31GPR/SP/vectors/NZCV/CODE9 relation plus actual source block origin derives native physicalX8 address; finite tag-width injection checked, no guessed native address or sourceblock=GOTpage equality. No afterRep/wholeLOAD/nativeagreement oracle. Actual invocation source Region/address map and remaining FFI/CBZ/wholeP/recount remain explicit M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

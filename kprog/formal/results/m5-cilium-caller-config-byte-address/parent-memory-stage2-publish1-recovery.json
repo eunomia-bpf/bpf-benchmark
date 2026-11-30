@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T00:43:20Z",
+  "old_status": {
+    "utc": "2026-11-30T00:41:52Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:41:52Z",
+      "state": "STOP-actual-finisher-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "7413df3d4d0b154363d2be3acd55f05290bf7edfa158e8b9bcd2f654fa5a5e0f",
+  "new_script_sha256": "1375940d0704057711113b98636dd8c33cec76ff4ccc1f0ae27993d273200966",
+  "new_parent_pid": 2909394,
+  "new_parent_controller": "stage2-publish1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteAddress": {
+      "path": "results/m5-cilium-caller-config-byte-address/Proof.lean",
+      "sha256": "e0b47645a63df5a56dbbc68120b48ab9174a231699ced8da80966d83e2d674d9"
+    }
+  },
+  "reason": "Memory2 four checks allPASS; normal git commit refused concurrent HEAD update by coordinator 8d300c68a, no owncommit. FULL HEADrace control/publisher/driver/phaseattempt preserved; normal publisher-only recovery (no proof-check/canonical/import replay). Reparent ONLY unrun source unchanged children to exact new controller/PID/status and same accepted direct2 parent log."
+}

@@ -1,0 +1,5 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress.read8
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress.read8
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress.base
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteAddress.base
