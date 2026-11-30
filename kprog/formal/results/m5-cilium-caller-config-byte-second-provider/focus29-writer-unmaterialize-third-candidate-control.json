@@ -1,0 +1,157 @@
+{
+  "utc": "2026-11-30T10:45:19.746283+00:00",
+  "module": "Arm64CiliumCallerMemoryWriterUnmaterialize",
+  "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+  "baseline_sha256": "9906747d49937db9b590173a5b1f63ef2817c4588ebe8743bb4404bbf7e21dcc",
+  "repaired_sha256": "e57b7d62bb274e7b3761aa6b66dd72d1692ac04454056f10ca74e3968fde1ae2",
+  "label": "cilium-writer-unmaterialize-repair3",
+  "edits": [
+    [
+      "  tags : CC.Stmt\n",
+      "  tags : CC.Stmt\n  unmatBody : CC.Stmt\n  payload : CC.Stmt\n"
+    ],
+    [
+      "    let body \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_75)) none",
+      "    let payload \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_76)) none) ``CC.Stmt.Ssequence 2\n    let unmat \u2190 peel payload[0]! ``CC.Stmt.Sloop 2\n    let body := unmat[0]!"
+    ],
+    [
+      "#[outer[1]!,stack[1]!,choose[1]!]",
+      "#[outer[1]!,stack[1]!,choose[1]!,unmat[0]!,payload[1]!]"
+    ],
+    [
+      "noncomputable def after : CC.Stmt :=\n  .Sloop s_trusted_arm64_arm64_sim_xdp_77 s_trusted_arm64_arm64_sim_xdp_78",
+      "noncomputable def body : CC.Stmt := parts.unmatBody\nnoncomputable def after : CC.Stmt := parts.payload"
+    ],
+    [
+      "(.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_75 s_trusted_arm64_arm64_sim_xdp_76) after)",
+      "(.Ssequence (.Sloop body .Sbreak) after)"
+    ],
+    [
+      "theorem body_source : s_trusted_arm64_arm64_sim_xdp_75 =",
+      "theorem body_source : body ="
+    ],
+    [
+      "theorem break_source : s_trusted_arm64_arm64_sim_xdp_76 = .Sbreak := rfl\n",
+      ""
+    ],
+    [
+      "source,guard_source,body_source,break_source,returnBody",
+      "source,guard_source,body_source,returnBody"
+    ],
+    [
+      "  tags : CC.Stmt\n  unmatBody : CC.Stmt\n  payload : CC.Stmt\n  stack : CC.Stmt\n  cold : CC.Stmt",
+      "  tags : CC.Stmt\n  stack : CC.Stmt\n  cold : CC.Stmt\n  unmatBody : CC.Stmt\n  payload : CC.Stmt"
+    ],
+    [
+      "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2",
+      "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel outer[1]! ``CC.Stmt.Ssequence 2"
+    ],
+    [
+      "#[outer[1]!,stack[1]!,choose[1]!,unmat[0]!,payload[1]!]",
+      "#[guarded[1]!,stack[1]!,choose[1]!,unmat[0]!,payload[1]!]"
+    ],
+    [
+      "theorem source : stage = .Ssequence\n",
+      "theorem source : stage = .Ssequence\n    (.Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip)\n    (.Ssequence\n"
+    ],
+    [
+      "    tags := rfl",
+      "      tags) := rfl"
+    ],
+    [
+      "private theorem tag4",
+      "private theorem zero_expr (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :\n    CC.doEvalExpr ge e le memory (.Econst_int (CC.Integers.Int.repr 0) CC.tint) =\n      some (.Vint (0#32)) := rfl\n\nprivate theorem tag4"
+    ],
+    [
+      "CC.doStep,tag4,tag10",
+      "CC.doStep,zero_expr,tag4,tag10"
+    ],
+    [
+      "InternalRun ge 35",
+      "InternalRun ge 38"
+    ],
+    [
+      "InternalRun ge 164",
+      "InternalRun ge 167"
+    ],
+    [
+      "original35-step RETURN",
+      "actual3-step prefix and35-step RETURN"
+    ]
+  ],
+  "return_valid_binding": {
+    "old": "_t'13863",
+    "new": "_t'13901",
+    "count": 8
+  },
+  "scope": "Bind existing Unmaterialize proof to actual Part00376 sequence: cache its original loop body and exact next volatile-payload loop, retain original cold branch, tag guard74,35-step RETURN10 valid1/no second provider call/base-base payload0/SAME word-store cache heap and164-step composition. Remove stale76=break lemma; actual increment remains literal Sbreak. No new execution/assumption/axiom/model/C/defaultlimits; FULLfocused29/ALLfailures archive required before edit. SourcePrefix finite69894 publication retained, no duplicate successful check. Actual stage inspection PASS confirms constant0 if/skip prefix. Correct stage outer-tail extraction and tags from guarded tail; prove its3actualsteps plus original35, public38 and composed167. No runtime/model/C/premise/limits change.",
+  "failed_first_candidate_sha256": "f86b5d1b6c2ab6c58e364023d3264190c8d99d3275cc45bbf98186591b4efed5",
+  "first_candidate_failure": {
+    "receipt": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+      ],
+      "exit": 1,
+      "seconds": 94.05733585357666,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "source_sha256": "f86b5d1b6c2ab6c58e364023d3264190c8d99d3275cc45bbf98186591b4efed5",
+    "reason": "Parts fields inserted after tags but extracted arguments appended after stack/cold; correct declaration order to tags/stack/cold/unmatBody/payload."
+  },
+  "failed_second_candidate_sha256": "b1a95b6ada129f4efc25fd1872ba61abc530520f6251b45a15e219a1137bd653",
+  "current_fix_count": 9,
+  "second_candidate_failure": {
+    "receipt": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+      ],
+      "exit": 1,
+      "seconds": 93.20601749420166,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "source_sha256": "b1a95b6ada129f4efc25fd1872ba61abc530520f6251b45a15e219a1137bd653",
+    "reason": "Actual Word.after starts with constant0 if/skip, then guarded unmaterialization; preserve three actual steps and count38=3+35,167=129+38."
+  }
+}

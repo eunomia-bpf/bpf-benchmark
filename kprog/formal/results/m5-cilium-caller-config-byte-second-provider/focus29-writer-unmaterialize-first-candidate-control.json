@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T10:45:19.746283+00:00",
+  "module": "Arm64CiliumCallerMemoryWriterUnmaterialize",
+  "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+  "baseline_sha256": "9906747d49937db9b590173a5b1f63ef2817c4588ebe8743bb4404bbf7e21dcc",
+  "repaired_sha256": "f86b5d1b6c2ab6c58e364023d3264190c8d99d3275cc45bbf98186591b4efed5",
+  "label": "cilium-writer-unmaterialize-repair1",
+  "edits": [
+    [
+      "  tags : CC.Stmt\n",
+      "  tags : CC.Stmt\n  unmatBody : CC.Stmt\n  payload : CC.Stmt\n"
+    ],
+    [
+      "    let body \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_75)) none",
+      "    let payload \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_76)) none) ``CC.Stmt.Ssequence 2\n    let unmat \u2190 peel payload[0]! ``CC.Stmt.Sloop 2\n    let body := unmat[0]!"
+    ],
+    [
+      "#[outer[1]!,stack[1]!,choose[1]!]",
+      "#[outer[1]!,stack[1]!,choose[1]!,unmat[0]!,payload[1]!]"
+    ],
+    [
+      "noncomputable def after : CC.Stmt :=\n  .Sloop s_trusted_arm64_arm64_sim_xdp_77 s_trusted_arm64_arm64_sim_xdp_78",
+      "noncomputable def body : CC.Stmt := parts.unmatBody\nnoncomputable def after : CC.Stmt := parts.payload"
+    ],
+    [
+      "(.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_75 s_trusted_arm64_arm64_sim_xdp_76) after)",
+      "(.Ssequence (.Sloop body .Sbreak) after)"
+    ],
+    [
+      "theorem body_source : s_trusted_arm64_arm64_sim_xdp_75 =",
+      "theorem body_source : body ="
+    ],
+    [
+      "theorem break_source : s_trusted_arm64_arm64_sim_xdp_76 = .Sbreak := rfl\n",
+      ""
+    ],
+    [
+      "source,guard_source,body_source,break_source,returnBody",
+      "source,guard_source,body_source,returnBody"
+    ]
+  ],
+  "return_valid_binding": {
+    "old": "_t'13863",
+    "new": "_t'13901",
+    "count": 8
+  },
+  "scope": "Bind existing Unmaterialize proof to actual Part00376 sequence: cache its original loop body and exact next volatile-payload loop, retain original cold branch, tag guard74,35-step RETURN10 valid1/no second provider call/base-base payload0/SAME word-store cache heap and164-step composition. Remove stale76=break lemma; actual increment remains literal Sbreak. No new execution/assumption/axiom/model/C/defaultlimits; FULLfocused29/ALLfailures archive required before edit. SourcePrefix finite69894 publication retained, no duplicate successful check."
+}
