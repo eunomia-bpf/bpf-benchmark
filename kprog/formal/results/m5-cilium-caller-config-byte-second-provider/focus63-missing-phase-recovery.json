@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-30T16:56:00.726323+00:00",
+  "reason": "Fullfocus62negative125.60604000091553s Provider+ALLreportedWriterMask19 archivedbeforeedit. FIRSTdirectPASS2.836752414703369s actualmask556-action557-558-allones497; same31mask34store52addresswrite-width8-alignedindex24-arbitraryword-currentheap-alloriginalcoldbranches-five-tempframe-currentrights-derivedrealstore. Onlymissing63/root/public afterSAME143080actualpublication and audit; retainDirect2/allnegative1..62/currentrecovery-awareaudit/independentrecoveryjsoncheck/no acceptedcheck replay.",
+  "negative": {
+    "utc": "2026-11-30T16:54:02.799554+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 125.60604000091553,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVSTPWriterMask19": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean",
+        "sha256": "2389d396ad04c5be725267bef81caaa60566bc7df9d253c07a0082f656569af3"
+      }
+    },
+    "log_sha256": "a27173caef614037780fe3a53c31313c88a490aee23f00035384855933f8d9d7"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVSTPWriterMask19": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean",
+      "sha256": "72fb71b37ec4c867f34a5b2d65154e78f3f0a8df612315239398a3bcdc1bb10b"
+    }
+  },
+  "direct_checks": {
+    "mov_stp_writer_mask19_repair": "cilium-mov-stp-writer-mask19-repair1"
+  },
+  "actual_dependencies": {
+    "actual_writer_address19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress19.lean",
+      "sha256": "afd6dd6d575482c7aec7b759b4c6d76f1c1cec39bbf14cf1e367d6315fe19541"
+    },
+    "actual_writer_word19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord19.lean",
+      "sha256": "5a02df08b524f73607ee7518162210541fc4948a834835ab7a70f25951315997"
+    },
+    "actual_tag19": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "required_repair_phases": [
+    "provider-mov-stp-writer-mask19-repair-20261130"
+  ],
+  "finisher_sha256": "c6569590b02a181af60ae47ce39cf9a599f849d5bce395263636368ead801ffe",
+  "collector_sha256": "5c71935fcae1156906ba28ed7934b5a6dff6bfad3f42c60056ee633c47bf65d1",
+  "prior_collector_sha256": "1577bf3359f86ad2c2b9901cd36ad0c198a7ac3603a1a243fa4ce7c937aeefd8",
+  "controller_sha256": "6ac404fd9d89352c50138b7227f17009f9b34538ca0977c742444498a8444293",
+  "repair_launch": {
+    "utc": "2026-11-30T16:54:02.742502+00:00",
+    "pid": 143080,
+    "script": "repair-mov-stp-writer-mask19-after-focus62-local.py",
+    "script_sha256": "2fa9e83cf4bf6240019b8b2a93c63adb615921cea8aeabaad7da9a527aae3e9d",
+    "publisher_sha256": "019bd35a60c817c2b0fd220063388e30e55bbbb0474e3d1b19629ace4132b5f7",
+    "parent_pid": 141274
+  },
+  "prior_controller": "stage2-focus62",
+  "publication_recovery_retained": {
+    "utc": "2026-11-30T12:28:48.746672+00:00",
+    "commit": "1be99df135783174867142da8576564894f28d80",
+    "paths": [
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+      "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-table-writes-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/cilium-linked-helper-setup-repair1.log.gz",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus35-linked-table-helper-repair-control.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-repair-validation.json",
+      "kprog/formal/results/m5-cilium-caller-config-byte-second-provider/linked-table-helper-publication-recovery.json"
+    ],
+    "pushed_ancestor": true,
+    "owned_HEAD_index_work_equal": true,
+    "shared_staged_equal": true,
+    "shared_staged_equal_scope": "all nonownedindexrows preserved; already-stagedownedrows delivered",
+    "private_index_removed": true,
+    "shared_index_unchanged_during_cleanup": true,
+    "publication_recovery": "provider-linked-table-helper-republish-20261130",
+    "original_proof_commit": "3a2b8ef3291ec8ba3003998c03a048a9fafed30f",
+    "finished_original_index_archive_sha256": "2b23a7aa4e12f9b90a97424e1c4630055756c37e8e5d457a8b3298881dad0108"
+  }
+}

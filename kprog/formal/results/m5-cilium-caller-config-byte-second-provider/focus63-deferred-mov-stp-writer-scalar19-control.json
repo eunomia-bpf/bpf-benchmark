@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-30T16:58:00.206062+00:00",
+  "parent_pid": 143724,
+  "parent_controller": "stage2-focus63",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterScalar19",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean",
+      "baseline_sha256": "cf7981e98c2781fd438f9afaf8427fbf9a151af20d8b16813b9f086241a3f3f1",
+      "label": "cilium-mov-stp-writer-scalar19-repair1",
+      "bindings": {
+        "theorem source : stage = .Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)\n        (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)\n        (.Sset _t'560 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))\n        (.Sset _t'560 (.Ecast\n          (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)\n            (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))\n      (.Sifthenelse (.Etempvar _t'560 CC.tint) parts.tagged .Sskip)) after := rfl\n\n": {
+          "new": "theorem source : stage = .Ssequence\n    (.Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip)\n    (.Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)\n        (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)\n        (.Sset _t'562 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))\n        (.Sset _t'562 (.Ecast\n          (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)\n            (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))\n      (.Sifthenelse (.Etempvar _t'562 CC.tint) parts.tagged .Sskip)) after) := rfl\n\n",
+          "count": 1
+        },
+        "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel outer[0]! ``CC.Stmt.Ssequence 2": {
+          "new": "    let outer \u2190 peel original ``CC.Stmt.Ssequence 2\n    let tail \u2190 peel outer[1]! ``CC.Stmt.Ssequence 2\n    let guarded \u2190 peel tail[0]! ``CC.Stmt.Ssequence 2",
+          "count": 1
+        },
+        "#[branch[1]!,outer[1]!]": {
+          "new": "#[branch[1]!,tail[1]!]",
+          "count": 1
+        },
+        "_t'560": {
+          "new": "_t'562",
+          "count": 5
+        },
+        "Only t560 changes": {
+          "new": "Only t562 changes",
+          "count": 1
+        },
+        "InternalRun ge 7 ": {
+          "new": "InternalRun ge 10 ",
+          "count": 1
+        },
+        "InternalRun ge 41": {
+          "new": "InternalRun ge 44",
+          "count": 1
+        },
+        "private theorem temp_value (": {
+          "new": "private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :\n    CC.doEvalExpr ge e le memory (.Econst_int (CC.Integers.Int.repr 0) CC.tint) =\n      some (.Vint (0#32)) := rfl\nprivate theorem zero_type :\n    CC.typeof (.Econst_int (CC.Integers.Int.repr 0) CC.tint) = CC.tint := rfl\n\nprivate theorem temp_value (",
+          "count": 1
+        },
+        "CC.doStep,tag4,tag10,temp_value,": {
+          "new": "CC.doStep,zero_value,zero_type,tag4,tag10,temp_value,",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_word19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord19.lean",
+      "sha256": "5a02df08b524f73607ee7518162210541fc4948a834835ab7a70f25951315997"
+    },
+    "writer_mask19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean",
+      "sha256": "72fb71b37ec4c867f34a5b2d65154e78f3f0a8df612315239398a3bcdc1bb10b"
+    },
+    "actual_poststore_branch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus63 negative4.665586948394775s reports MOVSTPWriterScalar19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL5631charScalar19/all3errors/currentWord19fast-tail and actualPart005575/guard498. ActualWord19.after is Ssequence constant0if-skip (Ssequence scalar-pair tags); peel extra tail and retain actualcompletebranch. Bind5old560temps to562 pluscomment; accountactual3constant0if-skip steps scalar10=7+3/frommask44=34+10. Same realtag0 rejects4-and10/unmaterialization-payloadbranch skipped/currentwholeheap/postwordstoreframe/currentallocation-writable-rights/originalcoldbranches/single-tempframe/callercontinuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "551b1730906310c73b83f96bcd9add3bd8314fedbf8b16645dc103ec62ac4b63",
+  "publisher_sha256": "a0fdab6d4cae7fa72db348a80642615a603f0506a706298c84ea072e79f6e9a6"
+}
