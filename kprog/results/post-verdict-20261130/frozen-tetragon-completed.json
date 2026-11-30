@@ -1,0 +1,2092 @@
+{
+  "captured": "2026-11-30T08:51:42.766063+00:00",
+  "followed": "COORDINATOR2026-11-30T08:16Z: preserve31173/34331 and collect existing results",
+  "scope": "Read-only partial evidence from unchanged running frozen check31173; no new run/framework/settings/producer change",
+  "run": "corpus/results/x86_kvm_corpus_20261130_072342_023852",
+  "measurement_done": [
+    {
+      "app": "tetragon/observer",
+      "event": "measurement_done",
+      "phase": "baseline",
+      "runner": "tetragon",
+      "status": "ok"
+    },
+    {
+      "app": "tetragon/observer",
+      "event": "measurement_done",
+      "phase": "post_rejit",
+      "runner": "tetragon",
+      "status": "ok"
+    }
+  ],
+  "framework_app_result_exists": true,
+  "framework_result": {
+    "bpf_stats": true,
+    "generated_at": "2026-11-30T08:50:17.690169+00:00",
+    "kinsn_modules": {
+      "captured_at": "2026-11-30T07:23:42.040862+00:00",
+      "expected_modules": [
+        "bpf_x86_native_lab"
+      ],
+      "module_load": {
+        "expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "failed_modules": [],
+        "invoked_at": "2026-11-30T07:23:42.040733+00:00",
+        "loaded_count": 1,
+        "loaded_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "loader": "runner.libs.kinsn.load_kinsn_modules",
+        "module_dir": "/artifacts/kinsn",
+        "newly_loaded_modules": [],
+        "snapshot_after": {
+          "captured_at": "2026-11-30T07:23:42.040721+00:00",
+          "expected_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "loaded_bpf_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "missing_expected_modules": [],
+          "raw_output": "bpf_x86_native_lab    487424  0",
+          "resident_expected_modules": [
+            "bpf_x86_native_lab"
+          ],
+          "source": "lsmod"
+        },
+        "status": "ok",
+        "total_count": 1
+      },
+      "module_snapshot_before_rejit": {
+        "captured_at": "2026-11-30T07:23:42.035983+00:00",
+        "expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "loaded_bpf_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "missing_expected_modules": [],
+        "raw_output": "bpf_x86_native_lab    487424  0",
+        "resident_expected_modules": [
+          "bpf_x86_native_lab"
+        ],
+        "source": "lsmod"
+      }
+    },
+    "manifest": "/workspaces/repository/corpus/config/macro_apps.yaml",
+    "samples": 1,
+    "skip_rejit": true,
+    "status": "ok",
+    "suite_name": "macro_apps",
+    "warmups": 1,
+    "workload_only": false,
+    "workload_seconds": 10.0
+  },
+  "progress": {
+    "completed_at": "2026-11-30T08:50:17.690192+00:00",
+    "status": "completed",
+    "suite": "corpus"
+  },
+  "native_replacements": 92,
+  "per_program": [
+    {
+      "guest_seconds": 151.329516,
+      "pid": 1940,
+      "tid": 1952,
+      "name": "event_exit_acct",
+      "source": {
+        "fd": 71,
+        "id": 333,
+        "type": 2,
+        "name": "event_exit_acct"
+      },
+      "native": {
+        "fd": 115,
+        "id": 334,
+        "type": 2,
+        "name": "event_exit_acct"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_fd952be944ee25b7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 152.899677,
+      "pid": 1940,
+      "tid": 1952,
+      "name": "event_exit_disa",
+      "source": {
+        "fd": 71,
+        "id": 335,
+        "type": 2,
+        "name": "event_exit_disa"
+      },
+      "native": {
+        "fd": 117,
+        "id": 336,
+        "type": 2,
+        "name": "event_exit_disa"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_195a4d63b0c04438.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 158.485453,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "event_wake_up_n",
+      "source": {
+        "fd": 75,
+        "id": 337,
+        "type": 2,
+        "name": "event_wake_up_n"
+      },
+      "native": {
+        "fd": 118,
+        "id": 338,
+        "type": 2,
+        "name": "event_wake_up_n"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_a1f762387805ac31.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 161.927354,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "event_execve",
+      "source": {
+        "fd": 87,
+        "id": 339,
+        "type": 5,
+        "name": "event_execve"
+      },
+      "native": {
+        "fd": 135,
+        "id": 342,
+        "type": 5,
+        "name": "event_execve"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_5189642f9c7cdc83.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 165.055366,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "execve_rate",
+      "source": {
+        "fd": 87,
+        "id": 343,
+        "type": 5,
+        "name": "execve_rate"
+      },
+      "native": {
+        "fd": 138,
+        "id": 344,
+        "type": 5,
+        "name": "execve_rate"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_6a85a5edd3ebdaa4.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 166.74447,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "execve_send",
+      "source": {
+        "fd": 87,
+        "id": 345,
+        "type": 5,
+        "name": "execve_send"
+      },
+      "native": {
+        "fd": 134,
+        "id": 346,
+        "type": 5,
+        "name": "execve_send"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_bdd1381dcb348ceb.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 168.384247,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "tg_kp_bprm_comm",
+      "source": {
+        "fd": 54,
+        "id": 347,
+        "type": 2,
+        "name": "tg_kp_bprm_comm"
+      },
+      "native": {
+        "fd": 100,
+        "id": 348,
+        "type": 2,
+        "name": "tg_kp_bprm_comm"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_4dc855a24872a49d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 169.475879,
+      "pid": 1940,
+      "tid": 1947,
+      "name": "execve_map_upda",
+      "source": {
+        "fd": 61,
+        "id": 349,
+        "type": 1,
+        "name": "execve_map_upda"
+      },
+      "native": {
+        "fd": 114,
+        "id": 350,
+        "type": 1,
+        "name": "execve_map_upda"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_17eae63cb6f618ea.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 172.574118,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 152,
+        "id": 353,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 221,
+        "id": 354,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_d3ba073548b19bcc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 500.44881,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 152,
+        "id": 355,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 225,
+        "id": 356,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_1dbfd0b971d59f81.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 581.672586,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 147,
+        "id": 357,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 227,
+        "id": 358,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_7f74d1688de17faf.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 583.49903,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 4,
+        "id": 359,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 229,
+        "id": 360,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_e7652fec3f493a68.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 588.026735,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 152,
+        "id": 361,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 230,
+        "id": 362,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_9eca80c4cc4344d2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 589.783262,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 152,
+        "id": 363,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 231,
+        "id": 364,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_998aefe9625cdb1b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 591.889135,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 152,
+        "id": 365,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 235,
+        "id": 366,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_39182741bf6d9a31.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 593.597255,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 163,
+        "id": 367,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 233,
+        "id": 368,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_bdab8c4cb0292134.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 595.513918,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 163,
+        "id": 369,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 235,
+        "id": 370,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_280d4fa1bac3bf74.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 912.528651,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 163,
+        "id": 371,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 237,
+        "id": 372,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_9713235f0ad94b4b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 916.142731,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 163,
+        "id": 373,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 238,
+        "id": 374,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_582608fff4d47394.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 918.441668,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 163,
+        "id": 375,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 239,
+        "id": 376,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_3e31bf3530e83e40.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1000.107388,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 151,
+        "id": 377,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 243,
+        "id": 378,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_e50d5c6a0204b92d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1001.71077,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 151,
+        "id": 379,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 242,
+        "id": 380,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_25c03e0663710bde.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1005.372336,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 174,
+        "id": 381,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 242,
+        "id": 382,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_3c52934e0bb4d18a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1007.048193,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 4,
+        "id": 383,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 245,
+        "id": 384,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_8a36705a231cb120.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1009.338333,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 174,
+        "id": 385,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 244,
+        "id": 386,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_7a28b2aea76bf005.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1010.947676,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 174,
+        "id": 387,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 247,
+        "id": 388,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_efeb1366d39e9231.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1092.846994,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 145,
+        "id": 389,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 251,
+        "id": 390,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_04411f001e762bc6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1416.102036,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 174,
+        "id": 391,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 253,
+        "id": 392,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_a7e35cda03490f2c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1418.030473,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 4,
+        "id": 393,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 255,
+        "id": 394,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_df5e7a4c598f13d6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1421.180619,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 307,
+        "id": 395,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 373,
+        "id": 396,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_342c61c5d832af12.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1423.062608,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 304,
+        "id": 397,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 377,
+        "id": 398,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_b0ea9d08679fc0fc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1424.860114,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 304,
+        "id": 399,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 376,
+        "id": 400,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_98075a03a93f9baa.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1747.061478,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 304,
+        "id": 401,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 381,
+        "id": 402,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_4235e01f1f3635a4.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1828.56239,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 304,
+        "id": 403,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 384,
+        "id": 404,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_8b6134493a98bed2.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1832.225237,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 307,
+        "id": 405,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 385,
+        "id": 406,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_e7943a2362553758.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1834.351246,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 307,
+        "id": 407,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 387,
+        "id": 408,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_5aa8c021ca0997cc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1835.944113,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 302,
+        "id": 409,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 379,
+        "id": 410,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_5c086eccf1c2847a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 1839.991944,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 302,
+        "id": 411,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 382,
+        "id": 412,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_fdb2411faa24cd48.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2175.209825,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 302,
+        "id": 413,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 384,
+        "id": 414,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_2349a1178277f6e7.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2233.819729,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 302,
+        "id": 415,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 387,
+        "id": 416,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_c71c2b07def34a5f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2565.848751,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 323,
+        "id": 417,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 391,
+        "id": 418,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_5951a6d71313cb2d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2568.174877,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 323,
+        "id": 419,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 390,
+        "id": 420,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_f094bdee9b6b5057.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2654.029835,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 323,
+        "id": 421,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 396,
+        "id": 422,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_9c6a38cce3a9e700.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2655.759622,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 4,
+        "id": 423,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 397,
+        "id": 424,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_deb82975205cfafc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2657.409443,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 301,
+        "id": 425,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 395,
+        "id": 426,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_1a9e09c06cb67d7a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2659.402554,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 301,
+        "id": 427,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 401,
+        "id": 428,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_59059f50cf77ac95.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2663.084299,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 323,
+        "id": 429,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 403,
+        "id": 430,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_3dcf8d5fd8084bcd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2746.885245,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 333,
+        "id": 431,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 402,
+        "id": 432,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_f67da11c23811de9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2748.607286,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 333,
+        "id": 433,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 403,
+        "id": 434,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_081be408b26b3bce.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 2750.970309,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 333,
+        "id": 435,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 401,
+        "id": 436,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_0039a282d23f44e8.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3073.539709,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 322,
+        "id": 437,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 407,
+        "id": 438,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_0e168f1de869497c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3075.529289,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 322,
+        "id": 439,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 409,
+        "id": 440,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_7e5607dee219bdbc.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3077.168212,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 322,
+        "id": 441,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 408,
+        "id": 442,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_32cf2dcfdbeda628.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3080.822653,
+      "pid": 1940,
+      "tid": 1953,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 333,
+        "id": 443,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 413,
+        "id": 444,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_34257ed80ca62951.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3082.867664,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 526,
+        "id": 445,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 592,
+        "id": 446,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_63c8a312278bbef5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3085.253529,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 526,
+        "id": 447,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 594,
+        "id": 448,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_333bf9dbb9d9b5f8.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3404.166482,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 523,
+        "id": 449,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 598,
+        "id": 450,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_9b372f52a824b730.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3407.852492,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 523,
+        "id": 451,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 600,
+        "id": 452,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_65df2fc465515f86.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3489.491439,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 523,
+        "id": 453,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 603,
+        "id": 454,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_36526343dd688681.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3491.306725,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 523,
+        "id": 455,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 604,
+        "id": 456,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_e33edb668b38a2f1.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3493.344657,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 523,
+        "id": 457,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 606,
+        "id": 458,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_3fa5dd5b02e9fd65.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3834.717755,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 521,
+        "id": 459,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 599,
+        "id": 460,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_27ad881421df893e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3838.062458,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 521,
+        "id": 461,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 601,
+        "id": 462,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_11a2284bed8273a0.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3893.008953,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 520,
+        "id": 463,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 604,
+        "id": 464,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_fe490082e6a9db21.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3894.638636,
+      "pid": 1940,
+      "tid": 1950,
+      "name": "generic_retkpro",
+      "source": {
+        "fd": 520,
+        "id": 465,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "native": {
+        "fd": 598,
+        "id": 466,
+        "type": 2,
+        "name": "generic_retkpro"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_52e359b5c0550399.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 3897.031244,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 542,
+        "id": 467,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 608,
+        "id": 468,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_5229b85f2e4a872b.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4214.643569,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 469,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 612,
+        "id": 470,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_db8f427fc186d69a.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4294.884416,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 471,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 615,
+        "id": 472,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_c026b98f6a2dc833.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4296.889089,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 473,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 616,
+        "id": 474,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_0b9fa5d084e823fd.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4300.587122,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 475,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 618,
+        "id": 476,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_f7f75b0f2707c4c5.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4302.350236,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 477,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 620,
+        "id": 478,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_b08e1675fbe9bc7c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4304.043388,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 541,
+        "id": 479,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 619,
+        "id": 480,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_869ff53c03f5f7c9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4617.392619,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 552,
+        "id": 481,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 620,
+        "id": 482,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_31d5fd92a8150170.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4619.769705,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 552,
+        "id": 483,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 619,
+        "id": 484,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_7d1b0fe35849838f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4623.488124,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 518,
+        "id": 485,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 624,
+        "id": 486,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_6d2d42f6800cf481.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4625.258402,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 518,
+        "id": 487,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 626,
+        "id": 488,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_732604358936eaac.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4627.275403,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 518,
+        "id": 489,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 628,
+        "id": 490,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_21dff63013f19b87.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4628.970889,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 518,
+        "id": 491,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 627,
+        "id": 492,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_1fd5dc1859dfc89c.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4708.539523,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 518,
+        "id": 493,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 633,
+        "id": 494,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_73b19fc8c60e07d3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4789.317577,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 562,
+        "id": 495,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 631,
+        "id": 496,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_34fa9eb437899504.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4794.469509,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 562,
+        "id": 497,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 629,
+        "id": 498,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_82a53696a893cd3f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4797.515305,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 562,
+        "id": 499,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 632,
+        "id": 500,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_84c778906c984315.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4800.456082,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 562,
+        "id": 501,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 636,
+        "id": 502,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_45bbd11ec7451fa1.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 4808.234926,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 561,
+        "id": 503,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 638,
+        "id": 504,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_1d221f8007e6eba6.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5129.555332,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 562,
+        "id": 505,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 640,
+        "id": 506,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_86d4948010677db9.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5131.354177,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 23,
+        "id": 507,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 639,
+        "id": 508,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_cadb8229a22fee1e.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5215.988685,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 509,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 639,
+        "id": 510,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_8c6b36f57d38ea7f.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5218.036825,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 511,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 640,
+        "id": 512,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_3e69a18cc576f857.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5221.797551,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 513,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 642,
+        "id": 514,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_37ec419bcc334306.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5224.183058,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 515,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 641,
+        "id": 516,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_6c05db6c91da10f3.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5225.883452,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 517,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 644,
+        "id": 518,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_c80305b2b062bf4d.bpf",
+      "b_stock_passed": null
+    },
+    {
+      "guest_seconds": 5227.667064,
+      "pid": 1940,
+      "tid": 1948,
+      "name": "generic_kprobe_",
+      "source": {
+        "fd": 570,
+        "id": 519,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "native": {
+        "fd": 648,
+        "id": 520,
+        "type": 2,
+        "name": "generic_kprobe_"
+      },
+      "manifest": "/opt/bpf-benchmark/native-bpf/x86_64/tetragon/manifest.json",
+      "source_file": "/tmp/bpfrejit_1940_8e3bba4c3a32e133.bpf",
+      "b_stock_passed": null
+    }
+  ],
+  "retained_b_verdict_records": 0,
+  "b_verdict_interpretation": "Unknown: old13bc image stderr verdict not retained; queued69150cf7 fix not yet built into this image. P installs and measurement ok do not establish B verdicts.",
+  "app_exit_code": 0,
+  "controller_status": {
+    "frozen-check-retry-20261130T071200Z": {
+      "pid": 31173,
+      "status": null,
+      "started": "2026-11-30T07:12:00.123505+00:00",
+      "finished": null
+    },
+    "retained-log-build-20261130T072419Z": {
+      "pid": 34331,
+      "status": null,
+      "started": "2026-11-30T07:24:19.722527+00:00",
+      "finished": null
+    }
+  },
+  "files": {
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/details/apps/tetragon__observer.json": {
+      "bytes": 59243,
+      "sha256": "44763c34fbadfebd9c22420e9f34105419d24d41b7c85e1aa4f8b0a8b176903d"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/details/progress.json": {
+      "bytes": 103,
+      "sha256": "2f4c3771e2549c0d1543a153c746f2fe2d8b98ddf372090204438bee7a60967b"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/details/result.json": {
+      "bytes": 1758,
+      "sha256": "154f57ec09ef2bc5f2fe8a934fd4f3b4c4fc621fce1ba2dbe55c64da66718c58"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/details/shim-logs/tetragon__observer.baseline.log": {
+      "bytes": 1033398,
+      "sha256": "fea3bb8d2bb9f7555104e1270431e7c726b3cd36c2afaaed90213a9f11e8ec4f"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/details/shim-logs/tetragon__observer.post_rejit.log": {
+      "bytes": 467784,
+      "sha256": "d7a3225de033fa8c180ab8818face95da268b05b9276bc7b099c9b72d5377ff9"
+    },
+    "corpus/results/x86_kvm_corpus_20261130_072342_023852/metadata.json": {
+      "bytes": 985,
+      "sha256": "052c913000c7d74023c0e6d9798db7300111bb4e09431d2db9e980749c260fe2"
+    },
+    "/workspaces/kprog-raw/one-image-runs/check.log": {
+      "bytes": 17621,
+      "sha256": "c47d48f54a3c542285bcfb01ef42e8f45e4f044074520ce79f31d2eb35ebad5f"
+    },
+    "/workspaces/kprog-raw/one-image-runs/20261130T072206Z-check-tetragon_observer.log": {
+      "bytes": 4061,
+      "sha256": "75b2afb2f539f0010eaceda495c850fb2a44ca1ac3e7b826d48623e2352d15b2"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/frozen-check-retry-20261130T071200Z/controller.json": {
+      "bytes": 7562,
+      "sha256": "32c136992bef97febe8198f408a825969726ac4e6964a472edb74472f78dc1f0"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/retained-log-build-20261130T072419Z/controller.json": {
+      "bytes": 1258,
+      "sha256": "994ac5f8a0bd6123d4ffc027ffd2375a5309124ccc02d2412d927822f08b8365"
+    },
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/retained-log-build-20261130T072419Z/build.log": {
+      "bytes": 175,
+      "sha256": "500f4f26e702e4ef184326eb6cc623954d73e875174ed2719ec56227b918912c"
+    }
+  },
+  "full_logs_sha256": "730ff3427c2e640fbda843c6e58c7878c056efaeb2fafcb9e73c888a3f4c861a",
+  "limitations": "Tetragon final application result and frozen entry rc0 are complete; all-six controller still running. No B-verdict or crash-free/safety claim. Timing values from functional check are diagnostics only."
+}
