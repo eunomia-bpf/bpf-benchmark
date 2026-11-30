@@ -23,7 +23,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual caller memory-offset prefix changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_578)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_580)) none
     let outer ← peel original ``CC.Stmt.Ssequence 2
     let loop ← peel outer[0]! ``CC.Stmt.Sloop 2
     let b0 ← peel loop[0]! ``CC.Stmt.Ssequence 2
@@ -35,7 +35,7 @@ private noncomputable def parts : Parts := by
     Lean.Elab.Tactic.closeMainGoal `actual_mem_offset_prefix
       (← Lean.Meta.mkAppM ``Parts.mk #[outer[1]!,b0[0]!,b1[0]!,b2[0]!,b3[0]!,b4[0]!,choose[1]!,b4[1]!])
 
-noncomputable def stage : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_578
+noncomputable def stage : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_580
 noncomputable def rest : CC.Stmt := parts.rest
 private noncomputable def hasSetup : CC.Stmt := parts.hasSetup
 private noncomputable def sourceSetup : CC.Stmt := parts.sourceSetup
@@ -49,14 +49,14 @@ noncomputable def body : CC.Stmt := .Ssequence hasSetup (.Ssequence sourceSetup
 theorem source : stage = .Ssequence (.Sloop body .Sbreak) rest := rfl
 private theorem has_source : hasSetup = .Ssequence
     (.Sifthenelse (.Ebinop .One (.Econst_int (255#32) CC.tuint) (.Econst_int (255#32) CC.tuint) CC.tint)
-      (.Sset _t'525 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
-      (.Sset _t'525 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint)))
-    (.Sset ___a64_mbo_has_index__9 (.Ecast (.Ecast (.Etempvar _t'525 CC.tint) CC.tuchar) CC.tuchar)) := rfl
+      (.Sset _t'527 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
+      (.Sset _t'527 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint)))
+    (.Sset ___a64_mbo_has_index__9 (.Ecast (.Ecast (.Etempvar _t'527 CC.tint) CC.tuchar) CC.tuchar)) := rfl
 private theorem source_source : sourceSetup = .Ssequence
     (.Sifthenelse (.Etempvar ___a64_mbo_has_index__9 CC.tuchar)
-      (.Sset _t'526 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-      (.Sset _t'526 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
-    (.Sset ___a64_mbo_isrc__9 (.Ecast (.Ecast (.Etempvar _t'526 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
+      (.Sset _t'528 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+      (.Sset _t'528 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
+    (.Sset ___a64_mbo_isrc__9 (.Ecast (.Ecast (.Etempvar _t'528 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
 private theorem imm_source : immSet =
     .Sset ___a64_mbo_imm__9 (.Econst_long (16#64) CC.tulong) := rfl
 private theorem index_source : indexSet =
@@ -69,9 +69,9 @@ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_mbo_index__9 (CC.Val.Vlong (0#64))
     (CC.PTree.set ___a64_mbo_imm__9 (CC.Val.Vlong (16#64))
       (CC.PTree.set ___a64_mbo_isrc__9 (CC.Val.Vint (1#32))
-        (CC.PTree.set _t'526 (CC.Val.Vint (1#32))
+        (CC.PTree.set _t'528 (CC.Val.Vint (1#32))
           (CC.PTree.set ___a64_mbo_has_index__9 (CC.Val.Vint (0#32))
-            (CC.PTree.set _t'525 (CC.Val.Vint (0#32)) le)))))
+            (CC.PTree.set _t'527 (CC.Val.Vint (0#32)) le)))))
 
 private theorem temp_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (id : CC.Ident) (ty : CC.Ty) :
@@ -88,14 +88,14 @@ private theorem one_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (mem
     CC.doEvalExpr world e le memory (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint) =
       some (.Vint (1#32)) := rfl
 private theorem has_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'525 = some (.Vint (0#32))) :
-    CC.doEvalExpr world e le memory (.Ecast (.Ecast (.Etempvar _t'525 CC.tint) CC.tuchar) CC.tuchar) =
+    (read : le.get _t'527 = some (.Vint (0#32))) :
+    CC.doEvalExpr world e le memory (.Ecast (.Ecast (.Etempvar _t'527 CC.tint) CC.tuchar) CC.tuchar) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem isrc_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'526 = some (.Vint (1#32))) :
-    CC.doEvalExpr world e le memory (.Ecast (.Ecast (.Etempvar _t'526 CC.tuint) CC.tuchar) CC.tuchar) =
+    (read : le.get _t'528 = some (.Vint (1#32))) :
+    CC.doEvalExpr world e le memory (.Ecast (.Ecast (.Etempvar _t'528 CC.tuint) CC.tuchar) CC.tuchar) =
       some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -118,18 +118,18 @@ private theorem bool_zero (memory : CC.Mem) :
 
 /-- The six actual assignments retain every other temporary lookup. -/
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ _t'525) (h1 : id ≠ ___a64_mbo_has_index__9) (h2 : id ≠ _t'526)
+    (h0 : id ≠ _t'527) (h1 : id ≠ ___a64_mbo_has_index__9) (h2 : id ≠ _t'528)
     (h3 : id ≠ ___a64_mbo_isrc__9) (h4 : id ≠ ___a64_mbo_imm__9) (h5 : id ≠ ___a64_mbo_index__9) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mbo_index__9 id _ _ (Ne.symm h5),
     CC.PTree.gso ___a64_mbo_imm__9 id _ _ (Ne.symm h4),
     CC.PTree.gso ___a64_mbo_isrc__9 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'526 id _ _ (Ne.symm h2),
+    CC.PTree.gso _t'528 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_mbo_has_index__9 id _ _ (Ne.symm h1),
-    CC.PTree.gso _t'525 id _ _ (Ne.symm h0)]
+    CC.PTree.gso _t'527 id _ _ (Ne.symm h0)]
 
-/-- Actual first STP immediate16/index0 inputs, before its distinct original numeric computation. -/
+/-- Actual second STP immediate16/index0 inputs, before its distinct original numeric computation. -/
 theorem values (le : CC.TempEnv) :
     (resultEnv le).get ___a64_mbo_has_index__9 = some (.Vint (0#32)) ∧
     (resultEnv le).get ___a64_mbo_isrc__9 = some (.Vint (1#32)) ∧
@@ -137,7 +137,7 @@ theorem values (le : CC.TempEnv) :
     (resultEnv le).get ___a64_mbo_index__9 = some (.Vlong (0#64)) := by
   have keys : ___a64_mbo_index__9 ≠ ___a64_mbo_has_index__9 ∧
       ___a64_mbo_imm__9 ≠ ___a64_mbo_has_index__9 ∧ ___a64_mbo_isrc__9 ≠ ___a64_mbo_has_index__9 ∧
-      _t'526 ≠ ___a64_mbo_has_index__9 ∧ ___a64_mbo_index__9 ≠ ___a64_mbo_isrc__9 ∧
+      _t'528 ≠ ___a64_mbo_has_index__9 ∧ ___a64_mbo_index__9 ≠ ___a64_mbo_isrc__9 ∧
       ___a64_mbo_imm__9 ≠ ___a64_mbo_isrc__9 ∧ ___a64_mbo_index__9 ≠ ___a64_mbo_imm__9 := by decide +kernel
   rcases keys with ⟨a,b,c,d,e,f,g⟩
   unfold resultEnv
@@ -145,7 +145,7 @@ theorem values (le : CC.TempEnv) :
   · rw [CC.PTree.gso ___a64_mbo_index__9 ___a64_mbo_has_index__9 _ _ a,
       CC.PTree.gso ___a64_mbo_imm__9 ___a64_mbo_has_index__9 _ _ b,
       CC.PTree.gso ___a64_mbo_isrc__9 ___a64_mbo_has_index__9 _ _ c,
-      CC.PTree.gso _t'526 ___a64_mbo_has_index__9 _ _ d,CC.PTree.gss]
+      CC.PTree.gso _t'528 ___a64_mbo_has_index__9 _ _ d,CC.PTree.gss]
   · rw [CC.PTree.gso ___a64_mbo_index__9 ___a64_mbo_isrc__9 _ _ e,
       CC.PTree.gso ___a64_mbo_imm__9 ___a64_mbo_isrc__9 _ _ f,CC.PTree.gss]
   · rw [CC.PTree.gso ___a64_mbo_index__9 ___a64_mbo_imm__9 _ _ g,CC.PTree.gss]
@@ -156,9 +156,9 @@ private theorem selected_after (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
       (CC.PTree.set ___a64_mbo_index__9 (CC.Val.Vlong (0#64))
         (CC.PTree.set ___a64_mbo_imm__9 (CC.Val.Vlong (16#64))
           (CC.PTree.set ___a64_mbo_isrc__9 (CC.Val.Vint (1#32))
-            (CC.PTree.set _t'526 (CC.Val.Vint (1#32))
+            (CC.PTree.set _t'528 (CC.Val.Vint (1#32))
               (CC.PTree.set ___a64_mbo_has_index__9 (CC.Val.Vint (0#32))
-                (CC.PTree.set _t'525 (CC.Val.Vint (0#32)) le))))))
+                (CC.PTree.set _t'527 (CC.Val.Vint (0#32)) le))))))
       memory
       (.Ebinop .Oeq (.Etempvar ___a64_mbo_isrc__9 CC.tuchar) (.Econst_int (0#32) CC.tuint) CC.tint) =
       some (.Vint (0#32)) :=
@@ -194,24 +194,24 @@ private noncomputable def load : CC.Stmt := entryParts.load
 noncomputable def postindex : CC.Stmt := entryParts.postindex
 noncomputable def second : CC.Stmt := .Sifthenelse
   (.Ebinop .Ogt (.Etempvar ___a64_pm_slots CC.tuint) (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
-  (.Sloop stage s_trusted_arm64_arm64_sim_xdp_579) .Sskip
+  (.Sloop stage s_trusted_arm64_arm64_sim_xdp_581) .Sskip
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 stage s_trusted_arm64_arm64_sim_xdp_579 (.Kseq postindex k)
+  .Kloop1 stage s_trusted_arm64_arm64_sim_xdp_581 (.Kseq postindex k)
 
 theorem entry_source : Arm64CiliumCallerMOVSTPAlignment.after = .Ssequence
     (.Sifthenelse (.Etempvar ___a64_pm_load CC.tint) load
-      (.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_469 s_trusted_arm64_arm64_sim_xdp_470) second))
+      (.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_468 s_trusted_arm64_arm64_sim_xdp_469) second))
     postindex := rfl
 theorem continuation_source (k : CC.Cont) : Arm64CiliumCallerMOVSTPMemOffset.continuation k =
-    .Kloop1 s_trusted_arm64_arm64_sim_xdp_469 s_trusted_arm64_arm64_sim_xdp_470
+    .Kloop1 s_trusted_arm64_arm64_sim_xdp_468 s_trusted_arm64_arm64_sim_xdp_469
       (.Kseq second (.Kseq postindex k)) := rfl
-theorem first_break_source : s_trusted_arm64_arm64_sim_xdp_470 = .Sbreak := rfl
-theorem second_break_source : s_trusted_arm64_arm64_sim_xdp_579 = .Sbreak := rfl
+theorem first_break_source : s_trusted_arm64_arm64_sim_xdp_469 = .Sbreak := rfl
+theorem second_break_source : s_trusted_arm64_arm64_sim_xdp_581 = .Sbreak := rfl
 
 private theorem select_step (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (slots : le.get ___a64_pm_slots = some (.Vint (2#32))) (k : CC.Cont) :
     CC.doStep ge (.State procedure second k e le memory) =
-      some (CC.E0,.State procedure (.Sloop stage s_trusted_arm64_arm64_sim_xdp_579) k e le memory) := by
+      some (CC.E0,.State procedure (.Sloop stage s_trusted_arm64_arm64_sim_xdp_581) k e le memory) := by
   simp only [second,CC.doStep,CC.doEvalExpr,slots]
   rfl
 

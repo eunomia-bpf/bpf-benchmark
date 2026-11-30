@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-30T15:35:42.618168+00:00",
+  "parent_pid": 128733,
+  "parent_controller": "stage2-focus54",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPSecondOffset",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "baseline_sha256": "953ec8abc5b1bc425b99005fd5145cc8cf219af01fe336df3e07a3f3e39f0fef",
+      "label": "cilium-mov-stp-second-offset-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_578": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_580",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_579": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_581",
+          "count": 4
+        },
+        "s_trusted_arm64_arm64_sim_xdp_469": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_468",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_470": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_469",
+          "count": 3
+        },
+        "_t'525": {
+          "new": "_t'527",
+          "count": 9
+        },
+        "_t'526": {
+          "new": "_t'528",
+          "count": 11
+        },
+        "Actual first STP immediate16/index0 inputs": {
+          "new": "Actual second STP immediate16/index0 inputs",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "first_mem_offset": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean",
+      "sha256": "03548b05fe6133f3e9fd26c125ad5d1aac6d514f36880afff1d3362654e6b373"
+    },
+    "actual_alignment": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "sha256": "9a7c2f3f1df42e6c5f9ac10fe152192ddc2c374d618aa390ab690494d6bdb57f"
+    },
+    "writer_suffix20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix20.lean",
+      "sha256": "8a1e7b729bb494e5a25499faf76e998fb55af35a3c689ad14280cf4f48a79a64"
+    },
+    "actual_second_offset": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus54 negative5.881675958633423s reports MOVSTPSecondOffset only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLSecondOffset/all21errors/currentPart005468-469 firstloop/580-581 secondloop andacceptedMemOffset continuation. Simultaneously bindold578-579 toactual580-581 exact2-4refs/old469-470 to468-469 exact2-3refs/old525-526 toactual527-528 exact9-11refs andcorrectfirst-to-second inputcomment. Same25offsetprefix/5firstloop-exit-slots2-secondentry/30combinedsteps; second__9 immediate16/index0/has_index0-isrc1/sixassignments/currentwholeheap/allunselectedindexbranch/exactpostindex-continuation/worldarbitrary/six-tempframe preserved. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "06ecb7a8fc4f0a456fa58fece4ccffe05ec021e1821a11e30b94a8917dcb853b",
+  "publisher_sha256": "4bbd73937f25148441692d70b1c4c36e7098a63018df7eedd0155d8eb946f3e6"
+}

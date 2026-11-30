@@ -1,0 +1,111 @@
+{
+  "utc": "2026-11-30T15:35:45.052658+00:00",
+  "scope": "Actualfocus54 negative5.881675958633423s reports MOVSTPSecondOffset only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLSecondOffset/all21errors/currentPart005468-469 firstloop/580-581 secondloop andacceptedMemOffset continuation. Simultaneously bindold578-579 toactual580-581 exact2-4refs/old469-470 to468-469 exact2-3refs/old525-526 toactual527-528 exact9-11refs andcorrectfirst-to-second inputcomment. Same25offsetprefix/5firstloop-exit-slots2-secondentry/30combinedsteps; second__9 immediate16/index0/has_index0-isrc1/sixassignments/currentwholeheap/allunselectedindexbranch/exactpostindex-continuation/worldarbitrary/six-tempframe preserved. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "negative": {
+    "utc": "2026-11-30T15:35:42.685826+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 5.881675958633423,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVSTPSecondOffset": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+        "sha256": "953ec8abc5b1bc425b99005fd5145cc8cf219af01fe336df3e07a3f3e39f0fef"
+      }
+    },
+    "log_sha256": "a6007911d5391c40e8ef9f02da166dd7ded87dbbf18178d46f03c6531d2bfc3d"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVSTPSecondOffset": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "sha256": "0eb0b357b179fdbee2b60e3850d26af5e981b31877a5959a245f9c07ff3ccef7",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_578": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_580",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_579": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_581",
+          "count": 4
+        },
+        "s_trusted_arm64_arm64_sim_xdp_469": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_468",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_470": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_469",
+          "count": 3
+        },
+        "_t'525": {
+          "new": "_t'527",
+          "count": 9
+        },
+        "_t'526": {
+          "new": "_t'528",
+          "count": 11
+        },
+        "Actual first STP immediate16/index0 inputs": {
+          "new": "Actual second STP immediate16/index0 inputs",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerMOVSTPSecondOffset": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.287342071533203,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused55/root/public pending; M5 open."
+}
