@@ -117,20 +117,20 @@ private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
 private noncomputable def tagCall : CC.Stmt := by run_tac cache (← `(calls.tag))
 private noncomputable def writerCall : CC.Stmt := by run_tac cache (← `(calls.writer))
 private noncomputable def outer (k : CC.Cont) : CC.Cont :=
-  .Kloop1 s_trusted_arm64_arm64_sim_xdp_586 s_trusted_arm64_arm64_sim_xdp_587 k
+  .Kloop1 s_trusted_arm64_arm64_sim_xdp_588 s_trusted_arm64_arm64_sim_xdp_589 k
 private noncomputable def pointerTemps (le : CC.TempEnv) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (Arm64CiliumCallerMOVPrefix.temps le).set _t'600 (.Vptr ctx ofs)
+  (Arm64CiliumCallerMOVPrefix.temps le).set _t'602 (.Vptr ctx ofs)
 noncomputable def temps (le : CC.TempEnv) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (pointerTemps le ctx ofs).set _t'601 (.Vint 1)
+  (pointerTemps le ctx ofs).set _t'603 (.Vint 1)
 private noncomputable def tagCont (e : CC.Env) (le : CC.TempEnv) (ctx : CC.Block)
     (ofs : CC.Integers.Ptrofs) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'601) procedure e (pointerTemps le ctx ofs) (.Kseq writerCall (outer k))
+  .Kcall (some _t'603) procedure e (pointerTemps le ctx ofs) (.Kseq writerCall (outer k))
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (ctx : CC.Block)
     (ofs : CC.Integers.Ptrofs) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e (temps le ctx ofs) (outer k)
 private theorem pointer_cont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) :
     Arm64CiliumCallerMOVPrefix.continuation e le k =
-      .Kcall (some _t'600) procedure e (Arm64CiliumCallerMOVPrefix.temps le)
+      .Kcall (some _t'602) procedure e (Arm64CiliumCallerMOVPrefix.temps le)
         (.Kseq tagCall (.Kseq writerCall (outer k))) := rfl
 
 private theorem pointer_return (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
@@ -192,10 +192,10 @@ private theorem writer_ready (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (
   · apply CC.doEvalExpr_sound
     simp only [CC.doEvalExpr,CC.lvalOfVar,hidden,symbol]
     rfl
-  · have pointerSaved : (temps le ctx ofs).get _t'600 = some (.Vptr ctx ofs) := by
+  · have pointerSaved : (temps le ctx ofs).get _t'602 = some (.Vptr ctx ofs) := by
       unfold temps pointerTemps
       rw [CC.PTree.gso _ _ _ _ (by decide),CC.PTree.gss]
-    have tagSaved : (temps le ctx ofs).get _t'601 = some (.Vint 1) := by
+    have tagSaved : (temps le ctx ofs).get _t'603 = some (.Vint 1) := by
       unfold temps
       exact CC.PTree.gss _ _ _
     apply CC.doEvalExprlist_sound
