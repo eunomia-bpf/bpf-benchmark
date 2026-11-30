@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-30T20:10:04.860189+00:00",
+  "pid": 190208,
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "python3",
+    "-B",
+    "/workspaces/repository/kprog/results/post-verdict-20261130/build-one-generation.py"
+  ],
+  "source_commit": "0942897f3095200e5d83456af1e73405b8b0782b",
+  "worker_sha256": "81ec2cf07fbd389d25b1ea5a8228657468f8d7e88f3e34e364baac45a86709f2",
+  "raw": "/workspaces/kprog-raw/perf/post-verdict-20261130/one-generation-path-20261130",
+  "analysis": "/var/tmp/kprog-tmp/perf/one-generation-path-20261130",
+  "scope": "Existing offline component build under existing x86/ARM image locks. Accepted ARM root/image/export and all P producers untouched. Source and bundled peer WIP identities recorded; build is not new payload acceptance. Collect this finite job in a later turn."
+}
