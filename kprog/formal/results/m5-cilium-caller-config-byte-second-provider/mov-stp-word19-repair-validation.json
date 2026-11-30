@@ -1,0 +1,99 @@
+{
+  "utc": "2026-11-30T15:50:05.796347+00:00",
+  "scope": "Actualfocus56 negative163.7765474319458s reports MOVSTPWord19 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL11253charWord19/all2errors/currentPart005580 GPR19 reg68 branch; bind8old13608pointerrefs to13646/5old13609wordrefs to13647/9old539resultrefs to541 plusassignedtwicecomment. Same21reader/25advance steps/actualTable19 slot152 pointer/currentCells19 Mint64 arbitraryword/realGprLayout/wholeheap/no providerpurity/originalSP-otherbranches/five-tempframe/originalGPR19 continuation afterderivedoffset24. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "negative": {
+    "utc": "2026-11-30T15:47:14.039203+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 163.7765474319458,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVSTPWord19": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean",
+        "sha256": "f830fb04709754b2b34a03e2ee7780f362a80ecb4e4ac1073c5ec6cca5c1bcee"
+      }
+    },
+    "log_sha256": "368dc0a2284907c6e146b5b1e30c56fa3ff96998bb3052a77c9b98663a89f4fc"
+  },
+  "repairs": {
+    "Arm64CiliumCallerMOVSTPWord19": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean",
+      "sha256": "e341ddd65472f3e5e3917f3dcc1dd192e0cf88797562356e26d8bfb4bb7e2037",
+      "bindings": {
+        "_t'13608": {
+          "new": "_t'13646",
+          "count": 8
+        },
+        "_t'13609": {
+          "new": "_t'13647",
+          "count": 5
+        },
+        "_t'539": {
+          "new": "_t'541",
+          "count": 9
+        },
+        "_t539 is assigned twice": {
+          "new": "_t541 is assigned twice",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerMOVSTPWord19": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean"
+      ],
+      "exit": 0,
+      "seconds": 171.6660532951355,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused57/root/public pending; M5 open."
+}
