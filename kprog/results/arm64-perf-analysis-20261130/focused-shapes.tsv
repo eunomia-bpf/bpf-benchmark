@@ -1,0 +1,27 @@
+arch	app	program	type	original_xlated	ebpf_ids	ebpf_calls	ebpf_time_ns	ebpf_ns	native_ids	native_calls	native_time_ns	native_ns	ratio	original_tags	original_info_log_lines	identity
+arm64	BCC	fentry_vfs_open	tracing	48	24	98385064	2629653392	26.728177	131	62626632	2062221680	32.928829	0.811695	88848b4f70304f6c	266	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	kprobe__cap_cap	kprobe	232	40	59940096	5155909008	86.017697	143	54793725	4682595392	85.458607	1.006542	847f8f82e396f0ac	315	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	kprobe__cap_cap	kprobe	616	42	59940093	11853615424	197.757708	161	54793721	10486094112	191.374010	1.033357	9c4de5389bc4f20c	410	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	sched_switch	tracing	1632	75	104363135	16331030352	156.482750	171	101383305	14466798464	142.694090	1.096631	045c6cb182381f25	481	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	sched_wakeup	tracing	184	67	55289039	6377492544	115.348226	149	55693065	6727605104	120.797897	0.954886	ee6ac51a86a93ae8	353	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	sys_enter	tracepoint	168	59	2294185247	235446409792	102.627462	152	1592611913	164579074800	103.339096	0.993114	b384d88950b7bbb9	363	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	sys_exit	tracepoint	656	62	2294185121	174567445120	76.091264	165	1592611797	148849613120	93.462584	0.814136	0704c0b615b10245	446	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	tracepoint__sys	tracepoint	240	27	98385001	9428416704	95.831850	134	62626622	6171724144	98.547933	0.972439	faeb442ee60dc635	285	name/type/original-length shape; baseline tag unavailable
+arm64	BCC	tracepoint__sys	tracepoint	792	31	98385001	26363568448	267.963289	155	62626622	17239056304	275.267223	0.973466	ae739a47b4daed15	373	name/type/original-length shape; baseline tag unavailable
+arm64	Tracee	trace_sys_enter	raw_tracepoint	13688	24	538711717	274326399280	509.226717	215	524379202	150038154288	286.125296	1.779733	05d409944483a869	567	name/type/original-length shape; baseline tag unavailable
+arm64	Tracee	trace_sys_exit	raw_tracepoint	13744	25	538372193	239909772800	445.620662	217	524051241	137961064944	263.258731	1.692710	69b76d052177f5ff	573	name/type/original-length shape; baseline tag unavailable
+arm64	Tracee	tracepoint__raw	raw_tracepoint	248	18	538711710	95632357808	177.520473	203	524379202	74922840288	142.879123	1.242452	0de68a30ef7f7a4c	531	name/type/original-length shape; baseline tag unavailable
+arm64	Tracee	tracepoint__raw	raw_tracepoint	304	21	538372192	309888890480	575.603449	209	524051254	294701683248	562.352787	1.023563	63696dbb67b3069f	549	name/type/original-length shape; baseline tag unavailable
+x86	BCC	fentry_vfs_open	tracing	48	54	93551699	3972440881	42.462520	137	106790205	4369026835	40.912243	1.037893	88848b4f70304f6c	275	name/type/original-length shape; baseline tag unavailable
+x86	BCC	kprobe__cap_cap	kprobe	232	12	123378551	8186952135	66.356365	143	127710892	8674926107	67.926282	0.976888	b5856c95ecd0282a	305	name/type/original-length shape; baseline tag unavailable
+x86	BCC	kprobe__cap_cap	kprobe	616	20	123378548	44086636053	357.328213	162	127710888	42967108900	336.440452	1.062085	7c9faa2569d54b09	391	name/type/original-length shape; baseline tag unavailable
+x86	BCC	sched_switch	tracing	1632	77	126310388	14981292446	118.606970	178	163846284	15833159658	96.634231	1.227380	f872909b2c4482c9	516	name/type/original-length shape; baseline tag unavailable
+x86	BCC	sched_wakeup	tracing	184	70	63254818	6261918381	98.995121	151	82024137	7569778994	92.287213	1.072685	07887b23a665c882	330	name/type/original-length shape; baseline tag unavailable
+x86	BCC	sys_enter	tracepoint	168	51	2957768236	250434495811	84.670088	159	3145933233	266313686689	84.653318	1.000198	b384d88950b7bbb9	381	name/type/original-length shape; baseline tag unavailable
+x86	BCC	sys_exit	tracepoint	656	68	2957768244	298257159949	100.838583	172	3145933236	278237496411	88.443548	1.140146	9a38fb8da7b8b8f7	447	name/type/original-length shape; baseline tag unavailable
+x86	BCC	tracepoint__sys	tracepoint	240	15,19	93550892	7474915616	79.902131	132,146	106789754	7018470166	65.722318	1.215753	bcec44e26ffb6bdd,faeb442ee60dc635	260,315	name/type/original-length shape; baseline tag unavailable
+x86	BCC	tracepoint__sys	tracepoint	792	21,24	93550892	135069659511	1443.809424	163,174	106789754	135993537359	1273.469900	1.133760	ae739a47b4daed15	395,466	name/type/original-length shape; baseline tag unavailable
+x86	Tracee	trace_sys_enter	raw_tracepoint	13768	24	1403891684	576408924781	410.579343	215	2713525770	405268901270	149.351411	2.749082	30ab65c288780c28	563	name/type/original-length shape; baseline tag unavailable
+x86	Tracee	trace_sys_exit	raw_tracepoint	13824	25	1403891705	567528199209	404.253545	217	2713525781	417323332032	153.793760	2.628543	4dc9dfab1040a032	569	name/type/original-length shape; baseline tag unavailable
+x86	Tracee	tracepoint__raw	raw_tracepoint	264	18	1403891673	300890719157	214.326166	203	2713525770	359167636145	132.361977	1.619243	42088bd94d9b148c	528	name/type/original-length shape; baseline tag unavailable
+x86	Tracee	tracepoint__raw	raw_tracepoint	320	21	1403891697	695823923064	495.639318	209	2713525773	489736926529	180.479924	2.746230	805bc16b4b998d1f	545	name/type/original-length shape; baseline tag unavailable
