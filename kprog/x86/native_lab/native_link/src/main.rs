@@ -2774,7 +2774,11 @@ fn rewrite_arm64_pass(
 
     align_arm64_blob_to_8(&mut blob);
     let ret_trampoline_word = blob.len() / 4;
-    append_u32(&mut blob, A64_MOV_X7_X0);
+    // Proofs own a named return word; kernel blobs target the existing
+    // x0-to-x7 transfer immediately after the end of the uploaded blob.
+    if proof_mode {
+        append_u32(&mut blob, A64_MOV_X7_X0);
+    }
 
     let mut far_tbz: Vec<(object::SectionIndex, u64)> = Vec::new();
     for patch in patches.iter().filter(|p| {
