@@ -1,0 +1,27 @@
+{
+  "started": "2026-11-30T17:38:09.049073+00:00",
+  "pid": 152793,
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "python3",
+    "/workspaces/repository/kprog/results/arm64-offstack-20261130/run_entry_skb_guard.py"
+  ],
+  "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check4-entry-headlen-20261130",
+  "worker_sha256": "0bfda98eea46d6d60c198a345869ffb465f49f83bb833e65344a11ddf41367bc",
+  "scope": "Followed todo15:52 superseded by resume16:17 packet-first and17:17 x86/Spark handoff. Collect this finite diagnostic in a later turn. Candidate common generator remains uncommitted pending verification. No full recorded source239 inputs received or acceptance claim.",
+  "inputs_archive": {
+    "path": "kprog/results/arm64-offstack-20261130/entry-headlen-check-inputs.tar.gz",
+    "bytes": 143960,
+    "sha256": "00371bff8a206f94a777c5edea208fb4e07457d40d48e0f3e10b37540668b774",
+    "members": 20,
+    "readback_equal": true
+  },
+  "candidate_generator_sha256": "e2a3a6bf019cb96f4f4632d208ba7a45398788bcae6a75b7719e9a9f975284ad",
+  "production_publication": "withheld; SP provenance counterexample in archived candidate-provenance-review.json needs correction after collecting the same finite diagnostic",
+  "host_attempts": "Direct libbpf unresolved ksym; production loader host missing map_value_ptr endpoint. Both failed before BPF_PROG_LOAD; preserved separately.",
+  "coordination_lines_read": 328
+}
