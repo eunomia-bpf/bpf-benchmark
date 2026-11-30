@@ -1,0 +1,95 @@
+{
+  "utc": "2026-11-30T22:58:37.985472+00:00",
+  "scope": "Actualfocus86 negative7.968170404434204s reports ConfigBytePost only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL6827charPost/all6prooferrorheaders/necessaryfailedstepcontexts; FULL6errorblocks122-423-215-242-3697-292 archivedfsyncedRAW beforeedit, noFULL549953charlogreadclaim. ReadFULLactualPart006730guard+731pointerwriteback andPart034currentpostloop/goto18 context. Simultaneous1tempID6refs738to741 plus2statementIDs2refs728to730x1/729to731x1=8refs. Same11actualpost-indexsteps/originalfixedinstructiondecodedguard-zero/skipsallpointerwriteback/currentarbitraryheap/17combined-dual-ORIGINALLOADloopsexit/reachactualgoto18/originalrestcallercontinuation/generalframewithactualtemporary-exclusion. No completedbranch/newpremise/C/model/axiom/defaultlimit-resourcechange/acceptedcheck replay. FormalofflineLean only; retain all3publication recovery-resume-retry audits/explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "negative": {
+    "utc": "2026-11-30T22:58:34.852121+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 7.968170404434204,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerConfigBytePost": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean",
+        "sha256": "cb18780d7fe401582db802c484457bdbae4475a4cfd1c9a2ff798eb1aecff207"
+      }
+    },
+    "log_sha256": "5bb67bab25a6901eee92fa8ee173a40f3a54140751486e047f41177a7528cd34"
+  },
+  "repairs": {
+    "Arm64CiliumCallerConfigBytePost": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean",
+      "sha256": "b494b57e542e97315f9277515c76dfb232f0f49866994e9a6f1699a439b0bc0b",
+      "bindings": {
+        "_t'738": {
+          "new": "_t'741",
+          "count": 6
+        },
+        "s_trusted_arm64_arm64_sim_xdp_728": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_730",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_729": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_731",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64CiliumCallerConfigBytePost": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.0498156547546387,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused87/root/public pending; M5 open."
+}

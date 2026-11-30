@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T22:58:34.771147+00:00",
+  "parent_pid": 230655,
+  "parent_controller": "stage2-focus86",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigBytePost",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean",
+      "baseline_sha256": "cb18780d7fe401582db802c484457bdbae4475a4cfd1c9a2ff798eb1aecff207",
+      "label": "cilium-config-byte-post-repair1",
+      "bindings": {
+        "_t'738": {
+          "new": "_t'741",
+          "count": 6
+        },
+        "s_trusted_arm64_arm64_sim_xdp_728": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_730",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_729": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_731",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "pair": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePair.lean",
+      "sha256": "1f3d7fb63a8b807f9ad521e01f84dbf5b378cd87684cb11f2b33c67f19217d79"
+    },
+    "writer_ready": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean",
+      "sha256": "cfb1a73680975c345af8860d6aaeca84d4ae5d0239a1282f0c95b202e047c3e4"
+    },
+    "fault_exit": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFaultExit.lean",
+      "sha256": "c4517e3197ae54a9b1d94e1cfc243ee08e654955c5c140ba7b9be2d4821e465d"
+    },
+    "actual_post_index": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    },
+    "actual_load_loop_exit": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "Actualfocus86 negative7.968170404434204s reports ConfigBytePost only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL6827charPost/all6prooferrorheaders/necessaryfailedstepcontexts; FULL6errorblocks122-423-215-242-3697-292 archivedfsyncedRAW beforeedit, noFULL549953charlogreadclaim. ReadFULLactualPart006730guard+731pointerwriteback andPart034currentpostloop/goto18 context. Simultaneous1tempID6refs738to741 plus2statementIDs2refs728to730x1/729to731x1=8refs. Same11actualpost-indexsteps/originalfixedinstructiondecodedguard-zero/skipsallpointerwriteback/currentarbitraryheap/17combined-dual-ORIGINALLOADloopsexit/reachactualgoto18/originalrestcallercontinuation/generalframewithactualtemporary-exclusion. No completedbranch/newpremise/C/model/axiom/defaultlimit-resourcechange/acceptedcheck replay. FormalofflineLean only; retain all3publication recovery-resume-retry audits/explicitpriorDataTagretry originalcommitNOTlanded-originalafterABSENT.",
+  "script_sha256": "82ef8ff4f1a52d48600fd43e8e45898a2b752447dd835e871cce141764796c56",
+  "publisher_sha256": "2d1adb5125a49445cb155edb4ff94c0ae52b7db80655bdc5c8835fc6da9cb687"
+}
