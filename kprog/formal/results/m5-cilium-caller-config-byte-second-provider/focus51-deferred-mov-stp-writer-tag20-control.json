@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-30T15:20:08.424388+00:00",
+  "parent_pid": 125354,
+  "parent_controller": "stage2-focus51",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterTag20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag20.lean",
+      "baseline_sha256": "65ea870a63cd6d8cc9181b243ebda33875aa2f3eeeba38ee5932ce0b10d7d04b",
+      "label": "cilium-mov-stp-writer-tag20-repair1",
+      "bindings": {
+        "___ti__8": {
+          "new": "___ti__10",
+          "count": 3
+        },
+        "_t'491": {
+          "new": "_t'493",
+          "count": 3
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_tag_index20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex20.lean",
+      "sha256": "e7a2805fee315fe259080aa622686ca44913cf1443f48e308d1a0f83bace3939"
+    },
+    "actual_tag_loop": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus51 negative61.51656126976013s reports MOVSTPWriterTag20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLWriterTag20/all7errors/currentactualPart005392; bind3 ti8refs toactualti10 and3 stale491load-copy-envrefs toactual493. Same actualpointer tp6/currenttagword Mint64 load0/copytv6/clearbyte2 via tag0-255maskshift16/Mint64 store0/nonvolatile builtin semantics/derivedallocation-writablerights/arbitrarycurrent64word not providerpurity/wholeheap-otherblocks/callerfrontier/priorSTRword0-STPword16 frames/originalloop exit andStar composition. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "7af6079ffb75d6f3748675888b4318699b2839c9e4800d9c815c9b18d15a765d",
+  "publisher_sha256": "ddfdeb90037f091eab5fe069fbc9402ccf839be5518169c3389e08c8a048c27e"
+}

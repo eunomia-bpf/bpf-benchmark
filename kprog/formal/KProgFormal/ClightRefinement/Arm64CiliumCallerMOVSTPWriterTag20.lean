@@ -36,7 +36,7 @@ noncomputable def store : CC.Stmt := parts.store
 private noncomputable def pointerTy : CC.Ty := CC.tptr (CC.tvolatile CC.tulong)
 private noncomputable def pointerExpr : CC.Expr :=
   .Ecast (.Ecast (.Ebinop .Oadd (.Evar ___a64_stack_tag (CC.tarray CC.tuchar 8))
-    (.Ebinop .Oand (.Ecast (.Etempvar ___ti__8 CC.tulong) CC.tulong)
+    (.Ebinop .Oand (.Ecast (.Etempvar ___ti__10 CC.tulong) CC.tulong)
       (.Eunop .Onotint (.Econst_long (CC.Integers.Int64.repr 7) CC.tulong) CC.tulong) CC.tulong)
     (CC.tptr CC.tuchar)) (CC.tptr CC.tvoid)) pointerTy
 private noncomputable def address : CC.Expr :=
@@ -51,8 +51,8 @@ private noncomputable def updateExpr : CC.Expr :=
 
 theorem source : statement = .Ssequence pointer (.Ssequence (.Ssequence load copy) store) := rfl
 theorem pointer_source : pointer = .Sset ___tp__6 pointerExpr := rfl
-theorem load_source : load = .Sbuiltin (some _t'491) (.EF_vload .Mint64) [pointerTy] [address] := rfl
-theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'491 (CC.tvolatile CC.tulong)) := rfl
+theorem load_source : load = .Sbuiltin (some _t'493) (.EF_vload .Mint64) [pointerTy] [address] := rfl
+theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'493 (CC.tvolatile CC.tulong)) := rfl
 theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [pointerTy,CC.tvolatile CC.tulong] [address,updateExpr] := rfl
 
@@ -74,12 +74,12 @@ structure Store {m before : CC.Mem} (header : Storage m) (original : BitVec 64) 
 noncomputable def pointerEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) : CC.TempEnv :=
   le.set ___tp__6 (.Vptr (header.block 2) 0)
 noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
-  (pointerEnv header le).set _t'491 (.Vlong original)
+  (pointerEnv header le).set _t'493 (.Vlong original)
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv__6 (.Vlong original)
 
 theorem pointer_step {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
-    (index : le.get ___ti__8 = some (.Vlong (2#64))) (k : CC.Cont) :
+    (index : le.get ___ti__10 = some (.Vlong (2#64))) (k : CC.Cont) :
     CC.doStep ge (.State procedure pointer k (allocation m).1 le before) =
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (pointerEnv header le) before) := by
   have binding : (allocation m).1.get ___a64_stack_tag =
@@ -168,7 +168,7 @@ The input word is a current memory resource, not inferred provider purity. -/
 theorem advance {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
-    (index : le.get ___ti__8 = some (.Vlong (2#64)))
+    (index : le.get ___ti__10 = some (.Vlong (2#64)))
     (shift : le.get ___ts__6 = some (.Vint (16#32)))
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
