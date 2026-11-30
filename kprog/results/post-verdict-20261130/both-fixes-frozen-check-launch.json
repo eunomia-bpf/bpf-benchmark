@@ -1,0 +1,27 @@
+{
+  "started": "2026-11-30T13:18:29.937279+00:00",
+  "pid": 102869,
+  "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/both-fixes-frozen-check-20261130T131829Z",
+  "command": [
+    "setsid",
+    "nohup",
+    "taskset",
+    "-c",
+    "16-19",
+    "python3",
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/both-fixes-frozen-check-20261130T131829Z/run-check.py",
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/both-fixes-frozen-check-20261130T131829Z"
+  ],
+  "worker_sha256": "e8ce368040472a1582ef0ec2c6620ea6c6f1f97682d07d6511a56c8f250ef87b",
+  "image_id": "sha256:b5f3cec829a15c823c89102a24835b81dbca95c401e7f791273e44003e290cc5",
+  "export": {
+    "path": "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar",
+    "bytes": 770371584,
+    "sha256": "4581b84dfa88af90486d9bd2455b4db5e61b242ee08851f51d4a98afb2a8c597",
+    "regular": true
+  },
+  "source_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
+  "image_acceptance_commit": "003e9583d709286814326501878c3ce69c99a7c5",
+  "followed": "todo section0 15:52Z / newest resume2026-11-30T13:17Z",
+  "scope": "Same existing frozen make -f kprog/perf/one-image/Makefile check CPUS=16-19; all6 apps/default1x10s/stats1; imageSH held entire finite loop. Launch only, collect in later turn; no runtime B verdict or app-success claim."
+}
