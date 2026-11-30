@@ -1,0 +1,14 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__BPF__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all -fno-sanitize-link-runtime "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-lubsan -o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+clang-18 --target=aarch64-linux-gnu -O3 -mtune=neoverse-n1 -mgeneral-regs-only \
+-mno-outline-atomics -ffixed-x26 -fPIC -fomit-frame-pointer -fno-stack-protector \
+-fno-asynchronous-unwind-tables -fno-unwind-tables -Xclang -fembed-bitcode=all \
+-c kprog/results/offstack-verification-20261130/stack_native.c \
+-o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-control.native.o
+python3 kprog/results/arm64-offstack-20261130/generate_control.py "/workspaces/kprog-raw/perf/arm64-offstack-20261130/control"

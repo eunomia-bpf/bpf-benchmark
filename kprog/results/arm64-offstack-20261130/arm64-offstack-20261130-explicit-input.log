@@ -1,0 +1,200 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all -fno-sanitize-link-runtime "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-lubsan -o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+In file included from kprog/results/arm64-offstack-20261130/stack_oracle.c:7:
+In file included from kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:9:
+/workspaces/repository/vendor/libbpf/src/bpf_helpers.h:174:10: error: unknown register name 'r0' in asm
+  174 |                      : "r0", "r1", "r2", "r3", "r4", "r5");
+      |                        ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+   24 |         ARM64_SIM_L_STACK_WRITE_TAG(-16, ARM64_WIDTH_64, pointer, tag);
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:977:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  977 |                                 0, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:980:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  980 |                                 1, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:983:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  983 |                                 2, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:986:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  986 |                                 3, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:989:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  989 |                                 4, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:992:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  992 |                                 5, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:995:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  995 |                                 6, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:998:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  998 |                                 7, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:977:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  977 |                                 0, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:980:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  980 |                                 1, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:983:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  983 |                                 2, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:986:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  986 |                                 3, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:989:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  989 |                                 4, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:992:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  992 |                                 5, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:995:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  995 |                                 6, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:24:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:947:13: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  947 |             ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off+__a64_loss_i,1U,ARM64_SIM_L_UNSPECIFIED(),ARM64_SIM_TAG_SCALAR); \
+      |             ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:998:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  998 |                                 7, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:32:9: error: unknown register name 'r0' in asm
+   32 |         ARM64_SIM_L_STACK_WRITE_TAG(-15, ARM64_WIDTH_8, 0x5a, ARM64_SIM_TAG_SCALAR);
+      |         ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:977:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  977 |                                 0, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+kprog/results/arm64-offstack-20261130/stack_oracle.c:32:9: error: unknown register name 'r0' in asm
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:943:7: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_TAG'
+  943 |       ARM64_SIM_L_STACK_WRITE_OWNED(__a64_loss_off,__a64_loss_width,__a64_loss_value,(TAG)); \
+      |       ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:980:25: note: expanded from macro 'ARM64_SIM_L_STACK_WRITE_OWNED'
+  980 |                                 1, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
+      |                                                     ^
+kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:1812:37: note: expanded from macro 'ARM64_SIM_L_UNSUPPORTED_OPCODE'
+ 1812 |     do { asm volatile("call -1" ::: "r0", "r1", "r2", "r3", "r4", "r5", "memory"); } while (0)
+      |                                     ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make: *** [kprog/results/arm64-offstack-20261130/Makefile:9: host-check] Error 1

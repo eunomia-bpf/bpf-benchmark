@@ -10,6 +10,8 @@
 #define ARM64_SIM_L_UNSPECIFIED() 0ULL
 #undef NATIVE_LAB_ENTRY_INPUT
 #define NATIVE_LAB_ENTRY_INPUT(KIND) 0UL
+#undef ARM64_SIM_L_UNSUPPORTED_OPCODE
+#define ARM64_SIM_L_UNSUPPORTED_OPCODE() __builtin_trap()
 
 int main(void)
 {
@@ -36,7 +38,7 @@ int main(void)
         ARM64_SIM_L_STACK_WRITE_TAG(-16, ARM64_WIDTH_64, pointer, tag);
         ARM64_SIM_L_MEMORY_TAG_TRANSFER(-8, ARM64_SIM_TAG_STACK, -16,
                                         ARM64_SIM_TAG_STACK, 8, 1);
-#if defined(__bpf__)
+#if defined(__bpf__) || defined(__BPF__)
         ARM64_SIM_L_STACK_POINTER_READ_INTO(observed, 127);
         if (observed != pointer) return 4;
         checks++;

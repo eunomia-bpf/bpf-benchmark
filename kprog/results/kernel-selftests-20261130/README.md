@@ -40,3 +40,13 @@ The retry reached a separate canonical-configuration issue: `progs/bpf_smc.c` re
 The first explicit verifier run exited 1 during setup because `bpf_testmod.ko` was absent from its working directory. The original upstream build already produced the required modules in `test_kmods/`; fixture preparation now references that one build through symlinks. `verifier-first-failure/` preserves the original guest output, statuses and the attempted out-of-tree fixture-build failure.
 
 Stock `test_verifier` completed on canonical kernel `7647a62dea39`: **527 passed, 264 skipped, 0 failed**, exit code 0. `verifier-passed/` retains its complete output, kernel log and fixture-build log. Those are the stock suite's own categories; full `test_progs` retains the separate compile failure above.
+
+Coordinator 03:16Z follow-up: the canonical runtime BTF omits SMC under its
+existing configuration. A compile-only metadata object from the same kernel
+headers, with SMC defines confined to that object, supplies optional SMC
+test-header declarations. The canonical kernel feature configuration and
+stock test sources stay unchanged; runtime CO-RE uses the canonical BTF.
+The resulting header passed the original SMC failure. The next build found
+implicit kfunc auxiliary arguments; the generated declarations now apply
+the source registration's `KF_IMPLICIT_ARGS` convention. Earlier build
+failures and the SMC header diff remain in the result directory.

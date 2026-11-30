@@ -7,7 +7,7 @@ OUTPUT ?= /workspaces/kprog-raw/perf/arm64-offstack-20261130
 host-check:
 	install -d "$(OUTPUT)/host"
 	for mode in host bpf; do \
-	flags=(); if [ "$$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+	flags=(); if [ "$$mode" = bpf ]; then flags=(-D__BPF__); fi; \
 	clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all -fno-sanitize-link-runtime "$${flags[@]}" \
 	-I$(ROOT)/vendor/libbpf/src -I$(ROOT)/vendor/libbpf/include/uapi \
 	kprog/results/arm64-offstack-20261130/stack_oracle.c \

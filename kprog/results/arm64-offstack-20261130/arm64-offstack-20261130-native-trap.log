@@ -1,0 +1,15 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all -fno-sanitize-link-runtime "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-lubsan -o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+In file included from kprog/results/arm64-offstack-20261130/stack_oracle.c:7:
+In file included from kprog/results/arm64-offstack-20261130/../../arm64/arm64_sim_local_bpf.h:9:
+/workspaces/repository/vendor/libbpf/src/bpf_helpers.h:174:10: error: unknown register name 'r0' in asm
+  174 |                      : "r0", "r1", "r2", "r3", "r4", "r5");
+      |                        ^
+1 error generated.
+make: *** [kprog/results/arm64-offstack-20261130/Makefile:9: host-check] Error 1
