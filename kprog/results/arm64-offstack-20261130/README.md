@@ -143,3 +143,7 @@ This is the build procedure, not acceptance of a new image or proof of emitted
 C1/C4 behavior. Collect the detached job on the next turn, independently inspect
 the saved image/root/export and update the payload before coordinator handoff.
 Actual bound kernel outputs and check 5/run 14 remain separate receipts.
+
+For the C1/C4-only refresh, pass the accepted service source cut 5e6c72a522
+as the third worker argument. The linker uses the new HEAD source cut while
+the existing service resources retain their accepted source identities.

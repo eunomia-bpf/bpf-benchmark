@@ -157,20 +157,21 @@ try:
         names=json.loads((BUNDLE/'files.json').read_text());assert len(names)==len(set(names))
         # A delivery names its accepted source cut; do not publish unrelated
         # in-progress generator/header edits copied by the local build target.
-        tracked = subprocess.check_output(['git','ls-tree','-r','-z',head,'--',*names],cwd=ROOT)
+        bundle_head = run(['git','rev-parse',sys.argv[3] if len(sys.argv)>3 else head])
+        tracked = subprocess.check_output(['git','ls-tree','-r','-z',bundle_head,'--',*names],cwd=ROOT)
         pinned = {}; working_differences = {}
         for row in tracked.split(b'\0'):
             if not row: continue
             info, raw_name = row.split(b'\t',1)
             if info.split()[1] != b'blob': continue
             name = raw_name.decode()
-            data = subprocess.check_output(['git','show',head+':'+name],cwd=ROOT)
+            data = subprocess.check_output(['git','show',bundle_head+':'+name],cwd=ROOT)
             digest = hashlib.sha256(data).hexdigest()
             if sha(ROOT/name) != digest: working_differences[name] = sha(ROOT/name)
             (BUNDLE/name).write_bytes(data)
             assert sha(BUNDLE/name) == digest
             pinned[name] = digest
-        record.update(bundle_source_commit=head,committed_bundle_hashes=pinned,
+        record.update(bundle_source_commit=bundle_head,committed_bundle_hashes=pinned,
             retained_workspace_wip_hashes=working_differences)
         assert 'kprog/trusted_service.py' in names and 'kprog/libnativeloader/src/native_loader.cpp' in names
         assert sha(BUNDLE/'kprog/libnativeloader/src/native_loader.cpp')==source_hashes['kprog/libnativeloader/src/native_loader.cpp']
