@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T14:37:05.865310+00:00",
+  "parent_pid": 115844,
+  "parent_controller": "stage2-focus45",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterPrefix20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix20.lean",
+      "baseline_sha256": "319b29d5ac2e69e345781087bd6927a72a00140aa938ac56d57a01fe6982a287",
+      "label": "cilium-mov-stp-writer-prefix20-repair1",
+      "bindings": {
+        "_t'474": {
+          "new": "_t'476",
+          "count": 8
+        },
+        "_t'475": {
+          "new": "_t'477",
+          "count": 7
+        },
+        "_t'476": {
+          "new": "_t'478",
+          "count": 10
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "write_tag20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean",
+      "sha256": "b07af51834616979d79749c49d28e1be0415118ee8c745465c139c3e19123956"
+    },
+    "actual_writer_prefix": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "allocation": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean",
+      "sha256": "6e6fdcc6736f181bd215067f49cb6afeb4309c2cfde0a13bcd658e02d81577af"
+    }
+  },
+  "scope": "Actualfocus45 negative74.328s reports MOVSTPWriterPrefix20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 destinationSTACKtag32 branch assigns476tag4 and477condition1/478arm0; rebind8/7/10 stale474/475/476 refs simultaneously acrosssource/currentreads/resultEnv/tempframes/values. Same28internalsteps/offset16copy/realconstant32eq32destinationSTACKtag4/arm0/currentwholeheap/arbitrarycallerinputs/seven-tempframe/originalABIguard-continuation/coldalternatives. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "e6bdc38157e85c31594d51ae729d6a01effce0b5223665223d3cb16ee8a7c948",
+  "publisher_sha256": "64923c90be6a201532011e5b568e90101c3d3f22df2b6d23f4d5363f75d6e007"
+}
