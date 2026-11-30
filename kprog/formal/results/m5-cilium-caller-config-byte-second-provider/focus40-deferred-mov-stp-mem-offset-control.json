@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T13:15:01.193998+00:00",
+  "parent_pid": 100350,
+  "parent_controller": "stage2-focus40",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPMemOffset",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean",
+      "baseline_sha256": "8876acc43ede7da4d1c14a5db0423607c73eee88dba555a1df361baac8554e0d",
+      "label": "cilium-mov-stp-mem-offset-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_469": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_468",
+          "count": 4
+        },
+        "s_trusted_arm64_arm64_sim_xdp_470": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_469",
+          "count": 2
+        },
+        "_t'455": {
+          "new": "_t'457",
+          "count": 9
+        },
+        "_t'456": {
+          "new": "_t'458",
+          "count": 11
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "alignment": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "sha256": "9a7c2f3f1df42e6c5f9ac10fe152192ddc2c374d618aa390ab690494d6bdb57f"
+    },
+    "actual_dispatch_store": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus40 negative4.545s reports MOVSTPMemOffset only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005585 storemode selects firstloop468-body469-break; 468 starts SAMEflag/immediate/indexprefix with temps457/458 replacing455/456. Bind4bodyrefs469-to468/2breakrefs470-to469 simultaneously; bind9has-temp455-to457 and11source-temp456-to458. Same4entry+25inputsteps=29/currentheap/world/arbitrarymemory/6actualassignments/hasIndex0-isrc1-immediate16-index0/unselectedindexbranch/secondslot-postindexcontinuations/tempframe; numericcomputation remainsnext. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "ae4c41d929c10b02865230e44eeab8e4efdbe5950fce4e3d862131ba793e9b1a",
+  "publisher_sha256": "d50da82168fc577c11e2e967a4f902d25aad9ca336603f8294fd3484f8cfa214"
+}
