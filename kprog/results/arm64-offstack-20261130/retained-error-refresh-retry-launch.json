@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-30T11:41:41.276261+00:00",
+  "pid": 82020,
+  "order": "COORDINATOR2026-11-30T11:21Z",
+  "source_commit": "992586288d1b093bab797ec95f6bcc6cb0bf5668",
+  "source_sha256": "f67958949c8dac90a76696c05f08226b9d7def7c7d81a2f2c86201d95ff7f4e8",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "kprog/results/arm64-offstack-20261130/refresh_post_loader.py",
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/retained-error-refresh-retry-20261130T114141Z"
+  ],
+  "output": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/retained-error-refresh-retry-20261130T114141Z",
+  "log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/retained-error-refresh-retry-20261130T114141Z.log",
+  "scope": "Existing make build-arm64 recipe plus offline loader/service image and root packaging under image-arm64; no global x86 lock, P producer or refreshed module change, no ARM execution",
+  "collection": "Next turn collect SAME job build.log/result.json/exit-code/import.log; independently check verdict strings/hashes/regular export/P+module preservation and publish Spark payload identities before claiming delivery"
+}
