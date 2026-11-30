@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T01:54:34Z",
+  "old_status": {
+    "utc": "2026-11-30T01:53:19Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:53:19Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "2de541483fa62cae0c517799c0d92f066c69372387222b13e9c81d4b9c98fb2a",
+  "new_script_sha256": "b35e2e4f0f61e5459f57b5a263bf0df6a821c5d237a596c96fb8209ca3feb519",
+  "new_parent_pid": 2946096,
+  "new_parent_controller": "stage2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataSelect": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-select/Proof.lean",
+      "sha256": "4af8620eff7da0922ae3e5c29669171a21ffbb1e8ec98a3815b944a2b4bfcedb"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; recover current parent after actualDataTag1 reservedbinder failure only, source unchanged/fullstoppedparentrecords retained."
+}
