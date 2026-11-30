@@ -1,0 +1,21 @@
+{
+  "started": "2026-11-30T08:27:25.436225+00:00",
+  "pid": 45432,
+  "source_commit": "a2a328099f2a3cddedf9cf3bacef5a5118ca725e",
+  "script_sha256": "6bebca8c9cab5b9282b0e48c5824223b2a8f1d97ddb0cd9a38c6c85671609ca8",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "kprog/results/arm64-offstack-20261130/restore_image.py",
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/recover-image-20261130T082725Z"
+  ],
+  "output": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/recover-image-20261130T082725Z",
+  "log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/recover-image-20261130T082725Z.log",
+  "scope": "08:16Z item1 offline ARM artifact recovery only; own image-arm64 lock/no global image lock/x86 guest change; docker import/create/export/save, no start/ARM execution; exact19757 archived records and original Config checked before regular export"
+}
