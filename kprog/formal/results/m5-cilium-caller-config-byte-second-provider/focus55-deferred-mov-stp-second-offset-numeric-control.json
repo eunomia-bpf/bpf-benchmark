@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-30T15:40:13.514712+00:00",
+  "parent_pid": 129712,
+  "parent_controller": "stage2-focus55",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPSecondOffsetNumeric",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffsetNumeric.lean",
+      "baseline_sha256": "f8223c6b81261bbfe98e04b69b4a83a70b31e94d4370112742c8cb54992ff295",
+      "label": "cilium-mov-stp-second-offset-numeric-repair1",
+      "bindings": {
+        "_t'535": {
+          "new": "_t'537",
+          "count": 31
+        },
+        "_t'536": {
+          "new": "_t'538",
+          "count": 29
+        },
+        "_t'537": {
+          "new": "_t'539",
+          "count": 26
+        },
+        "_t'538": {
+          "new": "_t'540",
+          "count": 18
+        },
+        "_t'526": {
+          "new": "_t'528",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_479": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_478",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_480": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_479",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_481": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_480",
+          "count": 1
+        },
+        "s480 cast-immediate": {
+          "new": "s479 cast-immediate",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_offset": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "sha256": "0eb0b357b179fdbee2b60e3850d26af5e981b31877a5959a245f9c07ff3ccef7"
+    },
+    "actual_second_numeric": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus55 negative10.465311527252197s reports MOVSTPSecondOffsetNumeric only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL31165charNumeric source in boundedchunks/all4errorheaders withbodyequality-flat_read4-old526-remainingdoStepgoal/currentPart005580numericbody/478zero-479castimm-480index definitions; FULLlargeexpandednegative remains archived. Simultaneously bind535536537538 to537538539540 exact31-29-26-18refs/oldsetup526 to5281ref/old479480481 to478479480 exact1-2-1refs pluscastimmcomment. Same44numeric+6leave=50/30prior+50=80steps/prepost0-noindex0-base16-result16/actualpm_hi8 yieldssecondoff24/currentwholeheap/originalprepost-indexcoldbranches/allTempEnv frames andGPR19 continuation. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "44cfe136a427c32c3cbc4cbffc8981d04483944a5ae8fb5cb7b416364d39dde4",
+  "publisher_sha256": "306247279735edb2da9b28c20663a20c916497f172d116868129258f8c5c0765"
+}
