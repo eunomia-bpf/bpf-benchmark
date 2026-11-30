@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T09:18:38.274935+00:00",
+  "parent_pid": 51973,
+  "parent_controller": "stage2-focus22",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadByteSetup",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+      "baseline_sha256": "cbd22f6f266bf5af6ef6ecfaf1bb08904171f1efae18fd4b92e9de214bf3d345",
+      "label": "memcpy-read-byte-setup-repair1",
+      "bindings": {
+        "_t'55": {
+          "new": "_t'56",
+          "count": 2
+        },
+        "_t'56": {
+          "new": "_t'57",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "source": "s_kprog_arm64_program_memory_read_37",
+      "first_guard": "_t'56",
+      "second_guard": "_t'57"
+    }
+  },
+  "scope": "Only four stale width-one selection bindings: first55\u219256(2), second56\u219257(2), simultaneous substitution. Preserve original13-step width/alignment/copy/test route, all unchosen wider volatile-load statements, caller heap/input frames/model/C/defaultlimits/resources. Full original focused22 completion and ALLreported failedsources/log/terminal archived+fsynced BEFORE edits.",
+  "script_sha256": "80037c2fb5576f04fb46ee1df55062bc26905e24a2849fd8d06e75c5aaf68949",
+  "publisher_sha256": "8fd06e0940e3cfd97bdea79c600e7dc43f71369d237a5f3356cd35d24509d79f"
+}

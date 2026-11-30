@@ -1,0 +1,138 @@
+{
+  "utc": "2026-11-30T09:07:03.740142+00:00",
+  "reason": "Actual full focus21 six-failure negative archived/pushed73e03eed; four memcpy-reader fixes direct PASS/pushed; same finite50950 checks/publishes both R30 readers. Only missing focus22 then root1/public1; acceptedDirect2/all prior successful checks retained.",
+  "negative": {
+    "utc": "2026-11-30T08:54:15.833650+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 551.6329436302185,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVR30Word": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Word.lean",
+        "sha256": "a6caeb3773a1820d7f286d8dd60b1b073bb089da04fa82409e13369b7a1ea45e"
+      },
+      "reported-Arm64CiliumCallerR30Word": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerR30Word.lean",
+        "sha256": "3bb24ed7b33801a6aba5cb90129ed1d8e8ab161532c2b2ad7285912b6768ccd7"
+      },
+      "reported-Arm64MemcpyReadByte": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean",
+        "sha256": "0ee8cd386af3db26513f6e3c43d8bdbe663d9ad7e9bfc02a9d20ea7ac766310e"
+      },
+      "reported-Arm64MemcpyReadContextFlow": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadContextFlow.lean",
+        "sha256": "4ff86ce4a4092b964a357ec793f516d9a3aa94daa393770b8b48f5dc6d8d5721"
+      },
+      "reported-Arm64MemcpyReadIndex": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean",
+        "sha256": "f4dad99121b5008b2a054c4a7cfa86ad7ce74016d33c7c6f15316c572855e131"
+      },
+      "reported-Arm64MemcpyReadPointer": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadPointer.lean",
+        "sha256": "a1322e44a3a1bfb9cec80bf8f2f0eaeba9df78ea76bfd2501eb75574e6b91c7c"
+      }
+    },
+    "log_sha256": "9584fd7c730a3026706a8b8df0b8a180f053f37a9dfc729648201125d75b1df6"
+  },
+  "repairs": {
+    "Arm64MemcpyReadContextFlow": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadContextFlow.lean",
+      "sha256": "8640227339bc4f394eec61c00fc18b771ee9b747ef858653deeea8acf5857448"
+    },
+    "Arm64MemcpyReadIndex": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean",
+      "sha256": "e2799f7716fe3506f81c5795f53fd3c07a93d952cb702a3bb707f49c1a18ccc5"
+    },
+    "Arm64MemcpyReadByte": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean",
+      "sha256": "7a2c9a84e8756e54cbb84a6352a748fadd3b225f3fa2580b123e78c86508f25f"
+    },
+    "Arm64MemcpyReadPointer": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadPointer.lean",
+      "sha256": "80871e4881b4b2c38c1d9af7d702278a18edbfdced7d3e21cf87f22e19b08a5c"
+    },
+    "Arm64CiliumCallerR30Word": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerR30Word.lean",
+      "sha256": "c7c0d3afbe5619afe53d1429673436a9691be7c3e59e12f706491225843db854"
+    },
+    "Arm64CiliumCallerMOVR30Word": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Word.lean",
+      "sha256": "479739f6c77fbbc2c79069b329eaeff8b44d8cd4738101535bfa9685270da99d"
+    }
+  },
+  "direct_checks": {
+    "memcpy_read_context_flow_repair": "memcpy-read-context-flow-repair1",
+    "memcpy_read_index_repair": "memcpy-read-index-repair1",
+    "memcpy_read_byte_repair": "memcpy-read-byte-repair1",
+    "memcpy_read_pointer_repair": "memcpy-read-pointer-repair1",
+    "r30_word_repair": "cilium-r30-word-repair1",
+    "mov_r30_word_repair": "cilium-mov-r30-word-repair1"
+  },
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "flow_context": [
+        "131",
+        "132",
+        "64"
+      ],
+      "flow_abi": [
+        "118",
+        "119",
+        "63"
+      ],
+      "index_bias": "_t'95",
+      "volatile_byte_header": "_t'92",
+      "volatile_byte_result": "_t'48",
+      "pointer_reads": [
+        "_t'96",
+        "_t'97",
+        "_t'98"
+      ],
+      "byte_node": "s_kprog_arm64_program_memory_read_37",
+      "pointer_node": "s_kprog_arm64_program_memory_read_28"
+    },
+    "r30": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334",
+      "pointer": "_t'13923",
+      "word": "_t'13924",
+      "copy": "_t'154"
+    }
+  },
+  "required_repair_phases": [
+    "provider-memcpy-read-four-repair-20261130",
+    "provider-r30-word-pair-repair-20261130"
+  ],
+  "finisher_sha256": "c14a90b8b979e5399fa63eab9d9c9876f35b78b5d599f1c4c0eb3e147865c51b",
+  "collector_sha256": "698d894b48c662679b9c554c6c4b957772998a35f7bfa76c8daf8e14b15294d7",
+  "prior_collector_sha256": "186a7b4f26cb012713bbe12e10134320de9d89212187c13fe06de0f917172dd9",
+  "controller_sha256": "8ca1d71d0d9112fbcdbf2d6b9dadc6a59ecd976bc97ff5370f300988c2c89f68"
+}
