@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-30T08:43:20.651032+00:00",
+  "reason": "Actual full focus20 negative archived; same finite46888 checking/publishing actual ReadAbiContext and LinkedSPCall binding repairs. Only missing focus21 then root1/public1; acceptedDirect2/all prior successful checks retained.",
+  "negative": {
+    "utc": "2026-11-30T08:40:15.719902+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 331.23558354377747,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerLinkedSPCall": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean",
+        "sha256": "c83a63010832e77ae3771c3364460302d1c1694e3bbe4cf36462d5287b5feb8c"
+      },
+      "reported-Arm64MemcpyReadAbiContext": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadAbiContext.lean",
+        "sha256": "a6f7b868b74d8bb9942e7679170f46b0f3d5bf87affb7041a94ecff3ebdc23da"
+      }
+    },
+    "log_sha256": "e8a8ad0baa7756791dd5365f817c8344eaa3c341f07187774e1c749655b46e00"
+  },
+  "repairs": {
+    "Arm64MemcpyReadAbiContext": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadAbiContext.lean",
+      "sha256": "b9be7edb99a528f7c64cad0734372f3b579f598d01acafe0c813f0c98918a5c4"
+    },
+    "Arm64CiliumCallerLinkedSPCall": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean",
+      "sha256": "b20109b9926b82b526b49925632687f30b2a0d7f02f09320c38a74867b7eef1f"
+    }
+  },
+  "direct_checks": {
+    "memcpy_read_abi_context_repair": "memcpy-read-abi-context-repair1",
+    "linked_sp_call_repair": "cilium-linked-sp-call-repair1"
+  },
+  "required_repair_phases": [
+    "provider-read-abi-linked-sp-repair-20261130"
+  ],
+  "finisher_sha256": "edcf29f74e80fc6f6d1e31176acf4e681e57d389d267b960e7ece11050cd74cb",
+  "collector_sha256": "186a7b4f26cb012713bbe12e10134320de9d89212187c13fe06de0f917172dd9",
+  "prior_collector_sha256": "c2eaed83984be76710efeda3e2ceedf64566558e919c07644305ee61317af433",
+  "controller_sha256": "9abab61efc06dbc5b49be5e5d74198fdc78fbe07f1995cea18b68ec421199860"
+}

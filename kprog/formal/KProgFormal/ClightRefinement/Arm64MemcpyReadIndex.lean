@@ -66,7 +66,7 @@ private theorem layout :
     CC.fieldOffset world.genv_cenv Arm64Program._bias entryComposite.co_members = .OK (672,.Full) := by
   constructor <;> decide +kernel
 
-private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'93 (.Vlong 96)
+private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'95 (.Vlong 96)
 
 def temps (le : CC.TempEnv) (raw off : BitVec 64) : CC.TempEnv :=
   (biasTemps le).set Arm64Program.___a64_str_index (.Vlong ((96#64)+(raw+off)))
@@ -88,8 +88,8 @@ private theorem index_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
     (hoff : le.get Arm64Program.___a64_memory_off = some (.Vlong off)) :
     CC.doStep world (.State reader index k e (biasTemps le) m) =
       some (CC.E0,.State reader .Sskip k e (temps le raw off) m) := by
-  have baseOther : Arm64Program._t'93 ≠ Arm64Program.___a64_mrd_base := by decide +kernel
-  have offOther : Arm64Program._t'93 ≠ Arm64Program.___a64_memory_off := by decide +kernel
+  have baseOther : Arm64Program._t'95 ≠ Arm64Program.___a64_mrd_base := by decide +kernel
+  have offOther : Arm64Program._t'95 ≠ Arm64Program.___a64_memory_off := by decide +kernel
   simp only [index,CC.doStep,CC.doEvalExpr,biasTemps,CC.PTree.gss,
     CC.PTree.gso _ _ _ _ baseOther,CC.PTree.gso _ _ _ _ offOther,hbase,hoff,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
@@ -131,7 +131,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
 theorem kept (le : CC.TempEnv) (raw off : BitVec 64) (key : CC.Ident)
-    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'93 ≠ key) :
+    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'95 ≠ key) :
     (temps le raw off).get key = le.get key := by
   simp only [temps,biasTemps,CC.PTree.gso _ _ _ _ indexOther,CC.PTree.gso _ _ _ _ biasOther]
 

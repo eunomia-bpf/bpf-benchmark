@@ -16,8 +16,8 @@ private def inputKey (j : Fin 6) : CC.Ident :=
     Arm64Program.___a64_memory_tag,Arm64Program.___a64_memory_source][j.val]
 
 private theorem separate : ∀ j : Fin 6,
-    Arm64Program._t'62 ≠ inputKey j ∧ Arm64Program._t'117 ≠ inputKey j ∧ Arm64Program._t'116 ≠ inputKey j ∧
-    Arm64Program._t'63 ≠ inputKey j ∧ Arm64Program._t'130 ≠ inputKey j ∧ Arm64Program._t'129 ≠ inputKey j := by decide +kernel
+    Arm64Program._t'63 ≠ inputKey j ∧ Arm64Program._t'119 ≠ inputKey j ∧ Arm64Program._t'118 ≠ inputKey j ∧
+    Arm64Program._t'64 ≠ inputKey j ∧ Arm64Program._t'132 ≠ inputKey j ∧ Arm64Program._t'131 ≠ inputKey j := by decide +kernel
 
 /-- Both actual context gates retain all six genuine reader inputs. -/
 theorem input_kept (le : CC.TempEnv) (flag : CC.Block) (flagValue : BitVec 8) (abi : CC.Block) (j : Fin 6) :

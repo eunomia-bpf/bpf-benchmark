@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-30T08:49:59.919024+00:00",
+  "parent_pid": 47550,
+  "parent_controller": "stage2-focus21",
+  "sources": [
+    {
+      "module": "Arm64MemcpyReadContextFlow",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadContextFlow.lean",
+      "baseline_sha256": "4ff86ce4a4092b964a357ec793f516d9a3aa94daa393770b8b48f5dc6d8d5721",
+      "label": "memcpy-read-context-flow-repair1",
+      "bindings": {
+        "_t'62": {
+          "new": "_t'63",
+          "count": 1
+        },
+        "_t'117": {
+          "new": "_t'119",
+          "count": 1
+        },
+        "_t'116": {
+          "new": "_t'118",
+          "count": 1
+        },
+        "_t'63": {
+          "new": "_t'64",
+          "count": 1
+        },
+        "_t'130": {
+          "new": "_t'132",
+          "count": 1
+        },
+        "_t'129": {
+          "new": "_t'131",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64MemcpyReadIndex",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean",
+      "baseline_sha256": "f4dad99121b5008b2a054c4a7cfa86ad7ce74016d33c7c6f15316c572855e131",
+      "label": "memcpy-read-index-repair1",
+      "bindings": {
+        "_t'93": {
+          "new": "_t'95",
+          "count": 4
+        }
+      }
+    },
+    {
+      "module": "Arm64MemcpyReadByte",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean",
+      "baseline_sha256": "0ee8cd386af3db26513f6e3c43d8bdbe663d9ad7e9bfc02a9d20ea7ac766310e",
+      "label": "memcpy-read-byte-repair1",
+      "bindings": {
+        "_t'47": {
+          "new": "_t'48",
+          "count": 7
+        },
+        "_t'91": {
+          "new": "_t'92",
+          "count": 4
+        }
+      }
+    },
+    {
+      "module": "Arm64MemcpyReadPointer",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadPointer.lean",
+      "baseline_sha256": "a1322e44a3a1bfb9cec80bf8f2f0eaeba9df78ea76bfd2501eb75574e6b91c7c",
+      "label": "memcpy-read-pointer-repair1",
+      "bindings": {
+        "_t'94": {
+          "new": "_t'96",
+          "count": 5
+        },
+        "_t'95": {
+          "new": "_t'97",
+          "count": 6
+        },
+        "_t'96": {
+          "new": "_t'98",
+          "count": 5
+        }
+      }
+    }
+  ],
+  "actual_exports": {
+    "memory_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd",
+      "flow_context": [
+        "131",
+        "132",
+        "64"
+      ],
+      "flow_abi": [
+        "118",
+        "119",
+        "63"
+      ],
+      "index_bias": "_t'95",
+      "volatile_byte_header": "_t'92",
+      "volatile_byte_result": "_t'48",
+      "pointer_reads": [
+        "_t'96",
+        "_t'97",
+        "_t'98"
+      ],
+      "byte_node": "s_kprog_arm64_program_memory_read_37",
+      "pointer_node": "s_kprog_arm64_program_memory_read_28"
+    }
+  },
+  "scope": "Only37 actual stale bindings: ContextFlow6/Index4/Byte11/Pointer16. Simultaneous substitutions prevent overlap. Full original focused21 completion and ALLreported failedsources/log/terminal archived+fsynced BEFORE edits; original23-step context flow/10-step index/volatile builtin Step2 and Star/32-step pointer route/guards/load derivations/casts/frames/heap/world/model/C/defaultlimits/resources unchanged.",
+  "script_sha256": "fb84b96d5466b2055f59f252d4ca61a50d8ef2bb2b938cff3bd1b49b09b484f1",
+  "publisher_sha256": "ac36ebc47c2192e4a2e43bf990b5336c49617f13cdb72ded4c49094adf327636"
+}

@@ -57,7 +57,7 @@ private def arguments : List CC.Expr := by run_tac cachePart (← `(parts.argume
 theorem source : bytes = .Ssequence byteHead remaining ∧
     byteHead = .Ssequence setup copy ∧ setup = .Ssequence header load := ⟨rfl,rfl,rfl⟩
 
-private theorem load_source : load = .Sbuiltin (some Arm64Program._t'47) (.EF_vload .Mint8unsigned)
+private theorem load_source : load = .Sbuiltin (some Arm64Program._t'48) (.EF_vload .Mint8unsigned)
     [CC.tptr (CC.tvolatile CC.tuchar)] arguments := rfl
 
 private def entryComposite : CC.Composite :=
@@ -68,10 +68,10 @@ private theorem layout :
   constructor <;> decide +kernel
 
 private def headerTemps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv :=
-  le.set Arm64Program._t'91 (.Vptr stack 0)
+  le.set Arm64Program._t'92 (.Vptr stack 0)
 
 def temps (le : CC.TempEnv) (stack : CC.Block) (value : BitVec 8) : CC.TempEnv :=
-  ((headerTemps le stack).set Arm64Program._t'47 (.Vint (value.setWidth 32))).set
+  ((headerTemps le stack).set Arm64Program._t'48 (.Vint (value.setWidth 32))).set
     Arm64Program.___a64_str_value (.Vlong (value.setWidth 64))
 
 private theorem header_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry stack : CC.Block)
@@ -90,7 +90,7 @@ private theorem index_unsigned : ∀ i : Fin 160,
     CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.repr (i.val : Int)) = (i.val : Int) := by decide +kernel
 
 private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (stack : CC.Block) (i : Fin 160)
-    (hptr : le.get Arm64Program._t'91 = some (.Vptr stack 0))
+    (hptr : le.get Arm64Program._t'92 = some (.Vptr stack 0))
     (hindex : le.get Arm64Program.___a64_str_index = some (.Vlong (BitVec.ofNat 64 i.val))) :
     CC.doEvalExprlist world e le m arguments [CC.tptr (CC.tvolatile CC.tuchar)] =
       some [.Vptr stack (CC.Integers.Ptrofs.repr (i.val : Int))] := by
@@ -114,11 +114,11 @@ private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (stac
 same stack object through the imported nonvolatile-load relation. -/
 theorem builtin (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (stack : CC.Block) (i : Fin 160) (value : BitVec 8)
-    (hptr : le.get Arm64Program._t'91 = some (.Vptr stack 0))
+    (hptr : le.get Arm64Program._t'92 = some (.Vptr stack 0))
     (hindex : le.get Arm64Program.___a64_str_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (observed : CC.Mem.load .Mint8unsigned m stack (i.val : Int) = some (.Vint (value.setWidth 32))) :
     CC.Step2 world (.State reader load k e le m) CC.E0
-      (.State reader .Sskip k e (le.set Arm64Program._t'47 (.Vint (value.setWidth 32))) m) := by
+      (.State reader .Sskip k e (le.set Arm64Program._t'48 (.Vint (value.setWidth 32))) m) := by
   rw [load_source]
   apply CC.Step.builtin (vargs := [.Vptr stack (CC.Integers.Ptrofs.repr (i.val : Int))])
     (vres := .Vint (value.setWidth 32))
@@ -131,7 +131,7 @@ private theorem widen_byte : ∀ value : BitVec 8,
     BitVec.ofNat 64 (value.setWidth 32).toNat = value.setWidth 64 := by decide +kernel
 
 private theorem copy_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (value : BitVec 8)
-    (read : le.get Arm64Program._t'47 = some (.Vint (value.setWidth 32))) :
+    (read : le.get Arm64Program._t'48 = some (.Vint (value.setWidth 32))) :
     CC.doStep world (.State reader copy k e le m) =
       some (CC.E0,.State reader .Sskip k e (le.set Arm64Program.___a64_str_value (.Vlong (value.setWidth 64))) m) := by
   simp only [copy,CC.doStep,CC.doEvalExpr,read,CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntLong,
@@ -165,10 +165,10 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   have actual := builtin e (headerTemps le stack) m loadCont stack i value
     (CC.PTree.gss _ _ _) carried observed
   have oneRead : CC.Star (CC.Step2 world) (.State reader load loadCont e (headerTemps le stack) m) CC.E0
-      (.State reader .Sskip loadCont e ((headerTemps le stack).set Arm64Program._t'47 (.Vint (value.setWidth 32))) m) :=
+      (.State reader .Sskip loadCont e ((headerTemps le stack).set Arm64Program._t'48 (.Vint (value.setWidth 32))) m) :=
     .step _ _ _ _ _ _ actual (.refl _) rfl
   have leave : InternalRun world 3
-      (.State reader .Sskip loadCont e ((headerTemps le stack).set Arm64Program._t'47 (.Vint (value.setWidth 32))) m)
+      (.State reader .Sskip loadCont e ((headerTemps le stack).set Arm64Program._t'48 (.Vint (value.setWidth 32))) m)
       (.State reader remaining k e (temps le stack value) m) := by
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step trivial (CC.doStep_sound _ _ _ _ (copy_step e _ m _ value (CC.PTree.gss _ _ _))) ?_
@@ -178,7 +178,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 /-- All other source parameters and temporaries survive the actual byte path. -/
 theorem kept (le : CC.TempEnv) (stack : CC.Block) (value : BitVec 8) (key : CC.Ident)
     (resultOther : Arm64Program.___a64_str_value ≠ key)
-    (byteOther : Arm64Program._t'47 ≠ key) (pointerOther : Arm64Program._t'91 ≠ key) :
+    (byteOther : Arm64Program._t'48 ≠ key) (pointerOther : Arm64Program._t'92 ≠ key) :
     (temps le stack value).get key = le.get key := by
   simp only [temps,headerTemps,CC.PTree.gso _ _ _ _ resultOther,
     CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ pointerOther]
