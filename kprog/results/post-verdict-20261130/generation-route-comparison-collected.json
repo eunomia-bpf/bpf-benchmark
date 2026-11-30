@@ -1,0 +1,194 @@
+{
+  "collected_at": "2026-11-30T19:55:24.322015+00:00",
+  "controller": {
+    "pid": 185898,
+    "started": "2026-11-30T19:49:05.003352+00:00",
+    "status": 0,
+    "scope": "Read retained archives/logs only; no guest, loader, compiler, image or timing job. Name/type correspondence does not establish identical inputs or causality.",
+    "finished": "2026-11-30T19:49:28.162753+00:00"
+  },
+  "launch": {
+    "at": "2026-11-30T19:49:04.971794+00:00",
+    "pid": 185898,
+    "command": [
+      "setsid",
+      "nohup",
+      "taskset",
+      "-c",
+      "16-19",
+      "python3",
+      "-B",
+      "/workspaces/repository/kprog/results/post-verdict-20261130/compare-generations.py"
+    ],
+    "reader_commit": "d9994faa119e4cc4a02d85e09ce8319a54ef790b",
+    "script_sha256": "38c8723aa0d69e12e99f2c6213d6174a9b40855527c0dfd37d029406b7c31b89",
+    "scope": "Read-only corrected per-program comparison from retained receipts; source archive hashes validated before cached inventory reuse. Full derived outputs on container disk, compact table+SHA only on /workspaces. No guest/compiler/image/timing. Collect this same finite job in a later turn."
+  },
+  "historical": [
+    {
+      "app": "otel",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-otelctx/service.tar.gz",
+      "bytes": 39795786,
+      "sha256": "7b50247a72d4bd86a081aca95cdbfb42da2f53c27a96ee6c0d8d716a51e05510",
+      "requests": 14,
+      "passed": 12
+    },
+    {
+      "app": "bcc",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-ktime2/bcc/service.tar.gz",
+      "bytes": 22754821,
+      "sha256": "4d93de313a088ea0e31f094ee8f8948ad8a2c9c638799b02561cc8fe7aacd4f1",
+      "requests": 25,
+      "passed": 24,
+      "cache_file": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-bcc.json"
+    },
+    {
+      "app": "cilium",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261126-qm/service.tar.gz",
+      "bytes": 73211629,
+      "sha256": "b42d950ba3329a47e562b9e42350c51bf8ff002cc66143aec67ba61e08e01532",
+      "requests": 64,
+      "passed": 35,
+      "cache_file": "/var/tmp/kprog-tmp/perf/generation-comparison-first-attempt-20261130/historical-otel.json.gz"
+    },
+    {
+      "app": "tetragon",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-kdata4/tetragon/service.tar.gz",
+      "bytes": 697066741,
+      "sha256": "86a824e5948d4eed41afef502d6249e2d16cf2c97bbd4e527a6be7eebc341325",
+      "requests": 83,
+      "passed": 33,
+      "cache_file": "/var/tmp/kprog-tmp/perf/generation-comparison-first-attempt-20261130/historical-tetragon.json.gz"
+    },
+    {
+      "app": "tracee",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-kdata4/tracee/service.tar.gz",
+      "bytes": 2348647136,
+      "sha256": "ab5e8a6de0f15d5b058ad61daa4e08fed24d5691154eae23a55cd58a30a955ef",
+      "requests": 169,
+      "passed": 50,
+      "cache_file": "/var/tmp/kprog-tmp/perf/generation-comparison-first-attempt-20261130/historical-tracee.json.gz"
+    },
+    {
+      "app": "katran",
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-ktime2/katran/service.tar.gz",
+      "bytes": 4795240,
+      "sha256": "308d6dc51b79da310641c6b7fea0dcb4476ec7a6f9cdbef0fb5476f04d752a48",
+      "requests": 1,
+      "passed": 1,
+      "cache_file": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-katran.json"
+    }
+  ],
+  "historical_total": {
+    "requests": 356,
+    "passed": 155
+  },
+  "summary": {
+    "x86": {
+      "unique_post_refusals_with_historical_name_type_pass_candidate": 66,
+      "reason_counts": {
+        "scalar provenance": 13,
+        "unbounded memory": 1,
+        "modified ctx pointer": 19,
+        "stack write": 11,
+        "unbounded map-value arithmetic": 1,
+        "packet offset": 19,
+        "readonly write": 2
+      }
+    },
+    "arm64": {
+      "unique_post_refusals_with_historical_name_type_pass_candidate": 93,
+      "reason_counts": {
+        "unbounded memory": 11,
+        "B generation failed (status=1)": 6,
+        "infinite loop": 19,
+        "service simulator verification failed before native compilation: Permission denied": 1,
+        "unknown helper": 13,
+        "readonly write": 4,
+        "packet offset": 16,
+        "stack write": 23
+      }
+    }
+  },
+  "comparison_rows": 310,
+  "ambiguous_rows": 140,
+  "missing_rows": 96,
+  "table": {
+    "path": "kprog/results/post-verdict-20261130/generation-route-comparison.tsv",
+    "bytes": 259318,
+    "sha256": "d05e89fe49a7af584b744e237b6d4f966ca2b9450101c747e43d8154796e3e38"
+  },
+  "compact_report": {
+    "path": "kprog/results/post-verdict-20261130/generation-route-comparison.json.gz",
+    "bytes": 203552,
+    "sha256": "bec9586fb504839d4c8e9ece201aba2b39068d41a39cf06214a0d1104c4a10bc"
+  },
+  "full_post_errors": {
+    "path": "/var/tmp/kprog-tmp/perf/generation-comparison-corrected-20261130/post-verdicts.json.gz",
+    "sha256": "7b2900dd3f0c68c88caaf67bd7861090b3f611b2000bfc01ac673ff16cbe8772",
+    "row_reference": "zero-based post_row; full error retained once; original retained shim logs remain the persistent source"
+  },
+  "spark_snapshots": [
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_342117/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "bytes": 209012,
+      "sha256": "e85aabf8b869d2d001a68a4f22d93ff20cf9d70b19c760ec131233828af42395",
+      "app": "otel",
+      "partial": false,
+      "verdicts": 13,
+      "passed": 4
+    },
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_354958/details/shim-logs/cilium__agent.post_rejit.log",
+      "bytes": 1265011,
+      "sha256": "a360986eca2819f9f70050e0ee1cdfa38492a74f6ef3cf8a551c24114e0755f4",
+      "app": "cilium",
+      "partial": false,
+      "verdicts": 55,
+      "passed": 10
+    },
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_546752/details/shim-logs/katran.post_rejit.log",
+      "bytes": 7559,
+      "sha256": "165a3cc30b0dc6f6c72e8fb7795402781fa3b0e3f16852c44a92b5bec6f55cef",
+      "app": "katran",
+      "partial": false,
+      "verdicts": 1,
+      "passed": 1
+    },
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-9773-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_958692/details/shim-logs/bcc__set.post_rejit.log",
+      "bytes": 309686,
+      "sha256": "5ab466dad7848d10dc4a2621b12eac8d90728759ce70cbef1539c5e64cf5c1a2",
+      "app": "bcc",
+      "partial": false,
+      "verdicts": 23,
+      "passed": 15
+    },
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-d5fe-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_239121/details/shim-logs/tetragon__observer.post_rejit.log",
+      "bytes": 219856743,
+      "sha256": "61f5a69f6d00b3f86fb72445d73a39a0737ac219afeebc240303450fca7963dd",
+      "app": "tetragon",
+      "partial": false,
+      "verdicts": 83,
+      "passed": 20
+    },
+    {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/spark-check-20261130/spark-d5fe-check4/root/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000004_279603/details/shim-logs/tracee__monitor.post_rejit.log",
+      "bytes": 18813268,
+      "sha256": "8ca1952a940edfba051751602410caadf2f6852f8c1c17fafa29c250061a12e4",
+      "app": "tracee",
+      "partial": true,
+      "verdicts": 13,
+      "passed": 10
+    }
+  ],
+  "all_old_acceptance_and_post_error_references_verified": true,
+  "limitations": [
+    "Selected actual receipts total155/356: OTel12/14 from11-25, BCC24/25 from11-25, Cilium35/64 from11-26, Tetragon33/83, Tracee50/169 and Katran1/1. The cited OTel13/17 and total156/359 remain unlocated; no assumed 11-28/29 identity.",
+    "Multiple matches are explicit candidates, never collapsed or called exact-input regressions.",
+    "Missing, partial or unmatched programs are unknown.",
+    "ARM comparisons use corresponding program names across ISAs, not equal machine-code inputs."
+  ]
+}
