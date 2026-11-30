@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T00:26:43Z",
+  "old_status": {
+    "utc": "2026-11-30T00:25:32Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:25:21Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T00:25:21Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T00:25:21Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T00:25:21Z",
+            "state": "STOP-first-actual-direct2-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "4637c9c578f1959ac44235cbf03299c9433d0b852b36610ced7589221d0fc7db",
+  "new_script_sha256": "56e099d20cdf3e7fe88f8e0e12d8839f69f87987d5e851acf3c69c39dce42528",
+  "new_parent_pid": 2900818,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteCopyFrames": {
+      "path": "results/m5-cilium-caller-config-byte-copy-frames/Proof.lean",
+      "sha256": "c711297dd356c83d43f68e05a7d1096b5658e67fe6f85586cd9c4670a3e21b1a"
+    }
+  },
+  "reason": "Actual scalarhelper Direct2 sole layout200k timeout and Direct3 sole scalar union-offset frontend512recursion; original helper59 already proved. Exact Direct4 only payload equality kernel reflexivity/current-layout reuse/defaultlimits. Reparent ONLY unrun child; immutable source/own FIRSTDirect1 untouched."
+}
