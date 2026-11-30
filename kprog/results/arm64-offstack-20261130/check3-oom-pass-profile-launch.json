@@ -1,0 +1,34 @@
+{
+  "followed": "todo.md section0 15:52Z; COORDINATOR resume-msg2026-11-30T15:20Z",
+  "prior_completed_result_commit": "7131411f78287c564b232575d4ff903f16301a38",
+  "launch": {
+    "pid": 133000,
+    "started_at": "2026-11-30T16:00:41.701773+00:00",
+    "worker": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/frontend-pass-memory/profile-real-frontend.py",
+    "worker_sha256": "7b8093890bf652961cfc68213040edb5e532990222cc36ac0be7dbab6e40c18a",
+    "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/frontend-pass-memory",
+    "reason": "CompletedO1 exceeded frozen8G; locate frontend memory growth before common repair",
+    "command_change": "Diagnostics -Xclang -fdebug-pass-manager; output /dev/null; otherwise same actual O1 frontend and accepted guest headers",
+    "measurement": "1s RSS/HWM samples associated with current pass; wait4 final peak; no added time/memory limit",
+    "collect": "Later turn; no product/compiler policy/image change"
+  },
+  "actual_start": {
+    "recorded_at": "2026-11-30T16:01:59.977881+00:00",
+    "launcher_pid": 133000,
+    "worker_pid": 133001,
+    "child_pid": 133002,
+    "command": "/usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -Xclang -fdebug-pass-manager -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c -o /dev/null ",
+    "phase": "frontend",
+    "status": null,
+    "rss_sample_log_bytes": 15315,
+    "pass_event_log_bytes": 7561,
+    "scope": "Only confirms actual command and diagnostic writers started; final pass-memory evidence collected next turn"
+  },
+  "archive": {
+    "bytes": 6421,
+    "sha256": "bb839be616c4922863cdb9f50af667220c092e1e045354d50d68eb18f5fcc3b5",
+    "all_members_readback_verified": true
+  },
+  "scope": "Memory-cause diagnostics on same real frontend only, output /dev/null. New Running-pass diagnostics plus1s RSS/HWM association; retained allocations may span passes, so peak association alone is not allocation causality. No flags applied to service/P, no new build product, no guest/image/framework change.",
+  "next": "Collect same133000/133001 profile-status.json, fullpass-events/rss-samples/stderr and archive later turn; identify growth interval before common fix."
+}
