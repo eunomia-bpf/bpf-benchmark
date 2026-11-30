@@ -1,0 +1,84 @@
+{
+  "controller": {
+    "pid": 171764,
+    "started": "2026-11-30T19:32:33.058763+00:00",
+    "status": 1,
+    "scope": "Read retained archives/logs only; no guest, loader, compiler, image or timing job. Name/type correspondence does not establish identical inputs or causality.",
+    "error": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/post-verdict-20261130/compare-generations.py\", line 84, in <module>\n    write('comparison.json',report)\n  File \"/workspaces/repository/kprog/results/post-verdict-20261130/compare-generations.py\", line 22, in write\n    p=RAW/name;p.write_text(json.dumps(value,indent=2)+'\\n')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1050, in write_text\n    return f.write(data)\n           ^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n",
+    "finished": "2026-11-30T19:36:06.803902+00:00"
+  },
+  "input_selection_review": {
+    "at": "2026-11-30T19:36:03Z",
+    "actual_worker_pid": 171764,
+    "launch_wrapper_pid": 171763,
+    "process_present": true,
+    "terminal_receipt_present": false,
+    "outcomes_collected": false,
+    "source_selection_defect": "The committed reader mistakenly labels checked-corpus-20261126-qm as OTel. Actual archive reports 64 requests/35 passes and Cilium entries. kdata4/cilium instead reports33/64. Do not accept the comparison grouping or inferred totals.",
+    "separately_verified_otel": {
+      "archive": "/workspaces/kprog-raw/verified/checked-corpus-20261125-otelctx/service.tar.gz",
+      "requests": 14,
+      "passed": 12,
+      "first_started": "2026-11-25T08:28:00.031475+00:00",
+      "last_finished": "2026-11-25T08:31:30.926711+00:00"
+    },
+    "next": "Collect this same finite job and preserve its complete original outputs, then correct baseline provenance/app mapping, locate the cited OTel13/17 receipt if retained, and reuse valid request inventories instead of claiming these are exact-input regressions. No production fix accepted."
+  },
+  "compression_receipts": [
+    {
+      "at": "2026-11-30T19:38:26.887447+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-otel.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-otel.json.gz",
+      "original_bytes": 10155739,
+      "original_sha256": "f85c5be5fa4b4b383228723b98939414ac93b341e5df1c542e4baefd7e37b464",
+      "compressed_bytes": 1192457,
+      "restored_bytes_equal": true
+    },
+    {
+      "at": "2026-11-30T19:38:26.945728+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-cilium.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-cilium.json.gz",
+      "original_bytes": 9405955,
+      "original_sha256": "c72afb430a46f5eafe6c98a53c717da359c5786d2170686d6d5560c0acdd77c9",
+      "compressed_bytes": 1111468,
+      "restored_bytes_equal": true
+    },
+    {
+      "at": "2026-11-30T19:38:27.196782+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-tetragon.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-tetragon.json.gz",
+      "original_bytes": 69516824,
+      "original_sha256": "cbcab19b08a083fe3ee6a1d6553e651d303220d3d586e981d87c652f43952ce7",
+      "compressed_bytes": 3850089,
+      "restored_bytes_equal": true
+    },
+    {
+      "at": "2026-11-30T19:38:37.589276+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/post-verdicts.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/post-verdicts.json.gz",
+      "original_bytes": 251546892,
+      "original_sha256": "a196f192b8fcffd514cbd83902c8be745e14ce268abb242aa5203e2b0674ea9f",
+      "compressed_bytes": 29997334,
+      "restored_bytes_equal": true
+    },
+    {
+      "at": "2026-11-30T19:38:39.155927+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-tracee.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/historical-tracee.json.gz",
+      "original_bytes": 522700618,
+      "original_sha256": "f53c1e836e6a5b33cc5d2ef480336f5bd72c4a02c7e2146bf2e85440697d0879",
+      "compressed_bytes": 22231863,
+      "restored_bytes_equal": true
+    },
+    {
+      "at": "2026-11-30T19:39:51.458876+00:00",
+      "source": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/comparison.json",
+      "compressed": "/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130/comparison.json.gz",
+      "original_bytes": 3072327680,
+      "original_sha256": "ba9fb1adb698ee65f2fb6d1e73f339cf84b3b812ebf7ad2633acbe736ff43c81",
+      "compressed_bytes": 434417540,
+      "restored_bytes_equal": true
+    }
+  ],
+  "scope": "First attempt collected as failed: original evidence preserved byte-for-byte in gzip under /workspaces. comparison.json was incomplete and mislabeled; no comparison acceptance. Corrected reader uses actual OTelctx12/14 and CiliumQM35/64, reuses hash-bound original request inventories, and stores full post errors once with comparison references."
+}

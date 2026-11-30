@@ -2,15 +2,15 @@
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-import hashlib, importlib.util, io, json, os, re, tarfile, traceback
+import gzip, hashlib, importlib.util, io, json, os, re, tarfile, traceback
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
-RAW=Path('/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-20261130')
+RAW=Path('/workspaces/kprog-raw/perf/post-verdict-20261130/generation-comparison-corrected-20261130')
 OLD=Path('/workspaces/kprog-raw/verified')
 SOURCES={
- 'otel':OLD/'checked-corpus-20261126-qm/service.tar.gz',
+ 'otel':OLD/'checked-corpus-20261125-otelctx/service.tar.gz',
  'bcc':OLD/'checked-corpus-20261125-ktime2/bcc/service.tar.gz',
- 'cilium':OLD/'checked-corpus-20261125-kdata4/cilium/service.tar.gz',
+ 'cilium':OLD/'checked-corpus-20261126-qm/service.tar.gz',
  'tetragon':OLD/'checked-corpus-20261125-kdata4/tetragon/service.tar.gz',
  'tracee':OLD/'checked-corpus-20261125-kdata4/tracee/service.tar.gz',
  'katran':OLD/'checked-corpus-20261125-ktime2/katran/service.tar.gz'}
@@ -19,9 +19,19 @@ collector=importlib.util.module_from_spec(spec);spec.loader.exec_module(collecto
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def write(name,value):
- p=RAW/name;p.write_text(json.dumps(value,indent=2)+'\n')
+ p=RAW/(name+'.gz') if name not in ['controller.json'] else RAW/name
+ if name=='controller.json':p.write_text(json.dumps(value,indent=2)+'\n')
+ else:
+  with gzip.open(p,'wt',compresslevel=1) as f:json.dump(value,f,indent=2);f.write('\n')
  with p.open('rb') as f:os.fsync(f.fileno())
 def old_requests(app,path):
+ for cached in CACHED:
+  if cached['archive']!=str(path):continue
+  assert cached['sha256']==sha(path)
+  cached['app']=app
+  for row in cached['rows']:row['app']=app
+  print(json.dumps(dict(app=app,requests=cached['requests'],passed=cached['passed'],cache_archive_hash_equal=True)),flush=True)
+  return cached
  rows={};receipts={};selected={};start=path.stat()
  with tarfile.open(path,mode='r|gz') as outer:
   for member in outer:
@@ -57,6 +67,11 @@ RAW.mkdir(parents=True,exist_ok=True)
 controller=dict(pid=os.getpid(),started=datetime.now(timezone.utc).isoformat(),status=None,scope='Read retained archives/logs only; no guest, loader, compiler, image or timing job. Name/type correspondence does not establish identical inputs or causality.')
 write('controller.json',controller)
 try:
+ CACHED=[]
+ for p in sorted((RAW.parent/'generation-comparison-20261130').glob('historical-*.json*')):
+  if p.suffix=='.gz':
+   with gzip.open(p,'rt') as f:CACHED.append(dict(json.load(f),cache_file=str(p)))
+  else:CACHED.append(dict(json.loads(p.read_text()),cache_file=str(p)))
  historical=[old_requests(app,path) for app,path in SOURCES.items()]
  post=[]
  x86=json.loads((HERE/'llc-helper-stopped-check.json').read_text())
@@ -71,6 +86,7 @@ try:
    run=path.parents[2];partial=not (run/'details/result.json').is_file()
    snapshots.append(dict(path=str(path),bytes=path.stat().st_size,sha256=before,app=app,partial=partial,verdicts=len(rows),passed=sum(r['b_stock_passed'] for r in rows)))
    for row in rows:post.append(dict(row,app=app,isa='arm64',run=str(run),partial=partial))
+ for i,row in enumerate(post):row['post_row']=i
  write('post-verdicts.json',dict(spark_snapshots=snapshots,rows=post))
  comparisons=[]
  for old in historical:
@@ -79,8 +95,8 @@ try:
    entry=row.get('kernel.entry','')
    for isa in ['x86','arm64']:
     matches=[r for r in post if r['app']==old['app'] and r['isa']==isa and r['name']==entry[:15] and r['prog_type']==row['prog_type']]
-    comparisons.append(dict(app=old['app'],old_request_id=row['request_id'],old_entry=entry,old_type=row['prog_type'],old_archive=old['archive'],old_member=row['request_member'],old_reason=row['old_reason'],old_finished=row['receipt'].get('finished'),old_native_sha256=row['receipt'].get('native_sha256'),post_isa=isa,identity='app + kernel name (15 bytes) + program type; source/native/map/kernel identities may differ',match_count=len(matches),ambiguous=len(matches)>1,matches=[dict(source_prog_id=r['source_prog_id'],native_prog_id=r['native_prog_id'],b_prog_id=r['b_prog_id'],b_stock_passed=r['b_stock_passed'],post_reason=collector.reason(r),verification_error=r['verification_error'],original_bpf_tag=r['original_bpf_tag'],run=r['run'],partial=r['partial']) for r in matches]))
- report=dict(collected_at=datetime.now(timezone.utc).isoformat(),historical=[{k:v for k,v in h.items() if k!='rows'} for h in historical],spark_snapshots=snapshots,comparisons=comparisons,scope=controller['scope'],limitations=['Historical 156/359 attribution must be recomputed from actual dated receipts; no assumed 11-28/29 identity.','Multiple matches are explicit candidates, never collapsed or called exact-input regressions.','Missing, partial or unmatched programs are unknown.','ARM comparisons use corresponding program names across ISAs, not equal machine-code inputs.'])
+    comparisons.append(dict(app=old['app'],old_request_id=row['request_id'],old_entry=entry,old_type=row['prog_type'],old_archive=old['archive'],old_member=row['request_member'],old_reason=row['old_reason'],old_finished=row['receipt'].get('finished'),old_native_sha256=row['receipt'].get('native_sha256'),post_isa=isa,identity='app + kernel name (15 bytes) + program type; source/native/map/kernel identities may differ',match_count=len(matches),ambiguous=len(matches)>1,matches=[dict(source_prog_id=r['source_prog_id'],native_prog_id=r['native_prog_id'],b_prog_id=r['b_prog_id'],b_stock_passed=r['b_stock_passed'],post_reason=collector.reason(r),post_row=r['post_row'],verification_error_sha256=hashlib.sha256(r['verification_error'].encode()).hexdigest(),original_bpf_tag=r['original_bpf_tag'],run=r['run'],partial=r['partial']) for r in matches]))
+ report=dict(collected_at=datetime.now(timezone.utc).isoformat(),historical=[{k:v for k,v in h.items() if k!='rows'} for h in historical],post_verdicts='post-verdicts.json.gz (post_row is the zero-based row index; full error retained once)',spark_snapshots=snapshots,comparisons=comparisons,scope=controller['scope'],limitations=['Selected actual receipts total155/356: OTel12/14 from11-25, BCC24/25 from11-25, Cilium35/64 from11-26, Tetragon33/83, Tracee50/169 and Katran1/1. The cited OTel13/17 and total156/359 remain unlocated; no assumed 11-28/29 identity.','Multiple matches are explicit candidates, never collapsed or called exact-input regressions.','Missing, partial or unmatched programs are unknown.','ARM comparisons use corresponding program names across ISAs, not equal machine-code inputs.'])
  write('comparison.json',report)
  controller['status']=0
 except Exception:
