@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T13:37:56.924489+00:00",
+  "parent_pid": 104625,
+  "parent_controller": "stage2-focus42",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWord20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean",
+      "baseline_sha256": "7ebbc3abd9f53d199727cdf5da4905163cae83d6fe9eb9b17dfeacbdacf994f8",
+      "label": "cilium-mov-stp-word20-repair1",
+      "bindings": {
+        "_t'13647": {
+          "new": "_t'13685",
+          "count": 8
+        },
+        "_t'13648": {
+          "new": "_t'13686",
+          "count": 5
+        },
+        "_t'469": {
+          "new": "_t'471",
+          "count": 9
+        },
+        "_t154 is assigned twice": {
+          "new": "_t471 is assigned twice",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "numeric": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean",
+      "sha256": "00287d7212d3416141276a0408f2341ad20a25f57d63b01bf6c1e931447ed70d"
+    },
+    "actual_reader": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "current_gpr_layout": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPR.lean",
+      "sha256": "559c9053276c99fc0dcefdfb90c0dd476221b8994fc6b6c451053f5f2112085a"
+    }
+  },
+  "scope": "Actualfocus42 negative163.566s reports MOVSTPWord20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 GPR20 selectedwordreader uses13685pointer/13686word/471result; rebindexact8/5/9 stale13647/13648/469refs acrossactualsource/fieldread/lookup/resultEnv/frame andcorrectold154comment. Same21readersteps/3enter+21+1=25advance/realTableMint64slot20-offset160/currentCellsword/arbitraryvalue/wholeheap/currentGprLayout/coldSP-otherbranches/originalcontinuations/five-tempframe. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "c0e8ea5afa03355da4f7fe1023cda5817bc965cc7f3eb4c484e12dcb3333eead",
+  "publisher_sha256": "13eb94ed210fcd0b1b45c4fb04d0993f54c6c401ccd2a86264dc28dc6b5f604a"
+}
