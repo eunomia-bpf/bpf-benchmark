@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-30T14:06:03.087567+00:00",
+  "parent_pid": 109870,
+  "parent_controller": "stage2-focus43",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPTag20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag20.lean",
+      "baseline_sha256": "f2498cebcfd10e9ee97a32e19b56fd7a4d29b522f49aaa77ea7815bcd29c5fac",
+      "label": "cilium-mov-stp-tag20-repair1",
+      "bindings": {
+        "_t'13645": {
+          "new": "_t'13683",
+          "count": 6
+        },
+        "_t'13646": {
+          "new": "_t'13684",
+          "count": 5
+        },
+        "_t'470": {
+          "new": "_t'472",
+          "count": 9
+        },
+        "_t155 is assigned twice": {
+          "new": "_t472 is assigned twice",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "word20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean",
+      "sha256": "a1becc948d257b13b9c85b8729ff17690fb184eed4ee732f985dce491a3ce30e"
+    },
+    "actual_reader": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    },
+    "allocation": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean",
+      "sha256": "6e6fdcc6736f181bd215067f49cb6afeb4309c2cfde0a13bcd658e02d81577af"
+    }
+  },
+  "scope": "Actualfocus43 negative267.611s reports MOVSTPTag20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ActualPart005468 selectedGPR20tagreader uses13683pointer/13684byte/472result; rebindexact6/5/9 stale13645/13646/470refs acrosssource/read/resultEnv/frame andcorrectold155comment. Same21readersteps/1enter+21+1=23advance/realTableMint64slot20-offset160/currentCellsMint8unsigned/arbitrarytag8/tagmask-casts/wholeheap/coldSP-otherbranches/callercontinuation/five-tempframe/preservedpreviouswordvalue. No newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "354e056a542ffdb2e509dbd9eae76dc5cfc658eda84c9899d59948d256baf8ca",
+  "publisher_sha256": "96d7564c7b87696b0669a2627677326b8e1178f6a41f088af30b9accba426fd7"
+}
