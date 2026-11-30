@@ -1,0 +1,107 @@
+{
+  "at": "2026-11-30T13:17:36.865678+00:00",
+  "followed": "todo section0 15:52Z / newest resume12:22Z",
+  "real_global_b": {
+    "pid": 92250,
+    "status": 0,
+    "started": "2026-11-30T12:30:53.473144+00:00",
+    "finished": "2026-11-30T12:30:57.017808+00:00",
+    "source_native_sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+    "symbol": "read_task_struct",
+    "maps": [
+      {
+        "name": "system_analysis",
+        "value_offset": null,
+        "map_type": 2,
+        "key_size": 4,
+        "value_size": 144,
+        "max_entries": 1,
+        "map_flags": 0
+      },
+      {
+        "name": "with_debug_output",
+        "map_type": 2,
+        "key_size": 4,
+        "value_size": 36,
+        "max_entries": 1,
+        "map_flags": 128,
+        "value_offset": 32
+      }
+    ],
+    "products": {
+      "trusted_arm64.bpf.o": {
+        "bytes": 169360,
+        "sha256": "606189dddbeb760369bd072df0f0df00192b1a898dbdc30bc222d86892a89a69",
+        "elf_machine": 247
+      },
+      "trusted_arm64.proof.o": {
+        "bytes": 642736,
+        "sha256": "cbd1fc56808e7ba9ef510c408fd1fe5af251862e68ef8859f1763658cf75d03b",
+        "elf_machine": 183
+      },
+      "trusted_arm64.bpf.frontend.bc": {
+        "bytes": 603796,
+        "sha256": "090c0b5d625c0d7ebca7c3d2ea1b4b1f9e6b61d979d929ae2b9564155b7216c5"
+      },
+      "commands.jsonl": {
+        "bytes": 2195,
+        "sha256": "3ac2496e42bfc2fbe11b54bc2e44ccb519486702f783c450c0b61941201e18b4"
+      },
+      "request.native.o": {
+        "bytes": 2547096,
+        "sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+        "elf_machine": 183
+      },
+      "artifacts.json": {
+        "bytes": 1162,
+        "sha256": "dd2e08f838b7add59d5426ad8ddfe84d0a1a8446c70bcac642cd18f8f6010692"
+      },
+      "trusted_arm64.bpf.c": {
+        "bytes": 100337,
+        "sha256": "8028cdff2c6cca010456f24bfb95c5ca5398a22ceb9cddcdc4a319f54f72f032"
+      }
+    },
+    "command_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "kernel_btf": "/sys/kernel/btf/vmlinux",
+    "scope": "Full generated B compile through existing stock clang wrapper from actual original OTel source map/global layouts, offset32. Host BTF path recorded as used; no ARM execution, kernel BPF load, stock verifier acceptance or live ARM BTF equivalence inferred."
+  },
+  "arm_component": {
+    "pid": 95934,
+    "status": 0,
+    "finished": "2026-11-30T12:48:20.979935+00:00",
+    "source_commit": "4aafafeea91afad5246eff948f5bae81dd1e7a67",
+    "source_sha256": {
+      "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+      "kprog/libnativeloader/src/native_loader_trusted.cpp": "67ee5428113a2326f1ddf5905ffce048da732958326c5de16e7db5271b1d0667",
+      "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610",
+      "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
+      "kprog/libnativeloader/CMakeLists.txt": "1e0feb4669207b83569ae864310d6dfd0ff2e589b73b7d2627b2e6eeeec5b24f",
+      "kprog/libnativeloader/package_service.py": "6b3cbecb63938d78cda57c82989628670b475ce3cff1a6dc827ba6d6cc3a41ec",
+      "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
+      "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572"
+    },
+    "library_result": {
+      "bytes": 1194480,
+      "sha256": "2ed30804cc85d327753166ad371fcd85c06fe94461b8822383b5151ac15fad1a",
+      "machine": "EM_AARCH64",
+      "proof_map_fix_marker": true,
+      "legacy_immutable_flag_error_absent": true
+    },
+    "current_product_equal": true,
+    "native_p_files_equal": 119,
+    "frozen_files_equal": 255,
+    "scope": "Both-fix shared ARM loader component only; root/image/export not changed. Independent runtime payload collection and full both-fix delivery remain pending."
+  },
+  "archive": {
+    "path": "kprog/results/post-verdict-20261130/real-global-b-and-arm-component-completed-logs.tar.gz",
+    "bytes": 1367278,
+    "sha256": "b26ba71e83016877dace5885d00a5e7f77626886bd4ec4186335285e025a362b",
+    "members": 13,
+    "readback_equal": true
+  }
+}
