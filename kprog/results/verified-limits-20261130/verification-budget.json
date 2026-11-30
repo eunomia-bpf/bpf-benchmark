@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-30T02:22:56Z",
+  "order": "COORDINATOR2026-11-30T02:11Z C",
+  "verification_rejit_timeout_s": 21600,
+  "verification_app_timeout_s": 23400,
+  "retained_controller_durations": [
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T140827Z/controller.json",
+      "app": "tracee/monitor",
+      "duration_s": 2202.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z/controller.json",
+      "app": "tetragon/observer",
+      "duration_s": 1484.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T012418Z/controller.json",
+      "app": null,
+      "duration_s": 578.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T090610Z/controller.json",
+      "app": "cilium/agent",
+      "duration_s": 1210.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T021445Z/controller.json",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "duration_s": 8615.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T091129Z/controller.json",
+      "app": "tetragon/observer",
+      "duration_s": 17737.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T120527Z/controller.json",
+      "app": "cilium/agent",
+      "duration_s": 8582.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T020053Z/controller.json",
+      "app": "katran",
+      "duration_s": 472.0,
+      "status": 0
+    },
+    {
+      "controller": "kprog/results/arm64-checked-corpus-20261127/guest-20261127T044717Z/controller.json",
+      "app": "otelcol-ebpf-profiler/profiling",
+      "duration_s": 8509.0,
+      "status": 0
+    }
+  ],
+  "largest_controller_s": 17737.0,
+  "qualification": "Historical controller spans include generation, guest startup, workloads and teardown; conservative budget, not exact loadtime or hardware latency. No ARM TCG execution.",
+  "checks": {
+    "verification_source_ast": "pass",
+    "actual_driver_parse_explicit_budgets": [
+      21600.0,
+      23400.0
+    ],
+    "actual_driver_parse_default_budgets": [
+      900.0,
+      1800.0
+    ]
+  },
+  "remaining": "Actual rebuilt-kernel verification run pending; existing knobs may explicitly override these verification defaults"
+}

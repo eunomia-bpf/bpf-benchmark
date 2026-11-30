@@ -22,7 +22,11 @@ arm64 = os.environ.get("RUN_TARGET_ARCH", platform.machine()) in {"arm64", "aarc
 arch = "arm64" if arm64 else "x86_64"
 capture_dir = tempfile.mkdtemp(prefix='verified-captures-', dir=ROOT/'corpus/results')
 print(f'Verified raw capture directory: {capture_dir}', flush=True)
+# Verification may compile every P before startup completes. The longest
+# retained controller took 17,737 s; allow six hours plus lifecycle teardown.
 environment = dict(os.environ,
+    BPFREJIT_CORPUS_REJIT_TIMEOUT=os.environ.get('BPFREJIT_CORPUS_REJIT_TIMEOUT', '').strip() or '21600',
+    BPFREJIT_CORPUS_APP_TIMEOUT=os.environ.get('BPFREJIT_CORPUS_APP_TIMEOUT', '').strip() or '23400',
     BPFREJIT_SHIM_DIR=capture_dir,
     BPFREJIT_CORPUS_APPS=args.app,
     BPFREJIT_CORPUS_BPF_STATS=args.stats,
