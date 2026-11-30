@@ -64,3 +64,5 @@ same file). The five fixture modules already built against this canonical kernel
 also served the passing test_verifier run. The build now reuses those five targets
 with make's `-o`, preserving one build per module and the existing symlink paths.
 `module-copy-failure/` retains the full failed attempt.
+
+Full stock `test_progs` build completed with exit code 0; `build-passed/` retains the complete incremental build, compiler version and revisions. The stock suite is now running in canonical x86 KVM at raw `test-progs-run/`; its final totals remain pending.

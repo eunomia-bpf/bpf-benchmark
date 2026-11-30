@@ -9,6 +9,7 @@ the object's load context. The common service generates B from the kernel copy.
 The agreement table uses the installed stage for __success and stock-verifier
 rejection for __failure. Generation, resource and transport outcomes retain
 their coverage stages. Installed __failure rows count as findings.
+Positive installed entries also retain the result of a native TEST_RUN attempt.
 """
 import argparse
 import contextlib
@@ -547,7 +548,7 @@ def main(argv):
     def save():
         payload = dict(counts=agreement(results, len(catalog)), programs=results,
                        skipped=[], invocation=vars(args),
-                       source_scope="Direct load-only native P with source_prog_id 0; maps/BTF and installed-stage agreement")
+                       source_scope="Direct native P with source_prog_id 0; maps/BTF, stock verification, installed-stage agreement and positive native TEST_RUN outcomes")
         (out / "submissions.json").write_text(json.dumps(payload, indent=2) + "\n")
     try:
         for row in work:
