@@ -1,0 +1,67 @@
+{
+  "utc": "2026-11-30T11:27:47.486184+00:00",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterPayload",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+      "baseline_sha256": "ac15907111dd30dedc173232724637358385c8eb935d51a9382540004e58e804",
+      "label": "cilium-mov-writer-payload-repair1",
+      "bindings": {
+        "noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_77": {
+          "new": "noncomputable def statement : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after)) none\n    let loop \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do\n      throwError \"actual original MOV writer payload loop changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_mov_writer_payload loop.getAppArgs[0]!",
+          "count": 1
+        },
+        ".Sloop statement s_trusted_arm64_arm64_sim_xdp_78 := rfl": {
+          "new": ".Sloop statement .Sbreak := rfl",
+          "count": 1
+        },
+        "theorem break_source : s_trusted_arm64_arm64_sim_xdp_78 = .Sbreak := rfl\n": {
+          "new": "",
+          "count": 1
+        },
+        "rw [source,break_source,Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation]": {
+          "new": "rw [source,Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation]",
+          "count": 1
+        },
+        "Compose the actual35-step RETURN": {
+          "new": "Compose the actual38-step RETURN",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+      "baseline_sha256": "1ea19e7cdc4ae2d8b4c3c639e72ffb2bfc3290c2afa0e87cc9638430d04a1660",
+      "label": "cilium-writer-tag-repair1",
+      "bindings": {
+        "    let original \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_80)) none)": {
+          "new": "    let shifted \u2190 peel (\u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none)\n    let original \u2190 peel shifted[1]!",
+          "count": 1
+        },
+        "noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_80": {
+          "new": "noncomputable def statement : CC.Stmt := by\n  run_tac do\n    let original \u2190 Lean.Elab.Term.elabTerm (\u2190 `(s_trusted_arm64_arm64_sim_xdp_78)) none\n    let shifted \u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf original)\n    unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do\n      throwError \"actual caller tag shift continuation changed\"\n    Lean.Elab.Tactic.closeMainGoal `actual_tag_statement shifted.getAppArgs[1]!",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "export": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    },
+    "mov_unmaterialize": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+      "sha256": "d2a3cca032239665dfaee49778c08d03fc286e963193d3ab0a0c178c497b715f"
+    },
+    "payload": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+      "sha256": "b008054ea5c0417e6cfddab80edf718c6cc39843059eae05caba2c55e76a56ff"
+    }
+  },
+  "scope": "Actual fullfocused31exit1/215.662s ALL3reported sources+Provider archived/fsynced by77725 BEFOREanyedits. MOVPayload extracts actual Unmaterialize.after/Sloop builtin, rfl loop+realbuiltin retained; obsolete77/78references removed, inheritedRETURNcomment38. NonMOVTag extracts actual Part00378 AFTERshift continuation(pointer+load/copy/store); old80 is distinct __1tagclear. Existing4fieldorder/pointer___tp/load176/tag10mask/currentword/volatileloadstore/currentpermissions/allocation/FrameBelow/store/read/heap/frontier/StarE0 unchanged. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay.",
+  "prior_full_negative": "provider-focus31-complete-failure-record-20261130.json",
+  "script_sha256": "b361bd61576953a9a3fa9298fc1a9f64f017a823e781b95726bde8372594f9a2",
+  "publisher_sha256": "570f50bd12efa1349c6273403d796e810e809e7ca2cc71233cbe4d6f07b403ae"
+}

@@ -21,12 +21,17 @@ noncomputable def address : CC.Expr := .Eaddrof
   pointerTy
 noncomputable def arguments : List CC.Expr := [address,.Etempvar ___a64_stw_payload CC.tulong]
 noncomputable def types : List CC.Ty := [pointerTy,CC.tvolatile CC.tulong]
-noncomputable def statement : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_77
+noncomputable def statement : CC.Stmt := by
+  run_tac do
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after)) none
+    let loop ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
+    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do
+      throwError "actual original MOV writer payload loop changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_mov_writer_payload loop.getAppArgs[0]!
 
 theorem source : Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after =
-    .Sloop statement s_trusted_arm64_arm64_sim_xdp_78 := rfl
+    .Sloop statement .Sbreak := rfl
 theorem statement_source : statement = .Sbuiltin none (.EF_vstore .Mint64) types arguments := rfl
-theorem break_source : s_trusted_arm64_arm64_sim_xdp_78 = .Sbreak := rfl
 
 private def globalVolatile (definition : CC.GlobDef CC.FunDef CC.Ty) : Bool :=
   match definition with
@@ -168,7 +173,7 @@ theorem advance {m before : CC.Mem} (header : Storage m)
   have stored := builtin header result le index payload
     (.Kloop1 statement .Sbreak (.Kseq Arm64CiliumCallerMOVMemoryWriterUnmaterialize.tags k))
   refine ⟨result,?_⟩
-  rw [source,break_source,Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation]
+  rw [source,Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation]
   refine .step _ _ _ _ _ _ (CC.Step.loop _ _ _ _ _ _ _) ?_ rfl
   refine .step _ _ _ _ _ _ stored ?_ rfl
   refine .step _ _ _ _ _ _ (CC.Step.skip_or_continue_loop1 _ _ _ _ _ _ _ _ (Or.inl rfl)) ?_ rfl
@@ -176,7 +181,7 @@ theorem advance {m before : CC.Mem} (header : Storage m)
   exact .step _ _ _ _ _ _ (CC.Step.skip_seq _ _ _ _ _ _) (.refl _) rfl
 
 
-/-- Compose the actual35-step RETURN unmaterialization and original5-step
+/-- Compose the actual38-step RETURN unmaterialization and original5-step
 payload loop, preserving the same actual word heap and both store witnesses.
 The only new right is the selected payload cell on that reached heap. -/
 theorem from_unmaterialize {m supplied : CC.Mem}
