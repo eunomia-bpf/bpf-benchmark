@@ -17,3 +17,49 @@ R10 access or explicit copied-frame-pointer-plus-immediate address in the comple
 B object. The latter is per frame, not a call-chain analysis. Historical captures
 and duplicate requests remain separate evidence. Neither a limit change nor this
 offline census establishes acceptance; the rebuilt-kernel runs must establish it.
+
+The census finished on 2026-11-30 at 00:53Z: 344 service archives, 2,937
+requests, 1,383 simulator failures (1,222 x86 and 161 arm64). The evidence
+includes historical attempts and duplicates; these are not unique-program
+coverage totals. `inventory.json` identifies all inputs, and `rejected.jsonl`
+contains each failure's measurements and original archive/member locator.
+
+| Measurement | x86 | arm64 |
+|---|---:|---:|
+| Largest complete emitted B frame | 2,200 B | 1,288 B |
+| Largest first-rejected stack offset | 2,104 B | 1,096 B |
+| Largest processed count among complexity refusals | 1,000,001 | 198,596 |
+
+The largest x86 frame is Tracee `trace_security_socket_accept`, request 71
+in both `classfg-20261124T070800Z` and `checked-corpus-20261125-kdata4`.
+The largest ARM frame is Tetragon `generic_kprobe_process_event`, request 10
+in `guest-20261127T181144Z`. Full locators are in `measurement-summary.json`.
+
+Set `MAX_BPF_STACK` to 4,096: the next power of two above the measured maximum,
+with 1,896 bytes of headroom. Set `BPF_COMPLEXITY_LIMIT_INSNS` to 16,777,216:
+16 times the next power of two above the censored processed maximum. This is
+an explicit initial budget, not a measurement of total eventual work. Recheck
+every program and retain any remaining limit refusal; further need must be
+measured on the rebuilt kernel. Verifier and JIT logic stay unchanged.
+
+ARM's two complexity refusals are a separate class: `execve_send` (198,596
+processed instructions) and `generic_kprobe_process_filter` (133,973) both
+report `The sequence of 8193 jumps is too complex.` Their original logs are
+in `guest-20261127T181144Z/tetragon-outcome.json`. The two authorized define
+changes do not increase this separate jump-sequence limit. Resolve remaining
+classes in the common verified generation/loading path during item 4.
+
+`make -f kprog/results/verified-limits-20261130/Makefile rebuild-kernels`
+replaces both canonical kernel builds and their verified/image modules under
+the image lock. It delegates to the existing kernel recipes, leaves kernel
+configuration and compiler flags as recorded, and writes phase logs under
+`/workspaces/kprog-raw/perf/verified-limits-20261130/rebuild`. Runtime image/root
+replacement and actual acceptance checks remain subsequent work.
+
+A recursive kernel `make -n` preflight at 00:55Z unexpectedly executed link/BTF
+recipes in the existing x86 output directory. Stopped only that owned invocation
+and its exact descendants (recorded in `dry-run-stop.json`); no ARM command or
+guest/image run started. Final x86 and ARM `vmlinux` mtimes remained November 26;
+temporary links/modules may have changed. The canonical rebuild below replaces
+them. Full 26,933,512-byte preflight log remains in the raw directory. Shell syntax
+and the record Makefile dry run pass; future actual rebuild uses the image lock.

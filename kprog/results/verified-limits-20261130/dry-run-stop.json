@@ -1,0 +1,58 @@
+[
+  {
+    "pid": 2915622,
+    "cmdline": "/bin/bash -c git -C vendor/linux-framework diff --check; git -C vendor/linux-framework diff --stat; git -C vendor/linux-framework diff -- include/linux/bpf.h include/linux/filter.h; bash -n kprog/results/verified-limits-20261130/rebuild-kernels.sh; make -n -C kprog/perf/one-image kernel JOBS=3 > /workspaces/kprog-raw/perf/verified-limits-20261130/x86-kernel-dry-run.log 2>&1; printf 'x86 dry-run=%s\\n' \"$?\"; make -n -C kprog/perf/one-image-arm64 kernel JOBS=3 > /workspaces/kprog-raw/perf/verified-limits-20261130/arm64-kernel-dry-run.log 2>&1; printf 'arm64 dry-run=%s\\n' \"$?\" "
+  },
+  {
+    "pid": 2915687,
+    "cmdline": "make -n -C kprog/perf/one-image kernel JOBS=3 "
+  },
+  {
+    "pid": 2915689,
+    "cmdline": "make -C /workspaces/repository host-kernel-x86 HOST_KERNEL_BUILD_DIR_X86=/workspaces/.agent-state/kprog-ck/build-x86 X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current JOBS=3 KERNEL_OFFSETS_INPUT=/workspaces/repository/micro/programs/build-x86/kernel_offsets.h VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux KERNEL_RELEASE=7.0.0-rc2+ "
+  },
+  {
+    "pid": 2915693,
+    "cmdline": "make -C /workspaces/repository/vendor/linux-framework O=/workspaces/.agent-state/kprog-ck/build-x86 ARCH=x86_64 bzImage modules -j3 "
+  },
+  {
+    "pid": 2915696,
+    "cmdline": "make -C /workspaces/.agent-state/kprog-ck/build-x86 -f /workspaces/repository/vendor/linux-framework/Makefile bzImage modules "
+  },
+  {
+    "pid": 2915697,
+    "cmdline": "make --no-print-directory -C /workspaces/.agent-state/kprog-ck/build-x86 -f /workspaces/repository/vendor/linux-framework/Makefile bzImage modules "
+  },
+  {
+    "pid": 2917218,
+    "cmdline": "make -f /workspaces/repository/vendor/linux-framework/scripts/Makefile.modfinal "
+  },
+  {
+    "pid": 2918426,
+    "cmdline": "/bin/sh -c set -e;  echo '  BTF [M] fs/exfat/exfat.ko';   trap 'rm -f fs/exfat/exfat.ko; trap - HUP; kill -s HUP $$' HUP;  trap 'rm -f fs/exfat/exfat.ko; trap - INT; kill -s INT $$' INT;  trap 'rm -f fs/exfat/exfat.ko; trap - QUIT; kill -s QUIT $$' QUIT;  trap 'rm -f fs/exfat/exfat.ko; trap - TERM; kill -s TERM $$' TERM;  trap 'rm -f fs/exfat/exfat.ko; trap - PIPE; kill -s PIPE $$' PIPE; if [ ! -f ./vmlinux ]; then printf \"Skipping BTF generation for %s due to unavailability of vmlinux\\n\" fs/exfat/exfat.ko 1>&2; else sh /workspaces/repository/vendor/linux-framework/scripts/gen-btf.sh --btf_base ./vmlinux fs/exfat/exfat.ko; fi; "
+  },
+  {
+    "pid": 2918427,
+    "cmdline": "sh /workspaces/repository/vendor/linux-framework/scripts/gen-btf.sh --btf_base ./vmlinux fs/exfat/exfat.ko "
+  },
+  {
+    "pid": 2918442,
+    "cmdline": "/bin/sh -c set -e;  echo '  LD [M]  fs/nfs/nfs.ko';   trap 'rm -f fs/nfs/nfs.ko; trap - HUP; kill -s HUP $$' HUP;  trap 'rm -f fs/nfs/nfs.ko; trap - INT; kill -s INT $$' INT;  trap 'rm -f fs/nfs/nfs.ko; trap - QUIT; kill -s QUIT $$' QUIT;  trap 'rm -f fs/nfs/nfs.ko; trap - TERM; kill -s TERM $$' TERM;  trap 'rm -f fs/nfs/nfs.ko; trap - PIPE; kill -s PIPE $$' PIPE; ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T ./scripts/module.lds -o fs/nfs/nfs.ko fs/nfs/nfs.o fs/nfs/nfs.mod.o .module-common.o; printf '%s\\n' 'savedcmd_fs/nfs/nfs.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T ./scripts/module.lds -o fs/nfs/nfs.ko fs/nfs/nfs.o fs/nfs/nfs.mod.o .module-common.o' > fs/nfs/.nfs.ko.cmd "
+  },
+  {
+    "pid": 2918443,
+    "cmdline": "ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1 -T ./scripts/module.lds -o fs/nfs/nfs.ko fs/nfs/nfs.o fs/nfs/nfs.mod.o .module-common.o "
+  },
+  {
+    "pid": 2918457,
+    "cmdline": "/bin/sh -c set -e;  echo '  LD [M]  fs/nfs/nfsv3.ko';   trap 'rm -f fs/nfs/nfsv3.ko; trap - HUP; kill -s HUP $$' HUP;  trap 'rm -f fs/nfs/nfsv3.ko; trap - INT; kill -s INT $$' INT;  trap 'rm -f fs/nfs/nfsv3.ko; trap - QUIT; kill -s QUIT $$' QUIT;  trap 'rm -f fs/nfs/nfsv3.ko; trap - TERM; kill -s TERM $$' TERM;  trap 'rm -f fs/nfs/nfsv3.ko; trap - PIPE; kill -s PIPE $$' PIPE; ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T ./scripts/module.lds -o fs/nfs/nfsv3.ko fs/nfs/nfsv3.o fs/nfs/nfsv3.mod.o .module-common.o; printf '%s\\n' 'savedcmd_fs/nfs/nfsv3.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T ./scripts/module.lds -o fs/nfs/nfsv3.ko fs/nfs/nfsv3.o fs/nfs/nfsv3.mod.o .module-common.o' > fs/nfs/.nfsv3.ko.cmd "
+  },
+  {
+    "pid": 2918458,
+    "cmdline": "ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1 -T ./scripts/module.lds -o fs/nfs/nfsv3.ko fs/nfs/nfsv3.o fs/nfs/nfsv3.mod.o .module-common.o "
+  },
+  {
+    "pid": 2918460,
+    "cmdline": ""
+  }
+]
