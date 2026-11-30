@@ -1,0 +1,156 @@
+{
+  "scope": "Original seconddefault currentX8 borrowedwordtable/pointerunion load plusactualwidth1 setup34 source transitions tooriginals810 byte-width dispatch onSAMEpostproviderheap",
+  "parent_commit": "416c33469897d57f9463b08383cbc0ae9b134db3",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondDataPointer": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean",
+      "sha256": "61819d8dfb04936079b6b0cd0845ea773763cee09ca60b1024dee710a63a9103"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-data-pointer/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-data-pointer/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 44.157331705093384,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondDataPointer"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondDataPointer"
+      ],
+      "exit": 0,
+      "seconds": 45.04516124725342,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.813253879547119,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-data-pointer/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-data-pointer/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.4004666805267334,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1878,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondDataPointer": [
+      "source",
+      "execute",
+      "address",
+      "width"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "1e4e18b0deed8aeb6e5022d50344713b7432d7a63b6af191ce51dad0912a68e9",
+      "exit": 1,
+      "reason": "Actual Pointer1 currenttable/unionpointer/currentwidth all34 steps check; finalgoal is ORIGINALwidth>=2 conditional, whiledraft endpoint incorrectlynamed whole s810 width8/4/2. FULL164line immutable/fullavailablelog/terminal archived. ONLYcacheactualfalse8/4 subtree fromoriginals810 and nameactualreachedendpoint; same34steps/continuation/resultEnv/default200k512/no selectedwidth orRun premise."
+    }
+  ],
+  "observations": "Original seconddefault currentX8 borrowedwordtable/pointerunion load plusactualwidth1 setup34 source transitions tooriginals810 byte-width dispatch onSAMEpostproviderheap. Current3unitreader celllayout/actualslot+ptrloads/sourceboundpointer, no sourceblock/nativeaddress/GOTpageidentity, no selectedpointer/helperRun/providerpurity/afterRep/nativeagreement oracle. Actualsecondcopy/metadata/W10/world/wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
