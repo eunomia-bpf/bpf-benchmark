@@ -40,31 +40,35 @@ def reason(v):
  for needle,label in [('offset is outside of the packet','packet offset'),('dereference of modified ctx ptr','modified ctx pointer'),("invalid mem access 'scalar'",'scalar provenance'),('invalid write to stack','stack write'),('only read is supported','readonly write'),('math between map_value pointer and register with unbounded min value','unbounded map-value arithmetic'),('unbounded memory access','unbounded memory'),('jumps is too complex','jump sequence'),('invalid func unknown','unknown helper'),('infinite loop detected','infinite loop')]:
   if needle in error:return label
  return error.split('\n')[0]
-assert all(not Path(f'/proc/{pid}').exists() for pid in PIDS)
-controller=json.loads((RAW/'controller.json').read_text());assert controller['status'] is None
-report=dict(collected_at=datetime.now(timezone.utc).isoformat(),order='COORDINATOR 2026-11-30T19:01Z;19:12Z',
- controller=controller,original_controller_preserved=True,terminated_processes=PIDS,all_exact_pids_observed_absent=True,
- completion='externally terminated during Tetragon; not a completed six-app check',apps={},unstarted_apps=['tracee','katran'])
-paths=[Path(__file__),RAW/'controller.json',RAW/'check-entry.log',RAW/'outer.log',RAW/'launch.json']
-for app,(entry,run) in RUNS.items():
- base=ROOT/'corpus/results'/run
- shims=list((base/'details/shim-logs').glob('*post_rejit.log'));assert len(shims)==1
- rows=verdicts(shims[0]);result=base/'details/result.json';progress=base/'details/progress.json'
- report['apps'][app]=dict(run=str(base),entry_log=str(LOGS/entry),result_present=result.is_file(),
-  progress=json.loads(progress.read_text()) if progress.exists() else None,
-  verdict_count=len(rows),b_stock_passed=sum(v['b_stock_passed'] for v in rows),
-  reason_counts=dict(Counter(reason(v) for v in rows)),recovered_interleaved_verdicts=sum(v['parse_method']!='raw JSON prefix' for v in rows),verdicts=rows)
- paths += [LOGS/entry]+[p for p in base.rglob('*') if p.is_file()]
-assert all(report['apps'][a]['result_present'] for a in ['otel','bcc','cilium'])
-assert not report['apps']['tetragon']['result_present']
-paths=sorted(set(paths));archive=HERE/'llc-helper-stopped-check-full-logs.tar.gz'
-expected={str(p).lstrip('/'):dict(bytes=p.stat().st_size,sha256=sha(p)) for p in paths}
-with tarfile.open(archive,'w:gz') as t:
- for p in paths:t.add(p,arcname=str(p).lstrip('/'),recursive=False)
-with tarfile.open(archive) as t:
- actual={m.name:dict(bytes=m.size,sha256=hashlib.sha256(t.extractfile(m).read()).hexdigest()) for m in t if m.isfile()}
-assert actual==expected
-report['archive']=dict(path=str(archive.relative_to(ROOT)),bytes=archive.stat().st_size,sha256=sha(archive),members=len(actual),readback_equal=True)
-report['scope']='Retained per-program B verdicts only. Original P installed regardless of B verdict. Completed app status is not verifier acceptance; Tetragon is partial. No x86 guest or timing started. Source program IDs and tags identify this run, not identical inputs across historical runs.'
-(HERE/'llc-helper-stopped-check.json').write_text(json.dumps(report,indent=2)+'\n')
-print(json.dumps(dict(apps={a:{k:v for k,v in r.items() if k in ['verdict_count','b_stock_passed','reason_counts','result_present','recovered_interleaved_verdicts']} for a,r in report['apps'].items()},archive=report['archive'])))
+def collect():
+ assert all(not Path(f'/proc/{pid}').exists() for pid in PIDS)
+ controller=json.loads((RAW/'controller.json').read_text());assert controller['status'] is None
+ report=dict(collected_at=datetime.now(timezone.utc).isoformat(),order='COORDINATOR 2026-11-30T19:01Z;19:12Z',
+  controller=controller,original_controller_preserved=True,terminated_processes=PIDS,all_exact_pids_observed_absent=True,
+  completion='externally terminated during Tetragon; not a completed six-app check',apps={},unstarted_apps=['tracee','katran'])
+ paths=[Path(__file__),RAW/'controller.json',RAW/'check-entry.log',RAW/'outer.log',RAW/'launch.json']
+ for app,(entry,run) in RUNS.items():
+  base=ROOT/'corpus/results'/run
+  shims=list((base/'details/shim-logs').glob('*post_rejit.log'));assert len(shims)==1
+  rows=verdicts(shims[0]);result=base/'details/result.json';progress=base/'details/progress.json'
+  report['apps'][app]=dict(run=str(base),entry_log=str(LOGS/entry),result_present=result.is_file(),
+   progress=json.loads(progress.read_text()) if progress.exists() else None,
+   verdict_count=len(rows),b_stock_passed=sum(v['b_stock_passed'] for v in rows),
+   reason_counts=dict(Counter(reason(v) for v in rows)),recovered_interleaved_verdicts=sum(v['parse_method']!='raw JSON prefix' for v in rows),verdicts=rows)
+  paths += [LOGS/entry]+[p for p in base.rglob('*') if p.is_file()]
+ assert all(report['apps'][a]['result_present'] for a in ['otel','bcc','cilium'])
+ assert not report['apps']['tetragon']['result_present']
+ paths=sorted(set(paths));archive=HERE/'llc-helper-stopped-check-full-logs.tar.gz'
+ expected={str(p).lstrip('/'):dict(bytes=p.stat().st_size,sha256=sha(p)) for p in paths}
+ with tarfile.open(archive,'w:gz') as t:
+  for p in paths:t.add(p,arcname=str(p).lstrip('/'),recursive=False)
+ with tarfile.open(archive) as t:
+  actual={m.name:dict(bytes=m.size,sha256=hashlib.sha256(t.extractfile(m).read()).hexdigest()) for m in t if m.isfile()}
+ assert actual==expected
+ report['archive']=dict(path=str(archive.relative_to(ROOT)),bytes=archive.stat().st_size,sha256=sha(archive),members=len(actual),readback_equal=True)
+ report['scope']='Retained per-program B verdicts only. Original P installed regardless of B verdict. Completed app status is not verifier acceptance; Tetragon is partial. No x86 guest or timing started. Source program IDs and tags identify this run, not identical inputs across historical runs.'
+ (HERE/'llc-helper-stopped-check.json').write_text(json.dumps(report,indent=2)+'\n')
+ print(json.dumps(dict(apps={a:{k:v for k,v in r.items() if k in ['verdict_count','b_stock_passed','reason_counts','result_present','recovered_interleaved_verdicts']} for a,r in report['apps'].items()},archive=report['archive'])))
+
+if __name__ == "__main__":
+ collect()
