@@ -14,9 +14,9 @@ noncomputable def key (i : Fin 3) : CC.Ident :=
 private theorem source_frame (le : CC.TempEnv) (i : Fin 3) :
     (Arm64CiliumCallerMOVSTPWriterSuffix20.sourceEnv le).get (key i) = le.get (key i) := by
   unfold Arm64CiliumCallerMOVSTPWriterSuffix20.sourceEnv
-  rw [Arm64CiliumCallerMOVSTPWriterSP20.temp_frame _ delta (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'482) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_bsrc__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_base__1) i),
-    Arm64CiliumCallerMOVSTPWriterGuard20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13638) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'524) i),
-    Arm64CiliumCallerMOVSTPWriterPrefix20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_off__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__61) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'474) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_tag__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'475) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'476) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_arm__1) i)]
+  rw [Arm64CiliumCallerMOVSTPWriterSP20.temp_frame _ delta (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'484) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_bsrc__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_base__1) i),
+    Arm64CiliumCallerMOVSTPWriterGuard20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13676) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'526) i),
+    Arm64CiliumCallerMOVSTPWriterPrefix20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_off__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__61) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'476) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_tag__1) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'477) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'478) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwr_arm__1) i)]
 
 private theorem address_frame (le : CC.TempEnv) (value : BitVec 64) (i : Fin 3) :
     (Arm64CiliumCallerMOVSTPWriterSuffix20.addressEnv le value).get (key i) = le.get (key i) := by
@@ -27,13 +27,13 @@ private theorem address_frame (le : CC.TempEnv) (value : BitVec 64) (i : Fin 3) 
 private theorem word_frame (le : CC.TempEnv) (value : BitVec 64) (i : Fin 3) :
     (Arm64CiliumCallerMOVSTPWriterSuffix20.wordEnv le value).get (key i) = le.get (key i) := by
   unfold Arm64CiliumCallerMOVSTPWriterSuffix20.wordEnv
-  rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'484) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_stw_value__2) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'485) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'486) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_stw_action__2) i)]
+  rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'486) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_stw_value__2) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'487) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'488) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_stw_action__2) i)]
   exact address_frame le value i
 
 private theorem scalar_frame (le : CC.TempEnv) (value : BitVec 64) (i : Fin 3) :
     (Arm64CiliumCallerMOVSTPWriterSuffix20.scalarEnv le value).get (key i) = le.get (key i) := by
   unfold Arm64CiliumCallerMOVSTPWriterSuffix20.scalarEnv
-  rw [Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'490) i)]
+  rw [Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'492) i)]
   exact word_frame le value i
 
 private theorem tag_frame {m : CC.Mem} (header : Storage m) (le : CC.TempEnv)
@@ -42,7 +42,7 @@ private theorem tag_frame {m : CC.Mem} (header : Storage m) (le : CC.TempEnv)
   unfold Arm64CiliumCallerMOVSTPWriterTag20.resultEnv Arm64CiliumCallerMOVSTPWriterTag20.loadEnv
     Arm64CiliumCallerMOVSTPWriterTag20.pointerEnv
   rw [CC.PTree.gso ___tv__6 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___tv__6) i)),
-    CC.PTree.gso _t'491 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'491) i)),
+    CC.PTree.gso _t'493 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'493) i)),
     CC.PTree.gso ___tp__6 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___tp__6) i))]
 
 /-- Every original first writer stage preserves exactly the three caller
@@ -51,9 +51,9 @@ theorem writer_frame {m : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (value original : BitVec 64) (i : Fin 3) :
     (Arm64CiliumCallerMOVSTPWriterSuffix20.resultEnv header le value original).get (key i) = le.get (key i) := by
   unfold Arm64CiliumCallerMOVSTPWriterSuffix20.resultEnv
-  rw [Arm64CiliumCallerMOVSTPWriterTail20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13621) i)]
+  rw [Arm64CiliumCallerMOVSTPWriterTail20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13659) i)]
   unfold Arm64CiliumCallerMOVSTPWriterTail20.incomingEnv
-  rw [tag_frame, Arm64CiliumCallerMOVSTPWriterTagIndex20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___ti__8) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___ts__6) i)]
+  rw [tag_frame, Arm64CiliumCallerMOVSTPWriterTagIndex20.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___ti__10) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___ts__6) i)]
   exact scalar_frame le value i
 
 noncomputable def readerEnv {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells true m)
@@ -69,10 +69,10 @@ theorem reader_frame {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells 
     (le : CC.TempEnv) (value : BitVec 64) (i : Fin 3) :
     (readerEnv wordCells tagCells le value).get (key i) = le.get (key i) := by
   unfold readerEnv
-  rw [Arm64CiliumCallerMOVSTPWriteTag20.temp_frame tagCells (0#8) _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__60) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13641) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13642) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'473) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwg_tag) i),
+  rw [Arm64CiliumCallerMOVSTPWriteTag20.temp_frame tagCells (0#8) _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__60) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13679) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13680) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'475) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwg_tag) i),
     Arm64CiliumCallerMOVSTPScalar20.temp_frame _ value (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mat_value__10) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mat_tag__10) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mwg_value) i),
-    Arm64CiliumCallerMOVSTPTag20.temp_frame tagCells (0#8) _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__59) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13645) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13646) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'470) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_read_tag__10) i),
-    Arm64CiliumCallerMOVSTPWord20.temp_frame wordCells value _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__58) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13647) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13648) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'469) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_read_value__10) i)]
+    Arm64CiliumCallerMOVSTPTag20.temp_frame tagCells (0#8) _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__59) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13683) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13684) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'472) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_read_tag__10) i),
+    Arm64CiliumCallerMOVSTPWord20.temp_frame wordCells value _ (key i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_l_reg__58) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13685) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'13686) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'471) i) (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_read_value__10) i)]
 
 /-- The actual original numeric offset16 prefix also leaves these keys intact. -/
 theorem numeric_frame (le : CC.TempEnv) (i : Fin 3) :
@@ -84,20 +84,20 @@ theorem numeric_frame (le : CC.TempEnv) (i : Fin 3) :
     CC.PTree.gso ___a64_mbo_result__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mbo_result__8) i)),
     CC.PTree.gso ___kprog_a64_mbo_result__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_result__8) i)),
     CC.PTree.gso ___kprog_a64_mbo_base__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_base__8) i)),
-    CC.PTree.gso _t'468 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'468) i)),
+    CC.PTree.gso _t'470 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'470) i)),
     CC.PTree.gso ___kprog_a64_mbo_has_index__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_has_index__8) i)),
-    CC.PTree.gso _t'467 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'467) i)),
+    CC.PTree.gso _t'469 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'469) i)),
     CC.PTree.gso ___kprog_a64_mbo_prepost__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_prepost__8) i)),
-    CC.PTree.gso _t'466 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'466) i)),
-    CC.PTree.gso _t'465 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'465) i)),
+    CC.PTree.gso _t'468 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'468) i)),
+    CC.PTree.gso _t'467 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'467) i)),
     CC.PTree.gso ___kprog_a64_mbo_index__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_index__8) i)),
     CC.PTree.gso ___kprog_a64_mbo_imm__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___kprog_a64_mbo_imm__8) i)),
     CC.PTree.gso ___a64_mbo_index__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mbo_index__8) i)),
     CC.PTree.gso ___a64_mbo_imm__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mbo_imm__8) i)),
     CC.PTree.gso ___a64_mbo_isrc__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mbo_isrc__8) i)),
-    CC.PTree.gso _t'456 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'456) i)),
+    CC.PTree.gso _t'458 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'458) i)),
     CC.PTree.gso ___a64_mbo_has_index__8 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ ___a64_mbo_has_index__8) i)),
-    CC.PTree.gso _t'455 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'455) i))]
+    CC.PTree.gso _t'457 (key i) _ _ (Ne.symm (by exact (by decide +kernel : ∀ j : Fin 3, key j ≠ _t'457) i))]
 
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m)
     (wordCells : Cells false m) (tagCells : Cells true m) (le : CC.TempEnv)
