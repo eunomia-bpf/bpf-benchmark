@@ -26,7 +26,7 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
     ∃ afterMem,
       InternalRun ge 3 (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1 le before)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1 le afterMem) ∧
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
       (∀ b,b ≠ resource.block → ∀ c o,CC.Mem.load c afterMem b o = CC.Mem.load c before b o) ∧
@@ -41,9 +41,9 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
     simp [CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
   have step : CC.Step2 ge
       (.State procedure s_trusted_arm64_arm64_sim_xdp_25
-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9287 k) (allocation m).1 le before) CC.E0
+        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le before) CC.E0
       (.State procedure .Sskip
-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9287 k) (allocation m).1 le afterMem) := by
+        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le afterMem) := by
     apply CC.Step.assign
     · exact .Evar_local _ _ _ resource.binding
     · exact CC.doEvalExpr_sound _ _ _ _ _ _ eval
@@ -67,7 +67,7 @@ theorem with_entry_temps {m before : CC.Mem} (resource : Storage m)
     ∃ afterMem, InternalRun ge 3
         (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1
           (entryTemps ctx ctxOfs results resultOffsets inputs flagInputs vectorInputs) before)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
           (entryTemps ctx ctxOfs results resultOffsets inputs flagInputs vectorInputs) afterMem) ∧
       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
@@ -84,7 +84,7 @@ theorem from_scalars {m before : CC.Mem} (locals : Arm64CiliumCallerEntryScalars
     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
     ∃ afterMem,InternalRun ge 9
         (.State procedure Arm64CiliumCallerStackTags.afterStackTags k (allocation m).1 le before)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1 le afterMem) ∧
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
       (∀ i : Fin 2,CC.Mem.load (Arm64CiliumCallerEntryScalars.chunk i) afterMem (locals.block i) 0 =
         some (Arm64CiliumCallerEntryScalars.value i)) ∧
