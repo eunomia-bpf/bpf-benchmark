@@ -1,0 +1,8 @@
+[
+  {
+    "stage": 1,
+    "source_sha256": "2ebdd9d88ca8142cb71f0f39de031e045b7d0c5aefbd64e786489ea4453b2d77",
+    "exit": 1,
+    "reason": "Actual Pair1 source/native/read/address construction succeeds, final full relation has nativeStores.after rather than SAME written.after because dependent simp-cast hides projections. Construct nativeStores with identical middle/after/tag fields, rewrite ONLY its word proof using derived nativeByte. No new heap equality/afterRep premise; same two actual stores/defaults/public statement."
+  }
+]

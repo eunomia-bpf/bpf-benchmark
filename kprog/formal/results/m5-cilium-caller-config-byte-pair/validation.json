@@ -1,0 +1,153 @@
+{
+  "scope": "Pair ORIGINAL reached data dispatch/pointer/memcpy1/local byte/metadata/preserve/scalar W9 stores/return with actual fetched firstLDRB checked step, ordered defined-byte event and complete31GPR/SP/all32vectors/NZCV/CODE9 successor",
+  "parent_commit": "d3dba4b150e884ded199a83b600fbb79988eaceb",
+  "sources": {
+    "Arm64CiliumCallerConfigBytePair": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePair.lean",
+      "sha256": "1f3d7fb63a8b807f9ad521e01f84dbf5b378cd87684cb11f2b33c67f19217d79"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-pair/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-pair/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.8612439632415771,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePair"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePair"
+      ],
+      "exit": 0,
+      "seconds": 2.2103819847106934,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.715233564376831,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-pair/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-pair/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.5362956523895264,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1860,
+  "root_queries": {
+    "Arm64CiliumCallerConfigBytePair": [
+      "execute"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "2ebdd9d88ca8142cb71f0f39de031e045b7d0c5aefbd64e786489ea4453b2d77",
+      "exit": 1,
+      "reason": "Actual Pair1 source/native/read/address construction succeeds, final full relation has nativeStores.after rather than SAME written.after because dependent simp-cast hides projections. Construct nativeStores with identical middle/after/tag fields, rewrite ONLY its word proof using derived nativeByte. No new heap equality/afterRep premise; same two actual stores/defaults/public statement."
+    }
+  ],
+  "observations": "Pair ORIGINAL reached data dispatch/pointer/memcpy1/local byte/metadata/preserve/scalar W9 stores/return with actual fetched firstLDRB checked step, ordered defined-byte event and complete31GPR/SP/all32vectors/NZCV/CODE9 successor. SAMEcopy/store effects derive postcopy frames; existing current invocation Region/rawsourcebytes derive native permission/initialization/value, actual sourceblock origin plus input relation derives physicalX8. No completeRun/afterRep/providerpurity/copyframe/heapidentity/nativebyteagreement premise. Current invocation Region/origin/input relation and initial provider/fault paths/CBZ/wholeP/recount remain explicit M5.",
+  "axiom_scope": "1 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

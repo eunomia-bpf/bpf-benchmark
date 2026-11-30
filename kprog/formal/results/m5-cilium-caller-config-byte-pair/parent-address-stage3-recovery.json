@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T00:46:44Z",
+  "old_status": {
+    "utc": "2026-11-30T00:46:12Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T00:46:02Z",
+      "state": "STOP-first-actual-direct2-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "a655ed65ac87cbc122038b885b4f9fc30548a054509c32bf406b7b841ebce48b",
+  "new_script_sha256": "e94c2d859e1e9fb8a4a2ecea80fcbadfe8205fee35f31c96a0d83d1473c5146f",
+  "new_parent_pid": 2910650,
+  "new_parent_controller": "stage3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigBytePair": {
+      "path": "results/m5-cilium-caller-config-byte-pair/Proof.lean",
+      "sha256": "2ebdd9d88ca8142cb71f0f39de031e045b7d0c5aefbd64e786489ea4453b2d77"
+    }
+  },
+  "reason": "Actual Address2 negative only tag6 literal narrowing after selected-byte injection; exact Address3 checked literal rfl repair. Reparent ONLY unrun child; own source unchanged and accepted Memory2/ReadWrite2 checks untouched."
+}
