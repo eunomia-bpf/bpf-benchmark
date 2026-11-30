@@ -1,0 +1,168 @@
+{
+  "scope": "actual scalar width-one helper selected stores and return",
+  "parent_commit": "336b9266784c2d0408bff0072b2a205d5a99a674",
+  "sources": {
+    "Arm64CiliumCallerConfigByteWriter": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriter.lean",
+      "sha256": "f5701a631ca521c395f29d9da6a344a46c0d197d7b4cb62c9b37a9b44ac42f80"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-writer/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-writer/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 12.593139886856079,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter"
+      ],
+      "exit": 0,
+      "seconds": 13.609408855438232,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.6970043182373047,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-writer/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-writer/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.3781847953796387,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1851,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteWriter": [
+      "byte_mask",
+      "execute",
+      "layout",
+      "writer"
+    ]
+  },
+  "diagnostics": [
+    {
+      "stage": 1,
+      "source_sha256": "c9079e76cf2337a6e4e784c6c34686edafa3a61e1d50aa9ca266937276e7ff83",
+      "exit": 1,
+      "reason": "Actual first scalar-byte helper failed because GprLayout is ambiguous between producer and scalar-writer layout. Fully qualify the actual scalar-writer GprLayout in both execute and current-layout theorem; downstream eager-SP goals depend on that layout. Same59 candidate source steps/default limits/public effect. Preserve FULL actual firstsource/log/terminal."
+    },
+    {
+      "stage": 2,
+      "source_sha256": "05c5393e76c29ccd52cbd4517c9cc2657bf065bc3e179e5fbec41106aa166071",
+      "exit": 1,
+      "reason": "Actual Direct2 proved all59 scalar width1 execution steps and byte-mask lemma; sole negative is default200k timeout from recomputing eight current linked-layout equalities with decide. Reuse seven already accepted SAME current three-unit MOVWrite layout fields; prove scalar union x offset directly. No oldworld execution/address transport; same defaults/statement/59steps."
+    },
+    {
+      "stage": 3,
+      "source_sha256": "9eb2f8d404561cf3b4c0f2bbd342be53b40c35822555d54a9db56fc66b6d4e04",
+      "exit": 1,
+      "reason": "Actual Direct3 reused seven accepted CURRENT layout fields and again proved59steps; scalar union x payload rfl alone hits default512 frontend recursion. Close only that exact equality with kernel-checked RHS reflexivity using the existing CURRENT MOVWrite layout technique; no limit changes or assumed equality."
+    }
+  ],
+  "observations": "Actual scalar width1 writer: original eagerSP read, actual mask255 on definedByte, selected full64bit cellstore then tag0store, and original return. All59 source transitions/current three-unit layout; selected actual preword heap reads and postword tag reads, same two stores. No wholeStorage identity/oldworld transport/writerRun/afterRep/nativeagreement oracle. Native word-tag frames/byteevent/runtime world/CBZ/wholeP/recount remain M5.",
+  "axiom_scope": "4 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}

@@ -1,0 +1,9 @@
+import KProgFormal
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.byte_mask
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.byte_mask
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.execute
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.execute
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.layout
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.layout
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.writer
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter.writer
