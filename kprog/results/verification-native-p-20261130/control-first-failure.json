@@ -1,0 +1,16 @@
+{
+  "pid": 2926472,
+  "exit_code": 1,
+  "finished": "2026-11-30T01:11:18Z",
+  "stderr": "trusted service control: native_kernel: native-link not found; set BPFREJIT_NATIVE_LINK_BINARY or install /usr/local/bin/native-link\n",
+  "scope": "Control setup failed before native submission; service registered, no requests; TC not reached",
+  "service_log": "{\"ready\": true, \"arch\": 1, \"endpoint\": \"/sys/kernel/debug/bpf_x86_native_lab/specializer\"}\n",
+  "archive_members": [
+    "service",
+    "service/requests",
+    "service/requests/request.lock",
+    "service/service.log",
+    "service/summary.json"
+  ],
+  "correction": "Pass existing BPFREJIT_NATIVE_LINK_BINARY to the client as well as --native-link to the service; retry in fresh output directory, original raw unchanged"
+}

@@ -22,3 +22,9 @@ native-simulator compilation. This catches the wrong execution branch.
 The last built x86 kernel is used for this routing regression. This is neither
 raised-limit acceptance nor six-app coverage; the requested stack increase is
 currently blocked by the stock kernel's six-bit stack-history representation.
+
+First control 2926472 exited 1 before a submission: the client could not find
+`native-link` in the host-root guest, although the service had its explicit CLI
+path. The service registered and archived zero requests; TC was not reached.
+`control-first-failure.json` preserves this setup failure. Pass the existing
+`BPFREJIT_NATIVE_LINK_BINARY` to the client, then retry in a fresh raw directory.

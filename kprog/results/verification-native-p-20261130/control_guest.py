@@ -29,7 +29,8 @@ for kind in ('xdp', 'tc'):
                str(BASE / 'verified-loader/trusted-service-client'),
                str(BASE / 'verified-loader/trusted-native.o'), kind]
     result = subprocess.run(command, text=True, capture_output=True,
-                            env=dict(os.environ, CLANG=str(ROOT / 'kprog/stock-path/bin/clang')))
+                            env=dict(os.environ, CLANG=str(ROOT / 'kprog/stock-path/bin/clang'),
+                                     BPFREJIT_NATIVE_LINK_BINARY=str(ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link')))
     (case / 'stdout').write_text(result.stdout)
     (case / 'stderr').write_text(result.stderr)
     row = dict(kind=kind, command=command, returncode=result.returncode)
