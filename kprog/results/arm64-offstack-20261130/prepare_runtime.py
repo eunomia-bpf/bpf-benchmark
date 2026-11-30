@@ -6,12 +6,13 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import traceback
 import elftools
 ROOT = Path('/workspaces/repository')
 BASE = Path('/workspaces/.agent-state/kprog-ck')
 HERE = ROOT / 'kprog/results/arm64-offstack-20261130'
-OUT = Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/runtime')
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/runtime')
 QROOT = ROOT / '.cache/qemu-arm64-root'
 OUT.mkdir(parents=True, exist_ok=False)
 record = dict(pid=os.getpid(), phase='image-lock', status=None,
@@ -33,7 +34,7 @@ def copy(source, relative):
     record.setdefault('payloads', []).append(dict(source=str(source), path=relative, bytes=source.stat().st_size))
 try:
     save()
-    with Path('/workspaces/.agent-state/kprog-lanes/locks/image').open('a') as lock:
+    with Path('/workspaces/.agent-state/kprog-lanes/locks/image-arm64').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         record['source_commit'] = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         run('loader-build', ['make','-f',str(HERE/'Makefile'),'loader-build'])
@@ -68,12 +69,35 @@ try:
         copy(HERE/'qemu-verify-init', 'qemu-verify-init')
         (OUT/'payloads.txt').write_text(''.join(row['path']+'\n' for row in record['payloads']))
         save()
+        previous_image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',
+            'bpf-benchmark/runner-runtime:arm64'],text=True).strip()
         # COPY-only image assembly executes the existing ARM binaries only on Spark.
         run('image-build', ['docker','buildx','build','--platform','linux/arm64','--network','none',
             '--load','--build-context','verifyroot='+str(QROOT),'-f',str(HERE/'Runtime.Dockerfile'),
             '-t','bpf-benchmark/runner-runtime:arm64',str(QROOT)])
-        run('image-export', ['docker','save','-o',str(ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'),
+        export = Path('/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar')
+        export.parent.mkdir(parents=True, exist_ok=True)
+        run('image-export', ['docker','save','-o',str(export),
             'bpf-benchmark/runner-runtime:arm64'])
+        canonical = ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'
+        previous = dict(path=str(canonical), bytes=canonical.stat().st_size)
+        canonical.unlink()
+        canonical.symlink_to(export)
+        record['image_export'] = dict(path=str(export), canonical=str(canonical), bytes=export.stat().st_size,
+            sha256=subprocess.check_output(['sha256sum',str(export)],text=True).split()[0])
+        with (ROOT/'kprog/docs/cleanup-log.md').open('a') as log:
+            log.write('\n- '+subprocess.check_output(['date','-u','+%FT%TZ'],text=True).strip()+
+                ' PERF: replaced sole ARM image export '+str(previous)+' with scratch export '+str(export)+
+                '; canonical path is a symlink. Prior root raw records stay in place; runtime receipt '+str(OUT)+'.\n')
+        current_image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',
+            'bpf-benchmark/runner-runtime:arm64'],text=True).strip()
+        record.update(previous_image=previous_image, image=current_image)
+        if previous_image != current_image:
+            run('retire-image', ['docker','image','rm','--no-prune',previous_image])
+            with (ROOT/'kprog/docs/cleanup-log.md').open('a') as log:
+                log.write('\n- '+subprocess.check_output(['date','-u','+%FT%TZ'],text=True).strip()+
+                    ' PERF: retired prior ARM image '+previous_image+' after replacement by '+current_image+
+                    '; raw root records retained. Runtime receipt '+str(OUT)+'.\n')
         record.update(phase='ready-for-Spark-KVM',status=0)
 except Exception:
     record.update(phase='failed',status=1,error=traceback.format_exc())

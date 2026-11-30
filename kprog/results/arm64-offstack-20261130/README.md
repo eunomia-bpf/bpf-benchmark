@@ -11,3 +11,5 @@ its deepest explicit R10 access is 144 bytes. `passed-offline/` retains
 commands, generated C/B, disassembly and output. Spark KVM supplies the
 actual ARM verifier verdict and native execution. Earlier fixture build
 failures remain alongside these results.
+
+Runtime retry completed ready-for-Spark-KVM / status0. The first attempt failed with ENOSPC during trusted-loader copy and is preserved in runtime-first-failure. Full retry controller/payloads/logs are in runtime-passed. Only verification products/root were updated; native P/flags were reused and the prior ARM image retired. Current image sha256:d121b2b81550ce0f5a178ace8c481a68b4a29368e733e689c6af5036a4aec516; sole export {'path': '/var/tmp/kprog-tmp/perf/arm64-runner-runtime.image.tar', 'canonical': '/workspaces/repository/.cache/container-images/arm64-runner-runtime.image.tar', 'bytes': 719078912, 'sha256': 'f040526d526cc502c42be00fcdf47099d2ff81ac1dbaee071c4991e27fd7cf17'}. Spark hardware acceptance remains pending; see spark-verify-request.md.

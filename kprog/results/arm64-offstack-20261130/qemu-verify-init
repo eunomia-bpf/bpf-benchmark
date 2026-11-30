@@ -6,7 +6,7 @@ if ! mountpoint -q /dev; then mount -t devtmpfs devtmpfs /dev; fi
 mount -t tmpfs tmpfs /run
 mount -t tmpfs tmpfs /tmp
 mount -t tmpfs tmpfs /var/tmp
-install -d /sys/kernel/debug /sys/fs/bpf /perf-verify
+mkdir -p /sys/kernel/debug /sys/fs/bpf /perf-verify
 mount -t debugfs debugfs /sys/kernel/debug
 mount -t bpf bpffs /sys/fs/bpf
 ulimit -l unlimited

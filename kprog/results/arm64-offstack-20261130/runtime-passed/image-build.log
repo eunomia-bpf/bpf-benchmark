@@ -1,0 +1,83 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Runtime.Dockerfile
+#1 transferring dockerfile: 824B done
+#1 DONE 0.0s
+
+#2 [context verifyroot] load .dockerignore
+#2 transferring verifyroot: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/bpf-benchmark/runner-runtime:arm64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [context verifyroot] load from client
+#5 transferring verifyroot: 1.60kB done
+#5 DONE 0.0s
+
+#6 [stage-0 1/8] FROM docker.io/bpf-benchmark/runner-runtime:arm64@sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190
+#6 resolve docker.io/bpf-benchmark/runner-runtime:arm64@sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190 0.0s done
+#6 ...
+
+#7 [context verifyroot] load from client
+#7 transferring verifyroot: 589.37kB 0.0s done
+#7 DONE 0.3s
+
+#8 [context verifyroot] load from client
+#8 transferring verifyroot: 872.55kB 0.0s done
+#8 DONE 0.3s
+
+#9 [context verifyroot] load from client
+#9 transferring verifyroot: 2.65kB done
+#9 DONE 0.3s
+
+#10 [context verifyroot] load from client
+#10 transferring verifyroot: 965.59kB done
+#10 DONE 0.3s
+
+#11 [context verifyroot] load from client
+#11 transferring verifyroot: 3.86MB 0.0s done
+#11 DONE 0.3s
+
+#12 [context verifyroot] load from client
+#12 transferring verifyroot: 3.31MB 0.0s done
+#12 DONE 0.4s
+
+#6 [stage-0 1/8] FROM docker.io/bpf-benchmark/runner-runtime:arm64@sha256:68ca065d108d2cd479dcea3dc00bb000ebb0b1ed8d79672ffbbb1f5535686190
+#6 DONE 0.9s
+
+#13 [stage-0 2/8] COPY --from=verifyroot /workspaces/repository/kprog /workspaces/repository/kprog
+#13 DONE 0.1s
+
+#14 [stage-0 3/8] COPY --from=verifyroot /workspaces/repository/kinsn/module/include /workspaces/repository/kinsn/module/include
+#14 DONE 0.1s
+
+#15 [stage-0 4/8] COPY --from=verifyroot /workspaces/repository/vendor/libbpf /workspaces/repository/vendor/libbpf
+#15 DONE 0.0s
+
+#16 [stage-0 5/8] COPY --from=verifyroot /workspaces/repository/runner/build-arm64-llvmbpf/native_loader /workspaces/repository/runner/build-arm64-llvmbpf/native_loader
+#16 DONE 0.0s
+
+#17 [stage-0 6/8] COPY --from=verifyroot /workspaces/.agent-state/kprog-ck/verified-module/arm64 /workspaces/.agent-state/kprog-ck/verified-module/arm64
+#17 DONE 0.0s
+
+#18 [stage-0 7/8] COPY --from=verifyroot /usr/lib/python3/dist-packages/elftools /usr/lib/python3/dist-packages/elftools
+#18 DONE 0.0s
+
+#19 [stage-0 8/8] COPY --from=verifyroot /qemu-verify-init /qemu-verify-init
+#19 DONE 0.0s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.4s done
+#20 exporting manifest sha256:16be2542291a543e7aca042b0bbfcd69dfaf2e264d393c8c11a92d9ec72a612f 0.0s done
+#20 exporting config sha256:1ecbed73ac87a64a5d52249498157b6a8a26c07777cb607699808b8c2fdd87ed 0.0s done
+#20 exporting attestation manifest sha256:b19fe1f9ee9c20c6d8ccd3b07c1d6f7cdd41019ac02bce86b115be7d200262e5 0.0s done
+#20 exporting manifest list sha256:d121b2b81550ce0f5a178ace8c481a68b4a29368e733e689c6af5036a4aec516 0.0s done
+#20 naming to docker.io/bpf-benchmark/runner-runtime:arm64
+#20 naming to docker.io/bpf-benchmark/runner-runtime:arm64 done
+#20 DONE 0.5s

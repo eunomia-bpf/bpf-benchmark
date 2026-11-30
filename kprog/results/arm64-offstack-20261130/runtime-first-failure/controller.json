@@ -1,0 +1,1206 @@
+{
+  "pid": 3123409,
+  "phase": "failed",
+  "status": 1,
+  "scope": "Verification loader/root/image only. Reuse native P, compiler flags and app artifacts; preserve root records in place. Spark KVM execution follows separately.",
+  "source_commit": "60d62c81c8fdeaa1a7566ed6c5b8f7ef0a61ee37",
+  "commands": [
+    [
+      "make",
+      "-f",
+      "/workspaces/repository/kprog/results/arm64-offstack-20261130/Makefile",
+      "loader-build"
+    ]
+  ],
+  "payloads": [
+    {
+      "source": "/workspaces/repository/kinsn/module/include/native_lab_input.h",
+      "path": "workspaces/repository/kinsn/module/include/native_lab_input.h",
+      "bytes": 2320
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/arm64_sim.h",
+      "path": "workspaces/repository/kprog/arm64/arm64_sim.h",
+      "bytes": 5173
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/arm64_sim_direct.h",
+      "path": "workspaces/repository/kprog/arm64/arm64_sim_direct.h",
+      "bytes": 29267
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h",
+      "path": "workspaces/repository/kprog/arm64/arm64_sim_local_bpf.h",
+      "bytes": 179643
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/generate_sim_dispatch.py",
+      "path": "workspaces/repository/kprog/arm64/generate_sim_dispatch.py",
+      "bytes": 4514
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/arm64_abi.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/arm64_abi.py",
+      "bytes": 26723
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/generate_micro_sim_proofs.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/generate_micro_sim_proofs.py",
+      "bytes": 55600
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/generated_arm64_cc_decode.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/generated_arm64_cc_decode.py",
+      "bytes": 577
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/generated_arm64_decode.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/generated_arm64_decode.py",
+      "bytes": 904
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/generated_arm64_helper_idents.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/generated_arm64_helper_idents.py",
+      "bytes": 3031
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/micro-prog/test_read_recovery.py",
+      "path": "workspaces/repository/kprog/arm64/micro-prog/test_read_recovery.py",
+      "bytes": 2822
+    },
+    {
+      "source": "/workspaces/repository/kprog/arm64/trusted_specializer.py",
+      "path": "workspaces/repository/kprog/arm64/trusted_specializer.py",
+      "bytes": 12594
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Access.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Access.h",
+      "bytes": 271
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Address.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Address.h",
+      "bytes": 1324
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Addressing.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Addressing.h",
+      "bytes": 5197
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Entry.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Entry.h",
+      "bytes": 2852
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64HelperCalls.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64HelperCalls.h",
+      "bytes": 9050
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64OriginalLinkBinding.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64OriginalLinkBinding.h",
+      "bytes": 1409
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Program.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Program.h",
+      "bytes": 1678
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64ProgramBinding.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64ProgramBinding.h",
+      "bytes": 19867
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64ProgramExpressions.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64ProgramExpressions.h",
+      "bytes": 3152
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Arm64Stack.h",
+      "path": "workspaces/repository/kprog/formal/c/Arm64Stack.h",
+      "bytes": 982
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/Platform.h",
+      "path": "workspaces/repository/kprog/formal/c/Platform.h",
+      "bytes": 4918
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/ProgramSections.h",
+      "path": "workspaces/repository/kprog/formal/c/ProgramSections.h",
+      "bytes": 188
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86Context.h",
+      "path": "workspaces/repository/kprog/formal/c/X86Context.h",
+      "bytes": 446
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86HelperCalls.h",
+      "path": "workspaces/repository/kprog/formal/c/X86HelperCalls.h",
+      "bytes": 7504
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86Helpers.h",
+      "path": "workspaces/repository/kprog/formal/c/X86Helpers.h",
+      "bytes": 415
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86Memory.h",
+      "path": "workspaces/repository/kprog/formal/c/X86Memory.h",
+      "bytes": 1669
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86Pointer.h",
+      "path": "workspaces/repository/kprog/formal/c/X86Pointer.h",
+      "bytes": 4050
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/c/X86ProgramCallees.h",
+      "path": "workspaces/repository/kprog/formal/c/X86ProgramCallees.h",
+      "bytes": 6986
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/abi_load.h",
+      "path": "workspaces/repository/kprog/formal/generated/abi_load.h",
+      "bytes": 1837
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_adrp.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_adrp.h",
+      "bytes": 2173
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_alu_handler.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_alu_handler.h",
+      "bytes": 593
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_alu_operand.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_alu_operand.h",
+      "bytes": 690
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_alu_operand_select.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_alu_operand_select.h",
+      "bytes": 1445
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_alu_result.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_alu_result.h",
+      "bytes": 1441
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_aux.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_aux.h",
+      "bytes": 1214
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_bitfield.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_bitfield.h",
+      "bytes": 4246
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_branch.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_branch.h",
+      "bytes": 2906
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_branch_emit.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_branch_emit.h",
+      "bytes": 747
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_byte_lane.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_byte_lane.h",
+      "bytes": 2034
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_cc_decode.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_cc_decode.h",
+      "bytes": 8598
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_ccmp_decode.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_ccmp_decode.h",
+      "bytes": 1526
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_ccmp_handler.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_ccmp_handler.h",
+      "bytes": 808
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_cneg.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_cneg.h",
+      "bytes": 2257
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_cond.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_cond.h",
+      "bytes": 2567
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_csel.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_csel.h",
+      "bytes": 4781
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_csel_ptr.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_csel_ptr.h",
+      "bytes": 2561
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_decode.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_decode.h",
+      "bytes": 921
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_dispatch_family.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_dispatch_family.h",
+      "bytes": 5429
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_dispatch_singleton.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_dispatch_singleton.h",
+      "bytes": 5638
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_dq_mem.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_dq_mem.h",
+      "bytes": 3227
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_dq_mem_extra.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_dq_mem_extra.h",
+      "bytes": 4629
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_extrev.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_extrev.h",
+      "bytes": 5412
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_flag_handler.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_flag_handler.h",
+      "bytes": 1413
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_flag_operand.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_flag_operand.h",
+      "bytes": 2600
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_flags.h",
+      "bytes": 2882
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_fmov.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_fmov.h",
+      "bytes": 2684
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_fmov_dest.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_fmov_dest.h",
+      "bytes": 1809
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_helper_arg_ptr.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_helper_arg_ptr.h",
+      "bytes": 2718
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_helper_idents.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_helper_idents.h",
+      "bytes": 13148
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_imm_operand.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_imm_operand.h",
+      "bytes": 1864
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_ldrsx.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_ldrsx.h",
+      "bytes": 2416
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_ldrsx_op.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_ldrsx_op.h",
+      "bytes": 2111
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_load_bytes.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_load_bytes.h",
+      "bytes": 4150
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_load_tag.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_load_tag.h",
+      "bytes": 1946
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_logic_flag_handler.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_logic_flag_handler.h",
+      "bytes": 887
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_base_src.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_base_src.h",
+      "bytes": 2666
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_dispatch.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_dispatch.h",
+      "bytes": 3511
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_index.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_index.h",
+      "bytes": 1489
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_index_value.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_index_value.h",
+      "bytes": 2738
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_offset.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_offset.h",
+      "bytes": 1763
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_prepost.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_prepost.h",
+      "bytes": 2142
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mem_write_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mem_write_arm.h",
+      "bytes": 3014
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mod.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mod.h",
+      "bytes": 5731
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mov.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mov.h",
+      "bytes": 2264
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_movk.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_movk.h",
+      "bytes": 2518
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_mul.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_mul.h",
+      "bytes": 5386
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_orn.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_orn.h",
+      "bytes": 2306
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_pair_load_tag.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_pair_load_tag.h",
+      "bytes": 2640
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_pair_mem.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_pair_mem.h",
+      "bytes": 2466
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_reduction.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_reduction.h",
+      "bytes": 3957
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_reg_dispatch.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_reg_dispatch.h",
+      "bytes": 3728
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_reg_presence.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_reg_presence.h",
+      "bytes": 1632
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_shift.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_shift.h",
+      "bytes": 4144
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_arena.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_arena.h",
+      "bytes": 1891
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_arm.h",
+      "bytes": 2923
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_index.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_index.h",
+      "bytes": 470
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_read_tag_source.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_read_tag_source.h",
+      "bytes": 3328
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_tag.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_tag.h",
+      "bytes": 819
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_write_lanes.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_write_lanes.h",
+      "bytes": 8399
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stack_write_tag_action.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stack_write_tag_action.h",
+      "bytes": 4376
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_stlxr.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_stlxr.h",
+      "bytes": 1917
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_store_bytes.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_store_bytes.h",
+      "bytes": 2648
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_unary.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_unary.h",
+      "bytes": 2379
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_vreg.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_vreg.h",
+      "bytes": 4682
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_vreg_field.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_vreg_field.h",
+      "bytes": 3199
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_width.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_width.h",
+      "bytes": 1868
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/arm64_write_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/arm64_write_arm.h",
+      "bytes": 3304
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/control_flow_trace.h",
+      "path": "workspaces/repository/kprog/formal/generated/control_flow_trace.h",
+      "bytes": 1067
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/ptr_add.h",
+      "path": "workspaces/repository/kprog/formal/generated/ptr_add.h",
+      "bytes": 907
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_adc.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_adc.h",
+      "bytes": 553
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_add_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_add_flags.h",
+      "bytes": 474
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_alu_decode.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_alu_decode.h",
+      "bytes": 737
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_alu_flag_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_alu_flag_arm.h",
+      "bytes": 10006
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_alu_result.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_alu_result.h",
+      "bytes": 2614
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_andn.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_andn.h",
+      "bytes": 3276
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_aux_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_aux_flags.h",
+      "bytes": 418
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_bitops.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_bitops.h",
+      "bytes": 1127
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_branch_emit.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_branch_emit.h",
+      "bytes": 736
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_bswap.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_bswap.h",
+      "bytes": 1098
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_bt.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_bt.h",
+      "bytes": 2937
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_bzhi.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_bzhi.h",
+      "bytes": 2907
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_bzhi_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_bzhi_flags.h",
+      "bytes": 718
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_callmem.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_callmem.h",
+      "bytes": 1026
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_cc_decode.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_cc_decode.h",
+      "bytes": 7451
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_cmov.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_cmov.h",
+      "bytes": 4003
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_cmpop.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_cmpop.h",
+      "bytes": 6379
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_cond.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_cond.h",
+      "bytes": 1670
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_dispatch_family.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_dispatch_family.h",
+      "bytes": 6989
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_dispatch_singleton.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_dispatch_singleton.h",
+      "bytes": 14279
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_div.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_div.h",
+      "bytes": 3241
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_doubleshift.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_doubleshift.h",
+      "bytes": 1663
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_doubleshift_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_doubleshift_arm.h",
+      "bytes": 3968
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_full_condition.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_full_condition.h",
+      "bytes": 707
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_helper_dispatch.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_helper_dispatch.h",
+      "bytes": 19852
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_immediate.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_immediate.h",
+      "bytes": 548
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_imul_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_imul_flags.h",
+      "bytes": 629
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_logic_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_logic_flags.h",
+      "bytes": 402
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mem_access.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mem_access.h",
+      "bytes": 7451
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mem_aux.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mem_aux.h",
+      "bytes": 1247
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mem_dispatch.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mem_dispatch.h",
+      "bytes": 2098
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mem_index.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mem_index.h",
+      "bytes": 1442
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mem_offset.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mem_offset.h",
+      "bytes": 1928
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mov_load.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mov_load.h",
+      "bytes": 4861
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mov_reg_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mov_reg_arm.h",
+      "bytes": 3646
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_movbe.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_movbe.h",
+      "bytes": 3351
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_movx_shape.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_movx_shape.h",
+      "bytes": 6179
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_mulx_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_mulx_arm.h",
+      "bytes": 2915
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_not.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_not.h",
+      "bytes": 309
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_opcode.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_opcode.h",
+      "bytes": 6422
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_popcnt_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_popcnt_flags.h",
+      "bytes": 799
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_popcount.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_popcount.h",
+      "bytes": 754
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_ptr_write.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_ptr_write.h",
+      "bytes": 4412
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_pushpop.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_pushpop.h",
+      "bytes": 2272
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_reg_dispatch.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_reg_dispatch.h",
+      "bytes": 2643
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_reg_lane_aux.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_reg_lane_aux.h",
+      "bytes": 712
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_reg_presence.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_reg_presence.h",
+      "bytes": 1820
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_reg_read.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_reg_read.h",
+      "bytes": 444
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_reg_write.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_reg_write.h",
+      "bytes": 2355
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_rep_movs.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_rep_movs.h",
+      "bytes": 1738
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_sbb_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_sbb_flags.h",
+      "bytes": 507
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_sbb_result.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_sbb_result.h",
+      "bytes": 299
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_setcc.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_setcc.h",
+      "bytes": 2949
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_setcc_mem.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_setcc_mem.h",
+      "bytes": 3473
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_shift_count.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_shift_count.h",
+      "bytes": 358
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_shift_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_shift_flags.h",
+      "bytes": 1812
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_shift_result.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_shift_result.h",
+      "bytes": 2124
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_signed.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_signed.h",
+      "bytes": 1216
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_specialization.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_specialization.h",
+      "bytes": 5263
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_stack_arena.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_stack_arena.h",
+      "bytes": 1634
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_stack_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_stack_arm.h",
+      "bytes": 2872
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_stack_index.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_stack_index.h",
+      "bytes": 346
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_stack_write_lanes.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_stack_write_lanes.h",
+      "bytes": 8204
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_store.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_store.h",
+      "bytes": 5891
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_sub_flags.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_sub_flags.h",
+      "bytes": 473
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_width.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_width.h",
+      "bytes": 1812
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_write_width_arm.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_write_width_arm.h",
+      "bytes": 3286
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_xchg.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_xchg.h",
+      "bytes": 3128
+    },
+    {
+      "source": "/workspaces/repository/kprog/formal/generated/x86_xmm0.h",
+      "path": "workspaces/repository/kprog/formal/generated/x86_xmm0.h",
+      "bytes": 4574
+    },
+    {
+      "source": "/workspaces/repository/kprog/helper_abi.py",
+      "path": "workspaces/repository/kprog/helper_abi.py",
+      "bytes": 2504
+    },
+    {
+      "source": "/workspaces/repository/kprog/kernel_function_abi.py",
+      "path": "workspaces/repository/kprog/kernel_function_abi.py",
+      "bytes": 5459
+    },
+    {
+      "source": "/workspaces/repository/kprog/results/arm64-offstack-20261130/Spark.mk",
+      "path": "workspaces/repository/kprog/results/arm64-offstack-20261130/Spark.mk",
+      "bytes": 953
+    },
+    {
+      "source": "/workspaces/repository/kprog/run_micro_sim_batch.py",
+      "path": "workspaces/repository/kprog/run_micro_sim_batch.py",
+      "bytes": 12056
+    },
+    {
+      "source": "/workspaces/repository/kprog/stock-path/bin/clang",
+      "path": "workspaces/repository/kprog/stock-path/bin/clang",
+      "bytes": 203
+    },
+    {
+      "source": "/workspaces/repository/kprog/stock-path/include/stock_native_input.h",
+      "path": "workspaces/repository/kprog/stock-path/include/stock_native_input.h",
+      "bytes": 1448
+    },
+    {
+      "source": "/workspaces/repository/kprog/test/run_checked_otel.sh",
+      "path": "workspaces/repository/kprog/test/run_checked_otel.sh",
+      "bytes": 1974
+    },
+    {
+      "source": "/workspaces/repository/kprog/test/verified_corpus.py",
+      "path": "workspaces/repository/kprog/test/verified_corpus.py",
+      "bytes": 3345
+    },
+    {
+      "source": "/workspaces/repository/kprog/trusted_compile.py",
+      "path": "workspaces/repository/kprog/trusted_compile.py",
+      "bytes": 9381
+    },
+    {
+      "source": "/workspaces/repository/kprog/trusted_generation.py",
+      "path": "workspaces/repository/kprog/trusted_generation.py",
+      "bytes": 5002
+    },
+    {
+      "source": "/workspaces/repository/kprog/trusted_service.py",
+      "path": "workspaces/repository/kprog/trusted_service.py",
+      "bytes": 19875
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generate_micro_sim_proofs.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generate_micro_sim_proofs.py",
+      "bytes": 101266
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_alu_decode.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_alu_decode.py",
+      "bytes": 508
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_cc_decode.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_cc_decode.py",
+      "bytes": 977
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_full_condition.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_full_condition.py",
+      "bytes": 588
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_opcode.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_opcode.py",
+      "bytes": 5442
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_reg_lane_aux.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_reg_lane_aux.py",
+      "bytes": 538
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/generated_x86_specialization.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/generated_x86_specialization.py",
+      "bytes": 8768
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/inline_array.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/inline_array.py",
+      "bytes": 9118
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/inline_scalar.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/inline_scalar.py",
+      "bytes": 1438
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/kfunc_codegen.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/kfunc_codegen.py",
+      "bytes": 2756
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/region_spike.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/region_spike.py",
+      "bytes": 6903
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/x86_abi.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/x86_abi.py",
+      "bytes": 36204
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/x86_map_tables.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/x86_map_tables.py",
+      "bytes": 5168
+    },
+    {
+      "source": "/workspaces/repository/kprog/x86/micro-prog/x86_relative_tables.py",
+      "path": "workspaces/repository/kprog/x86/micro-prog/x86_relative_tables.py",
+      "bytes": 22779
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/asm/barrier.h",
+      "path": "workspaces/repository/vendor/libbpf/include/asm/barrier.h",
+      "bytes": 143
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/compiler.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/compiler.h",
+      "bytes": 1440
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/err.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/err.h",
+      "bytes": 686
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/filter.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/filter.h",
+      "bytes": 3717
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/kernel.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/kernel.h",
+      "bytes": 1455
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/list.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/list.h",
+      "bytes": 2466
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/overflow.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/overflow.h",
+      "bytes": 2737
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/ring_buffer.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/ring_buffer.h",
+      "bytes": 472
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/linux/types.h",
+      "path": "workspaces/repository/vendor/libbpf/include/linux/types.h",
+      "bytes": 773
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/bpf.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/bpf.h",
+      "bytes": 285890
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/bpf_common.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/bpf_common.h",
+      "bytes": 1367
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/btf.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/btf.h",
+      "bytes": 6041
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/fcntl.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/fcntl.h",
+      "bytes": 7282
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/if_link.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/if_link.h",
+      "bytes": 57984
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/if_xdp.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/if_xdp.h",
+      "bytes": 5447
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/netdev.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/netdev.h",
+      "bytes": 6784
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/netlink.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/netlink.h",
+      "bytes": 12444
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/openat2.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/openat2.h",
+      "bytes": 1450
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/perf_event.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/perf_event.h",
+      "bytes": 46419
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/pkt_cls.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/pkt_cls.h",
+      "bytes": 19531
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/pkt_sched.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/pkt_sched.h",
+      "bytes": 31939
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/include/uapi/linux/stddef.h",
+      "path": "workspaces/repository/vendor/libbpf/include/uapi/linux/stddef.h",
+      "bytes": 2288
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf.h",
+      "bytes": 27708
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_core_read.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_core_read.h",
+      "bytes": 22647
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_endian.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_endian.h",
+      "bytes": 3750
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_gen_internal.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_gen_internal.h",
+      "bytes": 2314
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_helper_defs.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_helper_defs.h",
+      "bytes": 176025
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_helpers.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_helpers.h",
+      "bytes": 16601
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/bpf_tracing.h",
+      "path": "workspaces/repository/vendor/libbpf/src/bpf_tracing.h",
+      "bytes": 38534
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/btf.h",
+      "path": "workspaces/repository/vendor/libbpf/src/btf.h",
+      "bytes": 23774
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/hashmap.h",
+      "path": "workspaces/repository/vendor/libbpf/src/hashmap.h",
+      "bytes": 6934
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/libbpf.h",
+      "path": "workspaces/repository/vendor/libbpf/src/libbpf.h",
+      "bytes": 81067
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/libbpf_common.h",
+      "path": "workspaces/repository/vendor/libbpf/src/libbpf_common.h",
+      "bytes": 3437
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/libbpf_internal.h",
+      "path": "workspaces/repository/vendor/libbpf/src/libbpf_internal.h",
+      "bytes": 22656
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/libbpf_legacy.h",
+      "path": "workspaces/repository/vendor/libbpf/src/libbpf_legacy.h",
+      "bytes": 5191
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/libbpf_version.h",
+      "path": "workspaces/repository/vendor/libbpf/src/libbpf_version.h",
+      "bytes": 242
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/nlattr.h",
+      "path": "workspaces/repository/vendor/libbpf/src/nlattr.h",
+      "bytes": 4336
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/relo_core.h",
+      "path": "workspaces/repository/vendor/libbpf/src/relo_core.h",
+      "bytes": 3335
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/skel_internal.h",
+      "path": "workspaces/repository/vendor/libbpf/src/skel_internal.h",
+      "bytes": 11193
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/strset.h",
+      "path": "workspaces/repository/vendor/libbpf/src/strset.h",
+      "bytes": 586
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/usdt.bpf.h",
+      "path": "workspaces/repository/vendor/libbpf/src/usdt.bpf.h",
+      "bytes": 10800
+    },
+    {
+      "source": "/workspaces/repository/vendor/libbpf/src/zip.h",
+      "path": "workspaces/repository/vendor/libbpf/src/zip.h",
+      "bytes": 1272
+    }
+  ],
+  "runtime_source_working_changes": [
+    "kprog/arm64/arm64_sim_direct.h"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/workspaces/repository/kprog/results/arm64-offstack-20261130/prepare_runtime.py\", line 60, in <module>\n    copy(arm_build/name, str((arm_build/name).relative_to(Path('/'))))\n  File \"/workspaces/repository/kprog/results/arm64-offstack-20261130/prepare_runtime.py\", line 30, in copy\n    shutil.copy2(source, destination)\n  File \"/usr/lib/python3.12/shutil.py\", line 475, in copy2\n    copyfile(src, dst, follow_symlinks=follow_symlinks)\n  File \"/usr/lib/python3.12/shutil.py\", line 273, in copyfile\n    _fastcopy_sendfile(fsrc, fdst)\n  File \"/usr/lib/python3.12/shutil.py\", line 164, in _fastcopy_sendfile\n    raise err from None\n  File \"/usr/lib/python3.12/shutil.py\", line 150, in _fastcopy_sendfile\n    sent = os.sendfile(outfd, infd, offset, blocksize)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device: '/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/trusted-native-loader' -> '/workspaces/repository/.cache/qemu-arm64-root/workspaces/repository/runner/build-arm64-llvmbpf/native_loader/trusted-native-loader'\n"
+}
