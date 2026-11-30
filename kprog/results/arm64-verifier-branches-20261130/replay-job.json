@@ -1,0 +1,21 @@
+{
+  "pid": 2942255,
+  "started": "2026-11-30T01:48:00.823270+00:00",
+  "source_commit": "605c10d2b52fbd8bc5160cab89325013021eb1de",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "make",
+    "-f",
+    "kprog/results/arm64-verifier-branches-20261130/Makefile",
+    "current-generation"
+  ],
+  "log": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/replay.log",
+  "output": "/workspaces/kprog-raw/perf/arm64-verifier-branches-20261130/current-generation",
+  "scope": "Two exact captured ARM P inputs through current common B generation; native P and flags unchanged, no native-simulator compilation, verifier verdict, kernel/image/guest/timing/TCG"
+}

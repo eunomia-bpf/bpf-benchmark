@@ -41,3 +41,11 @@ simulator compilation stage. Both cases are attempted and failures retained;
 any failed generation returns nonzero. Its output is not a stock-verifier
 verdict. This separates historical B behavior from today's generator before
 changing any common semantics.
+
+Replay 2942255 generated B for both requests using the current common worker.
+The original P bytes and captured map shapes were supplied unchanged, with
+the canonical ARM target BTF. The commands/artifacts remain in the persistent
+`current-generation/{4,13}` directories; this is not verification or execution.
+`compare-generation` compares executable sections, input identity, and generated
+C against the archived requests. Executable equality alone does not establish
+equality of BTF/relocations or a new verdict under a running kernel.
