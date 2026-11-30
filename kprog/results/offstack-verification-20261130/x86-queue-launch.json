@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-30T03:18:29Z",
+  "pid": 3097580,
+  "raw": "/workspaces/kprog-raw/perf/verification-queue-20261130",
+  "source_commit": "ccc26c8e2efd72ed8cc6abc5287a196f5f54255e",
+  "apps": [
+    "tetragon/observer",
+    "tracee/monitor"
+  ],
+  "command": [
+    "make",
+    "-C",
+    "kprog/libnativeloader",
+    "checked-corpus-all",
+    "CHECKED_APPS=tetragon/observer tracee/monitor",
+    "CHECKED_HOST_CPUS=16-19",
+    "CHECKED_OUTPUT=/workspaces/kprog-raw/perf/verification-queue-20261130"
+  ],
+  "scope": "Serial functional verification, imageSH, six-hour startup through existing wrapper; performance d29537538491 frozen",
+  "launch": "setsid nohup prlimit --as=103079215104; one64GiB guest at a time",
+  "prior_guest": "BCC3091753 finished03:11 exit0; request verdict collection pending"
+}
