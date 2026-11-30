@@ -12,6 +12,7 @@ try:
  r['phase']='waiting-existing-build-x86-image-lock';save()
  with (out/'component-build.log').open('w') as log:r['component_build_status']=subprocess.run(['make','-f','kprog/results/post-verdict-20261130/Makefile','build-x86'],stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT).returncode
  assert r['component_build_status']==0
+ r['expected_loader_sha256']=sha(built);r['loader_sha256_bound_after_build']=True;save()
  with Path('/workspaces/.agent-state/kprog-lanes/locks/image').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX);frozen=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text());assert all(sha(p)==h for p,h in frozen.items());assert all(sha(p)==h for p,h in r['source_sha256'].items());assert sha(built)==r['expected_loader_sha256'];p_before=producers();assert len(p_before)==119
   oldimage=json.loads(call(['docker','image','inspect',tag]))[0];r['previous_image']=oldimage['Id'];assert oldimage['Id']=='sha256:b5f3cec829a15c823c89102a24835b81dbca95c401e7f791273e44003e290cc5';assert canonical.is_file() and not canonical.is_symlink();r['previous_export']=dict(bytes=canonical.stat().st_size,sha256=sha(canonical));assert r['previous_export']['sha256']=='4581b84dfa88af90486d9bd2455b4db5e61b242ee08851f51d4a98afb2a8c597';backup=scratch/'previous-export.image.tar';shutil.copy2(canonical,backup);assert sha(backup)==r['previous_export']['sha256'];r['previous_export']['backup']=str(backup)

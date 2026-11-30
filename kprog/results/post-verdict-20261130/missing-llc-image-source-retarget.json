@@ -1,0 +1,91 @@
+{
+  "at": "2026-11-30T14:43:35.143880+00:00",
+  "stop": {
+    "at": "2026-11-30T14:42:46.467204+00:00",
+    "reason": "Required latest coordinator14:23 common helper-source fix changes pinned source/SO. Retarget still-blocked existing logical image job107354 to committeda7ce before any component/image build; preserve original evidence. No duration/tool-count stop and no interruption of check102869.",
+    "source_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
+    "logical_original_pid": 107354,
+    "raw": "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z",
+    "history": "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z/before-map-helper-retarget",
+    "owned_processes": [
+      {
+        "pid": 107354,
+        "ppid": 1,
+        "pgid": 107354,
+        "state": "Ss",
+        "command": "python3 /workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z/build-image.py",
+        "start_ticks": "44266109"
+      },
+      {
+        "pid": 107355,
+        "ppid": 107354,
+        "pgid": 107354,
+        "state": "S",
+        "command": "make -f kprog/results/post-verdict-20261130/Makefile build-x86",
+        "start_ticks": "44266112"
+      },
+      {
+        "pid": 107356,
+        "ppid": 107355,
+        "pgid": 107354,
+        "state": "S",
+        "command": "/bin/bash -eu -o pipefail -c exec 9>/workspaces/.agent-state/kprog-lanes/locks/image; flock -x 9; cmake --build /workspaces/repository/runner/build-llvmbpf --target native_loader_shared native_loader -j2",
+        "start_ticks": "44266113"
+      },
+      {
+        "pid": 107357,
+        "ppid": 107356,
+        "pgid": 107354,
+        "state": "S",
+        "command": "flock -x 9",
+        "start_ticks": "44266113"
+      }
+    ],
+    "SIGTERM_exact_pids": [
+      107354,
+      107357,
+      107356,
+      107355
+    ],
+    "check_102869_untouched": true
+  },
+  "relaunch": {
+    "at": "2026-11-30T14:43:35.143880+00:00",
+    "pid": 117855,
+    "logical_original_pid": 107354,
+    "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z",
+    "source_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
+    "worker_source": "kprog/results/post-verdict-20261130/missing-llc-image-build.py",
+    "worker_sha256": "ec0bb62fba160ae4e212c6d918525f555e2f784faa9c3ba43590f8ca47bf85f6",
+    "command": [
+      "setsid",
+      "nohup",
+      "taskset",
+      "-c",
+      "16-19",
+      "python3",
+      "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z/build-image.py"
+    ],
+    "scope": "SAME logical queued image107354 retargeted solely because latest14:23 shared-source fix makes original5039/SO5856 snapshot stale. Original exact4 waiting processes terminated; original metadata/worker/logs archived before retarget; currentcheck102869 untouched. Existing make build-x86 then SAME frozen image recipe; source10/P119/frozen255/kernel/config/regular-export guards retained. Expected SO bound to successful exact-source component build instead of obsolete5856. Collect SAME raw/currentPID laterturn, no duplicate image job."
+  },
+  "original_evidence_sha256": {
+    "original-launch.json": "d066c75e17891d62ab4736b97b0a68e8d89902173c295b0d56c4522e5d8cc568",
+    "component-build.log": "500f4f26e702e4ef184326eb6cc623954d73e875174ed2719ec56227b918912c",
+    "build-image.py": "13221144bb2248823f8d6d5dad87aab49f0db3cc3edc3222fc5461843209187e",
+    "controller.json": "e0323f7711f9c0fc613886cb1562aa474cecb4f26b318cc1602538968cb22b31",
+    "outer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_sha256": {
+    "kprog/libnativeloader/src/native_loader.cpp": "77aef7e821e540c72e5fb876d44ac43340bce4619a524bcc634c32b08094d434",
+    "kprog/libnativeloader/src/native_loader_trusted.cpp": "974a6fa557f64ca053b025c5d49c3d72b29e0dac7043d94809c12c860124f2a6",
+    "kprog/libnativeloader/src/native_loader_internal.hpp": "9b5361df4f7699b4b92892f417f2d4fec3f446e5aa4346d35caa7b1e28536610",
+    "kprog/libnativeloader/include/native_loader.hpp": "7209bccfdc53bf72c1c209c87a87bcbc2c6c9e9fbd4b99f18f61901ac2735d1b",
+    "kprog/libnativeloader/CMakeLists.txt": "b5c3876d828da9b5c2a5bf1720280d65ee0502e6ed59e83eecff1356686fc244",
+    "kprog/libnativeloader/package_service.py": "c777cb56e049e72784f481474d295026d6d46880f287323cf2f1753b879cabb7",
+    "kprog/trusted_service.py": "b38444d9b7e189a111865396500a045866daf51eee7a6401c090aeec9388b99d",
+    "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf",
+    "kprog/test/trusted_service_client.cpp": "11c5d874984f24257e0792804e37b3ad24e72aabc568d9d007d6b4d16323c572",
+    "kprog/x86/trusted_specializer.py": "2d27350c2c672a6aaadcf768277c0ef232f948a638f9bd400d2dd4dba3f4589e"
+  },
+  "canonical_x86_image_export_untouched_at_retarget": true
+}

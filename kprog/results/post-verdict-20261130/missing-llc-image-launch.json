@@ -1,10 +1,11 @@
 {
-  "at": "2026-11-30T13:38:22.098218+00:00",
-  "pid": 107354,
+  "at": "2026-11-30T14:43:35.143880+00:00",
+  "pid": 117855,
+  "logical_original_pid": 107354,
   "output": "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z",
-  "source_commit": "5039acee6cf605e5e5b16a788094b41d211115c7",
+  "source_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
   "worker_source": "kprog/results/post-verdict-20261130/missing-llc-image-build.py",
-  "worker_sha256": "13221144bb2248823f8d6d5dad87aab49f0db3cc3edc3222fc5461843209187e",
+  "worker_sha256": "ec0bb62fba160ae4e212c6d918525f555e2f784faa9c3ba43590f8ca47bf85f6",
   "command": [
     "setsid",
     "nohup",
@@ -14,5 +15,5 @@
     "python3",
     "/workspaces/kprog-raw/perf/post-verdict-20261130/missing-llc-image-20261130T133822Z/build-image.py"
   ],
-  "scope": "Existing make build-x86 waits on existing x86check102869 imageSH; then same frozen image recipe/products/P119/kernel reused under imageEX. Canonical export regular, original image/export retained for rollback until independently accepted. No alternate benchmark entry or currentcheck modification. Collect SAME job later turn, then independent savedtar acceptance before rerunning frozencheck."
+  "scope": "SAME logical queued image107354 retargeted solely because latest14:23 shared-source fix makes original5039/SO5856 snapshot stale. Original exact4 waiting processes terminated; original metadata/worker/logs archived before retarget; currentcheck102869 untouched. Existing make build-x86 then SAME frozen image recipe; source10/P119/frozen255/kernel/config/regular-export guards retained. Expected SO bound to successful exact-source component build instead of obsolete5856. Collect SAME raw/currentPID laterturn, no duplicate image job."
 }
