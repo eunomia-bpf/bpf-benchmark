@@ -1,0 +1,27 @@
+make[1]: Entering directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf'
+make[1]: '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/test_verifier' is up to date.
+  CLNG-BPF [test_progs] access_map_in_map.bpf.o
+  CLNG-BPF [test_progs] arena_atomics.bpf.o
+  CLNG-BPF [test_progs] arena_htab.bpf.o
+  CLNG-BPF [test_progs] arena_htab_asm.bpf.o
+In file included from progs/arena_htab.c:4:
+/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/tools/include/vmlinux.h:87345:27: error: declaration of 'struct tcp_sock' will not be visible outside of this function [-Werror,-Wvisibility]
+ 87345 |         int (*syn_option)(struct tcp_sock *);
+       |                                  ^
+/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/tools/include/vmlinux.h:87346:36: error: declaration of 'struct tcp_sock' will not be visible outside of this function [-Werror,-Wvisibility]
+ 87346 |         int (*synack_option)(const struct tcp_sock *, struct inet_request_sock *);
+       |                                           ^
+In file included from progs/arena_htab_asm.c:5:
+In file included from progs/arena_htab.c:4:
+/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/tools/include/vmlinux.h:87345:27: error: declaration of 'struct tcp_sock' will not be visible outside of this function [-Werror,-Wvisibility]
+ 87345 |         int (*syn_option)(struct tcp_sock *);
+       |                                  ^
+/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/tools/include/vmlinux.h:87346:36: error: declaration of 'struct tcp_sock' will not be visible outside of this function [-Werror,-Wvisibility]
+ 87346 |         int (*synack_option)(const struct tcp_sock *, struct inet_request_sock *);
+       |                                           ^
+2 errors generated.
+make[1]: *** [Makefile:772: /workspaces/.agent-state/kprog-ck/kernel-selftests-x86/arena_htab.bpf.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+2 errors generated.
+make[1]: *** [Makefile:772: /workspaces/.agent-state/kprog-ck/kernel-selftests-x86/arena_htab_asm.bpf.o] Error 1
+make[1]: Leaving directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf'

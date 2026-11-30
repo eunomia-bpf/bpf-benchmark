@@ -28,7 +28,11 @@ def block(text, name):
 start, end, old_net = block(original, 'net')
 new_net = block(optional, 'net')[2]
 smc = '\n\n'.join(block(optional, name)[2] for name in ('smc_hs_ctrl', 'netns_smc'))
-updated = original[:start] + ('/* Optional SMC declarations from canonical kernel source; runtime CO-RE uses canonical BTF. */\n' + smc + '\n\n' + new_net) + original[end:]
+marker = '/* Optional SMC declarations from canonical kernel source; runtime CO-RE uses canonical BTF. */\n'
+prior = original.find(marker)
+if prior >= 0:
+    start = prior
+updated = original[:start] + (marker + 'struct tcp_sock;\nstruct inet_request_sock;\n' + smc + '\n\n' + new_net) + original[end:]
 (out / 'net-header.patch').write_text(''.join(difflib.unified_diff(old_net.splitlines(True), new_net.splitlines(True), fromfile='canonical-BTF-net', tofile='source-SMC-test-net')))
 (out / 'smc-declarations.h').write_text(smc + '\n')
 header.write_text(updated)

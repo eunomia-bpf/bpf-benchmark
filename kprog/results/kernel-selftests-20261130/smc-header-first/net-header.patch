@@ -1,0 +1,11 @@
+--- canonical-BTF-net
++++ source-SMC-test-net
+@@ -64,5 +64,8 @@
+ 	struct netns_xdp xdp;
+ 	struct sock *crypto_nlsk;
+ 	struct sock *diag_nlsk;
++	struct netns_smc smc;
+ 	struct netns_vsock vsock;
++	long: 64;
++	long: 64;
+ };

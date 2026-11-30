@@ -4,8 +4,12 @@
 #define ARM64_SIM_ENABLE_STACK 1
 #define ARM64_SIM_STACK_BYTES 1024U
 #define ARM64_SIM_STACK_BIAS 1024LL
-#define ARM64_SIM_L_UNSPECIFIED() 0ULL
 #include "../../arm64/arm64_sim_local_bpf.h"
+/* The oracle supplies one explicit entry/environment outcome per visit. */
+#undef ARM64_SIM_L_UNSPECIFIED
+#define ARM64_SIM_L_UNSPECIFIED() 0ULL
+#undef NATIVE_LAB_ENTRY_INPUT
+#define NATIVE_LAB_ENTRY_INPUT(KIND) 0UL
 
 int main(void)
 {

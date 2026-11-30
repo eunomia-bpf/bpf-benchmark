@@ -1,0 +1,16 @@
+{
+  "canonical_btf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+  "optional_metadata": "/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/smc-types/smc_types.o",
+  "kernel_sources": [
+    "include/net/smc.h",
+    "include/net/net_namespace.h",
+    "include/net/netns/smc.h"
+  ],
+  "compile_only_defines": [
+    "CONFIG_SMC=1",
+    "CONFIG_SMC_HS_CTRL_BPF=1"
+  ],
+  "generated_header": "/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/tools/include/vmlinux.h",
+  "kernel_feature_change": false,
+  "scope": "Optional test-header type declarations only; stock source stays intact, runtime CO-RE and suite skips use canonical kernel."
+}

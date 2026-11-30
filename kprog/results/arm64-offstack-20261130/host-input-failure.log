@@ -1,0 +1,17 @@
+install -d "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host"
+for mode in host bpf; do \
+flags=(); if [ "$mode" = bpf ]; then flags=(-D__bpf__); fi; \
+clang-18 -O2 -w -fsanitize=undefined -fno-sanitize-recover=all -fno-sanitize-link-runtime "${flags[@]}" \
+-I/workspaces/repository/vendor/libbpf/src -I/workspaces/repository/vendor/libbpf/include/uapi \
+kprog/results/arm64-offstack-20261130/stack_oracle.c \
+-lubsan -o /workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle; \
+/workspaces/.agent-state/kprog-ck/verified-compiler/arm64/stack-oracle > "/workspaces/kprog-raw/perf/arm64-offstack-20261130/host/$mode.json"; done
+/usr/bin/ld: /tmp/stack_oracle-048212.o: in function `main':
+stack_oracle.c:(.text+0x47): undefined reference to `native_lab_entry_input'
+/usr/bin/ld: stack_oracle.c:(.text+0x51): undefined reference to `native_lab_entry_input'
+/usr/bin/ld: stack_oracle.c:(.text+0x5b): undefined reference to `native_lab_entry_input'
+/usr/bin/ld: stack_oracle.c:(.text+0x65): undefined reference to `native_lab_entry_input'
+/usr/bin/ld: stack_oracle.c:(.text+0x6f): undefined reference to `native_lab_entry_input'
+/usr/bin/ld: /tmp/stack_oracle-048212.o:stack_oracle.c:(.text+0x79): more undefined references to `native_lab_entry_input' follow
+clang-18: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [kprog/results/arm64-offstack-20261130/Makefile:9: host-check] Error 1
