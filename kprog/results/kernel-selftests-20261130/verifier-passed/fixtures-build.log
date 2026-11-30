@@ -1,0 +1,19 @@
+make -C "/workspaces/.agent-state/kprog-ck/build-x86" \
+M="/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods" modules
+make[1]: Entering directory '/workspaces/.agent-state/kprog-ck/build-x86'
+make[2]: Entering directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods'
+make[2]: Leaving directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods'
+make[1]: Leaving directory '/workspaces/.agent-state/kprog-ck/build-x86'
+for name in bpf_testmod bpf_test_no_cfi bpf_test_modorder_x bpf_test_modorder_y bpf_test_rqspinlock; do \
+ln -sfn "/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf/test_kmods/$name.ko" "/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/$name.ko"; done
+make -C vendor/linux-framework/tools/testing/selftests/bpf \
+OUTPUT="/workspaces/.agent-state/kprog-ck/kernel-selftests-x86" O="/workspaces/.agent-state/kprog-ck/build-x86" \
+KDIR="/workspaces/.agent-state/kprog-ck/build-x86" VMLINUX_BTF="/workspaces/.agent-state/kprog-ck/build-x86/vmlinux" \
+CLANG=clang-18 LLVM_CONFIG=llvm-config-18 -j2 \
+/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/urandom_read /workspaces/.agent-state/kprog-ck/kernel-selftests-x86/liburandom_read.so /workspaces/.agent-state/kprog-ck/kernel-selftests-x86/sign-file /workspaces/.agent-state/kprog-ck/kernel-selftests-x86/uprobe_multi
+make[1]: Entering directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf'
+make[1]: '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/urandom_read' is up to date.
+make[1]: '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/liburandom_read.so' is up to date.
+make[1]: '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/sign-file' is up to date.
+make[1]: '/workspaces/.agent-state/kprog-ck/kernel-selftests-x86/uprobe_multi' is up to date.
+make[1]: Leaving directory '/workspaces/repository/vendor/linux-framework/tools/testing/selftests/bpf'

@@ -1,0 +1,792 @@
+#0/u BPF_ATOMIC_AND without fetch SKIP
+#0/p BPF_ATOMIC_AND without fetch OK
+#1/u BPF_ATOMIC_AND with fetch SKIP
+#1/p BPF_ATOMIC_AND with fetch OK
+#2/u BPF_ATOMIC_AND with fetch 32bit SKIP
+#2/p BPF_ATOMIC_AND with fetch 32bit OK
+#3/u BPF_ATOMIC_AND with fetch - r0 as source reg SKIP
+#3/p BPF_ATOMIC_AND with fetch - r0 as source reg OK
+#4/u BPF_ATOMIC bounds propagation, mem->reg SKIP
+#4/p BPF_ATOMIC bounds propagation, mem->reg OK
+#5/u atomic compare-and-exchange smoketest - 64bit SKIP
+#5/p atomic compare-and-exchange smoketest - 64bit OK
+#6/u atomic compare-and-exchange smoketest - 32bit SKIP
+#6/p atomic compare-and-exchange smoketest - 32bit OK
+#7/u Can't use cmpxchg on uninit src reg SKIP
+#7/p Can't use cmpxchg on uninit src reg OK
+#8/u BPF_W cmpxchg should zero top 32 bits SKIP
+#8/p BPF_W cmpxchg should zero top 32 bits OK
+#9/u Dest pointer in r0 - fail SKIP
+#9/p Dest pointer in r0 - fail OK
+#10/u Dest pointer in r0 - succeed SKIP
+#10/p Dest pointer in r0 - succeed OK
+#11/u Dest pointer in r0 - succeed, check 2 SKIP
+#11/p Dest pointer in r0 - succeed, check 2 OK
+#12/u Dest pointer in r0 - succeed, check 3 SKIP
+#12/p Dest pointer in r0 - succeed, check 3 OK
+#13/u Dest pointer in r0 - succeed, check 4 SKIP
+#13/p Dest pointer in r0 - succeed, check 4 OK
+#14/u Dest pointer in r0 - succeed, check 5 SKIP
+#14/p Dest pointer in r0 - succeed, check 5 OK
+#15/u atomic dw/fetch and address leakage of (map ptr & -1) via stack slot SKIP
+#15/p atomic dw/fetch and address leakage of (map ptr & -1) via stack slot OK
+#16/u atomic dw/fetch and address leakage of (map ptr & -1) via returned value SKIP
+#16/p atomic dw/fetch and address leakage of (map ptr & -1) via returned value OK
+#17/u atomic w/fetch and address leakage of (map ptr & -1) via stack slot SKIP
+#17/p atomic w/fetch and address leakage of (map ptr & -1) via stack slot OK
+#18/u atomic w/fetch and address leakage of (map ptr & -1) via returned value SKIP
+#18/p atomic w/fetch and address leakage of (map ptr & -1) via returned value OK
+#19/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 SKIP
+#19/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 OK
+#20/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 SKIP
+#20/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 OK
+#21/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 SKIP
+#21/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 OK
+#22/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 SKIP
+#22/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 OK
+#23/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 SKIP
+#23/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 OK
+#24/u atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 SKIP
+#24/p atomic fetch BPF_ADD | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 OK
+#25/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 SKIP
+#25/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 OK
+#26/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 SKIP
+#26/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 OK
+#27/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 SKIP
+#27/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 OK
+#28/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 SKIP
+#28/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 OK
+#29/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 SKIP
+#29/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 OK
+#30/u atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 SKIP
+#30/p atomic fetch BPF_AND | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 OK
+#31/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 SKIP
+#31/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 OK
+#32/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 SKIP
+#32/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 OK
+#33/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 SKIP
+#33/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 OK
+#34/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 SKIP
+#34/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 OK
+#35/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 SKIP
+#35/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 OK
+#36/u atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 SKIP
+#36/p atomic fetch BPF_OR | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 OK
+#37/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 SKIP
+#37/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_2 dst=BPF_REG_2 OK
+#38/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 SKIP
+#38/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_1 dst=BPF_REG_1 OK
+#39/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 SKIP
+#39/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_0 dst=BPF_REG_0 OK
+#40/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 SKIP
+#40/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_3 dst=BPF_REG_3 OK
+#41/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 SKIP
+#41/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_5 dst=BPF_REG_5 OK
+#42/u atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 SKIP
+#42/p atomic fetch BPF_XOR | BPF_FETCH, src=BPF_REG_8 dst=BPF_REG_8 OK
+#43/u atomic fetch BPF_XCHG, src=BPF_REG_2 dst=BPF_REG_2 SKIP
+#43/p atomic fetch BPF_XCHG, src=BPF_REG_2 dst=BPF_REG_2 OK
+#44/u atomic fetch BPF_XCHG, src=BPF_REG_1 dst=BPF_REG_1 SKIP
+#44/p atomic fetch BPF_XCHG, src=BPF_REG_1 dst=BPF_REG_1 OK
+#45/u atomic fetch BPF_XCHG, src=BPF_REG_0 dst=BPF_REG_0 SKIP
+#45/p atomic fetch BPF_XCHG, src=BPF_REG_0 dst=BPF_REG_0 OK
+#46/u atomic fetch BPF_XCHG, src=BPF_REG_3 dst=BPF_REG_3 SKIP
+#46/p atomic fetch BPF_XCHG, src=BPF_REG_3 dst=BPF_REG_3 OK
+#47/u atomic fetch BPF_XCHG, src=BPF_REG_5 dst=BPF_REG_5 SKIP
+#47/p atomic fetch BPF_XCHG, src=BPF_REG_5 dst=BPF_REG_5 OK
+#48/u atomic fetch BPF_XCHG, src=BPF_REG_8 dst=BPF_REG_8 SKIP
+#48/p atomic fetch BPF_XCHG, src=BPF_REG_8 dst=BPF_REG_8 OK
+#49/u BPF_ATOMIC_FETCH_ADD smoketest - 64bit SKIP
+#49/p BPF_ATOMIC_FETCH_ADD smoketest - 64bit OK
+#50/u BPF_ATOMIC_FETCH_ADD smoketest - 32bit SKIP
+#50/p BPF_ATOMIC_FETCH_ADD smoketest - 32bit OK
+#51/u Can't use ATM_FETCH_ADD on frame pointer SKIP
+#51/p Can't use ATM_FETCH_ADD on frame pointer OK
+#52/u Can't use ATM_FETCH_ADD on uninit src reg SKIP
+#52/p Can't use ATM_FETCH_ADD on uninit src reg OK
+#53/u Can't use ATM_FETCH_ADD on uninit dst reg SKIP
+#53/p Can't use ATM_FETCH_ADD on uninit dst reg OK
+#54/p Can't use ATM_FETCH_ADD on kernel memory OK
+#55/u atomic BPF_ADD access through non-pointer  SKIP
+#55/p atomic BPF_ADD access through non-pointer  OK
+#56/u atomic BPF_ADD | BPF_FETCH access through non-pointer  SKIP
+#56/p atomic BPF_ADD | BPF_FETCH access through non-pointer  OK
+#57/u atomic BPF_ADD access through non-pointer  SKIP
+#57/p atomic BPF_ADD access through non-pointer  OK
+#58/u atomic BPF_ADD | BPF_FETCH access through non-pointer  SKIP
+#58/p atomic BPF_ADD | BPF_FETCH access through non-pointer  OK
+#59/u atomic BPF_AND access through non-pointer  SKIP
+#59/p atomic BPF_AND access through non-pointer  OK
+#60/u atomic BPF_AND | BPF_FETCH access through non-pointer  SKIP
+#60/p atomic BPF_AND | BPF_FETCH access through non-pointer  OK
+#61/u atomic BPF_OR access through non-pointer  SKIP
+#61/p atomic BPF_OR access through non-pointer  OK
+#62/u atomic BPF_OR | BPF_FETCH access through non-pointer  SKIP
+#62/p atomic BPF_OR | BPF_FETCH access through non-pointer  OK
+#63/u atomic BPF_XOR access through non-pointer  SKIP
+#63/p atomic BPF_XOR access through non-pointer  OK
+#64/u atomic BPF_XOR | BPF_FETCH access through non-pointer  SKIP
+#64/p atomic BPF_XOR | BPF_FETCH access through non-pointer  OK
+#65/u atomic BPF_XCHG access through non-pointer  SKIP
+#65/p atomic BPF_XCHG access through non-pointer  OK
+#66/u atomic BPF_CMPXCHG access through non-pointer  SKIP
+#66/p atomic BPF_CMPXCHG access through non-pointer  OK
+#67/u BPF_ATOMIC OR without fetch SKIP
+#67/p BPF_ATOMIC OR without fetch OK
+#68/u BPF_ATOMIC OR with fetch SKIP
+#68/p BPF_ATOMIC OR with fetch OK
+#69/u BPF_ATOMIC OR with fetch 32bit SKIP
+#69/p BPF_ATOMIC OR with fetch 32bit OK
+#70/u BPF_W atomic_fetch_or should zero top 32 bits SKIP
+#70/p BPF_W atomic_fetch_or should zero top 32 bits OK
+#71/u atomic exchange smoketest - 64bit SKIP
+#71/p atomic exchange smoketest - 64bit OK
+#72/u atomic exchange smoketest - 32bit SKIP
+#72/p atomic exchange smoketest - 32bit OK
+#73/u BPF_ATOMIC XOR without fetch SKIP
+#73/p BPF_ATOMIC XOR without fetch OK
+#74/u BPF_ATOMIC XOR with fetch SKIP
+#74/p BPF_ATOMIC XOR with fetch OK
+#75/u BPF_ATOMIC XOR with fetch 32bit SKIP
+#75/p BPF_ATOMIC XOR with fetch 32bit OK
+#76/u empty prog SKIP
+#76/p empty prog OK
+#77/u only exit insn SKIP
+#77/p only exit insn OK
+#78/u no bpf_exit SKIP
+#78/p no bpf_exit OK
+#79/u invalid call insn1 SKIP
+#79/p invalid call insn1 OK
+#80/u invalid call insn2 SKIP
+#80/p invalid call insn2 OK
+#81/u invalid function call SKIP
+#81/p invalid function call OK
+#82/p invalid argument register OK
+#83/p non-invalid argument register OK
+#84/u add+sub+mul SKIP
+#84/p add+sub+mul OK
+#85/p xor32 zero extend check OK
+#86/u arsh32 on imm SKIP
+#86/p arsh32 on imm OK
+#87/u arsh32 on imm 2 SKIP
+#87/p arsh32 on imm 2 OK
+#88/u arsh32 on reg SKIP
+#88/p arsh32 on reg OK
+#89/u arsh32 on reg 2 SKIP
+#89/p arsh32 on reg 2 OK
+#90/u arsh64 on imm SKIP
+#90/p arsh64 on imm OK
+#91/u arsh64 on reg SKIP
+#91/p arsh64 on reg OK
+#92/u lsh64 by 0 imm SKIP
+#92/p lsh64 by 0 imm OK
+#93/u rsh64 by 0 imm SKIP
+#93/p rsh64 by 0 imm OK
+#94/u arsh64 by 0 imm SKIP
+#94/p arsh64 by 0 imm OK
+#95/u lsh64 by 0 reg SKIP
+#95/p lsh64 by 0 reg OK
+#96/u rsh64 by 0 reg SKIP
+#96/p rsh64 by 0 reg OK
+#97/u arsh64 by 0 reg SKIP
+#97/p arsh64 by 0 reg OK
+#98/u invalid 64-bit BPF_END with BPF_TO_BE SKIP
+#98/p invalid 64-bit BPF_END with BPF_TO_BE OK
+#99/p mov64 src == dst OK
+#100/p mov64 src != dst OK
+#101/u invalid src register in STX SKIP
+#101/p invalid src register in STX OK
+#102/u invalid dst register in STX SKIP
+#102/p invalid dst register in STX OK
+#103/u invalid dst register in ST SKIP
+#103/p invalid dst register in ST OK
+#104/u invalid src register in LDX SKIP
+#104/p invalid src register in LDX OK
+#105/u invalid dst register in LDX SKIP
+#105/p invalid dst register in LDX OK
+#106/p inline simple bpf_loop call Did not run the program (not supported) OK
+#107/p don't inline bpf_loop call, flags non-zero Did not run the program (not supported) OK
+#108/p don't inline bpf_loop call, callback non-constant Did not run the program (not supported) OK
+#109/p bpf_loop_inline and a dead func Did not run the program (not supported) OK
+#110/p bpf_loop_inline stack locations for loop vars Did not run the program (not supported) OK
+#111/p inline bpf_loop call in a big program Did not run the program (not supported) OK
+#112/p BPF_ST_MEM stack imm non-zero OK
+#113/p BPF_ST_MEM stack imm zero OK
+#114/p BPF_ST_MEM stack imm zero, variable offset OK
+#115/p BPF_ST_MEM stack imm sign OK
+#116/p calls: invalid kfunc call not eliminated OK
+#117/p calls: invalid kfunc call unreachable Did not run the program (not supported) OK
+#118/p calls: invalid kfunc call: ptr_to_mem to struct with non-scalar OK
+#119/p calls: invalid kfunc call: ptr_to_mem to struct with nesting depth > 4 OK
+#120/p calls: invalid kfunc call: ptr_to_mem to struct with FAM OK
+#121/p calls: invalid kfunc call: reg->type != PTR_TO_CTX OK
+#122/p calls: invalid kfunc call: void * not allowed in func proto without mem size arg OK
+#123/p calls: trigger reg2btf_ids[reg->type] for reg->type > __BPF_REG_TYPE_MAX OK
+#124/p calls: invalid kfunc call: reg->off must be zero when passed to release kfunc OK
+#125/p calls: invalid kfunc call: don't match first member type when passed to release kfunc OK
+#126/p calls: invalid kfunc call: PTR_TO_BTF_ID with negative offset OK
+#127/p calls: invalid kfunc call: PTR_TO_BTF_ID with variable offset OK
+#128/p calls: invalid kfunc call: referenced arg needs refcounted PTR_TO_BTF_ID OK
+#129/p calls: valid kfunc call: referenced arg needs refcounted PTR_TO_BTF_ID OK
+#130/p calls: invalid kfunc call: must provide (attach_prog_fd, btf_id) pair when freplace OK
+#131/p calls: basic sanity Did not run the program (not supported) OK
+#132/u calls: not on unprivileged SKIP
+#132/p calls: not on unprivileged OK
+#133/p calls: div by 0 in subprog OK
+#134/p calls: multiple ret types in subprog 1 OK
+#135/p calls: multiple ret types in subprog 2 OK
+#136/p calls: overlapping caller/callee OK
+#137/p calls: wrong recursive calls OK
+#138/p calls: wrong src reg OK
+#139/p calls: wrong off value OK
+#140/p calls: jump back loop OK
+#141/p calls: conditional call OK
+#142/p calls: conditional call 2 Did not run the program (not supported) OK
+#143/u calls: conditional call 3 SKIP
+#143/p calls: conditional call 3 OK
+#144/p calls: conditional call 4 Did not run the program (not supported) OK
+#145/p calls: conditional call 5 OK
+#146/p calls: conditional call 6 OK
+#147/p calls: using r0 returned by callee Did not run the program (not supported) OK
+#148/p calls: using uninit r0 from callee OK
+#149/p calls: callee is using r1 OK
+#150/u calls: callee using args1 SKIP
+#150/p calls: callee using args1 OK
+#151/p calls: callee using wrong args2 OK
+#152/u calls: callee using two args SKIP
+#152/p calls: callee using two args OK
+#153/p calls: callee changing pkt pointers OK
+#154/u calls: ptr null check in subprog SKIP
+#154/p calls: ptr null check in subprog OK
+#155/p calls: two calls with args OK
+#156/p calls: calls with stack arith OK
+#157/p calls: calls with misaligned stack access OK
+#158/p calls: calls control flow, jump test OK
+#159/p calls: calls control flow, jump test 2 OK
+#160/p calls: two calls with bad jump OK
+#161/p calls: recursive call. test1 OK
+#162/p calls: recursive call. test2 OK
+#163/p calls: unreachable code OK
+#164/p calls: invalid call OK
+#165/p calls: invalid call 2 OK
+#166/p calls: jumping across function bodies. test1 OK
+#167/p calls: jumping across function bodies. test2 OK
+#168/p calls: call without exit OK
+#169/p calls: call into middle of ld_imm64 OK
+#170/p calls: call into middle of other call OK
+#171/p calls: subprog call with ld_abs in main prog OK
+#172/p calls: two calls with bad fallthrough OK
+#173/p calls: two calls with stack read OK
+#174/p calls: two calls with stack write OK
+#175/p calls: stack overflow using two frames (pre-call access) OK
+#176/p calls: stack overflow using two frames (post-call access) OK
+#177/p calls: stack depth check using three frames. test1 OK
+#178/p calls: stack depth check using three frames. test2 OK
+#179/p calls: stack depth check using three frames. test3 OK
+#180/p calls: stack depth check using three frames. test4 OK
+#181/p calls: stack depth check using three frames. test5 OK
+#182/p calls: stack depth check in dead code OK
+#183/p calls: spill into caller stack frame OK
+#184/p calls: write into caller stack frame OK
+#185/p calls: write into callee stack frame OK
+#186/p calls: two calls with stack write and void return OK
+#187/u calls: ambiguous return value SKIP
+#187/p calls: ambiguous return value OK
+#188/p calls: two calls that return map_value OK
+#189/p calls: two calls that return map_value with bool condition OK
+#190/p calls: two calls that return map_value with incorrect bool check OK
+#191/p calls: two calls that receive map_value via arg=ptr_stack_of_caller. test1 OK
+#192/p calls: two calls that receive map_value via arg=ptr_stack_of_caller. test2 OK
+#193/p calls: two jumps that receive map_value via arg=ptr_stack_of_jumper. test3 OK
+#194/p calls: two calls that receive map_value_ptr_or_null via arg. test1 OK
+#195/p calls: two calls that receive map_value_ptr_or_null via arg. test2 OK
+#196/p calls: pkt_ptr spill into caller stack OK
+#197/p calls: pkt_ptr spill into caller stack 2 OK
+#198/p calls: pkt_ptr spill into caller stack 3 OK
+#199/p calls: pkt_ptr spill into caller stack 4 OK
+#200/p calls: pkt_ptr spill into caller stack 5 OK
+#201/p calls: pkt_ptr spill into caller stack 6 OK
+#202/p calls: pkt_ptr spill into caller stack 7 OK
+#203/p calls: pkt_ptr spill into caller stack 8 OK
+#204/p calls: pkt_ptr spill into caller stack 9 OK
+#205/p calls: caller stack init to zero or map_value_or_null OK
+#206/u calls: stack init to zero and pruning SKIP
+#206/p calls: stack init to zero and pruning OK
+#207/u calls: ctx read at start of subprog SKIP
+#207/p calls: ctx read at start of subprog OK
+#208/u calls: cross frame pruning SKIP
+#208/p calls: cross frame pruning OK
+#209/u calls: cross frame pruning - liveness propagation SKIP
+#209/p calls: cross frame pruning - liveness propagation OK
+#210/u calls: check_ids() across call boundary SKIP
+#210/p calls: check_ids() across call boundary OK
+#211/p calls: several args with ref_obj_id OK
+#212/p valid 1,2,4,8-byte reads from bpf_sk_lookup OK
+#213/p invalid 8-byte read from bpf_sk_lookup family field OK
+#214/p invalid 8-byte read from bpf_sk_lookup protocol field OK
+#215/p invalid 8-byte read from bpf_sk_lookup remote_ip4 field OK
+#216/p invalid 8-byte read from bpf_sk_lookup remote_ip6 field OK
+#217/p invalid 8-byte read from bpf_sk_lookup remote_port field OK
+#218/p invalid 8-byte read from bpf_sk_lookup local_ip4 field OK
+#219/p invalid 8-byte read from bpf_sk_lookup local_ip6 field OK
+#220/p invalid 8-byte read from bpf_sk_lookup local_port field OK
+#221/p invalid 8-byte read from bpf_sk_lookup ingress_ifindex field OK
+#222/p invalid 4-byte read from bpf_sk_lookup sk field OK
+#223/p invalid 2-byte read from bpf_sk_lookup sk field OK
+#224/p invalid 1-byte read from bpf_sk_lookup sk field OK
+#225/p invalid 4-byte read past end of bpf_sk_lookup OK
+#226/p invalid 4-byte unaligned read from bpf_sk_lookup at odd offset OK
+#227/p invalid 4-byte unaligned read from bpf_sk_lookup at even offset OK
+#228/p invalid 8-byte write to bpf_sk_lookup OK
+#229/p invalid 4-byte write to bpf_sk_lookup OK
+#230/p invalid 2-byte write to bpf_sk_lookup OK
+#231/p invalid 1-byte write to bpf_sk_lookup OK
+#232/p invalid 4-byte write past end of bpf_sk_lookup OK
+#233/u access skb fields ok SKIP
+#233/p access skb fields ok OK
+#234/u access skb fields bad1 SKIP
+#234/p access skb fields bad1 OK
+#235/u access skb fields bad2 SKIP
+#235/p access skb fields bad2 OK
+#236/u access skb fields bad3 SKIP
+#236/p access skb fields bad3 OK
+#237/u access skb fields bad4 SKIP
+#237/p access skb fields bad4 OK
+#238/u invalid access __sk_buff family SKIP
+#238/p invalid access __sk_buff family OK
+#239/u invalid access __sk_buff remote_ip4 SKIP
+#239/p invalid access __sk_buff remote_ip4 OK
+#240/u invalid access __sk_buff local_ip4 SKIP
+#240/p invalid access __sk_buff local_ip4 OK
+#241/u invalid access __sk_buff remote_ip6 SKIP
+#241/p invalid access __sk_buff remote_ip6 OK
+#242/u invalid access __sk_buff local_ip6 SKIP
+#242/p invalid access __sk_buff local_ip6 OK
+#243/u invalid access __sk_buff remote_port SKIP
+#243/p invalid access __sk_buff remote_port OK
+#244/u invalid access __sk_buff remote_port SKIP
+#244/p invalid access __sk_buff remote_port OK
+#245/p valid access __sk_buff family Did not run the program (not supported) OK
+#246/p valid access __sk_buff remote_ip4 Did not run the program (not supported) OK
+#247/p valid access __sk_buff local_ip4 Did not run the program (not supported) OK
+#248/p valid access __sk_buff remote_ip6 Did not run the program (not supported) OK
+#249/p valid access __sk_buff local_ip6 Did not run the program (not supported) OK
+#250/p valid access __sk_buff remote_port Did not run the program (not supported) OK
+#251/p valid access __sk_buff remote_port Did not run the program (not supported) OK
+#252/p invalid access of tc_classid for SK_SKB OK
+#253/p invalid access of skb->mark for SK_SKB OK
+#254/p check skb->mark is not writeable by SK_SKB OK
+#255/p check skb->tc_index is writeable by SK_SKB Did not run the program (not supported) OK
+#256/p check skb->priority is writeable by SK_SKB Did not run the program (not supported) OK
+#257/p direct packet read for SK_SKB Did not run the program (not supported) OK
+#258/p direct packet write for SK_SKB Did not run the program (not supported) OK
+#259/p overlapping checks for direct packet access SK_SKB Did not run the program (not supported) OK
+#260/u check skb->mark is not writeable by sockets SKIP
+#260/p check skb->mark is not writeable by sockets OK
+#261/u check skb->tc_index is not writeable by sockets SKIP
+#261/p check skb->tc_index is not writeable by sockets OK
+#262/u check cb access: byte SKIP
+#262/p check cb access: byte OK
+#263/u __sk_buff->hash, offset 0, byte store not permitted SKIP
+#263/p __sk_buff->hash, offset 0, byte store not permitted OK
+#264/u __sk_buff->tc_index, offset 3, byte store not permitted SKIP
+#264/p __sk_buff->tc_index, offset 3, byte store not permitted OK
+#265/u check skb->hash byte load permitted SKIP
+#265/p check skb->hash byte load permitted OK
+#266/u check skb->hash byte load permitted 1 SKIP
+#266/p check skb->hash byte load permitted 1 OK
+#267/u check skb->hash byte load permitted 2 SKIP
+#267/p check skb->hash byte load permitted 2 OK
+#268/u check skb->hash byte load permitted 3 SKIP
+#268/p check skb->hash byte load permitted 3 OK
+#269/p check cb access: byte, wrong type OK
+#270/u check cb access: half SKIP
+#270/p check cb access: half OK
+#271/u check cb access: half, unaligned SKIP
+#271/p check cb access: half, unaligned OK
+#272/u check __sk_buff->hash, offset 0, half store not permitted SKIP
+#272/p check __sk_buff->hash, offset 0, half store not permitted OK
+#273/u check __sk_buff->tc_index, offset 2, half store not permitted SKIP
+#273/p check __sk_buff->tc_index, offset 2, half store not permitted OK
+#274/u check skb->hash half load permitted SKIP
+#274/p check skb->hash half load permitted OK
+#275/u check skb->hash half load permitted 2 SKIP
+#275/p check skb->hash half load permitted 2 OK
+#276/u check skb->hash half load not permitted, unaligned 1 SKIP
+#276/p check skb->hash half load not permitted, unaligned 1 OK
+#277/u check skb->hash half load not permitted, unaligned 3 SKIP
+#277/p check skb->hash half load not permitted, unaligned 3 OK
+#278/p check cb access: half, wrong type OK
+#279/u check cb access: word SKIP
+#279/p check cb access: word OK
+#280/u check cb access: word, unaligned 1 SKIP
+#280/p check cb access: word, unaligned 1 OK
+#281/u check cb access: word, unaligned 2 SKIP
+#281/p check cb access: word, unaligned 2 OK
+#282/u check cb access: word, unaligned 3 SKIP
+#282/p check cb access: word, unaligned 3 OK
+#283/u check cb access: word, unaligned 4 SKIP
+#283/p check cb access: word, unaligned 4 OK
+#284/u check cb access: double SKIP
+#284/p check cb access: double OK
+#285/u check cb access: double, unaligned 1 SKIP
+#285/p check cb access: double, unaligned 1 OK
+#286/u check cb access: double, unaligned 2 SKIP
+#286/p check cb access: double, unaligned 2 OK
+#287/u check cb access: double, oob 1 SKIP
+#287/p check cb access: double, oob 1 OK
+#288/u check cb access: double, oob 2 SKIP
+#288/p check cb access: double, oob 2 OK
+#289/u check __sk_buff->ifindex dw store not permitted SKIP
+#289/p check __sk_buff->ifindex dw store not permitted OK
+#290/u check __sk_buff->ifindex dw load not permitted SKIP
+#290/p check __sk_buff->ifindex dw load not permitted OK
+#291/p check cb access: double, wrong type OK
+#292/p check out of range skb->cb access OK
+#293/u write skb fields from socket prog SKIP
+#293/p write skb fields from socket prog OK
+#294/p write skb fields from tc_cls_act prog OK
+#295/u check skb->data half load not permitted SKIP
+#295/p check skb->data half load not permitted OK
+#296/u read gso_segs from CGROUP_SKB SKIP
+#296/p read gso_segs from CGROUP_SKB OK
+#297/u read gso_segs from CGROUP_SKB SKIP
+#297/p read gso_segs from CGROUP_SKB OK
+#298/u write gso_segs from CGROUP_SKB SKIP
+#298/p write gso_segs from CGROUP_SKB OK
+#299/p read gso_segs from CLS OK
+#300/u read gso_size from CGROUP_SKB SKIP
+#300/p read gso_size from CGROUP_SKB OK
+#301/u read gso_size from CGROUP_SKB SKIP
+#301/p read gso_size from CGROUP_SKB OK
+#302/u write gso_size from CGROUP_SKB SKIP
+#302/p write gso_size from CGROUP_SKB OK
+#303/p read gso_size from CLS OK
+#304/p padding after gso_size is not accessible OK
+#305/u read hwtstamp from CGROUP_SKB SKIP
+#305/p read hwtstamp from CGROUP_SKB OK
+#306/u read hwtstamp from CGROUP_SKB SKIP
+#306/p read hwtstamp from CGROUP_SKB OK
+#307/u write hwtstamp from CGROUP_SKB SKIP
+#307/p write hwtstamp from CGROUP_SKB OK
+#308/p read hwtstamp from CLS OK
+#309/u check wire_len is not readable by sockets SKIP
+#309/p check wire_len is not readable by sockets OK
+#310/p check wire_len is readable by tc classifier OK
+#311/p check wire_len is not writable by tc classifier OK
+#312/p pkt > pkt_end taken check Did not run the program (not supported) OK
+#313/p pkt_end < pkt taken check Did not run the program (not supported) OK
+#314/u dead code: start SKIP
+#314/p dead code: start OK
+#315/u dead code: mid 1 SKIP
+#315/p dead code: mid 1 OK
+#316/u dead code: mid 2 SKIP
+#316/p dead code: mid 2 OK
+#317/u dead code: end 1 SKIP
+#317/p dead code: end 1 OK
+#318/u dead code: end 2 SKIP
+#318/p dead code: end 2 OK
+#319/u dead code: end 3 SKIP
+#319/p dead code: end 3 OK
+#320/u dead code: tail of main + func SKIP
+#320/p dead code: tail of main + func OK
+#321/u dead code: tail of main + two functions SKIP
+#321/p dead code: tail of main + two functions OK
+#322/u dead code: function in the middle and mid of another func SKIP
+#322/p dead code: function in the middle and mid of another func OK
+#323/u dead code: middle of main before call SKIP
+#323/p dead code: middle of main before call OK
+#324/u dead code: start of a function SKIP
+#324/p dead code: start of a function OK
+#325/u dead code: zero extension SKIP
+#325/p dead code: zero extension OK
+#326/u direct map access, write test 1 SKIP
+#326/p direct map access, write test 1 OK
+#327/u direct map access, write test 2 SKIP
+#327/p direct map access, write test 2 OK
+#328/u direct map access, write test 3 SKIP
+#328/p direct map access, write test 3 OK
+#329/u direct map access, write test 4 SKIP
+#329/p direct map access, write test 4 OK
+#330/u direct map access, write test 5 SKIP
+#330/p direct map access, write test 5 OK
+#331/u direct map access, write test 6 SKIP
+#331/p direct map access, write test 6 OK
+#332/u direct map access, write test 7 SKIP
+#332/p direct map access, write test 7 OK
+#333/u direct map access, write test 8 SKIP
+#333/p direct map access, write test 8 OK
+#334/u direct map access, write test 9 SKIP
+#334/p direct map access, write test 9 OK
+#335/u direct map access, write test 10 SKIP
+#335/p direct map access, write test 10 OK
+#336/u direct map access, write test 11 SKIP
+#336/p direct map access, write test 11 OK
+#337/u direct map access, write test 12 SKIP
+#337/p direct map access, write test 12 OK
+#338/u direct map access, write test 13 SKIP
+#338/p direct map access, write test 13 OK
+#339/u direct map access, write test 14 SKIP
+#339/p direct map access, write test 14 OK
+#340/u direct map access, write test 15 SKIP
+#340/p direct map access, write test 15 OK
+#341/u direct map access, write test 16 SKIP
+#341/p direct map access, write test 16 OK
+#342/u direct map access, write test 17 SKIP
+#342/p direct map access, write test 17 OK
+#343/u direct map access, write test 18 SKIP
+#343/p direct map access, write test 18 OK
+#344/u direct map access, write test 19 SKIP
+#344/p direct map access, write test 19 OK
+#345/u direct map access, write test 20 SKIP
+#345/p direct map access, write test 20 OK
+#346/u direct map access, invalid insn test 1 SKIP
+#346/p direct map access, invalid insn test 1 OK
+#347/u direct map access, invalid insn test 2 SKIP
+#347/p direct map access, invalid insn test 2 OK
+#348/u direct map access, invalid insn test 3 SKIP
+#348/p direct map access, invalid insn test 3 OK
+#349/u direct map access, invalid insn test 4 SKIP
+#349/p direct map access, invalid insn test 4 OK
+#350/u direct map access, invalid insn test 5 SKIP
+#350/p direct map access, invalid insn test 5 OK
+#351/u direct map access, invalid insn test 6 SKIP
+#351/p direct map access, invalid insn test 6 OK
+#352/u direct map access, invalid insn test 7 SKIP
+#352/p direct map access, invalid insn test 7 OK
+#353/u direct map access, invalid insn test 8 SKIP
+#353/p direct map access, invalid insn test 8 OK
+#354/u direct map access, invalid insn test 9 SKIP
+#354/p direct map access, invalid insn test 9 OK
+#355/p perfevent for sockops Did not run the program (not supported) OK
+#356/p perfevent for tc OK
+#357/p perfevent for lwt out OK
+#358/p perfevent for xdp OK
+#359/u perfevent for socket filter SKIP
+#359/p perfevent for socket filter OK
+#360/p perfevent for sk_skb Did not run the program (not supported) OK
+#361/u perfevent for cgroup skb SKIP
+#361/p perfevent for cgroup skb OK
+#362/p perfevent for cgroup dev Did not run the program (not supported) OK
+#363/p perfevent for cgroup sysctl Did not run the program (not supported) OK
+#364/p perfevent for cgroup sockopt Did not run the program (not supported) OK
+#365/u jit: lsh, rsh, arsh by 1 SKIP
+#365/p jit: lsh, rsh, arsh by 1 OK
+#366/u jit: lsh, rsh, arsh by reg SKIP
+#366/p jit: lsh, rsh, arsh by reg OK
+#367/u jit: mov32 for ldimm64, 1 SKIP
+#367/p jit: mov32 for ldimm64, 1 OK
+#368/u jit: mov32 for ldimm64, 2 SKIP
+#368/p jit: mov32 for ldimm64, 2 OK
+#369/u jit: various mul tests SKIP
+#369/p jit: various mul tests OK
+#370/u jit: various div tests SKIP
+#370/p jit: various div tests OK
+#371/u jit: jsgt, jslt SKIP
+#371/p jit: jsgt, jslt OK
+#372/p jit: torturous jumps, imm8 nop jmp and pure jump padding OK
+#373/p jit: torturous jumps, imm32 nop jmp and jmp_cond padding OK
+#374/p jit: torturous jumps in subprog OK
+#375/p jset32: BPF_K 3 cases OK
+#376/p jset32: BPF_X 3 cases OK
+#377/u jset32: ignores upper bits SKIP
+#377/p jset32: ignores upper bits OK
+#378/u jset32: min/max deduction SKIP
+#378/p jset32: min/max deduction OK
+#379/p jeq32: BPF_K 2 cases OK
+#380/p jeq32: BPF_X 3 cases OK
+#381/u jeq32: min/max deduction SKIP
+#381/p jeq32: min/max deduction OK
+#382/p jne32: BPF_K 2 cases OK
+#383/p jne32: BPF_X 3 cases OK
+#384/u jne32: min/max deduction SKIP
+#384/p jne32: min/max deduction OK
+#385/p jge32: BPF_K 3 cases OK
+#386/p jge32: BPF_X 3 cases OK
+#387/u jge32: min/max deduction SKIP
+#387/p jge32: min/max deduction OK
+#388/p jgt32: BPF_K 3 cases OK
+#389/p jgt32: BPF_X 3 cases OK
+#390/u jgt32: min/max deduction SKIP
+#390/p jgt32: min/max deduction OK
+#391/p jle32: BPF_K 3 cases OK
+#392/p jle32: BPF_X 3 cases OK
+#393/u jle32: min/max deduction SKIP
+#393/p jle32: min/max deduction OK
+#394/p jlt32: BPF_K 3 cases OK
+#395/p jlt32: BPF_X 3 cases OK
+#396/u jlt32: min/max deduction SKIP
+#396/p jlt32: min/max deduction OK
+#397/p jsge32: BPF_K 3 cases OK
+#398/p jsge32: BPF_X 3 cases OK
+#399/u jsge32: min/max deduction SKIP
+#399/p jsge32: min/max deduction OK
+#400/p jsgt32: BPF_K 3 cases OK
+#401/p jsgt32: BPF_X 3 cases OK
+#402/u jsgt32: min/max deduction SKIP
+#402/p jsgt32: min/max deduction OK
+#403/p jsle32: BPF_K 3 cases OK
+#404/p jsle32: BPF_X 3 cases OK
+#405/u jsle32: min/max deduction SKIP
+#405/p jsle32: min/max deduction OK
+#406/p jslt32: BPF_K 3 cases OK
+#407/p jslt32: BPF_X 3 cases OK
+#408/u jslt32: min/max deduction SKIP
+#408/p jslt32: min/max deduction OK
+#409/p jgt32: range bound deduction, reg op imm OK
+#410/p jgt32: range bound deduction, reg1 op reg2, reg1 unknown OK
+#411/p jle32: range bound deduction, reg1 op reg2, reg2 unknown OK
+#412/p jeq32/jne32: bounds checking OK
+#413/p jset: functional 7 cases OK
+#414/p jset: sign-extend OK
+#415/u jset: known const compare SKIP
+#415/p jset: known const compare OK
+#416/u jset: known const compare bad SKIP
+#416/p jset: known const compare bad OK
+#417/u jset: unknown const compare taken SKIP
+#417/p jset: unknown const compare taken OK
+#418/u jset: unknown const compare not taken SKIP
+#418/p jset: unknown const compare not taken OK
+#419/u jset: half-known const compare SKIP
+#419/p jset: half-known const compare OK
+#420/u jset: range SKIP
+#420/p jset: range OK
+#421/u jump test 1 SKIP
+#421/p jump test 1 OK
+#422/u jump test 2 SKIP
+#422/p jump test 2 OK
+#423/u jump test 3 SKIP
+#423/p jump test 3 OK
+#424/u jump test 4 SKIP
+#424/p jump test 4 OK
+#425/u jump test 5 SKIP
+#425/p jump test 5 OK
+#426/u jump test 6 SKIP
+#426/p jump test 6 OK
+#427/u jump test 7 SKIP
+#427/p jump test 7 OK
+#428/u jump test 8 SKIP
+#428/p jump test 8 OK
+#429/p jump/call test 9 OK
+#430/p jump/call test 10 OK
+#431/p jump/call test 11 OK
+#432/p jump & dead code elimination OK
+#433/u junk insn SKIP
+#433/p junk insn OK
+#434/u junk insn2 SKIP
+#434/p junk insn2 OK
+#435/u junk insn3 SKIP
+#435/p junk insn3 OK
+#436/u junk insn4 SKIP
+#436/p junk insn4 OK
+#437/u junk insn5 SKIP
+#437/p junk insn5 OK
+#438/u ld_abs: check calling conv, r1 SKIP
+#438/p ld_abs: check calling conv, r1 OK
+#439/u ld_abs: check calling conv, r2 SKIP
+#439/p ld_abs: check calling conv, r2 OK
+#440/u ld_abs: check calling conv, r3 SKIP
+#440/p ld_abs: check calling conv, r3 OK
+#441/u ld_abs: check calling conv, r4 SKIP
+#441/p ld_abs: check calling conv, r4 OK
+#442/u ld_abs: check calling conv, r5 SKIP
+#442/p ld_abs: check calling conv, r5 OK
+#443/u ld_abs: check calling conv, r7 SKIP
+#443/p ld_abs: check calling conv, r7 OK
+#444/p ld_abs: tests on r6 and skb data reload helper OK
+#445/p ld_abs: invalid op 1 OK
+#446/p ld_abs: invalid op 2 OK
+#447/p ld_abs: nmap reduced OK
+#448/p ld_abs: div + abs, test 1 OK
+#449/p ld_abs: div + abs, test 2 OK
+#450/p ld_abs: div + abs, test 3 OK
+#451/p ld_abs: div + abs, test 4 OK
+#452/p ld_abs: vlan + abs, test 1 OK
+#453/p ld_abs: vlan + abs, test 2 OK
+#454/p ld_abs: jump around ld_abs OK
+#455/p ld_dw: xor semi-random 64 bit imms, test 1 OK
+#456/p ld_dw: xor semi-random 64 bit imms, test 2 OK
+#457/p ld_dw: xor semi-random 64 bit imms, test 3 OK
+#458/p ld_dw: xor semi-random 64 bit imms, test 4 OK
+#459/p ld_dw: xor semi-random 64 bit imms, test 5 OK
+#460/u test1 ld_imm64 SKIP
+#460/p test1 ld_imm64 OK
+#461/u test2 ld_imm64 SKIP
+#461/p test2 ld_imm64 OK
+#462/u test3 ld_imm64 SKIP
+#462/p test3 ld_imm64 OK
+#463/u test4 ld_imm64 SKIP
+#463/p test4 ld_imm64 OK
+#464/u test6 ld_imm64 SKIP
+#464/p test6 ld_imm64 OK
+#465/u test7 ld_imm64 SKIP
+#465/p test7 ld_imm64 OK
+#466/u test8 ld_imm64 SKIP
+#466/p test8 ld_imm64 OK
+#467/u test9 ld_imm64 SKIP
+#467/p test9 ld_imm64 OK
+#468/u test10 ld_imm64 SKIP
+#468/p test10 ld_imm64 OK
+#469/u test11 ld_imm64 SKIP
+#469/p test11 ld_imm64 OK
+#470/u test12 ld_imm64 SKIP
+#470/p test12 ld_imm64 OK
+#471/u test13 ld_imm64 SKIP
+#471/p test13 ld_imm64 OK
+#472/u test14 ld_imm64: reject 2nd imm != 0 SKIP
+#472/p test14 ld_imm64: reject 2nd imm != 0 OK
+#473/p map_kptr: BPF_ST imm != 0 OK
+#474/p map_kptr: size != bpf_size_to_bytes(BPF_DW) OK
+#475/p map_kptr: map_value non-const var_off OK
+#476/p map_kptr: bpf_kptr_xchg non-const var_off OK
+#477/p map_kptr: unaligned boundary load/store OK
+#478/p map_kptr: reject var_off != 0 OK
+#479/p map_kptr: unref: reject btf_struct_ids_match == false OK
+#480/p map_kptr: unref: loaded pointer marked as untrusted OK
+#481/p map_kptr: unref: correct in kernel type size OK
+#482/p map_kptr: unref: inherit PTR_UNTRUSTED on struct walk OK
+#483/p map_kptr: unref: no reference state created OK
+#484/p map_kptr: unref: bpf_kptr_xchg rejected OK
+#485/p map_kptr: ref: loaded pointer marked as untrusted OK
+#486/p map_kptr: ref: reject off != 0 OK
+#487/p map_kptr: ref: reference state created and released on xchg OK
+#488/p map_kptr: ref: reject STX OK
+#489/p map_kptr: ref: reject ST OK
+#490/p map_kptr: reject helper access to kptr OK
+#491/p check bpf_perf_event_data->sample_period byte load permitted Did not run the program (not supported) OK
+#492/p check bpf_perf_event_data->sample_period half load permitted Did not run the program (not supported) OK
+#493/p check bpf_perf_event_data->sample_period word load permitted Did not run the program (not supported) OK
+#494/p check bpf_perf_event_data->sample_period dword load permitted Did not run the program (not supported) OK
+#495/p precise: test 1 Did not run the program (not supported) OK
+#496/p precise: test 2 Did not run the program (not supported) OK
+#497/p precise: cross frame pruning OK
+#498/p precise: ST zero to stack insn is supported OK
+#499/p precise: STX insn causing spi > allocated_stack OK
+#500/p precise: mark_chain_precision for ARG_CONST_ALLOC_SIZE_OR_ZERO OK
+#501/p precise: program doesn't prematurely prune branches OK
+#502/p scale: scale test 1 OK
+#503/p scale: scale test 2 OK
+#504/p sleepable fentry accept OK
+#505/p sleepable fexit accept OK
+#506/p sleepable fmod_ret accept OK
+#507/p sleepable iter accept OK
+#508/p sleepable lsm accept OK
+#509/p sleepable uprobe accept OK
+#510/p sleepable raw tracepoint reject OK
+#511/p wide store to bpf_sock_addr.user_ip6[0] Did not run the program (not supported) OK
+#512/p wide store to bpf_sock_addr.user_ip6[1] OK
+#513/p wide store to bpf_sock_addr.user_ip6[2] Did not run the program (not supported) OK
+#514/p wide store to bpf_sock_addr.user_ip6[3] OK
+#515/p wide store to bpf_sock_addr.msg_src_ip6[0] OK
+#516/p wide store to bpf_sock_addr.msg_src_ip6[1] Did not run the program (not supported) OK
+#517/p wide store to bpf_sock_addr.msg_src_ip6[2] OK
+#518/p wide store to bpf_sock_addr.msg_src_ip6[3] OK
+#519/p wide load from bpf_sock_addr.user_ip6[0] Did not run the program (not supported) OK
+#520/p wide load from bpf_sock_addr.user_ip6[1] OK
+#521/p wide load from bpf_sock_addr.user_ip6[2] Did not run the program (not supported) OK
+#522/p wide load from bpf_sock_addr.user_ip6[3] OK
+#523/p wide load from bpf_sock_addr.msg_src_ip6[0] OK
+#524/p wide load from bpf_sock_addr.msg_src_ip6[1] Did not run the program (not supported) OK
+#525/p wide load from bpf_sock_addr.msg_src_ip6[2] OK
+#526/p wide load from bpf_sock_addr.msg_src_ip6[3] OK
+Summary: 527 PASSED, 264 SKIPPED, 0 FAILED
