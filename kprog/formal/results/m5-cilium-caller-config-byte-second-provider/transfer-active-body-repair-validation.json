@@ -1,0 +1,99 @@
+{
+  "utc": "2026-11-30T11:25:46.832094+00:00",
+  "scope": "Only actual ActiveBody memcpy110-to109 reference and body109comment; checked completeActiveBody and real Program109 guard/readers/source-tag/payload/destinationtag loadstore composition. Preserve all existing invariant/producerbound/callerbound/selectedpositions/currentFlag/FrameBelow/realMint64store/nextblock/TempEnv observations and actual Step2 Star/E0. Wait exact existingfocused31 parent77275; FULLterminal/log/Provider/ALLreportedfailedsources archived and fsynced BEFORE edits including laterfailures. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay. Missingfocus32/root/public onlyafteractualfullfailure review.",
+  "negative": {
+    "utc": "2026-11-30T11:25:45.086725+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 215.66248893737793,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVMemoryWriterPayload": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+        "sha256": "ac15907111dd30dedc173232724637358385c8eb935d51a9382540004e58e804"
+      },
+      "reported-Arm64CiliumCallerMemoryWriterTag": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+        "sha256": "1ea19e7cdc4ae2d8b4c3c639e72ffb2bfc3290c2afa0e87cc9638430d04a1660"
+      },
+      "reported-Arm64MemcpyTransferActiveBody": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+        "sha256": "aeab951eeb61ee2579a382a567c40989180049538e3464b86ba6fb72226fd155"
+      }
+    },
+    "log_sha256": "22e5bca25cb65b91c06dc5a238d68b304ca9325ac843f2bceeb5de59c4a02a10"
+  },
+  "repairs": {
+    "Arm64MemcpyTransferActiveBody": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+      "sha256": "b76bdc155b08bafb540d1c2e7ab34bbcd74f03790808e16c14f27e6193a19d34",
+      "bindings": {
+        "Arm64Program.s_kprog_arm64_program_memcpy_110": {
+          "new": "Arm64Program.s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        },
+        "One original active body110": {
+          "new": "One original active body109",
+          "count": 1
+        }
+      }
+    }
+  },
+  "receipts": {
+    "Arm64MemcpyTransferActiveBody": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.6664173603057861,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "integration": "Provider focused32/root/public pending; M5 open."
+}

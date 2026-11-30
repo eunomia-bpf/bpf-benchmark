@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-30T11:21:35.657557+00:00",
+  "reason": "Actualfocus30 fullnegative173.752s archivedall2reported modules+Provider beforeedits/committed71d3ef5995. SourceTagdirect1PASS10.851s pushed/audited. WriterPayloaddirect1PASS107.813s publishing SAME76481; exactfinitewait then normalpublication/seals/index/log independentaudit, onlymissing31/root/public. Allprioraccepted checks retained, no replay.",
+  "negative": {
+    "utc": "2026-11-30T11:11:13.825955+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 173.75178933143616,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMemoryWriterPayload": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+        "sha256": "6f9dc9db6b861d88f185b2e5a978ab790e8f6d6738aa674445fe07024b4fcc71"
+      },
+      "reported-Arm64MemcpyTransferSourceTag": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceTag.lean",
+        "sha256": "657ec737f98fb7380b0b8c8fb3654e509220c93910280ee695dd175ad0457aee"
+      }
+    },
+    "log_sha256": "587265cb167b107400ff37e2bce9b7ec1f6368f1ba9faaee930d237b7f0a028b"
+  },
+  "repairs": {
+    "Arm64MemcpyTransferSourceTag": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceTag.lean",
+      "sha256": "383479c288a7b495c915853e270a4c5a82bfb5d1892539e36cf50f6a19bca100"
+    },
+    "Arm64CiliumCallerMemoryWriterPayload": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+      "sha256": "b008054ea5c0417e6cfddab80edf718c6cc39843059eae05caba2c55e76a56ff"
+    }
+  },
+  "direct_checks": {
+    "memcpy_transfer_source_tag_repair": "memcpy-transfer-source-tag-repair1",
+    "writer_payload_repair": "cilium-writer-payload-repair1"
+  },
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "source_address": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourceAddress.lean",
+      "sha256": "e7754d16054f9e9fb517bdf2f1eefa763de5f26fa096a78d893629be620587e4"
+    },
+    "unmaterialize": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+      "sha256": "c7df82fdc53c91f5ac97edf0f90b5fbfd3d546fa0deec486ba44c3255344581d"
+    },
+    "actual_export": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part003.lean",
+      "sha256": "f0bc5099d47ce252fb56bf09ef9e10e9d54e08e4772381d6c12208c4083de1bd"
+    }
+  },
+  "required_repair_phases": [
+    "provider-transfer-source-tag-repair-20261130",
+    "provider-writer-payload-repair-20261130"
+  ],
+  "finisher_sha256": "c8c79b66b78db308d84c3609806015141fd733627850583544c87d3a7c34777a",
+  "collector_sha256": "1bf82574e8f842c256ba5023ff8eb1d719b6dd65cfddfa4dae51a2636298b13e",
+  "prior_collector_sha256": "c53be4dcddf232760b2ce951202625379f890be0e29e67d6993518b36a41b060",
+  "controller_sha256": "0b67b7b195a215300b6332f0164c79e2f7f8ba6a6e8c8facd5a56fd407ee2df9",
+  "repair_launch": {
+    "utc": "2026-11-30T11:17:57.237954+00:00",
+    "pid": 76481,
+    "script": "repair-writer-payload-after-focus30-local.py",
+    "script_sha256": "e171ad90386cd1227f6143f860049a3681bd69fd72a6678d675b980090fe5f49",
+    "publisher_sha256": "226c19253ac41f5a0c590584ae56b42607150e3909ea4a59e02a653fff6c2c90"
+  }
+}

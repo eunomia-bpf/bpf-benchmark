@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-30T11:25:13.715868+00:00",
+  "parent_pid": 77275,
+  "parent_controller": "stage2-focus31",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferActiveBody",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferActiveBody.lean",
+      "baseline_sha256": "aeab951eeb61ee2579a382a567c40989180049538e3464b86ba6fb72226fd155",
+      "label": "memcpy-transfer-active-body-repair1",
+      "bindings": {
+        "Arm64Program.s_kprog_arm64_program_memcpy_110": {
+          "new": "Arm64Program.s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        },
+        "One original active body110": {
+          "new": "One original active body109",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "source_prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSourcePrefix.lean",
+      "sha256": "dcea21969d8d19d2f9a714b30d3bf41b0a2c1960d6da55153ad37040d608a982"
+    },
+    "tag_store": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferTagStore.lean",
+      "sha256": "ee0bb7fe59de74aac1e6bc7a0208d016847dcc4e10bd2cd1c77e5e1349897333"
+    }
+  },
+  "scope": "Only actual ActiveBody memcpy110-to109 reference and body109comment; checked completeActiveBody and real Program109 guard/readers/source-tag/payload/destinationtag loadstore composition. Preserve all existing invariant/producerbound/callerbound/selectedpositions/currentFlag/FrameBelow/realMint64store/nextblock/TempEnv observations and actual Step2 Star/E0. Wait exact existingfocused31 parent77275; FULLterminal/log/Provider/ALLreportedfailedsources archived and fsynced BEFORE edits including laterfailures. Sameworld/model/C/defaultlimits/resources, no newpremise/axiom/successfulcheckreplay. Missingfocus32/root/public onlyafteractualfullfailure review.",
+  "script_sha256": "09ff3dbbf94bd581537191e6fafdc9d538e62cec16f97af68ea6d99c86e38c71",
+  "publisher_sha256": "30287c1bdef2bfb752c34c179f591818f394d65b13938c78a86e904f6ab354f5"
+}

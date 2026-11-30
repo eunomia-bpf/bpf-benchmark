@@ -12,7 +12,7 @@ private def high (i : Fin 16) : Bool := i.val == 8
 private theorem selected_position : ∀ i : Fin 16, Arm64MemcpyTransferLoop.active i = true →
     Arm64MemcpyTransferTagStore.position (high i) = Arm64MemcpyTransferLoop.position i := by decide +kernel
 
-/-- One original active body110 uses its actual guard/reader prefix,
+/-- One original active body109 uses its actual guard/reader prefix,
 source-tag builtin and payload decisions, and genuine destination tag
 load/store. Every stage consumes the preceding actual current witness. -/
 theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
@@ -30,7 +30,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
     ∃ after nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 after nextLe,
       CC.Star (CC.Step2 world)
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_110 k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
         (.State handler .Sskip k (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
       CC.Mem.store .Mint64 before base.tags.block 8 (.Vlong 0) = some after ∧
       FrameBelow before.nextblock before after ∧ Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
