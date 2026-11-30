@@ -1,0 +1,180 @@
+app	program	type	arm64_ebpf_instances	arm64_ebpf_included	arm64_ebpf_calls	arm64_ebpf_time_ns	arm64_ebpf_ns	arm64_native_instances	arm64_native_included	arm64_native_calls	arm64_native_time_ns	arm64_native_ns	arm64_ratio	arm64_identity	x86_ebpf_instances	x86_ebpf_included	x86_ebpf_calls	x86_ebpf_time_ns	x86_ebpf_ns	x86_native_instances	x86_native_included	x86_native_calls	x86_native_time_ns	x86_native_ns	x86_ratio	x86_identity
+BCC	blk_account_io_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	1	192	62643	326.265625	1	1	162	32991	203.648148	1.602105	unique name/type
+BCC	block_rq_comple	tracing	1	0	0	0		1	0	0	0			unique name/type	1	1	1479	22569072	15259.68357	1	1	452	3710161	8208.320796	1.859051	unique name/type
+BCC	block_rq_insert	tracing	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	block_rq_issue	tracing	1	0	0	0		1	0	0	0			unique name/type	1	1	1423	1636883	1150.304287	1	1	428	544128	1271.327103	0.904806	unique name/type
+BCC	fentry_vfs_crea	tracing	1	0	0	0		1	0	0	0			unique name/type	1	1	221	15060	68.144796	1	0	0	0			unique name/type
+BCC	fentry_vfs_fsyn	tracing	1	0	0	0		1	0	0	0			unique name/type	1	1	106	10596	99.962264	1	0	0	0			unique name/type
+BCC	fentry_vfs_open	tracing	1	1	98385064	2629653392	26.728177	1	1	62626632	2062221680	32.928829	0.811695	unique name/type	1	1	93551699	3972440881	42.46252	1	1	106790205	4369026835	40.912243	1.037893	unique name/type
+BCC	fentry_vfs_read	tracing	1	1	19990	684816	34.257929	1	1	24894	1201504	48.264803	0.709791	unique name/type	1	1	1785491	140082342	78.455922	1	1	1978276	164337350	83.070992	0.944444	unique name/type
+BCC	fentry_vfs_writ	tracing	1	1	19768	975104	49.327398	1	1	24670	1579952	64.043454	0.770218	unique name/type	1	1	1941070	160274062	82.569955	1	1	2110309	168534445	79.862449	1.033902	unique name/type
+BCC	inet_sock_set_s	tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	kprobe__cap_cap	kprobe	2	2	119880189	17009524432	141.887701	2	2	109587446	15168689504	138.416306	1.025079	group only; instances not paired	2	2	246757099	52273588188	211.842287	2	2	255421780	51642035007	202.183365	1.047773	group only; instances not paired
+BCC	sched_switch	tracing	1	1	104363135	16331030352	156.48275	1	1	101383305	14466798464	142.69409	1.096631	unique name/type	1	1	126310388	14981292446	118.60697	1	1	163846284	15833159658	96.634231	1.22738	unique name/type
+BCC	sched_wakeup	tracing	1	1	55289039	6377492544	115.348226	1	1	55693065	6727605104	120.797897	0.954886	unique name/type	1	1	63254818	6261918381	98.995121	1	1	82024137	7569778994	92.287213	1.072685	unique name/type
+BCC	sched_wakeup_ne	tracing	1	1	152	71456	470.105263	1	1	123	61328	498.601626	0.942847	unique name/type	1	1	126	39038	309.825397	1	1	122	41901	343.45082	0.902095	unique name/type
+BCC	sys_enter	tracepoint	1	1	2294185247	235446409792	102.627462	1	1	1592611913	164579074800	103.339096	0.993114	unique name/type	1	1	2957768236	250434495811	84.670088	1	1	3145933233	266313686689	84.653318	1.000198	unique name/type
+BCC	sys_exit	tracepoint	1	1	2294185121	174567445120	76.091264	1	1	1592611797	148849613120	93.462584	0.814136	unique name/type	1	1	2957768244	298257159949	100.838583	1	1	3145933236	278237496411	88.443548	1.140146	unique name/type
+BCC	tcp_v4_connect	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	tcp_v4_connect_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	tcp_v6_connect	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	tcp_v6_connect_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+BCC	tracepoint__sys	tracepoint	2	2	196770002	35791985152	181.89757	2	2	125253244	23410780448	186.907578	0.973195	group only; instances not paired	4	2	187101784	142544575127	761.855778	4	2	213579508	143012007525	669.596109	1.137784	group only; instances not paired
+Cilium	cil_from_contai	sched_cls	2	2	458635098	475509941440	1036.793615	2	2	423111250	457829937856	1082.055695	0.95817	group only; instances not paired	2	2	678237321	485552053960	715.902884	2	2	775196704	427867628377	551.947172	1.29705	group only; instances not paired
+Cilium	cil_from_host	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	1	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	cil_from_netdev	sched_cls	2	0	0	0		1	0	0	0			group only; instances not paired	1	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	cil_host_policy	sched_cls	3	0	0	0		1	0	0	0			group only; instances not paired	1	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	cil_lxc_policy	sched_cls	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	cil_lxc_policy_	sched_cls	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	cil_to_host	sched_cls	3	0	0	0		3	0	0	0			group only; instances not paired	2	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	cil_to_netdev	sched_cls	2	0	0	0								group only; instances not paired	1	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	cil_xdp_entry	xdp	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Cilium	tail_drop_notif	sched_cls	6	0	0	0		5	0	0	0			group only; instances not paired	5	0	0	0		5	0	0	0			group only; instances not paired
+Cilium	tail_handle_arp	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	tail_handle_ipv	sched_cls	12	0	0	0		10	0	0	0			group only; instances not paired	10	0	0	0		10	0	0	0			group only; instances not paired
+Cilium	tail_handle_sna	sched_cls	3	0	0	0		3	0	0	0			group only; instances not paired	3	0	0	0		3	0	0	0			group only; instances not paired
+Cilium	tail_ipv4_ct_eg	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	tail_ipv4_ct_in	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	tail_ipv4_polic	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	tail_ipv4_to_en	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Cilium	tail_no_service	sched_cls	5	0	0	0		4	0	0	0			group only; instances not paired	4	0	0	0		4	0	0	0			group only; instances not paired
+Cilium	tail_nodeport_n	sched_cls	6	0	0	0		4	0	0	0			group only; instances not paired	6	0	0	0		6	0	0	0			group only; instances not paired
+Cilium	tail_nodeport_r	sched_cls	3	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Katran	balancer_ingres	xdp	1	1	735926337	131592412704	178.811935	1	1	970649671	181296907328	186.77893	0.957345	unique name/type	1	1	1208564131	237928214140	196.868505	1	1	1361761685	223125796710	163.850841	1.201511	unique name/type
+OTel	custom__generic	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	native_tracer_e	perf_event	1	1	217712310	63635001488	292.289405	1	1	217991733	63322726080	290.482236	1.006221	unique name/type	1	1	419501213	1329291784438	3168.743601	1	1	421724832	1302497618685	3088.501126	1.025981	unique name/type
+OTel	perf_go_labels	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_dot	perf_event												group only; instances not paired	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_hot	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_nat	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_per	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_php	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_pyt	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_rub	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_sto	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	perf_unwind_v8	perf_event	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+OTel	tracepoint__sch	tracepoint	1	1	114	355664	3119.859649	1	0	0	0			unique name/type	1	1	121	263253	2175.644628	1	0	0	0			unique name/type
+Tetragon	event_execve	tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	event_exit_acct	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	1	113	168694	1492.867257		unique name/type
+Tetragon	event_wake_up_n	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	execve_map_upda	socket_filter	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	execve_rate	tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	execve_send	tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_kprobe_	kprobe	231	15	497048962	315829743792	635.409724	231	15	517184376	220800502624	426.928022	1.48833	group only; instances not paired	231	15	1125112003	1083070870155	962.633824	231	17	1341299649	936944107960	698.534521	1.378076	group only; instances not paired
+Tetragon	generic_rawtp_a	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_rawtp_e	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_rawtp_f	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_rawtp_o	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_rawtp_p	raw_tracepoint	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Tetragon	generic_rawtp_s	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tetragon	generic_retkpro	kprobe	36	5	132222707	6294180496	47.602871	36	5	136913172	6419367168	46.88641	1.015281	group only; instances not paired	36	5	406627563	20967592580	51.564612	36	5	507699573	24896267939	49.037402	1.051536	group only; instances not paired
+Tetragon	generic_tracepo	tracepoint	6	1	780529434	263866756256	338.06125	6	1	763359555	197007443680	258.079489	1.309911	group only; instances not paired	6	1	1302518892	1074442211809	824.895684	6	1	1507084819	1023695066962	679.255112	1.214412	group only; instances not paired
+Tetragon	tg_kp_bprm_comm	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	cgroup_bpf_run_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	cgroup_mkdir_si	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	cgroup_rmdir_si	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	cgroup_skb_egre	cgroup_skb	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	cgroup_skb_ingr	cgroup_skb	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	empty_kprobe	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	heartbeat_captu	kprobe	1	1	540	3368160	6237.333333	1	1	540	3592816	6653.362963	0.937471	unique name/type	1	1	540	1941916	3596.140741	1	1	540	2058236	3811.548148	0.943486	unique name/type
+Tracee	kernel_write_ma	kprobe	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Tracee	lkm_seeker_kset	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	lkm_seeker_mod_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	lkm_seeker_modt	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	lkm_seeker_new_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	lkm_seeker_proc	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	lsm_file_open_t	lsm	1	1	5202747	2399815440	461.2593	1	1	5121167	1378482960	269.1736	1.713613	unique name/type	1	1	18771227	7725222079	411.54593	1	1	33056629	5551918397	167.951741	2.450382	unique name/type
+Tracee	process_execute	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sched_process_e	raw_tracepoint	3	1	339532	919568752	2708.341929	3	1	327974	840644128	2563.142591	1.056649	group only; instances not paired	3	1	183523	704936929	3841.136691	3	1	194489	584446820	3005.03792	1.278232	group only; instances not paired
+Tracee	sched_process_f	raw_tracepoint	1	1	339528	892337488	2628.170543	1	1	327973	817876720	2493.731862	1.053911	unique name/type	1	1	183511	587889311	3203.564424	1	1	194453	430654518	2214.697217	1.446502	unique name/type
+Tracee	send_bin	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	send_bin_tp	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sys_dup_exit_ta	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sys_enter_init	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sys_enter_submi	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sys_exit_init	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	sys_exit_submit	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	syscall__accept	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	syscall__execve	raw_tracepoint	4	0	0	0		4	0	0	0			group only; instances not paired	4	0	0	0		4	0	0	0			group only; instances not paired
+Tracee	syscall__init_m	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	syscall_checker	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace___debugfs	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace___registe	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_arch_prct	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	1	48252876	5086403738	105.411411	1	1	51130885	3457371822	67.618071	1.558924	unique name/type
+Tracee	trace_bpf_check	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_call_user	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_cap_capab	kprobe	1	1	29781279	6487668672	217.843857	1	1	28908756	4471457984	154.674867	1.408399	unique name/type	1	1	43849329	14783610255	337.145644	1	1	72819156	10610358640	145.708344	2.313839	unique name/type
+Tracee	trace_check_hel	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_check_map	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_chmod_com	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_commit_cr	kprobe	1	1	7711849	2130851664	276.30879	1	1	7590352	1101595872	145.131065	1.903857	unique name/type	1	1	24485972	8893083836	363.190966	1	1	47548400	5781854086	121.599341	2.986784	unique name/type
+Tracee	trace_debugfs_c	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_device_ad	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_do_exit	kprobe	1	1	339532	228465712	672.884182	1	1	327974	145808944	444.574704	1.513546	unique name/type	1	1	183523	188238866	1025.696321	1	1	194489	103925467	534.351387	1.919517	unique name/type
+Tracee	trace_do_init_m	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_do_mmap	kprobe	1	1	297	108032	363.744108	1	1	292	87376	299.232877	1.215589	unique name/type	1	1	443	41351	93.343115	1	1	444	44421	100.047297	0.93299	unique name/type
+Tracee	trace_do_sigact	kprobe	1	1	330	406112	1230.642424	1	1	330	291024	881.890909	1.395459	unique name/type	1	1	367272	329867177	898.154983	1	1	389158	167168866	429.565539	2.090845	unique name/type
+Tracee	trace_do_splice	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_do_trunca	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_dup	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_dup2	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_dup3	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_exec_binp	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_execute_f	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_fd_instal	kprobe	1	1	5202952	2345360592	450.774982	1	1	5121372	1258468624	245.728805	1.834441	unique name/type	1	1	18771333	10205379338	543.668334	1	1	33056735	6729273789	203.567406	2.670704	unique name/type
+Tracee	trace_file_modi	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_file_upda	kprobe	1	1	225	93568	415.857778	1	1	229	64688	282.480349	1.472165	unique name/type	1	1	1219	868930	712.821985	1	1	250	55843	223.372	3.191188	unique name/type
+Tracee	trace_filldir64	kprobe	1	1	16015389	392718096	24.521296	1	1	15262380	378690960	24.812052	0.988282	unique name/type	1	1	44866327	1134020270	25.275532	1	1	88547925	2147087555	24.247746	1.042387	unique name/type
+Tracee	trace_filp_clos	kprobe	1	1	1018614	682041888	669.578356	1	1	983952	607981728	617.897751	1.083639	unique name/type	1	1	550554	552637949	1003.785185	1	1	583383	385181642	660.25517	1.520299	unique name/type
+Tracee	trace_inotify_f	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_kallsyms_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_kernel_wr	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_load_elf_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_mmap_aler	kprobe	1	1	306	141248	461.594771	1	1	301	100176	332.810631	1.386959	unique name/type	1	1	452	87496	193.575221	1	1	453	63872	140.997792	1.372895	unique name/type
+Tracee	trace_proc_crea	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_process_v	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ptrace	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_register_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret__regi	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_arch_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	1	48252876	21817369575	452.146512	1	1	51130885	8969434245	175.421064	2.577493	unique name/type
+Tracee	trace_ret_do_in	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_do_mm	kprobe	1	1	297	416400	1402.020202	1	1	292	347472	1189.972603	1.178195	unique name/type	1	1	443	355240	801.896163	1	1	444	141407	318.484234	2.517852	unique name/type
+Tracee	trace_ret_do_sp	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_dup	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_dup2	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_dup3	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_file_	kprobe	2	1	225	265376	1179.448889	2	1	229	223312	975.161572	1.209491	group only; instances not paired	2	1	1219	3072140	2520.21329	2	1	250	149519	598.076	4.213868	group only; instances not paired
+Tracee	trace_ret_inoti	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_kalls	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_kerne	kprobe	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Tracee	trace_ret_proce	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_ptrac	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_regis	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_sock_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_ret_vfs_r	kprobe	4	1	49927423	30039212128	601.657573	4	1	49045024	17059266016	347.828681	1.729753	group only; instances not paired	4	1	146228282	94611741389	647.013971	4	1	288659781	68819652333	238.410949	2.71386	group only; instances not paired
+Tracee	trace_ret_vfs_w	kprobe	4	1	10343267	6218453936	601.20791	4	1	10185912	5818457936	571.226016	1.052487	group only; instances not paired	4	1	37669821	24495991192	650.281593	4	1	66231098	15736047650	237.593036	2.736956	group only; instances not paired
+Tracee	trace_security_	kprobe	31	8	110773882	28508900288	257.36121	31	8	108392790	16309007376	150.462105	1.710472	group only; instances not paired	31	7	256597690	51286882987	199.872738	31	7	478787497	35948615045	75.08261	2.662038	group only; instances not paired
+Tracee	trace_set_fs_pw	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_sock_allo	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_switch_ta	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	1	183523	95257757	519.050784	1	1	194489	68122254	350.26276	1.48189	unique name/type
+Tracee	trace_sys_enter	raw_tracepoint	1	1	538711717	274326399280	509.226717	1	1	524379202	150038154288	286.125296	1.779733	unique name/type	1	1	1403891684	576408924781	410.579343	1	1	2713525770	405268901270	149.351411	2.749082	unique name/type
+Tracee	trace_sys_exit	raw_tracepoint	1	1	538372193	239909772800	445.620662	1	1	524051241	137961064944	263.258731	1.69271	unique name/type	1	1	1403891705	567528199209	404.253545	1	1	2713525781	417323332032	153.79376	2.628543	unique name/type
+Tracee	trace_tracepoin	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_utimes_co	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_vfs_read	kprobe	1	1	49927423	4465868064	89.447197	1	1	49045024	4419131632	90.103568	0.992715	unique name/type	1	1	146228282	9574990486	65.479744	1	1	288659781	17877695351	61.933447	1.05726	unique name/type
+Tracee	trace_vfs_readv	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_vfs_utime	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	trace_vfs_write	kprobe	2	1	10343267	948851312	91.736133	2	1	10185912	930716704	91.372938	1.003975	group only; instances not paired	2	1	37669821	2461891506	65.354478	2	1	66231098	4170074191	62.96248	1.037991	group only; instances not paired
+Tracee	tracepoint__cgr	raw_tracepoint	3	0	0	0		3	0	0	0			group only; instances not paired	3	0	0	0		3	0	0	0			group only; instances not paired
+Tracee	tracepoint__exe	raw_tracepoint	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	tracepoint__mod	raw_tracepoint	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Tracee	tracepoint__raw	raw_tracepoint	2	2	1077083902	405521248288	376.499219	2	2	1048430456	369624523536	352.550349	1.06793	group only; instances not paired	2	2	2807783370	996714642221	354.982743	2	2	5427051543	848904562674	156.420951	2.269407	group only; instances not paired
+Tracee	tracepoint__sch	raw_tracepoint	5	4	75446336	37717968192	499.931079	5	4	80718601	23434279872	290.320689	1.721996	group only; instances not paired	5	4	201645085	96096311959	476.561638	5	4	266547969	45742116816	171.609324	2.777015	group only; instances not paired
+Tracee	tracepoint__tas	raw_tracepoint	1	1	339632	218281952	642.701371	1	1	328078	166242784	506.717256	1.268363	unique name/type	1	1	183612	183325051	998.437199	1	1	194555	92456810	475.221968	2.100991	unique name/type
+Tracee	uprobe__feature	kprobe	4	0	0	0		4	0	0	0			group only; instances not paired	4	0	0	0		4	0	0	0			group only; instances not paired
+Tracee	uprobe_lkm_seek	kprobe	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
+Tracee	uprobe_mem_dump	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	uprobe_seq_ops_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	uprobe_syscall_	kprobe	1	0	0	0		1	0	0	0			unique name/type	1	0	0	0		1	0	0	0			unique name/type
+Tracee	vfs_write_magic	kprobe	2	2	20686534	755937040	36.54247	2	2	20371824	687555280	33.750305	1.08273	group only; instances not paired	2	2	75339642	2992294007	39.717391	2	2	132462196	4227415933	31.914131	1.244508	group only; instances not paired
+Tracee	vfs_writev_magi	kprobe	2	0	0	0		2	0	0	0			group only; instances not paired	2	0	0	0		2	0	0	0			group only; instances not paired
