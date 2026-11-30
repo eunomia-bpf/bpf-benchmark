@@ -28,3 +28,11 @@ First control 2926472 exited 1 before a submission: the client could not find
 path. The service registered and archived zero requests; TC was not reached.
 `control-first-failure.json` preserves this setup failure. Pass the existing
 `BPFREJIT_NATIVE_LINK_BINARY` to the client, then retry in a fresh raw directory.
+
+Retry 2927807 completed at 01:14:40Z with Make exit 0. Both actual XDP and TC
+controls passed: real verifier IDs 6/15, native installed IDs 9/18, successful
+`load-direct` receipts with `b_stock_passed: true`, and the client executed P
+with TEST_RUN retval 2. No checked-native simulator was compiled. Exact client
+output, receipts and nested service evidence are committed in `control-passed/`.
+These are routing/correctness results on the last built kernel, not new-limit
+acceptance or six-app coverage. Source `af28a8bb8`, fixture correction `ebfc2b888`.
