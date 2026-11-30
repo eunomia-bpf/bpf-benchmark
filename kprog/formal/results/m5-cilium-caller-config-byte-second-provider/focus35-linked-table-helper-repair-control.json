@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-30T12:20:44.543903+00:00",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerLinkedTableWrites",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+      "baseline_sha256": "ec3868b3f893f2ca59486fd8f515dabdbd4cbc1165b3ea0f78c76c36144a0d4a",
+      "label": "cilium-linked-table-writes-repair1",
+      "bindings": {
+        "_t'1593": {
+          "new": "_t'1600",
+          "count": 3
+        },
+        "_t'1595": {
+          "new": "_t'1602",
+          "count": 3
+        },
+        "_t'1594": {
+          "new": "_t'1601",
+          "count": 3
+        },
+        "_t'12904": {
+          "new": "_t'12942",
+          "count": 1
+        },
+        "_t'12900": {
+          "new": "_t'12938",
+          "count": 2
+        },
+        "_t'12899": {
+          "new": "_t'12937",
+          "count": 2
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerLinkedHelperSetup",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+      "baseline_sha256": "77abd8a79b8bcb8edf3b374c1e68b20e8be40e7421e8b0857a627e4d3ca4154d",
+      "label": "cilium-linked-helper-setup-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_9287": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_9298",
+          "count": 3
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "table": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean",
+      "sha256": "0e5aff29168b8833e027fb15e8f4e60ef0271da5442f2853f95a2bad2b3af36b"
+    },
+    "guard": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean",
+      "sha256": "1a73862dae3c2ce02a7c7fa2b5f8f86630c79d7049af5ede8a7d18596d4afa6e"
+    },
+    "prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean",
+      "sha256": "c0573cc0e4d8888a36b3e0b6b6ffcaeeaf0ca7e265282a78cd81a06ad025dcc8"
+    },
+    "scalars": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean",
+      "sha256": "7ae91c3ad9830cd2dc79d713169046d661820eb94c7889b94d39eb3c76da859a"
+    },
+    "helper": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean",
+      "sha256": "c47413ee03c647185441f17120918864724632bda6eea029b7ee8c305616c76b"
+    }
+  },
+  "scope": "Fullfocus35negative635.184s ALL3reported sources+Provider archived/fsynced by86940 BEFOREANYedits, pushed439656402f and independentlyaudited. LinkedTableWrites 14actualtemprefs: guard1593/1595/1594 to1600/1602/1601 each3, LR12904-to12942 once, word12900-to12938 twice, tag12899-to12937 twice; actualpair1701unchanged. Retain realinitializertrace/tableload/cellwrite/currenttableframe/differentblocks/10steps/FrameBelow/rights/heap/frontier. LinkedHelperSetup3continuation9287-to9298refs actualEntryScalars.after_source, retain actualctxpointer3steps/Mint64store/readback/otherblockframe/freshness/currentaccess/TempEnv. Sameactualcomplete linkedworld/model/C/defaultlimits/resources; no newpremise/axiom/successfulcheckreplay.",
+  "prior_full_negative": "provider-focus35-complete-failure-record-20261130.json",
+  "script_sha256": "e73d6d48a8f672b0e5d961230566036d741b0813f36211fc74795116b372d911",
+  "publisher_sha256": "98bce8183440dcfb413bda9100eba998495ad54f3fac6d603872fbf09a1a8bdf"
+}
