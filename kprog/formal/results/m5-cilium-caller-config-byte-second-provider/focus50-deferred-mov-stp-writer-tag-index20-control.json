@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-30T15:14:57.498869+00:00",
+  "parent_pid": 123373,
+  "parent_controller": "stage2-focus50",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPWriterTagIndex20",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex20.lean",
+      "baseline_sha256": "297415b84b712201bf0b0669300d0246296b7d9f24e8a11c1ffc175cf9da18fb",
+      "label": "cilium-mov-stp-writer-tag-index20-repair1",
+      "bindings": {
+        "___ti__8": {
+          "new": "___ti__10",
+          "count": 9
+        },
+        "theorem after_source : after = .Ssequence s_trusted_arm64_arm64_sim_xdp_394\n    s_trusted_arm64_arm64_sim_xdp_395 := rfl": {
+          "new": "theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_392 := rfl",
+          "count": 1
+        },
+        "InternalRun ge 14": {
+          "new": "InternalRun ge 17",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "writer_scalar20": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean",
+      "sha256": "db52dc8b6b222694c6f215cce0405fa2c83da74c0b77a2d3e1dab2d2654af5d9"
+    },
+    "actual_tag_loop": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part005.lean",
+      "sha256": "198bc474ba270218f6ee7117a0771d610115082bc3a8961d72c37ab045d3bbbe"
+    }
+  },
+  "scope": "Actualfocus50 negative5.570634603500366s reports MOVSTPWriterTagIndex20 only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULLTagIndex20/all5errors/actualPart005463 tagloop and391-395 definitions. Currentloop computes ti10=16>>3=2 and ts6=(2and7)*8=16; actualremainingaction is392 preserving complete pointer/load/store tagword RMW, not unrelated394/395. Bind9 ti8refs to10; exactafter_source392; fromscalar17=actual10+unchanged7 tagheadersteps. Same7headersteps/currentwholeheap/currentloopcontinuation/two-tempframe/actualtag-store-source/originalscalarcoldbranch; no newpremise/axiom/model/C/defaultlimits/resources/successfulcheckreplay.",
+  "script_sha256": "3302c5c8b62a85815407815cb2d5deca59ed925215c9dcbb168bd2ae89867de8",
+  "publisher_sha256": "e2cd133c177279ce71e6ee3976f17917e2fcb73b1161c39c2ed0ff21441d10e0"
+}
