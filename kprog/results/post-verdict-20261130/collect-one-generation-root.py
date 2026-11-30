@@ -1,10 +1,11 @@
 """Inspect the saved ARM export and guest root independently, then publish payloads."""
 from datetime import datetime, timezone
 from pathlib import Path
-import fcntl, gzip, hashlib, json, os, shutil, subprocess, tarfile
+import fcntl, gzip, hashlib, json, os, subprocess, sys, tarfile
 ROOT=Path('/workspaces/repository');HERE=ROOT/'kprog/results/post-verdict-20261130'
 DELIVERY=ROOT/'kprog/results/arm64-offstack-20261130'
-RAW=Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/one-generation-root-20261130T203318Z')
+launch=json.loads(Path(sys.argv[1]).read_text())
+RAW=Path(launch['raw'])
 QROOT=ROOT/'.cache/qemu-arm64-root';BUNDLE='artifacts/user/native-bpf/arm64/kprog-service'
 LIBS=['usr/local/lib/bpfrejit/libnative_loader.so','workspaces/repository/runner/build-arm64-llvmbpf/native_loader/libnative_loader.so']
 NATIVE='artifacts/user/native-bpf/arm64/';MODULES='artifacts/lib/modules/'
@@ -12,21 +13,20 @@ def sha(p):
  with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def gz(p):
  with gzip.open(p,'rt') as f:return json.load(f)
-def scoped(n):return n in LIBS or n==BUNDLE or n.startswith(BUNDLE+'/')
+def scoped(n):return n in LIBS or n==NATIVE.rstrip('/') or n.startswith(NATIVE)
 def entry(m,digest):return [m.type.decode(),m.mode,m.uid,m.gid,m.linkname,m.size,digest]
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
 with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
  fcntl.flock(lock,fcntl.LOCK_SH)
- d=json.loads((RAW/'result.json').read_text());assert d['pid']==196158 and d['status']==0
- assert (RAW/'exit-code').read_text().strip()=='0' and not Path('/proc/196158').exists()
- launch=json.loads((HERE/'one-generation-root-launch.json').read_text())
+ d=json.loads((RAW/'result.json').read_text());assert d['pid']==launch['pid'] and d['status']==0
+ assert (RAW/'exit-code').read_text().strip()=='0' and not Path('/proc/'+str(launch['pid'])).exists()
  helper='kprog/results/arm64-offstack-20261130/refresh_post_loader.py'
  assert hashlib.sha256(git('show',launch['helper_commit']+':'+helper)).hexdigest()==launch['helper_sha256']
  expected=gz(RAW/'after-image-files.json.gz');before=gz(RAW/'before-image-files.json.gz')
  assert {n:v for n,v in expected.items() if not scoped(n)}=={n:v for n,v in before.items() if not scoped(n)}
  export=Path(d['export']['path']);assert export.is_file() and not export.is_symlink()
  assert export.stat().st_size==d['export']['bytes'] and sha(export)==d['export']['sha256']
- image=json.loads(git_image:=subprocess.check_output(['docker','image','inspect','bpf-benchmark/runner-runtime:arm64']))[0]
+ image=json.loads(subprocess.check_output(['docker','image','inspect','bpf-benchmark/runner-runtime:arm64']))[0]
  assert image['Id']==d['image'] and image['Architecture']=='arm64'
  actual={};saved_markers={};markers=list(json.loads((DELIVERY/'post-loader-refresh-payloads.json').read_text())['loader']['markers'])
  with tarfile.open(export) as outer:
@@ -75,7 +75,7 @@ with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
   elif v[0]=='5':assert p.is_dir(),n
   elif v[0]=='2':assert p.is_symlink() and os.readlink(p)==v[4],n
   else:raise AssertionError((n,v[0]))
- native={n:v for n,v in actual.items() if n.startswith(NATIVE) and not scoped(n) and v[0]=='0'}
+ native={n:v for n,v in actual.items() if n.startswith(NATIVE) and not n.startswith(BUNDLE+'/') and v[0]=='0'}
  assert len(native)==119
  for n,v in native.items():assert sha(QROOT/n)==v[6] and d['native_p_hashes'][n[len(NATIVE):]]==v[6],n
  modules={n:v for n,v in actual.items() if n==MODULES.rstrip('/') or n.startswith(MODULES)}
@@ -84,7 +84,7 @@ with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
  ko=sum(n.endswith('.ko') and v[0]=='0' for n,v in modules.items());assert ko==787
  frozen=json.loads(Path('/workspaces/kprog-raw/perf/remove-verification-layer-20261130/frozen-before.json').read_text())
  assert all(sha(ROOT/n)==h for n,h in frozen.items())
- revision='0942897f3095200e5d83456af1e73405b8b0782b';assert d['bundle_source_commit']==d['source_commit']==revision
+ revision=launch['source_commit'];assert d['bundle_source_commit']==d['source_commit']==revision
  for n,h in d['committed_bundle_hashes'].items():assert sha(QROOT/BUNDLE/n)==h==hashlib.sha256(git('show',revision+':'+n)).hexdigest(),n
  service=json.loads((QROOT/BUNDLE/'files.json').read_text());assert len(service)==297
  assert set(service)|{'files.json'}==set(d['service_files'])
@@ -94,24 +94,51 @@ with open('/workspaces/.agent-state/kprog-lanes/locks/image-arm64','a') as lock:
  with tool.open('rb') as f:header=f.read(20)
  assert int.from_bytes(header[18:20],'little')==183
  boot=Path('/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image');assert sha(boot)=='0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265'
- acceptance=dict(at=datetime.now(timezone.utc).isoformat(),controller=d,regular_saved_export_verified=True,saved_config_matches_image_and_prior=True,saved_filesystem_records_equal=len(actual),typed_root_component_records_equal=len(managed),native_p_files_equal=len(native),module_records_equal=len(modules),kernel_module_ko_equal=ko,frozen_files_equal=len(frozen),committed_bundle_inputs_equal=len(d['committed_bundle_hashes']),source_workspace_wip_preserved=d['retained_workspace_wip_hashes'],saved_loader_markers=saved_markers,tool=dict(bytes=tool.stat().st_size,sha256=sha(tool),elf_machine='EM_AARCH64'),scope='Independent saved-tar/config/root/component/native/module/source-cut inspection; no ARM program/guest/B load or timing. Ready for coordinator copy and check5 afterrun13, not stock-verifier/safety/performance acceptance.')
- (HERE/'one-generation-root-collected.json').write_text(json.dumps(acceptance,indent=2)+'\n')
- paths=[RAW/n for n in ['result.json','exit-code','build.log','import.log','before-image-files.json.gz','after-image-files.json.gz','previous-loader-files.tar.gz']]+[Path(launch['outer_log']),Path(__file__)]
- archive=HERE/'one-generation-root-evidence.tar.gz';expected_members={str(p).lstrip('/'):sha(p) for p in paths}
+ producer_raw=Path(launch['native_build_raw'])
+ producer=json.loads((producer_raw/'result.json').read_text())
+ producer_launch=json.loads((producer_raw/'launch.json').read_text())
+ worker='kprog/results/arm64-offstack-20261130/build_lse_native.py'
+ assert hashlib.sha256(git('show',producer_launch['worker_commit']+':'+worker)).hexdigest()==producer_launch['worker_sha256']
+ assert producer['pid']==producer_launch['pid'] and producer['source_before']==producer_launch['source_sha256_before']
+ assert producer['status']==producer['build_status']==0 and (producer_raw/'exit-code').read_text().strip()=='0'
+ assert producer['source_before']==producer['source_after']
+ assert producer['native_after']==d['native_p_hashes'] and producer['native_before']==d['previous_native_p_hashes']
+ assert len(producer['manifests'])==6
+ previous=RAW/'previous-loader-files.tar.gz'
+ with tarfile.open(previous) as t:
+  previous_records={m.name.removeprefix('./').rstrip('/'):entry(m,hashlib.file_digest(t.extractfile(m),'sha256').hexdigest() if m.isfile() else None) for m in t}
+ assert previous_records=={n:v for n,v in before.items() if scoped(n)}
+ previous_archive=dict(path=str(previous),bytes=previous.stat().st_size,sha256=sha(previous),records_equal=len(previous_records),readback_equal=True)
+ (RAW/'previous-payload-receipt.json').write_text(json.dumps(previous_archive,indent=2)+'\n')
+ old_hot={(r['app'],r['object'],r['function']):r for r in producer['hot_before']}
+ hot=[]
+ for row in producer['hot_after']:
+  old=old_hot[row['app'],row['object'],row['function']]
+  hot.append(dict(app=row['app'],object=row['object'],function=row['function'],before_object_sha256=old['object_sha256'],after_object_sha256=row['object_sha256'],
+   before_instructions=old['instruction_count'],after_instructions=row['instruction_count'],before_atomics=old['atomic_mnemonics'],after_atomics=row['atomic_mnemonics'],
+   before_disassembly_sha256=old['disassembly_sha256'],after_disassembly_sha256=row['disassembly_sha256'],target_attributes_after=row['target_attributes']))
+ native_evidence=dict(raw=str(producer_raw),worker_commit=producer_launch['worker_commit'],worker_sha256=producer_launch['worker_sha256'],build_log_sha256=sha(producer_raw/'build.log'),result_sha256=sha(producer_raw/'result.json'),lse_flags_commit='f94376e8ed7b80a23e1ef83b88a959c6015f398a',
+  native_before_sha256=producer['native_before'],native_after_sha256=producer['native_after'],hot_programs=hot,headlen_check=producer['headlen_check'],
+  previous_payload_archive=previous_archive,scope='Installed/root/saved-export native bytes equal the actual all-six ARM build. Hot opcode/embedded-attribute comparison is static code evidence; coordinator check5 then14 supplies runtime acceptance.')
+ acceptance=dict(at=datetime.now(timezone.utc).isoformat(),controller=d,regular_saved_export_verified=True,saved_config_matches_image_and_prior=True,saved_filesystem_records_equal=len(actual),typed_root_component_records_equal=len(managed),native_p_files_equal=len(native),module_records_equal=len(modules),kernel_module_ko_equal=ko,frozen_files_equal=len(frozen),committed_bundle_inputs_equal=len(d['committed_bundle_hashes']),source_workspace_wip_preserved=d['retained_workspace_wip_hashes'],native_producer=native_evidence,saved_loader_markers=saved_markers,tool=dict(bytes=tool.stat().st_size,sha256=sha(tool),elf_machine='EM_AARCH64'),scope='Independent saved-tar/config/root/component/native/module/source-cut inspection; no ARM program/guest/B load or timing. Ready for coordinator check5 thenrun14 afterrun13; stock-verifier/safety/performance acceptance remains pending.')
+ (DELIVERY/'combined-root-collected.json').write_text(json.dumps(acceptance,indent=2)+'\n')
+ paths=[RAW/n for n in ['result.json','exit-code','build.log','import.log','before-image-files.json.gz','after-image-files.json.gz','previous-payload-receipt.json']]+[Path(launch['outer_log']),Path(__file__)]+[producer_raw/n for n in ['launch.json','result.json','build.log','before-hot.json','after-hot.json','headlen-check.json']]
+ archive=DELIVERY/'combined-root-evidence.tar.gz';expected_members={str(p).lstrip('/'):sha(p) for p in paths}
  with tarfile.open(archive,'w:gz') as t:
   for p in paths:t.add(p,arcname=str(p).lstrip('/'))
  with tarfile.open(archive) as t:assert {m.name:hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t if m.isfile()}==expected_members
  archive_info=dict(path=str(archive.relative_to(ROOT)),bytes=archive.stat().st_size,sha256=sha(archive),members=len(expected_members),readback_equal=True)
  payload=json.loads((DELIVERY/'post-loader-refresh-payloads.json').read_text())
- payload.update(at=acceptance['at'],order='COORDINATOR2026-11-30T20:17Z;20:32Z',purpose='Accepted094289 common post/registered normalization and mandatory packaged LLVM18 bounds lowering; retained per-program evidence beside existing shim sink. Native P unchanged; unpublished workspace matcher/header WIP excluded from tracked delivery inputs.',runtime_image=dict(tag='bpf-benchmark/runner-runtime:arm64',id=d['image']),runtime_export=dict(d['export'],regular=True),ready_for_coordinator_check=True)
+ payload.update(at=acceptance['at'],order='COORDINATOR2026-11-30T21:17Z',purpose='One ARM root for check5 and timing14 afterrun13: shared generation/normalization/bounds lowering, headlen guard and all-six native producers using the common f94376e8ed LSE target. Source-pinned service resources retain workspace WIP separately.',runtime_image=dict(tag='bpf-benchmark/runner-runtime:arm64',id=d['image']),runtime_export=dict(d['export'],regular=True),ready_for_coordinator_check=True)
+ payload['native_p']=native_evidence
  payload['loader'].update(bytes=d['library']['bytes'],sha256=d['library']['sha256'],markers={v:True for v in markers},saved_tar_copies_markers=saved_markers)
  payload['service'].update(resource_count=297,resource_manifest_sha256=sha(QROOT/BUNDLE/'files.json'),bounds_tool=acceptance['tool'],source_commit=revision,tracked_source_files=202)
- payload['preservation'].update(native_p_stage_files=119,refreshed_kernel_modules=787,module_records=len(modules),other_image_records=d['unchanged_image_records'],saved_tar_all_records_equal=len(actual),root_typed_component_records_equal=len(managed),config_unchanged=True,frozen_files_equal=len(frozen))
+ payload['preservation'].update(native_p_stage_files=119,native_p_replaced_files=d['native_p_files_replaced'],refreshed_kernel_modules=787,module_records=len(modules),other_image_records=d['unchanged_image_records'],saved_tar_all_records_equal=len(actual),root_typed_component_records_equal=len(managed),config_unchanged=True,frozen_files_equal=len(frozen))
  for k in list(payload['preservation']):
   if k.startswith('x86_'):del payload['preservation'][k]
- payload['existing_frozen_check']['executor']='Coordinator check5 on each Spark after its run13; one guest per machine on CPUs15-19. Existing frozen ARM entry unchanged.'
+ payload['existing_frozen_check']['executor']='Coordinator check5 then timing14 on each Spark after its run13; one guest per machine on CPUs15-19. Existing frozen ARM entries/settings unchanged; the LSE product targets the Spark -cpu host machine.'
  payload['sources'].update(loader_build_commit=revision,helper_commit=launch['helper_commit'],helper_sha256=launch['helper_sha256'],working_source_hashes=d['working_source_hashes'],bundle_source_commit=revision,committed_bundle_hashes=d['committed_bundle_hashes'],retained_workspace_wip_hashes=d['retained_workspace_wip_hashes'])
  payload['logs']=dict(raw=str(RAW),committed_archive=archive_info['path'],committed_archive_sha256=archive_info['sha256'],archive_bytes=archive_info['bytes'],readback_equal=True,independent_collector_sha256=sha(Path(__file__)))
- payload['acceptance']='Saved export/root independently accepted:20087 recorded entries,332 typed root components,297 service resources,202 tracked094289 resources,119 native P files,1009 module entries/787KO and255 frozen files verified. Actual B verdicts and runtime behavior remain pending coordinator check5 afterrun13. No speedup or whole safety claim.'
+ payload['acceptance']=f'Saved export/root independently accepted:{len(actual)} entries,{len(managed)} typed native/service/loader records,297service resources,{len(d["committed_bundle_hashes"])} tracked source resources,119 staged native payload files,{len(modules)} module entries/787KO and{len(frozen)} frozen files. Native hashes and static hot LSE evidence are bound to the actual build. Actual B/runtime/timing acceptance remains pending coordinatorcheck5 then14 afterrun13.'
  (DELIVERY/'post-loader-refresh-payloads.json').write_text(json.dumps(payload,indent=2)+'\n');(RAW/'independent-acceptance.json').write_text(json.dumps(dict(archive=archive_info,summary={k:v for k,v in acceptance.items() if k!='controller'}),indent=2)+'\n')
  print(json.dumps(dict(image=d['image'],export=d['export'],saved_records=len(actual),root_components=len(managed),service_files=len(service),source_cut_files=len(d['committed_bundle_hashes']),native=119,modules=len(modules),ko=ko,frozen=len(frozen),archive=archive_info,payload_ready=True)))
