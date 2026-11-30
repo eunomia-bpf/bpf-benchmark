@@ -70,10 +70,11 @@
       "normal_compile_tools": [
         "/usr/bin/python3",
         "/usr/lib/llvm-18/bin/clang",
-        "/usr/local/bin/native-link"
+        "/usr/local/bin/native-link",
+        "/usr/bin/aarch64-linux-gnu-objdump"
       ],
       "standalone_llc_needed": false,
-      "reason": "ARM specialize runs native-link then stock wrapper Clang frontend and backend directly; x86-only MIR/llc backend is not called here."
+      "reason": "ARM specialize runs native-link, parses proof with native aarch64-linux-gnu-objdump, then stock wrapper Clang frontend and backend directly; x86-only MIR/llc backend is not called here."
     },
     "ELF_dependency_closure": {
       "/usr/local/lib/bpfrejit/libnative_loader.so": {
@@ -149,6 +150,56 @@
         "needed": {
           "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
           "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/bin/aarch64-linux-gnu-objdump": {
+        "bytes": 402736,
+        "sha256": "f2e917a5d118ebf5679b24740e20d30338308e7f3f0630527c469de452d5a250",
+        "needed": {
+          "libopcodes-2.42-system.so": "/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so",
+          "libctf.so.0": "/usr/lib/aarch64-linux-gnu/libctf.so.0.0.0",
+          "libbfd-2.42-system.so": "/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so",
+          "libsframe.so.1": "/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0": {
+        "bytes": 67752,
+        "sha256": "c56f579c7f266b5bfcbdc9d448d2a8f1a8223483b390d98e311526598bf29a5d",
+        "needed": {
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so": {
+        "bytes": 1648264,
+        "sha256": "d9d9cc536c3a752ce0fd09e554ce2e31f98a5d42201984a608ed1e577e4ad0de",
+        "needed": {
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libzstd.so.1": "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5",
+          "libsframe.so.1": "/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libctf.so.0.0.0": {
+        "bytes": 265360,
+        "sha256": "be124ffe36abc3d3068092e5a05300aee0c7b9fa6f59acbb289aedae788ddbae",
+        "needed": {
+          "libbfd-2.42-system.so": "/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so",
+          "libz.so.1": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      },
+      "/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so": {
+        "bytes": 1381392,
+        "sha256": "50dd8b3da6956c691363f04fcd3b3774083749cef2108f152747839f13adcef8",
+        "needed": {
+          "libbfd-2.42-system.so": "/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so",
+          "ld-linux-aarch64.so.1": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "libc.so.6": "/usr/lib/aarch64-linux-gnu/libc.so.6"
         }
       },
       "/usr/local/bin/native-link": {
@@ -316,11 +367,12 @@
   "frozen_files_equal": 255,
   "archive": {
     "path": "kprog/results/post-verdict-20261130/map-helper-targets-resolution-full-logs.tar.gz",
-    "bytes": 96914,
-    "sha256": "6bfabe15b765f579135f51fee93034703caabe10e88e83a53a111ff83b90b541",
+    "bytes": 97410,
+    "sha256": "8fdb9a54d9a6cf8418304ee7d10722175234ebd50188e50bea5b76592b471ed4",
     "members": 11,
     "readback_equal": true
   },
   "review": "Only trusted loader implementation changes. Both ISA syntax pass; exact old production block reproduces reported path/ENOENT in isolated I/O fixture, new production block tests four hash types/update+delete/cache/array/unavailable/zero/legacy cases. Sentinel values are never invoked or asserted real kernel addresses. Runtime verification requires new built payload and coordinator Spark flags.",
-  "next": "Build/package successor ARM loader using existing helper and publish independently accepted payload in later turn. Retarget existing still-queued x86 image107354 to this required common-source revision before it builds; preserve old launch/controller/logs, no interruption of currentcheck102869. Frozen image recipe remains unchanged."
+  "next": "Build/package successor ARM loader using existing helper and publish independently accepted payload in later turn. Retarget existing still-queued x86 image107354 to this required common-source revision before it builds; preserve old launch/controller/logs, no interruption of currentcheck102869. Frozen image recipe remains unchanged.",
+  "audit_completion": "Full parser call-graph audit also includes native aarch64-linux-gnu-objdump, expanding actual ARM ELF dependency closure24 to29. All present; normal ordinary B has no standalone llc step. Sourcefix unchanged."
 }

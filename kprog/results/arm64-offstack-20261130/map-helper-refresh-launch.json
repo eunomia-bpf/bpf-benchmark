@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-30T14:41:23.878287+00:00",
+  "pid": 117213,
+  "order": "COORDINATOR2026-11-30T14:23Z",
+  "source_commit": "a7cecb664b39251335f3119d63e4a4de4d992a53",
+  "source_sha256": "e1427040c98f82095b9ed90fc43f238a1d10a28663d08d7f345208818d906c9e",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "kprog/results/arm64-offstack-20261130/refresh_post_loader.py",
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z"
+  ],
+  "output": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z",
+  "log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/map-helper-refresh-20261130T144123Z.log",
+  "scope": "Common map-helper target fix from sourcea7ce, existing ARM component/root/image helper from accepted3a7805 baseline; no module/init/P/framework changes, no ARM execution. Existing Sparkcheck3 uses already-copied2ed308 payload and continues. Next independent acceptance required before coordinator new copy.",
+  "collection": "Next turn collect SAME job build.log/result.json/exit-code/import.log; independently check verdict strings/hashes/regular export/P+module preservation and publish Spark payload identities before claiming delivery"
+}
