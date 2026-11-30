@@ -8,7 +8,7 @@ namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferCopyPrefix
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
-/-- The same actual body110 initializes its tag, calls the real R1 tag
+/-- The same actual body109 initializes its tag, calls the real R1 tag
 reader, selects the source-SP arm, then calls the real R1 pointer reader
 and reads SP. All current observations belong to this one execution. -/
 theorem execute {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
@@ -19,7 +19,7 @@ theorem execute {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val))) :
     ∃ nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m nextLe,
       InternalRun world 83
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_110 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
+        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
         (.State handler .Sskip (Arm64MemcpyTransferCopyTag.continuation k)
           (Arm64MemcpySource.allocation calleeBefore).1 nextLe m) ∧
       nextLe.get Arm64Program._t'79 = some (.Vint 1) ∧

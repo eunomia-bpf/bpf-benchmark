@@ -13,7 +13,7 @@ open Arm64CiliumCallerHeaderTailValues (Storage)
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMemoryWriterGuard.after
 noncomputable def after : CC.Stmt :=
-  .Sloop s_trusted_arm64_arm64_sim_xdp_141 s_trusted_arm64_arm64_sim_xdp_142
+  .Sloop s_trusted_arm64_arm64_sim_xdp_137 s_trusted_arm64_arm64_sim_xdp_138
 
 private noncomputable def pointerBranch : CC.Stmt := by
   run_tac do

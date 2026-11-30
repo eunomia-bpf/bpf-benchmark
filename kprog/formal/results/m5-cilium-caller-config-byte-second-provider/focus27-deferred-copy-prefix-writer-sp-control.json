@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-30T10:32:12.823254+00:00",
+  "parent_pid": 66882,
+  "parent_controller": "stage2-focus27",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferCopyPrefix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferCopyPrefix.lean",
+      "baseline_sha256": "f1747c1bfd0de483f07e90861312b090e5e76de9f54af2346e075d61cd6745ab",
+      "label": "memcpy-transfer-copy-prefix-repair1",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_110": {
+          "new": "s_kprog_arm64_program_memcpy_109",
+          "count": 1
+        },
+        "body110": {
+          "new": "body109",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterSP",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterSP.lean",
+      "baseline_sha256": "09b9db5d3b5293dd1e5fea1a8fd32bedcba62a11b7a3d8922578ac2dd446a819",
+      "label": "cilium-memory-writer-sp-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterSP",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean",
+      "baseline_sha256": "53806d7dcd098573ac64497bee84416ad5d6046c63e25f19240d9e41f3f0e694",
+      "label": "cilium-mov-memory-writer-sp-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "scope": "Only five actual stale export refs plus body109 comment: CopyPrefix memcpy110->109(one); each WriterSP original SP-loop141->137/backedge142->138(oneeach), confirmed in actual Program109/Part004SP branch and accepted current WriterGuard.sp_source. Preserve83-step linked R1tag/pointer/SP copy prefix, samepacket observations, temp79, currentpost-provider SP read,13-stepSP preparation/77-stepnonMOV/51-stepMOVcomposition, existing67/68/69leaves/temp167/no doublepreindex/actual heap+rights/cache frames/world/model/C/defaultlimits/resources. Full focused27terminal/Provider/ALLfailedsources/log/receipt archived+fsynced before edits. No accepted check replay.",
+  "script_sha256": "0296ed3f89281c60132beb952032bc005b8b654bc7d7a550838679fd022d2c0c",
+  "publisher_sha256": "11087785345cbada82494a07290153d3c20c222b380a1f243368ff9c4abe5bbe"
+}
