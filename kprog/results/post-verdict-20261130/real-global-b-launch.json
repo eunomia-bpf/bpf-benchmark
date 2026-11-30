@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-30T12:30:53.450057+00:00",
+  "pid": 92250,
+  "order": "COORDINATOR2026-11-30T12:18Z",
+  "receipt": "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-global-data-20261130/full-generation-20261130T123053Z.json",
+  "log": "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-global-data-20261130/full-generation-20261130T123053Z.log",
+  "output": "/var/tmp/kprog-tmp/perf/real-global-b-20261130T123053Z",
+  "command": [
+    "/usr/bin/python3",
+    "/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-service/kprog/trusted_service.py",
+    "generate-post",
+    "2",
+    "/workspaces/repository/vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+    "read_task_struct",
+    "/workspaces/kprog-raw/perf/post-verdict-20261130/arm64-global-data-20261130/after-metadata.json",
+    "/var/tmp/kprog-tmp/perf/real-global-b-20261130T123053Z",
+    "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link"
+  ],
+  "scope": "Real original OTel ELF/source BTF shapes/system_analysis and sourceglobal offset32; host x86 native-link + default stock clang wrapper only. No ARM execution/BPF load. Tests metadata selected by fixed production helper, not fabricated global bindings.",
+  "collection": "Next turn collect SAME finite actual-layout full B generation; keep all command errors, do not claim verifier acceptance."
+}
