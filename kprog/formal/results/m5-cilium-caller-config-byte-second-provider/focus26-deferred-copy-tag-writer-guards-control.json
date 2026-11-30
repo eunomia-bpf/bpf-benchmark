@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-30T10:28:26.879609+00:00",
+  "parent_pid": 62946,
+  "parent_controller": "stage2-focus26",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferCopyTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferCopyTag.lean",
+      "baseline_sha256": "06a63c67d98366f4b8d7b92427d222a3a3d23a9ab888afa3b64bf403f43b0948",
+      "label": "memcpy-transfer-copy-tag-repair1",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_110": {
+          "new": "s_kprog_arm64_program_memcpy_109",
+          "count": 5
+        },
+        "Body110": {
+          "new": "Body109",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMemoryWriterGuard",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterGuard.lean",
+      "baseline_sha256": "b2a6060c4da631cc3d482b432a12ece0049ca81e39e605b75856c3adb821225f",
+      "label": "cilium-memory-writer-guard-repair1",
+      "bindings": {
+        "_t'13876": {
+          "new": "_t'13914",
+          "count": 12
+        },
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterGuard",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterGuard.lean",
+      "baseline_sha256": "48a938a5b210243a031b99dd56ba87d30022ff111096e2c696344adf0ba6218e",
+      "label": "cilium-mov-memory-writer-guard-repair1",
+      "bindings": {
+        "_t'13876": {
+          "new": "_t'13914",
+          "count": 12
+        },
+        "s_trusted_arm64_arm64_sim_xdp_141": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_137",
+          "count": 1
+        },
+        "s_trusted_arm64_arm64_sim_xdp_142": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_138",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "scope": "Only actual stale export bindings: CopyTag five memcpy-body110->109 refs plus Body109 comment; both writer guards ABI13876->13914 and original SP loop body141->137/backedge142->138. Confirmed actual Arm64Program memcpy109 and Part004 ABI/SP branch, retaining existing67/68/69 leaves,167bytecopy,209selector and unselected branches. Preserve44-step actual linked R1 tag call/tag4/source-SP path/currentheap+packet invariants, ABI1 explicit supplied-memory resource/tag4-reject/arm0 selection,9-stepguard/64-stepnonMOVcomposition/38-stepMOVprefix, cache-store frames/heaprights/world/model/C/defaultlimits/resources. Full terminal focused26 and ALLfailedsources+Provider/log/receipt archived+fsynced before edits; no accepted check replay.",
+  "script_sha256": "b6a7270def9f56f2ced7959a6b85a14b010bd9f26907c3f3a01b669d1bbd1d5b",
+  "publisher_sha256": "37f15c4e5eb30e6388e3b4887e7aed8e86c638f92f0d51b9dabec0ecfa6754e5"
+}
