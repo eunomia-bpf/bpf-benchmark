@@ -1,0 +1,66 @@
+{
+  "collected_at": "2026-11-30T05:03:14Z",
+  "stock_summary": "Summary: 592/5266 PASSED, 615 SKIPPED, 106 FAILED",
+  "stock_exit": 1,
+  "native_counts": {
+    "catalog_rows": 1917,
+    "attempted": 345,
+    "submitted": 316,
+    "installed": 37,
+    "verifier_rejected": 28,
+    "generation_failed": 251,
+    "compilation_failed": 0,
+    "resource_failed": 29,
+    "transport_failed": 0,
+    "load_failed": 0,
+    "skipped": 0,
+    "native_executed": 2,
+    "failure": 27,
+    "failure_agrees": 26,
+    "failure_installed": 1,
+    "success": 38,
+    "success_agrees": 36,
+    "success_installed": 36
+  },
+  "native_candidate_rows": 345,
+  "catalog_rows": 1917,
+  "c_rows": 657,
+  "asm_rows": 1260,
+  "negative_installed": [
+    {
+      "file": "verifier_lsm.c",
+      "program": "no_null_check",
+      "request_id": 251,
+      "prog_id": 1092
+    }
+  ],
+  "native_executions": [
+    {
+      "file": "verifier_load_acquire.c",
+      "program": "dummy_test",
+      "execution": {
+        "command": [
+          "/workspaces/.agent-state/kprog-ck/kernel-native-selftests/execute",
+          "1087"
+        ],
+        "returncode": 0,
+        "stdout": "{\"program_id\":1087,\"status\":0,\"errno\":0,\"retval\":0}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "file": "verifier_store_release.c",
+      "program": "dummy_test",
+      "execution": {
+        "command": [
+          "/workspaces/.agent-state/kprog-ck/kernel-native-selftests/execute",
+          "1379"
+        ],
+        "returncode": 0,
+        "stdout": "{\"program_id\":1379,\"status\":0,\"errno\":0,\"retval\":0}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "scope": "Completed finite sweeps, not all-pass. Native exit0 describes collection; 345 compiled C entries were attempted, not all 1917 catalog entries. Negative installation and generation/resource failures remain findings."
+}

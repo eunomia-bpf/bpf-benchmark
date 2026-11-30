@@ -1,0 +1,35 @@
+{
+  "collected_at": "2026-11-30T04:57:48Z",
+  "partial": true,
+  "counts": {
+    "catalog_rows": 1917,
+    "attempted": 309,
+    "submitted": 280,
+    "installed": 21,
+    "verifier_rejected": 22,
+    "generation_failed": 237,
+    "compilation_failed": 0,
+    "resource_failed": 29,
+    "transport_failed": 0,
+    "load_failed": 0,
+    "skipped": 0,
+    "native_executed": 1,
+    "failure": 21,
+    "failure_agrees": 20,
+    "failure_installed": 1,
+    "success": 22,
+    "success_agrees": 20,
+    "success_installed": 20
+  },
+  "negative_installed": [
+    {
+      "file": "verifier_lsm.c",
+      "program": "no_null_check",
+      "request": 251,
+      "prog_id": 1092,
+      "native_executed": false,
+      "raw_archive": "/workspaces/kprog-raw/perf/five-step-selftests-20261130/setup-retry-0449/submissions/service-prulhwyb/251.success.tar.gz"
+    }
+  ],
+  "scope": "Existing finite sweep still runs. Negative cases are installed-stage findings only, never TEST_RUN by submit.py. No rerun or reproduction of this negative was performed."
+}

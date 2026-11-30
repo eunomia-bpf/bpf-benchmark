@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/verification-queue-20261130/collect_selftests.py", line 32, in <module>
+    stock_summary=(STOCK/'run/test_progs.log').read_text().splitlines()[-1],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1030, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xaa in position 875854: invalid start byte
