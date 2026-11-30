@@ -105,8 +105,8 @@ theorem payload_values {m : CC.Mem} (tagCells : Cells true m) (le : CC.TempEnv) 
       (by decide +kernel) (by decide +kernel)]
     exact (Arm64CiliumCallerMOVMemoryWriterAddress.values _ delta base).1
 
-/-- Original group/tag26 + writer source51 + address18 + mask/store/unmat69
-compose164 internal steps on the same cache and selected word-store witness. -/
+/-- Original group/tag26 + writer source51 + address18 + mask/store/unmat72
+compose167 internal steps on the same cache and selected word-store witness. -/
 theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (cache : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)
     (storage : Storage m) (scalars : Arm64CiliumCallerEntryScalars.Locals m)
@@ -120,7 +120,7 @@ theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (zero : le.get ___a64_store_off = some (.Vlong (0#64)))
     (value : le.get ___a64_store_value = some (.Vlong base)) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) storage base,
-      InternalRun ge 164
+      InternalRun ge 167
         (.State procedure .Sskip (Arm64CiliumCallerMOVReturnEntry.groupCont k) (allocation m).1 le cache.after)
         (.State procedure Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after
           (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation

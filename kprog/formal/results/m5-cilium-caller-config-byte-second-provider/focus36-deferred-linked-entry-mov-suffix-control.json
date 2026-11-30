@@ -1,0 +1,92 @@
+{
+  "utc": "2026-11-30T12:32:57.376193+00:00",
+  "parent_pid": 91991,
+  "parent_controller": "stage2-focus36-resume1",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerLinkedHelperEntry",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean",
+      "baseline_sha256": "434c239b48a98c266229871f2a430418f722bad607fc17a129c369c7932777a8",
+      "label": "cilium-linked-helper-entry-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_9287": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_9298",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerLinkedLinkExit",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkExit.lean",
+      "baseline_sha256": "3e295fa6cafc3b557c381ffbbbe7fe982ed190204ec6cfe187aba4323970cd7f",
+      "label": "cilium-linked-link-exit-repair1",
+      "bindings": {
+        "_t'12900": {
+          "new": "_t'12938",
+          "count": 1
+        },
+        "_t'12899": {
+          "new": "_t'12937",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerLinkedStackHelperEntry",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean",
+      "baseline_sha256": "2735ceebd0551517c8697bcec8c895ada7709eb5dd3bf34a7cbcc147d02bdfbc",
+      "label": "cilium-linked-stack-helper-entry-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_9287": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_9298",
+          "count": 1
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVMemoryWriterSuffix",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSuffix.lean",
+      "baseline_sha256": "3ea6a9d6dfe9c806f03ef9a23b03b4727e75deb63de30a80e0e6c6700e174dec",
+      "label": "cilium-mov-writer-suffix-repair1",
+      "bindings": {
+        "InternalRun ge 164": {
+          "new": "InternalRun ge 167",
+          "count": 1
+        },
+        "mask/store/unmat69": {
+          "new": "mask/store/unmat72",
+          "count": 1
+        },
+        "compose164 internal steps": {
+          "new": "compose167 internal steps",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "helper_setup": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+      "sha256": "3730c8f274532ac0dd8dce77d63d4dfbdf2faa51a5a622a63fe3475c7287ff43"
+    },
+    "scalars": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean",
+      "sha256": "7ae91c3ad9830cd2dc79d713169046d661820eb94c7889b94d39eb3c76da859a"
+    },
+    "table_writes": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+      "sha256": "0fa09afa2b4181c086c049eca2e05167ab89bde951eb833e2e4c068d7e5a7185"
+    },
+    "unmaterialize": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+      "sha256": "d2a3cca032239665dfaee49778c08d03fc286e963193d3ab0a0c178c497b715f"
+    },
+    "mov_tail": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "sha256": "95f5e4897a0df7aaa612ac51a906e14d4d7bbb46e44dd59458c6968c3a833256"
+    }
+  },
+  "scope": "Actualfocus36-resume1 negative37.825s ALL4reports. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. LinkedHelperEntry and LinkedStackHelperEntry eachone9287-to9298 actualEntryScalars/LinkedHelperSetup continuation; same completeentrytraces/currentresources/private-stackpermission/frame. LinkedLinkExit two finalTemprefs12900/12899-to12938/12937 actualLinkedTableWrites outputs; same51steps/3actualstores/initializertrace/heap/frames. MOVSuffix publicprefix167=26+51+18+72 (old164 omitted actual3 Unmaterialize constant0if/skip steps alreadyproved), updateexactInternalRun countand69-to72/compose167comments; SAMEreachedwordheap/cache/payload/tag/currentreads/selectedrights/StarE0/contracts otherwiseunchanged. Sameworld/model/C/defaultlimits/resources/no newpremise/axiom/successfulcheckreplay.",
+  "script_sha256": "416a8f4275e73367171b74470a28f7742fab9af6a5efa09fc0e705999e0187d6",
+  "publisher_sha256": "dc85d9c467f0cb14d3a4a872d80714f4815776d783f3819c9448ef7a777af4de"
+}

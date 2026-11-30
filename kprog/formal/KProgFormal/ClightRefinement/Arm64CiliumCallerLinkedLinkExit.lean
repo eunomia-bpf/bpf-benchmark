@@ -43,7 +43,7 @@ theorem finish (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) :
 noncomputable def finalTemps (le : CC.TempEnv) (oldSP : CC.Val)
     (word tag : CC.Block) : CC.TempEnv :=
   ((Arm64CiliumCallerWriterGuard.temps (le.set ___a64_write_old_sp oldSP)).set
-    _t'12900 (.Vptr word 0)).set _t'12899 (.Vptr tag 0)
+    _t'12938 (.Vptr word 0)).set _t'12937 (.Vptr tag 0)
 
 /-- The whole original inline LINK executes in the actual linked world.
 Both current table resources retain their actual linked initializer traces.

@@ -40,7 +40,7 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
     ∃ traceGPR traceFlags traceVectors finalMem,
       CC.Star (CC.Step2 ge) (.Callstate (.Internal procedure) [.Vptr ctx ctxOfs] k m)
         (CC.Eapp (CC.Eapp (CC.Eapp (CC.Eapp context.traceFirst context.traceSecond) traceGPR) traceFlags) traceVectors)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
           (Arm64CiliumCallerVectorSequence.finalTemps vectorInputs 0 64
             (Arm64CiliumCallerFlagSequence.finalTemps flagInputs 0 4
             (finalTemps inputs 0 31 (Arm64CiliumCallerGPREntry.contextTemps ctx ctxOfs results resultOffsets)))) finalMem) ∧
