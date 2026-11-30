@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-30T09:48:36.627355+00:00",
+  "pid": 58406,
+  "source_commit": "325fef6cfed78a843327527851a9041743bf8dfe",
+  "source_sha256": "ab06206db8f8a8d18c1700a2e359a6b4657e05160506835232414ff4f94e3ec9",
+  "command": [
+    "setsid",
+    "nohup",
+    "prlimit",
+    "--as=51539607552",
+    "taskset",
+    "-c",
+    "16,18",
+    "python3",
+    "kprog/results/arm64-offstack-20261130/refresh_kernel_modules.py",
+    "/workspaces/kprog-raw/perf/arm64-offstack-20261130/module-refresh-20261130T094836Z"
+  ],
+  "output": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/module-refresh-20261130T094836Z",
+  "log": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/module-refresh-20261130T094836Z.log",
+  "scope": "Finite offline ARM modules artifact refresh only; image-arm64 lock, no x86 global lock, no ARM execution or framework/P producer changes",
+  "collection": "Next user turn: collect this same job, compare all records/config/root modules and regular export before declaring delivery; retain old image until accepted"
+}
