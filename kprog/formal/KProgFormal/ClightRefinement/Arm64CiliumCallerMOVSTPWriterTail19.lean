@@ -18,15 +18,15 @@ private noncomputable def cold : CC.Stmt := by
     unless guard.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "original loss-tail comparison changed"
     Lean.Elab.Tactic.closeMainGoal `actual_loss_cold guard.getAppArgs[1]!
 
-private noncomputable def readStmt : CC.Stmt := .Sset _t'13582 (.Evar ___a64_sp CC.tlong)
+private noncomputable def readStmt : CC.Stmt := .Sset _t'13620 (.Evar ___a64_sp CC.tlong)
 private noncomputable def guardStmt : CC.Stmt := .Sifthenelse
-  (.Ebinop .Olt (.Etempvar ___a64_loss_off__2 CC.tlong) (.Etempvar _t'13582 CC.tlong) CC.tint) cold .Sskip
+  (.Ebinop .Olt (.Etempvar ___a64_loss_off__2 CC.tlong) (.Etempvar _t'13620 CC.tlong) CC.tint) cold .Sskip
 
 theorem rest_source : Arm64CiliumCallerMOVSTPWriterAddress19.rest = .Ssequence readStmt guardStmt := rfl
-noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'13582 (.Vlong delta)
+noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'13620 (.Vlong delta)
 
 /-- The actual word24 and tagword stores preserve the reached bound SP. -/
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'13582) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'13620) :
     (resultEnv le).get id = le.get id := CC.PTree.gso _ _ _ _ (Ne.symm different)
 
 theorem sp_read {m before : CC.Mem} {header : Storage m} {value original : BitVec 64}
@@ -60,7 +60,7 @@ private theorem read_step {m : CC.Mem} (scalars : Arm64CiliumCallerEntryScalars.
   have binding : (allocation m).1.get ___a64_sp = some (scalars.block 0,CC.tlong) := scalars.binding 0
   simp only [readStmt,CC.doStep,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
   change (match CC.Mem.load .Mint64 before (scalars.block 0) 0 with
-    | some v => some (CC.E0,CC.State.State procedure .Sskip k (allocation m).1 (le.set _t'13582 v) before)
+    | some v => some (CC.E0,CC.State.State procedure .Sskip k (allocation m).1 (le.set _t'13620 v) before)
     | none => none) = _
   rw [read]
   rfl
@@ -71,7 +71,7 @@ private theorem guard_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (resultEnv le) before) := by
   have off : (resultEnv le).get ___a64_loss_off__2 = some (.Vlong (delta + (24#64))) := by
     simpa +decide only [resultEnv,CC.PTree.gso] using offset
-  have sp : (resultEnv le).get _t'13582 = some (.Vlong delta) := CC.PTree.gss _ _ _
+  have sp : (resultEnv le).get _t'13620 = some (.Vlong delta) := CC.PTree.gss _ _ _
   simp only [guardStmt,CC.doStep,CC.doEvalExpr,off,sp] <;> rfl
 
 /-- Read the actual SP, reject loss_off=SP+24 < SP, and exit the three
