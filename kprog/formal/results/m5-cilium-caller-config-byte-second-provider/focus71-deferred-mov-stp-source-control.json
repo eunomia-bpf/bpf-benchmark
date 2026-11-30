@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T19:21:48.057239+00:00",
+  "parent_pid": 168500,
+  "parent_controller": "stage2-focus71",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerMOVSTPSource",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSource.lean",
+      "baseline_sha256": "a70bd691e86c83b1534e14626a0354df5e6c4e337c8dfe8719178d50c2bb259f",
+      "label": "cilium-mov-stp-source-repair1",
+      "bindings": {
+        "_t'13835": {
+          "new": "_t'13873",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "alignment": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "sha256": "9a7c2f3f1df42e6c5f9ac10fe152192ddc2c374d618aa390ab690494d6bdb57f"
+    },
+    "guards": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPGuards.lean",
+      "sha256": "5ac5767b32dbfdb77c9d8a6a9e52bd831a445cc53c10c06ff60dae6a6a992211"
+    },
+    "prefix": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "sha256": "c2d2679ad93e1e8dc3609d51386fbf37d0fcd1409cc148e0f2b8bf88cf692f19"
+    },
+    "stores": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStores.lean",
+      "sha256": "cb002942a758d63b2e23309917b13b8e92748e8c38821c2c97a044c21a6ca2a6"
+    },
+    "actual_alignment": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "scope": "Actualfocus71 negative6.736816644668579s reports MOVSTPSource only. Archive/fsync FULLProvider+ALLreportedfailedsources/log/receipt BEFOREANYedit. ReadFULL8381charSTPSource/soleerror/currentAlignmenttemp_frame and Part004169 actualSPread13873. Bind one stale13835to13873 typedframeinequality. SameFin4load-slots-hi-widthcontrols/prefix110-and-loopExit5/originalwidth-dispatch-guards-alignment/currentSPread/fourderivedword16-word24-tagstores/currentheap-actualrights-alloriginalinputs/callerStar. No newexecutionassumption/premise/axiom/model/C/defaultlimits/resources/successfulcheckreplay. OfflineLeanvalidation only; no ISA runtime/timing experiments.",
+  "script_sha256": "157f9da8c39bc2bd5dd1ae8411b7c4281f25e621110a4ae4bd3bde12fb4af5f9",
+  "publisher_sha256": "4ff22d680b17a47447d5e1336e2248e6cc47359c1b655d1f93406be765742e46"
+}

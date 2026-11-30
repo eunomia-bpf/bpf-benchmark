@@ -24,7 +24,7 @@ private theorem control_frame (le : CC.TempEnv) (i : Fin 4) :
     (incomingEnv le).get (key i) =
       (Arm64CiliumCallerMOVSTPPrefix.dispatchEnv (Arm64CiliumCallerMOVSTPPrefix.widthEnv le)).get (key i) := by
   unfold incomingEnv
-  rw [Arm64CiliumCallerMOVSTPAlignment.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'13835 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'244 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'245 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, ___a64_l_pp__2 ≠ key j) i),
+  rw [Arm64CiliumCallerMOVSTPAlignment.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'13873 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'244 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'245 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, ___a64_l_pp__2 ≠ key j) i),
     Arm64CiliumCallerMOVSTPGuards.temp_frame _ (key i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'215 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'216 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'217 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'219 ≠ key j) i) (by exact (by decide +kernel : ∀ j : Fin 4, _t'220 ≠ key j) i)]
 
 private theorem dispatch_width (le : CC.TempEnv) :
