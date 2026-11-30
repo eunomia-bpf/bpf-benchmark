@@ -74,7 +74,7 @@ private theorem pointer_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
     (index : le.get Arm64Program.___a64_fmov_index = some (.Vint (3#32)))
     (slot : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.repr 120)) = some (.Vptr vb vo)) :
     CC.Step2 Arm64ProgramEntryLinked.ge (.State Arm64Nop.handler pointerSet k e le m) CC.E0
-      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2840 (.Vptr vb vo)) m) := by
+      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2850 (.Vptr vb vo)) m) := by
   apply CC.doStep_sound
   simp +decide only [pointerSet,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfField,CC.typeof,
     entry,index,CC.doDerefLoc,CC.accessMode,CC.Cop.semBinaryOperation,CC.Cop.semAdd,
@@ -86,14 +86,14 @@ private theorem pointer_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
   change (match CC.Mem.loadv CC.Mptr m (.Vptr b
       ((0 : CC.Integers.Ptrofs) + CC.Integers.Ptrofs.repr 96 +
         CC.Integers.Ptrofs.repr 8 * BitVec.zeroExtend CC.Archi.ptrWordsize (3#32))) with
-    | some value => some (CC.E0,CC.State.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2840 value) m)
+    | some value => some (CC.E0,CC.State.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2850 value) m)
     | none => none) = _
   rw [pointer_offset,slot]
 
 
 private theorem vector_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (k : CC.Cont) (vb : CC.Block) (vo : CC.Integers.Ptrofs) (oldLow : BitVec 64)
-    (pointer : le.get Arm64Program._t'2840 = some (.Vptr vb vo))
+    (pointer : le.get Arm64Program._t'2850 = some (.Vptr vb vo))
     (word : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong oldLow)) :
     CC.Step2 world (.State Arm64Nop.handler vectorSet k e le m) CC.E0
       (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program.___kprog_a64_fmov_v0 (.Vlong oldLow)) m) := by
@@ -112,7 +112,7 @@ private theorem dir_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : 
   rfl
 
 private def indexTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set Arm64Program._t'2786 (.Vlong (3#64))).set Arm64Program.___a64_fmov_index (.Vint (3#32))
+  (le.set Arm64Program._t'2796 (.Vlong (3#64))).set Arm64Program.___a64_fmov_index (.Vint (3#32))
 private def baseTemps (le : CC.TempEnv) : CC.TempEnv :=
   (indexTemps le).set Arm64Program.___kprog_a64_fmov_dir (.Vlong 0)
 private theorem base_entry (le : CC.TempEnv) (b : CC.Block)
@@ -128,13 +128,13 @@ private theorem base_index (le : CC.TempEnv) :
     Arm64Program.___kprog_a64_fmov_dir ≠ Arm64Program.___a64_fmov_index)).trans (CC.PTree.gss _ _ _)
 
 def preparedTemps (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs) (oldLow : BitVec 64) : CC.TempEnv :=
-  ((baseTemps le).set Arm64Program._t'2840 (.Vptr vb vo)).set Arm64Program.___kprog_a64_fmov_v0 (.Vlong oldLow)
+  ((baseTemps le).set Arm64Program._t'2850 (.Vptr vb vo)).set Arm64Program.___kprog_a64_fmov_v0 (.Vlong oldLow)
 
 def innerCont (k : CC.Cont) : CC.Cont :=
   .Kloop1 DestinationSite.body .Sbreak (.Kseq DestinationSite.site k)
 def readCont (k : CC.Cont) : CC.Cont := .Kseq srcSet (.Kseq tail (innerCont k))
 def callCont (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) : CC.Cont :=
-  .Kcall (some Arm64Program._t'2787) Arm64Nop.handler e le (readCont k)
+  .Kcall (some Arm64Program._t'2797) Arm64Nop.handler e le (readCont k)
 
 set_option hygiene false in
 /-- Real index selection, range guard, direction and two old-vector loads,
@@ -197,7 +197,7 @@ theorem prepare (b vb : CC.Block) (vo : CC.Integers.Ptrofs) (oldLow : BitVec 64)
         CC.E0,CC.Eapp,List.nil_append,List.append_nil,ite_true,ite_false] <;> try rfl))
     unless finished do throwError "FMOV prefix has further steps before scalar call"
 
-private theorem read_source : readCall = .Scall (some Arm64Program._t'2787)
+private theorem read_source : readCall = .Scall (some Arm64Program._t'2797)
     (.Evar Arm64Program._kprog_arm64_program_read
       (.Tfunction [CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr),CC.tulong] CC.tulong CC.cc_default))
     [.Etempvar Arm64Program._entry (CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr)),
@@ -226,7 +226,7 @@ private theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   · rfl
 
 def valueTemps (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs) (oldLow value : BitVec 64) : CC.TempEnv :=
-  ((preparedTemps le vb vo oldLow).set Arm64Program._t'2787 (.Vlong value)).set
+  ((preparedTemps le vb vo oldLow).set Arm64Program._t'2797 (.Vlong value)).set
     Arm64Program.___kprog_a64_fmov_src (.Vlong value)
 
 set_option hygiene false in
