@@ -1,0 +1,147 @@
+{
+  "scope": "Compose the actual second readloop exit/metadata offset0/tag6-source3/scalar tag0/preserve0/original W10 call/helper/return on SAME reached post-copy memory",
+  "parent_commit": "8008dd129b6a42295db7ce4a3a561a51c5e9a44e",
+  "sources": {
+    "Arm64CiliumCallerConfigByteSecondMetadataWrite": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondMetadataWrite.lean",
+      "sha256": "ebb954262b1ac7a84565aa28e7fbf5c88eafac98bde072b3f39db6f53e5a0686"
+    }
+  },
+  "receipts": {
+    "direct": {
+      "requested_command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-metadata-write/Proof.lean"
+      ],
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "--profile",
+        "results/m5-cilium-caller-config-byte-second-metadata-write/Proof.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.0663230419158936,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "focused": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondMetadataWrite"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondMetadataWrite"
+      ],
+      "exit": 0,
+      "seconds": 2.3847289085388184,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "root": {
+      "requested_command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "command": [
+        "flock",
+        "-n",
+        "-x",
+        "/workspaces/.agent-state/kprog-lanes/locks/formal-full-check",
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.685978651046753,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "public": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-metadata-write/Query.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "results/m5-cilium-caller-config-byte-second-metadata-write/Query.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.455134630203247,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "full_jobs": 1890,
+  "root_queries": {
+    "Arm64CiliumCallerConfigByteSecondMetadataWrite": [
+      "read_result",
+      "execute"
+    ]
+  },
+  "diagnostics": [],
+  "observations": "Compose the actual second readloop exit/metadata offset0/tag6-source3/scalar tag0/preserve0/original W10 call/helper/return on SAME reached post-copy memory. Read result and live width5 derive actual value1; W10 word/tag0 stores constructed from current rights, actual borrowed roots/table slots/SP retained as input resources. No completed reader/writer Run/afterRep/providerpurity/globalheapidentity/nativeagreement oracle. Copy/read composition and native Region pair/wholeP/recount remain M5.",
+  "axiom_scope": "2 public queries checked against existing base/imported CompCert whitelist; no new/native-evaluation axioms",
+  "boundary": "Actual postFFI invocation-world/table loads, data source routing and byte-copy setup, W9/native event/CBZ/wholeP/recount remain beforeM6.",
+  "resource_assignment": "CPUs20-23/4workers/nice0/48GiB/default200kheartbeat512recursion/Elab.asyncfalse/no timinglock/fullrootEX-NB",
+  "raw": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z"
+}
