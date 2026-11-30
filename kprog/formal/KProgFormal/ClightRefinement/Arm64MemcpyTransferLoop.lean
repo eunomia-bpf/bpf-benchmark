@@ -156,10 +156,10 @@ private theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
     (.step safe (CC.doStep_sound _ _ _ _ (picked_step e le m k i hat)) (.refl _))
 private def storeTest : CC.Expr := .Etempvar Arm64Program._t'86 CC.tint
 private theorem store_guard_source : storeGuard = .Sifthenelse storeTest
-    Arm64Program.s_kprog_arm64_program_memcpy_110 .Sskip := rfl
+    Arm64Program.s_kprog_arm64_program_memcpy_109 .Sskip := rfl
 private theorem store_guard_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16) :
     CC.doStep world (.State handler storeGuard k e (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) =
-      some (CC.E0,.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_110 else .Sskip) k e
+      some (CC.E0,.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e
         (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) := by
   rw [store_guard_source]
   simp only [CC.doStep,storeTest,CC.doEvalExpr,CC.PTree.gss]
@@ -171,13 +171,13 @@ theorem prepare (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hdst : le.get Arm64Program.___a64_mt_dst = some (.Vlong 80)) :
     InternalRun world 8 (.State handler work k e le m)
-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_110 else .Sskip) k e (temps le i) m) := by
+      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e (temps le i) m) := by
   have hi1 : (atTemps le i).get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)) := by
     simpa +decide only [atTemps,CC.PTree.gso] using hi
   have hat : (atTemps le i).get Arm64Program.___a64_mt_at = some (.Vlong (position i)) := CC.PTree.gss _ _ _
   have finish : InternalRun world 2
       (.State handler .Sskip (.Kseq storeGuard k) e (temps le i) m)
-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_110 else .Sskip) k e (temps le i) m) :=
+      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e (temps le i) m) :=
     .step trivial (CC.doStep_sound _ _ _ _ rfl)
       (.step trivial (CC.doStep_sound _ _ _ _ (store_guard_step e (atTemps le i) m k i)) (.refl _))
   rw [work_source]
@@ -245,7 +245,7 @@ theorem setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin
     (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
     (hdst : le.get Arm64Program.___a64_mt_dst = some (.Vlong 80)) :
     InternalRun world 12 (.State handler Arm64MemcpyTransferSetup.loop k e le m)
-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_110 else .Sskip)
+      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip)
         (continuation k) e (temps le i) m) := by
   have less : ∀ j : Fin 16, (BitVec.ofNat 64 j.val).ult (16#64) = true := by decide +kernel
   exact (guard_true e le m k (BitVec.ofNat 64 i.val) (16#64) hi hlen (less i)).trans

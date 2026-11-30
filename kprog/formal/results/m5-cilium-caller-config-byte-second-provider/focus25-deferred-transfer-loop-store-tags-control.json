@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-30T10:12:00.024158+00:00",
+  "parent_pid": 61805,
+  "parent_controller": "stage2-focus25",
+  "sources": [
+    {
+      "module": "Arm64MemcpyTransferLoop",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean",
+      "baseline_sha256": "63aa24e7fa516a3f3c18d30bbce117fcdc891e13b88d0370f48ae6e9032d142a",
+      "label": "memcpy-transfer-loop-repair1",
+      "bindings": {
+        "s_kprog_arm64_program_memcpy_110": {
+          "new": "s_kprog_arm64_program_memcpy_109",
+          "count": 5
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerStoreTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreTag.lean",
+      "baseline_sha256": "4fd1cad0c147609c3a4f071e9fb5249e1f480811e94ec5f1d6f5eb75bfabb1f3",
+      "label": "cilium-store-tag-repair1",
+      "bindings": {
+        "_t'13879": {
+          "new": "_t'13917",
+          "count": 6
+        },
+        "_t'13880": {
+          "new": "_t'13918",
+          "count": 5
+        }
+      }
+    },
+    {
+      "module": "Arm64CiliumCallerMOVStoreTag",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreTag.lean",
+      "baseline_sha256": "db9fcf8b36b0d5f806e2912fb1aa29a8ac1874c6019b9a27ad197f8878aebfe5",
+      "label": "cilium-mov-store-tag-repair1",
+      "bindings": {
+        "_t'13879": {
+          "new": "_t'13917",
+          "count": 6
+        },
+        "_t'13880": {
+          "new": "_t'13918",
+          "count": 5
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "memory": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64Program.lean",
+      "sha256": "946c312dc126141719613aa4c64291a08edc7b11ea27582b7f7e1d268231f2dd"
+    },
+    "caller": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part004.lean",
+      "sha256": "fe7dce8c8f8d4a77d2186fc7a549d88740ebfad1a5a6663f85e9b447ee721334"
+    }
+  },
+  "actual_exports": {
+    "transfer_body": "s_kprog_arm64_program_memcpy_109",
+    "transfer_selector": "_t'86",
+    "store_tag_pointer": "_t'13917",
+    "store_tag_byte": "_t'13918",
+    "store_tag_copy": "_t'158"
+  },
+  "scope": "Only27 stale export bindings: five memcpy transfer-body110->109 occurrences, StoreTag and MOVStoreTag pointer13879->13917(6each)/byte13880->13918(5each). Confirmed in actual Arm64Program memcpy109 and caller Part004 store-tag branch. Preserve selector86, positions0/8 and14 inactive counters, actual16-counter transfer guard/backedges, original tag body/calls/clobbers, R30reg6/tag10/copy158, actual post-provider heap/rights/two-cache-store frames,21-step tagreader/26-step group advance, world/model/C/default limits/resources. Full terminal focused25 and ALL reported failed sources plus Provider/log/receipt archived and fsynced BEFORE edits; accepted checks retained.",
+  "script_sha256": "daa667ffd38f65b9097b1d6d9ab873ba026b3f2b142a809019f0899e22c4c29c",
+  "publisher_sha256": "2cfd098188a5289ba5e6cdeae613be9bb160a65f21fe66b9d5448f4982d44d2e"
+}

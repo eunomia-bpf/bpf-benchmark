@@ -1,0 +1,108 @@
+{
+  "utc": "2026-11-30T10:06:14.018341+00:00",
+  "reason": "Full actual focused24 terminal/ALLthree failed sources/Provider/log/receipt archived+verified before edits. Five ReadCase bindings direct PASS and publication, two ReturnMaterialize/MOVReturnCache input_zero bindings with existing checks and finite publication recovery; only missing focused25/root1/public1. Accepted Direct2 and all successful checks retained.",
+  "negative": {
+    "utc": "2026-11-30T10:02:00.349445+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 575.1380298137665,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerMOVReturnCache": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnCache.lean",
+        "sha256": "e3565a2eac5d40a114f21774ecf46a67522da4c3ba71390f35410ced1bf78db6"
+      },
+      "reported-Arm64CiliumCallerReturnMaterialize": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMaterialize.lean",
+        "sha256": "fc3afc63b058163f9354d9d68145bdafd039b593cee5a81f68b4f4a9d5a02937"
+      },
+      "reported-Arm64MemcpyReadCase": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadCase.lean",
+        "sha256": "c48b8488b559b7fa4a8088aa497625d89f6fd52363b7f9ddd407b5f82dd6dd3b"
+      }
+    },
+    "log_sha256": "68d1a0725156f97010736eaef3b1a27a97beab7c299adac1dfe7031fc6bac295"
+  },
+  "repairs": {
+    "Arm64MemcpyReadCase": {
+      "path": "KProgFormal/ClightRefinement/Arm64MemcpyReadCase.lean",
+      "sha256": "715b119c30e14229226096cf0402a109c7101ecfca4a47cc3f795f28d9a1e615"
+    },
+    "Arm64CiliumCallerReturnMaterialize": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMaterialize.lean",
+      "sha256": "200c41745b0e2be05558425d19a34b13b8301f512ee954df64cfda6f9f3a22d9"
+    },
+    "Arm64CiliumCallerMOVReturnCache": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnCache.lean",
+      "sha256": "9258c44d73f6813dc3e39a2ca5168a5401f05ed5f27ae92e5c4aab05086f4da4"
+    }
+  },
+  "direct_checks": {
+    "memcpy_read_case_repair": "memcpy-read-case-repair1",
+    "return_materialize_repair": "cilium-return-materialize-repair1",
+    "mov_return_cache_repair": "cilium-mov-return-cache-repair1"
+  },
+  "actual_dependencies": {
+    "Arm64MemcpyReadByte": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean",
+      "sha256": "7a2c9a84e8756e54cbb84a6352a748fadd3b225f3fa2580b123e78c86508f25f"
+    },
+    "Arm64MemcpyReadByteSetup": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadByteSetup.lean",
+      "sha256": "bd769d2f23d8c394c973c2c29c4e5a2497d7fb59ff33d35cd29a8fc3c128c3f4"
+    },
+    "Arm64MemcpyReadIndex": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean",
+      "sha256": "e2799f7716fe3506f81c5795f53fd3c07a93d952cb702a3bb707f49c1a18ccc5"
+    },
+    "Arm64CiliumCallerReturnProvider": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnProvider.lean",
+      "sha256": "e71abd26ae5d26e29140dfd44ca35e7391697765f1fa43d7a8cc84ed72f35144"
+    },
+    "Arm64CiliumCallerMOVReturnProvider": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnProvider.lean",
+      "sha256": "df5968dc32fa3b4f754c78da3be53d47b9987cc02dc2197a1d8b81d40af889e7"
+    }
+  },
+  "required_repair_phases": [
+    "provider-memcpy-read-case-repair-20261130",
+    "provider-return-materialize-cache-repair-20261130"
+  ],
+  "finisher_sha256": "d768354092cc54b291bbbc0c6ae9e95bd2363f79e25ae83498b0e4f4be7b89d2",
+  "collector_sha256": "f080f0d37e680c53a2ac068e5b9b1b5f5e6ce21bf9a095c108799548c102e3cb",
+  "prior_collector_sha256": "502c44031d74fbde450d0092aaf19c8117fcbe94dbe5ec3f1159f67079642609",
+  "controller_sha256": "9b51936b7dac2b883cb9bb4e28439214e8d58641d8ddc661bcb916a3358b39e7",
+  "publication_recovery_launch": {
+    "utc": "2026-11-30T10:05:13.271099+00:00",
+    "pid": 61504,
+    "script": "finish-return-materialize-cache-publication-local.py",
+    "script_sha256": "45bd04d0ee4f27f9b448f87af7bc1b19ed545a8aec5430055de3139a87101a15",
+    "existing_check_pid": 61150,
+    "no_check_replay": true
+  }
+}
