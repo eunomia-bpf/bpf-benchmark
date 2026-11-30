@@ -1,0 +1,79 @@
+"""Update the one ARM verification root/image in place, retaining its raw data."""
+import fcntl
+import filecmp
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import traceback
+import elftools
+ROOT = Path('/workspaces/repository')
+BASE = Path('/workspaces/.agent-state/kprog-ck')
+HERE = ROOT / 'kprog/results/arm64-offstack-20261130'
+OUT = Path('/workspaces/kprog-raw/perf/arm64-offstack-20261130/runtime')
+QROOT = ROOT / '.cache/qemu-arm64-root'
+OUT.mkdir(parents=True, exist_ok=False)
+record = dict(pid=os.getpid(), phase='image-lock', status=None,
+    scope='Verification loader/root/image only. Reuse native P, compiler flags and app artifacts; preserve root records in place. Spark KVM execution follows separately.')
+def save():
+    (OUT / 'controller.json').write_text(json.dumps(record, indent=2)+'\n')
+def run(name, command):
+    record['phase'] = name
+    record.setdefault('commands', []).append(command)
+    save()
+    with (OUT / (name+'.log')).open('w') as log:
+        subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+def copy(source, relative):
+    destination = QROOT / relative
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if not filecmp.cmp(source, destination, shallow=False):
+        raise RuntimeError('Runtime payload copy differs: '+str(relative))
+    record.setdefault('payloads', []).append(dict(source=str(source), path=relative, bytes=source.stat().st_size))
+try:
+    save()
+    with Path('/workspaces/.agent-state/kprog-lanes/locks/image').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        record['source_commit'] = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        run('loader-build', ['make','-f',str(HERE/'Makefile'),'loader-build'])
+        record['phase'] = 'root-update'
+        paths = set()
+        for pattern in ['kprog/*.py','kprog/arm64/*.py','kprog/arm64/micro-prog/*.py',
+                        'kprog/x86/micro-prog/*.py','kprog/formal/generated/*.h',
+                        'vendor/libbpf/src/*.h','vendor/libbpf/include/**/*.h']:
+            paths.update(p for p in ROOT.glob(pattern) if p.is_file())
+        paths.update(ROOT/p for p in ['kprog/arm64/arm64_sim.h','kprog/arm64/arm64_sim_local_bpf.h',
+            'kprog/helper_abi.py','kprog/test/verified_corpus.py','kprog/test/run_checked_otel.sh',
+            'kprog/stock-path/bin/clang','kprog/stock-path/include/stock_native_input.h',
+            'kinsn/module/include/native_lab_input.h',
+            'kprog/results/arm64-offstack-20261130/Spark.mk'])
+        for path in sorted(paths):
+            copy(path, str(path.relative_to(Path('/'))))
+        arm_build = ROOT/'runner/build-arm64-llvmbpf/native_loader'
+        for name in ['trusted-native-loader','trusted-service-client','libnative_loader.so']:
+            copy(arm_build/name, str((arm_build/name).relative_to(Path('/'))))
+        linker = ROOT/'kprog/x86/native_lab/native_link/target/aarch64-unknown-linux-gnu/release/native-link'
+        copy(linker, str(linker.relative_to(Path('/'))))
+        module = BASE/'verified-module/arm64/bpf_arm64_native_lab.ko'
+        copy(module, str(module.relative_to(Path('/'))))
+        package = Path(elftools.__file__).parent
+        for path in sorted(package.rglob('*.py')):
+            copy(path, 'usr/lib/python3/dist-packages/elftools/'+str(path.relative_to(package)))
+        copy(HERE/'qemu-verify-init', 'qemu-verify-init')
+        (OUT/'payloads.txt').write_text(''.join(row['path']+'\n' for row in record['payloads']))
+        save()
+        # COPY-only image assembly executes the existing ARM binaries only on Spark.
+        run('image-build', ['docker','buildx','build','--platform','linux/arm64','--network','none',
+            '--load','--build-context','verifyroot='+str(QROOT),'-f',str(HERE/'Runtime.Dockerfile'),
+            '-t','bpf-benchmark/runner-runtime:arm64',str(QROOT)])
+        run('image-export', ['docker','save','-o',str(ROOT/'.cache/container-images/arm64-runner-runtime.image.tar'),
+            'bpf-benchmark/runner-runtime:arm64'])
+        record.update(phase='ready-for-Spark-KVM',status=0)
+except Exception:
+    record.update(phase='failed',status=1,error=traceback.format_exc())
+finally:
+    save()
+    (OUT/'exit-code').write_text(str(record['status'])+'\n')
+    (OUT/'finished').write_text(subprocess.check_output(['date','-u','+%FT%TZ'],text=True))
+raise SystemExit(record['status'])
