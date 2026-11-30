@@ -58,7 +58,7 @@ theorem source : Arm64CiliumCallerContextGPR.after =
     (List.ofFn row).foldr CC.Stmt.Ssequence after := rfl
 
 theorem after_source : after =
-    .Ssequence s_trusted_arm64_arm64_sim_xdp_26 s_trusted_arm64_arm64_sim_xdp_9286 := rfl
+    .Ssequence s_trusted_arm64_arm64_sim_xdp_26 s_trusted_arm64_arm64_sim_xdp_9297 := rfl
 
 private noncomputable def composite : CC.Composite :=
   (ge.genv_cenv.get _kprog_arm64_entry).get (by decide +kernel)

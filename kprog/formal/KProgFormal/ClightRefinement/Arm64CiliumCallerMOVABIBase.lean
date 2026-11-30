@@ -24,7 +24,7 @@ theorem resources (m : CC.Mem) : Nonempty (Storage m) := by
 theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
     (writable : CC.Mem.validAccess before .Mint64 resource.block 0 .Writable = true) (le : CC.TempEnv) (k : CC.Cont) :
     ∃ afterMem,
-      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9287 k (allocation m).1 le before)
+      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
         (.State procedure after k (allocation m).1 le afterMem) ∧
       CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem ∧
       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr abi.block 0) ∧

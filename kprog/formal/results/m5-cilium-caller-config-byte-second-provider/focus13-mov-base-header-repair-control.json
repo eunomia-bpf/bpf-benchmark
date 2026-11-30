@@ -1,0 +1,75 @@
+{
+  "scope": "Recover exact two already-edited MOVABIBase/HeaderSource lines after eviction. Only interrupted MOV direct1 replaced by direct2; Header direct1 was unused. Accepted AST query/StackRoute/ProviderDirect2 and all earlier successful checks retained.",
+  "recovery": {
+    "utc": "2026-11-30T06:47:54.612731+00:00",
+    "reason": "Workspace eviction during DiskPressure; partial source writes persisted but original control/publisher/status/launch/driver and direct1 log became zero-byte, no direct1 terminal, no direct2 launch, no commit/publication/private index. Preserve exact post-eviction bytes and original local bootstrap. Recover already-edited exact two source lines, never reapply edits or repeat accepted checks/query.",
+    "interrupted": [
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/repair-mov-base-header-after-focus13-local.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-local.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-status.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-launch.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-driver.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-mov-abi-base-repair1.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/repository/kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus13-mov-base-header-repair-control.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "sources": [
+      {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean",
+        "sha256": "a1c9587a5998e86927fd90d0615da4e7dc9da7924b1bcc9190dffe74c11619df",
+        "change": {
+          "s_trusted_arm64_arm64_sim_xdp_9287": "s_trusted_arm64_arm64_sim_xdp_9298"
+        }
+      },
+      {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+        "sha256": "bf040e71b3fc7e2acb9e4a8c929e7c35896b17f810353327d3e6b64882c6b3e8",
+        "change": {
+          "s_trusted_arm64_arm64_sim_xdp_9286": "s_trusted_arm64_arm64_sim_xdp_9297"
+        }
+      }
+    ],
+    "archive_sha256": "85b013fea3b6759bdf1aeadaaf3439ac1e7c2404418060da58bd1329c388d16a",
+    "old_missing_check": "cilium-mov-abi-base-repair1",
+    "new_recovery_label": "cilium-mov-abi-base-repair2",
+    "unused_second_label": "cilium-header-source-repair1",
+    "toolchain": "Restore existing pinned leanprover/lean4:v4.35.0; prior /root/.elan ephemeral toolchain absent; no repository config/version change."
+  },
+  "toolchain": {
+    "command": [
+      "elan",
+      "toolchain",
+      "install",
+      "leanprover/lean4:v4.35.0"
+    ],
+    "exit": 0,
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n"
+  }
+}

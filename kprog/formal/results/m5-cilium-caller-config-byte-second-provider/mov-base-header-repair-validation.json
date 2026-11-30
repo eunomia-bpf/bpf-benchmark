@@ -1,0 +1,212 @@
+{
+  "scope": "Recover exact two already-edited MOVABIBase/HeaderSource lines after eviction. Only interrupted MOV direct1 replaced by direct2; Header direct1 was unused. Accepted AST query/StackRoute/ProviderDirect2 and all earlier successful checks retained.",
+  "recovery": {
+    "utc": "2026-11-30T06:47:54.612731+00:00",
+    "reason": "Workspace eviction during DiskPressure; partial source writes persisted but original control/publisher/status/launch/driver and direct1 log became zero-byte, no direct1 terminal, no direct2 launch, no commit/publication/private index. Preserve exact post-eviction bytes and original local bootstrap. Recover already-edited exact two source lines, never reapply edits or repeat accepted checks/query.",
+    "interrupted": [
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/repair-mov-base-header-after-focus13-local.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-local.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-status.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-launch.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/provider-mov-base-header-repair-20261130-driver.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/cilium-mov-abi-base-repair1.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspaces/repository/kprog/formal/results/m5-cilium-caller-config-byte-second-provider/focus13-mov-base-header-repair-control.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "sources": [
+      {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean",
+        "sha256": "a1c9587a5998e86927fd90d0615da4e7dc9da7924b1bcc9190dffe74c11619df",
+        "change": {
+          "s_trusted_arm64_arm64_sim_xdp_9287": "s_trusted_arm64_arm64_sim_xdp_9298"
+        }
+      },
+      {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+        "sha256": "bf040e71b3fc7e2acb9e4a8c929e7c35896b17f810353327d3e6b64882c6b3e8",
+        "change": {
+          "s_trusted_arm64_arm64_sim_xdp_9286": "s_trusted_arm64_arm64_sim_xdp_9297"
+        }
+      }
+    ],
+    "archive_sha256": "85b013fea3b6759bdf1aeadaaf3439ac1e7c2404418060da58bd1329c388d16a",
+    "old_missing_check": "cilium-mov-abi-base-repair1",
+    "new_recovery_label": "cilium-mov-abi-base-repair2",
+    "unused_second_label": "cilium-header-source-repair1",
+    "toolchain": "Restore existing pinned leanprover/lean4:v4.35.0; prior /root/.elan ephemeral toolchain absent; no repository config/version change."
+  },
+  "toolchain": {
+    "command": [
+      "elan",
+      "toolchain",
+      "install",
+      "leanprover/lean4:v4.35.0"
+    ],
+    "exit": 0,
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n"
+  },
+  "negative": {
+    "utc": "2026-11-30T06:28:09.157542+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 141.04158973693848,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "reported-Arm64CiliumCallerHeaderSource": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+        "sha256": "51165346e25fb13eb59a1ffc695c7bbf2d98abbefd53a3ecbc8bbcf159801b10"
+      },
+      "reported-Arm64CiliumCallerMOVABIBase": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean",
+        "sha256": "e31f03cad316e4d41f2e1e7cf3ac4576e2df231c508433852c265f2a52aa2ff6"
+      },
+      "reported-Arm64MemsetStackRoute": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackRoute.lean",
+        "sha256": "8358e76345be1691977fd9212b6b7b3bddf99665ce1b113a8ec04964ac4f86e2"
+      }
+    },
+    "log_sha256": "533b6c19fd24fd45cb61f62b3c048d9b55a8e42aca8d465965ef722a2305ea48"
+  },
+  "receipts": {
+    "Arm64CiliumCallerMOVABIBase": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean"
+      ],
+      "exit": 0,
+      "seconds": 33.569581270217896,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "Arm64CiliumCallerHeaderSource": {
+      "requested_command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean"
+      ],
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j4",
+        "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean"
+      ],
+      "exit": 0,
+      "seconds": 38.08255100250244,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    }
+  },
+  "actual_header_source_query": {
+    "requested_command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/inspect-header-after-source-once.lean"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j4",
+      "/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/inspect-header-after-source-once.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.658958911895752,
+    "cpu_set": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "workers": 4,
+    "nice": 0,
+    "address_space_bytes": 51539607552,
+    "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+    "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+  },
+  "integration": "Provider focused14/root/public pending; M5 open."
+}
