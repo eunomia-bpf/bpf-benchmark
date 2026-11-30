@@ -398,3 +398,24 @@ No change to B's marker is needed just to request the ordinary frame: this expli
 The current cache already keys on native ELF contents and linker file identity. Both freshly linked and cached ABI files are parsed into the uploaded word. Unmarked old cache contents would retain full-frame behavior under the proposed convention; no cache flush was performed or is inferred to be necessary. This does not establish that any running cache has adopted the proposal.
 
 C1 now has a concrete opt-in/legacy behavior and a first hot source candidate, but no production implementation. The current kernel deletion-only hook remains unchanged; the proposed kernel additions have not been attempted or admitted through it. C4's delivered source and PERF's existing combined-root queue are unaffected. No compiler, native-link, workload check, build, image, guest, timing or Spark job was started in this step.
+
+
+## C1 entry-pair addressing audit (step 16)
+
+Before extending the entry ABI, this pass examines whether the existing pair matcher can remove an SP update together with a save. The source's arm64_stp_ldp_pair_regs checks the 64-bit pair encoding, SP base and registers; it does not distinguish offset, pre-index and post-index addressing. plan_arm64_entry_abi_strip later accepts a register with one save and one or more restores, including multiple exits. Removing a pre/post-index instruction also removes its SP delta. That observation alone does not establish a bug: the discarded allocation can be exclusively for the discarded save slots.
+
+The retained six manifests contain 349 rows, including 49 without an explicit full symbol. Those 49 remain unresolved for this audit; no truncated program name is guessed into an identity. Selector duplicates among the explicit rows are deduplicated by object/full symbol. All 286 resulting entries were found in their retained objects; none had a missing object or symbol. `entry-pair-catalog.tsv` records per-app counts and manifest hashes. The common ELF reader now writes this catalog audit and `entry-pair-writeback-sites.tsv` without linking or executing any P.
+
+The eleven selected hot entries have no accepted writeback pair: their matched save/restore pairs use offset addressing, or the entry has no pair (VFS open). The wider explicit catalog has one accepted writeback entry, Tetragon bpf_multi_usdt_v61.native.o:filter_file_buf. It yields mask 0x1 and these three sites:
+
+| Object PC | Instruction | SP delta |
+|---|---|---:|
+| 0x2400 | stp x30,x19,[sp,#-16]! | -16 |
+| 0x2424 | ldp x30,x19,[sp],#16 | +16 |
+| 0x251c | ldp x30,x19,[sp],#16 | +16 |
+
+The saved disassembly has exactly these three SP/wsp references and no other SP use in the function body. It has two return paths and ordinary local calls. Thus this observed frame is storage for the removed entry pair; the proposed local-data/stack-argument corruption is **not demonstrated by this case**. The wrapper's delegated x19 preservation and rewritten entry returns remain relevant. This pass does not certify callees or installed code, and it does not infer dynamic execution of this catalog entry.
+
+The retained listing is `/var/tmp/kprog-tmp/armperf/tetragon-filter_file_buf-pairs.dis`, SHA-256 32c435e36c96458c40c37153e85866ac172e5326f3abc757b71c05fb27ce0cc8. The site table pins the object and function-body hashes. These are read-only disassembly/ELF observations, not a linker test or a synthetic counterexample. No new defect ID or production fix is asserted from a possible encoding hazard alone.
+
+This narrows the C1 implementation requirement: a frame transformation must account for SP effects and remaining stack users, not just matching register numbers or a call-free label. Conversely, rejecting every writeback pair as inherently wrong would discard a storage-only case without establishing a semantic failure. The initial ordinary-frame source seed remains the matched call-free VFS entry, which has no callee-save pair. Existing source evidence still does not close actual emitted-code, frame-mode admission or runtime acceptance. No kernel/linker/loader change, compiler, workload check, image, guest, timing or Spark job occurred.

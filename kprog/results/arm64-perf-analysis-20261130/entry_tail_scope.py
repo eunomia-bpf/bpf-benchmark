@@ -105,3 +105,42 @@ write('entry-tail-scope.tsv', result)
 write('entry-tail-boundaries.tsv', sites)
 for r in result:
     print(r['app'], r['entry'], 'functions', r['reachable_functions'], 'calls', r['direct_call_sites'], 'call-free seed', r['call_free_seed_candidate'], 'tail', r['named_tail_sites'], 'BLR/BR', r['indirect_BLR_sites'], r['indirect_BR_sites'], 'mask', r['entry_pair_matcher_mask'])
+
+# Audit only manifest rows with explicit full symbols. Truncated program-only
+# rows are counted separately and are never guessed into function identities.
+import json
+catalog = []; writebacks = []
+for manifest in sorted(BASE.glob('*/manifest.json')):
+    entries = json.loads(manifest.read_text())['objects']
+    seen = set(); no_symbol = 0; missing = 0; matched = 0; accepted = 0; wb_entries = 0
+    for item in entries:
+        if 'symbol' not in item:
+            no_symbol += 1
+            continue
+        identity = (item['native_object'], item['symbol'])
+        if identity in seen: continue
+        seen.add(identity); path = manifest.parent / identity[0]
+        if not path.is_file():
+            missing += 1
+            continue
+        if path not in cache: cache[path] = read_object(path)
+        digest, funcs, names, _, _ = cache[path]
+        if identity[1] not in names:
+            missing += 1
+            continue
+        matched += 1; key = names[identity[1]]; code = funcs[key][1]
+        mask, nop_count, positions, valid = entry_pairs(code)
+        if not valid or not nop_count: continue
+        accepted += 1; wb = []
+        for value in positions.split(','):
+            offset = int(value, 16); u = int.from_bytes(code[offset:offset + 4], 'little')
+            mode = (u >> 23) & 3
+            if mode not in (1, 3): continue
+            imm = (u >> 15) & 127
+            if imm & 64: imm -= 128
+            wb.append(dict(app=manifest.parent.name,object=str(path),object_sha256=digest,symbol=identity[1],symbol_sha256=hashlib.sha256(code).hexdigest(),symbol_object_address=hex(key[1]),relative_offset=hex(offset),object_pc=hex(key[1] + offset),word=hex(u),operation='load' if (u >> 22) & 1 else 'store',registers=','.join('x'+str(r) for r in [u & 31, (u >> 10) & 31]),mode='post-index' if mode == 1 else 'pre-index',SP_delta=imm * 8,predicted_entry_mask=mask,scope='retained P matcher acceptance only; not a demonstrated stack corruption or installed code'))
+        if wb: wb_entries += 1; writebacks.extend(wb)
+    catalog.append(dict(app=manifest.parent.name,manifest=str(manifest),manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),manifest_rows=len(entries),rows_without_explicit_symbol=no_symbol,unique_explicit_entries=len(seen),matched_entries=matched,missing_object_or_symbol=missing,accepted_nonempty_pair_plans=accepted,accepted_writeback_entries=wb_entries,scope='explicit-symbol manifest catalog only; selector duplicates deduplicated, program-only rows not resolved'))
+write('entry-pair-catalog.tsv', catalog)
+write('entry-pair-writeback-sites.tsv', writebacks)
+print('Explicit manifest entries', sum(r['matched_entries'] for r in catalog), 'writeback entries', sum(r['accepted_writeback_entries'] for r in catalog), 'writeback sites', len(writebacks))
