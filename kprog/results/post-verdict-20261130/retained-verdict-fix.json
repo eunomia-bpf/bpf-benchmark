@@ -1,0 +1,27 @@
+{
+  "source_before": "13bc62a62955cd04925ee1df0c2f70cce39fc558",
+  "source_before_sha256": "e2dfa72602ea07c87fef5d8b54f6e7a332dc618e562c3917a2ab758b73194c52",
+  "source_after_sha256": "2d27d6058e7da300484ad82ba5798cc2fa90055d1dff15c9eda19eb1d9457503",
+  "syntax_status": 0,
+  "syntax_command": [
+    "/usr/bin/c++",
+    "-Dnative_loader_shared_EXPORTS",
+    "-I/workspaces/repository/kprog/libnativeloader/include",
+    "-I/workspaces/repository/micro/programs/build-x86",
+    "-I/artifacts/kernel",
+    "-isystem",
+    "/workspaces/repository/runner/build-llvmbpf/vendor/libbpf/prefix/include",
+    "-isystem",
+    "/workspaces/repository/vendor/libbpf/include",
+    "-isystem",
+    "/workspaces/repository/vendor/libbpf/include/uapi",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++20",
+    "-fPIC",
+    "-fsyntax-only",
+    "kprog/libnativeloader/src/native_loader.cpp"
+  ],
+  "syntax_log": "/workspaces/kprog-raw/perf/post-verdict-20261130/retained-verdict-syntax.log",
+  "scope": "Append verdict JSON to existing BPFREJIT_SHIM_LOG when present, otherwise stderr; explicit open/write errors; no new knob/framework/P/verifier/model behavior"
+}

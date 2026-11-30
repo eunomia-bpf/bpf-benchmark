@@ -3648,7 +3648,25 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         << ",\"b_prog_id\":" << verifier_prog_id << ",\"b_stock_passed\":" << (out.b_stock_passed ? "true" : "false")
         << ",\"evidence\":"; post_json_string(verdict,proof_job.string());
     verdict << ",\"verification_error\":"; post_json_string(verdict,verification_error); verdict << '}';
-    std::fprintf(stderr,"kprog-verdict %s\n",verdict.str().c_str());
+    // The frozen corpus retains this per-phase log, while successful app
+    // stderr is only an ephemeral runner tail. Keep verdicts with that log.
+    const char *log_path = std::getenv("BPFREJIT_SHIM_LOG");
+    ScopedFd verdict_log(log_path && *log_path
+        ? open(log_path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0600) : -1);
+    if (log_path && *log_path && verdict_log.get() < 0)
+        std::fprintf(stderr, "kprog-verdict log open failed: %s\n", std::strerror(errno));
+    const int log_fd = verdict_log.get() >= 0 ? verdict_log.get() : STDERR_FILENO;
+    const std::string record = "kprog-verdict " + verdict.str() + "\n";
+    size_t written = 0;
+    while (written < record.size()) {
+        const ssize_t count = write(log_fd, record.data() + written, record.size() - written);
+        if (count < 0 && errno == EINTR) continue;
+        if (count <= 0) {
+            std::fprintf(stderr, "kprog-verdict log write failed: %s\n", std::strerror(errno));
+            break;
+        }
+        written += static_cast<size_t>(count);
+    }
 
     out.timings.source_context_ns = elapsed_ns(companion_load_start, source_context_end);
     out.timings.manifest_ns = elapsed_ns(source_context_end, manifest_end);
