@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T01:14:27Z",
+  "old_status": {
+    "utc": "2026-11-30T01:13:37Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:13:30Z",
+      "state": "STOP-first-actual-direct5-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "bbdee70cde583315ffc29f911ddbd27c07d4bdf975a2561bda24b1b8e87f1edc",
+  "new_script_sha256": "24168b8cd9da4816470ee33fa7f92fd5b801ac7523abfaacd093efa5d3973fd8",
+  "new_parent_pid": 2927533,
+  "new_parent_controller": "stage6",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteCBZCall": {
+      "path": "results/m5-cilium-caller-config-byte-cbz-call/Proof.lean",
+      "sha256": "b69272c3801c956c07e4f1357328fae7ff10a8efdd05c6532a26f717318f4bd2"
+    }
+  },
+  "reason": "Parent FIRSTDirect6 actually passed29/BOTHoutcomes/defaultlimits; ownFIRSTDirect1 unused. Recover parent only, preserve unchanged source."
+}

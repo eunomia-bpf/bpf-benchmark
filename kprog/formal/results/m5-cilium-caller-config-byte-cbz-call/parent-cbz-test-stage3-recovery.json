@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T01:11:58Z",
+  "old_status": {
+    "utc": "2026-11-30T01:08:28Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T01:08:28Z",
+      "state": "STOP-first-actual-direct1-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "17dff87c78dab149f9b7bc70b2fcfb9234cebe7d3bf805130be39db4d303dafd",
+  "new_script_sha256": "cceb2691959ca55d9259b05ac9b4785b7fc9bdeb7bac4521047b7f2375e87945",
+  "new_parent_pid": 2926752,
+  "new_parent_controller": "stage3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteCBZCall": {
+      "path": "results/m5-cilium-caller-config-byte-cbz-call/Proof.lean",
+      "sha256": "b69272c3801c956c07e4f1357328fae7ff10a8efdd05c6532a26f717318f4bd2"
+    }
+  },
+  "reason": "Own FIRSTDirect1 unused; preserve STOP-parent diagnostic and unchanged source, resume against actual targeted comparison repair parent stage3/defaultlimits."
+}
