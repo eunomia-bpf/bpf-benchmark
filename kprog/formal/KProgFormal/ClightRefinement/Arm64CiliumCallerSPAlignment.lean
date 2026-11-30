@@ -31,7 +31,7 @@ noncomputable def afterGroup : CC.Stmt := parts.afterGroup
 noncomputable def body : CC.Stmt := .Ssequence alignment tail
 noncomputable def group : CC.Stmt := .Sloop body .Sbreak
 noncomputable def mask : CC.Expr := .Ecast
-  (.Ebinop .Oand (.Ecast (.Etempvar _t'13901 CC.tlong) CC.tulong)
+  (.Ebinop .Oand (.Ecast (.Etempvar _t'13939 CC.tlong) CC.tulong)
     (.Econst_int (15#32) CC.tuint) CC.tulong) CC.tbool
 
 theorem source : Arm64CiliumCallerOperandGuard.after = .Ssequence group afterGroup := rfl
@@ -39,7 +39,7 @@ theorem alignment_source : alignment = .Sloop
     (.Ssequence
       (.Sifthenelse
         (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-        (.Ssequence (.Sset _t'13901 (.Evar ___a64_sp CC.tlong)) (.Sset _t'136 mask))
+        (.Ssequence (.Sset _t'13939 (.Evar ___a64_sp CC.tlong)) (.Sset _t'136 mask))
         (.Sset _t'136 (.Econst_int (0#32) CC.tint)))
       (.Sifthenelse (.Etempvar _t'136 CC.tint) Arm64CiliumCallerOperandGuard.unsupported .Sskip))
     .Sbreak := rfl
@@ -56,7 +56,7 @@ theorem sp_value_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
   exact read
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'13901 (.Vlong (0#64))).set _t'136 (.Vint (0#32))
+  (le.set _t'13939 (.Vlong (0#64))).set _t'136 (.Vint (0#32))
 
 private theorem compare_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e le memory
@@ -75,7 +75,7 @@ private theorem bool_one (memory : CC.Mem) :
 private theorem bool_zero (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 private theorem mask_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'13901 = some (.Vlong (0#64))) :
+    (read : le.get _t'13939 = some (.Vlong (0#64))) :
     CC.doEvalExpr world e le memory mask = some (.Vint (0#32)) := by
   simp only [mask,CC.doEvalExpr,read,Option.bind_some]
   rfl

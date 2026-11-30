@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-30T07:31:27.682226+00:00",
+  "parent_pid": 34763,
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerSPAlignment",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean",
+      "baseline_sha256": "4523767af3fc7c21dcc148ba4df3f6e47b107f20b5fc2abf197be3140d1df2d7",
+      "bindings": {
+        "_t'13901": {
+          "new": "_t'13939",
+          "count": 4
+        }
+      },
+      "label": "cilium-sp-alignment-repair1"
+    },
+    {
+      "module": "Arm64MemsetTagTransferStore",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagTransferStore.lean",
+      "baseline_sha256": "40c4476b10fb450881065ce118a8a7be653049bd235266cde1477bfaf7cdbfdc",
+      "bindings": {
+        "s_kprog_arm64_program_memset_106": {
+          "new": "s_kprog_arm64_program_memset_105",
+          "count": 5
+        },
+        "complete actual s106 body": {
+          "new": "complete actual s105 body",
+          "count": 1
+        }
+      },
+      "label": "memset-tag-transfer-store-repair1"
+    }
+  ],
+  "scope": "Retain original focused16 until actual terminal; archive FULL ALL reported negatives+Provider before only9actualbindings/comment/defaultdirect/privatepublication. No exact-errorcount gate or acceptedphase replay.",
+  "actual_sources": {
+    "sp_temp": "inspect-sp-alignment-source-once printed actual_t13939; original sequence peeled from OperandGuard.after",
+    "tag_store": "Original Clight Arm64Program source105 is selected by actual TagTransferLoop;106 absent"
+  },
+  "script_sha256": "e4e4a06e26eccca058235ef4226136224a75d6daffbc1a11d095389c29d108de",
+  "publisher_sha256": "94ac43e42f8cfec03019bd8899cbf821ead3e08c58b7f0655e2e434a0608daab"
+}

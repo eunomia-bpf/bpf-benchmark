@@ -42,7 +42,7 @@ private def parts : Parts := by
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless actual.isAppOfArity ctor arity do throwError "original memset transfer store changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_106)) none) ``CC.Stmt.Ssequence 2
+    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_105)) none) ``CC.Stmt.Ssequence 2
     let rest ← peel root[1]! ``CC.Stmt.Ssequence 2
     let l4 ← peel rest[0]! ``CC.Stmt.Ssequence 2
     let l3 ← peel l4[0]! ``CC.Stmt.Ssequence 2
@@ -99,7 +99,7 @@ private def store : CC.Stmt := by run_tac cachePart (← `(parts.store))
 
 private def zeroSet (id : CC.Ident) : CC.Stmt := .Sset id (.Econst_int (CC.Integers.Int.repr 0) CC.tint)
 private def zeroTest (id : CC.Ident) : CC.Expr := .Etempvar id CC.tint
-private theorem root_source : Arm64Program.s_kprog_arm64_program_memset_106 = .Ssequence tagSet rest := rfl
+private theorem root_source : Arm64Program.s_kprog_arm64_program_memset_105 = .Ssequence tagSet rest := rfl
 private theorem rest_source : rest = .Ssequence ladder tagLoop := rfl
 private theorem ladder_source : ladder = .Ssequence (.Ssequence (.Ssequence (.Ssequence (.Ssequence
     set72 if72) if73) if74) if76) if77 := rfl
@@ -172,11 +172,11 @@ private theorem ladder_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
 /-- Execute the original scalar tag assignment and all actual COPY0 false
 arms, retaining their true subtrees and the real tag-write loop. -/
 theorem no_copy (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 25 (.State handler Arm64Program.s_kprog_arm64_program_memset_106 k e le m)
+    InternalRun world 25 (.State handler Arm64Program.s_kprog_arm64_program_memset_105 k e le m)
       (.State handler tagLoop k e (noCopyTemps le) m) := by
   let marked := le.set Arm64Program.___a64_mt_tag (.Vint 0)
   have start : InternalRun world 4
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_106 k e le m)
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_105 k e le m)
       (.State handler ladder (.Kseq tagLoop k) e marked m) := by
     rw [root_source]
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
@@ -418,7 +418,7 @@ theorem inputs (le : CC.TempEnv) (high : Bool) (tags : CC.Block) :
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;>
     simp +decide only [temps,rmwTemps,preparedTemps,mathTemps,noCopyTemps,CC.PTree.gso]
 
-/-- Execute the complete actual s106 body at each of its two selected byte
+/-- Execute the complete actual s105 body at each of its two selected byte
 positions. Both builtin operations and the real store equation stay explicit. -/
 theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (view : Arm64MemsetHeaderView.View initial m entry)
@@ -428,7 +428,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position high)))
     (tagBytes : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m view.tags.block (j.val : Int) = some (.Vint 0)) :
     ∃ after,
-      CC.Star (CC.Step2 world) (.State handler Arm64Program.s_kprog_arm64_program_memset_106 k e le m) CC.E0
+      CC.Star (CC.Step2 world) (.State handler Arm64Program.s_kprog_arm64_program_memset_105 k e le m) CC.E0
         (.State handler .Sskip k e (temps le high view.tags.block) after) ∧
       CC.Mem.store .Mint64 m view.tags.block 8 (.Vlong 0) = some after ∧
       CC.Mem.load .Mint64 after view.tags.block 8 = some (.Vlong 0) ∧
