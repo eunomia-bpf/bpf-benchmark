@@ -1,0 +1,288 @@
+{
+  "recorded_at": "2026-11-30T16:31:26.871409+00:00",
+  "followed": "todo.md section0 15:52Z; newestresume COORDINATOR2026-11-30T16:17Z (packet-first order)",
+  "status": "Candidate compiled but rejected as8G-memory fix; no shared selector patch applied",
+  "compiler_status": {
+    "pid": 134336,
+    "started_at": "2026-11-30T16:10:31.783554+00:00",
+    "status": 0,
+    "steps": [
+      {
+        "phase": "frontend",
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O2",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_arm64",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+          "-I",
+          "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+          "-Xclang",
+          "-fdebug-pass-manager",
+          "-x",
+          "c",
+          "-emit-llvm",
+          "-c",
+          "-",
+          "-o",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 518.0740939009702,
+        "peak_rss_kib": 16703088,
+        "user_seconds": 488.203898,
+        "system_seconds": 28.181139
+      },
+      {
+        "phase": "backend",
+        "command": [
+          "/workspaces/repository/kprog/stock-path/bin/clang",
+          "-w",
+          "-g",
+          "-O2",
+          "-mcpu=v4",
+          "-target",
+          "bpf",
+          "-mllvm",
+          "-bpf-stack-size=4096",
+          "-D__TARGET_ARCH_arm64",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/include/uapi",
+          "-I",
+          "/workspaces/repository/vendor/libbpf/src",
+          "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+          "-I",
+          "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+          "-c",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc",
+          "-o",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.o"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 5.838867067999672,
+        "peak_rss_kib": 709080,
+        "user_seconds": 5.441935,
+        "system_seconds": 0.33971599999999996
+      }
+    ],
+    "candidate": "Offline generic stack-pointer selector: if-chain -> switch, all62slots/default effects retained",
+    "scope": "Diagnostic C input only; no source/header/FORMAL/P/image/compiler policy edit. Same real OTel proof/map layouts, production O2 flags. Sole scratch IR/BPF outputs reused after archive acceptance.",
+    "inputs_before": {
+      "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
+      "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+      "kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
+      "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+      "kprog/arm64/micro-prog/generated_arm64_cc_decode.py": "da883b8b8f40516b8cfe88cc08adaed1e66376cee82787a91715b8c459e29511",
+      "kprog/arm64/micro-prog/generated_arm64_decode.py": "2a2ae48c6b70328e5a389adb91a9503cdbc856c85d390d6b1c81e291d27d36d2",
+      "kprog/arm64/micro-prog/generated_arm64_helper_idents.py": "3e115004d8a313b932b9497432083ace190d8629b2ec22fd80d071aca042af90",
+      "kprog/arm64/micro-prog/test_read_recovery.py": "7e9f9e76fe64950da84abad55dfab7ab756ae1413a317e294f6de09cb84cac58",
+      "kprog/arm64/trusted_specializer.py": "06a7e43ebfa1cca9ff041161a15a01b0f499bcb08f3329201357993599beac34",
+      "kprog/stock-path/bin/clang": "a33c492fe50fe646bdcc4b263d1ada44e6d6eb8f46236c47ca0f8158b440b8ed",
+      "kprog/stock-path/collect_final.py": "e6b6c2c8001a708f03d757ff6c2de0c689c387b4d498b2b41b746061450d73a7",
+      "kprog/stock-path/include/observation_stack_mask.h": "664e49f8aa97b9abb3f71886a30a44c39c18279f02c3409e4217da6cc9c92473",
+      "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+      "kprog/stock-path/module/native_lab_helper_query.h": "06aa53393970fc2caa92230d9b157c7969c1fae5b3f431dbf8d0ebceea82227c",
+      "kprog/stock-path/module/native_lab_helper_query_impl.h": "35775e74dd03ce1c4266f72cbace9639590eeccf80bfe8f9e64a799b0fe5bb72",
+      "kprog/stock-path/module/native_lab_trusted.h": "cce23fe831cba31c32fcc384fc41155651cdd5c35f759322d4c418220bb18e5a",
+      "kprog/stock-path/module/native_lab_trusted_wire.h": "a1809ba647581c61648eaea752338268bbb769aa50706216eb37b8ef4a4cc6ab",
+      "kprog/stock-path/run_safety.py": "2ae84ad18f2e32ba3eba7804a6d0457cadf8e3b40c4cd025984e1a888e650cea",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf"
+    },
+    "original_source_sha256": "791ef2a49c3dfff821f9cb08e92dac8e26d62ff6242686a4308a91fdde8486b8",
+    "candidate_source_sha256": "38678d1f9967baccf1ef53ec542c1bda99c29aca1fb94563b84a1078daaf096e",
+    "candidate_source_bytes": 1060871,
+    "source_preparation": {
+      "created_at": "2026-11-30T15:31:34.385609+00:00",
+      "root_commit": "73b8ce02daa4b6368739b81f75af8193d8cae7f4",
+      "source_bpf": "vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/tracer.ebpf.arm64",
+      "source_bpf_sha256": "fe17ac5a0f0f59135de15e6f7b3313f83c8ec7fd50319e646d4bbc9b9c173f96",
+      "native": "vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+      "native_sha256": "58ecdcd388128eed3b056867a35a1104dc61925a8d6e9124507066c33c6d6216",
+      "symbol": "perf_unwind_native",
+      "section": "perf_event/unwind_native",
+      "proof_sha256": "f66d94d3fa86965edc1aa081e9445f63d9d1f920227d48d18e7f0142802118d3",
+      "proof_bytes": 681464,
+      "proof_relocations": 742,
+      "reachable_functions": 1,
+      "generated_source": "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c",
+      "generated_source_bytes": 1059905,
+      "generated_source_sha256": "791ef2a49c3dfff821f9cb08e92dac8e26d62ff6242686a4308a91fdde8486b8",
+      "selected_names": [
+        "exe_id_to_10_stack_deltas",
+        "exe_id_to_11_stack_deltas",
+        "exe_id_to_12_stack_deltas",
+        "exe_id_to_13_stack_deltas",
+        "exe_id_to_14_stack_deltas",
+        "exe_id_to_15_stack_deltas",
+        "exe_id_to_16_stack_deltas",
+        "exe_id_to_17_stack_deltas",
+        "exe_id_to_18_stack_deltas",
+        "exe_id_to_19_stack_deltas",
+        "exe_id_to_20_stack_deltas",
+        "exe_id_to_21_stack_deltas",
+        "exe_id_to_22_stack_deltas",
+        "exe_id_to_23_stack_deltas",
+        "exe_id_to_8_stack_deltas",
+        "exe_id_to_9_stack_deltas",
+        "interpreter_offsets",
+        "inverse_pac_mask",
+        "metrics",
+        "per_cpu_records",
+        "perf_progs",
+        "pid_page_to_mapping_info",
+        "stack_delta_page_to_info",
+        "unwind_info_array",
+        "with_debug_output"
+      ],
+      "map_metadata": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/actual-source-metadata.json",
+      "native_link": {
+        "command": [
+          "kprog/x86/native_lab/native_link/target/release/native-link",
+          "--input",
+          "vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+          "--symbol",
+          "perf_unwind_native",
+          "--mode",
+          "proof",
+          "--preserve-entry-abi",
+          "--output",
+          "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.proof.o"
+        ],
+        "returncode": 0,
+        "stderr": "native-link: arm64 entry=perf_unwind_native (20516 bytes), 1 reachable symbol(s) total\n  - perf_unwind_native (vaddr 0x1ba30, 20516 bytes) [entry]\nnative-link: wrote proof object 20524 bytes, 742 reloc(s) -> /var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.proof.o\n"
+      },
+      "scratch": "/var/tmp/kprog-tmp/perf/check3-oom-20261130",
+      "raw": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130"
+    },
+    "flags": [
+      "-w",
+      "-g",
+      "-O2",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/include/uapi",
+      "-I",
+      "/workspaces/repository/vendor/libbpf/src",
+      "--sysroot=/workspaces/repository/.cache/qemu-arm64-root",
+      "-I",
+      "/workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu"
+    ],
+    "compiler_sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+    "phase": "backend",
+    "child_pid": 136657,
+    "outputs": {
+      "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.c": {
+        "bytes": 1059905,
+        "sha256": "791ef2a49c3dfff821f9cb08e92dac8e26d62ff6242686a4308a91fdde8486b8"
+      },
+      "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.frontend.bc": {
+        "bytes": 20781336,
+        "sha256": "6671d1f6b6af0f60bffb207d8ac959b5e927e77a6ce3c5623667f1b407d26653"
+      },
+      "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.bpf.o": {
+        "bytes": 3553680,
+        "sha256": "7e7810ecdea1fc32fec8f22247bdb7f964ffb7d7cf065790bfdb3347d9f4adfa"
+      },
+      "/var/tmp/kprog-tmp/perf/check3-oom-20261130/trusted_arm64.proof.o": {
+        "bytes": 681464,
+        "sha256": "f66d94d3fa86965edc1aa081e9445f63d9d1f920227d48d18e7f0142802118d3"
+      }
+    },
+    "finished_at": "2026-11-30T16:19:15.832034+00:00",
+    "inputs_after": {
+      "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
+      "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+      "kprog/arm64/arm64_sim_local_bpf.h": "6f622405995df290442113cb1854bb531532af732bff419a6d9947dc093e2c0c",
+      "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
+      "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "c9166dc65952e310115edd7342f18b44420864579ae5b334ae8ba2b14fecb1db",
+      "kprog/arm64/micro-prog/generated_arm64_cc_decode.py": "da883b8b8f40516b8cfe88cc08adaed1e66376cee82787a91715b8c459e29511",
+      "kprog/arm64/micro-prog/generated_arm64_decode.py": "2a2ae48c6b70328e5a389adb91a9503cdbc856c85d390d6b1c81e291d27d36d2",
+      "kprog/arm64/micro-prog/generated_arm64_helper_idents.py": "3e115004d8a313b932b9497432083ace190d8629b2ec22fd80d071aca042af90",
+      "kprog/arm64/micro-prog/test_read_recovery.py": "7e9f9e76fe64950da84abad55dfab7ab756ae1413a317e294f6de09cb84cac58",
+      "kprog/arm64/trusted_specializer.py": "06a7e43ebfa1cca9ff041161a15a01b0f499bcb08f3329201357993599beac34",
+      "kprog/stock-path/bin/clang": "a33c492fe50fe646bdcc4b263d1ada44e6d6eb8f46236c47ca0f8158b440b8ed",
+      "kprog/stock-path/collect_final.py": "e6b6c2c8001a708f03d757ff6c2de0c689c387b4d498b2b41b746061450d73a7",
+      "kprog/stock-path/include/observation_stack_mask.h": "664e49f8aa97b9abb3f71886a30a44c39c18279f02c3409e4217da6cc9c92473",
+      "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+      "kprog/stock-path/module/native_lab_helper_query.h": "06aa53393970fc2caa92230d9b157c7969c1fae5b3f431dbf8d0ebceea82227c",
+      "kprog/stock-path/module/native_lab_helper_query_impl.h": "35775e74dd03ce1c4266f72cbace9639590eeccf80bfe8f9e64a799b0fe5bb72",
+      "kprog/stock-path/module/native_lab_trusted.h": "cce23fe831cba31c32fcc384fc41155651cdd5c35f759322d4c418220bb18e5a",
+      "kprog/stock-path/module/native_lab_trusted_wire.h": "a1809ba647581c61648eaea752338268bbb769aa50706216eb37b8ef4a4cc6ab",
+      "kprog/stock-path/run_safety.py": "2ae84ad18f2e32ba3eba7804a6d0457cadf8e3b40c4cd025984e1a888e650cea",
+      "kprog/trusted_generation.py": "bc12d5bf747b8c6242917ec028762ad93ef8407ca93bc28252451f5bb9b92fbf"
+    },
+    "inputs_unchanged": true,
+    "archive": {
+      "path": "/workspaces/kprog-raw/perf/arm64-offstack-20261130/check3-oom-einval-20261130/stack-pointer-switch-candidate/switch-candidate-artifacts.tar.gz",
+      "bytes": 9834920,
+      "sha256": "93efeb4d522717ab4515bc42b9b063ae91a5c6a55e145c2dcf46cde80cdbb4e6"
+    }
+  },
+  "actual_bpf_elf": {
+    "machine": "EM_BPF",
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 184
+      },
+      {
+        "name": "perf_event/unwind_native",
+        "bytes": 414352
+      },
+      {
+        "name": ".BTF",
+        "bytes": 2937
+      },
+      {
+        "name": ".BTF.ext",
+        "bytes": 527272
+      }
+    ],
+    "program_symbols": [
+      "arm64_sim_bpf_probe_load_into",
+      "trusted_arm64_arm64_sim_xdp"
+    ]
+  },
+  "frontend_peak_gib": 15.929306030273438,
+  "budget": "16703088KiB frontend peak exceeds8388608KiB frozen8GiB beforeguest/app memory",
+  "independent_acceptance": {
+    "archive_sha256": "93efeb4d522717ab4515bc42b9b063ae91a5c6a55e145c2dcf46cde80cdbb4e6",
+    "archive_bytes": 9834920,
+    "readback_members": [
+      "trusted_arm64.bpf.c",
+      "trusted_arm64.bpf.frontend.bc",
+      "trusted_arm64.bpf.o",
+      "trusted_arm64.proof.o",
+      "receipts/candidate-input.bpf.c.gz",
+      "receipts/candidate-selector.h",
+      "receipts/compile-real-switch-candidate.py",
+      "receipts/frontend.stderr",
+      "receipts/frontend.rusage.json",
+      "receipts/backend.rusage.json"
+    ],
+    "all_recorded_outputs_equal_saved_and_current": true,
+    "actual_stdin_gzip_sha_verified": true,
+    "inputs_unchanged": true
+  },
+  "comparison_limit": "O2 switch candidate versus O1 baseline differs in optimizer level; not a controlled numerical estimate of switch overhead. Its absolute peak alone rejects it as8Gfix.",
+  "scope": "No production header/generator/FORMAL/compiler policy/P/image/kernel/module/init/framework/guestmemory changes. Compile success is not B stock-verifier pass.",
+  "next": "Latest16:17Z order: Cilium packet-bound class first, then exclusive loops, stack writes, memory, unresolved calls, readonly, unbounded, jump sequence, context. No further memory-only candidate beforehigherpriority classes."
+}
