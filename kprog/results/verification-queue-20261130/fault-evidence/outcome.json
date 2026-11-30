@@ -1,0 +1,3356 @@
+{
+  "source_commit": "0388e9915b614d83b30bbda1d3ba0acd459addbc",
+  "collected_at": "2026-11-30T04:43:54Z",
+  "completed_requests": 5,
+  "stock_passed": 2,
+  "native_installed": 5,
+  "requests": [
+    {
+      "request_id": 1,
+      "entry": "event_exit_acct_process",
+      "source_prog_id": 330,
+      "native_prog_id": 336,
+      "b_generated": true,
+      "b_stock_passed": true,
+      "phase": "load-direct",
+      "execution_path": "checked-sim-c",
+      "started": "2026-11-30T03:19:25.136942+00:00",
+      "finished": "2026-11-30T03:19:31.255880+00:00",
+      "plan_member": "request/generated/kernel-link/134ad9bda5ae20c5.tmp.2022.link-plan.json",
+      "helper_count": 98,
+      "zero_helpers": [],
+      "zero_lookup_targets": [],
+      "zero_required_percpu_bases": [],
+      "zero_map_operations": [],
+      "neutral_map_placeholders": [
+        {
+          "name": "execve_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stat",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stats",
+          "addr": 0
+        },
+        {
+          "name": "exit_heap_map",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspec",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspecified_input",
+          "addr": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_parents_bin",
+          "addr": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "addr": 0
+        },
+        {
+          "name": "tg_stats_map",
+          "addr": 0
+        }
+      ],
+      "map_patches": [
+        "execve_map\t35",
+        "exit_heap_map\t103",
+        "tg_conf_map\t271",
+        "tcpmon_map\t332",
+        "tg_stats_map\t384",
+        "tg_rb_events\t480",
+        "tg_stats_map\t525",
+        "execve_map\t691",
+        "execve_map_stats\t723",
+        "execve_map_stats\t787",
+        "tg_parents_bin\t841"
+      ],
+      "lookup_maps": [
+        {
+          "name": "execve_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "execve_map"
+        },
+        {
+          "name": "execve_map_stat",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stat"
+        },
+        {
+          "name": "execve_map_stats",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stats"
+        },
+        {
+          "name": "exit_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "exit_heap_map"
+        },
+        {
+          "name": "kprog_unspec",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "kprog_unspec"
+        },
+        {
+          "name": "tcpmon_map",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tcpmon_map"
+        },
+        {
+          "name": "tg_conf_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 48,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "tg_conf_map"
+        },
+        {
+          "name": "tg_parents_bin",
+          "kind": "lru_hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 35,
+          "percpu_base_addr": 0,
+          "map_name": "tg_parents_bin"
+        },
+        {
+          "name": "tg_rb_events",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_rb_events"
+        },
+        {
+          "name": "tg_stats_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_stats_map"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "__native_prog_type",
+          "addr": 2
+        },
+        {
+          "name": "__native_x86_bpf_map_max_entries_offset",
+          "addr": 68
+        },
+        {
+          "name": "__native_x86_bpf_array_ptrs_offset",
+          "addr": 304
+        },
+        {
+          "name": "__native_x86_bpf_prog_bpf_func_offset",
+          "addr": 72
+        },
+        {
+          "name": "__native_x86_tail_call_offset",
+          "addr": 12
+        },
+        {
+          "name": "__native_x86_this_cpu_off",
+          "addr": 18446744072118534184
+        },
+        {
+          "name": "ktime_get_mono_fast_ns",
+          "addr": 18446744072069288880
+        },
+        {
+          "name": "jiffies_64",
+          "addr": 18446744072098978304
+        },
+        {
+          "name": "copy_from_user_nofault",
+          "addr": 18446744072070885440
+        },
+        {
+          "name": "copy_from_kernel_nofault",
+          "addr": 18446744072070885808
+        },
+        {
+          "name": "bpf_map_lookup_elem",
+          "addr": 18446744072070335008
+        },
+        {
+          "name": "bpf_map_update_elem",
+          "addr": 18446744072070335056
+        },
+        {
+          "name": "bpf_map_delete_elem",
+          "addr": 18446744072070335104
+        },
+        {
+          "name": "bpf_probe_read",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_probe_read_compat",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_ktime_get_ns",
+          "addr": 18446744072070336080
+        },
+        {
+          "name": "bpf_trace_printk",
+          "addr": 18446744072069993952
+        },
+        {
+          "name": "bpf_get_prandom_u32",
+          "addr": 18446744072070099552
+        },
+        {
+          "name": "bpf_get_smp_processor_id",
+          "addr": 18446744072070335344
+        },
+        {
+          "name": "bpf_tail_call",
+          "addr": 16045481047391005599
+        },
+        {
+          "name": "bpf_get_current_pid_tgid",
+          "addr": 18446744072070335840
+        },
+        {
+          "name": "bpf_get_current_uid_gid",
+          "addr": 18446744072070336304
+        },
+        {
+          "name": "bpf_get_current_comm",
+          "addr": 18446744072070336416
+        },
+        {
+          "name": "bpf_get_cgroup_classid",
+          "addr": 18446744072079423904
+        },
+        {
+          "name": "bpf_perf_event_read",
+          "addr": 18446744072069987648
+        },
+        {
+          "name": "bpf_perf_event_output",
+          "addr": 18446744072069994704
+        },
+        {
+          "name": "bpf_get_stackid",
+          "addr": 18446744072070605408
+        },
+        {
+          "name": "bpf_get_current_task",
+          "addr": 18446744072069984016
+        },
+        {
+          "name": "bpf_probe_write_user",
+          "addr": 18446744072069986928
+        },
+        {
+          "name": "bpf_current_task_under_cgroup",
+          "addr": 18446744072070335920
+        },
+        {
+          "name": "bpf_get_numa_node_id",
+          "addr": 18446744072070335392
+        },
+        {
+          "name": "bpf_probe_read_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_probe_read_compat_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_perf_event_read_value",
+          "addr": 18446744072069987824
+        },
+        {
+          "name": "bpf_override_return",
+          "addr": 18446744072069986512
+        },
+        {
+          "name": "bpf_get_stack",
+          "addr": 18446744072070606656
+        },
+        {
+          "name": "bpf_get_current_cgroup_id",
+          "addr": 18446744072070341552
+        },
+        {
+          "name": "bpf_map_push_elem",
+          "addr": 18446744072070335152
+        },
+        {
+          "name": "bpf_map_pop_elem",
+          "addr": 18446744072070335200
+        },
+        {
+          "name": "bpf_map_peek_elem",
+          "addr": 18446744072070335248
+        },
+        {
+          "name": "bpf_spin_lock",
+          "addr": 18446744072070342240
+        },
+        {
+          "name": "bpf_spin_unlock",
+          "addr": 18446744072070342464
+        },
+        {
+          "name": "bpf_strtol",
+          "addr": 18446744072070337264
+        },
+        {
+          "name": "bpf_strtoul",
+          "addr": 18446744072070337136
+        },
+        {
+          "name": "bpf_send_signal",
+          "addr": 18446744072069991504
+        },
+        {
+          "name": "bpf_probe_read_user",
+          "addr": 18446744072069986544
+        },
+        {
+          "name": "bpf_probe_read_kernel",
+          "addr": 18446744072069986736
+        },
+        {
+          "name": "bpf_probe_read_user_str",
+          "addr": 18446744072069986640
+        },
+        {
+          "name": "bpf_probe_read_kernel_str",
+          "addr": 18446744072069986832
+        },
+        {
+          "name": "bpf_send_signal_thread",
+          "addr": 18446744072069991552
+        },
+        {
+          "name": "bpf_jiffies64",
+          "addr": 18446744072070335440
+        },
+        {
+          "name": "bpf_get_ns_current_pid_tgid",
+          "addr": 18446744072070337456
+        },
+        {
+          "name": "bpf_get_current_ancestor_cgroup_id",
+          "addr": 18446744072070336608
+        },
+        {
+          "name": "bpf_ktime_get_boot_ns",
+          "addr": 18446744072070336112
+        },
+        {
+          "name": "bpf_ringbuf_output",
+          "addr": 18446744072070439200
+        },
+        {
+          "name": "bpf_ringbuf_reserve",
+          "addr": 18446744072070439024
+        },
+        {
+          "name": "bpf_ringbuf_submit",
+          "addr": 18446744072070440960
+        },
+        {
+          "name": "bpf_ringbuf_discard",
+          "addr": 18446744072070441088
+        },
+        {
+          "name": "bpf_ringbuf_query",
+          "addr": 18446744072070437952
+        },
+        {
+          "name": "bpf_get_task_stack",
+          "addr": 18446744072070607264
+        },
+        {
+          "name": "bpf_copy_from_user",
+          "addr": 18446744072070337760
+        },
+        {
+          "name": "bpf_snprintf_btf",
+          "addr": 18446744072069988112
+        },
+        {
+          "name": "bpf_per_cpu_ptr",
+          "addr": 18446744072070335488
+        },
+        {
+          "name": "bpf_this_cpu_ptr",
+          "addr": 18446744072070335552
+        },
+        {
+          "name": "bpf_task_storage_get",
+          "addr": 18446744072070451408
+        },
+        {
+          "name": "bpf_task_storage_delete",
+          "addr": 18446744072070451664
+        },
+        {
+          "name": "bpf_get_current_task_btf",
+          "addr": 18446744072069990656
+        },
+        {
+          "name": "bpf_for_each_map_elem",
+          "addr": 18446744072070376160
+        },
+        {
+          "name": "bpf_snprintf",
+          "addr": 18446744072070346864
+        },
+        {
+          "name": "bpf_timer_init",
+          "addr": 18446744072070343584
+        },
+        {
+          "name": "bpf_timer_set_callback",
+          "addr": 18446744072070338400
+        },
+        {
+          "name": "bpf_timer_start",
+          "addr": 18446744072070343664
+        },
+        {
+          "name": "bpf_timer_cancel",
+          "addr": 18446744072070342880
+        },
+        {
+          "name": "bpf_get_func_ip",
+          "addr": 18446744072069990368
+        },
+        {
+          "name": "bpf_get_attach_cookie",
+          "addr": 18446744072069984112
+        },
+        {
+          "name": "bpf_task_pt_regs",
+          "addr": 18446744072069984048
+        },
+        {
+          "name": "bpf_get_branch_snapshot",
+          "addr": 18446744072069988320
+        },
+        {
+          "name": "bpf_trace_vprintk",
+          "addr": 18446744072069987056
+        },
+        {
+          "name": "bpf_find_vma",
+          "addr": 18446744072070383024
+        },
+        {
+          "name": "bpf_loop",
+          "addr": 18446744072070376208
+        },
+        {
+          "name": "bpf_strncmp",
+          "addr": 18446744072070337408
+        },
+        {
+          "name": "bpf_copy_from_user_task",
+          "addr": 18446744072070337904
+        },
+        {
+          "name": "bpf_kptr_xchg",
+          "addr": 18446744072070335808
+        },
+        {
+          "name": "bpf_map_lookup_percpu_elem",
+          "addr": 18446744072070335296
+        },
+        {
+          "name": "bpf_dynptr_from_mem",
+          "addr": 18446744072070347712
+        },
+        {
+          "name": "bpf_ringbuf_reserve_dynptr",
+          "addr": 18446744072070439328
+        },
+        {
+          "name": "bpf_ringbuf_submit_dynptr",
+          "addr": 18446744072070441376
+        },
+        {
+          "name": "bpf_ringbuf_discard_dynptr",
+          "addr": 18446744072070441216
+        },
+        {
+          "name": "bpf_dynptr_read",
+          "addr": 18446744072070342832
+        },
+        {
+          "name": "bpf_dynptr_write",
+          "addr": 18446744072070348080
+        },
+        {
+          "name": "bpf_dynptr_data",
+          "addr": 18446744072070342320
+        },
+        {
+          "name": "bpf_ktime_get_tai_ns",
+          "addr": 18446744072070336272
+        },
+        {
+          "name": "bpf_user_ringbuf_drain",
+          "addr": 18446744072070439504
+        },
+        {
+          "name": "bpf_cgrp_storage_get",
+          "addr": 18446744072070609360
+        },
+        {
+          "name": "bpf_cgrp_storage_delete",
+          "addr": 18446744072070609792
+        },
+        {
+          "name": "memset",
+          "addr": 18446744072082182816
+        },
+        {
+          "name": "memcpy",
+          "addr": 18446744072082182016
+        },
+        {
+          "name": "memmove",
+          "addr": 18446744072082182368
+        }
+      ],
+      "disassembly": "fault-evidence/1.disassembly.txt"
+    },
+    {
+      "request_id": 2,
+      "entry": "event_exit_disassociate_ctty",
+      "source_prog_id": 337,
+      "native_prog_id": 343,
+      "b_generated": true,
+      "b_stock_passed": true,
+      "phase": "load-direct",
+      "execution_path": "checked-sim-c",
+      "started": "2026-11-30T03:19:31.278017+00:00",
+      "finished": "2026-11-30T03:19:35.984855+00:00",
+      "plan_member": "request/generated/kernel-link/8d695a026a8d904f.tmp.2040.link-plan.json",
+      "helper_count": 98,
+      "zero_helpers": [],
+      "zero_lookup_targets": [],
+      "zero_required_percpu_bases": [],
+      "zero_map_operations": [],
+      "neutral_map_placeholders": [
+        {
+          "name": "execve_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stat",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stats",
+          "addr": 0
+        },
+        {
+          "name": "exit_heap_map",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspec",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspecified_input",
+          "addr": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_parents_bin",
+          "addr": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "addr": 0
+        },
+        {
+          "name": "tg_stats_map",
+          "addr": 0
+        }
+      ],
+      "map_patches": [
+        "execve_map\t45",
+        "exit_heap_map\t113",
+        "tg_conf_map\t281",
+        "tcpmon_map\t342",
+        "tg_stats_map\t394",
+        "tg_rb_events\t490",
+        "tg_stats_map\t535",
+        "execve_map\t701",
+        "execve_map_stats\t733",
+        "execve_map_stats\t797",
+        "tg_parents_bin\t851"
+      ],
+      "lookup_maps": [
+        {
+          "name": "execve_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "execve_map"
+        },
+        {
+          "name": "execve_map_stat",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stat"
+        },
+        {
+          "name": "execve_map_stats",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stats"
+        },
+        {
+          "name": "exit_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "exit_heap_map"
+        },
+        {
+          "name": "kprog_unspec",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "kprog_unspec"
+        },
+        {
+          "name": "tcpmon_map",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tcpmon_map"
+        },
+        {
+          "name": "tg_conf_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 48,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "tg_conf_map"
+        },
+        {
+          "name": "tg_parents_bin",
+          "kind": "lru_hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 35,
+          "percpu_base_addr": 0,
+          "map_name": "tg_parents_bin"
+        },
+        {
+          "name": "tg_rb_events",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_rb_events"
+        },
+        {
+          "name": "tg_stats_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_stats_map"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "__native_prog_type",
+          "addr": 2
+        },
+        {
+          "name": "__native_x86_bpf_map_max_entries_offset",
+          "addr": 68
+        },
+        {
+          "name": "__native_x86_bpf_array_ptrs_offset",
+          "addr": 304
+        },
+        {
+          "name": "__native_x86_bpf_prog_bpf_func_offset",
+          "addr": 72
+        },
+        {
+          "name": "__native_x86_tail_call_offset",
+          "addr": 12
+        },
+        {
+          "name": "__native_x86_this_cpu_off",
+          "addr": 18446744072118534184
+        },
+        {
+          "name": "ktime_get_mono_fast_ns",
+          "addr": 18446744072069288880
+        },
+        {
+          "name": "jiffies_64",
+          "addr": 18446744072098978304
+        },
+        {
+          "name": "copy_from_user_nofault",
+          "addr": 18446744072070885440
+        },
+        {
+          "name": "copy_from_kernel_nofault",
+          "addr": 18446744072070885808
+        },
+        {
+          "name": "bpf_map_lookup_elem",
+          "addr": 18446744072070335008
+        },
+        {
+          "name": "bpf_map_update_elem",
+          "addr": 18446744072070335056
+        },
+        {
+          "name": "bpf_map_delete_elem",
+          "addr": 18446744072070335104
+        },
+        {
+          "name": "bpf_probe_read",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_probe_read_compat",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_ktime_get_ns",
+          "addr": 18446744072070336080
+        },
+        {
+          "name": "bpf_trace_printk",
+          "addr": 18446744072069993952
+        },
+        {
+          "name": "bpf_get_prandom_u32",
+          "addr": 18446744072070099552
+        },
+        {
+          "name": "bpf_get_smp_processor_id",
+          "addr": 18446744072070335344
+        },
+        {
+          "name": "bpf_tail_call",
+          "addr": 16045481047391005599
+        },
+        {
+          "name": "bpf_get_current_pid_tgid",
+          "addr": 18446744072070335840
+        },
+        {
+          "name": "bpf_get_current_uid_gid",
+          "addr": 18446744072070336304
+        },
+        {
+          "name": "bpf_get_current_comm",
+          "addr": 18446744072070336416
+        },
+        {
+          "name": "bpf_get_cgroup_classid",
+          "addr": 18446744072079423904
+        },
+        {
+          "name": "bpf_perf_event_read",
+          "addr": 18446744072069987648
+        },
+        {
+          "name": "bpf_perf_event_output",
+          "addr": 18446744072069994704
+        },
+        {
+          "name": "bpf_get_stackid",
+          "addr": 18446744072070605408
+        },
+        {
+          "name": "bpf_get_current_task",
+          "addr": 18446744072069984016
+        },
+        {
+          "name": "bpf_probe_write_user",
+          "addr": 18446744072069986928
+        },
+        {
+          "name": "bpf_current_task_under_cgroup",
+          "addr": 18446744072070335920
+        },
+        {
+          "name": "bpf_get_numa_node_id",
+          "addr": 18446744072070335392
+        },
+        {
+          "name": "bpf_probe_read_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_probe_read_compat_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_perf_event_read_value",
+          "addr": 18446744072069987824
+        },
+        {
+          "name": "bpf_override_return",
+          "addr": 18446744072069986512
+        },
+        {
+          "name": "bpf_get_stack",
+          "addr": 18446744072070606656
+        },
+        {
+          "name": "bpf_get_current_cgroup_id",
+          "addr": 18446744072070341552
+        },
+        {
+          "name": "bpf_map_push_elem",
+          "addr": 18446744072070335152
+        },
+        {
+          "name": "bpf_map_pop_elem",
+          "addr": 18446744072070335200
+        },
+        {
+          "name": "bpf_map_peek_elem",
+          "addr": 18446744072070335248
+        },
+        {
+          "name": "bpf_spin_lock",
+          "addr": 18446744072070342240
+        },
+        {
+          "name": "bpf_spin_unlock",
+          "addr": 18446744072070342464
+        },
+        {
+          "name": "bpf_strtol",
+          "addr": 18446744072070337264
+        },
+        {
+          "name": "bpf_strtoul",
+          "addr": 18446744072070337136
+        },
+        {
+          "name": "bpf_send_signal",
+          "addr": 18446744072069991504
+        },
+        {
+          "name": "bpf_probe_read_user",
+          "addr": 18446744072069986544
+        },
+        {
+          "name": "bpf_probe_read_kernel",
+          "addr": 18446744072069986736
+        },
+        {
+          "name": "bpf_probe_read_user_str",
+          "addr": 18446744072069986640
+        },
+        {
+          "name": "bpf_probe_read_kernel_str",
+          "addr": 18446744072069986832
+        },
+        {
+          "name": "bpf_send_signal_thread",
+          "addr": 18446744072069991552
+        },
+        {
+          "name": "bpf_jiffies64",
+          "addr": 18446744072070335440
+        },
+        {
+          "name": "bpf_get_ns_current_pid_tgid",
+          "addr": 18446744072070337456
+        },
+        {
+          "name": "bpf_get_current_ancestor_cgroup_id",
+          "addr": 18446744072070336608
+        },
+        {
+          "name": "bpf_ktime_get_boot_ns",
+          "addr": 18446744072070336112
+        },
+        {
+          "name": "bpf_ringbuf_output",
+          "addr": 18446744072070439200
+        },
+        {
+          "name": "bpf_ringbuf_reserve",
+          "addr": 18446744072070439024
+        },
+        {
+          "name": "bpf_ringbuf_submit",
+          "addr": 18446744072070440960
+        },
+        {
+          "name": "bpf_ringbuf_discard",
+          "addr": 18446744072070441088
+        },
+        {
+          "name": "bpf_ringbuf_query",
+          "addr": 18446744072070437952
+        },
+        {
+          "name": "bpf_get_task_stack",
+          "addr": 18446744072070607264
+        },
+        {
+          "name": "bpf_copy_from_user",
+          "addr": 18446744072070337760
+        },
+        {
+          "name": "bpf_snprintf_btf",
+          "addr": 18446744072069988112
+        },
+        {
+          "name": "bpf_per_cpu_ptr",
+          "addr": 18446744072070335488
+        },
+        {
+          "name": "bpf_this_cpu_ptr",
+          "addr": 18446744072070335552
+        },
+        {
+          "name": "bpf_task_storage_get",
+          "addr": 18446744072070451408
+        },
+        {
+          "name": "bpf_task_storage_delete",
+          "addr": 18446744072070451664
+        },
+        {
+          "name": "bpf_get_current_task_btf",
+          "addr": 18446744072069990656
+        },
+        {
+          "name": "bpf_for_each_map_elem",
+          "addr": 18446744072070376160
+        },
+        {
+          "name": "bpf_snprintf",
+          "addr": 18446744072070346864
+        },
+        {
+          "name": "bpf_timer_init",
+          "addr": 18446744072070343584
+        },
+        {
+          "name": "bpf_timer_set_callback",
+          "addr": 18446744072070338400
+        },
+        {
+          "name": "bpf_timer_start",
+          "addr": 18446744072070343664
+        },
+        {
+          "name": "bpf_timer_cancel",
+          "addr": 18446744072070342880
+        },
+        {
+          "name": "bpf_get_func_ip",
+          "addr": 18446744072069990368
+        },
+        {
+          "name": "bpf_get_attach_cookie",
+          "addr": 18446744072069984112
+        },
+        {
+          "name": "bpf_task_pt_regs",
+          "addr": 18446744072069984048
+        },
+        {
+          "name": "bpf_get_branch_snapshot",
+          "addr": 18446744072069988320
+        },
+        {
+          "name": "bpf_trace_vprintk",
+          "addr": 18446744072069987056
+        },
+        {
+          "name": "bpf_find_vma",
+          "addr": 18446744072070383024
+        },
+        {
+          "name": "bpf_loop",
+          "addr": 18446744072070376208
+        },
+        {
+          "name": "bpf_strncmp",
+          "addr": 18446744072070337408
+        },
+        {
+          "name": "bpf_copy_from_user_task",
+          "addr": 18446744072070337904
+        },
+        {
+          "name": "bpf_kptr_xchg",
+          "addr": 18446744072070335808
+        },
+        {
+          "name": "bpf_map_lookup_percpu_elem",
+          "addr": 18446744072070335296
+        },
+        {
+          "name": "bpf_dynptr_from_mem",
+          "addr": 18446744072070347712
+        },
+        {
+          "name": "bpf_ringbuf_reserve_dynptr",
+          "addr": 18446744072070439328
+        },
+        {
+          "name": "bpf_ringbuf_submit_dynptr",
+          "addr": 18446744072070441376
+        },
+        {
+          "name": "bpf_ringbuf_discard_dynptr",
+          "addr": 18446744072070441216
+        },
+        {
+          "name": "bpf_dynptr_read",
+          "addr": 18446744072070342832
+        },
+        {
+          "name": "bpf_dynptr_write",
+          "addr": 18446744072070348080
+        },
+        {
+          "name": "bpf_dynptr_data",
+          "addr": 18446744072070342320
+        },
+        {
+          "name": "bpf_ktime_get_tai_ns",
+          "addr": 18446744072070336272
+        },
+        {
+          "name": "bpf_user_ringbuf_drain",
+          "addr": 18446744072070439504
+        },
+        {
+          "name": "bpf_cgrp_storage_get",
+          "addr": 18446744072070609360
+        },
+        {
+          "name": "bpf_cgrp_storage_delete",
+          "addr": 18446744072070609792
+        },
+        {
+          "name": "memset",
+          "addr": 18446744072082182816
+        },
+        {
+          "name": "memcpy",
+          "addr": 18446744072082182016
+        },
+        {
+          "name": "memmove",
+          "addr": 18446744072082182368
+        }
+      ],
+      "disassembly": "fault-evidence/2.disassembly.txt"
+    },
+    {
+      "request_id": 3,
+      "entry": "event_wake_up_new_task",
+      "source_prog_id": 344,
+      "native_prog_id": 349,
+      "b_generated": true,
+      "b_stock_passed": false,
+      "phase": "load-direct",
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:36.006350+00:00",
+      "finished": "2026-11-30T03:19:43.086047+00:00",
+      "plan_member": "request/generated/kernel-link/2afd3c45841d3d34.tmp.2058.link-plan.json",
+      "helper_count": 98,
+      "zero_helpers": [],
+      "zero_lookup_targets": [],
+      "zero_required_percpu_bases": [],
+      "zero_map_operations": [],
+      "neutral_map_placeholders": [
+        {
+          "name": "cgroup_rate_map",
+          "addr": 0
+        },
+        {
+          "name": "cgroup_rate_opt",
+          "addr": 0
+        },
+        {
+          "name": "cgroup_rate_options_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stat",
+          "addr": 0
+        },
+        {
+          "name": "execve_map_stats",
+          "addr": 0
+        },
+        {
+          "name": "execve_val",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspec",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspecified_input",
+          "addr": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_cgtracker_ma",
+          "addr": 0
+        },
+        {
+          "name": "tg_cgtracker_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "addr": 0
+        },
+        {
+          "name": "tg_stats_map",
+          "addr": 0
+        },
+        {
+          "name": "throttle_heap_m",
+          "addr": 0
+        },
+        {
+          "name": "throttle_heap_map",
+          "addr": 0
+        }
+      ],
+      "map_patches": [
+        "execve_map\t101",
+        "execve_map\t157",
+        "execve_map\t419",
+        "execve_map\t515",
+        "execve_map\t610",
+        "execve_val\t675",
+        "execve_map\t748",
+        "tg_conf_map\t1250",
+        "tg_cgtracker_map\t1398",
+        "execve_map_stats\t1452",
+        "execve_map\t1506",
+        "cgroup_rate_options_map\t1950",
+        "cgroup_rate_map\t2014",
+        "cgroup_rate_map\t2205",
+        "throttle_heap_map\t2344",
+        "tg_conf_map\t2448",
+        "tcpmon_map\t2509",
+        "tg_stats_map\t2561",
+        "tg_rb_events\t2657",
+        "tg_stats_map\t2702",
+        "tg_conf_map\t2881",
+        "tcpmon_map\t2940",
+        "tg_stats_map\t2994",
+        "tg_rb_events\t3090",
+        "tg_stats_map\t3137"
+      ],
+      "lookup_maps": [
+        {
+          "name": "cgroup_rate_map",
+          "kind": "percpu_hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "cgroup_rate_map"
+        },
+        {
+          "name": "cgroup_rate_opt",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 16,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "cgroup_rate_opt"
+        },
+        {
+          "name": "cgroup_rate_options_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 16,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "cgroup_rate_options_map"
+        },
+        {
+          "name": "execve_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "execve_map"
+        },
+        {
+          "name": "execve_map_stat",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stat"
+        },
+        {
+          "name": "execve_map_stats",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 3,
+          "elem_size": 8,
+          "index_mask": 3,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_map_stats"
+        },
+        {
+          "name": "execve_val",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_val"
+        },
+        {
+          "name": "kprog_unspec",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "kprog_unspec"
+        },
+        {
+          "name": "tcpmon_map",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tcpmon_map"
+        },
+        {
+          "name": "tg_cgtracker_ma",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_cgtracker_ma"
+        },
+        {
+          "name": "tg_cgtracker_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_cgtracker_map"
+        },
+        {
+          "name": "tg_conf_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 48,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "tg_conf_map"
+        },
+        {
+          "name": "tg_rb_events",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_rb_events"
+        },
+        {
+          "name": "tg_stats_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_stats_map"
+        },
+        {
+          "name": "throttle_heap_m",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "throttle_heap_m"
+        },
+        {
+          "name": "throttle_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "throttle_heap_map"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "__native_prog_type",
+          "addr": 2
+        },
+        {
+          "name": "__native_x86_bpf_map_max_entries_offset",
+          "addr": 68
+        },
+        {
+          "name": "__native_x86_bpf_array_ptrs_offset",
+          "addr": 304
+        },
+        {
+          "name": "__native_x86_bpf_prog_bpf_func_offset",
+          "addr": 72
+        },
+        {
+          "name": "__native_x86_tail_call_offset",
+          "addr": 12
+        },
+        {
+          "name": "__native_x86_this_cpu_off",
+          "addr": 18446744072118534184
+        },
+        {
+          "name": "ktime_get_mono_fast_ns",
+          "addr": 18446744072069288880
+        },
+        {
+          "name": "jiffies_64",
+          "addr": 18446744072098978304
+        },
+        {
+          "name": "copy_from_user_nofault",
+          "addr": 18446744072070885440
+        },
+        {
+          "name": "copy_from_kernel_nofault",
+          "addr": 18446744072070885808
+        },
+        {
+          "name": "bpf_map_lookup_elem",
+          "addr": 18446744072070335008
+        },
+        {
+          "name": "bpf_map_update_elem",
+          "addr": 18446744072070335056
+        },
+        {
+          "name": "bpf_map_delete_elem",
+          "addr": 18446744072070335104
+        },
+        {
+          "name": "bpf_probe_read",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_probe_read_compat",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_ktime_get_ns",
+          "addr": 18446744072070336080
+        },
+        {
+          "name": "bpf_trace_printk",
+          "addr": 18446744072069993952
+        },
+        {
+          "name": "bpf_get_prandom_u32",
+          "addr": 18446744072070099552
+        },
+        {
+          "name": "bpf_get_smp_processor_id",
+          "addr": 18446744072070335344
+        },
+        {
+          "name": "bpf_tail_call",
+          "addr": 16045481047391005599
+        },
+        {
+          "name": "bpf_get_current_pid_tgid",
+          "addr": 18446744072070335840
+        },
+        {
+          "name": "bpf_get_current_uid_gid",
+          "addr": 18446744072070336304
+        },
+        {
+          "name": "bpf_get_current_comm",
+          "addr": 18446744072070336416
+        },
+        {
+          "name": "bpf_get_cgroup_classid",
+          "addr": 18446744072079423904
+        },
+        {
+          "name": "bpf_perf_event_read",
+          "addr": 18446744072069987648
+        },
+        {
+          "name": "bpf_perf_event_output",
+          "addr": 18446744072069994704
+        },
+        {
+          "name": "bpf_get_stackid",
+          "addr": 18446744072070605408
+        },
+        {
+          "name": "bpf_get_current_task",
+          "addr": 18446744072069984016
+        },
+        {
+          "name": "bpf_probe_write_user",
+          "addr": 18446744072069986928
+        },
+        {
+          "name": "bpf_current_task_under_cgroup",
+          "addr": 18446744072070335920
+        },
+        {
+          "name": "bpf_get_numa_node_id",
+          "addr": 18446744072070335392
+        },
+        {
+          "name": "bpf_probe_read_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_probe_read_compat_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_perf_event_read_value",
+          "addr": 18446744072069987824
+        },
+        {
+          "name": "bpf_override_return",
+          "addr": 18446744072069986512
+        },
+        {
+          "name": "bpf_get_stack",
+          "addr": 18446744072070606656
+        },
+        {
+          "name": "bpf_get_current_cgroup_id",
+          "addr": 18446744072070341552
+        },
+        {
+          "name": "bpf_map_push_elem",
+          "addr": 18446744072070335152
+        },
+        {
+          "name": "bpf_map_pop_elem",
+          "addr": 18446744072070335200
+        },
+        {
+          "name": "bpf_map_peek_elem",
+          "addr": 18446744072070335248
+        },
+        {
+          "name": "bpf_spin_lock",
+          "addr": 18446744072070342240
+        },
+        {
+          "name": "bpf_spin_unlock",
+          "addr": 18446744072070342464
+        },
+        {
+          "name": "bpf_strtol",
+          "addr": 18446744072070337264
+        },
+        {
+          "name": "bpf_strtoul",
+          "addr": 18446744072070337136
+        },
+        {
+          "name": "bpf_send_signal",
+          "addr": 18446744072069991504
+        },
+        {
+          "name": "bpf_probe_read_user",
+          "addr": 18446744072069986544
+        },
+        {
+          "name": "bpf_probe_read_kernel",
+          "addr": 18446744072069986736
+        },
+        {
+          "name": "bpf_probe_read_user_str",
+          "addr": 18446744072069986640
+        },
+        {
+          "name": "bpf_probe_read_kernel_str",
+          "addr": 18446744072069986832
+        },
+        {
+          "name": "bpf_send_signal_thread",
+          "addr": 18446744072069991552
+        },
+        {
+          "name": "bpf_jiffies64",
+          "addr": 18446744072070335440
+        },
+        {
+          "name": "bpf_get_ns_current_pid_tgid",
+          "addr": 18446744072070337456
+        },
+        {
+          "name": "bpf_get_current_ancestor_cgroup_id",
+          "addr": 18446744072070336608
+        },
+        {
+          "name": "bpf_ktime_get_boot_ns",
+          "addr": 18446744072070336112
+        },
+        {
+          "name": "bpf_ringbuf_output",
+          "addr": 18446744072070439200
+        },
+        {
+          "name": "bpf_ringbuf_reserve",
+          "addr": 18446744072070439024
+        },
+        {
+          "name": "bpf_ringbuf_submit",
+          "addr": 18446744072070440960
+        },
+        {
+          "name": "bpf_ringbuf_discard",
+          "addr": 18446744072070441088
+        },
+        {
+          "name": "bpf_ringbuf_query",
+          "addr": 18446744072070437952
+        },
+        {
+          "name": "bpf_get_task_stack",
+          "addr": 18446744072070607264
+        },
+        {
+          "name": "bpf_copy_from_user",
+          "addr": 18446744072070337760
+        },
+        {
+          "name": "bpf_snprintf_btf",
+          "addr": 18446744072069988112
+        },
+        {
+          "name": "bpf_per_cpu_ptr",
+          "addr": 18446744072070335488
+        },
+        {
+          "name": "bpf_this_cpu_ptr",
+          "addr": 18446744072070335552
+        },
+        {
+          "name": "bpf_task_storage_get",
+          "addr": 18446744072070451408
+        },
+        {
+          "name": "bpf_task_storage_delete",
+          "addr": 18446744072070451664
+        },
+        {
+          "name": "bpf_get_current_task_btf",
+          "addr": 18446744072069990656
+        },
+        {
+          "name": "bpf_for_each_map_elem",
+          "addr": 18446744072070376160
+        },
+        {
+          "name": "bpf_snprintf",
+          "addr": 18446744072070346864
+        },
+        {
+          "name": "bpf_timer_init",
+          "addr": 18446744072070343584
+        },
+        {
+          "name": "bpf_timer_set_callback",
+          "addr": 18446744072070338400
+        },
+        {
+          "name": "bpf_timer_start",
+          "addr": 18446744072070343664
+        },
+        {
+          "name": "bpf_timer_cancel",
+          "addr": 18446744072070342880
+        },
+        {
+          "name": "bpf_get_func_ip",
+          "addr": 18446744072069990368
+        },
+        {
+          "name": "bpf_get_attach_cookie",
+          "addr": 18446744072069984112
+        },
+        {
+          "name": "bpf_task_pt_regs",
+          "addr": 18446744072069984048
+        },
+        {
+          "name": "bpf_get_branch_snapshot",
+          "addr": 18446744072069988320
+        },
+        {
+          "name": "bpf_trace_vprintk",
+          "addr": 18446744072069987056
+        },
+        {
+          "name": "bpf_find_vma",
+          "addr": 18446744072070383024
+        },
+        {
+          "name": "bpf_loop",
+          "addr": 18446744072070376208
+        },
+        {
+          "name": "bpf_strncmp",
+          "addr": 18446744072070337408
+        },
+        {
+          "name": "bpf_copy_from_user_task",
+          "addr": 18446744072070337904
+        },
+        {
+          "name": "bpf_kptr_xchg",
+          "addr": 18446744072070335808
+        },
+        {
+          "name": "bpf_map_lookup_percpu_elem",
+          "addr": 18446744072070335296
+        },
+        {
+          "name": "bpf_dynptr_from_mem",
+          "addr": 18446744072070347712
+        },
+        {
+          "name": "bpf_ringbuf_reserve_dynptr",
+          "addr": 18446744072070439328
+        },
+        {
+          "name": "bpf_ringbuf_submit_dynptr",
+          "addr": 18446744072070441376
+        },
+        {
+          "name": "bpf_ringbuf_discard_dynptr",
+          "addr": 18446744072070441216
+        },
+        {
+          "name": "bpf_dynptr_read",
+          "addr": 18446744072070342832
+        },
+        {
+          "name": "bpf_dynptr_write",
+          "addr": 18446744072070348080
+        },
+        {
+          "name": "bpf_dynptr_data",
+          "addr": 18446744072070342320
+        },
+        {
+          "name": "bpf_ktime_get_tai_ns",
+          "addr": 18446744072070336272
+        },
+        {
+          "name": "bpf_user_ringbuf_drain",
+          "addr": 18446744072070439504
+        },
+        {
+          "name": "bpf_cgrp_storage_get",
+          "addr": 18446744072070609360
+        },
+        {
+          "name": "bpf_cgrp_storage_delete",
+          "addr": 18446744072070609792
+        },
+        {
+          "name": "memset",
+          "addr": 18446744072082182816
+        },
+        {
+          "name": "memcpy",
+          "addr": 18446744072082182016
+        },
+        {
+          "name": "memmove",
+          "addr": 18446744072082182368
+        }
+      ],
+      "disassembly": "fault-evidence/3.disassembly.txt"
+    },
+    {
+      "request_id": 4,
+      "entry": "execve_send",
+      "source_prog_id": 350,
+      "native_prog_id": 355,
+      "b_generated": true,
+      "b_stock_passed": false,
+      "phase": "load-direct",
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:43.133272+00:00",
+      "finished": "2026-11-30T03:19:57.802943+00:00",
+      "plan_member": "request/generated/kernel-link/d8166c8480ac40a6.tmp.2078.link-plan.json",
+      "helper_count": 97,
+      "zero_helpers": [],
+      "zero_lookup_targets": [],
+      "zero_required_percpu_bases": [],
+      "zero_map_operations": [],
+      "neutral_map_placeholders": [
+        {
+          "name": ".rodata",
+          "addr": 0
+        },
+        {
+          "name": "buffer_heap_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_msg_heap",
+          "addr": 0
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspec",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspecified_input",
+          "addr": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_binary_heap",
+          "addr": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_errmetrics_m",
+          "addr": 0
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_mbset_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_parents_bin",
+          "addr": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "addr": 0
+        },
+        {
+          "name": "tg_stats_map",
+          "addr": 0
+        }
+      ],
+      "map_patches": [
+        "execve_msg_heap_map\t33",
+        "buffer_heap_map\t169",
+        "tg_errmetrics_map\t2147",
+        "tg_errmetrics_map\t2184",
+        "tg_errmetrics_map\t2429",
+        "tg_errmetrics_map\t2466",
+        "execve_map\t2557",
+        "tg_errmetrics_map\t3085",
+        "tg_errmetrics_map\t3315",
+        "tg_errmetrics_map\t3355",
+        "tg_errmetrics_map\t3406",
+        "tg_errmetrics_map\t3740",
+        "tg_errmetrics_map\t3777",
+        "execve_map\t3921",
+        "execve_map\t4030",
+        "execve_map\t4119",
+        "execve_map\t4203",
+        "tg_mbset_map\t4255",
+        "tg_conf_map\t4336",
+        "tcpmon_map\t4397",
+        "tg_stats_map\t4451",
+        "tg_rb_events\t4547",
+        "tg_stats_map\t4590"
+      ],
+      "lookup_maps": [
+        {
+          "name": ".rodata",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": ".rodata"
+        },
+        {
+          "name": "buffer_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "buffer_heap_map"
+        },
+        {
+          "name": "execve_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "execve_map"
+        },
+        {
+          "name": "execve_msg_heap",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_msg_heap"
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_msg_heap_map"
+        },
+        {
+          "name": "kprog_unspec",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "kprog_unspec"
+        },
+        {
+          "name": "tcpmon_map",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tcpmon_map"
+        },
+        {
+          "name": "tg_binary_heap",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_binary_heap"
+        },
+        {
+          "name": "tg_conf_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 48,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "tg_conf_map"
+        },
+        {
+          "name": "tg_errmetrics_m",
+          "kind": "call",
+          "target_addr": 18446744072070399088,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_errmetrics_m"
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "kind": "call",
+          "target_addr": 18446744072070399088,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_errmetrics_map"
+        },
+        {
+          "name": "tg_mbset_map",
+          "kind": "hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 304,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_mbset_map"
+        },
+        {
+          "name": "tg_parents_bin",
+          "kind": "lru_hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 35,
+          "percpu_base_addr": 0,
+          "map_name": "tg_parents_bin"
+        },
+        {
+          "name": "tg_rb_events",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_rb_events"
+        },
+        {
+          "name": "tg_stats_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_stats_map"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "__native_prog_type",
+          "addr": 5
+        },
+        {
+          "name": "__native_x86_bpf_map_max_entries_offset",
+          "addr": 68
+        },
+        {
+          "name": "__native_x86_bpf_array_ptrs_offset",
+          "addr": 304
+        },
+        {
+          "name": "__native_x86_bpf_prog_bpf_func_offset",
+          "addr": 72
+        },
+        {
+          "name": "__native_x86_tail_call_offset",
+          "addr": 12
+        },
+        {
+          "name": "__native_x86_this_cpu_off",
+          "addr": 18446744072118534184
+        },
+        {
+          "name": "ktime_get_mono_fast_ns",
+          "addr": 18446744072069288880
+        },
+        {
+          "name": "jiffies_64",
+          "addr": 18446744072098978304
+        },
+        {
+          "name": "copy_from_user_nofault",
+          "addr": 18446744072070885440
+        },
+        {
+          "name": "copy_from_kernel_nofault",
+          "addr": 18446744072070885808
+        },
+        {
+          "name": "bpf_map_lookup_elem",
+          "addr": 18446744072070335008
+        },
+        {
+          "name": "bpf_map_update_elem",
+          "addr": 18446744072070335056
+        },
+        {
+          "name": "bpf_map_delete_elem",
+          "addr": 18446744072070335104
+        },
+        {
+          "name": "bpf_probe_read",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_probe_read_compat",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_ktime_get_ns",
+          "addr": 18446744072070336080
+        },
+        {
+          "name": "bpf_trace_printk",
+          "addr": 18446744072069993952
+        },
+        {
+          "name": "bpf_get_prandom_u32",
+          "addr": 18446744072070099552
+        },
+        {
+          "name": "bpf_get_smp_processor_id",
+          "addr": 18446744072070335344
+        },
+        {
+          "name": "bpf_tail_call",
+          "addr": 16045481047391005599
+        },
+        {
+          "name": "bpf_get_current_pid_tgid",
+          "addr": 18446744072070335840
+        },
+        {
+          "name": "bpf_get_current_uid_gid",
+          "addr": 18446744072070336304
+        },
+        {
+          "name": "bpf_get_current_comm",
+          "addr": 18446744072070336416
+        },
+        {
+          "name": "bpf_get_cgroup_classid",
+          "addr": 18446744072079423904
+        },
+        {
+          "name": "bpf_perf_event_read",
+          "addr": 18446744072069987648
+        },
+        {
+          "name": "bpf_perf_event_output",
+          "addr": 18446744072069995200
+        },
+        {
+          "name": "bpf_get_stackid",
+          "addr": 18446744072069989232
+        },
+        {
+          "name": "bpf_get_current_task",
+          "addr": 18446744072069984016
+        },
+        {
+          "name": "bpf_probe_write_user",
+          "addr": 18446744072069986928
+        },
+        {
+          "name": "bpf_current_task_under_cgroup",
+          "addr": 18446744072070335920
+        },
+        {
+          "name": "bpf_get_numa_node_id",
+          "addr": 18446744072070335392
+        },
+        {
+          "name": "bpf_probe_read_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_probe_read_compat_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_perf_event_read_value",
+          "addr": 18446744072069987824
+        },
+        {
+          "name": "bpf_get_stack",
+          "addr": 18446744072069989264
+        },
+        {
+          "name": "bpf_get_current_cgroup_id",
+          "addr": 18446744072070341552
+        },
+        {
+          "name": "bpf_map_push_elem",
+          "addr": 18446744072070335152
+        },
+        {
+          "name": "bpf_map_pop_elem",
+          "addr": 18446744072070335200
+        },
+        {
+          "name": "bpf_map_peek_elem",
+          "addr": 18446744072070335248
+        },
+        {
+          "name": "bpf_spin_lock",
+          "addr": 18446744072070342240
+        },
+        {
+          "name": "bpf_spin_unlock",
+          "addr": 18446744072070342464
+        },
+        {
+          "name": "bpf_strtol",
+          "addr": 18446744072070337264
+        },
+        {
+          "name": "bpf_strtoul",
+          "addr": 18446744072070337136
+        },
+        {
+          "name": "bpf_send_signal",
+          "addr": 18446744072069991504
+        },
+        {
+          "name": "bpf_probe_read_user",
+          "addr": 18446744072069986544
+        },
+        {
+          "name": "bpf_probe_read_kernel",
+          "addr": 18446744072069986736
+        },
+        {
+          "name": "bpf_probe_read_user_str",
+          "addr": 18446744072069986640
+        },
+        {
+          "name": "bpf_probe_read_kernel_str",
+          "addr": 18446744072069986832
+        },
+        {
+          "name": "bpf_send_signal_thread",
+          "addr": 18446744072069991552
+        },
+        {
+          "name": "bpf_jiffies64",
+          "addr": 18446744072070335440
+        },
+        {
+          "name": "bpf_get_ns_current_pid_tgid",
+          "addr": 18446744072070337456
+        },
+        {
+          "name": "bpf_get_current_ancestor_cgroup_id",
+          "addr": 18446744072070336608
+        },
+        {
+          "name": "bpf_ktime_get_boot_ns",
+          "addr": 18446744072070336112
+        },
+        {
+          "name": "bpf_ringbuf_output",
+          "addr": 18446744072070439200
+        },
+        {
+          "name": "bpf_ringbuf_reserve",
+          "addr": 18446744072070439024
+        },
+        {
+          "name": "bpf_ringbuf_submit",
+          "addr": 18446744072070440960
+        },
+        {
+          "name": "bpf_ringbuf_discard",
+          "addr": 18446744072070441088
+        },
+        {
+          "name": "bpf_ringbuf_query",
+          "addr": 18446744072070437952
+        },
+        {
+          "name": "bpf_get_task_stack",
+          "addr": 18446744072070607264
+        },
+        {
+          "name": "bpf_copy_from_user",
+          "addr": 18446744072070337760
+        },
+        {
+          "name": "bpf_snprintf_btf",
+          "addr": 18446744072069988112
+        },
+        {
+          "name": "bpf_per_cpu_ptr",
+          "addr": 18446744072070335488
+        },
+        {
+          "name": "bpf_this_cpu_ptr",
+          "addr": 18446744072070335552
+        },
+        {
+          "name": "bpf_task_storage_get",
+          "addr": 18446744072070451408
+        },
+        {
+          "name": "bpf_task_storage_delete",
+          "addr": 18446744072070451664
+        },
+        {
+          "name": "bpf_get_current_task_btf",
+          "addr": 18446744072069990656
+        },
+        {
+          "name": "bpf_for_each_map_elem",
+          "addr": 18446744072070376160
+        },
+        {
+          "name": "bpf_snprintf",
+          "addr": 18446744072070346864
+        },
+        {
+          "name": "bpf_timer_init",
+          "addr": 18446744072070343584
+        },
+        {
+          "name": "bpf_timer_set_callback",
+          "addr": 18446744072070338400
+        },
+        {
+          "name": "bpf_timer_start",
+          "addr": 18446744072070343664
+        },
+        {
+          "name": "bpf_timer_cancel",
+          "addr": 18446744072070342880
+        },
+        {
+          "name": "bpf_get_func_ip",
+          "addr": 18446744072069984080
+        },
+        {
+          "name": "bpf_get_attach_cookie",
+          "addr": 18446744072069984112
+        },
+        {
+          "name": "bpf_task_pt_regs",
+          "addr": 18446744072069984048
+        },
+        {
+          "name": "bpf_get_branch_snapshot",
+          "addr": 18446744072069988320
+        },
+        {
+          "name": "bpf_trace_vprintk",
+          "addr": 18446744072069987056
+        },
+        {
+          "name": "bpf_find_vma",
+          "addr": 18446744072070383024
+        },
+        {
+          "name": "bpf_loop",
+          "addr": 18446744072070376208
+        },
+        {
+          "name": "bpf_strncmp",
+          "addr": 18446744072070337408
+        },
+        {
+          "name": "bpf_copy_from_user_task",
+          "addr": 18446744072070337904
+        },
+        {
+          "name": "bpf_kptr_xchg",
+          "addr": 18446744072070335808
+        },
+        {
+          "name": "bpf_map_lookup_percpu_elem",
+          "addr": 18446744072070335296
+        },
+        {
+          "name": "bpf_dynptr_from_mem",
+          "addr": 18446744072070347712
+        },
+        {
+          "name": "bpf_ringbuf_reserve_dynptr",
+          "addr": 18446744072070439328
+        },
+        {
+          "name": "bpf_ringbuf_submit_dynptr",
+          "addr": 18446744072070441376
+        },
+        {
+          "name": "bpf_ringbuf_discard_dynptr",
+          "addr": 18446744072070441216
+        },
+        {
+          "name": "bpf_dynptr_read",
+          "addr": 18446744072070342832
+        },
+        {
+          "name": "bpf_dynptr_write",
+          "addr": 18446744072070348080
+        },
+        {
+          "name": "bpf_dynptr_data",
+          "addr": 18446744072070342320
+        },
+        {
+          "name": "bpf_ktime_get_tai_ns",
+          "addr": 18446744072070336272
+        },
+        {
+          "name": "bpf_user_ringbuf_drain",
+          "addr": 18446744072070439504
+        },
+        {
+          "name": "bpf_cgrp_storage_get",
+          "addr": 18446744072070609360
+        },
+        {
+          "name": "bpf_cgrp_storage_delete",
+          "addr": 18446744072070609792
+        },
+        {
+          "name": "memset",
+          "addr": 18446744072082182816
+        },
+        {
+          "name": "memcpy",
+          "addr": 18446744072082182016
+        },
+        {
+          "name": "memmove",
+          "addr": 18446744072082182368
+        }
+      ],
+      "disassembly": "fault-evidence/4.disassembly.txt"
+    },
+    {
+      "request_id": 5,
+      "entry": "execve_rate",
+      "source_prog_id": 356,
+      "native_prog_id": 361,
+      "b_generated": true,
+      "b_stock_passed": false,
+      "phase": "load-direct",
+      "execution_path": "direct-native",
+      "started": "2026-11-30T03:19:57.822671+00:00",
+      "finished": "2026-11-30T03:20:03.017481+00:00",
+      "plan_member": "request/generated/kernel-link/4dd091f5fe4b5cf9.tmp.2096.link-plan.json",
+      "helper_count": 97,
+      "zero_helpers": [],
+      "zero_lookup_targets": [],
+      "zero_required_percpu_bases": [],
+      "zero_map_operations": [],
+      "neutral_map_placeholders": [
+        {
+          "name": "cgroup_rate_map",
+          "addr": 0
+        },
+        {
+          "name": "cgroup_rate_opt",
+          "addr": 0
+        },
+        {
+          "name": "cgroup_rate_options_map",
+          "addr": 0
+        },
+        {
+          "name": "execve_calls",
+          "addr": 0
+        },
+        {
+          "name": "execve_msg_heap",
+          "addr": 0
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspec",
+          "addr": 0
+        },
+        {
+          "name": "kprog_unspecified_input",
+          "addr": 0
+        },
+        {
+          "name": "tcpmon_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_conf_map",
+          "addr": 0
+        },
+        {
+          "name": "tg_rb_events",
+          "addr": 0
+        },
+        {
+          "name": "tg_stats_map",
+          "addr": 0
+        },
+        {
+          "name": "throttle_heap_m",
+          "addr": 0
+        },
+        {
+          "name": "throttle_heap_map",
+          "addr": 0
+        }
+      ],
+      "map_patches": [
+        "execve_msg_heap_map\t27",
+        "cgroup_rate_options_map\t106",
+        "cgroup_rate_map\t170",
+        "cgroup_rate_map\t363",
+        "throttle_heap_map\t522",
+        "tg_conf_map\t628",
+        "tcpmon_map\t689",
+        "tg_stats_map\t741",
+        "tg_rb_events\t837",
+        "tg_stats_map\t882",
+        "execve_calls\t1050"
+      ],
+      "lookup_maps": [
+        {
+          "name": "cgroup_rate_map",
+          "kind": "percpu_hash",
+          "target_addr": 18446744072070392304,
+          "key_offset": 56,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "cgroup_rate_map"
+        },
+        {
+          "name": "cgroup_rate_opt",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 16,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "cgroup_rate_opt"
+        },
+        {
+          "name": "cgroup_rate_options_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 16,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "cgroup_rate_options_map"
+        },
+        {
+          "name": "execve_calls",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "execve_calls"
+        },
+        {
+          "name": "execve_msg_heap",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_msg_heap"
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "execve_msg_heap_map"
+        },
+        {
+          "name": "kprog_unspec",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "kprog_unspec"
+        },
+        {
+          "name": "tcpmon_map",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tcpmon_map"
+        },
+        {
+          "name": "tg_conf_map",
+          "kind": "array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 48,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 0,
+          "map_name": "tg_conf_map"
+        },
+        {
+          "name": "tg_rb_events",
+          "kind": "call",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 0,
+          "elem_size": 0,
+          "index_mask": 0,
+          "value_offset": 0,
+          "percpu_base_addr": 0,
+          "map_name": "tg_rb_events"
+        },
+        {
+          "name": "tg_stats_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "tg_stats_map"
+        },
+        {
+          "name": "throttle_heap_m",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "throttle_heap_m"
+        },
+        {
+          "name": "throttle_heap_map",
+          "kind": "percpu_array",
+          "target_addr": 18446744072070335008,
+          "key_offset": 0,
+          "max_entries": 1,
+          "elem_size": 8,
+          "index_mask": 0,
+          "value_offset": 304,
+          "percpu_base_addr": 18446744072118534184,
+          "map_name": "throttle_heap_map"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "__native_prog_type",
+          "addr": 5
+        },
+        {
+          "name": "__native_x86_bpf_map_max_entries_offset",
+          "addr": 68
+        },
+        {
+          "name": "__native_x86_bpf_array_ptrs_offset",
+          "addr": 304
+        },
+        {
+          "name": "__native_x86_bpf_prog_bpf_func_offset",
+          "addr": 72
+        },
+        {
+          "name": "__native_x86_tail_call_offset",
+          "addr": 12
+        },
+        {
+          "name": "__native_x86_this_cpu_off",
+          "addr": 18446744072118534184
+        },
+        {
+          "name": "ktime_get_mono_fast_ns",
+          "addr": 18446744072069288880
+        },
+        {
+          "name": "jiffies_64",
+          "addr": 18446744072098978304
+        },
+        {
+          "name": "copy_from_user_nofault",
+          "addr": 18446744072070885440
+        },
+        {
+          "name": "copy_from_kernel_nofault",
+          "addr": 18446744072070885808
+        },
+        {
+          "name": "bpf_map_lookup_elem",
+          "addr": 18446744072070335008
+        },
+        {
+          "name": "bpf_map_update_elem",
+          "addr": 18446744072070335056
+        },
+        {
+          "name": "bpf_map_delete_elem",
+          "addr": 18446744072070335104
+        },
+        {
+          "name": "bpf_probe_read",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_probe_read_compat",
+          "addr": 18446744072069993488
+        },
+        {
+          "name": "bpf_ktime_get_ns",
+          "addr": 18446744072070336080
+        },
+        {
+          "name": "bpf_trace_printk",
+          "addr": 18446744072069993952
+        },
+        {
+          "name": "bpf_get_prandom_u32",
+          "addr": 18446744072070099552
+        },
+        {
+          "name": "bpf_get_smp_processor_id",
+          "addr": 18446744072070335344
+        },
+        {
+          "name": "bpf_tail_call",
+          "addr": 16045481047391005599
+        },
+        {
+          "name": "bpf_get_current_pid_tgid",
+          "addr": 18446744072070335840
+        },
+        {
+          "name": "bpf_get_current_uid_gid",
+          "addr": 18446744072070336304
+        },
+        {
+          "name": "bpf_get_current_comm",
+          "addr": 18446744072070336416
+        },
+        {
+          "name": "bpf_get_cgroup_classid",
+          "addr": 18446744072079423904
+        },
+        {
+          "name": "bpf_perf_event_read",
+          "addr": 18446744072069987648
+        },
+        {
+          "name": "bpf_perf_event_output",
+          "addr": 18446744072069995200
+        },
+        {
+          "name": "bpf_get_stackid",
+          "addr": 18446744072069989232
+        },
+        {
+          "name": "bpf_get_current_task",
+          "addr": 18446744072069984016
+        },
+        {
+          "name": "bpf_probe_write_user",
+          "addr": 18446744072069986928
+        },
+        {
+          "name": "bpf_current_task_under_cgroup",
+          "addr": 18446744072070335920
+        },
+        {
+          "name": "bpf_get_numa_node_id",
+          "addr": 18446744072070335392
+        },
+        {
+          "name": "bpf_probe_read_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_probe_read_compat_str",
+          "addr": 18446744072069991600
+        },
+        {
+          "name": "bpf_perf_event_read_value",
+          "addr": 18446744072069987824
+        },
+        {
+          "name": "bpf_get_stack",
+          "addr": 18446744072069989264
+        },
+        {
+          "name": "bpf_get_current_cgroup_id",
+          "addr": 18446744072070341552
+        },
+        {
+          "name": "bpf_map_push_elem",
+          "addr": 18446744072070335152
+        },
+        {
+          "name": "bpf_map_pop_elem",
+          "addr": 18446744072070335200
+        },
+        {
+          "name": "bpf_map_peek_elem",
+          "addr": 18446744072070335248
+        },
+        {
+          "name": "bpf_spin_lock",
+          "addr": 18446744072070342240
+        },
+        {
+          "name": "bpf_spin_unlock",
+          "addr": 18446744072070342464
+        },
+        {
+          "name": "bpf_strtol",
+          "addr": 18446744072070337264
+        },
+        {
+          "name": "bpf_strtoul",
+          "addr": 18446744072070337136
+        },
+        {
+          "name": "bpf_send_signal",
+          "addr": 18446744072069991504
+        },
+        {
+          "name": "bpf_probe_read_user",
+          "addr": 18446744072069986544
+        },
+        {
+          "name": "bpf_probe_read_kernel",
+          "addr": 18446744072069986736
+        },
+        {
+          "name": "bpf_probe_read_user_str",
+          "addr": 18446744072069986640
+        },
+        {
+          "name": "bpf_probe_read_kernel_str",
+          "addr": 18446744072069986832
+        },
+        {
+          "name": "bpf_send_signal_thread",
+          "addr": 18446744072069991552
+        },
+        {
+          "name": "bpf_jiffies64",
+          "addr": 18446744072070335440
+        },
+        {
+          "name": "bpf_get_ns_current_pid_tgid",
+          "addr": 18446744072070337456
+        },
+        {
+          "name": "bpf_get_current_ancestor_cgroup_id",
+          "addr": 18446744072070336608
+        },
+        {
+          "name": "bpf_ktime_get_boot_ns",
+          "addr": 18446744072070336112
+        },
+        {
+          "name": "bpf_ringbuf_output",
+          "addr": 18446744072070439200
+        },
+        {
+          "name": "bpf_ringbuf_reserve",
+          "addr": 18446744072070439024
+        },
+        {
+          "name": "bpf_ringbuf_submit",
+          "addr": 18446744072070440960
+        },
+        {
+          "name": "bpf_ringbuf_discard",
+          "addr": 18446744072070441088
+        },
+        {
+          "name": "bpf_ringbuf_query",
+          "addr": 18446744072070437952
+        },
+        {
+          "name": "bpf_get_task_stack",
+          "addr": 18446744072070607264
+        },
+        {
+          "name": "bpf_copy_from_user",
+          "addr": 18446744072070337760
+        },
+        {
+          "name": "bpf_snprintf_btf",
+          "addr": 18446744072069988112
+        },
+        {
+          "name": "bpf_per_cpu_ptr",
+          "addr": 18446744072070335488
+        },
+        {
+          "name": "bpf_this_cpu_ptr",
+          "addr": 18446744072070335552
+        },
+        {
+          "name": "bpf_task_storage_get",
+          "addr": 18446744072070451408
+        },
+        {
+          "name": "bpf_task_storage_delete",
+          "addr": 18446744072070451664
+        },
+        {
+          "name": "bpf_get_current_task_btf",
+          "addr": 18446744072069990656
+        },
+        {
+          "name": "bpf_for_each_map_elem",
+          "addr": 18446744072070376160
+        },
+        {
+          "name": "bpf_snprintf",
+          "addr": 18446744072070346864
+        },
+        {
+          "name": "bpf_timer_init",
+          "addr": 18446744072070343584
+        },
+        {
+          "name": "bpf_timer_set_callback",
+          "addr": 18446744072070338400
+        },
+        {
+          "name": "bpf_timer_start",
+          "addr": 18446744072070343664
+        },
+        {
+          "name": "bpf_timer_cancel",
+          "addr": 18446744072070342880
+        },
+        {
+          "name": "bpf_get_func_ip",
+          "addr": 18446744072069984080
+        },
+        {
+          "name": "bpf_get_attach_cookie",
+          "addr": 18446744072069984112
+        },
+        {
+          "name": "bpf_task_pt_regs",
+          "addr": 18446744072069984048
+        },
+        {
+          "name": "bpf_get_branch_snapshot",
+          "addr": 18446744072069988320
+        },
+        {
+          "name": "bpf_trace_vprintk",
+          "addr": 18446744072069987056
+        },
+        {
+          "name": "bpf_find_vma",
+          "addr": 18446744072070383024
+        },
+        {
+          "name": "bpf_loop",
+          "addr": 18446744072070376208
+        },
+        {
+          "name": "bpf_strncmp",
+          "addr": 18446744072070337408
+        },
+        {
+          "name": "bpf_copy_from_user_task",
+          "addr": 18446744072070337904
+        },
+        {
+          "name": "bpf_kptr_xchg",
+          "addr": 18446744072070335808
+        },
+        {
+          "name": "bpf_map_lookup_percpu_elem",
+          "addr": 18446744072070335296
+        },
+        {
+          "name": "bpf_dynptr_from_mem",
+          "addr": 18446744072070347712
+        },
+        {
+          "name": "bpf_ringbuf_reserve_dynptr",
+          "addr": 18446744072070439328
+        },
+        {
+          "name": "bpf_ringbuf_submit_dynptr",
+          "addr": 18446744072070441376
+        },
+        {
+          "name": "bpf_ringbuf_discard_dynptr",
+          "addr": 18446744072070441216
+        },
+        {
+          "name": "bpf_dynptr_read",
+          "addr": 18446744072070342832
+        },
+        {
+          "name": "bpf_dynptr_write",
+          "addr": 18446744072070348080
+        },
+        {
+          "name": "bpf_dynptr_data",
+          "addr": 18446744072070342320
+        },
+        {
+          "name": "bpf_ktime_get_tai_ns",
+          "addr": 18446744072070336272
+        },
+        {
+          "name": "bpf_user_ringbuf_drain",
+          "addr": 18446744072070439504
+        },
+        {
+          "name": "bpf_cgrp_storage_get",
+          "addr": 18446744072070609360
+        },
+        {
+          "name": "bpf_cgrp_storage_delete",
+          "addr": 18446744072070609792
+        },
+        {
+          "name": "memset",
+          "addr": 18446744072082182816
+        },
+        {
+          "name": "memcpy",
+          "addr": 18446744072082182016
+        },
+        {
+          "name": "memmove",
+          "addr": 18446744072082182368
+        }
+      ],
+      "disassembly": "fault-evidence/5.disassembly.txt"
+    }
+  ],
+  "incomplete_requests": [
+    {
+      "path": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/request-5jhmr5_3",
+      "entry": "event_execve",
+      "files": [
+        {
+          "path": "generated/commands.jsonl",
+          "bytes": 5023
+        },
+        {
+          "path": "generated/kernel-functions.json",
+          "bytes": 3
+        },
+        {
+          "path": "generated/request.native.o",
+          "bytes": 996528
+        },
+        {
+          "path": "generated/trusted_x86.bpf.before.mir",
+          "bytes": 113997481
+        },
+        {
+          "path": "generated/trusted_x86.bpf.bounds-input.bc",
+          "bytes": 11031956
+        },
+        {
+          "path": "generated/trusted_x86.bpf.bounds.bc",
+          "bytes": 7551736
+        },
+        {
+          "path": "generated/trusted_x86.bpf.c",
+          "bytes": 327177
+        },
+        {
+          "path": "generated/trusted_x86.bpf.i",
+          "bytes": 4819539
+        },
+        {
+          "path": "generated/trusted_x86.bpf.packed.mir",
+          "bytes": 90112
+        },
+        {
+          "path": "generated/trusted_x86.proof.o",
+          "bytes": 340328
+        },
+        {
+          "path": "generation.metadata.json",
+          "bytes": 3110
+        },
+        {
+          "path": "kernel.entry",
+          "bytes": 12
+        },
+        {
+          "path": "kernel.facts.json",
+          "bytes": 2559
+        },
+        {
+          "path": "kernel.metadata.json",
+          "bytes": 2406
+        },
+        {
+          "path": "kernel.native.o",
+          "bytes": 996528
+        },
+        {
+          "path": "source-identities.json",
+          "bytes": 1939
+        }
+      ]
+    }
+  ],
+  "copies": [
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon.log",
+      "copy": "fault-evidence/tetragon.log",
+      "bytes": 4223,
+      "sha256": "50b7877d0e3f125b01410498ab63f7d34f124af20983a83230286e1eebbe690d"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tracee.log",
+      "copy": "fault-evidence/tracee.log",
+      "bytes": 756,
+      "sha256": "ccb0fdc1c30387eb301a8c0e4276b5eff76e61bb2dd6bbcba6846bacea8fa0a0"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/run-codes.tsv",
+      "copy": "fault-evidence/run-codes.tsv",
+      "bytes": 37,
+      "sha256": "2a76fa6a37ec2ce184dea5a24d2d4de1a9871df0e7f8e21145a459fae91abf4e"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/requests.jsonl",
+      "copy": "fault-evidence/requests.jsonl",
+      "bytes": 1031982,
+      "sha256": "dcc79e6d9caa33ba4e7aca69d22d56c00c3de40ba9b906fe11d86c420047395b"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/1.success.tar.gz",
+      "copy": "fault-evidence/1.success.tar.gz",
+      "bytes": 2776187,
+      "sha256": "b6a15002a562089738fedda61199e4c4661f9eb24b4990b65c4a6281b771315e"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/2.success.tar.gz",
+      "copy": "fault-evidence/2.success.tar.gz",
+      "bytes": 2777668,
+      "sha256": "e9f3cbd2a7f5b3b9d2dadd61fa6c7142c25d5e7a12cf314448995cf4f0db1584"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/3.success.tar.gz",
+      "copy": "fault-evidence/3.success.tar.gz",
+      "bytes": 3456631,
+      "sha256": "8f33be0d3c56c377cec95bf547420702009c96b54a166c94ef205317a0201432"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/4.success.tar.gz",
+      "copy": "fault-evidence/4.success.tar.gz",
+      "bytes": 2150539,
+      "sha256": "e05289525ddb1eba5a5ccab1141a38783ccebefedde1591c7d19bc5d256f97e8"
+    },
+    {
+      "source": "/workspaces/kprog-raw/perf/verification-queue-20261130/tetragon/state/session-ihjxr2c9/requests/5.success.tar.gz",
+      "copy": "fault-evidence/5.success.tar.gz",
+      "bytes": 3295896,
+      "sha256": "1b8f93150245a4a6d252b73a0505d09193f752de816f147c36e51e67af71be85"
+    }
+  ],
+  "fault": {
+    "rip": "0x0",
+    "stage": "application post-start while request 6 generation was incomplete",
+    "faulting_program": null,
+    "verified_p_faulted": null,
+    "limits": "Guest console stops before registers/call trace; no crashing-PC caller or installed-memory dump was retained. Map addresses in these cache plans are intentionally neutral and patched in memory. Zero required helper/lookup/percpu targets are checked separately. This does not identify a faulting program or exclude later relocation/lifetime defects."
+  }
+}
