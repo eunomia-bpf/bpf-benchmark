@@ -12,15 +12,15 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 /-- After the last statement of label 20 the original program continues with `goto arm64_l_24`,
 which resolves to the label 24 statement. -/
 theorem to_label24 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (K : CC.Cont) :
-    ∃ n C, InternalRun ge n
+    ∃ n K', InternalRun ge n
       (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
-      (.State procedure Arm64CiliumCallerConfigLdpLabel24.landed C e le memory) := by
+      (.State procedure Arm64CiliumCallerConfigLdpLabel24.landed (Arm64CiliumCallerConfigLdpLabel24.landing K') e le memory) := by
   have step : ∃ C, InternalRun ge 2
       (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
       (.State procedure (.Sgoto _arm64_l_24) C e le memory) :=
     ⟨_,.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))⟩
   obtain ⟨C,step⟩ := step
-  exact ⟨_,_,step.trans (Arm64CiliumCallerConfigLdpLabel24.goto e le memory C)⟩
+  exact ⟨_,CC.callCont C,step.trans (Arm64CiliumCallerConfigLdpLabel24.goto e le memory C)⟩
 
 open Arm64CiliumCallerConfigLdpWrite (Stores)
 open Arm64CiliumCallerConfigLdpBody (Facts)
@@ -82,11 +82,11 @@ theorem labels_20_24 {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
     ∃ effect1 : Stores supplied2 wc9 tc9 (.Vlong result1) 2,
     ∃ effect2 : Stores effect1.after wc8 tc8 (.Vlong result2) 3,
     ∃ effect12 : Stores effect2.after wc12 tc12 (.Vlong (result1+14)) 2,
-    ∃ reached C, CC.Star (CC.Step2 ge)
+    ∃ reached K', CC.Star (CC.Step2 ge)
       (.State procedure Arm64CiliumCallerConfigByteSecondLabel20.landed
         (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
       (CC.Eapp trace1 trace2)
-      (.State procedure .Sskip C e reached effect12.after) ∧
+      (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel24.landing K') e reached effect12.after) ∧
     Arm64EntryMemory.gpr effect12.after.nextblock effect12.after (.Vptr entry 0) 12 =
       some (.Vlong (result1+14),.Vint 2) := by
   obtain ⟨effect1,effect2,reached,run20⟩ := Arm64CiliumCallerConfigLdpLink.instruction_run entered le memory supplied1 supplied2
@@ -119,11 +119,11 @@ theorem labels_20_24 {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
   have tagRight : CC.Mem.validAccess effect2.after .Mint8unsigned tc12 0 .Writable = true :=
     ((Arm64CiliumCallerConfigLdpDone.valid effect2 .Mint8unsigned tc12 0 .Writable).trans
       (Arm64CiliumCallerConfigLdpDone.valid effect1 .Mint8unsigned tc12 0 .Writable)).trans tr12
-  obtain ⟨n1,C,goto24⟩ := to_label24 e reached effect2.after K
-  obtain ⟨effect12,reached2,run24⟩ := Arm64CiliumCallerConfigLdpAddLink.instruction_run entered reached effect2.after C
+  obtain ⟨n1,K',goto24⟩ := to_label24 e reached effect2.after K
+  obtain ⟨effect12,reached2,run24⟩ := Arm64CiliumCallerConfigLdpAddLink.instruction_run entered reached effect2.after (Arm64CiliumCallerConfigLdpLabel24.landing K')
     entry sp wordTable tagTable' wc12 tc12 result1 oldSP entryBinding freeRead freeSource freeTag freePointer free
     gpr9 spPointer' spRead' wordRoot' wordSlot' tagRoot' tagSlot' wordRight tagRight entry12w tt12w
-  refine ⟨effect1,effect2,effect12,reached2,C,?_,?_⟩
+  refine ⟨effect1,effect2,effect12,reached2,K',?_,?_⟩
   · have all := star_trans run20 (star_trans goto24.sound run24)
     simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using all
   · exact Arm64CiliumCallerConfigLdpAddLink.post_gpr12 effect12 wordRoot' tagRoot' wordSlot' tagSlot'
