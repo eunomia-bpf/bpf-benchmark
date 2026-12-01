@@ -369,16 +369,24 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define X86_SIM_L_SV_CLEAR_ONE(I) \
     do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
 #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
+/* The touched cells come from two scalars per site: the cell holding the
+ * first byte (index >> 3) and the end of the range. Each cell then compares
+ * its constant number with those two values, so no per-cell difference is
+ * kept alive. Indexes and widths are stack offsets and byte counts, far from
+ * the signed 64-bit limits; a wider count is clamped to the limit. */
 #define X86_SIM_L_SV_ERASE_ONE(I) \
-    do { __u64 __x86_sv_start=(__u64)(I)*8U; \
-         if (__x86_sv_index-__x86_sv_start<8U || __x86_sv_start-__x86_sv_index<__x86_sv_width) \
+    do { if ((__s64)(I)==__x86_sv_first || ((__s64)(I)>__x86_sv_first && (__s64)(I)*8<__x86_sv_end)) \
              X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
+#define X86_SIM_L_SV_RANGE(INDEX, WIDTH) \
+    __s64 __x86_sv_index=(__s64)(INDEX); __u64 __x86_sv_width=(WIDTH); \
+    __s64 __x86_sv_first=__x86_sv_index>>3; \
+    __s64 __x86_sv_end=__x86_sv_width>(1ULL<<40) ? 0x7fffffffffffffffLL : __x86_sv_index+(__s64)__x86_sv_width;
 #define X86_SIM_L_STACK_VALUES_ERASE(INDEX, WIDTH) \
-    do { __u64 __x86_sv_index=(INDEX),__x86_sv_width=X86_SIM_L_EFFECTIVE_WIDTH(WIDTH); \
+    do { X86_SIM_L_SV_RANGE(INDEX, X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)) \
          X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } while(0)
 /* Helper lengths are byte counts, including zero, not u8 operand widths. */
 #define X86_SIM_L_STACK_VALUES_ERASE_BYTES(INDEX, BYTES) \
-    do { __u64 __x86_sv_index=(INDEX),__x86_sv_width=(BYTES); \
+    do { X86_SIM_L_SV_RANGE(INDEX, BYTES) \
          if (__x86_sv_width) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } } while(0)
 #define X86_SIM_L_SV_SAVE_ONE(I) \
     do { if (__x86_sv_at==(__u64)(I)*8U) { \
