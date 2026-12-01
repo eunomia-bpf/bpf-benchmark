@@ -1,0 +1,420 @@
+--- a/native-sim/libnativeloader/src/native_loader.cpp
++++ b/native-sim/libnativeloader/src/native_loader.cpp
+@@ -242,44 +242,43 @@
+ 
+ struct NativeLabTarget {
+     const char *module_name;
+-    const char *kfunc_name;
+-    const char *module_btf_path;
+     const char *debugfs_dir;
+     const char *blob_path_fmt;
+     const char *relocs_path_fmt;
+     const char *map_ptr_path;
+     const char *map_value_ptr_path;
++    const char *arm_path;
+     uint32_t chunk_bytes;
+ };
+ 
+ #if defined(__aarch64__)
+ constexpr NativeLabTarget kNativeLabTarget = {
+     .module_name = "bpf_arm64_native_lab",
+-    .kfunc_name = "bpf_arm64_native_lab_emit",
+-    .module_btf_path = "/sys/kernel/btf/bpf_arm64_native_lab",
+     .debugfs_dir = "/sys/kernel/debug/bpf_arm64_native_lab",
+     .blob_path_fmt = "/sys/kernel/debug/bpf_arm64_native_lab/blob%u",
+     .relocs_path_fmt = nullptr,
+     .map_ptr_path = "/sys/kernel/debug/bpf_arm64_native_lab/map_ptr",
+     .map_value_ptr_path = "/sys/kernel/debug/bpf_arm64_native_lab/map_value_ptr",
++    .arm_path = "/sys/kernel/debug/bpf_arm64_native_lab/arm",
+     .chunk_bytes = 256,
+ };
+ #else
+ constexpr NativeLabTarget kNativeLabTarget = {
+     .module_name = "bpf_x86_native_lab",
+-    .kfunc_name = "bpf_x86_native_lab_emit",
+-    .module_btf_path = "/sys/kernel/btf/bpf_x86_native_lab",
+     .debugfs_dir = "/sys/kernel/debug/bpf_x86_native_lab",
+     .blob_path_fmt = "/sys/kernel/debug/bpf_x86_native_lab/blob%u",
+     .relocs_path_fmt = "/sys/kernel/debug/bpf_x86_native_lab/blob%u.relocs",
+     .map_ptr_path = "/sys/kernel/debug/bpf_x86_native_lab/map_ptr",
+     .map_value_ptr_path = "/sys/kernel/debug/bpf_x86_native_lab/map_value_ptr",
++    .arm_path = "/sys/kernel/debug/bpf_x86_native_lab/arm",
+     .chunk_bytes = 128,
+ };
+ #endif
+ 
+ constexpr const char *kVmlinuxBtfPath = "/sys/kernel/btf/vmlinux";
+ constexpr const char *kDebugfsDir = "/sys/kernel/debug";
++// BPF_F_NATIVE_IMAGE: the JIT emits the image this task armed in place of B.
++constexpr uint32_t kBpfFNativeImage = 1U << 8;
+ constexpr uint32_t kMaxBlobs = 512;
+ 
+ class NativeLabUploadLock {
+@@ -631,7 +628,7 @@
+     size_t offset = 0;
+     while (offset < blob_size) {
+         size_t end = std::min(offset + kNativeLabTarget.chunk_bytes, blob_size);
+-        /* A helper-call reloc slot must fit inside one kinsn emit chunk. */
++        /* A helper-call reloc slot must fit inside one upload chunk. */
+         for (const NativeLabReloc &reloc : relocs) {
+             const size_t reloc_start = reloc.global_offset;
+             const size_t reloc_end = reloc_start + kNativeLabRelocBytes;
+@@ -747,100 +744,26 @@
+     }
+ }
+ 
+-bool btf_fd_name_is(int fd, const char *expected_name)
++// The module arms the uploaded chunks for this task; the next native-flagged
++// BPF_PROG_LOAD from this thread binds them (BPF_F_NATIVE_IMAGE).
++void arm_native_image(uint32_t callee_saved_mask)
+ {
+-    bpf_btf_info info = {};
+-    char name[64] = {};
+-    info.name = reinterpret_cast<uintptr_t>(name);
+-    info.name_len = sizeof(name);
+-    uint32_t info_len = sizeof(info);
+-    return bpf_obj_get_info_by_fd(fd, &info, &info_len) == 0 &&
+-           std::strcmp(name, expected_name) == 0;
+-}
+-
+-int open_module_btf_fd_by_id(uint32_t id)
+-{
+-    int fd = bpf_btf_get_fd_by_id(id);
+-    if (fd < 0) {
+-        fail("bpf_btf_get_fd_by_id(" + std::to_string(id) + "): " +
+-             std::strerror(errno));
+-    }
+-    if (!btf_fd_name_is(fd, kNativeLabTarget.module_name)) {
+-        close(fd);
+-        fail("cached BTF id " + std::to_string(id) + " is not module " +
+-             kNativeLabTarget.module_name);
++    if (callee_saved_mask > 0xf) {
++        fail("native_kernel callee-saved mask exceeds 4 bits");
+     }
+-    return fd;
+-}
+-
+-bool module_btf_id_is_current(uint32_t id)
+-{
+-    int fd = bpf_btf_get_fd_by_id(id);
++    int fd = open(kNativeLabTarget.arm_path, O_WRONLY);
+     if (fd < 0) {
+-        return false;
++        fail(std::string("open ") + kNativeLabTarget.arm_path + ": " + std::strerror(errno));
+     }
+-    bool ok = btf_fd_name_is(fd, kNativeLabTarget.module_name);
++    const std::string text = std::to_string(callee_saved_mask);
++    ssize_t n = write(fd, text.data(), text.size());
++    int saved = errno;
+     close(fd);
+-    return ok;
+-}
+-
+-// Walk every loaded kernel BTF and return the native_lab module BTF id.
+-// libbpf doesn't expose a direct "find module btf by name" helper, so we
+-// iterate BPF_BTF_GET_NEXT_ID.
+-uint32_t find_module_btf_id()
+-{
+-    uint32_t id = 0;
+-    for (;;) {
+-        uint32_t next = 0;
+-        if (bpf_btf_get_next_id(id, &next) < 0) {
+-            if (errno == ENOENT) {
+-                break;
+-            }
+-            fail(std::string("bpf_btf_get_next_id: ") + std::strerror(errno));
+-        }
+-        id = next;
+-        int fd = bpf_btf_get_fd_by_id(id);
+-        if (fd < 0) {
+-            continue;
+-        }
+-        if (btf_fd_name_is(fd, kNativeLabTarget.module_name)) {
+-            close(fd);
+-            return id;
+-        }
+-        close(fd);
++    if (n != static_cast<ssize_t>(text.size())) {
++        fail(std::string("write ") + kNativeLabTarget.arm_path + ": " + std::strerror(saved));
+     }
+-    fail(std::string("BTF for module ") + kNativeLabTarget.module_name +
+-         " is not loaded (insmod " + kNativeLabTarget.module_name + ".ko)");
+-    return 0;
+ }
+ 
+-int find_kfunc_btf_id()
+-{
+-    struct btf *vmlinux = btf__parse(kVmlinuxBtfPath, nullptr);
+-    if (libbpf_get_error(vmlinux)) {
+-        fail(std::string("btf__parse vmlinux: ")
+-             + std::strerror(static_cast<int>(-libbpf_get_error(vmlinux))));
+-    }
+-    struct btf *mod = btf__parse_split(kNativeLabTarget.module_btf_path, vmlinux);
+-    if (libbpf_get_error(mod)) {
+-        btf__free(vmlinux);
+-        fail(std::string("btf__parse_split module: ")
+-             + std::strerror(static_cast<int>(-libbpf_get_error(mod))));
+-    }
+-    int id = btf__find_by_name_kind(mod, kNativeLabTarget.kfunc_name, BTF_KIND_FUNC);
+-    btf__free(mod);
+-    btf__free(vmlinux);
+-    if (id < 0) {
+-        fail(std::string("kfunc ") + kNativeLabTarget.kfunc_name + " not found in module BTF");
+-    }
+-    return id;
+-}
+-
+-struct NativeStubBtfIds {
+-    uint32_t module_btf_id = 0;
+-    int kfunc_btf_id = 0;
+-};
+-
+ struct StubLoadAttrs {
+     uint32_t expected_attach_type = 0;
+     uint32_t attach_btf_id = 0;
+@@ -865,109 +788,6 @@
+     int get() const { return fd; }
+ };
+ 
+-bool load_native_stub_btf_cache(NativeStubBtfIds &ids,
+-                                const std::string &boot_id)
+-{
+-    FILE *f = std::fopen(kNativeStubBtfCachePath, "re");
+-    if (!f) {
+-        if (errno == ENOENT) {
+-            return false;
+-        }
+-        fail("open " + std::string(kNativeStubBtfCachePath) + ": " +
+-             std::strerror(errno));
+-    }
+-
+-    bool valid_version = false;
+-    bool valid_arch = false;
+-    bool valid_boot = false;
+-    bool valid_module = false;
+-    bool valid_kfunc = false;
+-    NativeStubBtfIds cached{};
+-    char line[512];
+-    while (std::fgets(line, sizeof(line), f)) {
+-        char key[256] = {};
+-        char value[256] = {};
+-        if (std::sscanf(line, "%255s %255s", key, value) != 2) {
+-            std::fclose(f);
+-            fail("malformed native_kernel stub BTF cache line");
+-        }
+-        if (std::strcmp(key, "version") == 0) {
+-            valid_version = std::strcmp(value, kNativeStubBtfCacheVersion) == 0;
+-        } else if (std::strcmp(key, "arch") == 0) {
+-            valid_arch = std::strcmp(value, native_arch_name()) == 0;
+-        } else if (std::strcmp(key, "boot_id") == 0) {
+-            valid_boot = boot_id == value;
+-        } else if (std::strcmp(key, "module_name") == 0) {
+-            valid_module = std::strcmp(value, kNativeLabTarget.module_name) == 0;
+-        } else if (std::strcmp(key, "kfunc_name") == 0) {
+-            valid_kfunc = std::strcmp(value, kNativeLabTarget.kfunc_name) == 0;
+-        } else if (std::strcmp(key, "module_btf_id") == 0) {
+-            cached.module_btf_id =
+-                static_cast<uint32_t>(std::strtoul(value, nullptr, 0));
+-        } else if (std::strcmp(key, "kfunc_btf_id") == 0) {
+-            cached.kfunc_btf_id = static_cast<int>(std::strtol(value, nullptr, 0));
+-        }
+-    }
+-    std::fclose(f);
+-
+-    if (!valid_version || !valid_arch || !valid_boot || !valid_module ||
+-        !valid_kfunc || cached.module_btf_id == 0 || cached.kfunc_btf_id <= 0 ||
+-        !module_btf_id_is_current(cached.module_btf_id)) {
+-        return false;
+-    }
+-
+-    ids = cached;
+-    return true;
+-}
+-
+-void store_native_stub_btf_cache(const NativeStubBtfIds &ids,
+-                                 const std::string &boot_id)
+-{
+-    if (ids.module_btf_id == 0 || ids.kfunc_btf_id <= 0) {
+-        fail("native_kernel stub BTF cache got invalid ids");
+-    }
+-
+-    std::filesystem::path tmp =
+-        std::string(kNativeStubBtfCachePath) + "." + std::to_string(getpid()) + ".tmp";
+-    std::ofstream out(tmp);
+-    if (!out) {
+-        fail("open " + tmp.string() + ": " + std::strerror(errno));
+-    }
+-    out << "version " << kNativeStubBtfCacheVersion << "\n";
+-    out << "arch " << native_arch_name() << "\n";
+-    out << "boot_id " << boot_id << "\n";
+-    out << "module_name " << kNativeLabTarget.module_name << "\n";
+-    out << "kfunc_name " << kNativeLabTarget.kfunc_name << "\n";
+-    out << "module_btf_id " << ids.module_btf_id << "\n";
+-    out << "kfunc_btf_id " << ids.kfunc_btf_id << "\n";
+-    out.close();
+-    if (!out) {
+-        fail("write " + tmp.string() + ": " + std::strerror(errno));
+-    }
+-
+-    std::error_code ec;
+-    std::filesystem::rename(tmp, kNativeStubBtfCachePath, ec);
+-    if (ec) {
+-        fail("publish " + std::string(kNativeStubBtfCachePath) + ": " +
+-             ec.message());
+-    }
+-}
+-
+-NativeStubBtfIds find_native_stub_btf_ids()
+-{
+-    const std::string boot_id =
+-        read_first_line_required("/proc/sys/kernel/random/boot_id");
+-    NativeStubBtfIds ids{};
+-    if (load_native_stub_btf_cache(ids, boot_id)) {
+-        return ids;
+-    }
+-
+-    ids.module_btf_id = find_module_btf_id();
+-    ids.kfunc_btf_id = find_kfunc_btf_id();
+-    store_native_stub_btf_cache(ids, boot_id);
+-    return ids;
+-}
+-
+ int open_btf_fd_by_id_required(uint32_t id, const char *field_name)
+ {
+     if (id == 0) {
+@@ -1013,6 +833,7 @@
+         : prog_name.size();
+ 
+     attr.prog_type = prog_type_value;
++    attr.prog_flags = kBpfFNativeImage;
+     attr.expected_attach_type = attrs.expected_attach_type;
+     attr.attach_btf_id = attrs.attach_btf_id;
+     if (attach_prog_fd >= 0) {
+@@ -1049,20 +870,12 @@
+     return -errno;
+ }
+ 
+-int load_stub_prog(int kfunc_btf_id, int mod_btf_fd, uint32_t chunks,
+-                   uint32_t callee_saved_mask,
+-                   uint32_t prog_type_value,
++int load_stub_prog(uint32_t prog_type_value,
+                    const StubLoadAttrs &attrs,
+                    bool tail_call_reachable,
+                    const std::string &prog_name,
+                    const std::vector<int> &map_ref_fds)
+ {
+-    if (chunks == 0) {
+-        fail("chunks must be > 0");
+-    }
+-    if (callee_saved_mask > 0xf) {
+-        fail("native_kernel callee-saved mask exceeds 4 bits");
+-    }
+     ScopedFd tail_call_map_fd;
+     if (tail_call_reachable) {
+         LIBBPF_OPTS(bpf_map_create_opts, map_opts);
+@@ -1079,47 +892,26 @@
+         tail_call_map_fd.fd = fd;
+     }
+ 
++    // B: r0 = 0; exit, plus a tail-call site when P tail-calls, so the
++    // verifier gives B the tail-call frame. The JIT emits P in place of B.
+     std::vector<bpf_insn> insns;
+-    insns.reserve(static_cast<size_t>(2) * chunks +
+-                  (tail_call_reachable ? 8 : 1));
++    insns.reserve(tail_call_reachable ? 8 : 2);
++    insns.push_back(bpf_insn{
++        .code = BPF_ALU64 | BPF_MOV | BPF_K,
++        .dst_reg = BPF_REG_0,
++        .src_reg = 0,
++        .off = 0,
++        .imm = 0,
++    });
+     if (tail_call_reachable) {
+-        const size_t probe_off = 1 + static_cast<size_t>(2) * chunks;
+-        if (probe_off > static_cast<size_t>(std::numeric_limits<int16_t>::max())) {
+-            fail("native_kernel tail-call probe jump offset exceeds int16");
+-        }
+-        insns.push_back(bpf_insn{
+-            .code = BPF_ALU64 | BPF_MOV | BPF_K,
+-            .dst_reg = BPF_REG_0,
+-            .src_reg = 0,
+-            .off = 0,
+-            .imm = 0,
+-        });
+         insns.push_back(bpf_insn{
+             .code = BPF_JMP | BPF_JNE | BPF_K,
+             .dst_reg = BPF_REG_0,
+             .src_reg = 0,
+-            .off = static_cast<int16_t>(probe_off),
++            .off = 1,
+             .imm = 0,
+         });
+     }
+-    for (uint32_t i = 0; i < chunks; i++) {
+-        bpf_insn sidecar = {
+-            .code = BPF_ALU64 | BPF_MOV | BPF_K,
+-            .dst_reg = 0,
+-            .src_reg = BPF_PSEUDO_KINSN_SIDECAR,
+-            .off = static_cast<int16_t>(callee_saved_mask),
+-            .imm = static_cast<int32_t>(i),
+-        };
+-        insns.push_back(sidecar);
+-        bpf_insn call = {
+-            .code = BPF_JMP | BPF_CALL,
+-            .dst_reg = 0,
+-            .src_reg = BPF_PSEUDO_KINSN_CALL,
+-            .off = 1, // fd_array slot for module BTF
+-            .imm = kfunc_btf_id,
+-        };
+-        insns.push_back(call);
+-    }
+     insns.push_back(bpf_insn{
+         .code = BPF_JMP | BPF_EXIT, .dst_reg = 0, .src_reg = 0, .off = 0, .imm = 0,
+     });
+@@ -1153,13 +945,10 @@
+         });
+     }
+ 
+-    // fd_array[0] is the verifier pre-scan slot; fd_array[1] is what `off=1`
+-    // in the kinsn call resolves to. Retained map fds follow and are bound via
+-    // fd_array_cnt, so map retention has no runtime BPF instruction cost.
++    // Retained map fds are bound via fd_array_cnt, so map retention has no
++    // runtime BPF instruction cost.
+     std::vector<int> fd_array;
+-    fd_array.reserve(2 + map_ref_fds.size());
+-    fd_array.push_back(mod_btf_fd);
+-    fd_array.push_back(mod_btf_fd);
++    fd_array.reserve(map_ref_fds.size());
+     for (int fd : map_ref_fds) {
+         if (fd < 0) {
+             fail("native_kernel retained map ref has invalid fd");
+@@ -3344,17 +3210,12 @@
+         chunks = plan_blob_chunks(linked.blob.size(), relocs);
+         upload_blob(linked.blob, chunks);
+         upload_relocs(relocs, chunks);
++        arm_native_image(linked.callee_saved_mask);
+         upload_end = std::chrono::steady_clock::now();
+ 
+         const auto prog_load_start = std::chrono::steady_clock::now();
+-        NativeStubBtfIds stub_btf = find_native_stub_btf_ids();
+-        ScopedFd mod_btf_fd(open_module_btf_fd_by_id(stub_btf.module_btf_id));
+         try {
+             out.prog_fd = load_stub_prog(
+-                stub_btf.kfunc_btf_id,
+-                mod_btf_fd.get(),
+-                static_cast<uint32_t>(chunks.size()),
+-                linked.callee_saved_mask,
+                 prog_type,
+                 attrs,
+                 tail_call_reachable,
+@@ -3376,9 +3237,7 @@
+                 << " expected_attach_type=" << attrs.expected_attach_type
+                 << " attach_btf_id=" << attrs.attach_btf_id
+                 << " attach_btf_obj_id=" << attrs.attach_btf_obj_id
+-                << " attach_prog_id=" << attrs.attach_prog_id
+-                << " module_btf_id=" << stub_btf.module_btf_id
+-                << " kfunc_btf_id=" << stub_btf.kfunc_btf_id;
++                << " attach_prog_id=" << attrs.attach_prog_id;
+             if (!map_ref_fds.empty()) {
+                 msg << "\nretained_map_info=";
+                 for (size_t i = 0; i < map_ref_fds.size(); i++) {
