@@ -310,6 +310,26 @@ static unsigned launder_arena_differences(Module &module) {
   }
   return differences.size();
 }
+// pointer_bits through the merges a register payload goes through: a PHI or
+// select whose arms include a pointer's bits (the register holds a stack offset
+// on one path and a ctx or map pointer on another).
+static bool may_be_pointer_bits(Value *value,unsigned depth) {
+  if (depth>8) return false;
+  if (pointer_bits(value)) return true;
+  if (auto *freeze=dyn_cast<FreezeInst>(value)) return may_be_pointer_bits(freeze->getOperand(0),depth+1);
+  if (auto *phi=dyn_cast<PHINode>(value)) {
+    for (auto &arm:phi->incoming_values()) if (may_be_pointer_bits(arm,depth+1)) return true;
+    return false;
+  }
+  if (auto *choice=dyn_cast<SelectInst>(value))
+    return may_be_pointer_bits(choice->getTrueValue(),depth+1) ||
+        may_be_pointer_bits(choice->getFalseValue(),depth+1);
+  if (auto *operation=dyn_cast<Operator>(value))
+    if ((operation->getOpcode()==Instruction::Add || operation->getOpcode()==Instruction::Sub) &&
+        isa<ConstantInt>(operation->getOperand(1)))
+      return may_be_pointer_bits(operation->getOperand(0),depth+1);
+  return false;
+}
 // The same arena is addressed as "arena + index" where the index is a
 // simulator register payload. On a path where the register holds a ctx or map
 // pointer, the tag test that selects the arena arm is invisible to the
@@ -327,8 +347,16 @@ static unsigned launder_arena_indices(Module &module) {
     if (!global || !global->hasLocalLinkage() || global->isDeclaration() ||
         global->getSection()!=".bss.kprog_stack" || global->getName()=="kprog_launder_word") continue;
     Value *index=address->getOperand(address->getNumOperands()-1);
-    if (!isa<ConstantInt>(index) && index->getType()->isIntegerTy(64) && pointer_bits(index))
-      addresses.push_back(address);
+    if (isa<ConstantInt>(index) || !index->getType()->isIntegerTy(64)) continue;
+    // A payload read from the register file is opaque to this pass (a volatile
+    // load), so the pointer origin is decided by what the address does: an
+    // arena address that escapes into a PHI, select, call or stored value is a
+    // helper argument or a register payload, never a guarded read or write.
+    bool escapes=false;
+    for (auto *user:address->users())
+      if (isa<PHINode,SelectInst,CallBase,PtrToIntInst>(user) ||
+          (isa<StoreInst>(user) && cast<StoreInst>(user)->getValueOperand()==address)) escapes=true;
+    if (escapes || may_be_pointer_bits(index,0)) addresses.push_back(address);
   }
   if (addresses.empty()) return 0;
   auto *word=module.getGlobalVariable("kprog_launder_word");
