@@ -1,0 +1,27 @@
+{
+  "pid": 1073302,
+  "started_utc": "2026-11-27T16:38:14Z",
+  "app": "tetragon/observer",
+  "dependency_pid": 1070395,
+  "phase": "finished",
+  "scope": "Run existing finite ARM checked corpus only after all145 compilations and paired stock loads complete. Verifier refusals are expected outcomes, not execution failures. Same kernel/root/framework/common flags; native/stage2 success comes from actual child receipts.",
+  "dependency_ended_utc": "2026-11-27T18:11:44Z",
+  "source_revision": "f5d34434af0a805cb26eedd9cc2fbf5bdf2e7194",
+  "header_sha256": "d06f6aa29df3bc1bde893abcf15c690bced70797f7448db1ff23495c0aba1341",
+  "source_drift_since_compilation": [],
+  "command": [
+    "taskset",
+    "-c",
+    "19",
+    "python3",
+    "/workspaces/repository/kprog/results/arm64-checked-corpus-20261127/guest_controller.py",
+    "tetragon/observer"
+  ],
+  "child_pid": 1093772,
+  "child_returncode": 0,
+  "child_controllers": [
+    "/workspaces/repository/kprog/results/arm64-checked-corpus-20261127/guest-20261127T181144Z/controller.json"
+  ],
+  "controller_status": 0,
+  "ended_utc": "2026-11-27T18:36:37Z"
+}
