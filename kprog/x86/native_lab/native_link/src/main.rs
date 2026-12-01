@@ -1254,6 +1254,70 @@ fn a64_madd64(rd: u32, rn: u32, rm: u32, ra: u32) -> Result<u32> {
 
 /// The general registers an instruction writes (Rd/Rt in bits 0-4, Rt2 of a load pair, Rn of a
 /// pre/post-indexed access). Branches write only x30 (calls clear the call-clobbered registers).
+/// LSE read-modify-write (LDADD/LDCLR/LDSET, 32 or 64 bit, any acquire/release suffix)
+/// whose old-value register is dead: the BPF `lock` form the kernel JIT emits as the relaxed
+/// STADD/STCLR/STSET. LDEOR has no simulator support and stays.
+fn a64_lse_rmw(insn: u32) -> bool {
+    insn & 0x3f20_8c00 == 0x3820_0000 && (insn >> 30) >= 2 && matches!((insn >> 12) & 7, 0 | 1 | 3)
+}
+
+/// Every path from `words[start]` overwrites or abandons `reg` before reading it. Forward scan
+/// within the function with a small shared step budget; anything not understood counts as a read.
+fn a64_reg_dead_from(words: &[u32], start: usize, reg: u32, budget: &mut u32) -> bool {
+    let mut i = start;
+    loop {
+        if i >= words.len() || *budget == 0 { return false; }
+        *budget -= 1;
+        let w = words[i];
+        let (rd, rn, rm) = (w & 31, (w >> 5) & 31, (w >> 16) & 31);
+        let kills = rd == reg && (
+            w & 0x7f80_0000 == 0x5280_0000 || w & 0x7f80_0000 == 0x1280_0000            // movz/movn
+            || (w & 0x1f00_0000 == 0x1100_0000 && rn != reg)                              // add/sub imm
+            || (w & 0x7fe0_ffe0 == 0x2a00_03e0 && rm != reg)                              // mov reg
+            || (w & 0x3f00_0000 == 0x3900_0000 && (w >> 22) & 3 != 0                      // ldr* uimm, not prfm
+                && !(w >> 30 == 3 && (w >> 22) & 3 == 2) && rn != reg));
+        if kills { return true; }
+        let scratch = (8..=17).contains(&reg);
+        if scratch && (w & 0xfc00_0000 == 0x9400_0000 || w & 0xffff_fc1f == 0xd65f_0000) { return true; } // bl, ret
+        let simm = |bits: u32, shift: u32| -> usize {
+            let raw = (w >> shift) & ((1 << bits) - 1);
+            let value = ((raw << (32 - bits)) as i32) >> (32 - bits);
+            (i as i64 + value as i64).max(-1) as usize
+        };
+        if w & 0xfc00_0000 == 0x1400_0000 { // b
+            i = simm(26, 0);
+            continue;
+        }
+        let conditional = if w & 0xff00_0010 == 0x5400_0000 { Some(simm(19, 5)) }                    // b.cond
+            else if w & 0x7e00_0000 == 0x3400_0000 { if rd == reg { return false; } Some(simm(19, 5)) } // cbz/cbnz
+            else if w & 0x7e00_0000 == 0x3600_0000 { if rd == reg { return false; } Some(simm(14, 5)) } // tbz/tbnz
+            else { None };
+        if let Some(target) = conditional {
+            if !a64_reg_dead_from(words, target, reg, budget) { return false; }
+            i += 1;
+            continue;
+        }
+        if w & 0xfe00_0000 == 0xd600_0000 || w & 0xfc00_0000 == 0x9400_0000 { return false; } // br/blr/ret/bl
+        if [rn, rm, (w >> 10) & 31, rd].contains(&reg) { return false; }
+        i += 1;
+    }
+}
+
+/// The instructions after `words[index]` overwrite or abandon `reg` on every path before a read.
+fn a64_reg_dead_after(words: &[u32], index: usize, reg: u32) -> bool {
+    reg == 31 || a64_reg_dead_from(words, index + 1, reg, &mut 48)
+}
+
+/// STADD/STCLR/STSET form of a dead-result LSE read-modify-write, matching the JIT's relaxed atomic.
+fn a64_relaxed_store_form(words: &[u32], index: usize) -> Option<u32> {
+    let insn = words[index];
+    if a64_lse_rmw(insn) && a64_reg_dead_after(words, index, insn & 31) {
+        Some((insn & !(3 << 22)) | 31)
+    } else {
+        None
+    }
+}
+
 fn a64_written_regs(insn: u32) -> Vec<usize> {
     let rd = (insn & 0x1f) as usize;
     let rn = ((insn >> 5) & 0x1f) as usize;
@@ -2374,6 +2438,10 @@ fn rewrite_arm64_pass(
             }
             let off = local_word_index * 4;
             let mut insn = u32::from_le_bytes(word.try_into().unwrap());
+            if a64_lse_rmw(insn) {
+                let all = bytes.chunks_exact(4).map(|b| u32::from_le_bytes(b.try_into().unwrap())).collect::<Vec<_>>();
+                if let Some(store) = a64_relaxed_store_form(&all, local_word_index) { insn = store; }
+            }
             let emit_word_index = blob.len() / 4;
             addr_word_offset.insert((sym.section_index, sym.address + off as u64), emit_word_index);
             if is_entry && entry_abi_strip.nop_word_indices.contains(&local_word_index) {
@@ -3424,5 +3492,65 @@ mod tests {
         assert!(strip.nop_word_indices.contains(&2));
         assert!(strip.nop_word_indices.contains(&3));
         assert_eq!(strip.nop_word_indices.len(), 3);
+    }
+
+    // LD<op>{A}{L} Xs, Xt, [Xn]; size 2/3 = 32/64 bit, opc 0 add, 1 clr, 2 eor, 3 set.
+    fn lse(size: u32, opc: u32, a: u32, r: u32, rs: u32, rn: u32, rt: u32) -> u32 {
+        0x3820_0000 | (size << 30) | (a << 23) | (r << 22) | (rs << 16) | (opc << 12) | (rn << 5) | rt
+    }
+    const LDRB_W8_X21: u32 = 0x3940_02a8; // ldrb w8, [x21]
+    const ADD_X0_X8_1: u32 = 0x9100_0500; // add x0, x8, #1
+    const STR_X8_SP: u32 = 0xf900_03e8; // str x8, [sp]
+    const MOV_W0_WZR: u32 = 0x2a1f_03e0;
+    const RET: u32 = 0xd65f_03c0;
+
+    #[test]
+    fn arm64_dead_result_lse_becomes_the_relaxed_store_form() {
+        // Positive: every ordering suffix, both widths, add/clr/set, dead result overwritten next.
+        for (size, opc, a, r) in [(3, 0, 1, 1), (3, 0, 1, 0), (3, 0, 0, 1), (3, 0, 0, 0), (2, 0, 1, 1), (3, 1, 1, 1), (3, 3, 1, 1)] {
+            let words = [lse(size, opc, a, r, 8, 19, 8), LDRB_W8_X21];
+            assert_eq!(a64_relaxed_store_form(&words, 0), Some(lse(size, opc, 0, 0, 8, 19, 31)));
+        }
+        // The compiler's zero-register form and a result register equal to the address register.
+        assert_eq!(a64_relaxed_store_form(&[lse(3, 0, 1, 1, 8, 19, 31)], 0), Some(lse(3, 0, 0, 0, 8, 19, 31)));
+        assert_eq!(a64_relaxed_store_form(&[lse(3, 0, 0, 0, 9, 8, 8), MOV_W0_WZR, RET], 0), Some(lse(3, 0, 0, 0, 9, 8, 31)));
+        // A caller-saved scratch result dies at a call.
+        assert!(a64_relaxed_store_form(&[lse(3, 0, 1, 1, 8, 19, 10), 0x9400_0010], 0).is_some());
+    }
+
+    #[test]
+    fn arm64_lse_with_a_used_result_or_other_form_is_unchanged() {
+        let fetch = lse(3, 0, 1, 1, 8, 19, 8);
+        for tail in [vec![ADD_X0_X8_1], vec![STR_X8_SP], vec![0x1400_0010], vec![0x3400_0048],
+                     vec![MOV_W0_WZR, 0xa900_03e8], vec![]] {
+            let mut words = vec![fetch];
+            words.extend(tail);
+            assert_eq!(a64_relaxed_store_form(&words, 0), None, "{words:x?}");
+        }
+        // A callee-saved result stays live across a call and a return.
+        assert_eq!(a64_relaxed_store_form(&[lse(3, 0, 1, 1, 8, 19, 20), 0x9400_0010], 0), None);
+        // LDEOR, byte/half-word forms and non-atomic words are not touched.
+        assert_eq!(a64_relaxed_store_form(&[lse(3, 2, 1, 1, 8, 19, 8), LDRB_W8_X21], 0), None);
+        assert_eq!(a64_relaxed_store_form(&[lse(0, 0, 1, 1, 8, 19, 8), LDRB_W8_X21], 0), None);
+        assert_eq!(a64_relaxed_store_form(&[lse(1, 0, 1, 1, 8, 19, 8), LDRB_W8_X21], 0), None);
+        assert_eq!(a64_relaxed_store_form(&[ADD_X0_X8_1, LDRB_W8_X21], 0), None);
+        // An add that reads the result before overwriting it keeps the result live.
+        assert_eq!(a64_relaxed_store_form(&[fetch, 0x9100_0508], 0), None); // add x8, x8, #1
+    }
+
+    #[test]
+    fn arm64_dead_result_follows_both_conditional_paths() {
+        let fetch = lse(3, 0, 1, 1, 9, 8, 8);
+        let (cmp, beq3, add_x8, ldrb) = (0x7100_0b7f, 0x5400_0060, 0x9100_62c8, LDRB_W8_X21);
+        let dead = [fetch, cmp, beq3, add_x8, ldrb, ldrb];
+        assert_eq!(a64_relaxed_store_form(&dead, 0), Some(lse(3, 0, 0, 0, 9, 8, 31)));
+        // The taken path reads the result.
+        let live_taken = [fetch, cmp, beq3, add_x8, ldrb, ADD_X0_X8_1];
+        assert_eq!(a64_relaxed_store_form(&live_taken, 0), None);
+        // The fall-through path reads the result.
+        let live_fall = [fetch, cmp, beq3, ADD_X0_X8_1, ldrb, ldrb];
+        assert_eq!(a64_relaxed_store_form(&live_fall, 0), None);
+        // A backward branch loop never proves death within the step budget.
+        assert_eq!(a64_relaxed_store_form(&[fetch, 0x17ff_ffff], 0), None);
     }
 }
