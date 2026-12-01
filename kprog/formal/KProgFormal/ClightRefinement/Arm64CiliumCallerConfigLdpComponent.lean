@@ -67,4 +67,45 @@ syntax (name := ldpComponent) "ldp_component" : tactic
 open Lean Elab Tactic in
 @[tactic ldpComponent] def evalLdpComponent : Tactic := fun _ => proveComponent
 
+/-- Walks the statement of the goal `∃ n, InternalRun ge n start target` one
+Clight step at a time until the target state is reached. The first list names
+statement definitions to unfold, the second the evaluation lemmas applied to
+the actual expressions before the generic evaluator, the third the facts about
+the environment, temporaries and memory that the steps read. -/
+register_option ldp.trace : Bool := { defValue := false, descr := "print the reached state of ldp_walk" }
+
+syntax (name := ldpWalk) "ldp_walk" "[" Lean.Parser.Tactic.simpLemma,* "]" "[" Lean.Parser.Tactic.simpLemma,* "]"
+  "[" Lean.Parser.Tactic.simpLemma,* "]" : tactic
+open Lean Elab Tactic in
+elab_rules : tactic
+  | `(tactic| ldp_walk [$defs,*] [$lemmas,*] [$facts,*]) => do
+  evalTactic (← `(tactic| repeat apply Exists.intro))
+  let mut done := false
+  for _ in [:1500] do
+    if !done then
+      try
+        let goal ← getMainGoal
+        evalTactic (← `(tactic| exact InternalRun.refl _))
+        if (← getOptions).getBool `ldp.trace then logInfo m!"{← instantiateMVars (← goal.getType)}"
+        done := true
+      catch _ =>
+        let goal ← getMainGoal
+        let runType ← Meta.withTransparency .reducible (Meta.whnf (← goal.getType))
+        unless runType.isAppOfArity ``InternalRun 4 do throwError "label20 pair-load walk goal changed"
+        let state ← Meta.withTransparency .all (Meta.whnf runType.getAppArgs[2]!)
+        unless state.isAppOfArity ``CC.State.State 6 do throwError "label20 pair-load walk reached a non-source state"
+        let statement ← Meta.withTransparency .all (Meta.whnf state.getAppArgs[1]!)
+        let normalized := mkAppN runType.getAppFn (runType.getAppArgs.set! 2 (mkAppN state.getAppFn (state.getAppArgs.set! 1 statement)))
+        liftMetaTactic fun current => do pure [← current.change normalized]
+        evalTactic (← `(tactic| apply InternalRun.step))
+        evalTactic (← `(tactic| trivial))
+        evalTactic (← `(tactic| apply CC.doStep_sound))
+        try evalTactic (← `(tactic| simp only [CC.doStep,$defs,*]))
+        catch ex => logInfo m!"stage1 {ex.toMessageData}\n{← getMainGoal}"; throw ex
+        if lemmas.getElems.size > 0 then
+          evalTactic (← `(tactic| try simp only [$lemmas,*]))
+        try evalTactic (← `(tactic| first | rfl | (simp (disch := decide +kernel) only [CC.doEvalExpr,CC.PTree.gss,CC.PTree.gso,$facts,*] <;> rfl)))
+        catch ex => logInfo m!"stage3 {ex.toMessageData}\n{← getMainGoal}"; throw ex
+  unless done do throwError "label20 pair-load walk did not reach its target"
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpComponent
