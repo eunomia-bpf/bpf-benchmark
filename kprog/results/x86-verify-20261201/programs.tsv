@@ -13,3 +13,28 @@ otel	perf_go_labels	44	False	0	unbounded memory/arithmetic	R1 unbounded memory a
 otel	tracepoint__sch	46	False	0	modified context pointer	dereference of modified ctx ptr R1 off=12 disallowed
 otel	native_tracer_e	48	False	0	scalar provenance	R2 invalid mem access 'scalar'
 otel	custom__generic	50	False	0	modified context pointer	dereference of modified ctx ptr R1 off=160 disallowed
+bcc	tracepoint__sys	115	False	0	modified context pointer	dereference of modified ctx ptr R1 off=16 disallowed
+bcc	fentry_vfs_read	107	True	132	accepted	
+bcc	kprobe__cap_cap	112	False	0	modified context pointer	dereference of modified ctx ptr R2 off=88 disallowed
+bcc	tcp_v4_connect	119	False	0	modified context pointer	dereference of modified ctx ptr R1 off=112 disallowed
+bcc	sys_enter	124	True	150	accepted	
+bcc	blk_account_io_	126	False	0	modified context pointer	dereference of modified ctx ptr R1 off=112 disallowed
+bcc	sched_wakeup	127	True	161	accepted	
+bcc	inet_sock_set_s	117	False	0	modified context pointer	dereference of modified ctx ptr R2 off=30 disallowed
+bcc	fentry_vfs_writ	135	True	170	accepted	
+bcc	tracepoint__sys	137	False	0	modified context pointer	dereference of modified ctx ptr R1 off=24 disallowed
+bcc	kprobe__cap_cap	142	False	0	modified context pointer	dereference of modified ctx ptr R1 off=80 disallowed
+bcc	block_rq_insert	158	False	0	scalar provenance	R3 invalid mem access 'scalar'
+bcc	tcp_v4_connect_	153	False	0	modified context pointer	dereference of modified ctx ptr R1 off=80 disallowed
+bcc	sys_exit	155	False	0	modified context pointer	dereference of modified ctx ptr R9 off=8 disallowed
+bcc	sched_wakeup_ne	164	True	183	accepted	
+bcc	fentry_vfs_fsyn	172	True	186	accepted	
+bcc	tracepoint__sys	174	False	0	modified context pointer	dereference of modified ctx ptr R1 off=16 disallowed
+bcc	tcp_v6_connect	180	False	0	modified context pointer	dereference of modified ctx ptr R1 off=112 disallowed
+bcc	block_rq_issue	177	False	0	scalar provenance	R3 invalid mem access 'scalar'
+bcc	fentry_vfs_open	188	True	195	accepted	
+bcc	sched_switch	185	False	0	modified context pointer	dereference of modified ctx ptr R2 off=8 disallowed
+bcc	tracepoint__sys	190	False	0	modified context pointer	dereference of modified ctx ptr R1 off=16 disallowed
+bcc	block_rq_comple	194	False	0	scalar provenance	R4 invalid mem access 'scalar'
+bcc	fentry_vfs_crea	197	True	202	accepted	
+bcc	tcp_v6_connect_	192	False	0	modified context pointer	dereference of modified ctx ptr R1 off=80 disallowed

@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T01:16:01.353490+00:00",
+  "collected": "2026-12-01T01:19:13.524115+00:00",
   "launch": {
     "launched": "2026-12-01T00:54:41.538629+00:00",
     "pid": 260833,
@@ -57,20 +57,38 @@
       "parse_errors": []
     },
     "bcc": {
-      "passed": 0,
-      "total": 0,
-      "state": "running",
-      "entry_exit_codes": [],
-      "result_present": false,
-      "runs": [],
-      "top_failure_classes": {},
-      "last_verifier_line_counts": {},
+      "passed": 8,
+      "total": 25,
+      "state": "completed",
+      "entry_exit_codes": [
+        0
+      ],
+      "result_present": true,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_011640_585112"
+      ],
+      "top_failure_classes": {
+        "modified context pointer": 14,
+        "scalar provenance": 3
+      },
+      "last_verifier_line_counts": {
+        "dereference of modified ctx ptr R1 off=16 disallowed": 3,
+        "dereference of modified ctx ptr R1 off=112 disallowed": 3,
+        "dereference of modified ctx ptr R1 off=80 disallowed": 3,
+        "R3 invalid mem access 'scalar'": 2,
+        "dereference of modified ctx ptr R2 off=88 disallowed": 1,
+        "dereference of modified ctx ptr R2 off=30 disallowed": 1,
+        "dereference of modified ctx ptr R1 off=24 disallowed": 1,
+        "dereference of modified ctx ptr R9 off=8 disallowed": 1,
+        "dereference of modified ctx ptr R2 off=8 disallowed": 1,
+        "R4 invalid mem access 'scalar'": 1
+      },
       "parse_errors": []
     },
     "cilium": {
       "passed": 0,
       "total": 0,
-      "state": "not started",
+      "state": "running",
       "entry_exit_codes": [],
       "result_present": false,
       "runs": [],
