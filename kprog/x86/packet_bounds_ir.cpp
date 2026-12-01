@@ -258,121 +258,6 @@ static unsigned anchor_pointer_differences(Module &module) {
   }
   return differences.size();
 }
-// The offstack arena is one map value. A saved stack pointer that went through
-// arena memory comes back as a scalar, so "saved - arena" is scalar minus
-// map pointer, which the stock verifier refuses (adjust_ptr_min_max_vals),
-// while pointer minus pointer is accepted. Where the minuend is not provably
-// pointer-derived, both operands pass through one private word of the same
-// map: a volatile 64-bit store and reload hands the verifier their exact bits
-// as scalars, so the difference is scalar minus scalar. Pointer-derived
-// minuends keep their pointer difference (anchor_pointer_differences).
-static unsigned launder_arena_differences(Module &module) {
-  auto arena_bits=[](Value *value) {
-    while (true) {
-      if (auto *freeze=dyn_cast<FreezeInst>(value)) { value=freeze->getOperand(0); continue; }
-      if (auto *operation=dyn_cast<Operator>(value))
-        if ((operation->getOpcode()==Instruction::Add || operation->getOpcode()==Instruction::Sub) &&
-            isa<ConstantInt>(operation->getOperand(1))) { value=operation->getOperand(0); continue; }
-      break;
-    }
-    if (auto *cast=dyn_cast<PtrToIntOperator>(value))
-      if (auto *global=dyn_cast<GlobalVariable>(cast->getOperand(0)))
-        return global->hasLocalLinkage() && !global->isDeclaration() &&
-            global->getSection()==".bss.kprog_stack" && global->getName()!="kprog_launder_word";
-    return false;
-  };
-  SmallVector<BinaryOperator *,16> differences;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *difference=dyn_cast<BinaryOperator>(&instruction);
-    if (difference && difference->getOpcode()==Instruction::Sub &&
-        difference->getType()->isIntegerTy(64) &&
-        arena_bits(difference->getOperand(1)) && !pointer_bits(difference->getOperand(0)))
-      differences.push_back(difference);
-  }
-  if (differences.empty()) return 0;
-  auto *wide=Type::getInt64Ty(module.getContext());
-  auto *word=module.getGlobalVariable("kprog_launder_word");
-  if (!word) {
-    word=new GlobalVariable(module,wide,false,GlobalValue::InternalLinkage,
-        ConstantInt::get(wide,0),"kprog_launder_word");
-    word->setSection(".bss.kprog_stack");word->setAlignment(Align(8));
-  }
-  for (auto *difference:differences) {
-    IRBuilder<> builder(difference);builder.SetCurrentDebugLocation(difference->getDebugLoc());
-    auto launder=[&](Value *value) {
-      builder.CreateStore(value,word,true);
-      return builder.CreateLoad(wide,word,true,"arena_scalar");
-    };
-    auto *minuend=launder(difference->getOperand(0));
-    auto *subtrahend=launder(difference->getOperand(1));
-    auto *result=builder.CreateSub(minuend,subtrahend,"arena_difference");
-    difference->replaceAllUsesWith(result);difference->eraseFromParent();
-  }
-  return differences.size();
-}
-// pointer_bits through the merges a register payload goes through: a PHI or
-// select whose arms include a pointer's bits (the register holds a stack offset
-// on one path and a ctx or map pointer on another).
-static bool may_be_pointer_bits(Value *value,unsigned depth) {
-  if (depth>8) return false;
-  if (pointer_bits(value)) return true;
-  if (auto *freeze=dyn_cast<FreezeInst>(value)) return may_be_pointer_bits(freeze->getOperand(0),depth+1);
-  if (auto *phi=dyn_cast<PHINode>(value)) {
-    for (auto &arm:phi->incoming_values()) if (may_be_pointer_bits(arm,depth+1)) return true;
-    return false;
-  }
-  if (auto *choice=dyn_cast<SelectInst>(value))
-    return may_be_pointer_bits(choice->getTrueValue(),depth+1) ||
-        may_be_pointer_bits(choice->getFalseValue(),depth+1);
-  if (auto *operation=dyn_cast<Operator>(value))
-    if ((operation->getOpcode()==Instruction::Add || operation->getOpcode()==Instruction::Sub) &&
-        isa<ConstantInt>(operation->getOperand(1)))
-      return may_be_pointer_bits(operation->getOperand(0),depth+1);
-  return false;
-}
-// The same arena is addressed as "arena + index" where the index is a
-// simulator register payload. On a path where the register holds a ctx or map
-// pointer, the tag test that selects the arena arm is invisible to the
-// verifier, which sees "ctx + map_value" (pointer += pointer, prohibited).
-// The arena arm only runs for a stack-relative integer, so its index is a
-// scalar by construction; hand the verifier the exact bits as a scalar
-// through the private word (volatile store and reload), as for differences.
-static unsigned launder_arena_indices(Module &module) {
-  auto *wide=Type::getInt64Ty(module.getContext());
-  SmallVector<GetElementPtrInst *,16> addresses;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *address=dyn_cast<GetElementPtrInst>(&instruction);
-    if (!address || address->getNumIndices()<1) continue;
-    auto *global=dyn_cast<GlobalVariable>(address->getPointerOperand());
-    if (!global || !global->hasLocalLinkage() || global->isDeclaration() ||
-        global->getSection()!=".bss.kprog_stack" || global->getName()=="kprog_launder_word") continue;
-    Value *index=address->getOperand(address->getNumOperands()-1);
-    if (isa<ConstantInt>(index) || !index->getType()->isIntegerTy(64)) continue;
-    // A payload read from the register file is opaque to this pass (a volatile
-    // load), so the pointer origin is decided by what the address does: an
-    // arena address that escapes into a PHI, select, call or stored value is a
-    // helper argument or a register payload, never a guarded read or write.
-    bool escapes=false;
-    for (auto *user:address->users())
-      if (isa<PHINode,SelectInst,CallBase,PtrToIntInst>(user) ||
-          (isa<StoreInst>(user) && cast<StoreInst>(user)->getValueOperand()==address)) escapes=true;
-    if (escapes || may_be_pointer_bits(index,0)) addresses.push_back(address);
-  }
-  if (addresses.empty()) return 0;
-  auto *word=module.getGlobalVariable("kprog_launder_word");
-  if (!word) {
-    word=new GlobalVariable(module,wide,false,GlobalValue::InternalLinkage,
-        ConstantInt::get(wide,0),"kprog_launder_word");
-    word->setSection(".bss.kprog_stack");word->setAlignment(Align(8));
-  }
-  for (auto *address:addresses) {
-    IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
-    unsigned last=address->getNumOperands()-1;
-    builder.CreateStore(address->getOperand(last),word,true);
-    address->setOperand(last,builder.CreateLoad(wide,word,true,"arena_index"));
-  }
-  return addresses.size();
-}
 // P tests a 16-bit field by its high bits, "(x & 0xff00) <= 0x7c00", and then
 // uses x itself as a map index. The verifier bounds the masked copy only, so
 // the later x + base is an unbounded map-value offset. For a contiguous mask
@@ -1401,8 +1286,6 @@ int main(int argc,char **argv) {
   }
   unsigned packet_values=reuse_packet_data_values(*module);
   unsigned pointer_differences=anchor_pointer_differences(*module);
-  unsigned arena_differences=launder_arena_differences(*module);
-  unsigned arena_indices=launder_arena_indices(*module);
   unsigned high_masks=widen_high_mask_compares(*module);
   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
   if (verifyModule(*module,&errs())) return 1;
@@ -1428,8 +1311,6 @@ int main(int argc,char **argv) {
   errs()<<"private stack accesses normalized="<<private_stack<<'\n';
   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
-  errs()<<"arena differences laundered="<<arena_differences<<'\n';
-  errs()<<"arena indices laundered="<<arena_indices<<'\n';
   errs()<<"high-mask compares widened="<<high_masks<<'\n';
   errs()<<"jiffies_64 reads through the helper="<<jiffies_reads<<'\n';
 }
