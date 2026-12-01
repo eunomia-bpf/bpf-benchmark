@@ -619,6 +619,37 @@ static bool skb_cb_store(CallBase *call,InlineAsm *assembly) {
   }
   return true;
 }
+// Bytewise CB reads are the exact inverse templates: 1/2/4/8 context byte
+// loads joined with shifts, inside the public CB array. They write only the
+// two private outputs and cannot change the skb or its packet pointers.
+static bool skb_cb_read(CallBase *call,InlineAsm *assembly) {
+  auto *function=call->getFunction();auto section=function->getSection();
+  if (section!="classifier" && section!="tc" && !section.starts_with("tc/") &&
+      !section.starts_with("cgroup_skb/")) return false;
+  if (call->arg_size()<2) return false;
+  unsigned bytes=call->arg_size()-1;
+  if (bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) return false;
+  std::string text="$0 = *(u8 *)($2 + $3)",constraints="=&r,=&r,r";
+  for (unsigned byte=0;byte<bytes;++byte) {
+    if (byte) text+="\n$1 = *(u8 *)($2 + $"+std::to_string(byte+3)+")\n$1 <<= "+
+        std::to_string(8*byte)+"\n$0 |= $1";
+    constraints+=",i";
+  }
+  constraints+=",~{memory}";
+  auto *result=dyn_cast<StructType>(call->getType());
+  if (!result || result->getNumElements()!=2 || !result->getElementType(0)->isIntegerTy(64) ||
+      !result->getElementType(1)->isIntegerTy(64) ||
+      assembly->getConstraintString()!=constraints || assembly->getAsmString()!=text ||
+      origin(call->getArgOperand(0))!=function->getArg(0) ||
+      assembly->isAlignStack() || assembly->canThrow()) return false;
+  for (unsigned index=1;index<=bytes;++index) {
+    auto *offset=dyn_cast<ConstantInt>(call->getArgOperand(index));
+    if (!offset || offset->getValue().getActiveBits()>64 ||
+        offset->getZExtValue()<offsetof(__sk_buff,cb) ||
+        offset->getZExtValue()>=offsetof(__sk_buff,cb)+sizeof(__sk_buff::cb)) return false;
+  }
+  return true;
+}
 // A fresh public packet span equals the captured head length only while no
 // intervening operation can mutate the skb. Walk every predecessor path back
 // to each field read, including loop backedges; private stores are irrelevant.
@@ -678,7 +709,7 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
                   (uint64_t(NATIVE_LAB_INPUT_ABI)<<32 | NATIVE_LAB_INPUT_UNSPECIFIED<<16 |
                    NATIVE_LAB_INPUT_SRC<<12 | BPF_ALU64 | BPF_MOV | BPF_K)) continue;
           if (tied_identity(call,assembly) || skb_cb_store(call,assembly) ||
-              (text=="$0 = $0" && assembly->getConstraintString()=="=w,0") ||
+              skb_cb_read(call,assembly) || (text=="$0 = $0" && assembly->getConstraintString()=="=w,0") ||
               (assembly->getConstraintString()=="=r,r,i,~{memory}" &&
                (text=="$0 = *(u8 *)($1 + $2)" || text=="$0 = *(u16 *)($1 + $2)" ||
                 text=="$0 = *(u32 *)($1 + $2)" || text=="$0 = *(u64 *)($1 + $2)"))) continue;

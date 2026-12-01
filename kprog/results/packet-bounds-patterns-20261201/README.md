@@ -199,3 +199,16 @@ objects or unresolved symbols. Unknown packet-changing calls, tail-call
 entry assumptions, field values merged from distinct captures, and unknown
 or oversized register thresholds do not gain facts. No x86 performance,
 root/export/package rebuild or target execution was performed here.
+
+## Bytewise CB reads
+
+Cilium reads CB bookkeeping back after the headlen guard. The simulator
+reads 1/2/4/8 context bytes into two private outputs and joins them with
+shifts. The common freshness walk now recognizes that exact template when
+every byte lies inside the public CB array and the base is the entry context.
+The read writes only its private outputs, so captured data/len/data_len
+facts survive it, the inverse of the CB store rule. Other contexts, bytes
+before or past the array, packet fields, changed shifts and unsupported widths
+remain barriers. The endpoint suite passes 49 cases (20 positive, 29
+negative), 11 of them new CB-read cases with live-reload assertions. The
+register, dynamic and entry suites pass. Offline IR checks only; no B load.

@@ -13,6 +13,12 @@ def cb_store(width,offset=48,context='%ctx',broken=False):
   code+=chr(92)+'0A*(u8 *)($1 + $'+str(byte+3)+') = $0'
   constraints+=',i';args.append('i64 '+str(offset+byte))
  return '%cb = call i64 asm sideeffect "'+code+'", "'+constraints+',~{memory}"('+', '.join(args)+')'
+def cb_read(width,offset=48,context='%ctx',broken=False):
+ code='$0 = *(u8 *)($2 + $3)';constraints='=&r,=&r,r';args=[f'ptr {context}']
+ for byte in range(width):
+  if byte:code+=chr(92)+'0A$1 = *(u8 *)($2 + $'+str(byte+3)+')'+chr(92)+'0A$1 <<= '+str(7*byte if broken else 8*byte)+chr(92)+'0A$0 |= $1'
+  constraints+=',i';args.append('i64 '+str(offset+byte))
+ return '%cb = call {i64, i64} asm sideeffect "'+code+'", "'+constraints+',~{memory}"('+', '.join(args)+')'
 cases={
  'fresh':{},'commuted':dict(commute=True),'frozen_registers':dict(frozen=True),
  'fresh_after_helper':dict(before='call void @mutate(ptr %ctx)'),
@@ -31,6 +37,17 @@ cases={
  'cb_wrong_template':dict(middle=cb_store(8,48,broken=True),expected=0),
  'cb_wrong_width':dict(middle=cb_store(3),expected=0),
  'cb_packet_field':dict(middle=cb_store(4,76),expected=0),
+ 'cb_read_u8':dict(middle=cb_read(1)),
+ 'cb_read_u16':dict(middle=cb_read(2)),
+ 'cb_read_u32':dict(middle=cb_read(4)),
+ 'cb_read_u64':dict(middle=cb_read(8)),
+ 'cb_read_last_valid_byte':dict(middle=cb_read(8,60)),
+ 'cb_read_before_start':dict(middle=cb_read(1,47),expected=0),
+ 'cb_read_crosses_end':dict(middle=cb_read(8,61),expected=0),
+ 'cb_read_other_context':dict(middle=cb_read(4,48,'%other'),expected=0),
+ 'cb_read_wrong_template':dict(middle=cb_read(4,48,broken=True),expected=0),
+ 'cb_read_wrong_width':dict(middle=cb_read(3),expected=0),
+ 'cb_read_packet_field':dict(middle=cb_read(4,76),expected=0),
  'private_store':dict(middle='%slot = alloca i64\nstore i64 9, ptr %slot'),
  'private_arena_store':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.kprog_stack"',middle='store volatile i8 0, ptr getelementptr ([64 x i8], ptr @arena, i64 0, i64 20)'),
  'private_arena_index':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.kprog_stack"',middle='%index = zext i1 %choice to i64\n%slot = getelementptr [64 x i8], ptr @arena, i64 0, i64 %index\nstore volatile i8 0, ptr %slot'),
