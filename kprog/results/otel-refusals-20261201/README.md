@@ -89,3 +89,25 @@ subtrahend, arena as minuend, 32-bit) and the real requests: perf_unwind_native
 13, hotspot 18, v8 43, dotnet 71 laundered, perf_unwind_php (accepted) 0.
 Generation of all five still succeeds. No stock-verifier run of the new B: that
 needs an image that carries the rule.
+
+## Replay at e7443c360b + 88b2cd4253 (x86, 2026-12-01 06:58-07:30Z)
+
+Guest: 4 vCPU, 16 GB on CPUs 0-7, frozen entry, 1 sample of 10 s. Image tar
+.cache/container-images/x86_64-runner-runtime.regen-e7443c3.image.tar (config
+1deca7b571bf; the local tag bpf-benchmark/kprog:current was 5c294ebf54af at the
+time; the tar carries the generator files of e7443c360b). It does not carry
+the arena rule (37c0b2625a) or the config-threshold mask (167f1ee044).
+
+Cilium: 135 verdicts (same request set as the earlier 135): 33 -> 56 accepted;
+of the 60 retained requests 12 flipped from refused to accepted (cil_from_container,
+cil_to_container, tail_handle_arp, tail_handle_ipv4_from_host,
+tail_no_service_ipv4 and others), 13 stay accepted, 35 stay refused. Packet
+refusals fell from 102 to 27 (cil_from_host, cil_from_netdev, cil_to_netdev:
+the config-threshold shape). The other refusals now end in
+"invalid mem access 'scalar'" (52): raw loads from scalar kernel pointers
+behind the read-recovery guard, and a load from the constant kallsyms address
+of jiffies_64 (tail/policy entries); this is the P-side class recorded above.
+OTel: 14 verdicts, 2 accepted (was 1): tracepoint__sched_process_free passes
+(context displacement); the two 'modified context pointer' refusals are gone;
+custom__generic now ends in the scalar class; the four arena-base refusals
+remain in this image (the rule is later). Raw runs: /var/tmp/kprog-tmp/packet/replay2.
