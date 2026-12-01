@@ -79,8 +79,8 @@ Per-sample totals for both runs:
 | repeat | 32.13M, 32.09M, 32.24M | 32.10M, 31.49M, 31.68M | 0.988x | **0.986x** |
 
 The median agrees across both runs (0.988x, 0.986x) and the repeat's mean
-agrees with them, so **0.988x is the figure** and the 0.805x was an
-artifact of one slow sample. The lesson is the ordinary one: with three
+agrees with them, so **0.988x is the figure** and the 0.805x came from
+one slow sample (it stays in the record as measured). The lesson is the ordinary one: with three
 samples, a single outlier moves the mean by 18% and the median by 0.2%.
 
 So tetragon is at parity both ways: 1.008x with counters on, 0.988x with
@@ -747,7 +747,7 @@ The two doubled samples are exactly the two where pktgen reports
 pps against ~1.3-1.5M, i.e. 923 and 1,514 Mb/s against 669-766). It is
 configured `count 0` at a fixed rate, so a sample that exceeds that rate is
 the generator breaking its own cap; the XDP/TX counters count what it
-emitted, so the sample is invalid rather than faster.
+emitted, so these two samples measure the generator running above its cap, with errors reported; they stay in the record with that condition.
 
 **Confirmed by the rerun**, where the third sample's `errors` appear in
 **both** arms (JIT 12.0M, native 19.1M) — same generator fault, and

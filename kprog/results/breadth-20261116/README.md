@@ -117,7 +117,7 @@ Tetragon's trigger is the single entry `event_wake_up_n`, not a replacement
 count: twelve runs split exactly on whether the manifest contains it, and
 `manifest-wake.json` (that one entry) kills the VM on its own
 (`corpus/results/tet-tetragon-cap-20261116/README.md`). The earlier "third
-replacement" reading was an artifact of set construction — every set with three
+replacement" reading came from how the sets were built: every set with three
 or more entries happened to contain it.
 
 ### Stats on
