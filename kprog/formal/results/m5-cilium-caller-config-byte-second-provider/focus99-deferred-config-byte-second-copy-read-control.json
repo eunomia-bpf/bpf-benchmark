@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-01T01:02:09.480366+00:00",
+  "parent_pid": 262501,
+  "parent_controller": "stage2-focus99",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondCopyRead",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyRead.lean",
+      "baseline_sha256": "42145bbb2a0a43c1749041c257de72cf067781427237b77eb72649d08e8f1921",
+      "label": "cilium-config-byte-second-copy-read-repair1",
+      "bindings": {
+        "_t'13387": {
+          "new": "_t'13425",
+          "count": 8
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_copy": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean",
+      "sha256": "9c80914444d49012908754bc3742946077812bf3fb8e5b613d8764a2b3856d28"
+    },
+    "byte_decoder": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "sha256": "646b3da890f55eb7be31c0ec0271cbd0a1d43941580b37c2b41ecd2d0bd99cc7"
+    },
+    "actual_byte_copy_read": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    }
+  },
+  "scope": "One-shot M5. Actualfocus99 negative5.474369525909424s SecondCopyRead only. FULL4831proof/soleerrorheader/proofcontext reviewed; fullfailurearchive retains linterdiagnostics. ActualPart006812 width1memcpy-tail load-value51/readtemp13425/unsignedextension reviewed. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. One tempID8refs13387to13425 only. Same4actualread-extensionsteps/SAMEStores-resultheap/actualMemVal.Byte readback/all256bytes; undefinedcast remainsnone. No completedreader/native-registeragreement/newpremise/C/model/axiom/defaultlimit-resourcechange/replay. Parent-first privateindex/normalhooks/nonblockinggitlock; no lane loop/childchain. Preserve all4publicationrecoveries.",
+  "script_sha256": "3e1e7ea6994189a4ec2a251db62b801482e4cc2aa13888a66920f83f8ddbde24",
+  "publisher_sha256": "5a531e93b9ab88a450d2ca02928f338671ad0726eee1f5c863d65719a9a19b30"
+}

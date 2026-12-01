@@ -25,15 +25,15 @@ private noncomputable def readStmt : CC.Stmt := by run_tac cache (← `(parts.re
 private noncomputable def extendStmt : CC.Stmt := by run_tac cache (← `(parts.extend))
 
 theorem source : Arm64CiliumCallerConfigByteSecondCopy.tail = .Ssequence readStmt extendStmt ∧
-    readStmt = .Sset _t'13387 (.Evar ___kprog_c_load_value__51 CC.tuchar) ∧
-    extendStmt = .Sset ___kprog_a64_lb_value__11 (.Ecast (.Etempvar _t'13387 CC.tuchar) CC.tulong) := ⟨rfl,rfl,rfl⟩
+    readStmt = .Sset _t'13425 (.Evar ___kprog_c_load_value__51 CC.tuchar) ∧
+    extendStmt = .Sset ___kprog_a64_lb_value__11 (.Ecast (.Etempvar _t'13425 CC.tuchar) CC.tulong) := ⟨rfl,rfl,rfl⟩
 
 open Arm64CiliumCallerConfigByteCopyRead (decode_byte)
 private theorem widen_byte : ∀ value : BitVec 8,
     CC.Cop.castIntLong .Unsigned (value.setWidth 32) = value.setWidth 64 := by decide +kernel
 
 noncomputable def resultEnv (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
-  (le.set _t'13387 (.Vint (value.setWidth 32))).set ___kprog_a64_lb_value__11 (.Vlong (value.setWidth 64))
+  (le.set _t'13425 (.Vint (value.setWidth 32))).set ___kprog_a64_lb_value__11 (.Vlong (value.setWidth 64))
 
 private theorem read_value {before : CC.Mem} {src dst : CC.Block}
     (effect : Arm64CiliumCallerConfigByteCopy.Stores before src dst) (value : BitVec 8)
@@ -45,8 +45,8 @@ private theorem read_value {before : CC.Mem} {src dst : CC.Block}
   rw [byte,decode_byte value] at actual
   exact actual
 private theorem extend_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 8)
-    (read : le.get _t'13387 = some (.Vint (value.setWidth 32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'13387 CC.tuchar) CC.tulong) =
+    (read : le.get _t'13425 = some (.Vint (value.setWidth 32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'13425 CC.tuchar) CC.tulong) =
       some (.Vlong (value.setWidth 64)) := by
   simp only [CC.doEvalExpr,read,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,
     CC.typeconv,CC.removeAttributes,CC.tattr,CC.tuchar,CC.tulong]
@@ -67,7 +67,7 @@ theorem execute {before : CC.Mem} {src dst : CC.Block}
   all_goals
     simp only [source.1,source.2.1,source.2.2,steps,InternalPath,InternalState,CC.doStep,
       read_value effect value byte e binding,
-      extend_value e (le.set _t'13387 (.Vint (value.setWidth 32))) effect.after value (CC.PTree.gss _ _ _),resultEnv,CC.PTree.gss,
+      extend_value e (le.set _t'13425 (.Vint (value.setWidth 32))) effect.after value (CC.PTree.gss _ _ _),resultEnv,CC.PTree.gss,
       CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem value (le : CC.TempEnv) (byte : BitVec 8) :
@@ -77,8 +77,8 @@ theorem value (le : CC.TempEnv) (byte : BitVec 8) :
 /-- An undefined decoded byte is NOT silently replaced by a successful
 unsigned cast. The actual exported cast refuses this source value. -/
 theorem undefined_cast (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'13387 = some CC.Val.Vundef) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'13387 CC.tuchar) CC.tulong) = none := by
+    (read : le.get _t'13425 = some CC.Val.Vundef) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'13425 CC.tuchar) CC.tulong) = none := by
   simp only [CC.doEvalExpr,read]
   rfl
 
