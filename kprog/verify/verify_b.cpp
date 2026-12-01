@@ -1,0 +1,40 @@
+// Verify-only load of one generated B, without a kernel service request.
+//   verify-b NATIVE ENTRY PROOF_OBJ B_OBJ B_PROGRAM NATIVE_LINK PROG_TYPE [MAP_NAME MAP_ID VALUE_OFFSET|null]...
+// Calls the loader library's load_trusted_worker with trusted_verify_only and no service fd (the library skips
+// the service activation then): B is relocated against the given live maps and passed to bpf_prog_load; the
+// kernel's verdict is printed. Exit 0 accepted, 2 refused by the verifier, 1 other error.
+#include "libnativeloader/include/native_loader.hpp"
+#include <bpf/bpf.h>
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+#include <string>
+
+namespace native_loader::trusted { LoadedProgram load_trusted_worker(const FdLoadOptions &options); }
+
+int main(int argc, char **argv) {
+    try {
+        if (argc < 8 || (argc - 8) % 3) throw std::runtime_error("usage: verify-b NATIVE ENTRY PROOF_OBJ B_OBJ B_PROGRAM NATIVE_LINK PROG_TYPE [MAP_NAME MAP_ID VALUE_OFFSET]...");
+        native_loader::FdLoadOptions o;
+        o.trusted_verify_only = true;
+        o.native_object_path = argv[1]; o.symbol_name = argv[2];
+        o.trusted_native_proof_path = argv[3]; o.proof_object_path = argv[4];
+        o.trusted_simulator_program = argv[5]; o.native_link_path = argv[6];
+        bpf_prog_info context{};
+        context.type = std::strtoul(argv[7], nullptr, 10); context.gpl_compatible = 1;
+        std::strncpy(context.name, argv[2], sizeof(context.name) - 1);
+        o.native_context = context;
+        for (int i = 8; i < argc; i += 3) {
+            native_loader::TrustedMapBinding map;
+            map.native_symbol = argv[i]; map.map_id = std::strtoul(argv[i + 1], nullptr, 10);
+            if (std::string(argv[i + 2]) != "null") map.value_offset = std::strtoul(argv[i + 2], nullptr, 10);
+            o.trusted_maps.push_back(map);
+        }
+        auto program = native_loader::trusted::load_trusted_worker(o);
+        native_loader::close_loaded_program(&program);
+        std::cout << "accepted" << std::endl;
+        return 0;
+    } catch (const native_loader::SimulatorVerificationError &e) {
+        std::cerr << "refused: " << e.what() << '\n'; return 2;
+    } catch (const std::exception &e) { std::cerr << "error: " << e.what() << '\n'; return 1; }
+}

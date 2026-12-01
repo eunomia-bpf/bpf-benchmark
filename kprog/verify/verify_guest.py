@@ -3,14 +3,14 @@
 
 usage: verify_guest.py REQUESTS.tsv GEN_DIR OUT_DIR WORKERS
 For each request whose B was generated (GEN_DIR/<run>-<post>/gen.json status generated): create maps of the
-metadata's recorded shape (inner maps for map-in-map), then run `trusted-native-loader verify` (the loader's
-verify-only path: B relocated against those maps, bpf_prog_load, no native image) and write
+metadata's recorded shape (a stub inner array for map-in-map, the metadata records no inner shape), then run
+verify-b (verify_b.cpp: the loader library's verify-only path, B relocated against those maps, bpf_prog_load, no native image) and write
 OUT_DIR/<run>-<post>.json (rc, errno line) and OUT_DIR/<run>-<post>.log.gz (loader stdout/stderr, verifier log in full).
 """
 import ctypes as c, gzip, json, os, subprocess, sys
 import concurrent.futures as cf
 from pathlib import Path
-LOADER = '/workspaces/repository/runner/build-llvmbpf/native_loader/trusted-native-loader'
+LOADER = '/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b'
 LINK = '/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link'
 libc = c.CDLL(None, use_errno=True)
 libc.syscall.restype = c.c_long
@@ -26,8 +26,8 @@ def u32s(*v): return b''.join(x.to_bytes(4, 'little') for x in v)
 
 def create(m, name):
     inner = 0
-    if m['map_type'] in (12, 13):
-        inner = create(m['inner_map'], 'inner')
+    if m['map_type'] in (12, 13):  # the metadata records no inner shape: stub array, key 4, value 4, 1 entry
+        inner = create(m.get('inner_map') or dict(map_type=2, key_size=4, value_size=4, max_entries=1, map_flags=0), 'inner')
     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
     fd = bpf(0, attr)
     if inner: os.close(inner)
@@ -55,8 +55,7 @@ def one(row, gen, out):
             triples += [m['name'], map_id(fd), 'null' if m.get('value_offset') is None else m['value_offset']]
     except OSError as e:
         rec.update(status='map-create-failed', error=f'{e}'); (Path(out) / (key + '.json')).write_text(json.dumps(rec)); return
-    argv = [LOADER, 'verify', 0, 1, 0, native, entry, art['native_proof_object'], art['simulator_object'], art['simulator_program'], LINK,
-            0, 0, 0, 0, 0, 0, md['prog_type'], 1, 0, 0] + triples
+    argv = [LOADER, native, entry, art['native_proof_object'], art['simulator_object'], art['simulator_program'], LINK, md['prog_type']] + triples
     p = subprocess.run([str(x) for x in argv], stdin=subprocess.DEVNULL, capture_output=True, text=True, errors='replace')
     for fd in fds: os.close(fd)
     rec.update(rc=p.returncode, status='accepted' if p.returncode == 0 else 'refused' if p.returncode == 2 else 'load-error')
