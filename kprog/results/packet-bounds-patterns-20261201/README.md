@@ -143,3 +143,29 @@ program type. Candidate memberships become ARM 29 constant / 4 register /
 12 computed-end comparisons, and x86 30 / 9 / 18. The 39/45 historical refusal
 rows and 21/24 ambiguous-or-unresolved identities are unchanged. These counts
 overlap and are not repaired-program counts.
+
+## Register-valued header lengths
+
+cil_to_netdev loads __config_eth_header_length as a byte and compares the
+captured headlen against that register (native 0xc9e4; repeated at 0xca40).
+The common pass previously skipped every nonconstant threshold. It now
+exposes data + threshold <= data_end for fresh unsigned headlen guards whose
+threshold, including a strict-comparison increment, is proven below 64 KiB.
+This uses LLVM known bits rather than a guessed config value. The exact
+scalar predicate remains live. Unknown/large thresholds, signed/equality
+tests, stale fields, wrong contexts and non-SKB sections are unchanged.
+
+These config loads include the private unspecified-input marker. The
+freshness walk now accepts only its exact existing ABI word, constraints,
+result type and register. It preserves packet state. Other private kinds,
+wrong ABI words and wrong output registers remain barriers. No marker,
+helper, native P, runtime or loader behavior changes.
+
+The actual native prefix changes from zero to one lowered predicate and
+compiles offline to BPF containing the public data_end load and pointer
+comparison. The test retains the external config byte binding; it does not
+replace that byte with 14. There are 21 synthetic cases (8 positive, 13
+negative) and 864 scalar boundary-equivalence checks. All 33 preexisting
+endpoint fixtures produce byte-identical bitcode to 9282a832ff. CB and
+register suites pass again. No B load or complete historical-request verdict
+is claimed. Both ISAs use this same source headlen/config representation.

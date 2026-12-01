@@ -21,8 +21,10 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/ModRef.h"
+#include "llvm/Support/KnownBits.h"
 #include "llvm/Support/ToolOutputFile.h"
 #include <linux/bpf.h>
+#include "../../kinsn/module/include/native_lab_input.h"
 #include <algorithm>
 #include <cstddef>
 using namespace llvm;
@@ -655,6 +657,15 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
                   call->paramHasAttr(1,Attribute::NoCapture)) continue;
         if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
           auto text=assembly->getAsmString();
+          // The exact private-ISA unspecified-input marker supplies a scalar
+          // choice; it neither writes the SKB nor invalidates packet pointers.
+          if (text==".8byte ${1:c}" && assembly->getConstraintString()=="={r0},i" &&
+              call->arg_size()==1 && call->getType()->isIntegerTy(64) &&
+              !assembly->isAlignStack() && !assembly->canThrow())
+            if (auto *word=dyn_cast<ConstantInt>(call->getArgOperand(0)))
+              if (word->getType()->isIntegerTy(64) && word->getZExtValue()==
+                  (uint64_t(NATIVE_LAB_INPUT_ABI)<<32 | NATIVE_LAB_INPUT_UNSPECIFIED<<16 |
+                   NATIVE_LAB_INPUT_SRC<<12 | BPF_ALU64 | BPF_MOV | BPF_K)) continue;
           if (tied_identity(call,assembly) || skb_cb_store(call,assembly) ||
               (text=="$0 = $0" && assembly->getConstraintString()=="=w,0") ||
               (assembly->getConstraintString()=="=r,r,i,~{memory}" &&
@@ -1045,8 +1056,9 @@ int main(int argc,char **argv) {
     for (auto *compare:comparisons) {
       auto *span=compare->getOperand(0);
       auto *difference=dyn_cast<BinaryOperator>(origin(span));
-      auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
-      if (!constant) continue;
+      auto *threshold=compare->getOperand(1);
+      auto *constant=dyn_cast<ConstantInt>(threshold);
+      if (!constant && !ICmpInst::isUnsigned(compare->getPredicate())) continue;
       // The one frozen kernel's sk_buff u32 len/data_len fields are112/116
       // (the target vmlinux.h layout is checked by the regression recipe).
       Instruction *length_read=nullptr,*nonlinear_read=nullptr;
@@ -1054,21 +1066,27 @@ int main(int argc,char **argv) {
           skb_headlen_difference(span,function,&length_read,&nonlinear_read,
               ICmpInst::isUnsigned(compare->getPredicate())):nullptr;
       bool headlen=headlen_difference &&
-          (constant->getType()->isIntegerTy(32) || constant->getType()->isIntegerTy(64));
+          (threshold->getType()->isIntegerTy(32) || threshold->getType()->isIntegerTy(64));
       if (headlen) difference=headlen_difference;
       if (headlen && (!current_headlen(length_read,compare) || !current_headlen(nonlinear_read,compare))) {
         ++stale_headlen;continue;
       }
-      if (!headlen && (!difference || difference->getOpcode()!=Instruction::Sub ||
+      if (!headlen && (!constant || !difference || difference->getOpcode()!=Instruction::Sub ||
           !constant->getType()->isIntegerTy(64) || !difference->getType()->isIntegerTy(64) ||
           !field(difference->getOperand(0),function,end) || !field(difference->getOperand(1),function,data))) continue;
-      auto predicate=ordered_boundary(compare,dominators);auto size=constant->getValue();
+      auto predicate=constant?ordered_boundary(compare,dominators):compare->getPredicate();
+      auto size=constant?constant->getValue():
+          computeKnownBits(threshold,module->getDataLayout()).getMaxValue();
       bool signed_compare=ICmpInst::isSigned(predicate);
       if (signed_compare && size.isNegative()) continue;
       bool inverse=predicate==ICmpInst::ICMP_SGE || predicate==ICmpInst::ICMP_UGE || predicate==ICmpInst::ICMP_SGT || predicate==ICmpInst::ICMP_UGT;
       bool inclusive=predicate==ICmpInst::ICMP_SLE || predicate==ICmpInst::ICMP_ULE || predicate==ICmpInst::ICMP_SGT || predicate==ICmpInst::ICMP_UGT;
       if (!inverse && !inclusive && predicate!=ICmpInst::ICMP_SLT && predicate!=ICmpInst::ICMP_ULT) continue;
       if (inclusive) { if (size.isMaxValue()) continue; ++size; }
+      // A bounded unsigned register threshold carries the same lower-bound
+      // fact as a constant. Keep unknown/large offsets out of packet ALU;
+      // the stock verifier tracks direct packet ranges below 64 KiB.
+      if (!constant && size.ugt(65535)) continue;
       IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
       auto *start=difference->getOperand(1),*finish=difference->getOperand(0);
       if (headlen) {
@@ -1078,12 +1096,15 @@ int main(int argc,char **argv) {
         start=builder.CreateCall(operation,{function.getArg(0),ConstantInt::get(wide,data)},"packet_data");
         finish=builder.CreateCall(operation,{function.getArg(0),ConstantInt::get(wide,end)},"packet_end");
       }
-      auto *bound=builder.CreateAdd(start,ConstantInt::get(context,size.zextOrTrunc(64)),"packet_bound");
+      Value *extent=constant?ConstantInt::get(context,size.zextOrTrunc(64)):
+          builder.CreateZExtOrTrunc(threshold,builder.getInt64Ty());
+      if (!constant && inclusive) extent=builder.CreateAdd(extent,builder.getInt64(1));
+      auto *bound=builder.CreateAdd(start,extent,"packet_bound");
       // The original scalar predicate retains wrap/overflow behavior. On an
       // ordered packet span <=PTRDIFF_MAX, accepting it already implies
       // start+K<=end. Express that same fact in the verifier's pointer form;
       // no numeric comparison of a packet pointer against ULONG_MAX is needed.
-      auto *original=builder.CreateICmp(predicate,span,constant);
+      auto *original=builder.CreateICmp(predicate,span,threshold);
       auto *original_reject=inverse?builder.CreateNot(original):original;
       auto *reject=builder.CreateOr(original_reject,builder.CreateICmpUGT(bound,finish));
       compare->replaceAllUsesWith(inverse?builder.CreateNot(reject):reject);
