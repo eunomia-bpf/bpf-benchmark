@@ -1,0 +1,199 @@
+{
+ "apps": {
+  "tetragon": {
+   "run": "arm64_qemu_corpus_19700101_000003_665543",
+   "verdicts": 114,
+   "accepted": 49,
+   "requests": 115,
+   "requests_without_verdict": 1,
+   "pending": [
+    "post-zI4Shd"
+   ],
+   "parse_errors": 0,
+   "groups": {
+    "B frame above 512 bytes (write to R10 below -512)": 33,
+    "jump sequence too complex": 16,
+    "unbounded map-value index": 16
+   }
+  },
+  "tracee": {
+   "run": "arm64_qemu_corpus_19700101_000002_713901",
+   "verdicts": 169,
+   "accepted": 53,
+   "requests": 169,
+   "requests_without_verdict": 0,
+   "pending": [],
+   "parse_errors": 0,
+   "groups": {
+    "pointer += pointer (address of a ctx/map pointer plus the stack arena)": 43,
+    "map value offset beyond value size (bound lost)": 32,
+    "B generation: clang frontend killed (SIGKILL)": 15,
+    "B frame above 512 bytes (write to R10 below -512)": 10,
+    "unbounded size/offset argument to a helper": 7,
+    "program too large (16777217 insns processed)": 5,
+    "unbounded map-value index": 2,
+    "load beyond the typed kernel struct": 2
+   }
+  },
+  "katran": {
+   "run": "arm64_qemu_corpus_19700101_000004_805924",
+   "verdicts": 1,
+   "accepted": 1,
+   "requests": 1,
+   "requests_without_verdict": 0,
+   "pending": [],
+   "parse_errors": 0,
+   "groups": {}
+  },
+  "cilium": {
+   "run": "arm64_qemu_corpus_19700101_000003_297251",
+   "verdicts": 27,
+   "accepted": 10,
+   "requests": 28,
+   "requests_without_verdict": 1,
+   "pending": [
+    "post-m1Ugyx"
+   ],
+   "parse_errors": 0,
+   "groups": {
+    "store through trusted kernel pointer (only read is supported)": 12,
+    "packet access without range check": 4,
+    "pointer += pointer (address of a ctx/map pointer plus the stack arena)": 1
+   }
+  },
+  "bcc": {
+   "run": "arm64_qemu_corpus_19700101_000002_938509",
+   "verdicts": 23,
+   "accepted": 22,
+   "requests": 23,
+   "requests_without_verdict": 0,
+   "pending": [],
+   "parse_errors": 0,
+   "groups": {
+    "context access beyond the attach point arguments": 1
+   }
+  },
+  "otel": {
+   "run": "arm64_qemu_corpus_19700101_000003_251076",
+   "verdicts": 13,
+   "accepted": 3,
+   "requests": 13,
+   "requests_without_verdict": 0,
+   "pending": [],
+   "parse_errors": 0,
+   "groups": {
+    "B generation: clang frontend killed (SIGKILL)": 7,
+    "unbounded map-value index": 2,
+    "unclassified: service simulator verification failed before native compilation: Invalid argumen": 1
+   }
+  }
+ },
+ "group_totals": {
+  "pointer += pointer (address of a ctx/map pointer plus the stack arena)": 44,
+  "B frame above 512 bytes (write to R10 below -512)": 43,
+  "map value offset beyond value size (bound lost)": 32,
+  "B generation: clang frontend killed (SIGKILL)": 22,
+  "unbounded map-value index": 20,
+  "jump sequence too complex": 16,
+  "store through trusted kernel pointer (only read is supported)": 12,
+  "unbounded size/offset argument to a helper": 7,
+  "program too large (16777217 insns processed)": 5,
+  "packet access without range check": 4,
+  "load beyond the typed kernel struct": 2,
+  "context access beyond the attach point arguments": 1,
+  "unclassified: service simulator verification failed before native compilation: Invalid argumen": 1
+ },
+ "group_examples": {
+  "jump sequence too complex": {
+   "app": "tetragon",
+   "name": "execve_send",
+   "b_insn": "2735: (15) if r1 == 0x90 goto pc+1",
+   "verifier": "The sequence of 65537 jumps is too complex.",
+   "evidence": "post-Z9ztjU"
+  },
+  "B frame above 512 bytes (write to R10 below -512)": {
+   "app": "tetragon",
+   "name": "event_execve",
+   "b_insn": "94: (7b) *(u64 *)(r10 -848) = r0",
+   "verifier": "invalid write to stack R10 off=-848 size=8",
+   "evidence": "post-vSeBHs"
+  },
+  "unbounded map-value index": {
+   "app": "tetragon",
+   "name": "generic_kprobe_",
+   "b_insn": "5181: (0f) r1 += r3",
+   "verifier": "math between map_value pointer and register with unbounded min value is not allowed",
+   "evidence": "post-xz4GBL"
+  },
+  "pointer += pointer (address of a ctx/map pointer plus the stack arena)": {
+   "app": "tracee",
+   "name": "sys_enter_submi",
+   "b_insn": "1797: (0f) r1 += r2",
+   "verifier": "R1 pointer += pointer prohibited",
+   "evidence": "post-3Uazo3"
+  },
+  "unbounded size/offset argument to a helper": {
+   "app": "tracee",
+   "name": "trace_ret_ptrac",
+   "b_insn": "16186: (85) call bpf_probe_read_user#112",
+   "verifier": "R2 unbounded memory access, use 'var &= const' or 'if (var < const)'",
+   "evidence": "post-hy9rXv"
+  },
+  "B generation: clang frontend killed (SIGKILL)": {
+   "app": "tracee",
+   "name": "syscall__execve",
+   "b_insn": "",
+   "verifier": "B generation failed",
+   "evidence": "post-Lm0pa5"
+  },
+  "map value offset beyond value size (bound lost)": {
+   "app": "tracee",
+   "name": "sys_dup_exit_ta",
+   "b_insn": "12781: (73) *(u8 *)(r2 +0) = r3",
+   "verifier": "R2 max value is outside of the allowed memory range",
+   "evidence": "post-78SScU"
+  },
+  "program too large (16777217 insns processed)": {
+   "app": "tracee",
+   "name": "lkm_seeker_new_",
+   "b_insn": "3051: (05) goto pc+19",
+   "verifier": "BPF program is too large. Processed 16777217 insn",
+   "evidence": "post-tEHD9B"
+  },
+  "load beyond the typed kernel struct": {
+   "app": "tracee",
+   "name": "cgroup_skb_ingr",
+   "b_insn": "79: (79) r1 = *(u64 *)(r0 +168)",
+   "verifier": "access beyond struct (anon) at off 0 size 8",
+   "evidence": "post-l4q9XW"
+  },
+  "store through trusted kernel pointer (only read is supported)": {
+   "app": "cilium",
+   "name": "tail_handle_ipv",
+   "b_insn": "906: (63) *(u32 *)(r1 +0) = r2",
+   "verifier": "only read is supported",
+   "evidence": "post-hpfhLs"
+  },
+  "packet access without range check": {
+   "app": "cilium",
+   "name": "tail_handle_ipv",
+   "b_insn": "254: (61) r7 = *(u32 *)(r1 +30)",
+   "verifier": "R1 offset is outside of the packet",
+   "evidence": "post-1L7O9v"
+  },
+  "context access beyond the attach point arguments": {
+   "app": "bcc",
+   "name": "block_rq_insert",
+   "b_insn": "130: (79) r9 = *(u64 *)(r1 +8)",
+   "verifier": "invalid bpf_context access off=8 size=8",
+   "evidence": "post-bjjUyD"
+  },
+  "unclassified: service simulator verification failed before native compilation: Invalid argumen": {
+   "app": "otel",
+   "name": "custom__generic",
+   "b_insn": "",
+   "verifier": "service simulator verification failed before native compilation: Invalid argument",
+   "evidence": "post-Zr7Phr"
+  }
+ }
+}

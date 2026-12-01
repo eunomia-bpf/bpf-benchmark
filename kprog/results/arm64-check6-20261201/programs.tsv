@@ -1,0 +1,348 @@
+app	name	prog_type	source_prog_id	b_stock_passed	group	side	b_insn	last_verifier_message	evidence_dir
+tetragon	event_exit_acct	2	330	True	accepted				post-tLHZKn
+tetragon	event_exit_disa	2	335	True	accepted				post-Zt2wdi
+tetragon	event_wake_up_n	2	338	True	accepted				post-A4pidB
+tetragon	execve_rate	5	341	True	accepted				post-pZNANR
+tetragon	execve_send	5	344	False	jump sequence too complex	B	2735: (15) if r1 == 0x90 goto pc+1	The sequence of 65537 jumps is too complex.	post-Z9ztjU
+tetragon	event_execve	5	346	False	B frame above 512 bytes (write to R10 below -512)	B	94: (7b) *(u64 *)(r10 -848) = r0	invalid write to stack R10 off=-848 size=8	post-vSeBHs
+tetragon	tg_kp_bprm_comm	2	348	True	accepted				post-j2sAMn
+tetragon	execve_map_upda	1	351	False	jump sequence too complex	B	82: (55) if r2 != 0x0 goto pc+3	The sequence of 65537 jumps is too complex.	post-EeZd6b
+tetragon	generic_kprobe_	2	355	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-xz4GBL
+tetragon	generic_kprobe_	2	357	True	accepted				post-Jf7kvh
+tetragon	generic_kprobe_	2	360	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-VtbHX0
+tetragon	generic_kprobe_	2	362	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-X2sfqM
+tetragon	generic_kprobe_	2	364	True	accepted				post-VZZoQm
+tetragon	generic_kprobe_	2	367	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-7d0EC6
+tetragon	generic_kprobe_	2	369	True	accepted				post-tbNvKR
+tetragon	generic_kprobe_	2	372	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-3zovZd
+tetragon	generic_kprobe_	2	374	True	accepted				post-rEmkHs
+tetragon	generic_kprobe_	2	377	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-rQWpZm
+tetragon	generic_kprobe_	2	379	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-7Jk1zZ
+tetragon	generic_kprobe_	2	381	True	accepted				post-n8mKcS
+tetragon	generic_kprobe_	2	384	True	accepted				post-1mwUXy
+tetragon	generic_kprobe_	2	387	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-RzbJXI
+tetragon	generic_kprobe_	2	389	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-lLjUcR
+tetragon	generic_kprobe_	2	391	True	accepted				post-3f8LXD
+tetragon	generic_kprobe_	2	394	True	accepted				post-5YIx4P
+tetragon	generic_kprobe_	2	397	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-Zdq1Uy
+tetragon	generic_kprobe_	2	399	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-dB6QVx
+tetragon	generic_kprobe_	2	401	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-fayuJ6
+tetragon	generic_kprobe_	2	403	True	accepted				post-k8SWMr
+tetragon	generic_kprobe_	2	406	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-RfB57S
+tetragon	generic_kprobe_	2	408	True	accepted				post-3h5dTk
+tetragon	generic_kprobe_	2	411	True	accepted				post-rYGdAt
+tetragon	generic_kprobe_	2	414	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-jiR089
+tetragon	generic_kprobe_	2	416	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-feY8zb
+tetragon	generic_kprobe_	2	418	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-fYJ9Ta
+tetragon	generic_kprobe_	2	420	True	accepted				post-n6JYr4
+tetragon	generic_retkpro	2	423	False	B frame above 512 bytes (write to R10 below -512)	B	236: (7b) *(u64 *)(r10 -768) = r9	invalid write to stack R10 off=-768 size=8	post-fSeJSO
+tetragon	generic_retkpro	2	425	False	B frame above 512 bytes (write to R10 below -512)	B	1052: (7b) *(u64 *)(r10 -720) = r3	invalid write to stack R10 off=-720 size=8	post-JJoagQ
+tetragon	generic_retkpro	2	427	True	accepted				post-nQJ8qY
+tetragon	generic_retkpro	2	430	False	unbounded map-value index	B	3990: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-Dm04J3
+tetragon	generic_kprobe_	2	432	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-kVC4l0
+tetragon	generic_kprobe_	2	434	True	accepted				post-bcIOMj
+tetragon	generic_kprobe_	2	437	True	accepted				post-BfHoIa
+tetragon	generic_kprobe_	2	440	True	accepted				post-hlXQwP
+tetragon	generic_kprobe_	2	443	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-lTvuuK
+tetragon	generic_kprobe_	2	445	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-N5wXKA
+tetragon	generic_kprobe_	2	447	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-DUFRyj
+tetragon	generic_kprobe_	2	449	True	accepted				post-XEITvY
+tetragon	generic_kprobe_	2	452	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-JROV3Z
+tetragon	generic_kprobe_	2	454	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-l3ObNt
+tetragon	generic_kprobe_	2	456	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-RVM6s0
+tetragon	generic_kprobe_	2	458	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-faIN0u
+tetragon	generic_kprobe_	2	460	True	accepted				post-dpu6QK
+tetragon	generic_kprobe_	2	463	True	accepted				post-7vfqEf
+tetragon	generic_kprobe_	2	466	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-naCrOO
+tetragon	generic_kprobe_	2	468	True	accepted				post-ryXelx
+tetragon	generic_kprobe_	2	471	True	accepted				post-HOzspb
+tetragon	generic_kprobe_	2	474	True	accepted				post-fobPJF
+tetragon	generic_kprobe_	2	477	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-HE6rjy
+tetragon	generic_kprobe_	2	479	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-TofgWw
+tetragon	generic_kprobe_	2	481	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-VnsJ8I
+tetragon	generic_retkpro	2	483	True	accepted				post-DY1BAY
+tetragon	generic_retkpro	2	486	False	unbounded map-value index	B	3990: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-vA39Fl
+tetragon	generic_retkpro	2	488	False	B frame above 512 bytes (write to R10 below -512)	B	236: (7b) *(u64 *)(r10 -768) = r9	invalid write to stack R10 off=-768 size=8	post-pzCbRM
+tetragon	generic_retkpro	2	490	False	B frame above 512 bytes (write to R10 below -512)	B	1052: (7b) *(u64 *)(r10 -720) = r3	invalid write to stack R10 off=-720 size=8	post-jOBI7f
+tetragon	generic_kprobe_	2	492	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-namdQ3
+tetragon	generic_kprobe_	2	494	True	accepted				post-FXQqpt
+tetragon	generic_kprobe_	2	497	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-ZLRCvz
+tetragon	generic_kprobe_	2	499	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-ZNotq8
+tetragon	generic_kprobe_	2	501	True	accepted				post-RDV39C
+tetragon	generic_kprobe_	2	504	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-PsCMSM
+tetragon	generic_kprobe_	2	506	True	accepted				post-dhC02l
+tetragon	generic_kprobe_	2	509	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-jY0w1V
+tetragon	generic_kprobe_	2	511	True	accepted				post-HyrYRM
+tetragon	generic_kprobe_	2	514	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-vMzTvN
+tetragon	generic_kprobe_	2	516	True	accepted				post-rYI2b9
+tetragon	generic_kprobe_	2	519	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-LuC5RJ
+tetragon	generic_kprobe_	2	521	True	accepted				post-7T1ydk
+tetragon	generic_kprobe_	2	524	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-tPnquf
+tetragon	generic_kprobe_	2	526	True	accepted				post-pBnPUz
+tetragon	generic_kprobe_	2	529	True	accepted				post-9Mdncn
+tetragon	generic_kprobe_	2	532	True	accepted				post-noFjMX
+tetragon	generic_kprobe_	2	535	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-BvRFVA
+tetragon	generic_kprobe_	2	537	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-Bf5yku
+tetragon	generic_kprobe_	2	539	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-BZEDvA
+tetragon	generic_kprobe_	2	541	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-j41zMw
+tetragon	generic_kprobe_	2	543	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-pjaR8g
+tetragon	generic_kprobe_	2	545	True	accepted				post-N14zLt
+tetragon	generic_kprobe_	2	548	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-TQL3Oj
+tetragon	generic_kprobe_	2	550	True	accepted				post-ppdFVL
+tetragon	generic_kprobe_	2	553	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-3JT6pR
+tetragon	generic_kprobe_	2	555	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-vApDss
+tetragon	generic_kprobe_	2	557	True	accepted				post-nWmNXs
+tetragon	generic_kprobe_	2	560	True	accepted				post-u2GB6Z
+tetragon	generic_kprobe_	2	563	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-ranU2v
+tetragon	generic_kprobe_	2	565	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-xDQ20b
+tetragon	generic_kprobe_	2	567	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-nozo2A
+tetragon	generic_kprobe_	2	569	True	accepted				post-RxC9f0
+tetragon	generic_kprobe_	2	572	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-Jh04m2
+tetragon	generic_kprobe_	2	574	True	accepted				post-LglBlC
+tetragon	generic_kprobe_	2	577	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-HCnxIk
+tetragon	generic_kprobe_	2	579	True	accepted				post-ZXbK1D
+tetragon	generic_kprobe_	2	582	True	accepted				post-zg2y6Q
+tetragon	generic_kprobe_	2	585	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-bKtm7L
+tetragon	generic_kprobe_	2	587	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-z2sCGR
+tetragon	generic_kprobe_	2	589	True	accepted				post-bCNyuX
+tetragon	generic_kprobe_	2	592	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-HijY2g
+tetragon	generic_kprobe_	2	594	True	accepted				post-LCSbmO
+tetragon	generic_kprobe_	2	597	False	jump sequence too complex	B	3914: (15) if r1 == 0xd0 goto pc+1	The sequence of 65537 jumps is too complex.	post-5sOQk2
+tetragon	generic_kprobe_	2	599	False	unbounded map-value index	B	5181: (0f) r1 += r3	math between map_value pointer and register with unbounded min value is not allowed	post-L0IGP2
+tetragon	generic_kprobe_	2	601	False	B frame above 512 bytes (write to R10 below -512)	B	1172: (7b) *(u64 *)(r10 -800) = r4	invalid write to stack R10 off=-800 size=8	post-vQ5kS4
+tetragon	generic_kprobe_	2	603	False	B frame above 512 bytes (write to R10 below -512)	B	0: (7b) *(u64 *)(r10 -592) = r1	invalid write to stack R10 off=-592 size=8	post-LULx8B
+tetragon	generic_kprobe_	2	605	True	accepted				post-ZVU5gx
+tetragon	generic_kprobe_	2	608	True	accepted				post-pRn7mK
+tracee	security_bpf_kp	2	191	True	accepted				post-r7cson
+tracee	lsm_bpf_check	29	197	True	accepted				post-qTbiH5
+tracee	tracepoint__raw	17	204	True	accepted				post-9Nzm7s
+tracee	sys_enter_init	17	207	True	accepted				post-7mCeIm
+tracee	sys_enter_submi	17	210	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	1797: (0f) r1 += r2	R1 pointer += pointer prohibited	post-3Uazo3
+tracee	tracepoint__raw	17	212	True	accepted				post-74s8CR
+tracee	sys_exit_init	17	215	True	accepted				post-J2dsoG
+tracee	sys_exit_submit	17	218	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	11246: (0f) r1 += r2	R1 pointer += pointer prohibited	post-zxouP5
+tracee	trace_sys_enter	17	220	True	accepted				post-VqZr6Q
+tracee	trace_sys_exit	17	223	True	accepted				post-1VzzDW
+tracee	trace_ptrace	2	226	True	accepted				post-Hp062F
+tracee	trace_ret_ptrac	2	229	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-hy9rXv
+tracee	trace_process_v	2	231	True	accepted				post-nRztmS
+tracee	trace_ret_proce	2	234	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-Fa3tiZ
+tracee	trace_arch_prct	2	236	True	accepted				post-JKe9Nc
+tracee	trace_ret_arch_	2	239	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-XNsb6b
+tracee	trace_dup	2	241	True	accepted				post-r5xHQ0
+tracee	trace_ret_dup	2	244	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-7Qnv2s
+tracee	trace_dup2	2	246	True	accepted				post-rnfXwK
+tracee	trace_ret_dup2	2	249	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-NgKbN3
+tracee	trace_dup3	2	251	True	accepted				post-xAMlrA
+tracee	trace_ret_dup3	2	254	False	unbounded size/offset argument to a helper	B	16186: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-5BycZy
+tracee	syscall__execve	17	256	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-Lm0pa5
+tracee	syscall__execve	17	258	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-rtcIQD
+tracee	syscall__execve	17	260	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-V8JacY
+tracee	syscall__execve	17	262	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-kWXCsd
+tracee	sys_dup_exit_ta	2	264	False	map value offset beyond value size (bound lost)	B	12781: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-78SScU
+tracee	tracepoint__sch	17	266	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	15509: (0f) r2 += r1	R2 pointer += pointer prohibited	post-BiOXhs
+tracee	sched_process_f	17	268	False	map value offset beyond value size (bound lost)	B	1693: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-hQC2Ys
+tracee	lkm_seeker_modt	2	270	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-T37tGF
+tracee	heartbeat_captu	2	272	True	accepted				post-LjecIV
+tracee	uprobe_lkm_seek	2	275	False	map value offset beyond value size (bound lost)	B	5257: (73) *(u8 *)(r2 +0) = r0	R2 max value is outside of the allowed memory range	post-lqCV6u
+tracee	uprobe_lkm_seek	2	277	True	accepted				post-hqNcjW
+tracee	lkm_seeker_kset	2	280	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-DhFDLr
+tracee	lkm_seeker_mod_	2	282	True	accepted				post-OCPaCN
+tracee	lkm_seeker_proc	2	285	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-rr7509
+tracee	lkm_seeker_new_	2	287	False	program too large (16777217 insns processed)	B	3051: (05) goto pc+19	BPF program is too large. Processed 16777217 insn	post-tEHD9B
+tracee	tracepoint__sch	17	289	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	78514: (0f) r2 += r1	R2 pointer += pointer prohibited	post-leyAZW
+tracee	sched_process_e	17	291	False	map value offset beyond value size (bound lost)	B	518: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-r9Lp3W
+tracee	sched_process_e	17	293	False	map value offset beyond value size (bound lost)	B	8481: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-LZV15h
+tracee	tracepoint__sch	17	295	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4602: (0f) r2 += r1	R2 pointer += pointer prohibited	post-lsLPcf
+tracee	sched_process_e	17	297	False	map value offset beyond value size (bound lost)	B	980: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-jz5Jiv
+tracee	tracepoint__sch	17	299	True	accepted				post-toHvcE
+tracee	syscall__accept	17	302	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	15820: (0f) r1 += r2	R1 pointer += pointer prohibited	post-l8uS7n
+tracee	tracepoint__sch	17	304	False	map value offset beyond value size (bound lost)	B	5158: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-B8AtyB
+tracee	trace_filldir64	2	306	False	map value offset beyond value size (bound lost)	B	13319: (63) *(u32 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-jJuo6l
+tracee	trace_call_user	2	308	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-nTo3ne
+tracee	trace_do_exit	2	310	True	accepted				post-ZQ5gBr
+tracee	uprobe_syscall_	2	313	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-9J99bs
+tracee	uprobe_seq_ops_	2	315	False	unbounded map-value index	B	5507: (0f) r3 += r9	math between map_value pointer and register with unbounded min value is not allowed	post-32eXpP
+tracee	uprobe_mem_dump	2	317	False	program too large (16777217 insns processed)	B	3371: (16) if w1 == 0x7 goto pc+13	BPF program is too large. Processed 16777217 insn	post-1Pr8DN
+tracee	trace_security_	2	319	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	5126: (0f) r2 += r1	R2 pointer += pointer prohibited	post-lsxIbJ
+tracee	trace_tracepoin	2	321	False	B frame above 512 bytes (write to R10 below -512)	B	13169: (7b) *(u64 *)(r10 -536) = r2	invalid write to stack R10 off=-536 size=8	post-BCcnzN
+tracee	tracepoint__cgr	17	323	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3871: (0f) r2 += r1	R2 pointer += pointer prohibited	post-HV0meE
+tracee	tracepoint__cgr	17	325	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4194: (0f) r2 += r1	R2 pointer += pointer prohibited	post-VIIGQX
+tracee	tracepoint__cgr	17	327	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4194: (0f) r2 += r1	R2 pointer += pointer prohibited	post-1P8iCQ
+tracee	trace_security_	2	329	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-5VMIVk
+tracee	trace_security_	2	331	False	map value offset beyond value size (bound lost)	B	52791: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-NKrkzP
+tracee	trace_security_	2	333	False	map value offset beyond value size (bound lost)	B	27033: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-nlZ2UW
+tracee	trace_security_	2	335	False	map value offset beyond value size (bound lost)	B	5702: (73) *(u8 *)(r2 +0) = r1	R2 max value is outside of the allowed memory range	post-HH7346
+tracee	trace_commit_cr	2	337	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	12176: (0f) r2 += r1	R2 pointer += pointer prohibited	post-VOLYpk
+tracee	trace_switch_ta	2	339	False	map value offset beyond value size (bound lost)	B	5215: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-99gl2T
+tracee	trace_cap_capab	2	341	True	accepted				post-xgIKBC
+tracee	trace_security_	2	344	False	map value offset beyond value size (bound lost)	B	12409: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-LxrrUp
+tracee	trace_security_	2	346	False	map value offset beyond value size (bound lost)	B	5298: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-tOqwks
+tracee	trace_proc_crea	2	348	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4134: (0f) r2 += r1	R2 pointer += pointer prohibited	post-3EoiYE
+tracee	trace___debugfs	2	350	False	map value offset beyond value size (bound lost)	B	4659: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-RWetOk
+tracee	trace_debugfs_c	2	352	False	map value offset beyond value size (bound lost)	B	5306: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-zxoS6w
+tracee	trace_security_	2	354	False	B frame above 512 bytes (write to R10 below -512)	B	22614: (7b) *(u64 *)(r10 -728) = r9	invalid write to stack R10 off=-728 size=8	post-NseALb
+tracee	trace_security_	2	356	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	13271: (0f) r2 += r1	R2 pointer += pointer prohibited	post-7iw23e
+tracee	trace_security_	2	358	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	5157: (0f) r2 += r1	R2 pointer += pointer prohibited	post-ReGUEB
+tracee	trace_security_	2	360	True	accepted				post-MopIOX
+tracee	trace_security_	2	363	False	map value offset beyond value size (bound lost)	B	13790: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-nTe0IC
+tracee	send_bin	2	365	True	accepted				post-ZYXskv
+tracee	send_bin_tp	17	368	True	accepted				post-nTgJv0
+tracee	trace_vfs_write	2	371	True	accepted				post-1vCdX7
+tracee	vfs_write_magic	2	374	True	accepted				post-fJHC6E
+tracee	trace_ret_vfs_w	2	377	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	74297: (0f) r1 += r2	R1 pointer += pointer prohibited	post-Z0EyHT
+tracee	vfs_write_magic	2	379	False	B frame above 512 bytes (write to R10 below -512)	B	14314: (7b) *(u64 *)(r10 -600) = r1	invalid write to stack R10 off=-600 size=8	post-dAr0f5
+tracee	trace_ret_vfs_w	2	381	False	program too large (16777217 insns processed)	B	101868: (b4) w1 = 0	BPF program is too large. Processed 16777217 insn	post-BYpc61
+tracee	trace_vfs_write	2	383	True	accepted				post-vvA0kT
+tracee	vfs_writev_magi	2	386	True	accepted				post-9FfEEw
+tracee	trace_ret_vfs_w	2	389	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	74425: (0f) r1 += r2	R1 pointer += pointer prohibited	post-pweIsT
+tracee	vfs_writev_magi	2	391	False	B frame above 512 bytes (write to R10 below -512)	B	1865: (7b) *(u64 *)(r10 -568) = r1	invalid write to stack R10 off=-568 size=8	post-TNNfTY
+tracee	trace_ret_vfs_w	2	393	False	program too large (16777217 insns processed)	B	116753: (bf) r1 = r10	BPF program is too large. Processed 16777217 insn	post-xKDiTz
+tracee	trace_kernel_wr	2	395	True	accepted				post-dIFjnG
+tracee	kernel_write_ma	2	398	True	accepted				post-fvs4GK
+tracee	trace_ret_kerne	2	401	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	74297: (0f) r1 += r2	R1 pointer += pointer prohibited	post-BGQq50
+tracee	kernel_write_ma	2	403	False	B frame above 512 bytes (write to R10 below -512)	B	14314: (7b) *(u64 *)(r10 -600) = r1	invalid write to stack R10 off=-600 size=8	post-X3O2c5
+tracee	trace_ret_kerne	2	405	False	program too large (16777217 insns processed)	B	101868: (b4) w1 = 0	BPF program is too large. Processed 16777217 insn	post-JKA8lH
+tracee	trace_vfs_read	2	407	True	accepted				post-3kS4ep
+tracee	trace_ret_vfs_r	2	410	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	74297: (0f) r1 += r2	R1 pointer += pointer prohibited	post-FAehEo
+tracee	trace_ret_vfs_r	2	412	False	unbounded size/offset argument to a helper	B	12220: (85) call bpf_probe_read_user#112	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	post-DdXTqg
+tracee	trace_vfs_readv	2	414	True	accepted				post-vvulV0
+tracee	trace_ret_vfs_r	2	417	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	74425: (0f) r1 += r2	R1 pointer += pointer prohibited	post-jJaGUV
+tracee	trace_ret_vfs_r	2	419	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	12902: (0f) r1 += r2	R1 pointer += pointer prohibited	post-XJuVim
+tracee	trace_mmap_aler	2	421	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4467: (0f) r2 += r1	R2 pointer += pointer prohibited	post-Zu6W0y
+tracee	trace_do_mmap	2	423	True	accepted				post-FseFKR
+tracee	trace_ret_do_mm	2	426	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3896: (0f) r2 += r1	R2 pointer += pointer prohibited	post-rLjXt6
+tracee	trace_security_	2	428	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-HZ4h1r
+tracee	trace_security_	2	430	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-pwyo8w
+tracee	syscall__init_m	17	432	True	accepted				post-fhT1pU
+tracee	trace_security_	2	435	False	B frame above 512 bytes (write to R10 below -512)	B	1976: (7b) *(u64 *)(r10 -640) = r7	invalid write to stack R10 off=-640 size=8	post-j1Jnx6
+tracee	trace_register_	2	437	True	accepted				post-3Kd32U
+tracee	trace_ret_regis	2	440	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4294: (0f) r2 += r1	R2 pointer += pointer prohibited	post-TtXbCt
+tracee	trace_security_	2	442	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3894: (0f) r2 += r1	R2 pointer += pointer prohibited	post-nDQfqY
+tracee	trace_security_	2	444	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	11084: (0f) r6 += r2	R6 pointer += pointer prohibited	post-3rjXmg
+tracee	trace_bpf_check	2	446	True	accepted				post-Z8kCi6
+tracee	trace_check_map	2	449	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3453: (0f) r2 += r1	R2 pointer += pointer prohibited	post-bVURI0
+tracee	trace_check_hel	2	451	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3456: (0f) r2 += r1	R2 pointer += pointer prohibited	post-RMTm3H
+tracee	trace_security_	2	453	False	map value offset beyond value size (bound lost)	B	16844: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-BaOvv0
+tracee	trace_security_	2	455	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	70796: (0f) r1 += r2	R1 pointer += pointer prohibited	post-pG39bL
+tracee	trace_security_	2	457	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	22557: (0f) r1 += r2	R1 pointer += pointer prohibited	post-QxXP3m
+tracee	trace_device_ad	2	459	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4158: (0f) r2 += r1	R2 pointer += pointer prohibited	post-HtW7P2
+tracee	trace___registe	2	461	True	accepted				post-NUsa9V
+tracee	trace_ret__regi	2	464	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	18768: (0f) r6 += r1	R6 pointer += pointer prohibited	post-Ln0D3L
+tracee	trace_do_splice	2	466	True	accepted				post-TP6y8I
+tracee	trace_ret_do_sp	2	469	False	unbounded map-value index	B	56479: (0f) r3 += r6	math between map_value pointer and register with unbounded min value is not allowed	post-dO0ERA
+tracee	tracepoint__mod	17	471	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3478: (0f) r2 += r1	R2 pointer += pointer prohibited	post-DtnFwf
+tracee	tracepoint__mod	17	473	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4494: (0f) r2 += r1	R2 pointer += pointer prohibited	post-rBe7PB
+tracee	trace_do_init_m	2	475	True	accepted				post-VcObmR
+tracee	trace_ret_do_in	2	478	False	B frame above 512 bytes (write to R10 below -512)	B	10560: (7b) *(u64 *)(r10 -544) = r1	invalid write to stack R10 off=-544 size=8	post-DVhNxO
+tracee	trace_load_elf_	2	480	False	map value offset beyond value size (bound lost)	B	24592: (63) *(u32 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-3mXO9a
+tracee	trace_security_	2	482	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4610: (0f) r2 += r1	R2 pointer += pointer prohibited	post-7wxpvs
+tracee	tracepoint__tas	17	484	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	12440: (0f) r2 += r1	R2 pointer += pointer prohibited	post-bTxmEa
+tracee	trace_security_	2	486	False	map value offset beyond value size (bound lost)	B	14639: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-djjiwy
+tracee	trace_kallsyms_	2	488	True	accepted				post-Vk6oXw
+tracee	trace_ret_kalls	2	491	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4370: (0f) r2 += r1	R2 pointer += pointer prohibited	post-7M3lwH
+tracee	trace_do_sigact	2	493	False	map value offset beyond value size (bound lost)	B	5179: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-N60cf8
+tracee	trace_vfs_utime	2	495	False	map value offset beyond value size (bound lost)	B	8458: (73) *(u8 *)(r2 +0) = r1	R2 max value is outside of the allowed memory range	post-X3m69G
+tracee	trace_utimes_co	2	497	False	map value offset beyond value size (bound lost)	B	8458: (73) *(u8 *)(r2 +0) = r1	R2 max value is outside of the allowed memory range	post-bdmdyi
+tracee	trace_do_trunca	2	499	False	map value offset beyond value size (bound lost)	B	5804: (63) *(u32 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-FALQqL
+tracee	trace_fd_instal	2	501	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4363: (0f) r2 += r1	R2 pointer += pointer prohibited	post-H1lcV9
+tracee	trace_filp_clos	2	503	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3694: (0f) r2 += r1	R2 pointer += pointer prohibited	post-xWXhAA
+tracee	trace_file_upda	2	505	True	accepted				post-fpZ88u
+tracee	trace_ret_file_	2	508	False	B frame above 512 bytes (write to R10 below -512)	B	16097: (7b) *(u64 *)(r10 -560) = r1	invalid write to stack R10 off=-560 size=8	post-zL9Ezm
+tracee	trace_file_modi	2	510	True	accepted				post-5NSjry
+tracee	trace_ret_file_	2	513	False	B frame above 512 bytes (write to R10 below -512)	B	16097: (7b) *(u64 *)(r10 -560) = r1	invalid write to stack R10 off=-560 size=8	post-3almT5
+tracee	trace_inotify_f	2	515	True	accepted				post-Hdw84W
+tracee	trace_ret_inoti	2	518	False	map value offset beyond value size (bound lost)	B	49052: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-HjFXMH
+tracee	process_execute	2	520	False	map value offset beyond value size (bound lost)	B	1140: (73) *(u8 *)(r1 +0) = r2	R1 max value is outside of the allowed memory range	post-MK9IhI
+tracee	trace_exec_binp	2	522	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4412: (0f) r2 += r1	R2 pointer += pointer prohibited	post-PdgJV5
+tracee	trace_security_	2	524	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4500: (0f) r2 += r1	R2 pointer += pointer prohibited	post-t69qvy
+tracee	trace_execute_f	2	526	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-vl1gjB
+tracee	trace_security_	2	528	False	map value offset beyond value size (bound lost)	B	6037: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-B0KoCB
+tracee	trace_set_fs_pw	2	530	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	4316: (0f) r2 += r1	R2 pointer += pointer prohibited	post-T5EMM4
+tracee	trace_security_	2	532	False	map value offset beyond value size (bound lost)	B	12795: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-HXZjsk
+tracee	trace_security_	2	534	False	map value offset beyond value size (bound lost)	B	12618: (73) *(u8 *)(r2 +0) = r3	R2 max value is outside of the allowed memory range	post-p4nO4I
+tracee	trace_chmod_com	2	536	False	map value offset beyond value size (bound lost)	B	6472: (73) *(u8 *)(r1 +0) = r3	R1 max value is outside of the allowed memory range	post-TnsNgx
+tracee	trace_security_	2	538	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-vDoeg1
+tracee	syscall_checker	2	540	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	7965: (0f) r2 += r1	R2 pointer += pointer prohibited	post-RuA1jG
+tracee	trace_security_	2	542	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	21425: (0f) r1 += r2	R1 pointer += pointer prohibited	post-TbY8k0
+tracee	trace_sock_allo	2	544	True	accepted				post-fFB8iu
+tracee	trace_ret_sock_	2	547	True	accepted				post-5FEYzJ
+tracee	trace_security_	2	550	True	accepted				post-P9zeVJ
+tracee	trace_security_	2	553	True	accepted				post-VKZ4yB
+tracee	trace_security_	2	556	True	accepted				post-bbLKpz
+tracee	cgroup_bpf_run_	2	559	False	B frame above 512 bytes (write to R10 below -512)	B	7497: (7b) *(u64 *)(r10 -632) = r3	invalid write to stack R10 off=-632 size=8	post-Rs1pDZ
+tracee	cgroup_skb_ingr	8	562	False	load beyond the typed kernel struct	P	79: (79) r1 = *(u64 *)(r0 +168)	access beyond struct (anon) at off 0 size 8	post-l4q9XW
+tracee	cgroup_skb_egre	8	564	False	load beyond the typed kernel struct	P	79: (79) r1 = *(u64 *)(r0 +168)	access beyond struct (anon) at off 0 size 8	post-Xpuai5
+tracee	cgroup_mkdir_si	17	566	False	map value offset beyond value size (bound lost)	B	911: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-OS7OZf
+tracee	cgroup_rmdir_si	17	568	False	map value offset beyond value size (bound lost)	B	903: (63) *(u32 *)(r0 +0) = r1	R0 max value is outside of the allowed memory range	post-xQk7Ho
+tracee	empty_kprobe	2	570	True	accepted				post-1DUesK
+tracee	tracepoint__exe	17	573	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-NEqhpA
+tracee	lsm_file_open_t	29	575	True	accepted				post-72bGZy
+tracee	uprobe__feature	2	578	True	accepted				post-leu8Zu
+tracee	uprobe__feature	2	581	True	accepted				post-97xG51
+tracee	uprobe__feature	2	584	True	accepted				post-DZZ8GE
+tracee	uprobe__feature	2	587	True	accepted				post-NONiOT
+katran	balancer_ingres	6	15	True	accepted				post-eXO3yL
+cilium	cil_xdp_entry	6	233	True	accepted				post-jOxaKb
+cilium	tail_handle_ipv	3	238	False	store through trusted kernel pointer (only read is supported)	P	906: (63) *(u32 *)(r1 +0) = r2	only read is supported	post-hpfhLs
+cilium	cil_from_netdev	3	241	False	store through trusted kernel pointer (only read is supported)	P	264: (6b) *(u16 *)(r0 +0) = r1	only read is supported	post-JtM20y
+cilium	tail_handle_ipv	3	239	False	packet access without range check	P	254: (61) r7 = *(u32 *)(r1 +30)	R1 offset is outside of the packet	post-1L7O9v
+cilium	tail_drop_notif	3	245	True	accepted				post-x1woeK
+cilium	tail_handle_sna	3	243	False	store through trusted kernel pointer (only read is supported)	P	7079: (63) *(u32 *)(r8 +0) = r3	only read is supported	post-L40QZp
+cilium	tail_ipv4_polic	3	248	False	packet access without range check	P	212: (69) r4 = *(u16 *)(r7 +20)	R7 offset is outside of the packet	post-tPFH2B
+cilium	cil_to_host	3	250	False	store through trusted kernel pointer (only read is supported)	P	2257: (63) *(u32 *)(r1 +0) = r8	only read is supported	post-rG9eTP
+cilium	cil_to_netdev	3	254	False	store through trusted kernel pointer (only read is supported)	P	8543: (63) *(u32 *)(r2 +0) = r1	only read is supported	post-nYtus7
+cilium	tail_ipv4_to_en	3	252	False	packet access without range check	P	324: (61) r3 = *(u32 *)(r3 +26)	R3 offset is outside of the packet	post-BBum6c
+cilium	tail_ipv4_ct_eg	3	258	True	accepted				post-VZF03L
+cilium	tail_nodeport_n	3	256	False	store through trusted kernel pointer (only read is supported)	P	1970: (63) *(u32 *)(r3 +0) = r2	only read is supported	post-FfwBF0
+cilium	cil_host_policy	3	263	True	accepted				post-PyfnUw
+cilium	cil_to_containe	3	261	False	store through trusted kernel pointer (only read is supported)	P	313: (6b) *(u16 *)(r9 +0) = r7	only read is supported	post-PifVKb
+cilium	tail_no_service	3	268	False	packet access without range check	P	146: (61) r4 = *(u32 *)(r8 +26)	R8 offset is outside of the packet	post-p6yvsV
+cilium	tail_handle_arp	3	270	True	accepted				post-5ePEn3
+cilium	tail_nodeport_n	3	266	False	store through trusted kernel pointer (only read is supported)	P	3809: (63) *(u32 *)(r2 +0) = r1	only read is supported	post-jihsHD
+cilium	tail_drop_notif	3	275	True	accepted				post-nIrrSW
+cilium	tail_handle_ipv	3	273	False	pointer += pointer (address of a ctx/map pointer plus the stack arena)	B	3153: (0f) r1 += r2	R1 pointer += pointer prohibited	post-5OzNAT
+cilium	cil_lxc_policy	3	280	True	accepted				post-jWjzAG
+cilium	tail_handle_ipv	3	278	False	store through trusted kernel pointer (only read is supported)	P	1071: (6b) *(u16 *)(r3 +0) = r2	only read is supported	post-nEBXFW
+cilium	tail_ipv4_ct_in	3	283	True	accepted				post-Z1F4cY
+cilium	tail_nodeport_r	3	288	False	store through trusted kernel pointer (only read is supported)	P	2305: (63) *(u32 *)(r3 +0) = r1	only read is supported	post-1gxeTl
+cilium	cil_from_host	3	285	False	store through trusted kernel pointer (only read is supported)	P	360: (6b) *(u16 *)(r9 +0) = r8	only read is supported	post-Jl8bn3
+cilium	cil_from_contai	3	290	True	accepted				post-JXzcX6
+cilium	cil_lxc_policy_	3	295	True	accepted				post-tz3lhB
+cilium	cil_to_host	3	292	False	store through trusted kernel pointer (only read is supported)	P	2257: (63) *(u32 *)(r1 +0) = r8	only read is supported	post-trFLgJ
+bcc	fentry_vfs_read	26	97	True	accepted				post-OgtDO4
+bcc	tracepoint__sys	5	99	True	accepted				post-gbh7p8
+bcc	sched_wakeup	26	124	True	accepted				post-3O0HKS
+bcc	kprobe__cap_cap	2	86	True	accepted				post-SaF9HE
+bcc	blk_account_io_	2	92	True	accepted				post-zpaRDv
+bcc	tcp_v4_connect	2	119	True	accepted				post-dhWyxB
+bcc	sys_enter	5	120	True	accepted				post-uwMrHA
+bcc	fentry_vfs_writ	26	129	True	accepted				post-80LhYn
+bcc	inet_sock_set_s	5	122	True	accepted				post-QdtbBf
+bcc	tracepoint__sys	5	135	True	accepted				post-grdZyg
+bcc	fentry_vfs_fsyn	26	168	True	accepted				post-xRmL2O
+bcc	sched_wakeup_ne	26	141	True	accepted				post-zZb3W6
+bcc	block_rq_insert	26	153	False	context access beyond the attach point arguments	P	130: (79) r9 = *(u64 *)(r1 +8)	invalid bpf_context access off=8 size=8	post-bjjUyD
+bcc	kprobe__cap_cap	2	147	True	accepted				post-kjIw62
+bcc	tcp_v4_connect_	2	159	True	accepted				post-d1NKWY
+bcc	sys_exit	5	165	True	accepted				post-8CdJnw
+bcc	fentry_vfs_open	26	180	True	accepted				post-qyiA5g
+bcc	tcp_v6_connect	2	191	True	accepted				post-rgcTns
+bcc	block_rq_issue	26	185	True	accepted				post-b5XQr0
+bcc	sched_switch	26	183	True	accepted				post-nzvwuH
+bcc	fentry_vfs_crea	26	197	True	accepted				post-d5zFH7
+bcc	block_rq_comple	26	203	True	accepted				post-5FQW3X
+bcc	tcp_v6_connect_	2	200	True	accepted				post-LyS0CZ
+otel	read_task_struc	17	20	True	accepted				post-NVpahW
+otel	perf_unwind_sto	7	25	False	unbounded map-value index	B	5912: (0f) r3 += r6	math between map_value pointer and register with unbounded min value is not allowed	post-4PVpCs
+otel	perf_unwind_nat	7	27	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-BTnqbT
+otel	perf_unwind_hot	7	29	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-7r5H6g
+otel	perf_unwind_per	7	31	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-nai3zw
+otel	perf_unwind_php	7	33	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-voX1ZF
+otel	perf_unwind_pyt	7	35	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-tVaujT
+otel	perf_unwind_rub	7	37	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-zuNJEq
+otel	perf_unwind_v8	7	39	False	B generation: clang frontend killed (SIGKILL)	B		B generation failed	post-JrT0DS
+otel	perf_go_labels	7	41	False	unbounded map-value index	B	615: (0f) r3 += r8	math between map_value pointer and register with unbounded min value is not allowed	post-BxGDlf
+otel	tracepoint__sch	5	43	True	accepted				post-drFfWH
+otel	native_tracer_e	7	46	True	accepted				post-J5lN5l
+otel	custom__generic	2	49	False	unclassified: service simulator verification failed before native compilation: Invalid argumen	?		service simulator verification failed before native compilation: Invalid argument	post-Zr7Phr
