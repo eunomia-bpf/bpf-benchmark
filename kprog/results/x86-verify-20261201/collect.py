@@ -15,6 +15,7 @@ def lastline(v):
  return lines[-1] if lines else 'missing verification error'
 def klass(v):
  if v.get('b_stock_passed'):return 'accepted'
+ if 'Looks like the BPF stack limit is exceeded' in v.get('verification_error',''):return 'B generation: compiler stack limit'
  line=lastline(v)
  patterns=[(r"invalid mem access 'scalar'",'scalar provenance'),(r'invalid (?:read|write|indirect).*stack|stack (?:pointer|access)','stack access'),(r'offset is outside of the packet|invalid access to packet','packet bounds'),(r'dereference of modified ctx ptr','modified context pointer'),(r'only read is supported','readonly write'),(r'unbounded.*(?:memory|access)|unbounded min value','unbounded memory/arithmetic'),(r'jumps is too complex|program is too large|too many (?:states|instructions)','verifier complexity'),(r'infinite loop','infinite loop'),(r'invalid func unknown','unknown helper')]
  for pattern,label in patterns:
