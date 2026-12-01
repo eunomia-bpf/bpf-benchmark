@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T06:53:08Z",
+  "old_status": {
+    "utc": "2026-11-30T06:50:59Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:50:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:50:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:50:29.786001+00:00",
+          "state": "STOP-parent-repair-not-published",
+          "parent": {
+            "utc": "2026-11-30T06:50:28.650095+00:00",
+            "state": "STOP-actual-eviction-recovery-failure",
+            "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/recover-mov-base-header-after-eviction-local.py\", line 36, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-recovery1-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True);pub=json.loads((r/(phase+'-publication.json')).read_text());js(r/(phase+'-publication.json'),pub);record('COMPLETE-direct-repairs-pushed',publication=pub,receipts=receipts)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-recovery1-local.py']' returned non-zero exit status 1.\n"
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "5f86c4b21b43be0be8c1e7fbdfb644285cb3ec03f0b560ca30bae5faa0370cc5",
+  "new_script_sha256": "7e1089dbf68436166e3ad053786d6fb25bf3d9adfa96359d51f02f5130a2c081",
+  "new_parent_pid": 17825,
+  "new_parent_controller": "resume20",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Original controller stopped BEFORE any focused14 invocation due scoped archive publication failure. Successful direct checks retained, publication-only retry17339 followed by ONLY unused focus14 controller17769. First-unused exact-seal STOP-parent child chain reparented, parent focused14 label unchanged."
+}

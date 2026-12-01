@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T05:36:59Z",
+  "old_status": {
+    "utc": "2026-11-30T05:31:03Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:31:03Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:31:03Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:31:03Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:31:03Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:31:03Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T05:31:03Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T05:31:03Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T05:31:03Z",
+                    "state": "STOP-actual-finisher-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "8ef37365e80499217829e3b13eb67e0ed592d7f5da5aec8b921db0cdf71d10b3",
+  "new_script_sha256": "3bbc03d6999e9f486b6548ecb886aff9c3990da37c316663adc9cdaa2c649c92",
+  "new_parent_pid": 3150462,
+  "new_parent_controller": "resume11",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Actual focused7 negative fully archived, accepted source/check successes retained; only missing focused8 resumes. Own first-unused exact-seal child, full old status/script recovery retained."
+}

@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-30T06:51:00Z",
+  "old_status": {
+    "utc": "2026-11-30T06:28:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:28:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:28:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:28:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:28:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:28:09Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:28:09Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:28:09Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T06:28:09Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T06:28:09.148891+00:00",
+                      "state": "STOP-actual-finisher-failure",
+                      "returncode": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "98b4170e79a24bff9c6a94c977bd1c19cfe72f1a884568a99913c9c2df672050",
+  "new_script_sha256": "cd38cf283d48aed4d2ae569dd22e82c9c03a27bf283a565dc80d8e9db6771aab",
+  "new_parent_pid": 17150,
+  "new_parent_controller": "resume18",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-leave/Proof.lean",
+      "sha256": "702a12baf9e15a95a0fb299ff16e14167e82888aaf0386eaccfed0c90a2f17ae"
+    }
+  },
+  "reason": "Workspace evicted/recovered; complete focused13 negative and StackRoute check/push retained; existing exact two MOVABIBase/HeaderSource edits recovered, only interrupted/unused direct checks and publication resumed. First-unused exact-seal STOP-parent children reparented behind only missing focused14; no accepted check replay."
+}

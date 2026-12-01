@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T06:26:09Z",
+  "old_status": {
+    "utc": "2026-11-30T06:21:20Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:21:20Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:21:20Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:21:20Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:21:20Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:21:20Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:21:20.403547+00:00",
+                "state": "STOP-actual-finisher-failure",
+                "returncode": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "27c40ce4f65d4d41b5e24e8e06d32000d8db69fe25171f54360fc18d0bc82e3a",
+  "new_script_sha256": "733ed0f9eecdb369203587b434f19c3d4068bfabac306167280c70f2e3d119f0",
+  "new_parent_pid": 3163351,
+  "new_parent_controller": "resume17",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-call/Proof.lean",
+      "sha256": "6d1c34bb4ed3c4f0ce4152e29a032a82bfbadaa5ac97d4286e793b43050ae762"
+    }
+  },
+  "reason": "Complete actual focused12 negative preserved; only ABIBase3+MemsetAbiOriginal1 continuation bindings corrected/directPASS/pushedb1d30508c5. Reparent first-unused exact-seal children behind only missing focused13/root/public; no accepted phase replay."
+}

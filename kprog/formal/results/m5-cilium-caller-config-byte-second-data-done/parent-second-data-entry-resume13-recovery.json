@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T05:39:52Z",
+  "old_status": {
+    "utc": "2026-11-30T05:36:59Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:36:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:36:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:36:59Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:36:37Z",
+            "state": "STOP-parent-repairs-not-published",
+            "parent": {
+              "utc": "2026-11-30T05:36:37.568773+00:00",
+              "state": "STOP-actual-continuation-failure",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-initializers-flags-operands-direct-repairs-local.py\", line 24, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-initializers-flags-operands-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "bb8c5dd9f59f10cfd7d7f9faff9e6d7c96c1644d3b7a3541d3d77e3966c41a89",
+  "new_script_sha256": "41b057c7072b25f2cf027f5b77f233038bf26dd9042c96440571887197cdeec4",
+  "new_parent_pid": 3151545,
+  "new_parent_controller": "resume13",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Only failed publication parent recovered after actual HEAD race; accepted direct proofs retained, first-unused focused8 and exact-seal descendants only. Actual parent focused8 check unchanged."
+}

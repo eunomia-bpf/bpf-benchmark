@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T06:53:08Z",
+  "old_status": {
+    "utc": "2026-11-30T06:50:59Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:50:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:50:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:50:59Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:50:29.786001+00:00",
+            "state": "STOP-parent-repair-not-published",
+            "parent": {
+              "utc": "2026-11-30T06:50:28.650095+00:00",
+              "state": "STOP-actual-eviction-recovery-failure",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/recover-mov-base-header-after-eviction-local.py\", line 36, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-recovery1-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True);pub=json.loads((r/(phase+'-publication.json')).read_text());js(r/(phase+'-publication.json'),pub);record('COMPLETE-direct-repairs-pushed',publication=pub,receipts=receipts)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-recovery1-local.py']' returned non-zero exit status 1.\n"
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "6540c49a8e1c1b9fc4889c6b4ff761a0a0ecd8aa30c15fae95cc965efeaced01",
+  "new_script_sha256": "a3a9734f2065acb649110f4a6e1e05c558cdcb8a933caca3005e28062084cff2",
+  "new_parent_pid": 17827,
+  "new_parent_controller": "resume20",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Original controller stopped BEFORE any focused14 invocation due scoped archive publication failure. Successful direct checks retained, publication-only retry17339 followed by ONLY unused focus14 controller17769. First-unused exact-seal STOP-parent child chain reparented, parent focused14 label unchanged."
+}

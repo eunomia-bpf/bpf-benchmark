@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T05:39:52Z",
+  "old_status": {
+    "utc": "2026-11-30T05:36:59Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:36:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:36:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:36:59Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:36:59Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:36:37Z",
+              "state": "STOP-parent-repairs-not-published",
+              "parent": {
+                "utc": "2026-11-30T05:36:37.568773+00:00",
+                "state": "STOP-actual-continuation-failure",
+                "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-initializers-flags-operands-direct-repairs-local.py\", line 24, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-initializers-flags-operands-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "1148a0ba9d6f0f714fe184aca8083deac5473a9ae2f44a4a4303d2ce2e81e774",
+  "new_script_sha256": "491fe2a2889029387ed412d69675746c4284bb1a6c3e862016160685aa05f656",
+  "new_parent_pid": 3151547,
+  "new_parent_controller": "resume12",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Only failed publication parent recovered after actual HEAD race; accepted direct proofs retained, first-unused focused8 and exact-seal descendants only. Actual parent focused8 check unchanged."
+}

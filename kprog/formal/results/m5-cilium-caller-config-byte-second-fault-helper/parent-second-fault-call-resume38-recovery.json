@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-30T10:58:28Z",
+  "old_status": {
+    "utc": "2026-11-30T10:52:42Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T10:52:42Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T10:52:42Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T10:52:42Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T10:52:42Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T10:52:42Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T10:52:42Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T10:52:11.257838+00:00",
+                  "state": "STOP-parent-repair-not-published",
+                  "parent": {
+                    "utc": "2026-11-30T10:52:10.859457+00:00",
+                    "state": "STOP-actual-direct-repair2-failure",
+                    "receipt": {
+                      "requested_command": [
+                        "lake",
+                        "env",
+                        "lean",
+                        "-j4",
+                        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+                      ],
+                      "command": [
+                        "lake",
+                        "env",
+                        "lean",
+                        "-j4",
+                        "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean"
+                      ],
+                      "exit": 1,
+                      "seconds": 93.20601749420166,
+                      "cpu_set": [
+                        20,
+                        21,
+                        22,
+                        23
+                      ],
+                      "workers": 4,
+                      "nice": 0,
+                      "address_space_bytes": 51539607552,
+                      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+                      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "a6c69a12b8b971e536a03e731699285d177df3176ec53545f01c6835a0d914ad",
+  "new_script_sha256": "27d074c91049c46552c6c771c9e044eedae5ffd27aab6e024d3bd964fc7906c2",
+  "new_parent_pid": 72306,
+  "new_parent_controller": "resume38",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Old focused30 controller stopped on failed parent before anyfocused30 check. Full29negative retained, firstUnmaterialize negative retained; nonMOVactualprefix72045 direct3 and MOV72149 FIRSTdirect1 publication pending. Resume ONLYsame unusedfocus30 via72236, alloldchildrenSTOP-parent/source-scriptseals/FIRSTDirect1unused preflighted; no successfulcheck/source/import replay."
+}

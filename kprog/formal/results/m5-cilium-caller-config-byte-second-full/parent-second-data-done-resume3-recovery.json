@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-30T03:27:34Z",
+  "old_status": {
+    "utc": "2026-11-30T03:26:35Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:26:35Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:26:35Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:26:35Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:26:35Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:26:35Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:26:35Z",
+                "state": "STOP-missing-publication-phase",
+                "phase": "publish-cilium-caller-config-byte-second-post-local.py",
+                "returncode": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "82a167008ad409e885f86f9044b6f645d6a4303d9462a0e369af4f149babbe8d",
+  "new_script_sha256": "9e2cfcef9e428f4e8f88ecf630c1afe38fd61f5727c367541ea6c52d7e430d52",
+  "new_parent_pid": 3102852,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Second actual normalpublication HEAD race retained FULLattempt2; allPost2 proofchecks alreadyPASS. Only missingpublication retried. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/checklabels."
+}

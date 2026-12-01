@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T06:07:56Z",
+  "old_status": {
+    "utc": "2026-11-30T06:00:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:00:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:00:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:00:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:00:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:00:09Z",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "debba61e4dcaff385c45f02fae5760a141c62f1df1bff44dfef0435cf256c886",
+  "new_script_sha256": "48e6f4cb023879224ae1166447ee1ca7e14eab4b54500543831e6894b95bc9d0",
+  "new_parent_pid": 3157368,
+  "new_parent_controller": "resume14",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Original Provider focused9 terminal failed; complete negative sources/log/terminal retained, two actual narrow direct repairs passed and scoped publication in finite completion. Recover only first-unused exact-seal child chain behind missing focused10. No accepted phase replay."
+}

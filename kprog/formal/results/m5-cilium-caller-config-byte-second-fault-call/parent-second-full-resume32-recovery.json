@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T10:13:22Z",
+  "old_status": {
+    "utc": "2026-11-30T10:10:16Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T10:10:16Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T10:10:16Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T10:10:16Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T10:10:16Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T10:10:16Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T10:10:16.804997+00:00",
+                "state": "STOP-actual-finisher-failure",
+                "returncode": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "bea87c8051dd37d0bb50243e1a83a2284ad3271fcea7137e6467832ec670e43f",
+  "new_script_sha256": "b9a47311182e2b069663b87b8bcfd793cc38a661d5509e62fe74a2371b474644",
+  "new_parent_pid": 62992,
+  "new_parent_controller": "resume32",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-call/Proof.lean",
+      "sha256": "6d1c34bb4ed3c4f0ce4152e29a032a82bfbadaa5ac97d4286e793b43050ae762"
+    }
+  },
+  "reason": "Actual parent focused25 terminal exit1 archived in full; three actual dependency repairs retain successful checks, missing focus26 controller62946 waits finite direct-check publication62765. All11 old children STOP-parent/source-script seals/FIRSTDirect1-unused preflighted; no child source edit or accepted replay."
+}

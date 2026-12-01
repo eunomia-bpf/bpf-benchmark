@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:09:01Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:09:01Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T04:09:01Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T04:09:01Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T04:09:01Z",
+                    "state": "STOP-actual-finisher-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "3ae06ec2334afbe62ff2ad5d7a3418fcedc824bca4f7ca5c401ab5a1fd4c44c9",
+  "new_script_sha256": "5a5d447da0784bdd7bc175205fe8e46b3e2ccda7c0f313ad2c63bff5988a5492",
+  "new_parent_pid": 3127861,
+  "new_parent_controller": "resume5",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

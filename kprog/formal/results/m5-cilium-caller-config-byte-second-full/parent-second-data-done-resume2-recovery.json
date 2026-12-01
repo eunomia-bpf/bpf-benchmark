@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T03:25:43Z",
+  "old_status": {
+    "utc": "2026-11-30T03:25:04Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:25:04Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:25:04Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:25:04Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:25:04Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:25:04Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:25:04Z",
+                "state": "STOP-actual-finisher-failure",
+                "returncode": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "94f3a31b06fc770f6ede4a4c0b49e5ee9d8ebf047ad95a18b4ceeb926f3bf1ba",
+  "new_script_sha256": "82a167008ad409e885f86f9044b6f645d6a4303d9462a0e369af4f149babbe8d",
+  "new_parent_pid": 3101869,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Post2 FOUR proof checks PASS but actual normal commit refused concurrentHEAD change. FULLpublicationattempt retained, ONLYmissingpublication recovered. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/direct labels."
+}

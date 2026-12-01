@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T12:30:19Z",
+  "old_status": {
+    "utc": "2026-11-30T12:24:11Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T12:24:11Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T12:24:11Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T12:24:11Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T12:24:11Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T12:24:11Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T12:24:11.081738+00:00",
+                "state": "STOP-parent-repair-not-published",
+                "parent": {
+                  "utc": "2026-11-30T12:23:27.616526+00:00",
+                  "state": "STOP-actual-repair-failure",
+                  "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/repair-linked-table-helper-after-focus35-local.py\", line 38, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True);record('COMPLETE-direct-repairs-pushed',publication=json.loads((r/(phase+'-publication.json')).read_text()),receipts=receipts)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-linked-table-helper-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "771e97295289d579d3c41b96feada54b21b08b12233f4d4147c28791c3ca4c0c",
+  "new_script_sha256": "00f4903e04f5dddaf600d50d70834fe8c5facc2e2533006252d9b81ff583f9b4",
+  "new_parent_pid": 92036,
+  "new_parent_controller": "resume46",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-call/Proof.lean",
+      "sha256": "6d1c34bb4ed3c4f0ce4152e29a032a82bfbadaa5ac97d4286e793b43050ae762"
+    }
+  },
+  "reason": "Original36 neverran: controllerSTOPparentpublicationfailure. Proofdirects retained, publication-only recovery1be99 pushed independentlyaudited; exactnewrecoveryindexrowaudit. ResumeONLYsameunused36/root/public; ALL11oldchildrenSTOP-parent/exactProofseals/FIRSTdirectunused preflighted. No successfulcheck replay."
+}

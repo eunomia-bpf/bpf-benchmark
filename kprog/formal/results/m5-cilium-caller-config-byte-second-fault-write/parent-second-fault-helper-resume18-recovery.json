@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T06:51:00Z",
+  "old_status": {
+    "utc": "2026-11-30T06:28:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:28:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:28:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:28:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:28:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:28:09Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:28:09Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:28:09Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T06:28:09.148891+00:00",
+                    "state": "STOP-actual-finisher-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "f9139ac70dcdb3fb67526c9bec241f44c08b076c54d974e1a345049b66eac995",
+  "new_script_sha256": "70956ae45faa320c48fdf8a29e9759e19afe41162ae0f12f7d88f9a738007a9a",
+  "new_parent_pid": 17148,
+  "new_parent_controller": "resume18",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Workspace evicted/recovered; complete focused13 negative and StackRoute check/push retained; existing exact two MOVABIBase/HeaderSource edits recovered, only interrupted/unused direct checks and publication resumed. First-unused exact-seal STOP-parent children reparented behind only missing focused14; no accepted check replay."
+}

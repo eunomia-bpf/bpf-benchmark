@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T03:00:53Z",
+  "old_status": {
+    "utc": "2026-11-30T02:58:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:58:41Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:58:41Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:58:41Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:58:41Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:58:41Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T02:58:41Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T02:58:41Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T02:58:41Z",
+                    "state": "STOP-first-actual-direct1-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "39d2fc10d2e7136c92277bfe5854dd9d2a5f8ef1ae5455f51ca6d405387e8ecc",
+  "new_script_sha256": "496cae7c1bfd15044d8ac3f74503e3d88dca347e6650eecb4a021885e254cb68",
+  "new_parent_pid": 3088304,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Actual Post1 source continuation rejected independent k; FULLsource/log/terminal archived; only actual outer(callCont k) source/endpoints repaired in Post2/defaultlimits. Own FIRSTDirect1 unused/exactsealedsource unchanged; preserve full stopped-parent record and follow current controller/check labels."
+}

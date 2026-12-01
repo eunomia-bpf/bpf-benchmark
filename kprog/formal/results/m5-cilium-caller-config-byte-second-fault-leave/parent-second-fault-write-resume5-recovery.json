@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:09:01Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:09:01Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T04:09:01Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T04:09:01Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T04:09:01Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T04:09:01Z",
+                      "state": "STOP-actual-finisher-failure",
+                      "returncode": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "406deb5babafd5600468187048a6f1340b3f29af4954b7af062368d725525a85",
+  "new_script_sha256": "e22379b04b2576515a095a59b086ea70d8baa50a181fde46ee4d40baed969d9f",
+  "new_parent_pid": 3127876,
+  "new_parent_controller": "resume5",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-leave/Proof.lean",
+      "sha256": "702a12baf9e15a95a0fb299ff16e14167e82888aaf0386eaccfed0c90a2f17ae"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

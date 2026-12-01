@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T06:57:05Z",
+  "old_status": {
+    "utc": "2026-11-30T06:53:15Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:53:15Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:53:15Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:53:15.198983+00:00",
+          "state": "STOP-parent-repair-not-published",
+          "parent": {
+            "utc": "2026-11-30T06:53:15.186118+00:00",
+            "state": "STOP-publication-only-retry1-failure",
+            "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-mov-header-publication-only-retry1-local.py\", line 8, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-publish-retry1-local.py'))],stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-publish-retry1-local.py']' returned non-zero exit status 1.\n"
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "7e1089dbf68436166e3ad053786d6fb25bf3d9adfa96359d51f02f5130a2c081",
+  "new_script_sha256": "1db443bacec2df9b6749719eda130cb0c13a63de085baec495d50abc0939be11",
+  "new_parent_pid": 18633,
+  "new_parent_controller": "resume21",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Existing commit ee485d6f07 now pushed/audited/cleaned with no duplicate check/commit. Prior parent stopped BEFORE focused14 invocation; ONLY unused focused14 controller resumed. First-unused exact-seal STOP-parent children reparented, actual parent focused14 label retained."
+}

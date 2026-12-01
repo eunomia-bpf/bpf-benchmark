@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:09:01Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:09:01Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T04:09:01Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T04:09:01Z",
+                  "state": "STOP-actual-finisher-failure",
+                  "returncode": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "212baf4819b69632f6f0f6f32aa81c7cde813d5e902863d5d97c2cd3b94f39b2",
+  "new_script_sha256": "d86748ece5d393cc24bded06a3f188e8f6fb9c8d3dab38c3d66114f71e39dcd7",
+  "new_parent_pid": 3127859,
+  "new_parent_controller": "resume5",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

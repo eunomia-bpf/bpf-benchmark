@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-30T03:00:53Z",
+  "old_status": {
+    "utc": "2026-11-30T02:58:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:58:41Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:58:41Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:58:41Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:58:41Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:58:41Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T02:58:41Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T02:58:41Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T02:58:41Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T02:58:41Z",
+                      "state": "STOP-first-actual-direct1-failure",
+                      "returncode": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "d5db40392d55e3db9606cc14481118078036eb354d2cb41561c78e1418cca067",
+  "new_script_sha256": "6c4628e85395cf31832ce14ad4ba40005bad1a25f52d2cf55aa317cf3d9ad7b1",
+  "new_parent_pid": 3088306,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Actual Post1 source continuation rejected independent k; FULLsource/log/terminal archived; only actual outer(callCont k) source/endpoints repaired in Post2/defaultlimits. Own FIRSTDirect1 unused/exactsealedsource unchanged; preserve full stopped-parent record and follow current controller/check labels."
+}

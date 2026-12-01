@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T06:50:59Z",
+  "old_status": {
+    "utc": "2026-11-30T06:28:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:28:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:28:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:28:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:28:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:28:09.148891+00:00",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "baafed87ae87c58da4ab2b489ce991a7de1f13ba5551f1060ad194e227a6b1dd",
+  "new_script_sha256": "af9aa4c4ebd030728a90a4ea379059f007d7d7bb490ff2b26f22374277911d8a",
+  "new_parent_pid": 17142,
+  "new_parent_controller": "resume18",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Workspace evicted/recovered; complete focused13 negative and StackRoute check/push retained; existing exact two MOVABIBase/HeaderSource edits recovered, only interrupted/unused direct checks and publication resumed. First-unused exact-seal STOP-parent children reparented behind only missing focused14; no accepted check replay."
+}

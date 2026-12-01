@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T04:50:30Z",
+  "old_status": {
+    "utc": "2026-11-30T04:46:21Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:46:21Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:46:21Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:46:21Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:46:21Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:46:21Z",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "d3cc684c099f3b09c370f028d9417679159b0f299391f7e05674919a94a1c11d",
+  "new_script_sha256": "aefa3626737719590c69355060b3f9e22ccead5dc184af54a48323715416671f",
+  "new_parent_pid": 3136723,
+  "new_parent_controller": "resume6",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Actual Provider focused2 terminal failed; accepted Direct2 retained and FIRST-unused exact-seal child resumes only after missing focus3/root/public/publication. No proof replay."
+}

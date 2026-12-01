@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T04:59:47Z",
+  "old_status": {
+    "utc": "2026-11-30T04:54:44Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:54:44Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:54:44Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:54:44Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:54:44Z",
+            "state": "STOP-actual-finisher-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "664b86878c0cd991aa30756c44cea1eaab16867c9ff01e7f3559565cd8e246bf",
+  "new_script_sha256": "7c214c2a5588f49589f1be8e728bd279df02d094aaa9afc3a369b2e24698760f",
+  "new_parent_pid": 3139457,
+  "new_parent_controller": "resume8",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Actual focus3 failed; current missing-focused4 recovery retains Direct2 and successful direct repairs. First-unused exact-seal child only; full prior status/script recovery retained."
+}

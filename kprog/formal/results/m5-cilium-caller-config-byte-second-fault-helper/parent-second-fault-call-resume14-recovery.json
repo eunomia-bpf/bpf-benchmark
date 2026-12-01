@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T06:07:56Z",
+  "old_status": {
+    "utc": "2026-11-30T06:00:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:00:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:00:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:00:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:00:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:00:09Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:00:09Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:00:09Z",
+                  "state": "STOP-actual-finisher-failure",
+                  "returncode": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "011a7a30ca034beb6b5328fab4542241d50b07bbb00db7f44dc5342a2cd923d7",
+  "new_script_sha256": "919b3cc256cd9da35e144ac3180ca57015d222c1a179a5ab404b15d049573a96",
+  "new_parent_pid": 3157372,
+  "new_parent_controller": "resume14",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Original Provider focused9 terminal failed; complete negative sources/log/terminal retained, two actual narrow direct repairs passed and scoped publication in finite completion. Recover only first-unused exact-seal child chain behind missing focused10. No accepted phase replay."
+}

@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T05:06:02Z",
+  "old_status": {
+    "utc": "2026-11-30T05:03:02Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:03:02Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:03:02Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:03:02Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:03:02Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:03:02Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T05:03:02Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T05:03:02Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T05:03:02Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T05:03:02Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T05:03:02Z",
+                        "state": "STOP-actual-finisher-failure",
+                        "returncode": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "704ef78646c7bd42dba4e21d8e357ffce408a2f24633786dcbf1746b26d006de",
+  "new_script_sha256": "ccbc8c6c6258ce23a616cb98ea03c2e86dc2a3547364452f98b2b36cc08a74aa",
+  "new_parent_pid": 3141238,
+  "new_parent_controller": "resume8",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Actual focused4 terminal failed; only missing focused5 resumes, accepted ProviderDirect2 and direct source repairs retained. First-unused exact-seal child only."
+}

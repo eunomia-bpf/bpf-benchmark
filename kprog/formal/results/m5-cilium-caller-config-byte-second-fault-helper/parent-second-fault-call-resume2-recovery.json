@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T03:25:43Z",
+  "old_status": {
+    "utc": "2026-11-30T03:25:04Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:25:04Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:25:04Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:25:04Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:25:04Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:25:04Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:25:04Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T03:25:04Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T03:25:04Z",
+                    "state": "STOP-actual-finisher-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "496cae7c1bfd15044d8ac3f74503e3d88dca347e6650eecb4a021885e254cb68",
+  "new_script_sha256": "96f8fae5ddac25e7540850f080dab01e4d9e11a9105ffab53f57a29f5275386d",
+  "new_parent_pid": 3101873,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Post2 FOUR proof checks PASS but actual normal commit refused concurrentHEAD change. FULLpublicationattempt retained, ONLYmissingpublication recovered. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/direct labels."
+}

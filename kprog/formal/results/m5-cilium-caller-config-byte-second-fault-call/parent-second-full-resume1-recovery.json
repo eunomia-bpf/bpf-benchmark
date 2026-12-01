@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T03:00:53Z",
+  "old_status": {
+    "utc": "2026-11-30T02:58:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:58:41Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:58:41Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:58:41Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:58:41Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:58:41Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T02:58:41Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T02:58:41Z",
+                  "state": "STOP-first-actual-direct1-failure",
+                  "returncode": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "0af89722b3f2c6cf92707ff07dc9d92881da4fe98c8720a8551c183ec97a503e",
+  "new_script_sha256": "57a54cc8b10e176d59a55b3207cbe79e3442e4766f5f8c64d514aacaf795167c",
+  "new_parent_pid": 3088302,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-call/Proof.lean",
+      "sha256": "6d1c34bb4ed3c4f0ce4152e29a032a82bfbadaa5ac97d4286e793b43050ae762"
+    }
+  },
+  "reason": "Actual Post1 source continuation rejected independent k; FULLsource/log/terminal archived; only actual outer(callCont k) source/endpoints repaired in Post2/defaultlimits. Own FIRSTDirect1 unused/exactsealedsource unchanged; preserve full stopped-parent record and follow current controller/check labels."
+}

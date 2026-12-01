@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T10:06:49Z",
+  "old_status": {
+    "utc": "2026-11-30T10:01:31Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T10:01:31Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T10:01:31Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T10:01:31Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T10:01:31Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T10:01:31Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T10:01:31Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T10:01:30Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T10:01:30Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T10:01:30Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T10:01:30.956538+00:00",
+                        "state": "STOP-actual-finisher-failure",
+                        "returncode": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "c1be1e2a1a33a6d2182b276b0a14b6c16ca9c5348491e1483dbd34526e1288d8",
+  "new_script_sha256": "0cfa6a2b2eff333f890f40e982784ac239f60e449840ca884c476c581aa6d6da",
+  "new_parent_pid": 61925,
+  "new_parent_controller": "resume31",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Actual parent focused24 terminal exit1 archived in full; three actual dependency repairs retain successful checks, missing focus25 controller61805 waits finite publication recovery61504. All11 old children STOP-parent/source-script seals/FIRSTDirect1-unused preflighted; no child source edit or accepted replay."
+}

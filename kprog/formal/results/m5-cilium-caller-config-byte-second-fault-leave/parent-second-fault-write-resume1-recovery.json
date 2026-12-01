@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T03:00:53Z",
+  "old_status": {
+    "utc": "2026-11-30T02:58:41Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:58:41Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:58:41Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:58:41Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:58:41Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T02:58:41Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T02:58:41Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T02:58:41Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T02:58:41Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T02:58:41Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T02:58:41Z",
+                        "state": "STOP-first-actual-direct1-failure",
+                        "returncode": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "805ccf4581636f617b756166bc0e1a98674a8ee6da47ed03ce9c09fc1c3dcc43",
+  "new_script_sha256": "a63a0df06918fb539c0a84643d51b72bf363453db56b6104f032fcd173824f95",
+  "new_parent_pid": 3088308,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-leave/Proof.lean",
+      "sha256": "702a12baf9e15a95a0fb299ff16e14167e82888aaf0386eaccfed0c90a2f17ae"
+    }
+  },
+  "reason": "Actual Post1 source continuation rejected independent k; FULLsource/log/terminal archived; only actual outer(callCont k) source/endpoints repaired in Post2/defaultlimits. Own FIRSTDirect1 unused/exactsealedsource unchanged; preserve full stopped-parent record and follow current controller/check labels."
+}

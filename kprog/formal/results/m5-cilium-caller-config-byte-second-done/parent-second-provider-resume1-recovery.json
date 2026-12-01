@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T02:31:03Z",
+  "old_status": {
+    "utc": "2026-11-30T02:30:18Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T02:30:18Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T02:30:18Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T02:30:18Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T02:30:18Z",
+            "state": "STOP-first-actual-direct1-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "8fea87472d387b443df9fb139b8cfbdfe56b2d0c272b000ff0eb5a5bde496524",
+  "new_script_sha256": "db80e57c629ce123f4b51fd834a8a01339ce6ea416b69e6a0f03e7e3d2463316",
+  "new_parent_pid": 2995147,
+  "new_parent_controller": "resume1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-done/Proof.lean",
+      "sha256": "9825cf06df93699c669fc0dfeb11e4825eb3b64ffffeb67c3b993d454d4dca80"
+    }
+  },
+  "reason": "Actual ReadWrite1 final composed-star endpoint rejected first DataTag namespace. FULLnegative source/log/terminal archived; only actual initialstatement corrected in ReadWrite2/defaultlimits. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent record and follow current accepted parent labels."
+}

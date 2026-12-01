@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T04:50:30Z",
+  "old_status": {
+    "utc": "2026-11-30T04:46:21Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:46:21Z",
+      "state": "STOP-actual-finisher-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "f88ebad7d75b6a9252c49844994c8ec406541f04d2d7794de0943850b08c3604",
+  "new_script_sha256": "701805c0d869f0b1f32ebf9c95f29b4b2ec718d97fda533e828c133a60e598da",
+  "new_parent_pid": 3136216,
+  "new_parent_controller": "stage2-focus3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-done/Proof.lean",
+      "sha256": "9825cf06df93699c669fc0dfeb11e4825eb3b64ffffeb67c3b993d454d4dca80"
+    }
+  },
+  "reason": "Actual Provider focused2 terminal failed; accepted Direct2 retained and FIRST-unused exact-seal child resumes only after missing focus3/root/public/publication. No proof replay."
+}

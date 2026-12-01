@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T06:13:15Z",
+  "old_status": {
+    "utc": "2026-11-30T06:08:36Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:08:36Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:08:36Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:08:36Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:08:36Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:08:36Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:08:36Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:08:36Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T06:08:36.170285+00:00",
+                    "state": "STOP-actual-finisher-failure",
+                    "returncode": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "a081a203d66e77a4cb64cc9bd578f5969e7be8eb644b9fbc0d32674ddace0333",
+  "new_script_sha256": "177ea3b4b49e07a1264768925ec52f7f954ce7675c8be57c144c9d3c81564efb",
+  "new_parent_pid": 3158827,
+  "new_parent_controller": "resume15",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Complete actual focused10 negative preserved and helper/vector binding repairs checked and pushed158ca20b4d. Only missing focused11/root/public retained; first-unused exact-seal children reparented, no accepted phase replay."
+}

@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:09:01Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:09:01Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T04:09:01Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T04:09:01Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T04:09:01Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T04:09:01Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T04:09:01Z",
+                        "state": "STOP-parent-not-complete",
+                        "parent": {
+                          "utc": "2026-11-30T04:09:01Z",
+                          "state": "STOP-actual-finisher-failure",
+                          "returncode": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "ef06ef4432fc8b79d6cf6955f91debd3d9439604b9f8127f12135bfe48d2ab0b",
+  "new_script_sha256": "f24b0e24242ab9602ee36dd379fac947b729b4cc466f416b20c7f1b532c0c8a2",
+  "new_parent_pid": 3127880,
+  "new_parent_controller": "resume4",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondAll": {
+      "path": "results/m5-cilium-caller-config-byte-second-all/Proof.lean",
+      "sha256": "5801a6204a0c32ba6759406928bea6100c19e9b8d0e1739db60abb6441e2534f"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

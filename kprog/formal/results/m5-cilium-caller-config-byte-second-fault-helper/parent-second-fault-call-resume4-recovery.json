@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T03:30:41Z",
+  "old_status": {
+    "utc": "2026-11-30T03:28:37Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:28:37Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:28:37Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:28:37Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:28:37Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:28:37Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:28:37Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T03:28:37Z",
+                  "state": "STOP-first-actual-direct1-failure",
+                  "returncode": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "023f6ee72cb6679211a25d1261de970a9110f5667fdbb88a97b0822baace1203",
+  "new_script_sha256": "212baf4819b69632f6f0f6f32aa81c7cde813d5e902863d5d97c2cd3b94f39b2",
+  "new_parent_pid": 3104551,
+  "new_parent_controller": "resume4",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Actual Provider1 parser rejected reserved prefix localname. FULLsource/log/terminal archived, only quotedlocalname repaired in Provider2/defaultlimits. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery/currentcontroller/directlabels."
+}

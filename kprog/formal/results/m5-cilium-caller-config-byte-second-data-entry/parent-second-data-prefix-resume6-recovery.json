@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-actual-finisher-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "7fd4fa7bab1425f5ffe35df8f76dba09a1a827e544fd584df83235423981fd0c",
+  "new_script_sha256": "77a3b8a6d9d6c822aeecc7532325127d76736b66bce28ae2eae29beff020c795",
+  "new_parent_pid": 3127851,
+  "new_parent_controller": "resume6",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

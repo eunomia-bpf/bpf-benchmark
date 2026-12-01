@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-30T03:27:34Z",
+  "old_status": {
+    "utc": "2026-11-30T03:26:35Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:26:35Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:26:35Z",
+        "state": "STOP-missing-publication-phase",
+        "phase": "publish-cilium-caller-config-byte-second-post-local.py",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "d7b9cca7893351a0c9452b16ba54a59bfc9861ec680ebb5c9fd2b787d78c20dd",
+  "new_script_sha256": "9e860c3c80161781a77022d5ef5c8fb1d38488a656beaebe1f950daa84995272",
+  "new_parent_pid": 3102844,
+  "new_parent_controller": "resume4",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-done/Proof.lean",
+      "sha256": "9825cf06df93699c669fc0dfeb11e4825eb3b64ffffeb67c3b993d454d4dca80"
+    }
+  },
+  "reason": "Second actual normalpublication HEAD race retained FULLattempt2; allPost2 proofchecks alreadyPASS. Only missingpublication retried. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/checklabels."
+}

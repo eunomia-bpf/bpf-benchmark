@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T05:06:01Z",
+  "old_status": {
+    "utc": "2026-11-30T05:03:02Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:03:02Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:03:02Z",
+        "state": "STOP-actual-finisher-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "d27310f2ee4501d4601d70c735bd4b9f410c25e07cfb804c027abe97075a6934",
+  "new_script_sha256": "ffaf12773a6d356c6b36b51b67c6a6255ec6d65d2d050afa68b6a8960797c578",
+  "new_parent_pid": 3141222,
+  "new_parent_controller": "resume9",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataPrefix": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-prefix/Proof.lean",
+      "sha256": "ed2c2398c49981f3318c9d49f038b10d3930a1273d091a9c993c3cd4acd91636"
+    }
+  },
+  "reason": "Actual focused4 terminal failed; only missing focused5 resumes, accepted ProviderDirect2 and direct source repairs retained. First-unused exact-seal child only."
+}

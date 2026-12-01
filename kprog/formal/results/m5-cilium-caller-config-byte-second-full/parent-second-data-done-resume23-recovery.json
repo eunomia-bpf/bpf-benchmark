@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T07:41:58Z",
+  "old_status": {
+    "utc": "2026-11-30T07:31:32Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T07:31:32Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T07:31:32Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T07:31:32Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T07:31:32Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T07:31:32.586748+00:00",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "d5a760c8dfe382901ad6e001c1d5c11c19ba441510f6c8ee76bc8132069b3017",
+  "new_script_sha256": "b5afd8ea8e8b57937ef2525e322e34271e7eb43fe1b3be6fefe8595c423af2dc",
+  "new_parent_pid": 37771,
+  "new_parent_controller": "resume23",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Original Provider focus16 completed negative; all three actual bindings repaired and published af8ee1f/f5a3ec6. Reparent only FIRSTDirect1-unused exactsealed unchanged source to missing focus17/root/public continuation; accepted checks retained."
+}

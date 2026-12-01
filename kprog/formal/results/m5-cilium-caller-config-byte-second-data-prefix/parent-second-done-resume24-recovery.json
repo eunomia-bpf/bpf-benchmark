@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T07:41:58Z",
+  "old_status": {
+    "utc": "2026-11-30T07:31:32Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T07:31:32Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T07:31:32.586748+00:00",
+        "state": "STOP-actual-finisher-failure",
+        "returncode": 1
+      }
+    }
+  },
+  "old_script_sha256": "83cc9e871729afc2fa3cc82d27cf028055e6c5a4ef08f6d695f43290dec617ea",
+  "new_script_sha256": "2c62dfe346679b43f6a5660e7fe913acb4cbd23f26d90d04c855e94fca3ee1ce",
+  "new_parent_pid": 37765,
+  "new_parent_controller": "resume24",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataPrefix": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-prefix/Proof.lean",
+      "sha256": "ed2c2398c49981f3318c9d49f038b10d3930a1273d091a9c993c3cd4acd91636"
+    }
+  },
+  "reason": "Original Provider focus16 completed negative; all three actual bindings repaired and published af8ee1f/f5a3ec6. Reparent only FIRSTDirect1-unused exactsealed unchanged source to missing focus17/root/public continuation; accepted checks retained."
+}

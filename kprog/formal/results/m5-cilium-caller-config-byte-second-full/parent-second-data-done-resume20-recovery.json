@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-30T06:57:05Z",
+  "old_status": {
+    "utc": "2026-11-30T06:53:15Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:53:15Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:53:15Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:53:15Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:53:15Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:53:15.198983+00:00",
+              "state": "STOP-parent-repair-not-published",
+              "parent": {
+                "utc": "2026-11-30T06:53:15.186118+00:00",
+                "state": "STOP-publication-only-retry1-failure",
+                "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-mov-header-publication-only-retry1-local.py\", line 8, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-publish-retry1-local.py'))],stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-publish-retry1-local.py']' returned non-zero exit status 1.\n"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "cd434e346048e48b81890a9c7289a22db0443af469cb8f3bf33d10cfdb74d92d",
+  "new_script_sha256": "ccd54c0329c70aa2673f472ae1958d58b91a530d4be668f5d1b759221eafd941",
+  "new_parent_pid": 18637,
+  "new_parent_controller": "resume20",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Existing commit ee485d6f07 now pushed/audited/cleaned with no duplicate check/commit. Prior parent stopped BEFORE focused14 invocation; ONLY unused focused14 controller resumed. First-unused exact-seal STOP-parent children reparented, actual parent focused14 label retained."
+}

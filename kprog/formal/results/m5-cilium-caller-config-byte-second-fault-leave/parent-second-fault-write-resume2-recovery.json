@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T03:25:43Z",
+  "old_status": {
+    "utc": "2026-11-30T03:25:04Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:25:04Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:25:04Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:25:04Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:25:04Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:25:04Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:25:04Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T03:25:04Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T03:25:04Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T03:25:04Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T03:25:04Z",
+                        "state": "STOP-actual-finisher-failure",
+                        "returncode": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "a63a0df06918fb539c0a84643d51b72bf363453db56b6104f032fcd173824f95",
+  "new_script_sha256": "a355b0e7056d5a03928a17ee9199772814313e2e38a2de35ee27c2a2be36e57b",
+  "new_parent_pid": 3101877,
+  "new_parent_controller": "resume2",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-leave/Proof.lean",
+      "sha256": "702a12baf9e15a95a0fb299ff16e14167e82888aaf0386eaccfed0c90a2f17ae"
+    }
+  },
+  "reason": "Post2 FOUR proof checks PASS but actual normal commit refused concurrentHEAD change. FULLpublicationattempt retained, ONLYmissingpublication recovered. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/direct labels."
+}

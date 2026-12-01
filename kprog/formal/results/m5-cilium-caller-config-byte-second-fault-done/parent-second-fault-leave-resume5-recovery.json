@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T04:12:40Z",
+  "old_status": {
+    "utc": "2026-11-30T04:09:01Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T04:09:01Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T04:09:01Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T04:09:01Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T04:09:01Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T04:09:01Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T04:09:01Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T04:09:01Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T04:09:01Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T04:09:01Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T04:09:01Z",
+                        "state": "STOP-actual-finisher-failure",
+                        "returncode": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "aa9c315ed0a5abb5e90103655ab399a7c4701544897747a5f8caae88b50475fe",
+  "new_script_sha256": "64f4af9f2b6b817f37c59c5a22494b6da2afc812a82143247d7018a7720c39c2",
+  "new_parent_pid": 3127878,
+  "new_parent_controller": "resume5",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Parent FIRSTfocus failed with complete terminal/log/source evidence: disk exhaustion and actual LINK source-part negative. Only missing focused phase recovered; accepted direct and unchanged child source retained. Actual successful parent focus label is focus2 only for Provider."
+}

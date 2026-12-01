@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-30T06:53:08Z",
+  "old_status": {
+    "utc": "2026-11-30T06:51:00Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:51:00Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:51:00Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:51:00Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:51:00Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:50:59Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:50:59Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:50:59Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T06:50:59Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T06:50:59Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T06:50:29.786001+00:00",
+                        "state": "STOP-parent-repair-not-published",
+                        "parent": {
+                          "utc": "2026-11-30T06:50:28.650095+00:00",
+                          "state": "STOP-actual-eviction-recovery-failure",
+                          "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/recover-mov-base-header-after-eviction-local.py\", line 36, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-recovery1-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True);pub=json.loads((r/(phase+'-publication.json')).read_text());js(r/(phase+'-publication.json'),pub);record('COMPLETE-direct-repairs-pushed',publication=pub,receipts=receipts)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-recovery1-local.py']' returned non-zero exit status 1.\n"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "b37ac05576cc1b588f9d0961b5343ec6f6ae66e5eb0984bb27456d3a1ab16def",
+  "new_script_sha256": "c3c9c62703757ba565f49800bf8d44390befed91df52d017db19557bd975a776",
+  "new_parent_pid": 17839,
+  "new_parent_controller": "resume19",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Original controller stopped BEFORE any focused14 invocation due scoped archive publication failure. Successful direct checks retained, publication-only retry17339 followed by ONLY unused focus14 controller17769. First-unused exact-seal STOP-parent child chain reparented, parent focused14 label unchanged."
+}

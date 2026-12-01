@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T06:26:09Z",
+  "old_status": {
+    "utc": "2026-11-30T06:21:20Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:21:20Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:21:20Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:21:20.403547+00:00",
+          "state": "STOP-actual-finisher-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "5413a2d304363cdc4c24b60d68fcd465ccc51b4ebbe62b5e35427460d60f3fbb",
+  "new_script_sha256": "1106370788145d742a3f966457f35959d477ea547499b7c5b582169d108b8cf7",
+  "new_parent_pid": 3163345,
+  "new_parent_controller": "resume18",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Complete actual focused12 negative preserved; only ABIBase3+MemsetAbiOriginal1 continuation bindings corrected/directPASS/pushedb1d30508c5. Reparent first-unused exact-seal children behind only missing focused13/root/public; no accepted phase replay."
+}

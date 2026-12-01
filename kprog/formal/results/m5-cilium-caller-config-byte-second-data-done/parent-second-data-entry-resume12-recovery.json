@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T05:36:59Z",
+  "old_status": {
+    "utc": "2026-11-30T05:31:03Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:31:03Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:31:03Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:31:03Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:31:03Z",
+            "state": "STOP-actual-finisher-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "98a26c2bb73d12cc02281310ae73219f715bf3dad3354cfecd9bf168e6406cdc",
+  "new_script_sha256": "bb8c5dd9f59f10cfd7d7f9faff9e6d7c96c1644d3b7a3541d3d77e3966c41a89",
+  "new_parent_pid": 3150454,
+  "new_parent_controller": "resume12",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Actual focused7 negative fully archived, accepted source/check successes retained; only missing focused8 resumes. Own first-unused exact-seal child, full old status/script recovery retained."
+}

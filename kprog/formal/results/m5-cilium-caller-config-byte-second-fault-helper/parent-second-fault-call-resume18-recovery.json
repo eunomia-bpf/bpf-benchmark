@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T06:51:00Z",
+  "old_status": {
+    "utc": "2026-11-30T06:28:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:28:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:28:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:28:09Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:28:09Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:28:09Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T06:28:09Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T06:28:09.148891+00:00",
+                  "state": "STOP-actual-finisher-failure",
+                  "returncode": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "9eff4ed18437cd6c96fb49796fc03ad88efe4eda506dc2cda8216825c3ec5f7a",
+  "new_script_sha256": "f223163160ce64b15c66ec9a3e378a9b65745ea5865236094ba73618def1d753",
+  "new_parent_pid": 17146,
+  "new_parent_controller": "resume18",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-helper/Proof.lean",
+      "sha256": "0eee9c0d41c41e24f9fda2d0ccb708e40e961a17af4ccf9e5ebdb5cb97cc9d29"
+    }
+  },
+  "reason": "Workspace evicted/recovered; complete focused13 negative and StackRoute check/push retained; existing exact two MOVABIBase/HeaderSource edits recovered, only interrupted/unused direct checks and publication resumed. First-unused exact-seal STOP-parent children reparented behind only missing focused14; no accepted check replay."
+}

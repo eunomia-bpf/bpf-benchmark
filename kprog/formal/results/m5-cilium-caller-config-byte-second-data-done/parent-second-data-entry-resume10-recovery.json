@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T05:21:31Z",
+  "old_status": {
+    "utc": "2026-11-30T05:16:33Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:16:33Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:16:33Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:16:33Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:16:33Z",
+            "state": "STOP-actual-finisher-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "2a0de7ee5b08ca47291e39b1885cfb515152e17bb9e3d5f86833aeec9346e642",
+  "new_script_sha256": "f5f229d3821d4c246bf347676ababd9ee20855f701701d7f9b1776ff66f214c3",
+  "new_parent_pid": 3146340,
+  "new_parent_controller": "resume10",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Actual focused5 terminal and full failure archived; reported dependencies repaired. Retain accepted direct phases, first-unused exact-seal child resumes after only missing integrated focused6/root/public/publication."
+}

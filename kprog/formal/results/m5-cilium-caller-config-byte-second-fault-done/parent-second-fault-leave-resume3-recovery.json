@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-30T03:27:34Z",
+  "old_status": {
+    "utc": "2026-11-30T03:26:35Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:26:35Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:26:35Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:26:35Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:26:35Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:26:35Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:26:35Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T03:26:35Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T03:26:35Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T03:26:35Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T03:26:35Z",
+                        "state": "STOP-parent-not-complete",
+                        "parent": {
+                          "utc": "2026-11-30T03:26:35Z",
+                          "state": "STOP-missing-publication-phase",
+                          "phase": "publish-cilium-caller-config-byte-second-post-local.py",
+                          "returncode": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "7fe5e9fa205a376f42df09ac7be2e81390deaa38290d9b83a5240728cd9febb0",
+  "new_script_sha256": "70122300bb1c783574882639718f56877d3da67df2f9d0692892d7b4d0b9d7db",
+  "new_parent_pid": 3102862,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Second actual normalpublication HEAD race retained FULLattempt2; allPost2 proofchecks alreadyPASS. Only missingpublication retried. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/checklabels."
+}

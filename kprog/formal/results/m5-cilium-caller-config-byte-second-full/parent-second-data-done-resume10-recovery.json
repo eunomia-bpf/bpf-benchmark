@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T05:30:00Z",
+  "old_status": {
+    "utc": "2026-11-30T05:22:50Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:22:50Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:22:50Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:22:50Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:22:50Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:22:50Z",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "0b7c6be59ebefa158f4d50126a89def11f8b966d1750cf48a41f1834ebaaa3b8",
+  "new_script_sha256": "f4cbac4cc3c3035a9e42e0ee286dbf9366b2009badd5938464ecde1b4100d091",
+  "new_parent_pid": 3148379,
+  "new_parent_controller": "resume10",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Actual focused6 negative fully archived; retain all accepted direct phases and successful dependency products. First-unused exact-seal child only, after missing focused7/root/public/publication."
+}

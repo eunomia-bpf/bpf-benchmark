@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T10:06:49Z",
+  "old_status": {
+    "utc": "2026-11-30T10:01:31Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T10:01:30Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T10:01:30Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T10:01:30Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T10:01:30.956538+00:00",
+            "state": "STOP-actual-finisher-failure",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "9486e94a1e02c3c79b6c5315a9d4b3ee273f9188a60a634821157b9ca668f14f",
+  "new_script_sha256": "0a93c77f15aa4d496d06c4295ef276ed4b3689c1fb48204890a2abd7d9a1bb5a",
+  "new_parent_pid": 61893,
+  "new_parent_controller": "resume32",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-done/Proof.lean",
+      "sha256": "05f8539efcfb2e97c93000af300df4d51fb3fa44bbd3244017d0b68ed54b16c8"
+    }
+  },
+  "reason": "Actual parent focused24 terminal exit1 archived in full; three actual dependency repairs retain successful checks, missing focus25 controller61805 waits finite publication recovery61504. All11 old children STOP-parent/source-script seals/FIRSTDirect1-unused preflighted; no child source edit or accepted replay."
+}

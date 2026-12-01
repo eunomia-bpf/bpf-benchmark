@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T06:07:55Z",
+  "old_status": {
+    "utc": "2026-11-30T06:00:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:00:09Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:00:09Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:00:09Z",
+          "state": "STOP-actual-finisher-failure",
+          "returncode": 1
+        }
+      }
+    }
+  },
+  "old_script_sha256": "19ded7c2422d94cb4972d29e0de6837a28e17b886719643d8d14d90513c48558",
+  "new_script_sha256": "2688deee4e59f3802dee0ec1135a95a9d4b5210490bde8ac3d5510fca470f1a1",
+  "new_parent_pid": 3157364,
+  "new_parent_controller": "resume15",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Original Provider focused9 terminal failed; complete negative sources/log/terminal retained, two actual narrow direct repairs passed and scoped publication in finite completion. Recover only first-unused exact-seal child chain behind missing focused10. No accepted phase replay."
+}

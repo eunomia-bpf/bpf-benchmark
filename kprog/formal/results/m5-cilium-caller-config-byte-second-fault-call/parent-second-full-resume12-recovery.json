@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T05:39:53Z",
+  "old_status": {
+    "utc": "2026-11-30T05:36:59Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:36:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:36:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:36:59Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:36:59Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:36:59Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T05:36:37Z",
+                "state": "STOP-parent-repairs-not-published",
+                "parent": {
+                  "utc": "2026-11-30T05:36:37.568773+00:00",
+                  "state": "STOP-actual-continuation-failure",
+                  "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-initializers-flags-operands-direct-repairs-local.py\", line 24, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-initializers-flags-operands-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "91f30a94fa2c243c9d9040039ecffda48e052cc746a75e36cace4e4f13a27e33",
+  "new_script_sha256": "a308bea8c00449f0383a0edb3a389f2ce329c9fe8afa839077dfb99a95fee197",
+  "new_parent_pid": 3151549,
+  "new_parent_controller": "resume12",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-call/Proof.lean",
+      "sha256": "6d1c34bb4ed3c4f0ce4152e29a032a82bfbadaa5ac97d4286e793b43050ae762"
+    }
+  },
+  "reason": "Only failed publication parent recovered after actual HEAD race; accepted direct proofs retained, first-unused focused8 and exact-seal descendants only. Actual parent focused8 check unchanged."
+}

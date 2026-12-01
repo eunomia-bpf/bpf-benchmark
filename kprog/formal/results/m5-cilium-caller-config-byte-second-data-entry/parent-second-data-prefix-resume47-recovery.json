@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-30T12:30:19Z",
+  "old_status": {
+    "utc": "2026-11-30T12:24:11Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T12:24:11Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T12:24:11Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T12:24:11.081738+00:00",
+          "state": "STOP-parent-repair-not-published",
+          "parent": {
+            "utc": "2026-11-30T12:23:27.616526+00:00",
+            "state": "STOP-actual-repair-failure",
+            "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/repair-linked-table-helper-after-focus35-local.py\", line 38, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True);record('COMPLETE-direct-repairs-pushed',publication=json.loads((r/(phase+'-publication.json')).read_text()),receipts=receipts)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-linked-table-helper-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "433b6ef17fbaf3e026af9939fda6bad14d737adf2b4f3d1022ac09dffa67b41a",
+  "new_script_sha256": "e79a8627d11bd90e86ca3a9973a732609585abfbdf2c976fb85e32921c5f6615",
+  "new_parent_pid": 92001,
+  "new_parent_controller": "resume47",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Original36 neverran: controllerSTOPparentpublicationfailure. Proofdirects retained, publication-only recovery1be99 pushed independentlyaudited; exactnewrecoveryindexrowaudit. ResumeONLYsameunused36/root/public; ALL11oldchildrenSTOP-parent/exactProofseals/FIRSTdirectunused preflighted. No successfulcheck replay."
+}

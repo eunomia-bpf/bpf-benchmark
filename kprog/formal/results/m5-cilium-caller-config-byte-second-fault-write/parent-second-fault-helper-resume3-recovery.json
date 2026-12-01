@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-30T03:27:34Z",
+  "old_status": {
+    "utc": "2026-11-30T03:26:35Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:26:35Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:26:35Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:26:35Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:26:35Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T03:26:35Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T03:26:35Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T03:26:35Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T03:26:35Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T03:26:35Z",
+                      "state": "STOP-missing-publication-phase",
+                      "phase": "publish-cilium-caller-config-byte-second-post-local.py",
+                      "returncode": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "ad49b138962d3ba4d9839883e651657f33b1490670f169dffc138eb8144e60a1",
+  "new_script_sha256": "74dedc5b88b4581bd72934f9f678a5dc63c00399c7629379232e8d66c2b441f1",
+  "new_parent_pid": 3102858,
+  "new_parent_controller": "resume3",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-write/Proof.lean",
+      "sha256": "768107056f4a065e9806dc95e26b354feb2d58b65a9125f22fc5f9197cc6354e"
+    }
+  },
+  "reason": "Second actual normalpublication HEAD race retained FULLattempt2; allPost2 proofchecks alreadyPASS. Only missingpublication retried. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/checklabels."
+}

@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-30T03:27:34Z",
+  "old_status": {
+    "utc": "2026-11-30T03:26:35Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:26:35Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T03:26:35Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T03:26:35Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T03:26:35Z",
+            "state": "STOP-missing-publication-phase",
+            "phase": "publish-cilium-caller-config-byte-second-post-local.py",
+            "returncode": 1
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "e62a79e16595d22da0914969af9d4d6d06374d79ccf7b20ed083be674526e41a",
+  "new_script_sha256": "6e7f327da7018b901bc26e54c6cbf751e8ba56acf37034b9385e56e92e4e187f",
+  "new_parent_pid": 3102848,
+  "new_parent_controller": "resume4",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDataEntry": {
+      "path": "results/m5-cilium-caller-config-byte-second-data-entry/Proof.lean",
+      "sha256": "a68b4c1ff31e38f1794f2ec588565ca271d07c57e2eb58d38cda324158eb6a43"
+    }
+  },
+  "reason": "Second actual normalpublication HEAD race retained FULLattempt2; allPost2 proofchecks alreadyPASS. Only missingpublication retried. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/checklabels."
+}

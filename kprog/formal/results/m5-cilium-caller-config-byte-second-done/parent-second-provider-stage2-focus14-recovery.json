@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T06:50:59Z",
+  "old_status": {
+    "utc": "2026-11-30T06:28:09Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:28:09.148891+00:00",
+      "state": "STOP-actual-finisher-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "0e15af26e5f9442e9a08036eaee676ab0dc8a65ad3d6dc850c5265d8dcfbde49",
+  "new_script_sha256": "22909ea1aa1980d229478a180361c68dda4c5af7cb161fd1d6f9bd520f1011f2",
+  "new_parent_pid": 17087,
+  "new_parent_controller": "stage2-focus14",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-done/Proof.lean",
+      "sha256": "9825cf06df93699c669fc0dfeb11e4825eb3b64ffffeb67c3b993d454d4dca80"
+    }
+  },
+  "reason": "Workspace evicted/recovered; complete focused13 negative and StackRoute check/push retained; existing exact two MOVABIBase/HeaderSource edits recovered, only interrupted/unused direct checks and publication resumed. First-unused exact-seal STOP-parent children reparented behind only missing focused14; no accepted check replay."
+}

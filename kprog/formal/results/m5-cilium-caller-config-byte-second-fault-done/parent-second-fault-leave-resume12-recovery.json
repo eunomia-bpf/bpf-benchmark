@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-30T05:39:53Z",
+  "old_status": {
+    "utc": "2026-11-30T05:37:00Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T05:36:59Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T05:36:59Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T05:36:59Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T05:36:59Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T05:36:59Z",
+              "state": "STOP-parent-not-complete",
+              "parent": {
+                "utc": "2026-11-30T05:36:59Z",
+                "state": "STOP-parent-not-complete",
+                "parent": {
+                  "utc": "2026-11-30T05:36:59Z",
+                  "state": "STOP-parent-not-complete",
+                  "parent": {
+                    "utc": "2026-11-30T05:36:59Z",
+                    "state": "STOP-parent-not-complete",
+                    "parent": {
+                      "utc": "2026-11-30T05:36:59Z",
+                      "state": "STOP-parent-not-complete",
+                      "parent": {
+                        "utc": "2026-11-30T05:36:37Z",
+                        "state": "STOP-parent-repairs-not-published",
+                        "parent": {
+                          "utc": "2026-11-30T05:36:37.568773+00:00",
+                          "state": "STOP-actual-continuation-failure",
+                          "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-initializers-flags-operands-direct-repairs-local.py\", line 24, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-initializers-flags-operands-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "e2d3c0381d20dfecea83c21a174308712b5e03f117ae1b23e11137cc2fc84984",
+  "new_script_sha256": "24d7db5190a93d9fc5d857bcbd0d364bb0856a6ae9a6565212deb900126bba0d",
+  "new_parent_pid": 3151557,
+  "new_parent_controller": "resume12",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFaultDone": {
+      "path": "results/m5-cilium-caller-config-byte-second-fault-done/Proof.lean",
+      "sha256": "5cdbeb542ff6401d2078753100f8a098f2c49630740289da938178d9a7908125"
+    }
+  },
+  "reason": "Only failed publication parent recovered after actual HEAD race; accepted direct proofs retained, first-unused focused8 and exact-seal descendants only. Actual parent focused8 check unchanged."
+}

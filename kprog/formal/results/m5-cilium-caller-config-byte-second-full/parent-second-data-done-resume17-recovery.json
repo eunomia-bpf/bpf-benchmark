@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-30T06:26:09Z",
+  "old_status": {
+    "utc": "2026-11-30T06:21:20Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T06:21:20Z",
+      "state": "STOP-parent-not-complete",
+      "parent": {
+        "utc": "2026-11-30T06:21:20Z",
+        "state": "STOP-parent-not-complete",
+        "parent": {
+          "utc": "2026-11-30T06:21:20Z",
+          "state": "STOP-parent-not-complete",
+          "parent": {
+            "utc": "2026-11-30T06:21:20Z",
+            "state": "STOP-parent-not-complete",
+            "parent": {
+              "utc": "2026-11-30T06:21:20.403547+00:00",
+              "state": "STOP-actual-finisher-failure",
+              "returncode": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "old_script_sha256": "f59a628095d6bf5212cabb883f4b2ee68cfe687fa79e09ed2ed63ce9d1c47d16",
+  "new_script_sha256": "baafed87ae87c58da4ab2b489ce991a7de1f13ba5551f1060ad194e227a6b1dd",
+  "new_parent_pid": 3163349,
+  "new_parent_controller": "resume17",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondFull": {
+      "path": "results/m5-cilium-caller-config-byte-second-full/Proof.lean",
+      "sha256": "d78888a45c201b6d639d53f9c8472e36da799d59a6b43d8c0ccb919b6ddaa6bb"
+    }
+  },
+  "reason": "Complete actual focused12 negative preserved; only ABIBase3+MemsetAbiOriginal1 continuation bindings corrected/directPASS/pushedb1d30508c5. Reparent first-unused exact-seal children behind only missing focused13/root/public; no accepted phase replay."
+}
