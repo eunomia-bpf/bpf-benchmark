@@ -1,0 +1,185 @@
+case	phase	program_id	name	type	calls	time_ns	counted_seconds	mean_ns	jited_bytes
+run11/on	baseline	18	fentry_vfs_read	tracing	19990	684816	541.2069963680001	34.25792896448224	80
+run11/on	baseline	19	fentry_vfs_writ	tracing	19768	975104	541.2069963680001	49.32739781464994	88
+run11/on	baseline	22	fentry_vfs_fsyn	tracing	0	0	541.2069963680001		88
+run11/on	baseline	24	fentry_vfs_open	tracing	98385064	2629653392	541.2069963680001	26.728176870424154	88
+run11/on	baseline	27	tracepoint__sys	tracepoint	98385001	9428416704	541.2069963680001	95.831850466719	224
+run11/on	baseline	28	fentry_vfs_crea	tracing	20	704	541.2069963680001	35.2	88
+run11/on	baseline	31	tracepoint__sys	tracepoint	98385001	26363568448	541.2069963680001	267.9632889163664	552
+run11/on	baseline	40	kprobe__cap_cap	kprobe	59940096	5155909008	541.2069963680001	86.01769686855356	224
+run11/on	baseline	42	kprobe__cap_cap	kprobe	59940093	11853615424	541.2069963680001	197.75770825046934	464
+run11/on	baseline	46	blk_account_io_	kprobe	0	0	541.2069963680001		192
+run11/on	baseline	51	block_rq_insert	tracing	0	0	541.2069963680001		472
+run11/on	baseline	53	block_rq_issue	tracing	0	0	541.2069963680001		584
+run11/on	baseline	54	block_rq_comple	tracing	0	0	541.2069963680001		528
+run11/on	baseline	58	tcp_v4_connect	kprobe	0	0	541.2069963680001		184
+run11/on	baseline	59	sys_enter	tracepoint	2294185247	235446409792	541.2069963680001	102.62746223300076	184
+run11/on	baseline	62	sys_exit	tracepoint	2294185121	174567445120	541.2069963680001	76.09126374418675	544
+run11/on	baseline	65	tcp_v4_connect_	kprobe	0	0	541.2069963680001		552
+run11/on	baseline	66	inet_sock_set_s	tracepoint	0	0	541.2069963680001		1440
+run11/on	baseline	67	sched_wakeup	tracing	55289039	6377492544	541.2069963680001	115.34822560399358	192
+run11/on	baseline	68	tcp_v6_connect	kprobe	0	0	541.2069963680001		184
+run11/on	baseline	71	tcp_v6_connect_	kprobe	0	0	541.2069963680001		552
+run11/on	baseline	73	sched_wakeup_ne	tracing	152	71456	541.2069963680001	470.10526315789474	192
+run11/on	baseline	75	sched_switch	tracing	104363135	16331030352	541.2069963680001	156.48274989056242	1160
+run11/on	post_rejit	125	fentry_vfs_read	tracing	24894	1201504	541.1901555999998	48.264802763718166	152
+run11/on	post_rejit	127	fentry_vfs_writ	tracing	24670	1579952	541.1901555999998	64.04345358735306	160
+run11/on	post_rejit	129	fentry_vfs_fsyn	tracing	0	0	541.1901555999998		160
+run11/on	post_rejit	131	fentry_vfs_open	tracing	62626632	2062221680	541.1901555999998	32.92882938363986	160
+run11/on	post_rejit	133	fentry_vfs_crea	tracing	6	272	541.1901555999998	45.333333333333336	160
+run11/on	post_rejit	134	tracepoint__sys	tracepoint	62626622	6171724144	541.1901555999998	98.5479329222004	216
+run11/on	post_rejit	137	tcp_v4_connect	kprobe	0	0	541.1901555999998		224
+run11/on	post_rejit	140	blk_account_io_	kprobe	0	0	541.1901555999998		240
+run11/on	post_rejit	143	kprobe__cap_cap	kprobe	54793725	4682595392	541.1901555999998	85.45860665614539	232
+run11/on	post_rejit	146	inet_sock_set_s	tracepoint	0	0	541.1901555999998		1208
+run11/on	post_rejit	149	sched_wakeup	tracing	55693065	6727605104	541.1901555999998	120.79789654241512	216
+run11/on	post_rejit	152	sys_enter	tracepoint	1592611913	164579074800	541.1901555999998	103.33909564319578	224
+run11/on	post_rejit	155	tracepoint__sys	tracepoint	62626622	17239056304	541.1901555999998	275.26722268366956	488
+run11/on	post_rejit	157	tcp_v4_connect_	kprobe	0	0	541.1901555999998		504
+run11/on	post_rejit	159	block_rq_insert	tracing	0	0	541.1901555999998		600
+run11/on	post_rejit	161	kprobe__cap_cap	kprobe	54793721	10486094112	541.1901555999998	191.3740100257108	456
+run11/on	post_rejit	163	sched_wakeup_ne	tracing	123	61328	541.1901555999998	498.6016260162602	216
+run11/on	post_rejit	165	sys_exit	tracepoint	1592611797	148849613120	541.1901555999998	93.46258353754992	504
+run11/on	post_rejit	167	tcp_v6_connect	kprobe	0	0	541.1901555999998		224
+run11/on	post_rejit	169	block_rq_issue	tracing	0	0	541.1901555999998		544
+run11/on	post_rejit	171	sched_switch	tracing	101383305	14466798464	541.1901555999998	142.69409015616526	1112
+run11/on	post_rejit	172	tcp_v6_connect_	kprobe	0	0	541.1901555999998		536
+run11/on	post_rejit	174	block_rq_comple	tracing	0	0	541.1901555999998		480
+run11/off	baseline	30	fentry_vfs_read	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		80
+run11/off	baseline	31	fentry_vfs_writ	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		88
+run11/off	baseline	34	fentry_vfs_fsyn	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		88
+run11/off	baseline	38	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	542.988680368		224
+run11/off	baseline	39	tcp_v4_connect	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		184
+run11/off	baseline	41	fentry_vfs_open	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		88
+run11/off	baseline	45	blk_account_io_	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		192
+run11/off	baseline	46	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	542.988680368		552
+run11/off	baseline	47	inet_sock_set_s	tracepoint	unobserved:stats-off	unobserved:stats-off	542.988680368		1448
+run11/off	baseline	48	tcp_v4_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		552
+run11/off	baseline	49	fentry_vfs_crea	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		88
+run11/off	baseline	51	tcp_v6_connect	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		184
+run11/off	baseline	53	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		224
+run11/off	baseline	56	tcp_v6_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		552
+run11/off	baseline	58	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	542.988680368		464
+run11/off	baseline	59	block_rq_insert	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		472
+run11/off	baseline	61	block_rq_issue	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		584
+run11/off	baseline	62	block_rq_comple	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		528
+run11/off	baseline	64	sched_wakeup	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		192
+run11/off	baseline	68	sched_wakeup_ne	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		192
+run11/off	baseline	69	sched_switch	tracing	unobserved:stats-off	unobserved:stats-off	542.988680368		1160
+run11/off	baseline	73	sys_enter	tracepoint	unobserved:stats-off	unobserved:stats-off	542.988680368		184
+run11/off	baseline	75	sys_exit	tracepoint	unobserved:stats-off	unobserved:stats-off	542.988680368		544
+run11/off	post_rejit	125	fentry_vfs_read	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		152
+run11/off	post_rejit	127	fentry_vfs_writ	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		160
+run11/off	post_rejit	129	fentry_vfs_fsyn	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		160
+run11/off	post_rejit	131	fentry_vfs_open	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		160
+run11/off	post_rejit	133	fentry_vfs_crea	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		160
+run11/off	post_rejit	134	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	540.1769768479999		216
+run11/off	post_rejit	137	inet_sock_set_s	tracepoint	unobserved:stats-off	unobserved:stats-off	540.1769768479999		1208
+run11/off	post_rejit	140	sys_enter	tracepoint	unobserved:stats-off	unobserved:stats-off	540.1769768479999		224
+run11/off	post_rejit	143	blk_account_io_	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		240
+run11/off	post_rejit	146	tcp_v4_connect	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		224
+run11/off	post_rejit	149	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		232
+run11/off	post_rejit	152	sched_wakeup	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		216
+run11/off	post_rejit	155	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	540.1769768479999		488
+run11/off	post_rejit	157	sys_exit	tracepoint	unobserved:stats-off	unobserved:stats-off	540.1769768479999		504
+run11/off	post_rejit	159	block_rq_insert	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		600
+run11/off	post_rejit	161	tcp_v4_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		504
+run11/off	post_rejit	163	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		456
+run11/off	post_rejit	165	sched_wakeup_ne	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		216
+run11/off	post_rejit	167	block_rq_issue	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		544
+run11/off	post_rejit	169	tcp_v6_connect	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		224
+run11/off	post_rejit	171	sched_switch	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		1112
+run11/off	post_rejit	172	block_rq_comple	tracing	unobserved:stats-off	unobserved:stats-off	540.1769768479999		480
+run11/off	post_rejit	173	tcp_v6_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	540.1769768479999		536
+run13/off	baseline	18	blk_account_io_	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		192
+run13/off	baseline	22	block_rq_insert	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		472
+run13/off	baseline	23	block_rq_issue	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		584
+run13/off	baseline	24	block_rq_comple	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		528
+run13/off	baseline	27	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	540.3461851520001		216
+run13/off	baseline	30	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		224
+run13/off	baseline	31	tcp_v4_connect	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		184
+run13/off	baseline	32	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	540.3461851520001		544
+run13/off	baseline	35	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		464
+run13/off	baseline	36	tcp_v4_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		552
+run13/off	baseline	39	tcp_v6_connect	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		184
+run13/off	baseline	43	tcp_v6_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	540.3461851520001		552
+run13/off	baseline	57	sys_enter	tracepoint	unobserved:stats-off	unobserved:stats-off	540.3461851520001		184
+run13/off	baseline	61	sys_exit	tracepoint	unobserved:stats-off	unobserved:stats-off	540.3461851520001		544
+run13/off	baseline	64	fentry_vfs_read	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		80
+run13/off	baseline	65	fentry_vfs_writ	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		88
+run13/off	baseline	66	fentry_vfs_fsyn	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		88
+run13/off	baseline	67	fentry_vfs_open	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		88
+run13/off	baseline	69	fentry_vfs_crea	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		88
+run13/off	baseline	70	inet_sock_set_s	tracepoint	unobserved:stats-off	unobserved:stats-off	540.3461851520001		1448
+run13/off	baseline	73	sched_wakeup	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		192
+run13/off	baseline	76	sched_wakeup_ne	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		192
+run13/off	baseline	77	sched_switch	tracing	unobserved:stats-off	unobserved:stats-off	540.3461851520001		1160
+run13/off	post_rejit	127	fentry_vfs_read	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		152
+run13/off	post_rejit	132	sys_enter	tracepoint	unobserved:stats-off	unobserved:stats-off	544.1026682880001		224
+run13/off	post_rejit	138	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	544.1026682880001		216
+run13/off	post_rejit	144	sched_wakeup	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		216
+run13/off	post_rejit	150	blk_account_io_	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		240
+run13/off	post_rejit	153	fentry_vfs_writ	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		160
+run13/off	post_rejit	158	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		232
+run13/off	post_rejit	164	tcp_v4_connect	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		224
+run13/off	post_rejit	167	fentry_vfs_fsyn	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		160
+run13/off	post_rejit	170	sched_wakeup_ne	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		216
+run13/off	post_rejit	173	tracepoint__sys	tracepoint	unobserved:stats-off	unobserved:stats-off	544.1026682880001		488
+run13/off	post_rejit	178	inet_sock_set_s	tracepoint	unobserved:stats-off	unobserved:stats-off	544.1026682880001		1208
+run13/off	post_rejit	181	sys_exit	tracepoint	unobserved:stats-off	unobserved:stats-off	544.1026682880001		504
+run13/off	post_rejit	184	kprobe__cap_cap	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		456
+run13/off	post_rejit	186	block_rq_insert	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		600
+run13/off	post_rejit	188	fentry_vfs_open	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		160
+run13/off	post_rejit	191	tcp_v4_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		504
+run13/off	post_rejit	193	fentry_vfs_crea	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		160
+run13/off	post_rejit	195	tcp_v6_connect	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		224
+run13/off	post_rejit	198	block_rq_issue	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		544
+run13/off	post_rejit	200	sched_switch	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		1112
+run13/off	post_rejit	202	tcp_v6_connect_	kprobe	unobserved:stats-off	unobserved:stats-off	544.1026682880001		536
+run13/off	post_rejit	205	block_rq_comple	tracing	unobserved:stats-off	unobserved:stats-off	544.1026682880001		480
+run13/on	baseline	28	tracepoint__sys	tracepoint	74446520	7414346624	541.1555675520001	99.59292420921757	224
+run13/on	baseline	31	tracepoint__sys	tracepoint	74446520	21007488944	541.1555675520001	282.1822825835244	552
+run13/on	baseline	33	kprobe__cap_cap	kprobe	63789571	5363317744	541.1555675520001	84.07828521060284	224
+run13/on	baseline	36	kprobe__cap_cap	kprobe	63789568	12140522960	541.1555675520001	190.32144817158817	464
+run13/on	baseline	38	tcp_v4_connect	kprobe	0	0	541.1555675520001		184
+run13/on	baseline	39	inet_sock_set_s	tracepoint	0	0	541.1555675520001		1448
+run13/on	baseline	45	tcp_v4_connect_	kprobe	0	0	541.1555675520001		552
+run13/on	baseline	46	tcp_v6_connect	kprobe	0	0	541.1555675520001		184
+run13/on	baseline	48	tcp_v6_connect_	kprobe	0	0	541.1555675520001		552
+run13/on	baseline	52	fentry_vfs_read	tracing	24497	714304	541.1555675520001	29.158835775809283	80
+run13/on	baseline	54	fentry_vfs_writ	tracing	24275	870544	541.1555675520001	35.86175077239959	88
+run13/on	baseline	56	fentry_vfs_fsyn	tracing	0	0	541.1555675520001		88
+run13/on	baseline	57	fentry_vfs_open	tracing	74446598	2101395168	541.1555675520001	28.226879729279233	88
+run13/on	baseline	58	fentry_vfs_crea	tracing	20	544	541.1555675520001	27.2	88
+run13/on	baseline	60	sched_wakeup	tracing	56291191	6898133808	541.1555675520001	122.54375303588797	192
+run13/on	baseline	63	sched_wakeup_ne	tracing	133	43984	541.1555675520001	330.70676691729324	192
+run13/on	baseline	64	blk_account_io_	kprobe	0	0	541.1555675520001		192
+run13/on	baseline	65	sched_switch	tracing	101419276	13989009856	541.1555675520001	137.93245631136236	1160
+run13/on	baseline	67	block_rq_insert	tracing	0	0	541.1555675520001		472
+run13/on	baseline	68	block_rq_issue	tracing	0	0	541.1555675520001		584
+run13/on	baseline	69	block_rq_comple	tracing	0	0	541.1555675520001		528
+run13/on	baseline	73	sys_enter	tracepoint	1973409866	207315051584	541.1555675520001	105.05422880256342	184
+run13/on	baseline	75	sys_exit	tracepoint	1973409758	149586752304	541.1555675520001	75.80116176966831	544
+run13/on	post_rejit	127	fentry_vfs_read	tracing	23345	1221568	543.2151575200003	52.32675091025916	152
+run13/on	post_rejit	135	tcp_v4_connect	kprobe	0	0	543.2151575200003		224
+run13/on	post_rejit	136	blk_account_io_	kprobe	0	0	543.2151575200003		240
+run13/on	post_rejit	144	tracepoint__sys	tracepoint	74589600	7238116224	543.2151575200003	97.03921490395444	216
+run13/on	post_rejit	151	sched_wakeup	tracing	56978592	6786510496	543.2151575200003	119.10632147596768	216
+run13/on	post_rejit	156	sys_enter	tracepoint	1955707327	207506422208	543.2151575200003	106.10300393275563	224
+run13/on	post_rejit	162	kprobe__cap_cap	kprobe	59982120	5191780656	543.2151575200003	86.55547113039685	232
+run13/on	post_rejit	165	fentry_vfs_writ	tracing	23119	1691296	543.2151575200003	73.15610536787923	160
+run13/on	post_rejit	167	fentry_vfs_fsyn	tracing	0	0	543.2151575200003		160
+run13/on	post_rejit	170	tracepoint__sys	tracepoint	74589600	20886909328	543.2151575200003	280.02441798856677	488
+run13/on	post_rejit	173	sched_wakeup_ne	tracing	122	55792	543.2151575200003	457.3114754098361	216
+run13/on	post_rejit	175	block_rq_insert	tracing	0	0	543.2151575200003		600
+run13/on	post_rejit	178	tcp_v4_connect_	kprobe	0	0	543.2151575200003		504
+run13/on	post_rejit	181	kprobe__cap_cap	kprobe	59982117	11565388352	543.2151575200003	192.8139407283674	456
+run13/on	post_rejit	183	sys_exit	tracepoint	1955707215	175914236528	543.2151575200003	89.94916784003377	504
+run13/on	post_rejit	185	fentry_vfs_open	tracing	74589610	2465556768	543.2151575200003	33.054962587952936	160
+run13/on	post_rejit	190	inet_sock_set_s	tracepoint	0	0	543.2151575200003		1208
+run13/on	post_rejit	194	tcp_v6_connect	kprobe	0	0	543.2151575200003		224
+run13/on	post_rejit	197	block_rq_issue	tracing	0	0	543.2151575200003		544
+run13/on	post_rejit	199	fentry_vfs_crea	tracing	6	320	543.2151575200003	53.333333333333336	160
+run13/on	post_rejit	200	sched_switch	tracing	106943455	16898093104	543.2151575200003	158.00960520678896	1112
+run13/on	post_rejit	202	tcp_v6_connect_	kprobe	0	0	543.2151575200003		536
+run13/on	post_rejit	205	block_rq_comple	tracing	0	0	543.2151575200003		480

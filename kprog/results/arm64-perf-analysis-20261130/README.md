@@ -648,3 +648,8 @@ Three exact run13/stat windows are recorded in `tools/perf-track/defects.tsv`: T
 
 
 Regeneration also exposed that versions.py's version-wide defect_free column inspected only stats-on rows, so an off-only Tetragon defect still left the version marked yes. Its existing predicate now inspects both settings (one analysis-tool line). The per-call aggregation formula and raw ratios are unchanged. The regenerated initial cut contains542 timing rows and190 version/app rows; run13 is marked defect_free=no across the version because its Tetragon off window has a documented defect. OTel/BCC individually retain empty defect reasons, and failed Cilium windows remain nonnumeric.
+
+
+## BCC cause follow-up (one-shot task)
+
+`bcc-cause-followup.md` and the four `bcc-*.tsv` receipt tables extend the1.392x investigation to both stats settings in runs11/13. The run13 stats-off sockfd baseline has lower CPU seconds and lower operations per CPU second; post has more CPU seconds with nearly the run11 post CPU-normalized rate. Stats-on retains the same13 active rows but measures throughput0.990x. This localizes the asymmetry without identifying an unrecorded host competitor, guest wait or kernel cause. The report lists the exact missing phase-aligned evidence; no experiment or production change was made.
