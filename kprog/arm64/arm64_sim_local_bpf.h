@@ -1405,14 +1405,17 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
     } while (0)
 
 /* Untyped/kernel addresses use the same probe-read route as x86 B. A caller
- * slot avoids adding an eight-byte callee frame to tail-call programs. Typed
+ * slot avoids adding an eight-byte callee frame to tail-call programs. The
+ * function is global so the verifier checks its body once; a static function
+ * is checked again at every call site (one program made over a thousand calls
+ * and reached 65537 jumps). Typed
  * stack/context/packet/map accesses and relocation-pointer loads stay direct. */
 #if defined(__bpf__) || defined(__BPF__)
-static __attribute__((noinline)) __u64
-arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+__attribute__((noinline)) __u64
+arm64_sim_bpf_probe_load_into(__u64 *value, __u64 base,
                             __s64 displacement, __u8 width)
 {
-    const void *address = (const __u8 *)base + displacement;
+    const void *address = (const void *)(base + (__u64)displacement);
     if (width == ARM64_WIDTH_64) {
         bpf_probe_read_kernel(value, sizeof(__u64), address);
         return *value;
@@ -1432,7 +1435,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
      (TAG) != ARM64_SIM_TAG_MAP_PTR && (TAG) != ARM64_SIM_TAG_MAP_VALUE)
 #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
     do { __u64 __a64_probe_value; \
-         (OUTPUT) = arm64_sim_bpf_probe_load_into(&__a64_probe_value, (BASE), (OFF), (WIDTH)); \
+         (OUTPUT) = arm64_sim_bpf_probe_load_into(&__a64_probe_value, (__u64)(long)(BASE), (OFF), (WIDTH)); \
     } while (0)
 #else
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
