@@ -74,6 +74,18 @@ try:
             if info.split()[1]!=b'blob':continue
             n=raw.decode();data=subprocess.check_output(['git','show',head+':'+n],cwd=ROOT)
             (BUNDLE/n).write_bytes(data);pinned[n]=hashlib.sha256(data).hexdigest()
+        # packet-bounds is compiled by the component recipe from the working tree; rebuild it from the committed source
+        # so the delivered binary matches the pinned service sources whatever uncommitted edits sit in the tree.
+        pb=Path('/var/tmp/kprog-tmp/armroot/pb');shutil.rmtree(pb,ignore_errors=True);pb.mkdir(parents=True)
+        (pb/'kprog/x86').mkdir(parents=True);(pb/'kinsn').symlink_to(ROOT/'kinsn')  # the source includes ../../kinsn/...
+        (pb/'kprog/x86/packet_bounds_ir.cpp').write_bytes(subprocess.check_output(['git','show',head+':kprog/x86/packet_bounds_ir.cpp'],cwd=ROOT))
+        build_dir=ROOT/'runner/build-arm64-llvmbpf/native_loader'
+        subprocess.check_call(['aarch64-linux-gnu-g++','-isystem','/usr/lib/llvm-18/include','-O3','-DNDEBUG','-std=gnu++20','-c',str(pb/'kprog/x86/packet_bounds_ir.cpp'),'-o',str(pb/'pb.o')])
+        link=(build_dir/'CMakeFiles/native_loader_packet_bounds.dir/link.txt').read_text().strip()
+        link=link.replace('CMakeFiles/native_loader_packet_bounds.dir/workspaces/repository/kprog/x86/packet_bounds_ir.cpp.o',str(pb/'pb.o')).replace('-o packet-bounds','-o '+str(pb/'packet-bounds'))
+        subprocess.check_call(link,shell=True,cwd=build_dir)
+        shutil.copyfile(pb/'packet-bounds',BUNDLE/'packet-bounds')
+        assert 'packet-bounds' in names
         pkg=Path('/var/tmp/kprog-tmp/armroot/pkg');shutil.rmtree(pkg,ignore_errors=True);pkg.mkdir(parents=True)
         for n,src in RUNTIME_FILES.items():
             d=pkg/n;d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,d)
