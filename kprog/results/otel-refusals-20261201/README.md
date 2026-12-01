@@ -136,3 +136,41 @@ OTel, 14 programs: 2 -> 6 accepted. The four arena-base programs
 (perf_unwind_native, hotspot, v8, dotnet) now pass; the rest are the scalar
 group (5), the 568-byte frame, and perf_go_labels' unbounded index.
 Raw runs: /var/tmp/kprog-tmp/packet/replay3.
+
+## Threshold-first headlen guards; replay at cd2de36e2e (x86, 2026-12-01 09:57-10:05Z)
+
+Cause of the 27 packet refusals (cil_from_host, cil_from_netdev, cil_to_netdev). The
+guard `w3 > w4` is `icmp ugt i32 %threshold, %head` with %head = len - data_len
+(112/116 fields through `$0 = $0` copies) and %threshold = the u8 config byte
+widened: the config byte is the FIRST operand. The lowering in packet_bounds_ir.cpp
+read operand 0 as the span, so it saw `and` as the span and dropped the compare.
+Only compares written span-first (`head < threshold`) lowered; each entry lowered
+one such predicate and left the rest. Rule (79c553fc4d): when only operand 1 is a
+packet span, read the compare with the operands exchanged and the swapped
+predicate (same values, same predicate); signed, equality and non-span compares
+stay out. Lowered per entry before/after: cil_from_host 1/4, cil_from_netdev 1/4,
+cil_to_netdev 1/2, tail_ipv4_policy 1/1. check_swapped_guards.py (204bbf7836): 15
+synthetic cases (7 positive, 8 negative: signed, equality, wrong field, wrong
+context, xdp, stale between reads and compare, unrelated operands) and the real B
+of the three entries. The earlier suites (packet ends, register spans, dynamic
+spans, config threshold, fixed reads, cb guards) pass unchanged.
+
+Replay: image bpf-benchmark/kprog:current 2d279bde7f2c rebuilt from master
+cd2de36e2e (contains 79c553fc4d; P stays the d29537538491 stage objects) under the
+image lock, tar regen-cd2de36e2e.image.tar; 135 Cilium programs, 4 vCPU 16 GB on
+CPUs 0-7, frozen entry, 1 sample of 10 s. Accepted 73 -> 100 of 135; packet
+refusals 27 -> 0. Raw run corpus/results/x86_kvm_corpus_20261201_095718_327543.
+Still refused (35, all P-side): tail_nodeport_nat_egress_ipv4 9,
+tail_nodeport_nat_ingress_ipv4 9, tail_handle_ipv4_from_netdev 9, tail_ipv4_policy 2,
+tail_ipv4_to_endpoint 2, tail_handle_ipv4 2, tail_handle_ipv4_cont 2.
+
+tail_handle_ipv4_from_netdev (store to address 0, verifier insn 1582) is P's own
+path, not a B artifact. P (bpf_host.native.o, 0xa2f1-0xa30e): `cmp WORD [r13+4],0;
+je` guards the service slot count, then calls bpf_get_prandom_u32, reloads the count
+(`movzx ecx,WORD [r13+4]`) and executes `xor edx,edx; div ecx` (a30e; same at a65a).
+The count lives in a map value that can change across the call, so P divides by a
+fresh unguarded load: #DE is reachable in P. B models it by the architectural-fault
+arm (X86_SIM_L_ARCHITECTURAL_FAULT: `r0=0; *(u64*)(r0+0)=r0`), emitted by
+X86_SIM_L_DIVIDE_FAULT at the `div`. Faithful to P; the finding is the post-call
+reload of the count in Cilium's `% svc->count`. Superseded tars removed:
+x86_64-kinsn-runtime.image.tar and regen-ec7a49b.image.tar (no process held them).
