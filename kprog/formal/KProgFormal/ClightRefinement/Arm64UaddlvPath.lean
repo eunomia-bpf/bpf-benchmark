@@ -13,7 +13,7 @@ def inputs : List CC.Ident :=
 
 private theorem read_outside : ∀ upper, ∀ id ∈ inputs,
     id ≠ ReductionSite.resultKey upper ∧
-    id ≠ (if upper then Arm64Program._t'2836 else Arm64Program._t'2834) ∧
+    id ≠ (if upper then Arm64Program._t'2846 else Arm64Program._t'2844) ∧
     id ≠ ReductionSite.inputKey upper := by decide +kernel
 
 private theorem read_kept (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
@@ -24,7 +24,7 @@ private theorem read_kept (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo :
     (read_outside upper id inside).2.1 (read_outside upper id inside).2.2
 
 private theorem high_outside : ∀ id ∈ inputs,
-    Arm64Program.___a64_red_hi ≠ id ∧ Arm64Program._t'2790 ≠ id := by decide +kernel
+    Arm64Program.___a64_red_hi ≠ id ∧ Arm64Program._t'2800 ≠ id := by decide +kernel
 
 private theorem high_kept (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
     (value : BitVec 64) (id : CC.Ident) (inside : id ∈ inputs) :
@@ -118,8 +118,8 @@ theorem execute {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     ((((enter.trans highRun).trans lowEnter).trans lowRun).trans storeEnter).trans writeRun,
     effect,writable,?_⟩
   intro id inside
-  have outside : ∀ id ∈ inputs, id ≠ Arm64Program._t'2833 ∧ id ≠ Arm64Program._t'2829 ∧
-      id ≠ Arm64Program._t'2830 ∧ id ≠ Arm64Program._t'2831 ∧ id ≠ Arm64Program._t'2828 := by decide +kernel
+  have outside : ∀ id ∈ inputs, id ≠ Arm64Program._t'2843 ∧ id ≠ Arm64Program._t'2839 ∧
+      id ≠ Arm64Program._t'2840 ∧ id ≠ Arm64Program._t'2841 ∧ id ≠ Arm64Program._t'2838 := by decide +kernel
   exact (VectorWrite.retained lowTemps _ _ id (outside id inside).1 (outside id inside).2.1
     (outside id inside).2.2.1 (outside id inside).2.2.2.1 (outside id inside).2.2.2.2).trans
     ((read_kept false highTemps _ _ lo id inside).trans (high_kept le _ _ hi id inside))
