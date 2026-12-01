@@ -661,3 +661,8 @@ b-generation-options.md reports590 matched load-to-replacement intervals across 
 
 
 Final copied-receipt inventory at2026-12-01T01:29:56Z: seven run13 app JSONs remain available (OTel/BCC/Cilium both settings and Tetragon off). There are no new copied completed Tracee/Katran windows or Tetragon on; their five slots remain pending, including the OOM-bearing partial Tracee off wrapper. The three exact defect-ledger rows and regenerated timing values therefore need no additional data refresh at this cut. All task changes are analysis/tracking files; no production code, workload, compiler, verification/check, guest, image or Spark job ran.
+
+
+## Implement the coordinator-selected B cache
+
+post-cache-implementation.md describes the shared post cache, persistent guest-root path,8GiB LRU target, source/context identity, atomic publication, failure reuse and fresh per-load map binding/stock verification. post_cache_test.py passes six offline cache/protocol tests (post-cache-checks.txt). No root or guest was built/started. The coordinator rebuilds the ARM loader/service component, fills the cache with the existing functional check, then retains that same9p root for frozen timing. P producers and native_link are unchanged.

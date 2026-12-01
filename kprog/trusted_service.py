@@ -9,6 +9,10 @@ import ctypes as c
 import errno
 import fcntl
 import importlib.util
+import hashlib
+import shutil
+import contextlib
+import traceback
 import json
 import os
 from pathlib import Path
@@ -141,6 +145,7 @@ def normalize(envelope, actual=None):
     section = SECTIONS[context['prog_type']]
     metadata = dict(version=1,prog_type=context['prog_type'],section=section,maps=maps)
     metadata['kernel_kfunc_context'] = envelope.get('kernel_kfunc_context', False)
+    metadata['globals'] = envelope.get('globals', {})
     declarations(metadata)
     return metadata
 
@@ -153,6 +158,40 @@ def adapter(arch):
     sys.modules[spec.name] = worker
     spec.loader.exec_module(worker)
     return worker
+
+
+def source_identities(arch, linker, loader, bounds):
+    """One source manifest for service receipts and ordinary-post cache keys."""
+    isa = {1:'x86',2:'arm64'}[arch]
+    paths = [Path(__file__), ROOT/'kprog/trusted_generation.py',
+        ROOT/'kprog'/isa/'trusted_specializer.py',
+        ROOT/'kprog/libnativeloader/src/native_loader.cpp',
+        ROOT/'kinsn/module/include/native_lab_trusted_wire.h',
+        Path(linker), Path(loader), Path(bounds), ROOT/'kprog/x86/packet_bounds_ir.cpp',
+        ROOT/'kprog/stock-path/bin/clang', ROOT/'kprog/stock-path/include/stock_native_input.h']
+    # Include transitive generator/header inputs shipped by package_service.py.
+    for pattern in ('kprog/*.py', f'kprog/{isa}/*.h', f'kprog/{isa}/micro-prog/*.py',
+                    f'kprog/{isa}/micro-prog/*.h', 'kprog/x86/micro-prog/*.py', 'kprog/formal/generated/*.h',
+                    'kprog/formal/c/*.h', 'vendor/libbpf/src/*.h',
+                    'vendor/libbpf/include/**/*.h', 'kinsn/module/include/native_lab_input.h'):
+        paths.extend(ROOT.glob(pattern))
+    paths.extend(Path(shutil.which(value) or value) for value in (
+        os.environ.get('CLANG', str(ROOT/'kprog/stock-path/bin/clang')),
+        os.environ.get('KPROG_REAL_CLANG', '/usr/lib/llvm-18/bin/clang'),
+        os.environ.get('KPROG_KERNEL_BTF', '/sys/kernel/btf/vmlinux')))
+    if os.environ.get('KPROG_TRUSTED_COMPILE_STATE'):
+        ready = strict_json((Path(os.environ['KPROG_TRUSTED_COMPILE_STATE'])/'ready.json').read_text())
+    else:
+        ready = {}
+    identities = {}
+    for path in sorted(set(paths)):
+        digest = hashlib.sha256()
+        with path.open('rb') as source:
+            for chunk in iter(lambda: source.read(1024*1024), b''): digest.update(chunk)
+        identities[str(path)] = digest.hexdigest()
+    identities['compiler_resource'] = ready.get('compiler_sha256', '')
+    identities['arm64_sysroot'] = os.environ.get('KPROG_ARM64_SYSROOT', '')
+    return identities
 
 
 def load_service_artifacts(args, fd, request, actual, envelope, artifacts, job):
@@ -181,9 +220,7 @@ def load_service_artifacts(args, fd, request, actual, envelope, artifacts, job):
 
 
 def serve(args):
-    import hashlib
     import tarfile
-    import traceback
     from datetime import datetime,timezone
     root = args.state.resolve()
     root.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -211,18 +248,8 @@ def serve(args):
                     (job/'kernel.facts.json').write_text(json.dumps(actual,indent=2))
                     metadata = normalize(envelope,actual)
                     (job/'generation.metadata.json').write_text(json.dumps(metadata,indent=2))
-                    isa={1:'x86',2:'arm64'}[request.arch]
-                    source_paths=[Path(__file__),ROOT/'kprog/trusted_generation.py',Path(worker.__file__),
-                        ROOT/'kprog'/isa/(isa+'_sim_local_bpf.h'),
-                        ROOT/'kprog'/isa/'micro-prog/generate_micro_sim_proofs.py',
-                        ROOT/'kprog/libnativeloader/src/native_loader.cpp',
-                        ROOT/'kinsn/module/include/native_lab_trusted_wire.h',args.native_link,args.loader]
-                    if isa == 'x86':
-                        source_paths.extend([ROOT/'kprog/kernel_function_abi.py',
-                            ROOT/'kprog/x86/micro-prog/kfunc_codegen.py', ROOT/'kprog/x86/micro-prog/x86_abi.py'])
                     bounds = args.sim_bounds_compiler or packet_bounds_compiler()
-                    source_paths.extend([bounds,ROOT/'kprog/x86/packet_bounds_ir.cpp'])
-                    identities={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
+                    identities = source_identities(request.arch,args.native_link,args.loader,bounds)
                     (job/'source-identities.json').write_text(json.dumps(identities,indent=2))
                     artifacts = worker.specialize(native,entry,metadata,job/'generated',args.native_link,bounds_compiler=bounds)
                     completion = load_service_artifacts(args,fd,request,actual,envelope,artifacts,job)
@@ -329,14 +356,76 @@ def run_application(args):
                 print(json.dumps(dict(trusted_service_archive=str(args.results))),flush=True)
 
 
+POST_CACHE_BYTES = 8 * 1024 * 1024 * 1024
+
+
+def post_cache_key(arch, native, entry, context, identities):
+    value = dict(arch=arch, native_sha256=hashlib.sha256(native).hexdigest(),
+                 entry=entry, context=context, sources=identities)
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def cached_post(arch, native, entry, context, identities, output, linker, cache):
+    """Publish complete entries; copy under the eviction lock before verification."""
+    cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+    key = post_cache_key(arch, native, entry, context, identities)
+    target = cache/key
+    with (cache/(key+'.lock')).open('a') as owner, (cache/'cache.lock').open('a') as gate:
+        fcntl.flock(owner, fcntl.LOCK_EX)
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        hit = target.is_dir()
+        if not hit:
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            for stale in cache.glob('.build-'+key+'-*'): shutil.rmtree(stale)
+            with tempfile.TemporaryDirectory(prefix='.build-'+key+'-', dir=cache) as temporary:
+                job = Path(temporary); generated = job/'generated'
+                generated.mkdir()
+                error = ''
+                with (job/'generation.log').open('w') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                    try:
+                        adapter(arch).specialize(native, entry, context, generated, linker)
+                    except Exception:
+                        error = traceback.format_exc()
+                        commands = generated/'commands.jsonl'
+                        if commands.exists(): error += '\ncommands.jsonl:\n' + commands.read_text()
+                        log.write(error)
+                        # Failed compiler intermediates can be gigabytes; keep diagnostics.
+                        shutil.rmtree(generated); generated.mkdir()
+                (job/'result.json').write_text(json.dumps(dict(origin=str(generated), error=error)))
+                (job/'source-identities.json').write_text(json.dumps(identities, sort_keys=True))
+                fcntl.flock(gate, fcntl.LOCK_EX)
+                os.rename(job, target)
+        result = strict_json((target/'result.json').read_text())
+        shutil.copytree(target/'generated', output)
+        shutil.copyfile(target/'generation.log', output.parent/'generation.log')
+        if not result['error']:
+            artifacts = output/'artifacts.json'
+            artifacts.write_text(artifacts.read_text().replace(result['origin'], str(output)))
+        record = dict(key=key, cache='hit' if hit else 'miss', error=result['error'])
+        (output.parent/'cache.json').write_text(json.dumps(record))
+        os.utime(target, None)
+        entries = [p for p in cache.iterdir() if len(p.name)==64 and
+                   all(c in '0123456789abcdef' for c in p.name) and p.is_dir()]
+        sizes = {p:sum(f.stat().st_size for f in p.rglob('*') if f.is_file()) for p in entries}
+        total = sum(sizes.values())
+        for old in sorted(entries, key=lambda p:p.stat().st_mtime):
+            if total <= POST_CACHE_BYTES: break
+            if old != target:
+                shutil.rmtree(old); total -= sizes[old]
+        return record
+
+
 def generate_post(arguments):
-    """Compile B for ordinary post; the calling loader owns BPF_PROG_LOAD."""
-    arch, native, entry, metadata, output, linker = arguments
-    native, metadata, output, linker = map(Path, (native, metadata, output, linker))
+    """Reuse generated B; the loader still binds live maps and verifies every load."""
+    arch, native, entry, metadata, output, linker, cache = arguments
+    native, metadata, output, linker, cache = map(Path, (native, metadata, output, linker, cache))
     context = normalize(strict_json(metadata.read_text()))
-    artifacts = adapter(int(arch)).specialize(native.read_bytes(), entry,
-        context, output, linker)
-    print(json.dumps(artifacts), flush=True)
+    context['maps'].sort(key=lambda item: item['name'])
+    identities = source_identities(int(arch), linker,
+        os.environ.get('BPFREJIT_NATIVE_LOADER_SO', '/usr/local/lib/bpfrejit/libnative_loader.so'),
+        packet_bounds_compiler())
+    record = cached_post(int(arch), native.read_bytes(), entry, context, identities, output, linker, cache)
+    print(json.dumps(record), flush=True)
 
 
 def main():

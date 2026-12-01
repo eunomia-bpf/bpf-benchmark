@@ -3540,6 +3540,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     std::filesystem::path proof_job;
     std::string verification_error;
     uint32_t verifier_prog_id = 0;
+    bool b_from_cache = false;
     try {
         const char *shim_log = std::getenv("BPFREJIT_SHIM_LOG");
         const auto capture = shim_log && *shim_log
@@ -3590,7 +3591,14 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
             metadata << '}';
             verification.trusted_maps.push_back(binding); maps.push_back(std::move(fd));
         }
-        metadata << "]}";
+        metadata << "],\"globals\":{";
+        separator = false;
+        for (const auto &[name, value] : companion.const_values) {
+            if (separator) metadata << ',';
+            separator = true;
+            post_json_string(metadata, name); metadata << ':'; post_json_string(metadata, value);
+        }
+        metadata << "}}";
         const auto text = metadata.str();
         write_binary_file(proof_job/"metadata.json",reinterpret_cast<const uint8_t *>(text.data()),text.size());
 #if defined(__aarch64__)
@@ -3600,28 +3608,20 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         const std::filesystem::path bundle = "/opt/bpf-benchmark/native-bpf/x86_64/kprog-service";
         const std::string arch = "1";
 #endif
+        const std::filesystem::path cache = "/opt/bpf-benchmark/post-b-cache";
+        std::filesystem::create_directories(cache);
         const std::vector<std::string> command{"/usr/bin/python3",(bundle/"kprog/trusted_service.py").string(),
             "generate-post",arch,native_object_path.string(),symbol_name,(proof_job/"metadata.json").string(),
-            (proof_job/"generated").string(),linked.linker.string()};
-        const int status = native_loader_detail::run_subprocess(command,proof_job/"generation.log");
-        if (status) {
-            std::string reason = "B generation failed (status=" + std::to_string(status) + ")";
-            if (status < 0) reason += ": " + std::string(std::strerror(errno));
-            // /tmp disappears at guest shutdown. Retain both Python's traceback
-            // and captured compiler/linker output in the existing verdict line.
-            for (const auto &path : {proof_job/"generation.log", proof_job/"generated/commands.jsonl"}) {
-                std::ifstream evidence(path);
-                if (!evidence) {
-                    if (path.filename() == "generation.log") reason += "; cannot read " + path.string();
-                    continue;
-                }
-                std::ostringstream text;
-                text << evidence.rdbuf();
-                reason += "\n" + path.filename().string() + ":\n" + text.str();
-                if (evidence.bad()) reason += "\n[evidence read failed]";
-            }
-            fail(reason);
-        }
+            (proof_job/"generated").string(),linked.linker.string(),cache.string()};
+        const int status = native_loader_detail::run_subprocess(command,proof_job/"cache.log");
+        if (status)
+            fail("B artifact cache failed (status=" + std::to_string(status) + "): " +
+                 read_text_file_limited(proof_job/"cache.log", 1024*1024));
+        const auto receipt_bytes = read_binary_file(proof_job/"cache.json");
+        const std::string receipt(receipt_bytes.begin(), receipt_bytes.end());
+        b_from_cache = json_object_string(receipt, "cache").value() == "hit";
+        const auto error = json_object_string(receipt, "error").value();
+        if (!error.empty()) fail("B generation failed: " + error);
         std::ifstream input(proof_job/"generated/artifacts.json");
         std::ostringstream artifact_text; artifact_text << input.rdbuf();
         if (!input || input.bad()) fail("read post generation artifacts");
@@ -3703,6 +3703,7 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     std::ostringstream verdict;
     verdict << "{\"source_prog_id\":" << out.original_prog_id << ",\"native_prog_id\":" << out.native_prog_id
         << ",\"b_prog_id\":" << verifier_prog_id << ",\"b_stock_passed\":" << (out.b_stock_passed ? "true" : "false")
+        << ",\"b_from_cache\":" << (b_from_cache ? "true" : "false")
         << ",\"evidence\":"; post_json_string(verdict,proof_job.string());
     verdict << ",\"verification_error\":"; post_json_string(verdict,verification_error); verdict << '}';
     // The frozen corpus retains this per-phase log, while successful app
