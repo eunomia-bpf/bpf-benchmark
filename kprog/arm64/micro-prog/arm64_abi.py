@@ -4,8 +4,6 @@ The simulator represents architectural entry/helper state in B. This analysis
 supplies the private stack geometry and finite call/return layout.
 """
 from collections import deque
-from functools import reduce
-from operator import or_
 from dataclasses import dataclass
 import re
 
@@ -36,17 +34,7 @@ class State:
     maxima: tuple[int | None, ...]
 
 
-def collect_layout(insns, targets, decode, tagged=False):
-    # tagged=True widens the payload analysis to every value that may carry a
-    # pointer tag the simulator keeps in a stack word (ABI context, packet,
-    # map and code addresses). A ghost value is then a bit set: LOADS (the
-    # value may be an ABI, stack or map pointer, so a load through it can
-    # return a tagged value) and POINTER (it may carry any pointer tag). The
-    # slots returned are the words that need a pointer representative in B.
-    # Stores through a pointer the analysis holds as external memory are not
-    # taken to reach the stack.
-    LOADS, POINTER = 1, 2
-    def ptr_bits(v): return (LOADS | POINTER) if v is True else v
+def collect_layout(insns, targets, decode):
     def ri(operand):
         operand = operand.lower()
         if operand in {'sp', 'wsp'}:
@@ -99,7 +87,7 @@ def collect_layout(insns, targets, decode, tagged=False):
                      {p: joined_pointer(a.pointers.get(p, False), b.pointers.get(p, False))
                       for p in a.pointers.keys() | b.pointers.keys()},
                      tuple(x if x == y else None for x,y in zip(a.constants,b.constants)),
-                     tuple(x | y for x,y in zip(a.ghost,b.ghost)), a.ghost_memory | b.ghost_memory,
+                     tuple(x or y for x,y in zip(a.ghost,b.ghost)), a.ghost_memory | b.ghost_memory,
                      tuple(max(x,y) if x is not None and y is not None else None for x,y in zip(a.maxima,b.maxima)))
 
     def mask(state, operand):
@@ -114,7 +102,7 @@ def collect_layout(insns, targets, decode, tagged=False):
     bits, aliases = [0] * 64, [None] * 64
     for register in [0, 30, 31]: bits[register] = FULL
     aliases[0], aliases[30], aliases[31] = False, False, 0
-    initial = State(tuple(bits), tuple(aliases), 0, {}, {}, (None,)*64, tuple((LOADS | POINTER if i == 0 else i in {30,31}) if tagged else i in {30,31} for i in range(64)), frozenset(), (None,)*64)
+    initial = State(tuple(bits), tuple(aliases), 0, {}, {}, (None,)*64, tuple(i in {30,31} for i in range(64)), frozenset(), (None,)*64)
     states = {((), insns[0].addr): initial}
     queue = deque(states)
     returns = {}
@@ -167,7 +155,7 @@ def collect_layout(insns, targets, decode, tagged=False):
             aliases[register] = pointer if width == 64 else False
             constants[register] = constant & ((1 << width)-1) if constant is not None else None
             maxima[register] = constants[register]
-            ghost[register] = (reduce(or_, (incoming.ghost[q[0]] for arg in args[1:] if (q := ri(arg)) and q[0] is not None), False) if may_payload is None else ptr_bits(may_payload) if tagged else may_payload) if width == 64 else False
+            ghost[register] = (any(incoming.ghost[q[0]] for arg in args[1:] if (q := ri(arg)) and q[0] is not None) if may_payload is None else may_payload) if width == 64 else False
 
         def address(mem):
             base, index = raw(mem.base), raw(mem.index)
@@ -197,7 +185,7 @@ def collect_layout(insns, targets, decode, tagged=False):
             nonlocal layout_unknown
             if width == 64 and may_payload:
                 base_register = ri(raw(mem.base))[0]
-                if location is False and incoming.ghost[base_register] and not tagged:
+                if location is False and incoming.ghost[base_register]:
                     location = None
                 destinations = location.offsets if isinstance(location, PointerAlternatives) else {location} if type(location) is int else set()
                 if location is None:
@@ -263,7 +251,7 @@ def collect_layout(insns, targets, decode, tagged=False):
                         if value & (1 << (width-1)): value |= FULL ^ ((1 << width)-1)
                     else: value |= FULL ^ ((1 << width)-1) if width < 64 else 0
                     base_register = ri(raw(mem.base))[0]
-                    if at is False and (incoming.ghost[base_register] & LOADS if tagged else incoming.ghost[base_register]):
+                    if at is False and incoming.ghost[base_register]:
                         at = None
                     if width != 64 or at is False:
                         may_payload = False
@@ -295,7 +283,7 @@ def collect_layout(insns, targets, decode, tagged=False):
             if ri(args[0])[0] is not None and source and source[0] is not None and incoming.maxima[source[0]] is not None:
                 maxima[ri(args[0])[0]] = min(incoming.maxima[source[0]], (1 << ri(args[0])[1])-1)
         elif op in {'adr', 'adrp', 'cset', 'csetm'}:
-            write(args[0], pointer=False, may_payload=(LOADS | POINTER if op == 'adrp' else POINTER if op == 'adr' else False) if tagged else False)
+            write(args[0], pointer=False, may_payload=False)
         elif op == 'movk':
             shift = decode.parse_imm(args[2].split()[-1]) if len(args)>2 else 0
             write(args[0], mask(incoming, args[0]) | (0xffff << shift))
@@ -403,7 +391,7 @@ def collect_layout(insns, targets, decode, tagged=False):
                         start,length = incoming.aliases[dst],incoming.maxima[size]
                         source = incoming.aliases[source_arg]
                         origins = source.offsets if isinstance(source,PointerAlternatives) else {source} if type(source) is int else set()
-                        if ((source is None or (source is False and not tagged)) and incoming.ghost[source_arg]) or (origins and (type(start) is not int or length is None)):
+                        if ((source is None or source is False) and incoming.ghost[source_arg]) or (origins and (type(start) is not int or length is None)):
                             layout_unknown = True
                         elif origins and length is not None:
                             for origin in origins:
@@ -426,7 +414,7 @@ def collect_layout(insns, targets, decode, tagged=False):
                     ghost[register] = False
                     maxima[register] = None
                 bits[0], aliases[0] = FULL, False
-                ghost[0] = (LOADS | POINTER if decode.is_kfunc_symbol(insn.reloc_symbol) else POINTER) if tagged else False
+                ghost[0] = False
                 maxima[0] = None
                 if len(names)==1 and names[0] in {'memcpy','memset'}:
                     aliases[0]=incoming.aliases[0]

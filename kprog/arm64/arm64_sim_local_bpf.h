@@ -283,7 +283,7 @@ static volatile union {
 #ifdef ARM64_SIM_STACK_POINTER_WORDS
 #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
 #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
 #define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) \
     if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(I) = __a64_sv_value;
@@ -319,7 +319,7 @@ static volatile union {
 	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
 	volatile __u64 __a64_stack_payload[ARM64_SIM_STACK_PAYLOAD_WORDS]; \
 	__u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)] __attribute__((aligned(8))) = {0};\
-	volatile __s64 __a64_sp = 0
+	__s64 __a64_sp = 0
 #else
 #define ARM64_SIM_L_DECLARE_STACK()                                         \
 	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
@@ -329,7 +329,7 @@ static volatile union {
 	} __a64_stack;                                            \
 	__u64 __a64_stack_payload[KPROG_ARM64_STACK_WORDS(1U)];            \
 	__u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(1U)] __attribute__((aligned(8))) = {0};     \
-	volatile __s64 __a64_sp = 0
+	__s64 __a64_sp = 0
 #endif
 
 #define ARM64_SIM_L_VECTOR_LO(INDEX) (__a64_vectors[(INDEX)].lo)
@@ -1405,17 +1405,14 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
     } while (0)
 
 /* Untyped/kernel addresses use the same probe-read route as x86 B. A caller
- * slot avoids adding an eight-byte callee frame to tail-call programs. The
- * function is global so the verifier checks its body once; a static function
- * is checked again at every call site (one program made over a thousand calls
- * and reached 65537 jumps). Typed
+ * slot avoids adding an eight-byte callee frame to tail-call programs. Typed
  * stack/context/packet/map accesses and relocation-pointer loads stay direct. */
 #if defined(__bpf__) || defined(__BPF__)
-__attribute__((noinline)) __u64
-arm64_sim_bpf_probe_load_into(__u64 *value, __u64 base,
+static __attribute__((noinline)) __u64
+arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
                             __s64 displacement, __u8 width)
 {
-    const void *address = (const void *)(base + (__u64)displacement);
+    const void *address = (const __u8 *)base + displacement;
     if (width == ARM64_WIDTH_64) {
         bpf_probe_read_kernel(value, sizeof(__u64), address);
         return *value;
@@ -1435,7 +1432,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, __u64 base,
      (TAG) != ARM64_SIM_TAG_MAP_PTR && (TAG) != ARM64_SIM_TAG_MAP_VALUE)
 #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
     do { __u64 __a64_probe_value; \
-         (OUTPUT) = arm64_sim_bpf_probe_load_into(&__a64_probe_value, (__u64)(long)(BASE), (OFF), (WIDTH)); \
+         (OUTPUT) = arm64_sim_bpf_probe_load_into(&__a64_probe_value, (BASE), (OFF), (WIDTH)); \
     } while (0)
 #else
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
