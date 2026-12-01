@@ -95,3 +95,26 @@ x86 changes are confined to this same packet-bound pattern. No x86 target
 program, kernel, guest, benchmark or verifier was executed. Only the canonical
 host offline IR utility was rebuilt. No root/export/native P was changed.
 No full historical request or new stock-verifier acceptance is claimed.
+
+## Packet-preserving helper calls
+
+The existing freshness walk treated map_lookup_elem's map-internal effects
+as a possible SKB mutation. It now recognizes that helper only after the
+existing schema pass has verified the readonly, noncapturing key contract.
+The helper cannot mutate SKB fields or invalidate packet pointers. Captured
+range identities may therefore survive it without adding a new check.
+
+The frozen kernel's net/core/filter.c bpf_helper_changes_pkt_data (line 8099)
+excludes map lookup and explicitly includes skb_pull_data, skb_store_bytes
+and tail_call. The endpoint suite now has 22 cases: 8 positive and 14 negative.
+It admits the lookup case and retains barriers for all three packet-changing
+or transferring helpers, as well as unknown writes/calls. Fresh captures
+after a mutator continue to match; prior captures are never carried across it.
+
+The expanded census includes nonadjacent register headlen and computed-end
+comparison shapes. Candidate memberships: ARM 27 constant, 4 register-threshold,
+12 computed-end-comparison; x86 historical row candidates 28/9/18. Overlap and
+21/24 ambiguous-or-unresolved row identities remain explicit. Linear listing
+facts are diagnostic only, never generator admission rules or CFG proofs.
+No direct public data_end +80 read was observed in the retained failure-prefix
+traces on either ISA; those traces do not cover every path in the whole B.

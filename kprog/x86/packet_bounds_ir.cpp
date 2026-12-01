@@ -632,6 +632,17 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
         if (isa<AllocaInst>(getUnderlyingObject(store->getPointerOperand()))) continue;
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->onlyReadsMemory() || kernel_context_cast(call)) continue;
+        // map_lookup_elem reads its key and only affects map-internal state;
+        // it cannot modify an SKB or invalidate packet pointers. Its ordinary
+        // helper schema was checked by describe_helper_memory above.
+        if (auto *target=dyn_cast<ConstantExpr>(call->getCalledOperand()))
+          if (target->getOpcode()==Instruction::IntToPtr)
+            if (auto *number=dyn_cast<ConstantInt>(target->getOperand(0)))
+              if (number->getValue().getActiveBits()<=32 &&
+                  number->getZExtValue()==BPF_FUNC_map_lookup_elem &&
+                  call->arg_size()==2 &&
+                  call->paramHasAttr(1,Attribute::ReadOnly) &&
+                  call->paramHasAttr(1,Attribute::NoCapture)) continue;
         if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
           auto text=assembly->getAsmString();
           if (tied_identity(call,assembly) || skb_cb_store(call,assembly) ||

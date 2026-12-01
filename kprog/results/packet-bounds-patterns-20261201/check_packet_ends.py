@@ -9,6 +9,10 @@ TOOL=ROOT/'runner/build-llvmbpf/native_loader/packet-bounds'
 cases={
  'fresh':{},'commuted':dict(commute=True),'frozen_registers':dict(frozen=True),
  'fresh_after_helper':dict(before='call void @mutate(ptr %ctx)'),
+ 'lookup_preserves_packet':dict(middle='%lookup = call ptr inttoptr (i64 1 to ptr)(ptr %other, ptr %ctx)'),
+ 'pull_data_barrier':dict(middle='%pull = call i64 inttoptr (i64 39 to ptr)(ptr %ctx, i32 34)',expected=0),
+ 'store_bytes_barrier':dict(middle='%store = call i64 inttoptr (i64 9 to ptr)(ptr %ctx, i32 0, ptr %other, i32 4, i64 0)',expected=0),
+ 'tail_transfer_barrier':dict(middle='%tail = call i64 inttoptr (i64 12 to ptr)(ptr %ctx, ptr %other, i32 0)',expected=0),
  'private_store':dict(middle='%slot = alloca i64\nstore i64 9, ptr %slot'),
  'stale_after_helper':dict(middle='call void @mutate(ptr %ctx)',expected=0),
  'stale_data_only':dict(after_data='call void @mutate(ptr %ctx)',expected=0),
@@ -77,6 +81,6 @@ for length in [0,1,13,14,34,65535,2**32-1]:
    assert data+((length-nonlinear)&0xffffffff)==data+length-nonlinear
 report=dict(cases=results,tool_sha256=hashlib.sha256(TOOL.read_bytes()).hexdigest(),
  source_sha256=hashlib.sha256((ROOT/'kprog/x86/packet_bounds_ir.cpp').read_bytes()).hexdigest(),
- raw=str(RAW),scope='18 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
+ raw=str(RAW),scope='22 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
 (HERE/'packet-end-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(cases=len(results),rewritten=sum(v['expected'] for v in results.values()))))
