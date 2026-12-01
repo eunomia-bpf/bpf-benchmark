@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T01:10:32.469598+00:00",
+  "collected": "2026-12-01T01:16:01.353490+00:00",
   "launch": {
     "launched": "2026-12-01T00:54:41.538629+00:00",
     "pid": 260833,
@@ -28,31 +28,38 @@
   "apps": {
     "otel": {
       "passed": 1,
-      "total": 8,
-      "state": "running",
-      "entry_exit_codes": [],
-      "result_present": false,
+      "total": 14,
+      "state": "completed",
+      "entry_exit_codes": [
+        0
+      ],
+      "result_present": true,
       "runs": [
         "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_005600_058291"
       ],
       "top_failure_classes": {
-        "scalar provenance": 4,
-        "unbounded memory/arithmetic": 2,
+        "scalar provenance": 5,
+        "unbounded memory/arithmetic": 5,
+        "modified context pointer": 2,
         "stack access": 1
       },
       "last_verifier_line_counts": {
+        "math between map_value pointer and register with unbounded min value is not allowed": 4,
         "R1 invalid mem access 'scalar'": 2,
-        "math between map_value pointer and register with unbounded min value is not allowed": 2,
         "R3 invalid mem access 'scalar'": 1,
         "invalid write to stack R10 off=-560 size=8": 1,
-        "R0 invalid mem access 'scalar'": 1
+        "R0 invalid mem access 'scalar'": 1,
+        "R1 unbounded memory access, make sure to bounds check any such access": 1,
+        "dereference of modified ctx ptr R1 off=12 disallowed": 1,
+        "R2 invalid mem access 'scalar'": 1,
+        "dereference of modified ctx ptr R1 off=160 disallowed": 1
       },
       "parse_errors": []
     },
     "bcc": {
       "passed": 0,
       "total": 0,
-      "state": "not started",
+      "state": "running",
       "entry_exit_codes": [],
       "result_present": false,
       "runs": [],

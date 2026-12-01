@@ -4,12 +4,12 @@ Image `sha256:706d57ffb42ecdea25925e906f19739fd96c5fd54fcab83b41bb826e15960d65`;
 
 Direct frozen `make check CPUS=16-19`; job `260833`; raw `/var/tmp/kprog-tmp/x86verify/check`. Default all6 apps, one10s sample each, stats on. CPUs0-7 and timing untouched.
 
-Snapshot 2026-12-01T01:10:32.469598+00:00; job present: True. Totals below count emitted verdicts only.
+Snapshot 2026-12-01T01:16:01.353490+00:00; job present: True. Totals below count emitted verdicts only.
 
 | App | Passed / total | State | Failure classes by last verifier line |
 |---|---:|---|---|
-| otel | 1 / 8 | running | scalar provenance: 4; unbounded memory/arithmetic: 2; stack access: 1 |
-| bcc | 0 / 0 | not started | none observed |
+| otel | 1 / 14 | completed | scalar provenance: 5; unbounded memory/arithmetic: 5; modified context pointer: 2; stack access: 1 |
+| bcc | 0 / 0 | running | none observed |
 | cilium | 0 / 0 | not started | none observed |
 | tetragon | 0 / 0 | not started | none observed |
 | tracee | 0 / 0 | not started | none observed |

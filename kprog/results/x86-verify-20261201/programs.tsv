@@ -7,3 +7,9 @@ otel	perf_unwind_per	31	False	0	scalar provenance	R1 invalid mem access 'scalar'
 otel	perf_unwind_php	33	True	34	accepted	
 otel	perf_unwind_pyt	36	False	0	stack access	invalid write to stack R10 off=-560 size=8
 otel	perf_unwind_rub	38	False	0	scalar provenance	R0 invalid mem access 'scalar'
+otel	perf_unwind_v8	40	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+otel	perf_unwind_dot	42	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+otel	perf_go_labels	44	False	0	unbounded memory/arithmetic	R1 unbounded memory access, make sure to bounds check any such access
+otel	tracepoint__sch	46	False	0	modified context pointer	dereference of modified ctx ptr R1 off=12 disallowed
+otel	native_tracer_e	48	False	0	scalar provenance	R2 invalid mem access 'scalar'
+otel	custom__generic	50	False	0	modified context pointer	dereference of modified ctx ptr R1 off=160 disallowed
