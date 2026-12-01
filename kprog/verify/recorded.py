@@ -3,7 +3,7 @@
 
 usage: recorded.py REQUESTS.tsv OUT_DIR
 Per request OUT_DIR/<run>-<post>/ gets gen.json (status generated) and artifacts.json whose simulator_object is the
-recorded trusted_x86.bpf.o in the run's kprog-verdicts directory (read in place).
+recorded trusted_<isa>.bpf.o in the run's kprog-verdicts directory (read in place).
 """
 import json, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ for l in Path(req).read_text().splitlines():
     run, app, post, entry, native, meta = l.split('\t')[:6]
     if not entry: continue
     g = Path(native).parent
-    if not (g / 'trusted_x86.bpf.o').is_file(): continue
+    if not any(g.glob('trusted_*.bpf.o')): continue
     art = json.loads((g / 'artifacts.json').read_text())
     d = Path(out) / f'{run}-{post}'; d.mkdir(parents=True, exist_ok=True)
     (d / 'artifacts.json').write_text(json.dumps(art))
