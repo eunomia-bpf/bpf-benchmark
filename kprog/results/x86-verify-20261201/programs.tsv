@@ -38,3 +38,63 @@ bcc	tracepoint__sys	190	False	0	modified context pointer	dereference of modified
 bcc	block_rq_comple	194	False	0	scalar provenance	R4 invalid mem access 'scalar'
 bcc	fentry_vfs_crea	197	True	202	accepted	
 bcc	tcp_v6_connect_	192	False	0	modified context pointer	dereference of modified ctx ptr R1 off=80 disallowed
+cilium	cil_xdp_entry	236	True	239	accepted	
+cilium	cil_host_policy	241	True	242	accepted	
+cilium	cil_lxc_policy_	245	True	246	accepted	
+cilium	cil_to_host	244	True	249	accepted	
+cilium	tail_ipv4_ct_in	248	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_handle_ipv	251	False	0	packet bounds	R7 offset is outside of the packet
+cilium	cil_from_contai	253	False	0	packet bounds	R5 offset is outside of the packet
+cilium	tail_handle_ipv	255	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_drop_notif	259	True	260	accepted	
+cilium	tail_handle_ipv	257	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_handle_arp	264	False	0	packet bounds	R2 offset is outside of the packet
+cilium	cil_to_containe	266	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_handle_sna	262	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_ipv4_polic	268	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_lxc_policy	272	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_nodeport_n	270	False	0	packet bounds	R3 offset is outside of the packet
+cilium	tail_ipv4_ct_eg	274	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_drop_notif	278	True	279	accepted	
+cilium	tail_no_service	281	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_to_netdev	276	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_handle_ipv	283	False	0	packet bounds	R3 offset is outside of the packet
+cilium	cil_from_netdev	285	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_nodeport_r	287	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_nodeport_n	289	False	0	packet bounds	R3 offset is outside of the packet
+cilium	cil_from_host	293	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_ipv4_to_en	291	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_handle_ipv	295	False	0	packet bounds	R7 offset is outside of the packet
+cilium	cil_host_policy	299	True	300	accepted	
+cilium	tail_drop_notif	297	True	303	accepted	
+cilium	tail_no_service	302	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_ipv4_to_en	305	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_handle_sna	307	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_ipv4_polic	309	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_ipv4_ct_in	313	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_to_host	311	True	316	accepted	
+cilium	tail_nodeport_r	315	False	0	packet bounds	R2 offset is outside of the packet
+cilium	cil_lxc_policy_	320	True	321	accepted	
+cilium	cil_from_host	318	False	0	packet bounds	R1 offset is outside of the packet
+cilium	tail_ipv4_ct_eg	323	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_lxc_policy	327	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_handle_ipv	325	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_drop_notif	331	True	332	accepted	
+cilium	tail_nodeport_n	334	False	0	packet bounds	R3 offset is outside of the packet
+cilium	tail_nodeport_n	336	False	0	packet bounds	R3 offset is outside of the packet
+cilium	tail_handle_ipv	329	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_to_containe	340	False	0	packet bounds	R2 offset is outside of the packet
+cilium	cil_to_netdev	338	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_from_contai	342	False	0	packet bounds	R5 offset is outside of the packet
+cilium	tail_no_service	346	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_from_netdev	344	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_handle_ipv	348	False	0	packet bounds	R3 offset is outside of the packet
+cilium	tail_handle_arp	352	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_nodeport_n	350	False	0	packet bounds	R3 offset is outside of the packet
+cilium	cil_to_netdev	355	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_from_host	357	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_host_policy	359	True	360	accepted	
+cilium	tail_drop_notif	362	True	363	accepted	
+cilium	tail_handle_sna	365	False	0	packet bounds	R1 offset is outside of the packet
+cilium	cil_from_netdev	367	False	0	packet bounds	R2 offset is outside of the packet
+cilium	tail_no_service	369	False	0	packet bounds	R2 offset is outside of the packet
