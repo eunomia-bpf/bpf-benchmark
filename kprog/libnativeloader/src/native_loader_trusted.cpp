@@ -3290,14 +3290,6 @@ LoadedProgram load_bound_native(const FdLoadOptions &options)
 } // namespace native_loader::trusted
 
 namespace native_loader::internal {
-LoadedProgram verify_generated_b(const FdLoadOptions &options)
-{
-    FdLoadOptions verification = options;
-    verification.trusted_verify_only = true;
-    verification.trusted_service_fd = -1;
-    return trusted::load_trusted_worker(verification);
-}
-
 bool requires_bound_proof()
 {
     const char *value = std::getenv("BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF");

@@ -2009,9 +2009,6 @@ struct LinkedBlob {
     uint32_t callee_saved_mask = 0;
     std::vector<uint32_t> relocated_map_ids;
     std::vector<uint8_t> load_sites;
-    std::vector<std::string> map_symbols;
-    std::filesystem::path linker;
-    std::filesystem::path proof_object_path;
 };
 
 struct CompanionLoad {
@@ -3222,9 +3219,6 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
             elapsed_ns(link_start, link_end),
         };
         auto map_patches = read_map_patch_file(source.map_patches);
-        linked.linker = link_args.linker;
-        linked.proof_object_path = cache.proof;
-        for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
         linked.relocated_map_ids =
             collect_relocated_map_ids(map_patches, companion.map_addr_ids);
         linked.callee_saved_mask = read_link_abi_file(source.abi, &linked.load_sites);
@@ -3250,9 +3244,6 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
         0,
     };
     auto map_patches = read_map_patch_file(source.map_patches);
-    linked.linker = link_args.linker;
-    linked.proof_object_path = cache.proof;
-    for (const auto &patch : map_patches) linked.map_symbols.push_back(patch.name);
     linked.relocated_map_ids =
         collect_relocated_map_ids(map_patches, companion.map_addr_ids);
     linked.callee_saved_mask = read_link_abi_file(source.abi, &linked.load_sites);
@@ -3265,48 +3256,6 @@ LinkedBlob load_or_link_native_blob(const std::filesystem::path &native_link_pat
     return linked;
 }
 
-inline void post_json_string(std::ostream &out, const std::string &text)
-{
-    static constexpr char hex[] = "0123456789abcdef";
-    out << '"';
-    for (unsigned char c : text) {
-        if (c == '"' || c == '\\') out << '\\' << c;
-        else if (c < 32) out << "\\u00" << hex[c >> 4] << hex[c & 15];
-        else out << c;
-    }
-    out << '"';
-}
-
-// B retains the original proof's globals even when P folds their frozen
-// values. Reuse only aliases already resolved from the source map/BTF; native
-// ELF offsets can differ from the source DATASEC layout.
-std::set<std::string> post_proof_map_symbols(
-    const std::filesystem::path &path,
-    const std::unordered_map<std::string, uint32_t> &map_ids)
-{
-    ScopedFd fd(open(path.c_str(), O_RDONLY | O_CLOEXEC));
-    if (fd.get() < 0) fail("open post native proof: " + std::string(std::strerror(errno)));
-    std::unique_ptr<Elf, decltype(&elf_end)> elf(elf_begin(fd.get(), ELF_C_READ, nullptr), elf_end);
-    if (!elf) fail("read post native proof ELF");
-    std::set<std::string> result;
-    Elf_Scn *section = nullptr;
-    while ((section = elf_nextscn(elf.get(), section))) {
-        GElf_Shdr header{};
-        if (!gelf_getshdr(section, &header)) fail("read post native proof section");
-        if (header.sh_type != SHT_SYMTAB || !header.sh_entsize) continue;
-        Elf_Data *data = elf_getdata(section, nullptr);
-        if (!data) fail("read post native proof symbols");
-        for (size_t index = 0; index < header.sh_size / header.sh_entsize; ++index) {
-            GElf_Sym symbol{};
-            if (!gelf_getsym(data, static_cast<int>(index), &symbol))
-                fail("read post native proof symbol");
-            if (symbol.st_shndx != SHN_UNDEF) continue;
-            const char *name = elf_strptr(elf.get(), header.sh_link, symbol.st_name);
-            if (name && map_ids.contains(name)) result.insert(name);
-        }
-    }
-    return result;
-}
 
 struct LoadedStub {
     int prog_fd = -1;
@@ -3467,7 +3416,6 @@ void close_fd_vector(std::vector<int> &fds)
 using namespace native_loader::internal;
 
 namespace native_loader {
-
 LoadedProgram load_from_fd(const FdLoadOptions &options)
 {
     if (options.trusted_service_fd >= 0 || internal::requires_bound_proof())
@@ -3493,11 +3441,9 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     if (!source_insns.empty() && !options.source_fd_array.empty()) {
         canonicalize_source_fd_array(source_insns, options.source_fd_array);
     }
-    const auto source_context_end = std::chrono::steady_clock::now();
     std::filesystem::path native_object_path = options.native_object_path;
     std::string symbol_name = options.symbol_name;
     std::vector<NativeMapRule> map_rules;
-    bool kernel_kfunc_context = false;
     if (native_object_path.empty()) {
         if (source_insns.empty()) {
             fail("native_loader: manifest resolution requires source BPF bytecode");
@@ -3510,7 +3456,6 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
         if (!resolution) {
             return out;
         }
-        kernel_kfunc_context = resolution->kernel_kfunc_context;
         native_object_path = resolution->native_object_path;
         symbol_name = resolution->symbol_name;
         map_rules = std::move(resolution->map_rules);
@@ -3518,7 +3463,6 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     if (symbol_name.empty()) {
         symbol_name = load_prog_btf_symbol_name(options.original_prog_fd, prog_info);
     }
-    const auto manifest_end = std::chrono::steady_clock::now();
     CompanionLoad companion =
         load_from_loaded_program_fd(
             options.original_prog_fd,
@@ -3526,121 +3470,14 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
             source_insns.empty() ? nullptr : source_insns.data(),
             source_insns.size(),
             std::move(map_rules));
-    const auto companion_load_end = std::chrono::steady_clock::now();
     add_native_data_symbol_addrs(native_object_path, companion);
-    const auto data_symbols_end = std::chrono::steady_clock::now();
+    const auto companion_load_end = std::chrono::steady_clock::now();
 
     LinkedBlob linked = load_or_link_native_blob(
         options.native_link_path,
         native_object_path,
         symbol_name,
         companion);
-
-    // Coordinator06:16Z: B is an ordinary, temporary eBPF load. P stays below.
-    std::filesystem::path proof_job;
-    std::string verification_error;
-    uint32_t verifier_prog_id = 0;
-    bool b_from_cache = false;
-    try {
-        const char *shim_log = std::getenv("BPFREJIT_SHIM_LOG");
-        const auto capture = shim_log && *shim_log
-            ? std::filesystem::path(shim_log).parent_path()
-            : options.source_bpf_path.empty()
-                ? native_object_path.parent_path() : options.source_bpf_path.parent_path();
-        const auto parent = std::filesystem::absolute(capture / "kprog-verdicts");
-        std::filesystem::create_directories(parent);
-        std::string temporary = (parent / "post-XXXXXX").string();
-        if (!mkdtemp(temporary.data())) fail("create post proof directory: " + std::string(std::strerror(errno)));
-        proof_job = temporary;
-        if (!options.source_bpf_path.empty())
-            std::filesystem::copy_file(options.source_bpf_path, proof_job / "source.bpf.o");
-        std::ostringstream metadata;
-        metadata << "{\"version\":1,\"prog_type\":" << prog_info.type
-            << ",\"kernel_kfunc_context\":" << (kernel_kfunc_context ? "true" : "false") << ",\"maps\":[";
-        bool separator = false;
-        FdLoadOptions verification = options;
-        verification.native_object_path = native_object_path;
-        verification.symbol_name = symbol_name;
-        verification.attach_btf_id = options.attach_btf_id ? options.attach_btf_id : prog_info.attach_btf_id;
-        verification.attach_btf_obj_id = options.attach_btf_obj_id ? options.attach_btf_obj_id : prog_info.attach_btf_obj_id;
-        std::vector<std::unique_ptr<ScopedFd>> maps;
-        auto symbols = post_proof_map_symbols(linked.proof_object_path, companion.map_addr_ids);
-        symbols.insert(linked.map_symbols.begin(), linked.map_symbols.end());
-        for (const auto &name : symbols) {
-            const auto id = companion.map_addr_ids.at(name);
-            const auto source = std::find_if(companion.maps.begin(),companion.maps.end(),
-                [&](const auto &map) { return map.kernel_id == id; });
-            if (source == companion.maps.end()) fail("post map identity absent: " + name);
-            auto fd = std::make_unique<ScopedFd>(bpf_map_get_fd_by_id(id));
-            if (fd->get() < 0) fail("retain post map: " + std::string(std::strerror(errno)));
-            const auto actual = load_map_info(fd->get());
-            native_loader::TrustedMapBinding binding{name, actual.id, std::nullopt};
-            const auto address = companion.map_addrs.at(name);
-            if (address != source->kernel_addr) {
-                if (!source->value_addr || address < source->value_addr || address-source->value_addr >= actual.value_size)
-                    fail("post map value offset exceeds original object: " + name);
-                binding.value_offset = address-source->value_addr;
-            }
-            if (separator) metadata << ',';
-            separator = true;
-            metadata << "{\"name\":"; post_json_string(metadata,name);
-            metadata << ",\"map_type\":" << actual.type << ",\"key_size\":" << actual.key_size
-                << ",\"value_size\":" << actual.value_size << ",\"max_entries\":" << actual.max_entries
-                << ",\"map_flags\":" << actual.map_flags << ",\"value_offset\":";
-            if (binding.value_offset) metadata << *binding.value_offset; else metadata << "null";
-            metadata << '}';
-            verification.trusted_maps.push_back(binding); maps.push_back(std::move(fd));
-        }
-        metadata << "],\"globals\":{";
-        separator = false;
-        for (const auto &[name, value] : companion.const_values) {
-            if (separator) metadata << ',';
-            separator = true;
-            post_json_string(metadata, name); metadata << ':'; post_json_string(metadata, value);
-        }
-        metadata << "}}";
-        const auto text = metadata.str();
-        write_binary_file(proof_job/"metadata.json",reinterpret_cast<const uint8_t *>(text.data()),text.size());
-#if defined(__aarch64__)
-        const std::filesystem::path bundle = "/opt/bpf-benchmark/native-bpf/arm64/kprog-service";
-        const std::string arch = "2";
-#else
-        const std::filesystem::path bundle = "/opt/bpf-benchmark/native-bpf/x86_64/kprog-service";
-        const std::string arch = "1";
-#endif
-        const std::filesystem::path cache = "/opt/bpf-benchmark/post-b-cache";
-        std::filesystem::create_directories(cache);
-        const std::vector<std::string> command{"/usr/bin/python3",(bundle/"kprog/trusted_service.py").string(),
-            "generate-post",arch,native_object_path.string(),symbol_name,(proof_job/"metadata.json").string(),
-            (proof_job/"generated").string(),linked.linker.string(),cache.string()};
-        const int status = native_loader_detail::run_subprocess(command,proof_job/"cache.log");
-        if (status)
-            fail("B artifact cache failed (status=" + std::to_string(status) + "): " +
-                 read_text_file_limited(proof_job/"cache.log", 1024*1024));
-        const auto receipt_bytes = read_binary_file(proof_job/"cache.json");
-        const std::string receipt(receipt_bytes.begin(), receipt_bytes.end());
-        b_from_cache = json_object_string(receipt, "cache").value() == "hit";
-        const auto error = json_object_string(receipt, "error").value();
-        if (!error.empty()) fail("B generation failed: " + error);
-        std::ifstream input(proof_job/"generated/artifacts.json");
-        std::ostringstream artifact_text; artifact_text << input.rdbuf();
-        if (!input || input.bad()) fail("read post generation artifacts");
-        const auto artifacts = artifact_text.str();
-        verification.proof_object_path = json_object_string(artifacts,"simulator_object").value();
-        verification.trusted_simulator_program = json_object_string(artifacts,"simulator_program").value();
-        auto checked = verify_generated_b(verification);
-        ScopedFd verified(checked.prog_fd); // B is never attached or executed.
-        checked.prog_fd = -1;
-        verifier_prog_id = load_prog_info(verified.get()).id;
-        out.b_stock_passed = true;
-    } catch (const std::exception &error) {
-        verification_error = error.what();
-        if (!proof_job.empty()) {
-            const auto *bytes = reinterpret_cast<const uint8_t *>(verification_error.data());
-            try { write_binary_file(proof_job/"verification.stderr",bytes,verification_error.size()); }
-            catch (const std::exception &evidence_error) { verification_error += "; evidence write failed: "+std::string(evidence_error.what()); }
-        }
-    }
 
     StubLoadAttrs stub_attrs{};
     stub_attrs.expected_attach_type = options.expected_attach_type;
@@ -3698,38 +3535,6 @@ LoadedProgram load_from_fd(const FdLoadOptions &options)
     out.replaced = true;
     out.bpf_bytecode_bytes = companion.source_bytecode_bytes;
     out.native_code_bytes = linked.blob.size();
-    out.original_prog_id = prog_info.id;
-    out.native_prog_id = load_prog_info(loaded_stub.prog_fd).id;
-    std::ostringstream verdict;
-    verdict << "{\"source_prog_id\":" << out.original_prog_id << ",\"native_prog_id\":" << out.native_prog_id
-        << ",\"b_prog_id\":" << verifier_prog_id << ",\"b_stock_passed\":" << (out.b_stock_passed ? "true" : "false")
-        << ",\"b_from_cache\":" << (b_from_cache ? "true" : "false")
-        << ",\"evidence\":"; post_json_string(verdict,proof_job.string());
-    verdict << ",\"verification_error\":"; post_json_string(verdict,verification_error); verdict << '}';
-    // The frozen corpus retains this per-phase log, while successful app
-    // stderr is only an ephemeral runner tail. Keep verdicts with that log.
-    const char *log_path = std::getenv("BPFREJIT_SHIM_LOG");
-    ScopedFd verdict_log(log_path && *log_path
-        ? open(log_path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0600) : -1);
-    if (log_path && *log_path && verdict_log.get() < 0)
-        std::fprintf(stderr, "kprog-verdict log open failed: %s\n", std::strerror(errno));
-    const int log_fd = verdict_log.get() >= 0 ? verdict_log.get() : STDERR_FILENO;
-    const std::string record = "kprog-verdict " + verdict.str() + "\n";
-    size_t written = 0;
-    while (written < record.size()) {
-        const ssize_t count = write(log_fd, record.data() + written, record.size() - written);
-        if (count < 0 && errno == EINTR) continue;
-        if (count <= 0) {
-            std::fprintf(stderr, "kprog-verdict log write failed: %s\n", std::strerror(errno));
-            break;
-        }
-        written += static_cast<size_t>(count);
-    }
-
-    out.timings.source_context_ns = elapsed_ns(companion_load_start, source_context_end);
-    out.timings.manifest_ns = elapsed_ns(source_context_end, manifest_end);
-    out.timings.companion_total_ns = elapsed_ns(manifest_end, companion_load_end);
-    out.timings.data_symbols_ns = elapsed_ns(companion_load_end, data_symbols_end);
     out.timings.companion_map_ptr_extract_ns = companion.map_ptr_extract_ns;
     out.timings.companion_lookup_spec_ns = companion.lookup_spec_ns;
     out.timings.cache_lookup_ns = linked.cache_lookup_ns;

@@ -31,7 +31,6 @@ struct LoadedProgram {
     int prog_fd = -1;
     bool replaced = false;
     bool prebuilt_proof = false;
-    bool b_stock_passed = false;
     uint32_t original_prog_id = 0;
     uint32_t native_prog_id = 0;
     uint64_t bpf_bytecode_bytes = 0;
