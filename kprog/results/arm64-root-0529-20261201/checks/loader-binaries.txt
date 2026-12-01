@@ -1,0 +1,87 @@
+== load path of the ported loader: B stub, arm file, flag
+281:constexpr uint32_t kBpfFNativeImage = 1U << 8;
+888:void arm_native_image(uint32_t callee_saved_mask)
+975:    attr.prog_flags = kBpfFNativeImage;
+1012:int load_stub_prog(uint32_t prog_type_value,
+1034:    // B: r0 = 0; exit, plus a tail-call site when P tail-calls, so the
+3454:        arm_native_image(linked.callee_saved_mask);
+3459:            out.prog_fd = load_stub_prog(
+== references to verify-side machinery in the loader source (trusted, service, LTO, B generation): none expected
+== kfunc / module BTF lookups removed: none expected
+472:#ifndef BPF_PSEUDO_KINSN_SIDECAR
+473:#define BPF_PSEUDO_KINSN_SIDECAR 3
+475:#ifndef BPF_PSEUDO_KINSN_CALL
+476:#define BPF_PSEUDO_KINSN_CALL 4
+== shim: references to verify side / trusted service
+== binaries
+-- usr/local/lib/bpfrejit/libnative_loader.so
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libelf.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+GLIBC_2.28
+GLIBC_2.33
+GLIBC_2.38
+-- usr/local/lib/bpfrejit/libbpfrejit_shim.so
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+GLIBC_2.33
+GLIBC_2.34
+GLIBC_2.38
+-- usr/local/bin/native-link
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+GLIBC_2.32
+GLIBC_2.33
+GLIBC_2.34
+-- glibc / libstdc++ of the root
+/workspaces/kprog-raw/arm64-root-0529-20261201/usr/lib/aarch64-linux-gnu/libc.so.6
+/workspaces/kprog-raw/arm64-root-0529-20261201/usr/lib/aarch64-linux-gnu/libelf.so.1
+/workspaces/kprog-raw/arm64-root-0529-20261201/usr/lib/aarch64-linux-gnu/libstdc++.so.6
+/workspaces/kprog-raw/arm64-root-0529-20261201/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33
+/workspaces/kprog-raw/arm64-root-0529-20261201/usr/lib/aarch64-linux-gnu/libz.so.1
+GLIBCXX_3.4.33
+GLIBC_2.39
+== module
+import_ns:      BPF_INTERNAL
+description:    BpfReJIT arm64 native-code lab (test only; bypasses verifier guarantees)
+depends:        
+vermagic:       7.0.0-rc2+ SMP preempt mod_unload modversions aarch64
+vermagic:       7.0.0-rc2+ SMP preempt mod_unload modversions aarch64
+                 U __arch_copy_from_user
+                 U __arch_copy_to_user
+                 U __check_object_size
+                 U __fortify_panic
+                 U __kmalloc_cache_noprof
+                 U __kmalloc_noprof
+                 U __kvmalloc_node_noprof
+                 U __stack_chk_fail
+                 U alt_cb_patch_nops
+                 U bpf_map_get
+                 U bpf_map_put
+                 U bpf_native_image_arm
+                 U capable
+                 U debugfs_create_dir
+                 U debugfs_create_file_full
+                 U debugfs_remove
+                 U default_llseek
+                 U kfree
+                 U kmalloc_caches
+                 U kstrtouint
+                 U kstrtouint_from_user
+                 U kvfree
+                 U memcpy
+                 U memset
+                 U mutex_lock
+                 U mutex_unlock
+                 U scnprintf
+                 U simple_read_from_buffer
+                 U validate_usercopy_range
