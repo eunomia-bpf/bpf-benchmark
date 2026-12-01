@@ -45,8 +45,8 @@ private def calls : Calls := by
 def site (upper : Bool) : CC.Stmt := if upper then calls.high else calls.low
 def readPrefix (upper : Bool) : CC.Stmt := if upper then calls.highRead else calls.lowRead
 def highPath : CC.Stmt := calls.highPath
-def inputKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2837 else Arm64Program._t'2835
-def resultKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2791 else Arm64Program._t'2792
+def inputKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2847 else Arm64Program._t'2845
+def resultKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2801 else Arm64Program._t'2802
 
 theorem source (upper : Bool) : site upper =
     .Scall (some (resultKey upper))

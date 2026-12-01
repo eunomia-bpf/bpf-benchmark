@@ -40,8 +40,8 @@ def after : CC.Stmt := by run_tac cachePart (← `(pieces.after))
 theorem branch_source : branch = .Ssequence (.Ssequence (.Ssequence input normalize) copyTaken) after := rfl
 private def inputCont (k : CC.Cont) : CC.Cont := .Kseq normalize (.Kseq copyTaken (.Kseq after k))
 def loads (le : CC.TempEnv) (blocks : Fin 4 → CC.Block) : CC.TempEnv :=
-  (((le.set Arm64Program._t'7055 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7056 (.Vptr (blocks 1) (0#64))).set
-    Arm64Program._t'7057 (.Vptr (blocks 2) (0#64))).set Arm64Program._t'7058 (.Vptr (blocks 3) (0#64))
+  (((le.set Arm64Program._t'7075 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7076 (.Vptr (blocks 1) (0#64))).set
+    Arm64Program._t'7077 (.Vptr (blocks 2) (0#64))).set Arm64Program._t'7078 (.Vptr (blocks 3) (0#64))
 def temps (le : CC.TempEnv) (blocks : Fin 4 → CC.Block) (z : BitVec 1) : CC.TempEnv :=
   (((loads le blocks).set Arm64Program._t'55 (.Vint (z.setWidth 32))).set
     Arm64Program._t'56 (.Vint (z.setWidth 32))).set Arm64Program.___kprog_a64_cneg_taken (.Vint (z.setWidth 32))
@@ -68,14 +68,14 @@ private def callStmt : CC.Stmt :=
   .Scall (some Arm64Program._t'55)
     (.Evar Arm64Program._kprog_arm64_program_condition
       (.Tfunction [CC.tulong,CC.tptr CC.tuchar,CC.tptr CC.tuchar,CC.tptr CC.tuchar,CC.tptr CC.tuchar] CC.tint CC.cc_default))
-    [.Etempvar Arm64Program._aux CC.tuint,.Etempvar Arm64Program._t'7055 (CC.tptr CC.tuchar),
-     .Etempvar Arm64Program._t'7056 (CC.tptr CC.tuchar),.Etempvar Arm64Program._t'7057 (CC.tptr CC.tuchar),
-     .Etempvar Arm64Program._t'7058 (CC.tptr CC.tuchar)]
+    [.Etempvar Arm64Program._aux CC.tuint,.Etempvar Arm64Program._t'7075 (CC.tptr CC.tuchar),
+     .Etempvar Arm64Program._t'7076 (CC.tptr CC.tuchar),.Etempvar Arm64Program._t'7077 (CC.tptr CC.tuchar),
+     .Etempvar Arm64Program._t'7078 (CC.tptr CC.tuchar)]
 private theorem input_source : input =
-    .Ssequence (.Sset Arm64Program._t'7055 (pointer 0))
-      (.Ssequence (.Sset Arm64Program._t'7056 (pointer 1))
-        (.Ssequence (.Sset Arm64Program._t'7057 (pointer 2))
-          (.Ssequence (.Sset Arm64Program._t'7058 (pointer 3)) callStmt))) := rfl
+    .Ssequence (.Sset Arm64Program._t'7075 (pointer 0))
+      (.Ssequence (.Sset Arm64Program._t'7076 (pointer 1))
+        (.Ssequence (.Sset Arm64Program._t'7077 (pointer 2))
+          (.Ssequence (.Sset Arm64Program._t'7078 (pointer 3)) callStmt))) := rfl
 
 /-- All four actual header-pointer loads and the real linked condition call. -/
 private theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
@@ -93,11 +93,11 @@ private theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     simp only [pointer,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.typeof,CC.doDerefLoc,
       CC.accessMode,CC.tptr,address,CC.Mem.loadv,offset_unsigned,reads] <;> rfl
   have l0 := loaded le entry 0
-  have l1 := loaded (le.set Arm64Program._t'7055 (.Vptr (blocks 0) (0#64)))
+  have l1 := loaded (le.set Arm64Program._t'7075 (.Vptr (blocks 0) (0#64)))
     (by simpa +decide only [CC.PTree.gso] using entry) 1
-  have l2 := loaded ((le.set Arm64Program._t'7055 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7056 (.Vptr (blocks 1) (0#64)))
+  have l2 := loaded ((le.set Arm64Program._t'7075 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7076 (.Vptr (blocks 1) (0#64)))
     (by simpa +decide only [CC.PTree.gso] using entry) 2
-  have l3 := loaded (((le.set Arm64Program._t'7055 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7056 (.Vptr (blocks 1) (0#64))).set Arm64Program._t'7057 (.Vptr (blocks 2) (0#64)))
+  have l3 := loaded (((le.set Arm64Program._t'7075 (.Vptr (blocks 0) (0#64))).set Arm64Program._t'7076 (.Vptr (blocks 1) (0#64))).set Arm64Program._t'7077 (.Vptr (blocks 2) (0#64)))
     (by simpa +decide only [CC.PTree.gso] using entry) 3
   have execution : steps ge 16 (.State Arm64Nop.handler branch k e le m) =
       some (CC.E0,.Callstate (.Internal Arm64Program.f_kprog_arm64_program_condition)
@@ -175,7 +175,7 @@ theorem taken_value (le : CC.TempEnv) (blocks : Fin 4 → CC.Block) (z : BitVec 
 
 /-- Every other temporary retains its actual incoming observation. -/
 theorem temps_other (le : CC.TempEnv) (blocks : Fin 4 → CC.Block) (z : BitVec 1) (id : CC.Ident)
-    (outside : id ∉ [Arm64Program._t'7055,Arm64Program._t'7056,Arm64Program._t'7057,Arm64Program._t'7058,
+    (outside : id ∉ [Arm64Program._t'7075,Arm64Program._t'7076,Arm64Program._t'7077,Arm64Program._t'7078,
       Arm64Program._t'55,Arm64Program._t'56,Arm64Program.___kprog_a64_cneg_taken]) :
     (temps le blocks z).get id = le.get id := by
   simp at outside
