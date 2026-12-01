@@ -37,20 +37,20 @@ theorem source : Arm64CiliumCallerConfigByteSecondDataRoute.tail = .Ssequence ch
 
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   let a := le.set ___a64_l_reg__112 (CC.Val.Vlong 8)
-  let b := a.set _t'13430 (CC.Val.Vptr cell 0)
-  let c := b.set _t'13431 (CC.Val.Vint 6)
-  let d := c.set _t'787 (CC.Val.Vint 6)
-  (d.set _t'787 (CC.Val.Vint 6)).set ___a64_memory_tag__3 (CC.Val.Vint 6)
+  let b := a.set _t'13468 (CC.Val.Vptr cell 0)
+  let c := b.set _t'13469 (CC.Val.Vint 6)
+  let d := c.set _t'790 (CC.Val.Vint 6)
+  (d.set _t'790 (CC.Val.Vint 6)).set ___a64_memory_tag__3 (CC.Val.Vint 6)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := le.set _t'790 (CC.Val.Vint 0)
-  let b := a.set _t'789 (CC.Val.Vint 0)
-  let c := b.set _t'788 (CC.Val.Vint 0)
+  let a := le.set _t'793 (CC.Val.Vint 0)
+  let b := a.set _t'792 (CC.Val.Vint 0)
+  let c := b.set _t'791 (CC.Val.Vint 0)
   (c.set ___kprog_a64_md_src__3 (CC.Val.Vint 3)).set ___a64_memory_source__3 (CC.Val.Vint 3)
 
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
     (.Ecast (.Etempvar ___a64_l_reg__112 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'13430 (CC.tptr CC.tuchar)) CC.tuchar
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'13468 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
@@ -61,7 +61,7 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'13430 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'13468 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
@@ -130,14 +130,14 @@ theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 private theorem frame651 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'790 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'790 ≠ ___a64_memory_tag__3)
+    (le.set _t'793 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'793 ≠ ___a64_memory_tag__3)
 private theorem frame650 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'789 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'789 ≠ ___a64_memory_tag__3)
+    (le.set _t'792 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'792 ≠ ___a64_memory_tag__3)
 private theorem frame649 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'788 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'788 ≠ ___a64_memory_tag__3)
+    (le.set _t'791 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'791 ≠ ___a64_memory_tag__3)
 private theorem eq_literal (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 8) CC.tuint)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := rfl
