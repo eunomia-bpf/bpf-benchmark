@@ -46,8 +46,8 @@ if expected:
   'byte_threshold':{},'u32_byte_threshold':dict(width=32),
   'strict_above':dict(predicate='ugt'),'reject_below':dict(predicate='ult'),
   'reject_at_or_below':dict(predicate='ule'),'u16_maximum':dict(mask=65535),
-  'strict_at_maximum':dict(mask=65535,predicate='ugt',want=0),
-  'too_large':dict(mask=131071,want=0),'unbounded':dict(mask=None,want=0),
+  'strict_at_maximum':dict(mask=65535,predicate='ugt',masked=True),
+  'too_large':dict(mask=131071,masked=True),'unbounded':dict(mask=None,masked=True),'unbounded_strict':dict(mask=None,predicate='ult',masked=True),
   'signed_threshold':dict(predicate='sge',want=0),'equal_threshold':dict(predicate='eq',want=0),
   'stale_fields':dict(middle='call void @mutate(ptr %ctx)',want=0),
   'fresh_fields':dict(before='call void @mutate(ptr %ctx)'),
@@ -86,7 +86,9 @@ entry:
   assert ('%packet_bound = add i64' in lowered)==bool(want),name
   if want:
    assert f'icmp {c.get("predicate","uge")} i{width} %head, {value}' in lowered,name
-   if c.get('predicate') in {'ugt','ule'}:assert 'add i64 %threshold, 1' in lowered,name
+   masked=c.get('masked',False)
+   assert ('%packet_extent = and i64' in lowered)==masked,name
+   if c.get('predicate') in {'ugt','ule'}:assert ('add i64 %packet_extent, 1' if masked else 'add i64 %threshold, 1') in lowered,name
   records[name]=dict(lowered=count,expected=want,input_sha256=hashlib.sha256(body.encode()).hexdigest(),output_sha256=hashlib.sha256(out.read_bytes()).hexdigest())
   (RAW/('dynamic-'+name+'.input.ll')).write_text(body);(RAW/('dynamic-'+name+'.lowered.ll')).write_text(lowered)
  # On every accepting native path, its bit-cleared headlen lower bound also

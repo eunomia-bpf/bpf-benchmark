@@ -265,3 +265,24 @@ the earlier replay, matched by symbol):
   tail_ipv4_ct_egress/ingress, tail_ipv4_policy, tail_ipv4_to_endpoint,
   tail_no_service_ipv4, tail_nodeport_rev_dnat_ipv4) lower a predicate; whether
   the stock verifier now accepts them needs the replay with the new B.
+
+## Config-word thresholds (cil_from_host, cil_from_netdev, cil_to_netdev)
+
+P reads `__config_eth_header_length` from the application's `.rodata.config`
+global: B loads it from the frozen read-only map (flags 0x480, RDONLY_PROG |
+MMAPABLE) at a constant offset, so the stock verifier already knows the value
+(verifier tails: `R3=14` against the headlen scalar). The generator cannot know
+the value (the cache key carries map shapes, not contents), so the IR threshold
+had no known bits and the register-threshold rule skipped it.
+
+The bound now enters as `threshold & 0xffff` when the threshold's bits are
+unknown. The masked extent never exceeds the threshold, so the fact stays
+implied by the original predicate (which remains a conjunct), and the verifier
+folds the mask on the load-time constant to 14. Known-bounded thresholds keep
+the exact form. Result on the 60 retained x86 bounds inputs: entries with a
+lowered predicate 26 -> 37 (config-threshold-entry-counts.txt: before, after
+per request); cil_from_host, cil_from_netdev and cil_to_netdev lower 1 each.
+check_config_threshold.py regenerates those three, tail_ipv4_policy and two
+accepted guard-free entries from the retained requests; check_dynamic_spans.py
+now has 22 cases (12 positive): too-large and unbounded thresholds lower with
+the masked extent. No verifier run of the new B yet.

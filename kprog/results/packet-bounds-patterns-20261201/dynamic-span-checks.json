@@ -2,11 +2,11 @@
   "actual_lowered": 1,
   "expected": 1,
   "native_sha256": "cb5f73a195a761bdbc6492dd3f11d6c9f42e44fd7ac7d266730857117b4fb9be",
-  "input_sha256": "c288780e700afdecdb79b29335c7b6d03a9e2f2aa9e10ff9b1e38de0985e4bdb",
-  "tool_sha256": "8c6b7e99284b3087f18eed8748410d2c0301e424be991f3d2278ef4acd76214e",
-  "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=1\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=546\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n",
+  "input_sha256": "17296e668e202fc08bdeda9f3d1cc448f24b317c0e7b43ac475ba9309dbb721c",
+  "tool_sha256": "e7e9ec8b7011e4b5ee23cdad3b5f8fcc5e77500de53d9139601253e77086a6f2",
+  "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=1\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=546\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\narena differences laundered=0\n",
   "scope": "Actual cil_to_netdev prefix with external byte-valued config binding and diagnostic direct return. Offline generation only; no B load or target execution.",
-  "bpf_object_sha256": "59665ab48d0208812db5cefae511dbb3914587d7ec1abf74024e0ccac2926eaf",
+  "bpf_object_sha256": "80338979e4f50f7852f7559ac8e3fe83859907fa3465c1b43a642eb04c284653",
   "bpf_disassembly_sha256": "09954dca03280d21e2f8b61b93dbaa9dfe3c8c9b282642fc22a76a2e82fdf631",
   "synthetic_cases": {
     "byte_threshold": {
@@ -46,22 +46,28 @@
       "output_sha256": "cce8645d4783ff1583021c1262a2ea234aeacc5d762732959bfe936a0352de86"
     },
     "strict_at_maximum": {
-      "lowered": 0,
-      "expected": 0,
+      "lowered": 1,
+      "expected": 1,
       "input_sha256": "9b5a6b499f57dc8cc2f3a588de3310b021377569a6d3a71de6a46bdea34ae8b1",
-      "output_sha256": "0dcf9babb5f4b0e3a6f9cb2c895ac01569e31374953d8747c485238f50cc8a9a"
+      "output_sha256": "e4c3475566b483c2efffe6b15e5afb8c1bb8c535a579893e1071fc85fc34012d"
     },
     "too_large": {
-      "lowered": 0,
-      "expected": 0,
+      "lowered": 1,
+      "expected": 1,
       "input_sha256": "4fbdb11867ce1715b2a2d98ebd6295c57541a83d024f2ad5a479501ced33c686",
-      "output_sha256": "6d504c46e03e41afe3245f213dbde6b89a784255fcdc6b3b4ea01ee285f5f57c"
+      "output_sha256": "f3e7f3607d0c73160c2dbb4c8017cd682b6433de52b590dbbc9720d322d21f04"
     },
     "unbounded": {
-      "lowered": 0,
-      "expected": 0,
+      "lowered": 1,
+      "expected": 1,
       "input_sha256": "27d8b9ef6bce620434acfa8780487fb07b40967db8b42d8c6737a505f6cb8ef2",
-      "output_sha256": "0b320c0f290cae96bcaa1fd53ebe599c153971dbe6fb45a01043568d4b9abe78"
+      "output_sha256": "c91c2c4b20bb0eb8bde4037dc481d3eba0c5e9ca8e4f4e7755b892209446e38b"
+    },
+    "unbounded_strict": {
+      "lowered": 1,
+      "expected": 1,
+      "input_sha256": "faedc60399510c6eae2534e4cf947f39d83cfaaa9a665e3cad7902be22ab6e29",
+      "output_sha256": "1229ac17a1a327adb108de5d0999812d6ee9dfd582e24497e0bf571d5ff2d66a"
     },
     "signed_threshold": {
       "lowered": 0,
@@ -137,5 +143,5 @@
     }
   },
   "semantic_boundary_checks": 864,
-  "source_sha256": "2d650558e9b7a3e4ec966639938d02f1917f5a06a58fff06b74c1971517f85aa"
+  "source_sha256": "c25b6326e3574a69ec4644ec41e59dee584bfcece2bf646e2b80931d22a0b166"
 }

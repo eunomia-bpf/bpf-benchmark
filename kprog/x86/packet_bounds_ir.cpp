@@ -1203,9 +1203,13 @@ int main(int argc,char **argv) {
       if (!inverse && !inclusive && predicate!=ICmpInst::ICMP_SLT && predicate!=ICmpInst::ICMP_ULT) continue;
       if (inclusive) { if (size.isMaxValue()) continue; ++size; }
       // A bounded unsigned register threshold carries the same lower-bound
-      // fact as a constant. Keep unknown/large offsets out of packet ALU;
-      // the stock verifier tracks direct packet ranges below 64 KiB.
-      if (!constant && size.ugt(65535)) continue;
+      // fact as a constant. The stock verifier tracks direct packet ranges
+      // below 64 KiB, so a threshold whose bits are unknown (a config word
+      // read from a frozen map) enters the bound as threshold & 0xffff: the
+      // masked extent never exceeds the threshold, so the fact stays implied
+      // by the original predicate, and the verifier folds the mask on the
+      // load-time constant.
+      bool masked=!constant && size.ugt(65535);
       IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
       auto *start=difference->getOperand(1),*finish=difference->getOperand(0);
       if (headlen) {
@@ -1217,6 +1221,7 @@ int main(int argc,char **argv) {
       }
       Value *extent=constant?ConstantInt::get(context,size.zextOrTrunc(64)):
           builder.CreateZExtOrTrunc(threshold,builder.getInt64Ty());
+      if (masked) extent=builder.CreateAnd(extent,builder.getInt64(65535),"packet_extent");
       if (!constant && inclusive) extent=builder.CreateAdd(extent,builder.getInt64(1));
       auto *bound=builder.CreateAdd(start,extent,"packet_bound");
       // The original scalar predicate retains wrap/overflow behavior. On an
