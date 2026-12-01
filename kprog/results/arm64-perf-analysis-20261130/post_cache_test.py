@@ -17,6 +17,9 @@ class CacheTests(unittest.TestCase):
    @staticmethod
    def specialize(native,entry,context,output,linker):
     with parent.calls.open('a') as f:f.write(native.decode()+'\n')
+    assert not output.exists(),'producer contract: output directory must be absent'
+    if native==b'early':raise RuntimeError('fails before creating the output directory')
+    output.mkdir(mode=0o700)
     if native==b'fail':
      (output/'commands.jsonl').write_text('compiler stderr: known failure\n')
      (output/'large-partial').write_bytes(b'x'*4096)
@@ -41,6 +44,7 @@ class CacheTests(unittest.TestCase):
   self.assertEqual((failed['cache'],again['cache']),('miss','hit'));self.assertEqual(failed['error'],again['error'])
   self.assertIn('compiler stderr: known failure',again['error']);self.assertEqual(self.calls.read_text().splitlines(),['P','fail'])
   self.assertEqual(list((self.cache/failed['key']/'generated').iterdir()),[])
+  early,out=self.load('early',b'early');self.assertIn('fails before creating',early['error']);self.assertEqual(list(out.iterdir()),[])
  def test_generate_post_protocol_rebinds_without_live_ids_in_key(self):
   native=self.root/'native.o';native.write_bytes(b'P');metadata=self.root/'metadata.json'
   envelope=copy.deepcopy(CONTEXT);envelope['maps'].append(dict(envelope['maps'][0],name='second',map_id=1))

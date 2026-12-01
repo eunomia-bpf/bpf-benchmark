@@ -379,7 +379,6 @@ def cached_post(arch, native, entry, context, identities, output, linker, cache)
             for stale in cache.glob('.build-'+key+'-*'): shutil.rmtree(stale)
             with tempfile.TemporaryDirectory(prefix='.build-'+key+'-', dir=cache) as temporary:
                 job = Path(temporary); generated = job/'generated'
-                generated.mkdir()
                 error = ''
                 with (job/'generation.log').open('w') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                     try:
@@ -390,7 +389,8 @@ def cached_post(arch, native, entry, context, identities, output, linker, cache)
                         if commands.exists(): error += '\ncommands.jsonl:\n' + commands.read_text()
                         log.write(error)
                         # Failed compiler intermediates can be gigabytes; keep diagnostics.
-                        shutil.rmtree(generated); generated.mkdir()
+                        shutil.rmtree(generated, ignore_errors=True)
+                if error: generated.mkdir()
                 (job/'result.json').write_text(json.dumps(dict(origin=str(generated), error=error)))
                 (job/'source-identities.json').write_text(json.dumps(identities, sort_keys=True))
                 fcntl.flock(gate, fcntl.LOCK_EX)
