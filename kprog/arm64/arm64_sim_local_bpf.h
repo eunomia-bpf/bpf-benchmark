@@ -319,7 +319,7 @@ static volatile union {
 	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
 	volatile __u64 __a64_stack_payload[ARM64_SIM_STACK_PAYLOAD_WORDS]; \
 	__u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)] __attribute__((aligned(8))) = {0};\
-	__s64 __a64_sp = 0
+	volatile __s64 __a64_sp = 0
 #else
 #define ARM64_SIM_L_DECLARE_STACK()                                         \
 	ARM64_SIM_L_DECLARE_STACK_POINTERS();                       \
@@ -329,7 +329,7 @@ static volatile union {
 	} __a64_stack;                                            \
 	__u64 __a64_stack_payload[KPROG_ARM64_STACK_WORDS(1U)];            \
 	__u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(1U)] __attribute__((aligned(8))) = {0};     \
-	__s64 __a64_sp = 0
+	volatile __s64 __a64_sp = 0
 #endif
 
 #define ARM64_SIM_L_VECTOR_LO(INDEX) (__a64_vectors[(INDEX)].lo)
