@@ -50,3 +50,22 @@ Stock-verifier loads of the regenerated B (x86 and arm64 Cilium, OTel), the
 compare-memory ctx site, the spilled-stack-pointer range group (4 programs, the
 largest generator-side group), and the 5-program scalar group, which needs an
 operator decision on direct kernel loads versus the probe-read route.
+
+## Update: scalar group is a P-side finding; context rule reaches compare-memory
+
+Coordinator decision 2026-12-01: B stays faithful to P. Fixed loads in B are
+plain loads because P's are plain loads, and the native path has no
+exception-table fixups, so the refusal of a direct load from a scalar kernel
+pointer (read_task_struct, perf_unwind_stop, perf_unwind_perl,
+native_tracer_entry, the null store of perf_unwind_ruby, and the `mov rdi,
+[rdi+0xa0]` read of custom__generic) is a finding about P. The probe-read
+route stays removed. A P-side change (fault fixups for inline kernel reads on
+arm64) is a later task.
+
+The context-displacement rule now also covers the ALU/compare-memory read
+(`cmp QWORD PTR [rbx+0xa0],imm`, READ_MEM_VALUE) arm in x86_sim_local_bpf.h:
+custom__generic's B loads `r1 = *(u64 *)(r2 + 0xa0)` where it had
+`r1 = r2; r1 += 0xa0; r1 = *(u64 *)(r1 + 0x0)`. check_ctx_displacement.py
+regenerates the three retained requests and asserts the refused shapes are
+gone (29 direct context loads in custom__generic) while perf_unwind_php still
+generates. custom__generic still ends in the scalar group above.

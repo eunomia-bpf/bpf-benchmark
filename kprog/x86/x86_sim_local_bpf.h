@@ -1508,10 +1508,10 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			break;                                           \
 		case KPROG_X86_MEM_SRC_ABI_PTR_LOAD:                     \
 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)       \
-				__x86_l_value = KPROG_X86_MEM_LOAD_FIXED( \
+				__x86_l_value = X86_SIM_L_FIXED_LOAD_RAW( \
 					__x86_l_base_ptr, (STORE_DISP) ?   \
 					x86_store_imm_disp(IMM) : x86_simm(IMM), \
-					__x86_l_read_mem_width);         \
+					__x86_l_read_mem_width, X86_SIM_TAG_ABI); \
 			else __x86_l_value = (__u64)(long)X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
 			break;                                           \
 		default:                                                 \
