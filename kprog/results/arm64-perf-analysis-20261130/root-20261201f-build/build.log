@@ -1,0 +1,26 @@
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/image-arm64; flock -x 9; cmake --build /workspaces/repository/runner/build-arm64-llvmbpf --target native_loader_shared native_loader -j2
+gmake[1]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[ 40%] Built target native_loader_packet_bounds
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+Native post service component: /workspaces/repository/vendor/build/native-bpf/arm64/stage/kprog-service files 303
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[ 40%] Built target native_loader_post_service
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[100%] Built target native_loader_shared
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[3]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Entering directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[4]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+[100%] Built target native_loader
+gmake[3]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[2]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
+gmake[1]: Leaving directory '/workspaces/repository/runner/build-arm64-llvmbpf'
