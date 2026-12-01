@@ -3,7 +3,10 @@
  * facts the cells carry: a saved typed pointer reads back with its tag and
  * value, neighbouring cells in the same tag word and in the next tag word stay
  * independent, any scalar write overlapping the word drops the type (the
- * pointer slot is then unreachable), and a clear drops every cell.
+ * pointer slot is then unreachable), a clear drops every cell, and a word the
+ * generator leaves out of X86_SIM_STACK_VALUE_WORDS (a store whose source can
+ * only be a scalar gets no cell) neither saves a fact nor disturbs its
+ * neighbours in the same tag word.
  *
  *   cc -O1 -I../../vendor/libbpf/include/uapi -I../../vendor/libbpf/src -I../.. \
  *      oracles/test_x86_stack_cell_tags_host.c -o /tmp/cell-tags && /tmp/cell-tags
@@ -81,6 +84,25 @@ int main(void)
     X86_SIM_L_STACK_VALUES_CLEAR();
     a = READ(1); b = READ(3);
     CHECK(a.tag == X86_SIM_TAG_SCALAR && b.tag == X86_SIM_TAG_SCALAR);
+
+    /* Words 0, 2 and 10 are dropped cells: a save there is not kept, their
+     * reads stay scalar, and erasing them leaves the listed neighbours. */
+    SAVE(1, &target[0], X86_SIM_TAG_MAP_VALUE);
+    SAVE(3, &target[1], X86_SIM_TAG_STACK);
+    SAVE(0, &target[2], X86_SIM_TAG_MAP_VALUE);
+    SAVE(2, &target[2], X86_SIM_TAG_CODE);
+    SAVE(10, &target[2], X86_SIM_TAG_PACKET);
+    a = READ(1); b = READ(3);
+    struct x86_sim_stack_value z0 = READ(0), z2 = READ(2), z10 = READ(10);
+    CHECK(z0.tag == X86_SIM_TAG_SCALAR && z0.pointer == 0);
+    CHECK(z2.tag == X86_SIM_TAG_SCALAR && z2.pointer == 0);
+    CHECK(z10.tag == X86_SIM_TAG_SCALAR && z10.pointer == 0);
+    CHECK(a.tag == X86_SIM_TAG_MAP_VALUE && a.pointer == &target[0]);
+    CHECK(b.tag == X86_SIM_TAG_STACK && b.pointer == &target[1]);
+    X86_SIM_L_STACK_VALUES_ERASE(2U * 8U, X86_WIDTH_64);
+    X86_SIM_L_STACK_VALUES_ERASE_BYTES(10U * 8U, 8U);
+    a = READ(1); b = READ(3);
+    CHECK(a.tag == X86_SIM_TAG_MAP_VALUE && b.tag == X86_SIM_TAG_STACK);
 
     if (failures) return 1;
     puts("x86 stack cell tags ok");
