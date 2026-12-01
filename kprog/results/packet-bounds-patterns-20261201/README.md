@@ -118,3 +118,28 @@ comparison shapes. Candidate memberships: ARM 27 constant, 4 register-threshold,
 facts are diagnostic only, never generator admission rules or CFG proofs.
 No direct public data_end +80 read was observed in the retained failure-prefix
 traces on either ISA; those traces do not cover every path in the whole B.
+
+## CB bookkeeping between packet captures and use
+
+The tail_ipv4_policy native prefix compares headlen with 34, then writes
+four and eight bytes of CB state before using the packet pointer. The common
+freshness walk previously recognized only the four-byte byte-store template.
+It now recognizes the same exact simulator template for 1/2/4/8-byte stores
+when every written byte stays inside this entry context's public CB array.
+Other contexts, crossing writes, packet-field writes, changed shifts and
+unsupported widths remain mutation barriers. This preserves packet facts
+across the same source bookkeeping on both ISAs without changing native P.
+
+The actual native slice lowers one headlen predicate and unifies one data
+reload. The endpoint suite passes 33 cases (13 positive, 20 negative), with
+explicit live-reload assertions for the CB cases. The 18 register-span and
+14 entry-pattern checks also pass. These are offline generation/IR checks;
+no historical full-request acceptance, guest, target or performance result is
+claimed. Build output stays in the canonical host compiler directory.
+
+The refusal census now follows non-flag-setting instructions between CMP
+and its conditional branch, and excludes manifest candidates with a different
+program type. Candidate memberships become ARM 29 constant / 4 register /
+12 computed-end comparisons, and x86 30 / 9 / 18. The 39/45 historical refusal
+rows and 21/24 ambiguous-or-unresolved identities are unchanged. These counts
+overlap and are not repaired-program counts.

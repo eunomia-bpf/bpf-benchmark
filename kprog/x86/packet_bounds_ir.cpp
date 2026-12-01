@@ -594,12 +594,22 @@ static bool skb_cb_store(CallBase *call,InlineAsm *assembly) {
       origin(call->getArgOperand(0))==function->getArg(0) &&
       call->getArgOperand(1)->getType()->isIntegerTy(64) &&
       !assembly->isAlignStack() && !assembly->canThrow()) return true;
-  if (call->arg_size()!=6 || !call->getType()->isIntegerTy(64) ||
-      assembly->getConstraintString()!="=&r,r,r,i,i,i,i,~{memory}" ||
-      assembly->getAsmString()!="$0 = $2\n*(u8 *)($1 + $3) = $0\n$0 >>= 8\n*(u8 *)($1 + $4) = $0\n$0 >>= 8\n*(u8 *)($1 + $5) = $0\n$0 >>= 8\n*(u8 *)($1 + $6) = $0" ||
+  if (call->arg_size()<3) return false;
+  unsigned bytes=call->arg_size()-2;
+  if (bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) return false;
+  std::string text="$0 = $2",constraints="=&r,r,r";
+  for (unsigned byte=0;byte<bytes;++byte) {
+    if (byte) text+="\n$0 >>= 8";
+    text+="\n*(u8 *)($1 + $"+std::to_string(byte+3)+") = $0";
+    constraints+=",i";
+  }
+  constraints+=",~{memory}";
+  if (!call->getType()->isIntegerTy(64) ||
+      assembly->getConstraintString()!=constraints || assembly->getAsmString()!=text ||
       origin(call->getArgOperand(0))!=function->getArg(0) ||
+      !call->getArgOperand(1)->getType()->isIntegerTy(64) ||
       assembly->isAlignStack() || assembly->canThrow()) return false;
-  for (unsigned index=2;index<6;++index) {
+  for (unsigned index=2;index<bytes+2;++index) {
     auto *offset=dyn_cast<ConstantInt>(call->getArgOperand(index));
     if (!offset || offset->getValue().getActiveBits()>64 ||
         offset->getZExtValue()<offsetof(__sk_buff,cb) ||

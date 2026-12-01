@@ -1,0 +1,35 @@
+{
+  "lowered": 1,
+  "data_reloads_unified": 1,
+  "expected_unified": 1,
+  "original_slice": [
+    {
+      "pc": "0x8a6c",
+      "instruction": "ldp w8, w9, [x0, #112]"
+    },
+    {
+      "pc": "0x8a74",
+      "instruction": "mov x19, x0"
+    },
+    {
+      "pc": "0x8a78",
+      "instruction": "sub w8, w8, w9"
+    },
+    {
+      "pc": "0x8a84",
+      "instruction": "cmp w8, #0x22"
+    },
+    {
+      "pc": "0x8a8c",
+      "instruction": "str wzr, [x0, #48]"
+    },
+    {
+      "pc": "0x8a90",
+      "instruction": "str xzr, [x0, #56]"
+    }
+  ],
+  "input_sha256": "e5043cb36cefa4ee3a4b88f4f14457c3d897bc819d0cef418e2dadb94aa1108c",
+  "native_object_sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
+  "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=1\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=445\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n",
+  "scope": "Actual tail_ipv4_policy LDP/SUB/CMP and 4/8-byte CB stores, diagnostic slice with relocated labels and direct return after first read. No full P/verifier/target execution."
+}

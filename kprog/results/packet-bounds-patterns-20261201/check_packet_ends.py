@@ -6,6 +6,13 @@ RAW=Path('/workspaces/kprog-raw/perf/packet-bounds-patterns-20261201')
 TMP=Path('/var/tmp/kprog-tmp/perf/packet-bounds-patterns-20261201/ends')
 TMP.mkdir(parents=True,exist_ok=True)
 TOOL=ROOT/'runner/build-llvmbpf/native_loader/packet-bounds'
+def cb_store(width,offset=48,context='%ctx',broken=False):
+ code='$0 = $2';constraints='=&r,r,r';args=[f'ptr {context}','i64 0']
+ for byte in range(width):
+  if byte:code+=chr(92)+'0A$0 >>= '+('7' if broken else '8')
+  code+=chr(92)+'0A*(u8 *)($1 + $'+str(byte+3)+') = $0'
+  constraints+=',i';args.append('i64 '+str(offset+byte))
+ return '%cb = call i64 asm sideeffect "'+code+'", "'+constraints+',~{memory}"('+', '.join(args)+')'
 cases={
  'fresh':{},'commuted':dict(commute=True),'frozen_registers':dict(frozen=True),
  'fresh_after_helper':dict(before='call void @mutate(ptr %ctx)'),
@@ -13,6 +20,17 @@ cases={
  'pull_data_barrier':dict(middle='%pull = call i64 inttoptr (i64 39 to ptr)(ptr %ctx, i32 34)',expected=0),
  'store_bytes_barrier':dict(middle='%store = call i64 inttoptr (i64 9 to ptr)(ptr %ctx, i32 0, ptr %other, i32 4, i64 0)',expected=0),
  'tail_transfer_barrier':dict(middle='%tail = call i64 inttoptr (i64 12 to ptr)(ptr %ctx, ptr %other, i32 0)',expected=0),
+ 'cb_u8':dict(middle=cb_store(1)),
+ 'cb_u16':dict(middle=cb_store(2)),
+ 'cb_u32':dict(middle=cb_store(4)),
+ 'cb_u64':dict(middle=cb_store(8)),
+ 'cb_last_valid_byte':dict(middle=cb_store(8,60)),
+ 'cb_before_start':dict(middle=cb_store(1,47),expected=0),
+ 'cb_crosses_end':dict(middle=cb_store(8,61),expected=0),
+ 'cb_other_context':dict(middle=cb_store(8,48,'%other'),expected=0),
+ 'cb_wrong_template':dict(middle=cb_store(8,48,broken=True),expected=0),
+ 'cb_wrong_width':dict(middle=cb_store(3),expected=0),
+ 'cb_packet_field':dict(middle=cb_store(4,76),expected=0),
  'private_store':dict(middle='%slot = alloca i64\nstore i64 9, ptr %slot'),
  'stale_after_helper':dict(middle='call void @mutate(ptr %ctx)',expected=0),
  'stale_data_only':dict(after_data='call void @mutate(ptr %ctx)',expected=0),
@@ -57,7 +75,8 @@ entry:
  args='%wide, '+start if c.get('commute') else start+', %wide'
  if c.get('wide'):
   preamble=preamble.replace(' %headlen = sub i32 '+difference, ' %headlen = sub i64 %length64, %nonlinear64').replace(" %wide = zext i32 %headlen to i64", " %wide = and i64 %headlen, "+str(c.get('mask',18446744073709551615)))
- text=preamble+f' %end = add i64 {args}\n ret i64 %end\n}}\n'
+ preamble+=' %reload = call i64 asm sideeffect "$0 = *(u32 *)($1 + $2)", "=r,r,i,~{memory}"(ptr %ctx, i64 76)\n'
+ text=preamble+f' %end = add i64 {args}\n %answer = add i64 %end, %reload\n ret i64 %answer\n}}\n'
  source=TMP/(name+'.ll');source.write_text(text)
  out=TMP/(name+'.bc')
  run=subprocess.run([str(TOOL),str(source),'-o',str(out)],stdin=subprocess.DEVNULL,capture_output=True,text=True)
@@ -66,6 +85,8 @@ entry:
  assert f'native SKB packet endpoints canonicalized={expected}\n' in run.stderr,(name,run.stderr)
  listing=subprocess.check_output(['llvm-dis-18',str(out),'-o','-'],text=True)
  assert ('%native_packet_end =' in listing)==bool(expected),name
+ if name.startswith('cb_'):
+  assert f'packet data reload values unified={expected}\n' in run.stderr,(name,run.stderr)
  results[name]=dict(expected=expected,source_sha256=hashlib.sha256(text.encode()).hexdigest(),
   lowered_ir_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),diagnostic=run.stderr)
  # Preserve compact exact source/rewrite text and diagnostics as durable raw,
@@ -81,6 +102,6 @@ for length in [0,1,13,14,34,65535,2**32-1]:
    assert data+((length-nonlinear)&0xffffffff)==data+length-nonlinear
 report=dict(cases=results,tool_sha256=hashlib.sha256(TOOL.read_bytes()).hexdigest(),
  source_sha256=hashlib.sha256((ROOT/'kprog/x86/packet_bounds_ir.cpp').read_bytes()).hexdigest(),
- raw=str(RAW),scope='22 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
+ raw=str(RAW),scope='33 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
 (HERE/'packet-end-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(cases=len(results),rewritten=sum(v['expected'] for v in results.values()))))

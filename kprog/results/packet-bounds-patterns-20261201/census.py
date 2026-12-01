@@ -58,8 +58,12 @@ def register_shapes(body):
     events.append(dict(pattern='computed_end',pc=hex(insn.addr),native=insn.raw,prior_calls=prior_calls.copy()))
    elif left in {'data','position'}:facts[reg(args[0])]='position'
   if op=='cmp' and len(args)==2 and i+1<len(body):
-   following=body[i+1]
-   if following.mnemonic not in {'b.cs','b.hs','b.cc','b.lo','b.hi','b.ls'}:continue
+   following=None
+   for later in body[i+1:]:
+    if later.mnemonic.startswith('b.'):
+     following=later;break
+    if later.mnemonic in {'cmp','cmn','ccmp','ccmn','tst','adds','subs','ands','bics','bl','blr','b','br','ret'}:break
+   if following is None or following.mnemonic not in {'b.cs','b.hs','b.cc','b.lo','b.hi','b.ls'}:continue
    left,right=old.get(reg(args[0])),old.get(reg(args[1]))
    if left=='headlen':
     events.append(dict(pattern='constant_headlen' if args[1].startswith('#') else 'register_headlen',
@@ -93,7 +97,7 @@ for isa,rows in selected.items():
  for row in rows:
   candidates=[];unresolved=[]
   for entry in manifest['objects']:
-   if entry['program']!=row['name']:continue
+   if entry['program']!=row['name'] or ('prog_type' in entry and entry['prog_type']!=row['prog_type']):continue
    if 'symbol' not in entry:unresolved.append(entry);continue
    record=patterns[entry['native_object'],entry['symbol']]
    if record not in candidates:candidates.append(record)

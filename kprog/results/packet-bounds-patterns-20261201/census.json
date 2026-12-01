@@ -15,11 +15,10 @@
       "pattern_membership": {
         "constant_headlen_before_call": 8,
         "entry_immediate_data_load": 4,
-        "listing_constant_headlen": 27,
+        "listing_constant_headlen": 29,
         "constant_headlen_after_call": 16,
         "listing_guard_or_end_after_call": 26,
         "manifest_symbol_unresolved": 6,
-        "nonadjacent_or_non_headlen_guard_requires_request": 2,
         "listing_computed_end": 12,
         "listing_computed_end_comparison": 12,
         "listing_register_headlen": 4
@@ -36,12 +35,11 @@
         "constant_headlen_after_call": 17,
         "listing_computed_end": 18,
         "listing_computed_end_comparison": 18,
-        "listing_constant_headlen": 28,
+        "listing_constant_headlen": 30,
         "listing_guard_or_end_after_call": 32,
         "constant_headlen_before_call": 6,
         "entry_immediate_data_load": 2,
-        "listing_register_headlen": 9,
-        "nonadjacent_or_non_headlen_guard_requires_request": 2
+        "listing_register_headlen": 9
       },
       "ambiguous_or_unresolved": 24
     }
@@ -828,11 +826,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -1527,7 +1520,7 @@
       "verifier_sha256": "19488b3585744b800d78b1e86677c1bf30f3031c954fdd924098568065dfd115",
       "public_data_end_seen": false,
       "candidate_patterns": [
-        "nonadjacent_or_non_headlen_guard_requires_request"
+        "listing_constant_headlen"
       ],
       "candidates": [
         {
@@ -1535,7 +1528,14 @@
           "symbol": "tail_ipv4_policy",
           "sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
           "headlen_guards": [],
-          "register_shapes": [],
+          "register_shapes": [
+            {
+              "pattern": "constant_headlen",
+              "pc": "0x8a84",
+              "native": "cmp w8, #0x22",
+              "prior_calls": []
+            }
+          ],
           "entry_match": null,
           "register_compares": 21
         }
@@ -1808,15 +1808,6 @@
           ],
           "entry_match": null,
           "register_compares": 7
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_nodeport_rev_dnat_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 22
         }
       ],
       "unresolved_manifest_rows": [],
@@ -3395,15 +3386,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -3460,11 +3442,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -3893,15 +3870,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -5152,15 +5120,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -5661,15 +5620,6 @@
           ],
           "entry_match": null,
           "register_compares": 7
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_nodeport_rev_dnat_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 22
         }
       ],
       "unresolved_manifest_rows": [],
@@ -5726,11 +5676,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -5758,7 +5703,7 @@
       "verifier_sha256": "916a7edd69c1144ee6c87f573d4fa09d6a2fb00efed2be96d158929902b49e2d",
       "public_data_end_seen": false,
       "candidate_patterns": [
-        "nonadjacent_or_non_headlen_guard_requires_request"
+        "listing_constant_headlen"
       ],
       "candidates": [
         {
@@ -5766,7 +5711,14 @@
           "symbol": "tail_ipv4_policy",
           "sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
           "headlen_guards": [],
-          "register_shapes": [],
+          "register_shapes": [
+            {
+              "pattern": "constant_headlen",
+              "pc": "0x8a84",
+              "native": "cmp w8, #0x22",
+              "prior_calls": []
+            }
+          ],
           "entry_match": null,
           "register_compares": 21
         }
@@ -6775,11 +6727,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -8338,11 +8285,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -8566,15 +8508,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -9649,7 +9582,7 @@
       "verifier_sha256": "ce8ca8137e1f836a0d8cf38bee61e3c706d870407e478152b69cc8bd019695e9",
       "public_data_end_seen": false,
       "candidate_patterns": [
-        "nonadjacent_or_non_headlen_guard_requires_request"
+        "listing_constant_headlen"
       ],
       "candidates": [
         {
@@ -9657,7 +9590,14 @@
           "symbol": "tail_ipv4_policy",
           "sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
           "headlen_guards": [],
-          "register_shapes": [],
+          "register_shapes": [
+            {
+              "pattern": "constant_headlen",
+              "pc": "0x8a84",
+              "native": "cmp w8, #0x22",
+              "prior_calls": []
+            }
+          ],
           "entry_match": null,
           "register_compares": 21
         }
@@ -10896,11 +10836,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -12504,15 +12439,6 @@
           ],
           "entry_match": null,
           "register_compares": 7
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_nodeport_rev_dnat_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 22
         }
       ],
       "unresolved_manifest_rows": [],
@@ -13258,15 +13184,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -13323,11 +13240,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -13632,15 +13544,6 @@
           ],
           "entry_match": null,
           "register_compares": 7
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_nodeport_rev_dnat_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 22
         }
       ],
       "unresolved_manifest_rows": [],
@@ -13697,11 +13600,6 @@
           "native_object": "bpf_wireguard.native.o",
           "program": "tail_nodeport_n",
           "source_map_prefix": "cilium_calls_wi"
-        },
-        {
-          "native_object": "bpf_xdp.native.o",
-          "prog_type": 6,
-          "program": "tail_nodeport_n"
         }
       ],
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
@@ -15440,15 +15338,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -17202,7 +17091,7 @@
       "verifier_sha256": "a80a106126dcf7935db0f1797c4e2595278bb646f4281f92947edab4398f2d05",
       "public_data_end_seen": false,
       "candidate_patterns": [
-        "nonadjacent_or_non_headlen_guard_requires_request"
+        "listing_constant_headlen"
       ],
       "candidates": [
         {
@@ -17210,7 +17099,14 @@
           "symbol": "tail_ipv4_policy",
           "sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
           "headlen_guards": [],
-          "register_shapes": [],
+          "register_shapes": [
+            {
+              "pattern": "constant_headlen",
+              "pc": "0x8a84",
+              "native": "cmp w8, #0x22",
+              "prior_calls": []
+            }
+          ],
           "entry_match": null,
           "register_compares": 21
         }
@@ -17787,15 +17683,6 @@
           ],
           "entry_match": null,
           "register_compares": 0
-        },
-        {
-          "object": "bpf_xdp.native.o",
-          "symbol": "tail_no_service_ipv4",
-          "sha256": "e66c8a12578e05a7a567f72babbbb2f804f707676df6f67bcd5943a43b3add0a",
-          "headlen_guards": [],
-          "register_shapes": [],
-          "entry_match": null,
-          "register_compares": 40
         }
       ],
       "unresolved_manifest_rows": [],
@@ -18654,7 +18541,7 @@
       "identity_scope": "Exact run source ID/tag; current manifest candidates by exact program field. Multiple objects/source_map_prefixes are not disambiguated by truncated kernel name. No historical full-request identity inferred."
     }
   ],
-  "reader_sha256": "c1d867b852699ccdc59c54d867e8883522d4141ae100c5d22511aba6c120b1fc",
+  "reader_sha256": "9530d22ebe0e5c2a97465e4eb9737c11a8939b829534fd183dcaf3ab44fe25c8",
   "register_shape_scope": "Linear syntactic register facts only; may cross joins. Diagnostic membership, never a generator admission condition or historical request identity.",
   "scope": "All 39 ARM and 45 x86 retained refusals, identity/error tails preserved. Pattern memberships overlap and describe explicit current-native manifest candidates, not exact lost historical requests. Nonadjacent/dynamic/computed end guards and helper/tail epochs remain open where not matched. No target execution or root change."
 }
