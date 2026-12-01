@@ -33,17 +33,17 @@ private theorem headEnv_width (reached : CC.TempEnv) (cell : CC.Block)
   exact width
 
 /-- The temporaries after the second read of the pair load. -/
-noncomputable def secondEnv (reached : CC.TempEnv) (tagCell regCell ctx result : CC.Block)
-    (ofs resultOfs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (resultEnv (headEnv reached tagCell) regCell ctx ofs result resultOfs).set ___a64_pm_v1__1 (.Vptr result resultOfs)
+noncomputable def secondEnv (reached : CC.TempEnv) (tagCell regCell ctx : CC.Block) (result : CC.Integers.Int64)
+    (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
+  (resultEnv (headEnv reached tagCell) regCell ctx ofs result).set ___a64_pm_v1__1 (.Vlong result)
 
 /-- From the second-read statement with two slots, high offset 8 and width 8:
 address offset 8, the tag-1 read of register 19, the ABI-context source, the XDP
 route and the context access of the second read (data_end, same dynamic adapter
 outcome and trace), up to the statements after the second read. -/
 theorem second_read (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem)
-    (tagTable tagCell xdpBlock cellsTable regCell ctx hb result : CC.Block)
-    (ofs resultOfs : CC.Integers.Ptrofs) (k : CC.Cont) (trace : CC.Trace)
+    (tagTable tagCell xdpBlock cellsTable regCell ctx hb : CC.Block) (result : CC.Integers.Int64)
+    (ofs : CC.Integers.Ptrofs) (k : CC.Cont) (trace : CC.Trace)
     (tagBinding : e.get ___a64_tag_cells = some (tagTable,CC.tarray (CC.tptr CC.tuchar) 31))
     (tagSlot : CC.Mem.load .Mint64 memory tagTable 152 = some (.Vptr tagCell 0))
     (tag : CC.Mem.load .Mint8unsigned memory tagCell 0 = some (.Vint 1))
@@ -59,17 +59,17 @@ theorem second_read (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem)
     (hi : le.get ___a64_pm_hi__1 = some (.Vint 8))
     (width : le.get ___a64_l_width__6 = some (.Vint 8))
     (outcome : CC.externalCall Arm64CiliumCallerContext.effect ge.genv_genv.toSenv
-      [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)] memory trace (.Vptr result resultOfs) supplied) :
+      [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)] memory trace (.Vlong result) supplied) :
     ∃ reached, CC.Star (CC.Step2 ge) (.State procedure rest k e le memory) trace
-      (.State procedure afterSecond k e (secondEnv reached tagCell regCell ctx result ofs resultOfs) supplied) ∧
+      (.State procedure afterSecond k e (secondEnv reached tagCell regCell ctx result ofs) supplied) ∧
       reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧ reached.get ___a64_l_width__6 = some (.Vint 8) ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧ reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by
   obtain ⟨n1,reached,r1,fw,fv0,fs,fh⟩ := Arm64CiliumCallerConfigLdpSecondHead.head e le memory tagTable tagCell xdpBlock k
     tagBinding tagSlot tag xdpBinding xdpRead slots hi width
   have run := Arm64CiliumCallerConfigLdpSecondXdpCall.execute e (headEnv reached tagCell) memory supplied cellsTable regCell ctx hb result
-    ofs resultOfs (.Kloop1 xdp .Sbreak (.Kseq setV0 (loopCont k))) trace cellsBinding cellsSlot stored
+    ofs (.Kloop1 xdp .Sbreak (.Kseq setV0 (loopCont k))) trace cellsBinding cellsSlot stored
     helperBinding helperRead (headEnv_off reached tagCell) (headEnv_width reached tagCell fw) unshadowed outcome
-  obtain ⟨n3,r3⟩ := done e (resultEnv (headEnv reached tagCell) regCell ctx ofs result resultOfs) supplied (.Vptr result resultOfs) k
+  obtain ⟨n3,r3⟩ := done e (resultEnv (headEnv reached tagCell) regCell ctx ofs result) supplied (.Vlong result) k
     (CC.PTree.gss _ _ _)
   refine ⟨reached,?_,fv0,fw,fs,fh⟩
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil,secondEnv] using

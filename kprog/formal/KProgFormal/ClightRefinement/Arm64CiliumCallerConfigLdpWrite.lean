@@ -147,13 +147,13 @@ theorem source :
 
 /-- Route bit 1 set: X9 receives the pointer value and its tag through the original pointer writer. -/
 theorem low_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
-    (entry sp wordTable tagTable wordCell tagCell b : CC.Block) (o : CC.Integers.Ptrofs) (oldSP : CC.Val)
+    (entry sp wordTable tagTable wordCell tagCell : CC.Block) (b : CC.Integers.Int64) (oldSP : CC.Val)
     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr))
     (free : e.get _kprog_arm64_program_write_pointer = none)
     (mask : le.get ___a64_pm_mask__1 = some (.Vlong (3#64)))
-    (value : le.get ___a64_pm_v0__1 = some (.Vptr b o))
+    (value : le.get ___a64_pm_v0__1 = some (.Vlong b))
     (tag : le.get ___a64_pm_t0__1 = some (.Vint (2#32)))
-    (effect : Stores memory wordCell tagCell (.Vptr b o) 2)
+    (effect : Stores memory wordCell tagCell (.Vlong b) 2)
     (spPointer : CC.Mem.load .Mint64 memory entry 40 = some (.Vptr sp 0))
     (spRead : CC.Mem.load .Mint64 memory sp 0 = some oldSP)
     (wordRoot : CC.Mem.load .Mint64 memory entry 0 = some (.Vptr wordTable 0))
@@ -170,7 +170,7 @@ theorem low_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       rfl)) (.refl _)
   have argsEval : CC.doEvalExprlist ge e le memory lowArgs
       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tptr CC.tvoid,CC.tuchar] =
-      some (Arm64PointerWrite.valueArguments entry 9 (.Vptr b o) 2) := by
+      some (Arm64PointerWrite.valueArguments entry 9 (.Vlong b) 2) := by
     simp only [lowArgs,entryType,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,entryBinding,value,tag]
     rfl
   have body := helper effect entry sp wordTable tagTable oldSP 9 spPointer spRead wordRoot wordSlot tagRoot tagSlot
@@ -181,13 +181,13 @@ theorem low_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
 
 /-- Route bit 2 set: X8 receives the pointer value and its tag through the original pointer writer. -/
 theorem high_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
-    (entry sp wordTable tagTable wordCell tagCell b : CC.Block) (o : CC.Integers.Ptrofs) (oldSP : CC.Val)
+    (entry sp wordTable tagTable wordCell tagCell : CC.Block) (b : CC.Integers.Int64) (oldSP : CC.Val)
     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr))
     (free : e.get _kprog_arm64_program_write_pointer = none)
     (mask : le.get ___a64_pm_mask__1 = some (.Vlong (3#64)))
-    (value : le.get ___a64_pm_v1__1 = some (.Vptr b o))
+    (value : le.get ___a64_pm_v1__1 = some (.Vlong b))
     (tag : le.get ___a64_pm_t1__1 = some (.Vint (3#32)))
-    (effect : Stores memory wordCell tagCell (.Vptr b o) 3)
+    (effect : Stores memory wordCell tagCell (.Vlong b) 3)
     (spPointer : CC.Mem.load .Mint64 memory entry 40 = some (.Vptr sp 0))
     (spRead : CC.Mem.load .Mint64 memory sp 0 = some oldSP)
     (wordRoot : CC.Mem.load .Mint64 memory entry 0 = some (.Vptr wordTable 0))
@@ -204,7 +204,7 @@ theorem high_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       rfl)) (.refl _)
   have argsEval : CC.doEvalExprlist ge e le memory highArgs
       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tptr CC.tvoid,CC.tuchar] =
-      some (Arm64PointerWrite.valueArguments entry 8 (.Vptr b o) 3) := by
+      some (Arm64PointerWrite.valueArguments entry 8 (.Vlong b) 3) := by
     simp only [highArgs,entryType,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,entryBinding,value,tag]
     rfl
   have body := helper effect entry sp wordTable tagTable oldSP 8 spPointer spRead wordRoot wordSlot tagRoot tagSlot

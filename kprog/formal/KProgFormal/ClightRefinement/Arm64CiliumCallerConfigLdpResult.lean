@@ -52,16 +52,16 @@ theorem frame {before : CC.Mem} {wc tc : CC.Block} {value : CC.Val} {tag : BitVe
     (CC.Mem.load_store_other e.word chunk b o (.inl hw))
 
 /-- The word cell and the tag cell read back what the write stored. -/
-theorem readback {before : CC.Mem} {wc tc : CC.Block} {b : CC.Block} {o : CC.Integers.Ptrofs}
-    (e : Stores before wc tc (.Vptr b o) 2) (different : wc ≠ tc) :
-    CC.Mem.load .Mint64 e.after wc 0 = some (.Vptr b o) ∧
+theorem readback {before : CC.Mem} {wc tc : CC.Block} {x : CC.Integers.Int64}
+    (e : Stores before wc tc (.Vlong x) 2) (different : wc ≠ tc) :
+    CC.Mem.load .Mint64 e.after wc 0 = some (.Vlong x) ∧
     CC.Mem.load .Mint8unsigned e.after tc 0 = some (.Vint 2) :=
   ⟨(CC.Mem.load_store_other e.tag .Mint64 wc 0 (.inl different)).trans (CC.Mem.load_store_same e.word),
     CC.Mem.load_store_same e.tag⟩
 
-theorem readback3 {before : CC.Mem} {wc tc : CC.Block} {b : CC.Block} {o : CC.Integers.Ptrofs}
-    (e : Stores before wc tc (.Vptr b o) 3) (different : wc ≠ tc) :
-    CC.Mem.load .Mint64 e.after wc 0 = some (.Vptr b o) ∧
+theorem readback3 {before : CC.Mem} {wc tc : CC.Block} {x : CC.Integers.Int64}
+    (e : Stores before wc tc (.Vlong x) 3) (different : wc ≠ tc) :
+    CC.Mem.load .Mint64 e.after wc 0 = some (.Vlong x) ∧
     CC.Mem.load .Mint8unsigned e.after tc 0 = some (.Vint 3) :=
   ⟨(CC.Mem.load_store_other e.tag .Mint64 wc 0 (.inl different)).trans (CC.Mem.load_store_same e.word),
     CC.Mem.load_store_same e.tag⟩
@@ -69,10 +69,9 @@ theorem readback3 {before : CC.Mem} {wc tc : CC.Block} {b : CC.Block} {o : CC.In
 /-- After the X9 and X8 pointer writes of the pair load, the entry readers return
 X9 = (packet-data pointer, tag 2) and X8 = (packet-end pointer, tag 3) from the memory
 `effect2.after`, found through the same entry header and tables as before the writes. -/
-theorem post_gpr {supplied2 : CC.Mem} {entry wordTable tagTable wc9 tc9 wc8 tc8 result1 result2 : CC.Block}
-    {resultOfs1 resultOfs2 : CC.Integers.Ptrofs}
-    (effect1 : Stores supplied2 wc9 tc9 (.Vptr result1 resultOfs1) 2)
-    (effect2 : Stores effect1.after wc8 tc8 (.Vptr result2 resultOfs2) 3)
+theorem post_gpr {supplied2 : CC.Mem} {entry wordTable tagTable wc9 tc9 wc8 tc8 : CC.Block} {result1 : CC.Integers.Int64} {result2 : CC.Integers.Int64}
+    (effect1 : Stores supplied2 wc9 tc9 (.Vlong result1) 2)
+    (effect2 : Stores effect1.after wc8 tc8 (.Vlong result2) 3)
     (wordRoot : CC.Mem.load .Mint64 supplied2 entry 0 = some (.Vptr wordTable 0))
     (tagRoot : CC.Mem.load .Mint64 supplied2 entry 8 = some (.Vptr tagTable 0))
     (wordSlot9 : CC.Mem.load .Mint64 supplied2 wordTable 72 = some (.Vptr wc9 0))
@@ -85,9 +84,9 @@ theorem post_gpr {supplied2 : CC.Mem} {entry wordTable tagTable wc9 tc9 wc8 tc8 
     (w9t9 : wc9 ≠ tc9) (w9w8 : wc9 ≠ wc8) (w9t8 : wc9 ≠ tc8) (t9w8 : tc9 ≠ wc8) (t9t8 : tc9 ≠ tc8)
     (w8t8 : wc8 ≠ tc8) :
     Arm64EntryMemory.gpr effect2.after.nextblock effect2.after (.Vptr entry 0) 9 =
-      some (.Vptr result1 resultOfs1,.Vint 2) ∧
+      some (.Vlong result1,.Vint 2) ∧
     Arm64EntryMemory.gpr effect2.after.nextblock effect2.after (.Vptr entry 0) 8 =
-      some (.Vptr result2 resultOfs2,.Vint 3) := by
+      some (.Vlong result2,.Vint 3) := by
   have lift : ∀ b chunk o, b ≠ wc9 → b ≠ tc9 → b ≠ wc8 → b ≠ tc8 →
       CC.Mem.load chunk effect2.after b o = CC.Mem.load chunk supplied2 b o :=
     fun b chunk o h1 h2 h3 h4 => (frame effect2 b h3 h4 chunk o).trans (frame effect1 b h1 h2 chunk o)
@@ -99,7 +98,7 @@ theorem post_gpr {supplied2 : CC.Mem} {entry wordTable tagTable wc9 tc9 wc8 tc8 
   have b8 := (lift tagTable .Mint64 64 tt9w tt9t tt8w tt8t).trans tagSlot8
   have r1 := readback effect1 w9t9
   have r2 := readback3 effect2 w8t8
-  have v9 : CC.Mem.load .Mint64 effect2.after wc9 0 = some (.Vptr result1 resultOfs1) :=
+  have v9 : CC.Mem.load .Mint64 effect2.after wc9 0 = some (.Vlong result1) :=
     (frame effect2 wc9 w9w8 w9t8 .Mint64 0).trans r1.1
   have k9 : CC.Mem.load .Mint8unsigned effect2.after tc9 0 = some (.Vint 2) :=
     (frame effect2 tc9 t9w8 t9t8 .Mint8unsigned 0).trans r1.2
@@ -114,14 +113,14 @@ represent the two 8-byte physical words read from the context (the explicit agre
 `dataRep`/`endRep` between the provider results and the context bytes), and tags 2
 and 3 materialize unchanged, so the physical registers X9 and X8 are those words. -/
 theorem post_register {memory : CC.Mem} {entry : CC.Val} {frontier : CC.Block}
-    {result1 result2 : CC.Block} {resultOfs1 resultOfs2 : CC.Integers.Ptrofs}
+    {result1 : CC.Integers.Int64} {result2 : CC.Integers.Int64}
     (labels : Arm64CodeRegisters.Labels) (addresses : Arm64Registers.PointerOrigins)
     (origins : Reference.Provenance.AArch64.Origins)
     (s : Reference.AArch64.State) (profile : MemoryProfile) (address : BitVec 64)
-    (gpr9 : Arm64EntryMemory.gpr frontier memory entry 9 = some (.Vptr result1 resultOfs1,.Vint 2))
-    (gpr8 : Arm64EntryMemory.gpr frontier memory entry 8 = some (.Vptr result2 resultOfs2,.Vint 3))
-    (dataRep : Arm64Registers.ValueRep addresses (.Vptr result1 resultOfs1) (read_mem_bytes 8 address s.machine))
-    (endRep : Arm64Registers.ValueRep addresses (.Vptr result2 resultOfs2) (read_mem_bytes 8 (address+8#64) s.machine)) :
+    (gpr9 : Arm64EntryMemory.gpr frontier memory entry 9 = some (.Vlong result1,.Vint 2))
+    (gpr8 : Arm64EntryMemory.gpr frontier memory entry 8 = some (.Vlong result2,.Vint 3))
+    (dataRep : Arm64Registers.ValueRep addresses (.Vlong result1) (read_mem_bytes 8 address s.machine))
+    (endRep : Arm64Registers.ValueRep addresses (.Vlong result2) (read_mem_bytes 8 (address+8#64) s.machine)) :
     (∃ value raw tag, Arm64EntryMemory.gpr frontier memory entry 9 = some (value,.Vint (tag.setWidth 32)) ∧
       Arm64Registers.ValueRep addresses value raw ∧
       Arm64CodeRegisters.Coordinate labels origins (after s profile address) raw tag

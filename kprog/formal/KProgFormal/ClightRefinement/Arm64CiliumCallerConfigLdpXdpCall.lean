@@ -191,9 +191,9 @@ theorem call_ready (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (cell ctx : CC.Bl
 
 /-- The temporaries after the call returned the context data pointer `result`. -/
 noncomputable def resultEnv (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
-    (result : CC.Block) (resultOfs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (((callEnv le cell ctx ofs).set _t'938 (.Vptr result resultOfs)).set ___a64_xdp_value__4 (.Vptr result resultOfs)).set
-    ___a64_memory_value__4 (.Vptr result resultOfs)
+    (result : CC.Integers.Int64) : CC.TempEnv :=
+  (((callEnv le cell ctx ofs).set _t'938 (.Vlong result)).set ___a64_xdp_value__4 (.Vlong result)).set
+    ___a64_memory_value__4 (.Vlong result)
 
 private theorem callEnv_width (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (width : le.get ___a64_l_width__6 = some (.Vint (8#32))) :
@@ -206,23 +206,23 @@ private theorem callEnv_width (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.
 /-- After the call returns pointer `result`, the 64-bit read keeps it through
 both casts, skips the numeric-width adapter, ends the loop and copies it to the
 memory value. -/
-theorem finish (e : CC.Env) (le : CC.TempEnv) (supplied : CC.Mem) (cell ctx result : CC.Block)
-    (ofs resultOfs : CC.Integers.Ptrofs) (k : CC.Cont)
+theorem finish (e : CC.Env) (le : CC.TempEnv) (supplied : CC.Mem) (cell ctx : CC.Block) (result : CC.Integers.Int64)
+    (ofs : CC.Integers.Ptrofs) (k : CC.Cont)
     (width : le.get ___a64_l_width__6 = some (.Vint (8#32))) :
     ∃ n, InternalRun ge n
-      (.Returnstate (.Vptr result resultOfs)
+      (.Returnstate (.Vlong result)
         (.Kcall (some _t'938) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied)
-      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result resultOfs) supplied) := by
-  have r0 : InternalRun ge 1 (.Returnstate (.Vptr result resultOfs)
+      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result) supplied) := by
+  have r0 : InternalRun ge 1 (.Returnstate (.Vlong result)
         (.Kcall (some _t'938) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied)
       (.State procedure .Sskip (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k)))) e
-        ((callEnv le cell ctx ofs).set _t'938 (.Vptr result resultOfs)) supplied) :=
+        ((callEnv le cell ctx ofs).set _t'938 (.Vlong result)) supplied) :=
     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   obtain ⟨n,r1⟩ : ∃ n, InternalRun ge n (.State procedure .Sskip (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k)))) e
-        ((callEnv le cell ctx ofs).set _t'938 (.Vptr result resultOfs)) supplied)
-      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result resultOfs) supplied) := by
+        ((callEnv le cell ctx ofs).set _t'938 (.Vlong result)) supplied)
+      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result) supplied) := by
     ldp_walk [resultEnv] [CC.PTree.gss] [callEnv_width le cell ctx ofs width]
   exact ⟨1+n,r0.trans r1⟩
 
@@ -239,8 +239,8 @@ private theorem skipSeq (a : CC.Stmt) (k : CC.Cont) (e : CC.Env) (le : CC.TempEn
 offset 0, the guards, the context-pointer adapter call (the same dynamic
 outcome and trace, the supplied heap), the pointer kept through the casts and
 copied to the memory value. -/
-theorem execute (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem) (table cell ctx hb result : CC.Block)
-    (ofs resultOfs : CC.Integers.Ptrofs) (k : CC.Cont) (trace : CC.Trace)
+theorem execute (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem) (table cell ctx hb : CC.Block) (result : CC.Integers.Int64)
+    (ofs : CC.Integers.Ptrofs) (k : CC.Cont) (trace : CC.Trace)
     (tableBinding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 152 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
@@ -250,19 +250,19 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem) (table
     (width : le.get ___a64_l_width__6 = some (.Vint (8#32)))
     (unshadowed : e.get _kprog_c_context_pointer = none)
     (outcome : CC.externalCall Arm64CiliumCallerContext.effect ge.genv_genv.toSenv
-      [.Vptr ctx ofs,.Vint (0#32),.Vint (0#32)] memory trace (.Vptr result resultOfs) supplied) :
+      [.Vptr ctx ofs,.Vint (0#32),.Vint (0#32)] memory trace (.Vlong result) supplied) :
     CC.Star (CC.Step2 ge) (.State procedure xdp k e le memory) trace
-      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result resultOfs) supplied) := by
+      (.State procedure .Sskip k e (resultEnv le cell ctx ofs result) supplied) := by
   obtain ⟨n1,r1⟩ := pointer_run e le memory table cell ctx ofs k tableBinding slot stored
   obtain ⟨n2,r2⟩ := reach e le memory hb cell ctx ofs k helperBinding helperRead moff width
-  obtain ⟨n3,r3⟩ := finish e le supplied cell ctx result ofs resultOfs k width
+  obtain ⟨n3,r3⟩ := finish e le supplied cell ctx result ofs k width
   have toCall := ((enterSeq ptrLoop afterPtr k e le memory).trans r1 |>.trans (skipSeq afterPtr k e _ memory)).trans
     (r2.trans (call_ready e le memory cell ctx ofs k unshadowed))
   have external : CC.Star (CC.Step2 ge)
       (.Callstate Arm64CiliumCallerContext.callee [.Vptr ctx ofs,.Vint (0#32),.Vint (0#32)]
         (.Kcall (some _t'938) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) memory) trace
-      (.Returnstate (.Vptr result resultOfs)
+      (.Returnstate (.Vlong result)
         (.Kcall (some _t'938) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied) :=
     .step _ _ _ _ _ _ (.external_function _ _ _ _ _ _ _ _ _ _ outcome) (.refl _) (by simp [CC.E0,CC.Eapp])

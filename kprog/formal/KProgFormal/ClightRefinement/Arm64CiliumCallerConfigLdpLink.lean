@@ -59,8 +59,8 @@ back to the continuation of the label, with the two writer stores as the final m
 theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap)
     (le : CC.TempEnv) (memory supplied1 supplied2 : CC.Mem) (k : CC.Cont)
-    (tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx result1 result2 : CC.Block)
-    (ofs resultOfs1 resultOfs2 : CC.Integers.Ptrofs) (trace1 trace2 : CC.Trace)
+    (tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx : CC.Block) (result1 : CC.Integers.Int64) (result2 : CC.Integers.Int64)
+    (ofs : CC.Integers.Ptrofs) (trace1 trace2 : CC.Trace)
     (tagBinding : e.get ___a64_tag_cells = some (tagTable,CC.tarray (CC.tptr CC.tuchar) 31))
     (xdpBinding : e.get ___a64_sim_is_xdp = some (xdpBlock,CC.tuchar))
     (abiBinding : e.get ___a64_sim_abi_kind = some (abiB,CC.tuchar))
@@ -71,9 +71,9 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
     (f1 : Facts supplied1 tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx ofs)
     (f2 : Facts supplied2 tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx ofs)
     (outcome1 : CC.externalCall Arm64CiliumCallerContext.effect ge.genv_genv.toSenv
-      [.Vptr ctx ofs,.Vint (0#32),.Vint (0#32)] memory trace1 (.Vptr result1 resultOfs1) supplied1)
+      [.Vptr ctx ofs,.Vint (0#32),.Vint (0#32)] memory trace1 (.Vlong result1) supplied1)
     (outcome2 : CC.externalCall Arm64CiliumCallerContext.effect ge.genv_genv.toSenv
-      [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)] supplied1 trace2 (.Vptr result2 resultOfs2) supplied2)
+      [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)] supplied1 trace2 (.Vlong result2) supplied2)
     (entry sp wordTable tagTable' wc9 tc9 wc8 tc8 : CC.Block) (oldSP : CC.Val)
     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr))
     (free : e.get _kprog_arm64_program_write_pointer = none)
@@ -92,18 +92,18 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
     (entry9w : entry ≠ wc9) (table9w : tagTable' ≠ wc9) (entry8w : entry ≠ wc8) (table8w : tagTable' ≠ wc8)
     (entry9t : entry ≠ tc9) (sp9w : sp ≠ wc9) (sp9t : sp ≠ tc9) (wt9w : wordTable ≠ wc9) (wt9t : wordTable ≠ tc9)
     (tt9t : tagTable' ≠ tc9) :
-    ∃ effect1 : Arm64CiliumCallerConfigLdpWrite.Stores supplied2 wc9 tc9 (.Vptr result1 resultOfs1) 2,
-    ∃ effect2 : Arm64CiliumCallerConfigLdpWrite.Stores effect1.after wc8 tc8 (.Vptr result2 resultOfs2) 3,
+    ∃ effect1 : Arm64CiliumCallerConfigLdpWrite.Stores supplied2 wc9 tc9 (.Vlong result1) 2,
+    ∃ effect2 : Arm64CiliumCallerConfigLdpWrite.Stores effect1.after wc8 tc8 (.Vlong result2) 3,
     ∃ reached, CC.Star (CC.Step2 ge)
       (.State procedure Arm64CiliumCallerConfigByteSecondLabel20.landed k e le memory) (CC.Eapp trace1 trace2)
       (.State procedure .Sskip k e reached effect2.after) := by
   obtain ⟨n1,reached1,r1,load,slots,hi,width⟩ := Arm64CiliumCallerConfigLdpPrefix.entry_run entered le memory k
     tagTable tagCell xdpBlock tagBinding f0.tagSlot f0.tag xdpBinding f0.xdpRead
   obtain ⟨reached2,s2,v0,v1,mask,t0,t1,w2⟩ := Arm64CiliumCallerConfigLdpBody.body_run e reached1 memory supplied1 supplied2
-    (bodyCont k) tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx result1 result2 ofs resultOfs1 resultOfs2 trace1 trace2
+    (bodyCont k) tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx result1 result2 ofs trace1 trace2
     tagBinding xdpBinding abiBinding cellsBinding helperBinding unshadowed f0 f1 f2 load slots hi width outcome1 outcome2
   obtain ⟨effect1,effect2,n3,r3⟩ := Arm64CiliumCallerConfigLdpDone.writes_run e reached2 supplied2 (.Kseq post (bodyCont k))
-    entry sp wordTable tagTable' wc9 tc9 wc8 tc8 result1 result2 resultOfs1 resultOfs2 oldSP entryBinding free mask v0 v1 t0 t1
+    entry sp wordTable tagTable' wc9 tc9 wc8 tc8 result1 result2 oldSP entryBinding free mask v0 v1 t0 t1
     spPointer spRead wordRoot tagRoot wordSlot9 tagSlot9 wordSlot8 tagSlot8 wr9 tr9 wr8 tr8 entry9w table9w entry8w table8w
     entry9t sp9w sp9t wt9w wt9t tt9t
   obtain ⟨n4,reached3,r4,_⟩ := Arm64CiliumCallerConfigLdpPost.post_run e reached2 effect2.after (bodyCont k)
