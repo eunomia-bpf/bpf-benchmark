@@ -1057,11 +1057,16 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     if uses_stack:
         stack_bias = ((-min(0, stack_min) + 7) // 8) * 8
         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
+        # Only a word that a 64-bit store may fill with a pointer-tagged value
+        # keeps a pointer representative; an unknown layout keeps every word.
+        tagged_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__], tagged=True)[2]
+        pointer_words = (range((stack_bytes + 7) // 8) if tagged_offsets is None or payload_offsets is None else
+                         sorted({(off + stack_bias) // 8 for off in (*tagged_offsets, *payload_offsets)}))
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
                       "#define ARM64_SIM_STACK_POINTER_WORDS(M) " +
-                      " ".join(f"M({i})" for i in range((stack_bytes + 7) // 8))])
+                      " ".join(f"M({i})" for i in pointer_words)])
         if payload_offsets is not None:
             # Keep only private stack/outer-return identity payloads. Unknown
             # alias/copy extents use the complete layout from the C header.
