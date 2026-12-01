@@ -1,0 +1,261 @@
+{
+  "collected": "2026-12-01T05:29:06.597474+00:00",
+  "launch": {
+    "launched": "2026-12-01T05:09:10Z",
+    "pid": 54961,
+    "raw": "/var/tmp/kprog-tmp/x86verify/check",
+    "command": "setsid nohup flock -s /workspaces/.agent-state/kprog-lanes/locks/image taskset -c 16-19 make -f kprog/perf/one-image/Makefile check CPUS=16-19 'ORDER=tetragon/observer tracee/monitor katran' LOGS=/var/tmp/kprog-tmp/x86verify/check/logs STATE=/var/tmp/kprog-tmp/x86verify/check/state",
+    "image": "sha256:8e01cab36c4cb330cfe8f08d8f31ce44236e480cdb266fc1704bc21c331bb90d",
+    "scope": "Frozen entry, Tetragon, Tracee and Katran only, one 10 s sample each, stats on; no timing; guest on CPU 16-19."
+  },
+  "job_present": true,
+  "apps": {
+    "tetragon": {
+      "passed": 0,
+      "total": 5,
+      "state": "running",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586"
+      ],
+      "top_failure_classes": {
+        "modified context pointer": 2,
+        "scalar provenance": 2,
+        "stack access": 1
+      },
+      "last_verifier_line_counts": {
+        "dereference of modified ctx ptr R6 off=112 disallowed": 1,
+        "R3 invalid mem access 'scalar'": 1,
+        "dereference of modified ctx ptr R2 off=112 disallowed": 1,
+        "R0 invalid mem access 'scalar'": 1,
+        "invalid write to stack R10 off=-600 size=8": 1
+      },
+      "parse_errors": [],
+      "requests_without_verdict": 1
+    },
+    "tracee": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    },
+    "katran": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    }
+  },
+  "requests_without_verdict": [
+    {
+      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD",
+      "metadata": {
+        "version": 1,
+        "prog_type": 5,
+        "kernel_kfunc_context": false,
+        "maps": [
+          {
+            "name": "CONFIG_ITER_NUM",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 3,
+            "max_entries": 1,
+            "map_flags": 1152,
+            "value_offset": 0
+          },
+          {
+            "name": "ENV_VARS_ENABLED",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 3,
+            "max_entries": 1,
+            "map_flags": 1152,
+            "value_offset": 2
+          },
+          {
+            "name": "buffer_heap_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 4352,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "data_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 32768,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "execve_calls",
+            "map_type": 3,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 2,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "execve_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 4112,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "execve_map",
+            "map_type": 1,
+            "key_size": 4,
+            "value_size": 896,
+            "max_entries": 32768,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "execve_msg_heap_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 6224,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tcpmon_map",
+            "map_type": 4,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_cgtracker_map",
+            "map_type": 1,
+            "key_size": 8,
+            "value_size": 8,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_conf_map",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 48,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_errmetrics_map",
+            "map_type": 10,
+            "key_size": 12,
+            "value_size": 4,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_execve_joined_info_map",
+            "map_type": 9,
+            "key_size": 8,
+            "value_size": 16,
+            "max_entries": 8192,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_execve_joined_info_map_stats",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 8,
+            "max_entries": 3,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_mbset_gen",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 8,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_mbset_map",
+            "map_type": 1,
+            "key_size": 256,
+            "value_size": 8,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_rb_events",
+            "map_type": 27,
+            "key_size": 0,
+            "value_size": 0,
+            "max_entries": 524288,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_stats_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 14336,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          }
+        ],
+        "globals": {
+          "CONFIG_ITER_NUM": "01",
+          "ENV_VARS_ENABLED": "00",
+          "PARENTS_MAP_ENABLED": "00"
+        }
+      },
+      "recent_files": [
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/source.bpf.o",
+          "bytes": 22448,
+          "mtime": "2026-12-01T05:11:36.155266+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/metadata.json",
+          "bytes": 2314,
+          "mtime": "2026-12-01T05:11:36.156985+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/cache.log",
+          "bytes": 0,
+          "mtime": "2026-12-01T05:11:36.157266+00:00"
+        }
+      ],
+      "app": "tetragon",
+      "state": "in flight"
+    }
+  ],
+  "scope": "Denominator is emitted per-program verdicts so far, not expected programs. Pending/unstarted programs have no inferred verdict. Completed functional status is not stock-verifier acceptance. Frozen10s check diagnostics are not performance measurements."
+}

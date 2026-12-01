@@ -1,8 +1,8 @@
 {
-  "pid": 24878,
-  "started": "2026-12-01T04:10:35.627355+00:00",
+  "pid": 53574,
+  "started": "2026-12-01T05:03:37.663841+00:00",
   "status": 0,
-  "source_commit": "a3601435bfa092cf208bcfa790ee91aaa274f97a",
+  "source_commit": "da3a0a1abcfb5846e3fd8d1e15e38d57c52a2622",
   "phase": "image-ready",
   "native_p_before": {
     "vendor/build/native-bpf/x86/stage/bcc/biosnoop.native.o": {
@@ -506,13 +506,13 @@
     "vendor/bpf/write_native_manifest.py": "947782b5a580a628feabcf7a031c88fbb0b3aad4c263c584762d7e44def4d3e2",
     "vendor/build/native-bpf/x86/stage/kprog-perf-context-lto": "d97b774640d16fa6c4bf933de3c409fce0afc1b1fcef5b8cded51c926c7c8ea9"
   },
-  "verification_history": "a3601435bf Preserve packet range captures across bytewise CB reads in the shared generator\n15f567e625 post cache: let the producer create generated/; test the producer directory contract\nf270bec35d Cache post B artifacts while preserving live stock verification\n7d86596e43 Preserve packet range captures across private simulator stack accesses\n7b05eea2f7 Carry bounded register headlen guards into packet pointer ranges\n9282a832ff Preserve packet bounds across native CB bookkeeping stores\n420d176e96 Retain packet range identity across readonly map lookup helpers\nffadba4ea7 Expose SKB headlen bounds carried by wide masked registers\nd4a0e258c8 Carry native SKB computed packet endpoints into verifier IR\n0942897f30 Unify post B generation with shared normalization and packaged bounds lowering\n",
+  "verification_history": "da3a0a1abc post cache: relocate artifact paths whatever symlinks sit in the cache or output path; symlinked-cache tests\na3601435bf Preserve packet range captures across bytewise CB reads in the shared generator\n15f567e625 post cache: let the producer create generated/; test the producer directory contract\nf270bec35d Cache post B artifacts while preserving live stock verification\n7d86596e43 Preserve packet range captures across private simulator stack accesses\n7b05eea2f7 Carry bounded register headlen guards into packet pointer ranges\n9282a832ff Preserve packet bounds across native CB bookkeeping stores\n420d176e96 Retain packet range identity across readonly map lookup helpers\nffadba4ea7 Expose SKB headlen bounds carried by wide masked registers\nd4a0e258c8 Carry native SKB computed packet endpoints into verifier IR\n0942897f30 Unify post B generation with shared normalization and packaged bounds lowering\n",
   "component_build_status": 0,
   "service_sha256": {
     "kinsn/module/include/native_lab_input.h": "e48ddf8c7158b23115028b51a0b36e9ab199e821f31943f963c8bdc82f053918",
     "kinsn/module/include/native_lab_trusted_wire.h": "2a476b9b47f02497c515f65874b6061ad60540cc1e9177d546e0520d8ca1227a",
     "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
-    "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+    "kprog/arm64/arm64_sim_direct.h": "b7c62e6977b0a079830332bcd4c70fbd78432eb0df569428d9c5eb0695ef424c",
     "kprog/arm64/arm64_sim_local_bpf.h": "2e3eb295b4169b4f1942492cf786f234fd0303123f3160994ba4ece994361ad9",
     "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
     "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
@@ -688,7 +688,7 @@
     "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
     "kprog/trusted_compile.py": "0e8823048ff2f32c8aac750c375c0a89c62bcf2a64962fa029c49dbf2046f475",
     "kprog/trusted_generation.py": "67e5f9c0229bde342d25614a79bbaf013ac03de545646ef572f340fdad004105",
-    "kprog/trusted_service.py": "dd017a7790ca5940aa589fb5641a2ace6cb86345491e3d3589c2b3dac29af737",
+    "kprog/trusted_service.py": "765e96c1592200c2cc138386eb3d69fa5fef2fec28c62750e1c6ea865516c6b1",
     "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "4302df998b9b74af060ed8d17361d2a5d29945e2e6bb04baadd98fe415b53320",
     "kprog/x86/micro-prog/generated_x86_alu_decode.py": "106ba0f45de9218244ac1ca9aed6686306a3fa91fc358bdb9a4ec5c5a4040a90",
     "kprog/x86/micro-prog/generated_x86_cc_decode.py": "099d0b7ed401af1ceca7e57264cea88cce566434646036d59d02bd7b941d98ea",
@@ -834,16 +834,16 @@
     "-o/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage"
   ],
   "recipe_status": 0,
-  "image": "sha256:f7aca9da8481a8012cb482edf5f1c1e16a96c5e8f942db4703a078d854b7085c",
+  "image": "sha256:8e01cab36c4cb330cfe8f08d8f31ce44236e480cdb266fc1704bc21c331bb90d",
   "image_payload_files_equal": 418,
   "export": {
     "path": "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar",
-    "bytes": 770511872,
-    "sha256": "8ce388a9e41834b424a3a7d3a4f7cae6ce598709c9de9661dbfa57da2c191f1f",
+    "bytes": 770512384,
+    "sha256": "9c115fa8026b1ebd8572361bc72cea53a0df2269f5447cdd852426833c5d3244",
     "regular": true
   },
   "producer_changed": [],
   "native_p_files_equal": 119,
   "frozen_files_equal": 255,
-  "finished": "2026-12-01T04:12:29.356388+00:00"
+  "finished": "2026-12-01T05:04:07.911126+00:00"
 }

@@ -1,0 +1,4 @@
+# First attempt (image 706d57ffb42e rebuilt as f7aca9da8481 from a3601435bf), stopped 2026-12-01T04:56Z
+
+The Tetragon run on image f7aca9da8481 (master a3601435bf) produced 14 verdict records: 13 ended in "open service simulator: No such file or directory" and 1 in "B generation: compiler stack limit". The generator's post cache (f270bec35d) recorded artifact paths inside its temporary `.build-*` directory in artifacts.json; those paths no longer existed when the loader verified. Master fixed the path relocation in da3a0a1abc; the image was rebuilt from that commit (receipts in this directory) and the check restarted. The records of the first attempt are not counted in any table here.
+Intermediates of that attempt (generated/ files): the first cleanup loop removed 948 files, 2,492,388,164 bytes (this count includes earlier runs' intermediates under corpus/results); 78 further files, 214,132,813 bytes, were removed from the stopped attempt by hand.
