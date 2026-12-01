@@ -363,7 +363,7 @@ def pct_cell(v, higher_good=True):
 
 
 def mini_chart(points, since):
-    """points: list of (epoch s, value, defect). Inline SVG with 1.0 and 1.2 guide lines."""
+    """points: list of (epoch s, value, condition text). Inline SVG with 1.0 and 1.2 guide lines."""
     W, H, L, R, T, B = 300, 120, 34, 8, 8, 18
     pts = [p for p in points if p[0] >= since]
     t1 = time.time()
@@ -382,17 +382,15 @@ def mini_chart(points, since):
         t = since + frac * (t1 - since)
         s.append('<text x="%.1f" y="%d" text-anchor="%s">%s</text>' % (X(t), H - 4, 'start' if frac == 0 else ('end' if frac == 1 else 'middle'),
                                                                          dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%m-%d')))
-    good = [p for p in pts if p[1] is not None and not p[2]]
+    good = [p for p in pts if p[1] is not None]
     if len(good) > 1:
         s.append('<polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="%s"/>' % ' '.join('%.1f,%.1f' % (X(t), Y(v)) for t, v, d in good))
     for t, v, d in pts:
         if v is None:
             continue
-        if d:
-            s.append('<circle cx="%.1f" cy="%.1f" r="3" fill="var(--panel)" stroke="var(--muted)"><title>缺陷窗口：%.3f</title></circle>' % (X(t), Y(v), v))
-        else:
-            s.append('<circle cx="%.1f" cy="%.1f" r="3" fill="var(--accent)"><title>%s %.3f</title></circle>' % (
-                X(t), Y(v), dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%m-%d %H:%M'), v))
+        label = dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%m-%d %H:%M')
+        s.append('<circle cx="%.1f" cy="%.1f" r="3" fill="var(--accent)"><title>%s %.3f%s</title></circle>' % (
+            X(t), Y(v), label, v, '，条件：' + d if d else ''))
     if good:
         t, v, _ = good[-1]
         s.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="none" stroke="var(--fg)"/>' % (X(t), Y(v)))
@@ -420,7 +418,7 @@ def render(rows, refs, live, changes, scanned, batches):
             for s in live) + '</div>')
     out.append('<div class="panel"><p class="muted" style="margin:0">每次调用 = eBPF 一段的总 ns ÷ 总运行次数，再除以原生一段的同一个数（05-29 解析器，只算运行 ≥100 次的程序）；大于 1 表示原生更快，目标 1.2 以上。'
                '吞吐比 = 原生样本中位 ÷ eBPF 样本中位（stats 关）。收录冻结入口默认设置（3 × 180 秒）的每一次计时：x86 来自 corpus/results，arm64 来自 Spark 跑完拷回的记录。'
-               '11-27 = 11-28 之前最后一次。缺陷窗口里的点画成空心圈。</p></div>')
+               '11-27 = 11-28 之前最后一次。每个点都画出，所在时段已记录的条件写在点的提示和表格的标注列里。</p></div>')
     # summary
     out.append('<section class="panel"><h2>现在、11-27、05-29（每次调用）</h2><div class="scroll"><table><thead><tr>'
                '<th>架构</th><th>应用</th><th>最新</th><th>结束（UTC）</th><th>批次</th><th>原生 ns</th><th>eBPF ns</th><th>对上一次</th>'
@@ -450,7 +448,7 @@ def render(rows, refs, live, changes, scanned, batches):
     for arch in ('x86', 'arm64'):
         out.append('<section><h2>%s 每次调用随时间（最近 21 天，每点一次完整计时）</h2><div class="grid">' % arch)
         for app in APP_ORDER:
-            pts = [(epoch(r['end']), r['per_call'], bool(r['defect'])) for r in rows if r['arch'] == arch and r['app'] == app and r['stats'] == 'on']
+            pts = [(epoch(r['end']), r['per_call'], r['defect']) for r in rows if r['arch'] == arch and r['app'] == app and r['stats'] == 'on']
             lt = refs.get((arch, app, 'on', 'latest'))
             out.append('<div class="panel mini"><h3><span>%s</span><span class="%s">%s</span></h3>%s</div>' % (
                 app, cls_ratio(lt['per_call']) if lt else '', fmt(lt['per_call']) if lt else '', mini_chart(pts, since)))
@@ -467,7 +465,7 @@ def render(rows, refs, live, changes, scanned, batches):
                 len(c['commits']), '<br>'.join(e(x) for x in c['commits'][:80]) + ('<br>…' if len(c['commits']) > 80 else ''))
         image = '<div class="muted">镜像 %s</div>' % e(c['image']) if c['image'] else ''
         receipt = '<div class="muted">依据：%s</div>' % e(c['receipt']) if c['receipt'] else ''
-        defect = '<div class="muted">缺陷标注：%s</div>' % e(r['defect']) if r['defect'] else ''
+        defect = '<div class="muted">记录的条件：%s</div>' % e(r['defect']) if r['defect'] else ''
         out.append('<tr class="%s"><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s → %s</td><td class="n">%s → <span class="%s">%s</span></td>%s'
                    '<td class="n">%s → %s</td><td class="n">%s → %s</td><td class="cause">%s%s%s%s%s</td></tr>' % (
                        'open' if c['kind'] == 'open' else '', r['end'][5:16].replace('T', ' '), r['arch'], r['app'], r['stats'], e(p['batch']), e(r['batch']),
