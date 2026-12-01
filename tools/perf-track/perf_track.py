@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kprog timing board: every full timing run on x86 (KVM) and arm64 (Spark), one algorithm, a cause per change.
+"""kprog timing board: every full timing run on x86 (KVM) and arm64 (Spark), one algorithm.
 
 Reads recorded results only: corpus/results (x86), /workspaces/kprog-raw/arm64-spark-run*/ (arm64,
 copied from the Sparks after each run) and the coordinator's progress logs. Numbers come from the
@@ -12,9 +12,6 @@ A full run is the frozen entry's default, 3 samples of 180 s; every such run is 
 
 Files next to this script:
   batches.tsv  arch, batch, image, source commit, note: what each timing batch ran
-  causes.tsv   arch, app, batch, from, to, cause, receipt: why a value changed from the run before
-               (the most specific matching row wins; app "*" and empty batch/from/to match all)
-  defects.tsv  documented defect windows (receipts in kprog/results/timing-history-20261127/README.md)
 
     python3 tools/perf-track/perf_track.py tsv            one row per run and app
     python3 tools/perf-track/perf_track.py html > x.html  the board as one HTML page
@@ -107,22 +104,6 @@ def running():
     return out
 
 
-def defect_of(rules, row):
-    day = row['end'][:10]
-    for r in rules:
-        if r['arch'] != row['arch'] or r['app'] != row['app'] or not (r['from'] <= day <= r['to']):
-            continue
-        if r.get('batch') and r['batch'] != row.get('batch'):
-            continue
-        if r.get('stats') and r['stats'] != row.get('stats'):
-            continue
-        value = row['per_call'] if row['stats'] == 'on' else row['throughput']
-        if r['min_ratio'] and (value is None or value < float(r['min_ratio'])):
-            continue
-        return r['reason']
-    return ''
-
-
 def app_row(run_dir, meta):
     files = sorted(glob.glob(os.path.join(run_dir, 'details', 'apps', '*.json')))
     if len(files) != 1:
@@ -193,7 +174,7 @@ class Tracker:
         self.cache[meta_path] = (mtime, row)
         return row
 
-    def reference_0529(self, rules):
+    def reference_0529(self):
         refs = {}
         for key, spec in NE.CORPUS.items():
             app = APP_BY_PATH.get(spec.get('app', ''), key)
@@ -208,7 +189,6 @@ class Tracker:
                 if r:
                     r.update(arch='x86', batch='05-29 table', run=spec[field].split('/')[-1], start='2026-05-29T00:00:00',
                              end='2026-05-29T00:00:00')
-                    r['defect'] = defect_of(rules, r)
                     refs[('x86', app, stats, '05-29')] = r
         return refs
 
@@ -223,19 +203,7 @@ class Tracker:
             self.commit_cache[key] = out
         return self.commit_cache[key]
 
-    def explain(self, causes, batches, prev, cur):
-        day = cur['end'][:10]
-        best, score = None, -1
-        for c in causes:
-            if c['arch'] not in ('*', cur['arch']) or c['app'] not in ('*', cur['app']):
-                continue
-            if c['batch'] and c['batch'] != cur['batch']:
-                continue
-            if (c['from'] and day < c['from']) or (c['to'] and day > c['to']):
-                continue
-            s = (4 if c['batch'] else 0) + (2 if c['app'] != '*' else 0) + (1 if c['from'] or c['to'] else 0)
-            if s > score:
-                best, score = c, s
+    def explain(self, batches, prev, cur):
         bp, bc = batches.get((prev['arch'], prev['batch'])), batches.get((cur['arch'], cur['batch']))
         image = ''
         commits = []
@@ -243,31 +211,22 @@ class Tracker:
             image = '%s → %s' % (bp['image'] or '?', bc['image'] or '?')
             if bp['source'] and bc['source']:
                 commits = self.commits(bp['source'], bc['source'])
-        if best:  # a written cause that still says 待 (to be written / checked / found) counts as open
-            return best['cause'], best['receipt'], image, commits, 'open' if '待' in best['cause'] else 'written'
-        if prev['batch'] == cur['batch']:
-            return '同一批次里重跑的一段：两次之间的差是运行间的波动。', '', image, commits, 'auto'
-        if bp and bc and bp['image'] and bp['image'] == bc['image']:
-            return '同一镜像：两次之间的差是运行间的波动。', '', image, commits, 'auto'
-        return '原因待写（批次 %s → %s）。' % (prev['batch'], cur['batch']), '', image, commits, 'open'
+        return image, commits
 
     def scan(self):
         where = batches_from_logs()
-        rules = table('defects.tsv')
-        causes = table('causes.tsv')
         batches = {(b['arch'], b['batch']): b for b in table('batches.tsv')}
         rows = []
         for arch, batch, host, meta in self.candidates():
             r = self.row(arch, batch, host, meta, where)
             if r:
                 r = dict(r)
-                r['defect'] = defect_of(rules, r)
                 rows.append(r)
         rows.sort(key=lambda r: (r['end'], r['arch'], r['app']))
         if self.ref0529 is None:
-            self.ref0529 = self.reference_0529(rules)
+            self.ref0529 = self.reference_0529()
         refs = dict(self.ref0529)
-        for r in rows:  # the last run at each point; a defect reason travels with it
+        for r in rows:  # the last run at each point
             refs[(r['arch'], r['app'], r['stats'], 'latest')] = r
             if r['end'] < REF_1127:
                 refs[(r['arch'], r['app'], r['stats'], '11-27')] = r
@@ -279,8 +238,8 @@ class Tracker:
             last[k] = r
             if not p:
                 continue
-            cause, receipt, image, commits, kind = self.explain(causes, batches, p, r)
-            changes.append({'prev': p, 'cur': r, 'cause': cause, 'receipt': receipt, 'image': image, 'commits': commits, 'kind': kind})
+            image, commits = self.explain(batches, p, r)
+            changes.append({'prev': p, 'cur': r, 'image': image, 'commits': commits})
         live = running()
         with self.lock:
             self.rows, self.refs, self.live, self.changes, self.scanned = rows, refs, live, changes, time.time()
@@ -288,7 +247,7 @@ class Tracker:
 
     # ------------------------------------------------------------------ output
     COLS = ['arch', 'batch', 'run', 'app', 'stats', 'start', 'end', 'ebpf_ns', 'native_ns', 'per_call',
-            'ebpf_programs', 'native_programs', 'throughput', 'defect']
+            'ebpf_programs', 'native_programs', 'throughput']
 
     def tsv(self):
         with self.lock:
@@ -334,7 +293,6 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:13px}
 svg text{fill:var(--muted);font-size:10px;font-family:var(--mono)}
 details summary{cursor:pointer;color:var(--accent)}
 .open{background:color-mix(in srgb,var(--warn) 12%,transparent)}
-.cause{min-width:280px}
 code{font-family:var(--mono);font-size:12px}
 """
 
@@ -363,7 +321,7 @@ def pct_cell(v, higher_good=True):
 
 
 def mini_chart(points, since):
-    """points: list of (epoch s, value, condition text). Inline SVG with 1.0 and 1.2 guide lines."""
+    """points: list of (epoch s, value). Inline SVG with 1.0 and 1.2 guide lines."""
     W, H, L, R, T, B = 300, 120, 34, 8, 8, 18
     pts = [p for p in points if p[0] >= since]
     t1 = time.time()
@@ -384,15 +342,15 @@ def mini_chart(points, since):
                                                                          dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%m-%d')))
     good = [p for p in pts if p[1] is not None]
     if len(good) > 1:
-        s.append('<polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="%s"/>' % ' '.join('%.1f,%.1f' % (X(t), Y(v)) for t, v, d in good))
-    for t, v, d in pts:
+        s.append('<polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="%s"/>' % ' '.join('%.1f,%.1f' % (X(t), Y(v)) for t, v in good))
+    for t, v in pts:
         if v is None:
             continue
         label = dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%m-%d %H:%M')
-        s.append('<circle cx="%.1f" cy="%.1f" r="3" fill="var(--accent)"><title>%s %.3f%s</title></circle>' % (
-            X(t), Y(v), label, v, '，条件：' + d if d else ''))
+        s.append('<circle cx="%.1f" cy="%.1f" r="3" fill="var(--accent)"><title>%s %.3f</title></circle>' % (
+            X(t), Y(v), label, v))
     if good:
-        t, v, _ = good[-1]
+        t, v = good[-1]
         s.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="none" stroke="var(--fg)"/>' % (X(t), Y(v)))
     s.append('</svg>')
     return ''.join(s)
@@ -406,23 +364,23 @@ def render(rows, refs, live, changes, scanned, batches):
     e = html.escape
     now = dt.datetime.fromtimestamp(scanned or time.time(), dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     n_on = sum(1 for r in rows if r['stats'] == 'on'); n_off = len(rows) - n_on
-    open_n = sum(1 for c in changes if c['kind'] == 'open')
     out = ['<title>kprog 性能看板</title><meta name="claude:viewport-fit-sides" content="cover">',
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">',
            '<style>%s</style><div class="wrap">' % CSS]
     out.append('<header><h1>kprog 性能看板</h1><div class="meta"><span>更新于 %s</span><span>完整计时 %d 次（stats 开 %d、关 %d）</span>'
-               '<span>变化 %d 处，原因待写或待查 %d 处（黄底）</span></div></header>' % (now, len(rows), n_on, n_off, len(changes), open_n))
+               '<span>变化 %d 处</span></div></header>' % (now, len(rows), n_on, n_off, len(changes)))
     if live:
         out.append('<div class="panel"><h2>正在跑</h2>' + ' '.join(
             '<span class="chip">%s %s stats %s · %s · 自 %s</span>' % (e(s['arch']), e(s['app']), e(s['stats']), e(s['batch']), e(s['start'][11:16] + 'Z'))
             for s in live) + '</div>')
     out.append('<div class="panel"><p class="muted" style="margin:0">每次调用 = eBPF 一段的总 ns ÷ 总运行次数，再除以原生一段的同一个数（05-29 解析器，只算运行 ≥100 次的程序）；大于 1 表示原生更快，目标 1.2 以上。'
                '吞吐比 = 原生样本中位 ÷ eBPF 样本中位（stats 关）。收录冻结入口默认设置（3 × 180 秒）的每一次计时：x86 来自 corpus/results，arm64 来自 Spark 跑完拷回的记录。'
-               '11-27 = 11-28 之前最后一次。每个点都画出，所在时段已记录的条件写在点的提示和表格的标注列里。</p></div>')
+               '11-27 = 11-28 之前最后一次。每个点都画出。</p>'
+               '<p class="muted" style="margin:6px 0 0">汇报的 arm64 数字是 05-29 / 05-30 的运行（arm64_qemu_corpus_recorded_20260529_* 和 _20260530_*，逐次数字见 kprog/results/run-ledger-20261201/arm64-reference.tsv，出自 kprog/results/timing-history-20261127/all-runs.tsv）；六月 AWS arm64 和 Spark run 5 到 15 的数字列在同一张表里，只记数字。</p></div>')
     # summary
     out.append('<section class="panel"><h2>现在、11-27、05-29（每次调用）</h2><div class="scroll"><table><thead><tr>'
                '<th>架构</th><th>应用</th><th>最新</th><th>结束（UTC）</th><th>批次</th><th>原生 ns</th><th>eBPF ns</th><th>对上一次</th>'
-               '<th>11-27</th><th>11-27 原生 ns</th><th>每次调用对 11-27</th><th>原生 ns 对 11-27</th><th>05-29</th><th>吞吐比 最新 / 11-27</th><th>标注</th></tr></thead><tbody>')
+               '<th>11-27</th><th>11-27 原生 ns</th><th>每次调用对 11-27</th><th>原生 ns 对 11-27</th><th>05-29</th><th>吞吐比 最新 / 11-27</th></tr></thead><tbody>')
     prev_of = {}
     for c in changes:
         prev_of[(c['cur']['arch'], c['cur']['app'], c['cur']['stats'], c['cur']['run'])] = c['prev']
@@ -433,29 +391,28 @@ def render(rows, refs, live, changes, scanned, batches):
             if not lt:
                 continue
             p = prev_of.get((arch, app, 'on', lt['run']))
-            notes = '; '.join('%s：%s' % (n, r['defect']) for n, r in (('最新', lt), ('11-27', d7), ('05-29', d5)) if r and r.get('defect'))
             out.append('<tr><td>%s</td><td>%s</td><td class="n %s">%s</td><td class="n">%s</td><td>%s</td><td class="n">%s</td><td class="n">%s</td>%s'
-                       '<td class="n %s">%s</td><td class="n">%s</td>%s%s<td class="n %s">%s</td><td class="n">%s / %s</td><td class="muted">%s</td></tr>' % (
+                       '<td class="n %s">%s</td><td class="n">%s</td>%s%s<td class="n %s">%s</td><td class="n">%s / %s</td></tr>' % (
                            arch, app, cls_ratio(lt['per_call']), fmt(lt['per_call']), lt['end'][5:16].replace('T', ' '), e(lt['batch']),
                            fmt(lt['native_ns'], 1), fmt(lt['ebpf_ns'], 1), pct_cell(pct(p['per_call'], lt['per_call']) if p else None),
                            cls_ratio(d7['per_call']) if d7 else '', fmt(d7['per_call']) if d7 else '', fmt(d7['native_ns'], 1) if d7 else '',
                            pct_cell(pct(d7['per_call'], lt['per_call']) if d7 else None), pct_cell(pct(d7['native_ns'], lt['native_ns']) if d7 else None, False),
                            cls_ratio(d5['per_call']) if d5 else '', fmt(d5['per_call']) if d5 else '', fmt(lto['throughput']) if lto else '',
-                           fmt(d7o['throughput']) if d7o else '', e(notes)))
+                           fmt(d7o['throughput']) if d7o else ''))
     out.append('</tbody></table></div></section>')
     # charts
     since = time.time() - 21 * 86400
     for arch in ('x86', 'arm64'):
         out.append('<section><h2>%s 每次调用随时间（最近 21 天，每点一次完整计时）</h2><div class="grid">' % arch)
         for app in APP_ORDER:
-            pts = [(epoch(r['end']), r['per_call'], r['defect']) for r in rows if r['arch'] == arch and r['app'] == app and r['stats'] == 'on']
+            pts = [(epoch(r['end']), r['per_call']) for r in rows if r['arch'] == arch and r['app'] == app and r['stats'] == 'on']
             lt = refs.get((arch, app, 'on', 'latest'))
             out.append('<div class="panel mini"><h3><span>%s</span><span class="%s">%s</span></h3>%s</div>' % (
                 app, cls_ratio(lt['per_call']) if lt else '', fmt(lt['per_call']) if lt else '', mini_chart(pts, since)))
         out.append('</div></section>')
     # changes
-    out.append('<section class="panel"><h2>每一次变化和原因（新的在上）</h2><div class="scroll"><table><thead><tr><th>结束（UTC）</th><th>架构</th><th>应用</th><th>stats</th>'
-               '<th>批次</th><th>上一次 → 这一次</th><th>变化</th><th>原生 ns</th><th>eBPF ns</th><th class="cause">原因</th></tr></thead><tbody>')
+    out.append('<section class="panel"><h2>每一次变化（新的在上）</h2><div class="scroll"><table><thead><tr><th>结束（UTC）</th><th>架构</th><th>应用</th><th>stats</th>'
+               '<th>批次</th><th>上一次 → 这一次</th><th>变化</th><th>原生 ns</th><th>eBPF ns</th><th>镜像、提交</th></tr></thead><tbody>')
     for c in reversed(changes):
         p, r = c['prev'], c['cur']
         key = 'per_call' if r['stats'] == 'on' else 'throughput'
@@ -464,13 +421,11 @@ def render(rows, refs, live, changes, scanned, batches):
             commits = '<details><summary>两版源码之间的代码提交 %d 个</summary><code>%s</code></details>' % (
                 len(c['commits']), '<br>'.join(e(x) for x in c['commits'][:80]) + ('<br>…' if len(c['commits']) > 80 else ''))
         image = '<div class="muted">镜像 %s</div>' % e(c['image']) if c['image'] else ''
-        receipt = '<div class="muted">依据：%s</div>' % e(c['receipt']) if c['receipt'] else ''
-        defect = '<div class="muted">记录的条件：%s</div>' % e(r['defect']) if r['defect'] else ''
-        out.append('<tr class="%s"><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s → %s</td><td class="n">%s → <span class="%s">%s</span></td>%s'
-                   '<td class="n">%s → %s</td><td class="n">%s → %s</td><td class="cause">%s%s%s%s%s</td></tr>' % (
-                       'open' if c['kind'] == 'open' else '', r['end'][5:16].replace('T', ' '), r['arch'], r['app'], r['stats'], e(p['batch']), e(r['batch']),
+        out.append('<tr><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s → %s</td><td class="n">%s → <span class="%s">%s</span></td>%s'
+                   '<td class="n">%s → %s</td><td class="n">%s → %s</td><td>%s%s</td></tr>' % (
+                       r['end'][5:16].replace('T', ' '), r['arch'], r['app'], r['stats'], e(p['batch']), e(r['batch']),
                        fmt(p[key]), cls_ratio(r[key]), fmt(r[key]), pct_cell(pct(p[key], r[key])), fmt(p['native_ns'], 1), fmt(r['native_ns'], 1),
-                       fmt(p['ebpf_ns'], 1), fmt(r['ebpf_ns'], 1), e(c['cause']), receipt, image, defect, commits))
+                       fmt(p['ebpf_ns'], 1), fmt(r['ebpf_ns'], 1), image, commits))
     out.append('</tbody></table></div></section>')
     # batches
     if batches:
@@ -481,13 +436,13 @@ def render(rows, refs, live, changes, scanned, batches):
         out.append('</tbody></table></div></section>')
     # all runs
     out.append('<section class="panel"><details><summary>全部完整计时（%d 次）</summary><div class="scroll"><table><thead><tr><th>结束（UTC）</th><th>架构</th><th>应用</th><th>stats</th><th>批次</th>'
-               '<th>每次调用</th><th>原生 ns</th><th>eBPF ns</th><th>吞吐比</th><th>缺陷标注</th><th>运行目录</th></tr></thead><tbody>' % len(rows))
+               '<th>每次调用</th><th>原生 ns</th><th>eBPF ns</th><th>吞吐比</th><th>运行目录</th></tr></thead><tbody>' % len(rows))
     for r in reversed(rows):
-        out.append('<tr><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="n %s">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td><td class="muted">%s</td><td><code>%s</code></td></tr>' % (
+        out.append('<tr><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="n %s">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td><td><code>%s</code></td></tr>' % (
             r['end'][:16].replace('T', ' '), r['arch'], r['app'], r['stats'], e(r['batch']), cls_ratio(r['per_call']), fmt(r['per_call']),
-            fmt(r['native_ns'], 1), fmt(r['ebpf_ns'], 1), fmt(r['throughput']), e(r['defect']), e(r['run'])))
+            fmt(r['native_ns'], 1), fmt(r['ebpf_ns'], 1), fmt(r['throughput']), e(r['run'])))
     out.append('</tbody></table></div></details></section>')
-    out.append('<footer class="muted">脚本 tools/perf-track/perf_track.py（bpf-benchmark），原因表 causes.tsv、批次表 batches.tsv、缺陷表 defects.tsv。</footer></div>')
+    out.append('<footer class="muted">脚本 tools/perf-track/perf_track.py（bpf-benchmark），批次表 batches.tsv。</footer></div>')
     return '\n'.join(out)
 
 
