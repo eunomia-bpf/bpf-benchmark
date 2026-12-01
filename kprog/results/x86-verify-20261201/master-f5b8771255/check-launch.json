@@ -1,0 +1,15 @@
+{
+ "launched": "2026-12-01T11:55:00+00:00",
+ "pids": [
+  2775894,
+  2775895
+ ],
+ "image": "sha256:c26feb21d99087aa2d1c8bc3cab018ac8510333edb5c62d085eec9f45535061e",
+ "source_commit": "f5b8771255",
+ "guests": {
+  "A": "CPUS 16-19, 4 vCPU, 16G: tracee/monitor bcc/set otelcol-ebpf-profiler/profiling",
+  "B": "CPUS 8-11, 4 vCPU, 16G: tetragon/observer cilium/agent katran",
+  "C": "CPUS 8-11 after guest B finished, 4 vCPU, 16G: bcc/set otelcol-ebpf-profiler/profiling (guest A loop stopped after tracee)"
+ },
+ "entry": "kprog/perf/one-image/Makefile check, frozen defaults"
+}
