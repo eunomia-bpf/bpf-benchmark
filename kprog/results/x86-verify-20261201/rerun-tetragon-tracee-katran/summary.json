@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T05:29:06.597474+00:00",
+  "collected": "2026-12-01T06:01:54.281093+00:00",
   "launch": {
     "launched": "2026-12-01T05:09:10Z",
     "pid": 54961,
@@ -12,39 +12,70 @@
   "apps": {
     "tetragon": {
       "passed": 0,
-      "total": 5,
-      "state": "running",
-      "entry_exit_codes": [],
+      "total": 37,
+      "state": "completed",
+      "entry_exit_codes": [
+        2
+      ],
       "result_present": false,
       "runs": [
         "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586"
       ],
       "top_failure_classes": {
-        "modified context pointer": 2,
-        "scalar provenance": 2,
-        "stack access": 1
+        "stack access": 13,
+        "scalar provenance": 10,
+        "modified context pointer": 7,
+        "unknown helper": 5,
+        "B generation: compiler stack limit": 1,
+        "verifier complexity": 1
       },
       "last_verifier_line_counts": {
+        "dereference of modified ctx ptr R1 off=112 disallowed": 5,
+        "invalid func unknown#-1": 5,
+        "invalid write to stack R10 off=-1168 size=8": 4,
+        "invalid write to stack R10 off=-784 size=8": 4,
+        "R4 invalid mem access 'scalar'": 4,
+        "invalid write to stack R10 off=-896 size=8": 4,
+        "R8 invalid mem access 'scalar'": 4,
         "dereference of modified ctx ptr R6 off=112 disallowed": 1,
         "R3 invalid mem access 'scalar'": 1,
         "dereference of modified ctx ptr R2 off=112 disallowed": 1,
         "R0 invalid mem access 'scalar'": 1,
-        "invalid write to stack R10 off=-600 size=8": 1
+        "invalid write to stack R10 off=-600 size=8": 1,
+        "{\"command\": [\"/artifacts/user/native-bpf/x86_64/kprog-service/llc-18\", \"-O1\", \"-march=bpf\", \"-mcpu=v4\", \"-bpf-stack-size=4096\", \"-start-before=prologepilog\", \"-filetype=obj\", \"/artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.packed.mir\", \"-o\", \"/artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.o\"], \"returncode\": 1, \"stdout\": \"\", \"stderr\": \"error: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:71:2375: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2844:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2844:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2844:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2865:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2967:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2967:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2967:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:2979:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3040:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/native-bpf/x86_64/kprog-service/kprog/x86/x86_sim.h:269:98: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3060:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3060:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: <unknown>:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3064:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:0:0: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3070:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3070:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3070:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3078:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/native-bpf/x86_64/kprog-service/kprog/x86/../formal/generated/x86_mem_access.h:93:9: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3079:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3093:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3115:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3126:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3126:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3142:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/native-bpf/x86_64/kprog-service/kprog/x86/x86_sim.h:269:98: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3162:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3162:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3162:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3162:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3162:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3166:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/native-bpf/x86_64/kprog-service/kprog/x86/x86_sim.h:269:98: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3180:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3180:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3180:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3180:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3180:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3184:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3253:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/native-bpf/x86_64/kprog-service/kprog/x86/x86_sim.h:269:98: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3264:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3264:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3264:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3264:2: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\nerror: /artifacts/user/post-b-cache/.build-391b4ed479b884f6ba2f148918529eb610568f8353aae5b502537e2bd17b47d8-pptb20_h/generated/trusted_x86.bpf.c:3268:1: in function trusted_x86_x86_sim_xdp i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.\\n\\n\\n\"}": 1,
+        "The sequence of 65537 jumps is too complex.": 1
       },
       "parse_errors": [],
       "requests_without_verdict": 1
     },
     "tracee": {
-      "passed": 0,
-      "total": 0,
-      "state": "not started",
+      "passed": 2,
+      "total": 15,
+      "state": "running",
       "entry_exit_codes": [],
       "result_present": false,
-      "runs": [],
-      "top_failure_classes": {},
-      "last_verifier_line_counts": {},
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710"
+      ],
+      "top_failure_classes": {
+        "modified context pointer": 6,
+        "stack access": 6,
+        "scalar provenance": 1
+      },
+      "last_verifier_line_counts": {
+        "dereference of modified ctx ptr R2 off=112 disallowed": 3,
+        "invalid write to stack R10 off=-704 size=8": 2,
+        "dereference of modified ctx ptr R9 off=8 disallowed": 1,
+        "dereference of modified ctx ptr R1 off=8 disallowed": 1,
+        "invalid write to stack R10 off=-688 size=8": 1,
+        "R2 invalid mem access 'scalar'": 1,
+        "dereference of modified ctx ptr R2 off=8 disallowed": 1,
+        "invalid write to stack R10 off=-736 size=8": 1,
+        "invalid write to stack R10 off=-560 size=8": 1,
+        "invalid write to stack R10 off=-576 size=8": 1
+      },
       "parse_errors": [],
-      "requests_without_verdict": 0
+      "requests_without_verdict": 1
     },
     "katran": {
       "passed": 0,
@@ -61,87 +92,15 @@
   },
   "requests_without_verdict": [
     {
-      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD",
+      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-fdZlWd",
       "metadata": {
         "version": 1,
-        "prog_type": 5,
+        "prog_type": 2,
         "kernel_kfunc_context": false,
         "maps": [
           {
-            "name": "CONFIG_ITER_NUM",
-            "map_type": 2,
-            "key_size": 4,
-            "value_size": 3,
-            "max_entries": 1,
-            "map_flags": 1152,
-            "value_offset": 0
-          },
-          {
-            "name": "ENV_VARS_ENABLED",
-            "map_type": 2,
-            "key_size": 4,
-            "value_size": 3,
-            "max_entries": 1,
-            "map_flags": 1152,
-            "value_offset": 2
-          },
-          {
-            "name": "buffer_heap_map",
-            "map_type": 6,
-            "key_size": 4,
-            "value_size": 4352,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "data_heap",
-            "map_type": 6,
-            "key_size": 4,
-            "value_size": 32768,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "execve_calls",
-            "map_type": 3,
-            "key_size": 4,
-            "value_size": 4,
-            "max_entries": 2,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "execve_heap",
-            "map_type": 6,
-            "key_size": 4,
-            "value_size": 4112,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "execve_map",
-            "map_type": 1,
-            "key_size": 4,
-            "value_size": 896,
-            "max_entries": 32768,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "execve_msg_heap_map",
-            "map_type": 6,
-            "key_size": 4,
-            "value_size": 6224,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "tcpmon_map",
-            "map_type": 4,
+            "name": "addr4lpm_maps",
+            "map_type": 12,
             "key_size": 4,
             "value_size": 4,
             "max_entries": 8,
@@ -149,82 +108,217 @@
             "value_offset": null
           },
           {
-            "name": "tg_cgtracker_map",
-            "map_type": 1,
-            "key_size": 8,
-            "value_size": 8,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "tg_conf_map",
-            "map_type": 2,
+            "name": "addr6lpm_maps",
+            "map_type": 12,
             "key_size": 4,
-            "value_size": 48,
-            "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "tg_errmetrics_map",
-            "map_type": 10,
-            "key_size": 12,
             "value_size": 4,
-            "max_entries": 1024,
+            "max_entries": 8,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "tg_execve_joined_info_map",
-            "map_type": 9,
-            "key_size": 8,
-            "value_size": 16,
-            "max_entries": 8192,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "tg_execve_joined_info_map_stats",
-            "map_type": 6,
+            "name": "argfilter_maps",
+            "map_type": 12,
             "key_size": 4,
-            "value_size": 8,
-            "max_entries": 3,
+            "value_size": 4,
+            "max_entries": 8,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "tg_mbset_gen",
+            "name": "filter_map",
             "map_type": 2,
             "key_size": 4,
-            "value_size": 8,
+            "value_size": 4096,
             "max_entries": 1,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "tg_mbset_map",
+            "name": "heap_ro_zero",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 16384,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "process_call_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 25632,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "retkprobe_calls",
+            "map_type": 3,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 13,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "retprobe_map",
             "map_type": 1,
-            "key_size": 256,
-            "value_size": 8,
+            "key_size": 16,
+            "value_size": 24,
             "max_entries": 1024,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "tg_rb_events",
-            "map_type": 27,
-            "key_size": 0,
-            "value_size": 0,
-            "max_entries": 524288,
+            "name": "string_maps_0",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "tg_stats_map",
+            "name": "string_maps_1",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_10",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_2",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_3",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_4",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_5",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_6",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_7",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_8",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_9",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_maps_heap",
             "map_type": 6,
             "key_size": 4,
-            "value_size": 14336,
+            "value_size": 16384,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_postfix_maps",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_postfix_maps_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 132,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_prefix_maps",
+            "map_type": 12,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 8,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "string_prefix_maps_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 260,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "substring_map",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 100,
             "max_entries": 1,
             "map_flags": 0,
             "value_offset": null
@@ -232,28 +326,246 @@
         ],
         "globals": {
           "CONFIG_ITER_NUM": "01",
-          "ENV_VARS_ENABLED": "00",
           "PARENTS_MAP_ENABLED": "00"
         }
       },
       "recent_files": [
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/source.bpf.o",
-          "bytes": 22448,
-          "mtime": "2026-12-01T05:11:36.155266+00:00"
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-fdZlWd/source.bpf.o",
+          "bytes": 27768,
+          "mtime": "2026-12-01T05:49:46.505985+00:00"
         },
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/metadata.json",
-          "bytes": 2314,
-          "mtime": "2026-12-01T05:11:36.156985+00:00"
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-fdZlWd/metadata.json",
+          "bytes": 3108,
+          "mtime": "2026-12-01T05:49:46.507964+00:00"
         },
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-ioHXZD/cache.log",
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-fdZlWd/cache.log",
           "bytes": 0,
-          "mtime": "2026-12-01T05:11:36.157266+00:00"
+          "mtime": "2026-12-01T05:49:46.508445+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_051023_745586/details/shim-logs/kprog-verdicts/post-fdZlWd/generated/trusted_x86.bpf.bounds.bc",
+          "bytes": 344064,
+          "mtime": "2026-12-01T05:54:52.997587+00:00"
         }
       ],
       "app": "tetragon",
+      "state": "segment completed without an emitted verdict"
+    },
+    {
+      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI",
+      "metadata": {
+        "version": 1,
+        "prog_type": 2,
+        "kernel_kfunc_context": false,
+        "maps": [
+          {
+            "name": "binary_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "cgroup_id_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "comm_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "config_map",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 272,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "containers_map",
+            "map_type": 1,
+            "key_size": 4,
+            "value_size": 1,
+            "max_entries": 10240,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "event_data_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 32536,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "events",
+            "map_type": 4,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "events_map_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "generic_sys_exit_tails",
+            "map_type": 3,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 794,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "mnt_ns_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "pid_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "pid_ns_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "proc_info_map",
+            "map_type": 9,
+            "key_size": 4,
+            "value_size": 368,
+            "max_entries": 30720,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "process_tree_map_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "scratch_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 368,
+            "max_entries": 2,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "stack_addresses",
+            "map_type": 7,
+            "key_size": 4,
+            "value_size": 160,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "sys_32_to_64_map",
+            "map_type": 1,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "task_info_map",
+            "map_type": 9,
+            "key_size": 4,
+            "value_size": 200,
+            "max_entries": 10240,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "uid_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "uts_ns_filter_version",
+            "map_type": 13,
+            "key_size": 2,
+            "value_size": 4,
+            "max_entries": 64,
+            "map_flags": 0,
+            "value_offset": null
+          }
+        ],
+        "globals": {
+          "TRACE_EVENT_FL_TRACEPOINT": "10000000",
+          "TRACE_EVENT_FL_TRACEPOINT_BIT": "04000000",
+          "type_size_table": "00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000"
+        }
+      },
+      "recent_files": [
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/source.bpf.o",
+          "bytes": 19896,
+          "mtime": "2026-12-01T06:01:29.689553+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/metadata.json",
+          "bytes": 2764,
+          "mtime": "2026-12-01T06:01:29.692164+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/cache.log",
+          "bytes": 0,
+          "mtime": "2026-12-01T06:01:29.692553+00:00"
+        }
+      ],
+      "app": "tracee",
       "state": "in flight"
     }
   ],
