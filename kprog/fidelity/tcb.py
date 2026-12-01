@@ -113,7 +113,7 @@ def main():
     groups['formal model, reference API and proofs (Lean, including generated)'] = set((ROOT/'kprog/formal/KProgFormal').rglob('*.lean')) | {ROOT/'kprog/formal/KProgFormal.lean',ROOT/'kprog/formal/ReferenceMain.lean'}
     groups['formal contracts (JSON)'] = set((ROOT/'kprog/formal/contracts').glob('*.json'))
     groups['formal contract generators'] = set((ROOT/'kprog/formal/tools').glob('generate_*_spec.py'))
-    groups['constant-op dispatch generator'] = {ROOT/'kprog/arm64/generate_sim_dispatch.py'}
+    groups['constant-op dispatch bodies (canonical C)'] = {ROOT/'kprog/arm64/arm64_sim_direct.h'}
     groups['existing verifier context (not incremental kernel changes)'] = {ROOT/'vendor/linux-framework/kernel/bpf/verifier.c',ROOT/'vendor/linux-framework/include/linux/bpf_verifier.h'}
     rows=[]
     contents={}

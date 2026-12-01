@@ -14,16 +14,13 @@ SYS_INCLUDE_FLAGS ?= -I/usr/aarch64-linux-gnu/include -I$(ROOT_DIR)/.cache/aarch
 
 .PHONY: micro-proofs-build kprog-negative-proof-build clean
 
-arm64_sim_direct.h: arm64_sim_local_bpf.h arm64_sim.h generate_sim_dispatch.py $(wildcard ../formal/generated/*.h)
-	$(PYTHON) generate_sim_dispatch.py
-
-micro-proofs-build: arm64_sim_direct.h kprog-negative-proof-build
+micro-proofs-build: kprog-negative-proof-build
 	$(PYTHON) ../run_micro_sim_batch.py --arch arm64 \
 		--build-dir "$(PROOF_BUILD_DIR)" \
 		--config "$(MICRO_CONFIG)" \
 		$(MICRO_SIM_PROOF_ARGS)
 
-kprog-negative-proof-build: arm64_sim_direct.h
+kprog-negative-proof-build:
 	$(MAKE) -C ../test \
 		OUTPUT_DIR="$(abspath $(NEGATIVE_NATIVE_BUILD_DIR))" \
 		KERNEL_OFFSETS_DIR="$(abspath $(ROOT_DIR)/micro/programs/build-arm64)" \
