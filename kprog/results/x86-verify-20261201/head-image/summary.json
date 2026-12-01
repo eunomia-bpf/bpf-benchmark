@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T14:37:24.878022+00:00",
+  "collected": "2026-12-01T16:32:52.097077+00:00",
   "launch": {
     "title": "HEAD c4c0275fa3 image, OTel and Tracee, 2026-12-01",
     "image": "sha256:61acff21ea20756152282ced384140dc305adc09cf453501b44f25012baa3a6a",
@@ -7,6 +7,9 @@
     "runs": {
       "otel": [
         "x86_kvm_corpus_20261201_143228_292165"
+      ],
+      "tracee": [
+        "x86_kvm_corpus_20261201_143829_608812"
       ]
     }
   },
@@ -72,14 +75,50 @@
       "requests_without_verdict": 0
     },
     "tracee": {
-      "passed": 0,
-      "total": 0,
-      "state": "not run",
-      "suite_status": [],
-      "result_present": false,
-      "runs": [],
-      "top_failure_classes": {},
-      "last_verifier_line_counts": {},
+      "passed": 17,
+      "total": 169,
+      "state": "completed (suite status completed)",
+      "suite_status": [
+        "completed"
+      ],
+      "result_present": true,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812"
+      ],
+      "top_failure_classes": {
+        "scalar provenance": 127,
+        "R1 type=scalar expected=ctx": 5,
+        "math between map_value pointer and 1000000000 is not allowed": 5,
+        "R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_": 4,
+        "R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_": 4,
+        "modified context pointer": 2,
+        "access beyond struct (anon) at off 0 size 8": 2,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/request.native.o\", \"--symbol\", \"tracepoint__sched__sched_process_fork\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\\n\"}": 1,
+        "R1 max value is outside of the allowed memory range": 1,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/request.native.o\", \"--symbol\", \"syscall_checker\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=syscall_checker (10679 bytes), 1 reachable symbol(s) total\\n  - syscall_checker (vaddr 0x0, 10679 bytes) [entry]\\nnative-link: wrote proof object 10695 bytes, 177 reloc(s) -> /artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\\n\"}": 1
+      },
+      "last_verifier_line_counts": {
+        "R1 invalid mem access 'scalar'": 44,
+        "R2 invalid mem access 'scalar'": 21,
+        "R4 invalid mem access 'scalar'": 12,
+        "R0 invalid mem access 'scalar'": 11,
+        "R3 invalid mem access 'scalar'": 11,
+        "R6 invalid mem access 'scalar'": 10,
+        "R8 invalid mem access 'scalar'": 6,
+        "R5 invalid mem access 'scalar'": 6,
+        "R1 type=scalar expected=ctx": 5,
+        "math between map_value pointer and 1000000000 is not allowed": 5,
+        "R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_": 4,
+        "R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_": 4,
+        "R9 invalid mem access 'scalar'": 3,
+        "R7 invalid mem access 'scalar'": 3,
+        "access beyond struct (anon) at off 0 size 8": 2,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/request.native.o\", \"--symbol\", \"tracepoint__sched__sched_process_fork\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\\n\"}": 1,
+        "R1 max value is outside of the allowed memory range": 1,
+        "dereference of modified ctx ptr R5 off=96 disallowed": 1,
+        "dereference of modified ctx ptr R3 off=112 disallowed": 1,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/request.native.o\", \"--symbol\", \"syscall_checker\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=syscall_checker (10679 bytes), 1 reachable symbol(s) total\\n  - syscall_checker (vaddr 0x0, 10679 bytes) [entry]\\nnative-link: wrote proof object 10695 bytes, 177 reloc(s) -> /artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\\n\"}": 1
+      },
       "parse_errors": [],
       "requests_without_verdict": 0
     },

@@ -13,3 +13,172 @@ otel	perf_go_labels	48	False	0	old state: R0=P-64 R1=scalar(smin=0,smax=umax=0xf
 otel	tracepoint__sch	50	True	51	accepted	
 otel	native_tracer_e	53	False	0	scalar provenance	R3 invalid mem access 'scalar'
 otel	custom__generic	55	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	security_bpf_kp	191	True	192	accepted	
+tracee	lsm_bpf_check	197	True	198	accepted	
+tracee	tracepoint__raw	204	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	sys_enter_init	206	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	sys_enter_submi	208	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	tracepoint__raw	210	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	sys_exit_init	212	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	sys_exit_submit	214	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_sys_enter	216	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tracee	trace_sys_exit	218	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tracee	trace_ptrace	220	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_ptrac	222	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_process_v	224	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_proce	226	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_arch_prct	228	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_arch_	230	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_dup	232	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_dup	234	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_dup2	236	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_dup2	238	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_dup3	240	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_ret_dup3	242	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	syscall__execve	244	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	syscall__execve	246	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	syscall__execve	248	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	syscall__execve	250	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	sys_dup_exit_ta	252	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	tracepoint__sch	254	False	0	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/request.native.o", "--symbol", "tracepoint__sched__sched_process_fork", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\n"}	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/request.native.o", "--symbol", "tracepoint__sched__sched_process_fork", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\n"}
+tracee	sched_process_f	256	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	lkm_seeker_modt	258	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	heartbeat_captu	260	True	261	accepted	
+tracee	uprobe_lkm_seek	263	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	uprobe_lkm_seek	265	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	lkm_seeker_kset	267	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	lkm_seeker_mod_	269	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	lkm_seeker_proc	271	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	lkm_seeker_new_	273	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tracee	tracepoint__sch	275	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	sched_process_e	277	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	sched_process_e	279	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	tracepoint__sch	281	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	sched_process_e	283	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	tracepoint__sch	285	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	syscall__accept	287	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	tracepoint__sch	289	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_filldir64	291	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_call_user	293	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_do_exit	295	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	uprobe_syscall_	297	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	uprobe_seq_ops_	299	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	uprobe_mem_dump	301	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tracee	trace_security_	303	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	trace_tracepoin	305	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	tracepoint__cgr	307	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	tracepoint__cgr	309	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	tracepoint__cgr	311	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_security_	313	False	0	R1 max value is outside of the allowed memory range	R1 max value is outside of the allowed memory range
+tracee	trace_security_	315	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	317	False	0	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	319	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_commit_cr	321	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tracee	trace_switch_ta	323	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_cap_capab	325	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	trace_security_	327	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	329	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tracee	trace_proc_crea	331	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace___debugfs	333	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_debugfs_c	335	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tracee	trace_security_	337	False	0	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	339	False	0	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	341	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	343	False	0	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	345	False	0	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	send_bin	347	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	send_bin_tp	349	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	trace_vfs_write	351	True	352	accepted	
+tracee	vfs_write_magic	354	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_ret_vfs_w	356	False	0	math between map_value pointer and 1000000000 is not allowed	math between map_value pointer and 1000000000 is not allowed
+tracee	vfs_write_magic	358	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_ret_vfs_w	360	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_vfs_write	362	True	363	accepted	
+tracee	vfs_writev_magi	365	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_ret_vfs_w	367	False	0	math between map_value pointer and 1000000000 is not allowed	math between map_value pointer and 1000000000 is not allowed
+tracee	vfs_writev_magi	369	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_ret_vfs_w	371	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_kernel_wr	373	True	374	accepted	
+tracee	kernel_write_ma	376	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_ret_kerne	378	False	0	math between map_value pointer and 1000000000 is not allowed	math between map_value pointer and 1000000000 is not allowed
+tracee	kernel_write_ma	380	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_ret_kerne	382	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_vfs_read	384	True	385	accepted	
+tracee	trace_ret_vfs_r	387	False	0	math between map_value pointer and 1000000000 is not allowed	math between map_value pointer and 1000000000 is not allowed
+tracee	trace_ret_vfs_r	389	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_vfs_readv	391	True	392	accepted	
+tracee	trace_ret_vfs_r	394	False	0	math between map_value pointer and 1000000000 is not allowed	math between map_value pointer and 1000000000 is not allowed
+tracee	trace_ret_vfs_r	396	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_mmap_aler	398	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_do_mmap	400	True	401	accepted	
+tracee	trace_ret_do_mm	403	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	405	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	407	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	syscall__init_m	409	True	410	accepted	
+tracee	trace_security_	412	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_register_	414	True	415	accepted	
+tracee	trace_ret_regis	417	False	0	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	419	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	trace_security_	421	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_bpf_check	423	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	trace_check_map	425	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_check_hel	427	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	429	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	431	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	433	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tracee	trace_device_ad	435	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	trace___registe	437	True	438	accepted	
+tracee	trace_ret__regi	440	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_do_splice	442	True	443	accepted	
+tracee	trace_ret_do_sp	445	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	tracepoint__mod	447	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	tracepoint__mod	449	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	trace_do_init_m	451	True	452	accepted	
+tracee	trace_ret_do_in	454	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_load_elf_	456	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	458	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	tracepoint__tas	460	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_security_	462	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_kallsyms_	464	True	465	accepted	
+tracee	trace_ret_kalls	467	False	0	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_do_sigact	469	False	0	modified context pointer	dereference of modified ctx ptr R5 off=96 disallowed
+tracee	trace_vfs_utime	471	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_utimes_co	473	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_do_trunca	475	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tracee	trace_fd_instal	477	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_filp_clos	479	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tracee	trace_file_upda	481	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_ret_file_	483	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_file_modi	485	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_ret_file_	487	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_inotify_f	489	True	490	accepted	
+tracee	trace_ret_inoti	492	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tracee	process_execute	494	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tracee	trace_exec_binp	496	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	trace_security_	498	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_execute_f	500	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	trace_security_	502	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_set_fs_pw	504	False	0	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+tracee	trace_security_	506	False	0	modified context pointer	dereference of modified ctx ptr R3 off=112 disallowed
+tracee	trace_security_	508	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	trace_chmod_com	510	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	trace_security_	512	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	syscall_checker	514	False	0	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/request.native.o", "--symbol", "syscall_checker", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=syscall_checker (10679 bytes), 1 reachable symbol(s) total\n  - syscall_checker (vaddr 0x0, 10679 bytes) [entry]\nnative-link: wrote proof object 10695 bytes, 177 reloc(s) -> /artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\n"}	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/request.native.o", "--symbol", "syscall_checker", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=syscall_checker (10679 bytes), 1 reachable symbol(s) total\n  - syscall_checker (vaddr 0x0, 10679 bytes) [entry]\nnative-link: wrote proof object 10695 bytes, 177 reloc(s) -> /artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\n"}
+tracee	trace_security_	516	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tracee	trace_sock_allo	518	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	trace_ret_sock_	520	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	trace_security_	522	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_security_	524	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	trace_security_	526	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	cgroup_bpf_run_	528	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	cgroup_skb_ingr	531	False	0	access beyond struct (anon) at off 0 size 8	access beyond struct (anon) at off 0 size 8
+tracee	cgroup_skb_egre	533	False	0	access beyond struct (anon) at off 0 size 8	access beyond struct (anon) at off 0 size 8
+tracee	cgroup_mkdir_si	535	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	cgroup_rmdir_si	537	False	0	scalar provenance	R4 invalid mem access 'scalar'
+tracee	empty_kprobe	539	True	540	accepted	
+tracee	tracepoint__exe	542	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	lsm_file_open_t	544	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tracee	uprobe__feature	546	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	uprobe__feature	548	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	uprobe__feature	550	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tracee	uprobe__feature	552	False	0	scalar provenance	R3 invalid mem access 'scalar'

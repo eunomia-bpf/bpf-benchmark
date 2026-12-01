@@ -2,7 +2,7 @@
 
 Image `sha256:61acff21ea20756152282ced384140dc305adc09cf453501b44f25012baa3a6a`. Image rebuilt from HEAD c4c0275fa3 (receipt `image-receipt.json`, equality with HEAD in `image-vs-head.json`). Frozen `make check`, defaults (one 10 s sample per app, stats on), one guest of 4 vCPU and 16 GB on CPUs 8-11 per app, OTel then Tracee. Compiler intermediates of finished requests deleted as the runs went (`intermediates.json`). Entry log: `entry-check.log`.
 
-Snapshot 2026-12-01T14:37:24.878022+00:00. Counts are emitted verdicts.
+Snapshot 2026-12-01T16:32:52.097077+00:00. Counts are emitted verdicts.
 
 | App | Accepted / emitted | Requests without verdict | State | Failure classes by last verifier line |
 |---|---:|---:|---|---|
@@ -10,7 +10,7 @@ Snapshot 2026-12-01T14:37:24.878022+00:00. Counts are emitted verdicts.
 | bcc | 0 / 0 | 0 | not run | none observed |
 | cilium | 0 / 0 | 0 | not run | none observed |
 | tetragon | 0 / 0 | 0 | not run | none observed |
-| tracee | 0 / 0 | 0 | not run | none observed |
+| tracee | 17 / 169 | 0 | completed (suite status completed) | scalar provenance: 127; R1 type=scalar expected=ctx: 5; math between map_value pointer and 1000000000 is not allowed: 5; R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_: 4; R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_: 4; modified context pointer: 2; access beyond struct (anon) at off 0 size 8: 2; {"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/request.native.o", "--symbol", "tracepoint__sched__sched_process_fork", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-76e489c2f772af17b42be200e166d256d1d36ced3402f892e36dbae82d79637d-ombkcs7t/generated/trusted_x86.proof.o\n"}: 1; R1 max value is outside of the allowed memory range: 1; {"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/request.native.o", "--symbol", "syscall_checker", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=syscall_checker (10679 bytes), 1 reachable symbol(s) total\n  - syscall_checker (vaddr 0x0, 10679 bytes) [entry]\nnative-link: wrote proof object 10695 bytes, 177 reloc(s) -> /artifacts/user/post-b-cache/.build-2e022abb8187650d456a7184164651d0d714ffecde3c9fe9e51e6966390b112a-xshg_rhu/generated/trusted_x86.proof.o\n"}: 1 |
 | katran | 0 / 0 | 0 | not run | none observed |
 
 Files: `verdicts.json.gz` (per-program verdicts), `programs.tsv`, `summary.json`, `check-logs.tar.gz` with `log-manifest.json`.
