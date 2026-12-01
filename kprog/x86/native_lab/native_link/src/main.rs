@@ -69,6 +69,7 @@ const ARM64_BPF_PROG_BPF_FUNC_OFFSET_KEY: &str = "__native_arm64_bpf_prog_bpf_fu
 const ARM64_TAIL_CALL_OFFSET_KEY: &str = "__native_arm64_tail_call_offset";
 const ARM64_RETURN_TRAMPOLINE_SYMBOL: &str = "__native_link_arm64_ret_trampoline";
 const A64_NOP: u32 = 0xd503_201f;
+const ARM64_CALL_RELOC: u32 = 2; // Existing 16-byte final-placement call slot.
 
 #[derive(Parser, Debug)]
 #[command(
@@ -1146,13 +1147,6 @@ fn a64_ldr_lit64(rt: u32, word_index: usize, target_byte_offset: usize) -> Resul
     Ok(0x5800_0000 | (((imm19 as u32) & 0x7ffff) << 5) | rt)
 }
 
-fn a64_blr(reg: u32) -> Result<u32> {
-    if reg >= 32 {
-        bail!("arm64 BLR register out of range: x{reg}");
-    }
-    Ok(0xd63f_0000 | (reg << 5))
-}
-
 fn a64_add_imm64(rd: u32, rn: u32, imm: u32) -> Result<u32> {
     if rd >= 32 || rn >= 32 {
         bail!("arm64 ADD imm register out of range: x{rd}, x{rn}");
@@ -1439,14 +1433,6 @@ fn arm64_mov_imm64_sequence(reg: u32, value: u64) -> Result<Vec<u32>> {
             words.push(a64_movk(reg, chunk, (i as u32) * 16)?);
         }
     }
-    Ok(words)
-}
-
-fn arm64_helper_call_sequence(helper_addr: u64) -> Result<Vec<u32>> {
-    const A64_X10: u32 = 10;
-
-    let mut words = arm64_mov_imm64_sequence(A64_X10, helper_addr)?;
-    words.push(a64_blr(A64_X10)?);
     Ok(words)
 }
 
@@ -2312,6 +2298,7 @@ fn rewrite_arm64_pass(
     long_tbz: &HashSet<(object::SectionIndex, u64)>,
 ) -> Result<RewriteResult> {
     let mut blob = Vec::new();
+    let mut runtime_relocs = Vec::new();
     let mut sym_start_word_offset: HashMap<(object::SectionIndex, u64), usize> = HashMap::new();
     let mut sym_end_word_offset: HashMap<(object::SectionIndex, u64), usize> = HashMap::new();
     let mut addr_word_offset: HashMap<(object::SectionIndex, u64), usize> = HashMap::new();
@@ -2578,8 +2565,16 @@ fn rewrite_arm64_pass(
                                 &format!("arm64 helper call {}", reloc.target_name),
                             )?
                         };
-                        for word in arm64_helper_call_sequence(helper_addr)? {
-                            append_u32(&mut blob, word);
+                        runtime_relocs.push(RelocRecord {
+                            offset: u32::try_from(blob.len())
+                                .map_err(|_| anyhow!("arm64 call offset exceeds relocation wire width"))?,
+                            kind: ARM64_CALL_RELOC,
+                            target: helper_addr,
+                        });
+                        // Near placement patches only BL; returning must traverse safe NOPs.
+                        // Far placement replaces all four words with the bound long call.
+                        for _ in 0..4 {
+                            append_u32(&mut blob, A64_NOP);
                         }
                         if let Some(spec) = lookup_postprocess {
                             for word in build_arm64_lookup_call_postprocess(&spec)? {
@@ -2987,7 +2982,7 @@ fn rewrite_arm64_pass(
     };
     Ok(RewriteResult {
         blob,
-        relocs: Vec::new(),
+        relocs: runtime_relocs,
         map_patches,
         callee_saved_mask,
         proof_relocs,
@@ -3119,10 +3114,15 @@ mod tests {
         let included = discover_reachable_arm64(&elf, &entry).unwrap();
         let linked = rewrite_arm64(&elf, &entry, &included, &helpers, &maps,
             &HashMap::new(), &[], &lookup_maps, false, true, false).unwrap();
-        let typed = arm64_helper_call_sequence(0x2222).unwrap().iter()
-            .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
-        assert_eq!(linked.blob.windows(typed.len()).filter(|bytes| *bytes == typed).count(), 2,
+        assert_eq!(linked.relocs.iter().filter(|r| r.kind == ARM64_CALL_RELOC && r.target == 0x2222).count(), 2,
             "both captured PID-filter inner lookups must use their known map shape");
+        for reloc in &linked.relocs {
+            let start = reloc.offset as usize;
+            assert_eq!(reloc.kind, ARM64_CALL_RELOC);
+            assert!(linked.blob[start..start + 16].chunks_exact(4)
+                .all(|word| word == &A64_NOP.to_le_bytes()[..]),
+                "near BL leaves the trailing slot words intact on return");
+        }
     }
 
     #[test]
@@ -3224,14 +3224,12 @@ mod tests {
                 &HashMap::from([("joined_outer".into(), 0x3333)]), &HashMap::new(),
                 &[outer], &HashMap::from([("joined_outer#inner".into(), inner)]),
                 false, true, false).unwrap();
-            let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
-                .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
-            let typed = sequence(0x2222);
-            let generic = sequence(0x1111);
+            let has_target = |target| linked.relocs.iter()
+                .any(|r| r.kind == ARM64_CALL_RELOC && r.target == target);
             let agrees = overwrite == 0xd503201f;
-            assert_eq!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed), agrees,
+            assert_eq!(has_target(0x2222), agrees,
                 "inner-map identity must survive exactly when every incoming path agrees");
-            assert_eq!(linked.blob.windows(generic.len()).any(|bytes| bytes == generic), !agrees);
+            assert_eq!(has_target(0x1111), !agrees);
         }
     }
 
@@ -3308,18 +3306,16 @@ mod tests {
                 &HashMap::from([("bpf_map_lookup_elem".into(), 0x1111)]),
                 &HashMap::from([(map_name.into(), 0x3333)]), &HashMap::new(),
                 &[spec], &maps, false, true, false).unwrap();
-            let sequence = |target| arm64_helper_call_sequence(target).unwrap().iter()
-                .flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
-            let typed = sequence(0x2222);
-            let generic = sequence(0x1111);
+            let has_target = |target| linked.relocs.iter()
+                .any(|r| r.kind == ARM64_CALL_RELOC && r.target == target);
             if let Some(words) = expected_array {
                 let expected = words.iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<_>>();
                 assert!(linked.blob.windows(expected.len()).any(|bytes| bytes == expected),
                     "scratch lookup lost its per-CPU address adjustment to a truncated outer-map callsite");
             } else {
-                assert!(linked.blob.windows(typed.len()).any(|bytes| bytes == typed));
+                assert!(has_target(0x2222));
             }
-            assert!(!linked.blob.windows(generic.len()).any(|bytes| bytes == generic));
+            assert!(!has_target(0x1111));
         }
     }
 
