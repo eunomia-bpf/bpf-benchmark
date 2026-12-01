@@ -513,3 +513,23 @@ The loader resolves an explicit path first, then BPFREJIT_NATIVE_LINK_BINARY, th
 The remaining analysis boundary is specific: the request's actual native/proof objects, tool identity/command, link plan and final kernel blob are needed to count changed save/return words. No generated program output or verifier/runtime/timing verdict is present in the packaging receipt. The20-entry/67-word census and selected four Cilium words remain predictions. No new collection or run is requested here. Also, the two-copy packaging delta f030->e91 is not a measured isolated C1/C4 comparison: proposed timing run14 against old run13 also crosses C2/generation/guard changes. Future per-program timing differences cannot by themselves separate those causes.
 
 findings.tsv now records the newer compiled/packaged receipt for C1/C4, keeping output/runtime acceptance pending. Earlier step sections describe their state when written. This step changes records/analysis only, preserves source and peer queues, and runs no compiler, native-link, cache replay, unit/functional/verifier check, build, guest, image, timing or Spark job. Normal required Git publication hooks remain in use.
+
+
+## Candidate counters and tail-chain attribution (step 22)
+
+The20-entry C1 input roster is now associated with retained ARM run11 native-phase counter rows in `c1-candidate-counter-scope.tsv`. `candidate_counters.py` reads the counter ledger, app totals and candidate roster from immutable commit39429c2289, and verifies each producer manifest against016104dc8a. It uses each explicit manifest program selector rather than truncating full function names. Where a candidate declares prog_type, that constraint must also match. Map-prefix/helper predicates are retained in the table but cannot be resolved from these counters; associations are not proof of the chosen native object or emitted C1 eligibility. The earlier counter ledger and run results are unchanged.
+
+| Retained counter association | Candidate identities |
+|---|---:|
+| Positive compatible selector counters | 1 |
+| Compatible selector counters are zero | 7 |
+| No same-name native-phase row | 11 |
+| Same-name rows exist, explicit program type differs | 1 |
+
+The positive association is Cilium cil_from_container: IDs279/337, sched_cls, original tag5aab4cb104333426,207897062+215214188=423111250 counter calls. These are100% of Cilium's included native calls under the existing>=100 filter. This is the distribution of retained caller counters, not a count of future C1-modified instructions or a decomposition of the caller's duration. The bpf_xdp tail_no_service_ipv4 candidate explicitly requires type6/XDP; four same-name zero-counter TC/sched_cls rows are therefore rejected rather than assigned to that candidate. Its manifest also has multiple object/map-prefix variants, so name alone would be insufficient even without the type mismatch.
+
+The seven zero-counter compatible associations are OTel perf_unwind_perl/php/ruby/stop, Tetragon generic_rawtp_filter_arg, and Tracee send_bin/send_bin_tp. **Zero does not establish that these functions did not execute.** `counter-scope-sources.tsv` pins the existing evaluation.md5.6 caveat and the kernel's actual accounting wrapper: __bpf_prog_run times the entire dispatched function and updates that program's counter after it returns. The ARM native tail template instead jumps to the target bpf_func plus tail-entry offset without entering another outer accounting wrapper. A target can execute with no increment to its own counter, and its work can remain inside the outer caller's duration. The source records do not establish which targets or how often they ran in this workload.
+
+Accordingly, neither zero nor missing target rows bounds C1's dynamic benefit, and neither the one positive association nor the earlier11-entry hot sample establishes that only Cilium can show a C1 effect. In particular an OTel unwinder change could appear in native_tracer_entry's measured duration if that chain is taken. Conversely, the twenty input candidates do not prove twenty active or transformed entries. No tail edge/frequency is invented, no caller-to-target timing partition is computed, and counters are not filtered or corrected to manufacture one. Actual run14 tool/output identities and the workload's real paths remain separate evidence.
+
+This step adds only offline records and an analysis reader. It changes no production code, benchmark settings or raw counters and requests no new capture, instrumentation, check or run. No compiler, native-link, cache replay, verifier/workload check, process collection, guest, image, timing or Spark job was launched. Required normal Git publication hooks remain in use.
