@@ -235,3 +235,33 @@ unified data reload). check_fixed_reads.py: 9 offline IR cases, 3 positive and
 and context store between read and compare); the old tool lowers 0 on the
 positives. The five earlier suites pass unchanged. This is generation/IR
 evidence; the stock-verifier replay of the new B needs an image carrying it.
+
+## Expected effect at e7443c360b (offline generation, 60 + 60 Cilium entries)
+
+head-e7443c360b-counts.tsv lists, per request, the packet-bounds counters of
+the generator run from the working tree: predicates lowered, intervening
+writes, packet data reloads unified (loads that now share the guarded data
+pointer) and endpoints canonicalized. x86: 26 of 60 entries lower at least one
+predicate (318 in total), 29 unify reloads. arm64, same 60 symbols with the
+x86 request metadata as map context: 35 of 60 lower (329 in total), 31 unify.
+The 13 entries accepted before lower nothing and need nothing. No verifier ran
+on these B; the counts are the expected effect before an image carries them.
+
+Entries without a lowered predicate, by first missing fact (x86 refusals of
+the earlier replay, matched by symbol):
+- 21 refusals, 8 symbols (cil_from_host, cil_from_netdev, cil_to_netdev,
+  tail_handle_ipv4_from_host, tail_handle_ipv4_from_netdev,
+  tail_handle_snat_fwd_ipv4, tail_nodeport_nat_egress_ipv4,
+  tail_nodeport_nat_ingress_ipv4) read len/data_len and compare, but no
+  compare matches the headlen rule. Two shapes in the verifier tails:
+  (a) cil_from_host/cil_from_netdev/cil_to_netdev compare a threshold register
+  that holds 14 (config load) against the headlen scalar; the load of the
+  config word has no known bits in IR, so the register-threshold rule skips
+  it; (b) tail_handle_snat_fwd_ipv4/tail_nodeport_nat_egress_ipv4 compare
+  data+34 against a computed end pointer (R1=pkt(id=8, unbounded)) that is not
+  the public data_end, so the endpoint canonicalization did not fire.
+- 26 refusals with lowered > 0 (cil_from_container, cil_lxc_policy,
+  cil_to_container, tail_handle_arp, tail_handle_ipv4, tail_handle_ipv4_cont,
+  tail_ipv4_ct_egress/ingress, tail_ipv4_policy, tail_ipv4_to_endpoint,
+  tail_no_service_ipv4, tail_nodeport_rev_dnat_ipv4) lower a predicate; whether
+  the stock verifier now accepts them needs the replay with the new B.

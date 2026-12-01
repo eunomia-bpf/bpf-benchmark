@@ -258,6 +258,58 @@ static unsigned anchor_pointer_differences(Module &module) {
   }
   return differences.size();
 }
+// The offstack arena is one map value. A saved stack pointer that went through
+// arena memory comes back as a scalar, so "saved - arena" is scalar minus
+// map pointer, which the stock verifier refuses (adjust_ptr_min_max_vals),
+// while pointer minus pointer is accepted. Where the minuend is not provably
+// pointer-derived, both operands pass through one private word of the same
+// map: a volatile 64-bit store and reload hands the verifier their exact bits
+// as scalars, so the difference is scalar minus scalar. Pointer-derived
+// minuends keep their pointer difference (anchor_pointer_differences).
+static unsigned launder_arena_differences(Module &module) {
+  auto arena_bits=[](Value *value) {
+    while (true) {
+      if (auto *freeze=dyn_cast<FreezeInst>(value)) { value=freeze->getOperand(0); continue; }
+      if (auto *operation=dyn_cast<Operator>(value))
+        if ((operation->getOpcode()==Instruction::Add || operation->getOpcode()==Instruction::Sub) &&
+            isa<ConstantInt>(operation->getOperand(1))) { value=operation->getOperand(0); continue; }
+      break;
+    }
+    if (auto *cast=dyn_cast<PtrToIntOperator>(value))
+      if (auto *global=dyn_cast<GlobalVariable>(cast->getOperand(0)))
+        return global->hasLocalLinkage() && !global->isDeclaration() &&
+            global->getSection()==".bss.kprog_stack" && global->getName()!="kprog_launder_word";
+    return false;
+  };
+  SmallVector<BinaryOperator *,16> differences;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *difference=dyn_cast<BinaryOperator>(&instruction);
+    if (difference && difference->getOpcode()==Instruction::Sub &&
+        difference->getType()->isIntegerTy(64) &&
+        arena_bits(difference->getOperand(1)) && !pointer_bits(difference->getOperand(0)))
+      differences.push_back(difference);
+  }
+  if (differences.empty()) return 0;
+  auto *wide=Type::getInt64Ty(module.getContext());
+  auto *word=module.getGlobalVariable("kprog_launder_word");
+  if (!word) {
+    word=new GlobalVariable(module,wide,false,GlobalValue::InternalLinkage,
+        ConstantInt::get(wide,0),"kprog_launder_word");
+    word->setSection(".bss.kprog_stack");word->setAlignment(Align(8));
+  }
+  for (auto *difference:differences) {
+    IRBuilder<> builder(difference);builder.SetCurrentDebugLocation(difference->getDebugLoc());
+    auto launder=[&](Value *value) {
+      builder.CreateStore(value,word,true);
+      return builder.CreateLoad(wide,word,true,"arena_scalar");
+    };
+    auto *minuend=launder(difference->getOperand(0));
+    auto *subtrahend=launder(difference->getOperand(1));
+    auto *result=builder.CreateSub(minuend,subtrahend,"arena_difference");
+    difference->replaceAllUsesWith(result);difference->eraseFromParent();
+  }
+  return differences.size();
+}
 // A PTR_TO_STACK operand cannot take part in any subtraction, in either
 // position, and bounding the partner scalar does not help: the stock verifier
 // refuses "scalar - stack_ptr", "stack_ptr - scalar" and "0 - stack_ptr"
@@ -1180,6 +1232,7 @@ int main(int argc,char **argv) {
   }
   unsigned packet_values=reuse_packet_data_values(*module);
   unsigned pointer_differences=anchor_pointer_differences(*module);
+  unsigned arena_differences=launder_arena_differences(*module);
   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
   if (verifyModule(*module,&errs())) return 1;
   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
@@ -1204,4 +1257,5 @@ int main(int argc,char **argv) {
   errs()<<"private stack accesses normalized="<<private_stack<<'\n';
   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
+  errs()<<"arena differences laundered="<<arena_differences<<'\n';
 }

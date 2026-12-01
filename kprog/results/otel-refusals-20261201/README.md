@@ -69,3 +69,23 @@ custom__generic's B loads `r1 = *(u64 *)(r2 + 0xa0)` where it had
 regenerates the three retained requests and asserts the refused shapes are
 gone (29 direct context loads in custom__generic) while perf_unwind_php still
 generates. custom__generic still ends in the scalar group above.
+
+## Rule: arena difference laundering (spilled stack pointer minus arena base)
+
+The four programs refused with 'math between map_value pointer and register
+with unbounded min value' (perf_unwind_native, perf_unwind_hotspot,
+perf_unwind_v8, perf_unwind_dotnet) subtract the arena base, a map value, from
+a saved stack pointer that came back from arena memory as a scalar. Real B:
+`r3 = *(u64*)(r10-48); r0 = <arena map value>; r3 -= r0`, in IR
+`sub (add phi, -392), ptrtoint(@__x86_sim_stack_arena)` with a phi minuend.
+packet_bounds_ir.cpp now rewrites a 64-bit subtraction whose subtrahend is the
+arena base (plus a constant) and whose minuend is not provably pointer-derived:
+both operands go through one volatile 64-bit word of the same map
+(`kprog_launder_word`, section .bss.kprog_stack), so the verifier sees scalar
+minus scalar. Pointer-derived minuends keep their pointer difference. B only;
+P is untouched. check_arena_differences.py: 9 synthetic cases (3 positive, 6
+negative: pointer-derived minuend, other section, external arena, scalar
+subtrahend, arena as minuend, 32-bit) and the real requests: perf_unwind_native
+13, hotspot 18, v8 43, dotnet 71 laundered, perf_unwind_php (accepted) 0.
+Generation of all five still succeeds. No stock-verifier run of the new B: that
+needs an image that carries the rule.
