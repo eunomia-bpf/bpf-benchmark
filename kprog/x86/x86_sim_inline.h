@@ -11,11 +11,18 @@
 #include "../formal/c/X86ProgramCallees.h"
 #endif
 
+#ifdef X86_SIM_STACK_VALUE_WORDS
+struct x86_sim_inline_value { void *volatile *pointer; };
+#else
 struct x86_sim_inline_value { __u8 *tag; void **pointer; };
+#endif
 struct x86_sim_inline_bindings {
     struct x86_sim_gpr_cell *cells;
     union x86_sim_stack_mem *stack;
     struct x86_sim_inline_value values[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
+#ifdef X86_SIM_STACK_VALUE_WORDS
+    volatile __u64 *tagw;
+#endif
     __u64 *native_stack_base;
     __u8 *cf;
     __u8 *zf;
@@ -33,11 +40,12 @@ struct x86_sim_inline_bindings {
     __u8 sim_abi_kind;
 };
 
-#define X86_SIM_INLINE_VALUE(I) \
-    [(I)] = { &X86_SIM_L_SV_TAG(I), &X86_SIM_L_SV_PTR(I) },
 #ifdef X86_SIM_STACK_VALUE_WORDS
+#define X86_SIM_INLINE_VALUE(I) \
+    [(I)] = { &X86_SIM_L_SV_PTR(I) },
 #define X86_SIM_INLINE_VALUES_INIT \
-    .values = { X86_SIM_STACK_VALUE_WORDS(X86_SIM_INLINE_VALUE) },
+    .values = { X86_SIM_STACK_VALUE_WORDS(X86_SIM_INLINE_VALUE) }, \
+    .tagw = __x86_stack_value_tagw,
 #define X86_SIM_INLINE_VALUES_BIND() do { } while (0)
 #else
 #define X86_SIM_INLINE_VALUES_INIT
@@ -217,9 +225,15 @@ struct x86_sim_inline_bindings {
 #pragma push_macro("__x86_stack_mem")
 #undef __x86_stack_mem
 #define __x86_stack_mem (*__x86_bind->stack)
+#ifdef X86_SIM_STACK_VALUE_WORDS
+#pragma push_macro("X86_SIM_L_SV_TAGWORD")
+#undef X86_SIM_L_SV_TAGWORD
+#define X86_SIM_L_SV_TAGWORD(K) (__x86_bind->tagw[(K)])
+#else
 #pragma push_macro("X86_SIM_L_SV_TAG")
 #undef X86_SIM_L_SV_TAG
 #define X86_SIM_L_SV_TAG(I) (*__x86_bind->values[(I)].tag)
+#endif
 #pragma push_macro("X86_SIM_L_SV_PTR")
 #undef X86_SIM_L_SV_PTR
 #define X86_SIM_L_SV_PTR(I) (*__x86_bind->values[(I)].pointer)
@@ -550,7 +564,11 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
 #pragma pop_macro("X86_SIM_L_READ_REG_WIDTH_SHIFT")
 #endif
 #pragma pop_macro("X86_SIM_L_SV_PTR")
+#ifdef X86_SIM_STACK_VALUE_WORDS
+#pragma pop_macro("X86_SIM_L_SV_TAGWORD")
+#else
 #pragma pop_macro("X86_SIM_L_SV_TAG")
+#endif
 #pragma pop_macro("__x86_stack_mem")
 #pragma pop_macro("__x86_sim_abi_kind")
 #pragma pop_macro("__x86_sim_is_xdp")

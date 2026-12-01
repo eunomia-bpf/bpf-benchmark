@@ -329,15 +329,33 @@ _Static_assert(KPROG_X86_GPR_CELL(X86_R15) == 15U,
  * layout lets the compiler scalarize each ghost cell before lowering loops. */
 struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #ifdef X86_SIM_STACK_VALUE_WORDS
-#define X86_SIM_L_SV_TAG_NAME_(I) __x86_stack_value_tag_##I
 #define X86_SIM_L_SV_PTR_NAME_(I) __x86_stack_value_ptr_##I
-#define X86_SIM_L_SV_TAG(I) X86_SIM_L_SV_TAG_NAME_(I)
 #define X86_SIM_L_SV_PTR(I) X86_SIM_L_SV_PTR_NAME_(I)
-#define X86_SIM_L_SV_DECLARE(I) __u8 X86_SIM_L_SV_TAG(I)=0; void *X86_SIM_L_SV_PTR(I)=0;
-#define X86_SIM_L_DECLARE_STACK_VALUES() X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+/* The B frame is 512 bytes. A cell keeps its pointer in one frame slot (a
+ * volatile local is one spill/fill pair, which keeps the verifier type) and
+ * its tag as one byte of a shared tag word, not two compiler-managed values
+ * with copies at every join. Tag words are written whole. */
+/* Tags are below 16: a word holds sixteen of them. A tag word is updated
+ * whole, so a tag known on a path stays a known verifier value. */
+#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
+    do { __u64 __x86_nb_w = (WORD); \
+         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
+         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
+         (WORD) = __x86_nb_w; } while (0)
+#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+#define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+#define X86_SIM_L_DECLARE_STACK_VALUES() \
+    volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
 #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
 #else
 #define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_SV_TAG(I)
+#define X86_SIM_L_SV_TAG_SET(I, T) do { X86_SIM_L_SV_TAG(I)=(T); } while (0)
 #define X86_SIM_L_SV_PTR(I) __x86_stack_value_ptrs[(I)]
 #define X86_SIM_L_DECLARE_STACK_VALUES() \
     __u8 __x86_stack_value_tags[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)]={0}; \
@@ -349,7 +367,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 /* An invalidated fact no longer needs a pointer representative. Clearing
  * both fields ends its compiler lifetime without touching native bytes. */
 #define X86_SIM_L_SV_CLEAR_ONE(I) \
-    do { X86_SIM_L_SV_TAG(I)=X86_SIM_TAG_SCALAR; X86_SIM_L_SV_PTR(I)=0; } while(0);
+    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
 #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
 #define X86_SIM_L_SV_ERASE_ONE(I) \
     do { __u64 __x86_sv_start=(__u64)(I)*8U; \
@@ -365,14 +383,14 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define X86_SIM_L_SV_SAVE_ONE(I) \
     do { if (__x86_sv_at==(__u64)(I)*8U) { \
         X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
-        X86_SIM_L_SV_TAG(I)=__x86_sv_tag; } } while(0);
+        X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } } while(0);
 #define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
          if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64 && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
              void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
 #define X86_SIM_L_SV_READ_ONE(I) \
-    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG(I)!=X86_SIM_TAG_SCALAR) { \
-         __x86_sv_result.tag=X86_SIM_L_SV_TAG(I); \
+    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR) { \
+         __x86_sv_result.tag=X86_SIM_L_SV_TAG_GET(I); \
          __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } while(0);
 #define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
     struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(INDEX); \
@@ -396,6 +414,8 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
  * a sixteen-arm dispatch every time an instruction reads or writes a GPR.
  * Both views occupy the same cells, including each value's provenance tag. */
 struct x86_sim_gpr_cell { union x86_sim_gpr value; __u8 tag; };
+#define X86_SIM_L_REG_TAG_GET(N) (__x86_gpr_cells[(N)].tag)
+#define X86_SIM_L_REG_TAG_SET(N, T) do { __x86_gpr_cells[(N)].tag=(T); } while (0)
 #define X86_SIM_L_STATE_REG_FIELD(REG, NAME) \
     union x86_sim_gpr NAME; __u8 NAME##_tag;
 #define X86_SIM_L_REGISTER_VIEWS \
@@ -405,7 +425,7 @@ union x86_sim_register_cells { X86_SIM_L_REGISTER_VIEWS };
 
 #define X86_SIM_L_DECLARE_REG(REG, NAME) \
     __x86_##NAME.ptr = (REG) == X86_RSP ? (void *)0 : (void *)X86_SIM_L_UNSPECIFIED(); \
-    __x86_##NAME##_tag = X86_SIM_TAG_SCALAR;
+    X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(REG), X86_SIM_TAG_SCALAR);
 
 /* Scalar fields are shared with profile-independent extraction bindings.
  * The legacy state retains its embedded arena and original field order. */
@@ -559,7 +579,7 @@ struct x86_sim_state {
 	__x86_sim_helper_ctx = (void *)(CTX);                            \
 	__x86_sim_helper_abi_base = bpf_cast_to_kern_ctx((void *)(CTX));                        \
 	__x86_rdi.ptr = __x86_sim_helper_abi_base;                                     \
-	__x86_rdi_tag = X86_SIM_TAG_ABI
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_ABI)
 
 #define X86_SIM_ENTRY_SKB(CTX)                                               \
 	struct x86_sim_skb_abi __x86_sim_abi = {0};                 \
@@ -571,7 +591,7 @@ struct x86_sim_state {
 	__x86_sim_helper_ctx = (void *)(CTX);                            \
 	__x86_sim_helper_abi_base = bpf_cast_to_kern_ctx((void *)(CTX));                        \
 	__x86_rdi.ptr = __x86_sim_helper_abi_base;                                     \
-	__x86_rdi_tag = X86_SIM_TAG_ABI
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_ABI)
 
 #define X86_SIM_ABI_KIND_RAW 2U
 _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
@@ -588,7 +608,7 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
 	__x86_sim_helper_ctx = (void *)(CTX);                            \
 	__x86_sim_helper_abi_base = (void *)(CTX);                        \
 	__x86_rdi.ptr = (void *)(CTX);                                   \
-	__x86_rdi_tag = X86_SIM_TAG_ABI
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_ABI)
 
 #define X86_SIM_L_READ_REG_PTR(REG)                                         \
 	X86_SIM_L_REG_VALUE(REG)
@@ -642,7 +662,7 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
 #define X86_SIM_L_REG_TAG_INTO(OUTPUT, REG) \
     do { const __u64 __x86_tag_reg = (REG); \
          (OUTPUT) = __x86_tag_reg < KPROG_X86_GPR_COUNT \
-             ? __x86_gpr_cells[KPROG_X86_GPR_CELL(__x86_tag_reg)].tag : X86_SIM_TAG_SCALAR; \
+             ? X86_SIM_L_REG_TAG_GET(KPROG_X86_GPR_CELL(__x86_tag_reg)) : X86_SIM_TAG_SCALAR; \
     } while (0)
 
 #define X86_SIM_L_REG_TAG(REG) \
@@ -654,7 +674,7 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
     do { const __u64 __x86_store_reg = (REG); \
          if (__x86_store_reg < KPROG_X86_GPR_COUNT) { \
              __x86_gpr_cells[KPROG_X86_GPR_CELL(__x86_store_reg)].value.ptr = (POINTER); \
-             __x86_gpr_cells[KPROG_X86_GPR_CELL(__x86_store_reg)].tag = (TAG); \
+             X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(__x86_store_reg), (TAG)); \
          } \
     } while (0)
 
@@ -3970,21 +3990,21 @@ extern void __x86_sim_unsupported_helper(void)
 #define X86_SIM_L_HELPER_REGISTER_CLOBBERS() \
     do { X86_SIM_L_STACK_RELEASE(-(__s64)X86_SIM_STACK_BYTES); \
         __x86_rcx.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_rcx_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RCX), X86_SIM_TAG_SCALAR); \
         __x86_rdx.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_rdx_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDX), X86_SIM_TAG_SCALAR); \
         __x86_rsi.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_rsi_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RSI), X86_SIM_TAG_SCALAR); \
         __x86_rdi.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_rdi_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_SCALAR); \
         __x86_r8.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_r8_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R8), X86_SIM_TAG_SCALAR); \
         __x86_r9.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_r9_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R9), X86_SIM_TAG_SCALAR); \
         __x86_r10.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_r10_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R10), X86_SIM_TAG_SCALAR); \
         __x86_r11.ptr = (void *)X86_SIM_L_UNSPECIFIED(); \
-        __x86_r11_tag = X86_SIM_TAG_SCALAR; \
+        X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R11), X86_SIM_TAG_SCALAR); \
         __x86_cf = X86_SIM_L_UNSPECIFIED() & 1; \
         __x86_zf = X86_SIM_L_UNSPECIFIED() & 1; \
         __x86_sf = X86_SIM_L_UNSPECIFIED() & 1; \
