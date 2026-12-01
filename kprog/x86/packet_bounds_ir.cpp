@@ -310,6 +310,41 @@ static unsigned launder_arena_differences(Module &module) {
   }
   return differences.size();
 }
+// The same arena is addressed as "arena + index" where the index is a
+// simulator register payload. On a path where the register holds a ctx or map
+// pointer, the tag test that selects the arena arm is invisible to the
+// verifier, which sees "ctx + map_value" (pointer += pointer, prohibited).
+// The arena arm only runs for a stack-relative integer, so its index is a
+// scalar by construction; hand the verifier the exact bits as a scalar
+// through the private word (volatile store and reload), as for differences.
+static unsigned launder_arena_indices(Module &module) {
+  auto *wide=Type::getInt64Ty(module.getContext());
+  SmallVector<GetElementPtrInst *,16> addresses;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *address=dyn_cast<GetElementPtrInst>(&instruction);
+    if (!address || address->getNumIndices()<1) continue;
+    auto *global=dyn_cast<GlobalVariable>(address->getPointerOperand());
+    if (!global || !global->hasLocalLinkage() || global->isDeclaration() ||
+        global->getSection()!=".bss.kprog_stack" || global->getName()=="kprog_launder_word") continue;
+    Value *index=address->getOperand(address->getNumOperands()-1);
+    if (!isa<ConstantInt>(index) && index->getType()->isIntegerTy(64) && pointer_bits(index))
+      addresses.push_back(address);
+  }
+  if (addresses.empty()) return 0;
+  auto *word=module.getGlobalVariable("kprog_launder_word");
+  if (!word) {
+    word=new GlobalVariable(module,wide,false,GlobalValue::InternalLinkage,
+        ConstantInt::get(wide,0),"kprog_launder_word");
+    word->setSection(".bss.kprog_stack");word->setAlignment(Align(8));
+  }
+  for (auto *address:addresses) {
+    IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
+    unsigned last=address->getNumOperands()-1;
+    builder.CreateStore(address->getOperand(last),word,true);
+    address->setOperand(last,builder.CreateLoad(wide,word,true,"arena_index"));
+  }
+  return addresses.size();
+}
 // P reads the kernel datum jiffies_64 by its symbol (vendor/bpf/native-helpers.h,
 // the body of bpf_jiffies64); the eBPF program calls bpf_jiffies64. The stock
 // verifier gives the symbol's kallsyms address no memory type (the target BTF
@@ -1292,6 +1327,7 @@ int main(int argc,char **argv) {
   unsigned packet_values=reuse_packet_data_values(*module);
   unsigned pointer_differences=anchor_pointer_differences(*module);
   unsigned arena_differences=launder_arena_differences(*module);
+  unsigned arena_indices=launder_arena_indices(*module);
   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
   if (verifyModule(*module,&errs())) return 1;
   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
@@ -1317,5 +1353,6 @@ int main(int argc,char **argv) {
   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
   errs()<<"arena differences laundered="<<arena_differences<<'\n';
+  errs()<<"arena indices laundered="<<arena_indices<<'\n';
   errs()<<"jiffies_64 reads through the helper="<<jiffies_reads<<'\n';
 }
