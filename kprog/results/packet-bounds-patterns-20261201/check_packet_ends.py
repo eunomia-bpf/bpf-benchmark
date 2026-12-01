@@ -32,6 +32,11 @@ cases={
  'cb_wrong_width':dict(middle=cb_store(3),expected=0),
  'cb_packet_field':dict(middle=cb_store(4,76),expected=0),
  'private_store':dict(middle='%slot = alloca i64\nstore i64 9, ptr %slot'),
+ 'private_arena_store':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.kprog_stack"',middle='store volatile i8 0, ptr getelementptr ([64 x i8], ptr @arena, i64 0, i64 20)'),
+ 'private_arena_index':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.kprog_stack"',middle='%index = zext i1 %choice to i64\n%slot = getelementptr [64 x i8], ptr @arena, i64 0, i64 %index\nstore volatile i8 0, ptr %slot'),
+ 'external_arena_store':dict(globaldef='@arena = external global [64 x i8], section ".bss.kprog_stack"',middle='store volatile i8 0, ptr @arena',expected=0),
+ 'other_section_store':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.user"',middle='store volatile i8 0, ptr @arena',expected=0),
+ 'arena_or_context_store':dict(globaldef='@arena = internal global [64 x i8] zeroinitializer, section ".bss.kprog_stack"',middle='%slot = select i1 %choice, ptr @arena, ptr %ctx\nstore volatile i8 0, ptr %slot',expected=0),
  'stale_after_helper':dict(middle='call void @mutate(ptr %ctx)',expected=0),
  'stale_data_only':dict(after_data='call void @mutate(ptr %ctx)',expected=0),
  'wrong_data_field':dict(data=72,expected=0),
@@ -52,6 +57,7 @@ for name,c in cases.items():
  difference='%length, %nonlinear' if not c.get('reverse') else '%nonlinear, %length'
  preamble=f"""
 target triple = "bpfel"
+{c.get('globaldef','')}
 declare ptr @bpf_cast_to_kern_ctx(ptr) section ".ksyms"
 declare void @mutate(ptr)
 define i64 @packet_end(ptr %ctx, ptr %other, i1 %choice) section "{c.get('section','tc')}" {{
@@ -85,7 +91,7 @@ entry:
  assert f'native SKB packet endpoints canonicalized={expected}\n' in run.stderr,(name,run.stderr)
  listing=subprocess.check_output(['llvm-dis-18',str(out),'-o','-'],text=True)
  assert ('%native_packet_end =' in listing)==bool(expected),name
- if name.startswith('cb_'):
+ if name.startswith('cb_') or 'arena' in name or name=='other_section_store':
   assert f'packet data reload values unified={expected}\n' in run.stderr,(name,run.stderr)
  results[name]=dict(expected=expected,source_sha256=hashlib.sha256(text.encode()).hexdigest(),
   lowered_ir_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),diagnostic=run.stderr)
@@ -102,6 +108,6 @@ for length in [0,1,13,14,34,65535,2**32-1]:
    assert data+((length-nonlinear)&0xffffffff)==data+length-nonlinear
 report=dict(cases=results,tool_sha256=hashlib.sha256(TOOL.read_bytes()).hexdigest(),
  source_sha256=hashlib.sha256((ROOT/'kprog/x86/packet_bounds_ir.cpp').read_bytes()).hexdigest(),
- raw=str(RAW),scope='33 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
+ raw=str(RAW),scope=f'{len(results)} offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
 (HERE/'packet-end-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(cases=len(results),rewritten=sum(v['expected'] for v in results.values()))))

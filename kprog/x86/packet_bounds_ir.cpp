@@ -640,8 +640,19 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
             global && global->isDeclaration() && global->getName()=="kprog_unspecified_input" &&
             global->getSection()==".ksyms") continue;
       }
-      if (auto *store=dyn_cast<StoreInst>(&instruction))
-        if (isa<AllocaInst>(getUnderlyingObject(store->getPointerOperand()))) continue;
+      Value *private_address=nullptr;
+      if (auto *store=dyn_cast<StoreInst>(&instruction)) private_address=store->getPointerOperand();
+      if (auto *load=dyn_cast<LoadInst>(&instruction))
+        if (!load->isAtomic()) private_address=load->getPointerOperand();
+      if (private_address) {
+        auto *object=getUnderlyingObject(private_address);
+        if (isa<AllocaInst>(object)) continue;
+        // Both simulators place their private stack bytes in this map.
+        // A locally defined arena cannot alias the entry's SKB context.
+        if (auto *global=dyn_cast<GlobalVariable>(object))
+          if (global->hasLocalLinkage() && !global->isDeclaration() &&
+              global->getSection()==".bss.kprog_stack") continue;
+      }
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->onlyReadsMemory() || kernel_context_cast(call)) continue;
         // map_lookup_elem reads its key and only affects map-internal state;

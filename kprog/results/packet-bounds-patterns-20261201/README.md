@@ -169,3 +169,33 @@ negative) and 864 scalar boundary-equivalence checks. All 33 preexisting
 endpoint fixtures produce byte-identical bitcode to 9282a832ff. CB and
 register suites pass again. No B load or complete historical-request verdict
 is claimed. Both ISAs use this same source headlen/config representation.
+
+## Private native stack bookkeeping
+
+The tail_ipv4_policy slice now also retains its real SP reservation and the
+native unaligned/aligned stack stores at 0x8a80 and 0x8a88. Those operations
+produce volatile private tag reads and writes to the offstack bytes. Before
+this rule, that slice lowered zero predicates and unified zero data reloads;
+afterward both counts are one. The earlier CB-only slice remains one/one.
+
+The common freshness rule recognizes local stack objects and locally defined
+globals in the simulators' existing .bss.kprog_stack section. Private volatile
+reads and stores preserve the captured packet state. External arenas, other
+sections and pointers possibly selecting the SKB remain barriers. Neither
+simulator header nor stack representation is changed. Both ISA simulators
+already use this private section.
+
+The endpoint suite now passes 38 cases (15 positive, 23 negative), including
+five private-arena provenance cases. The actual stack-inclusive regression,
+21 dynamic-threshold cases, 18 register cases and CB-only regression pass.
+The source range forms are Cilium's ctx_data_end = data + (len - data_len)
+in bpf/include/bpf/ctx/skb.h and the data + tot_len <= data_end check in
+bpf/lib/common.h. Stack and CB bookkeeping do not establish extra range;
+they preserve the range established by those source checks.
+
+Remaining work needs full-request replays: historical 39/45 refusal counts
+have not been rerun, and 21/24 row identities still have multiple candidate
+objects or unresolved symbols. Unknown packet-changing calls, tail-call
+entry assumptions, field values merged from distinct captures, and unknown
+or oversized register thresholds do not gain facts. No x86 performance,
+root/export/package rebuild or target execution was performed here.

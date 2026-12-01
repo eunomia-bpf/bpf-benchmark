@@ -2,205 +2,235 @@
   "cases": {
     "fresh": {
       "expected": 1,
-      "source_sha256": "45270e683b3867115282d5a0deeac4400485dcdab068f5736dec2347564672ac",
+      "source_sha256": "bf25bdf1a011dd148aa8078118477973cf65443f4b90ee2d7bafd7994fc614d4",
       "lowered_ir_sha256": "c7a3e13332f59768646435ebf0d566c7adc2a51ba1d9bf20193f052328dcd6b9",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "commuted": {
       "expected": 1,
-      "source_sha256": "8bd0b39135a813597872a8718594e2a82b31ee6f4f3ae8ebc3b36d73003fb381",
+      "source_sha256": "9a9260dd64880f6be371e8b5afb12592310ea3c25e559ddd7711826e115d32a9",
       "lowered_ir_sha256": "a4dfebd936f79dee94cca003ae8fb36efee82b901b3ffff99ac474ace4dcb7f7",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "frozen_registers": {
       "expected": 1,
-      "source_sha256": "69850d1696e87fb5f43eb73c4b98efca8daed13db54ed2f0de024e22fd8a2e5d",
+      "source_sha256": "2fb9ba9b8472bcb75900d42d7a17dff8eda70b0f9d7b55410d2ad90b5aa47be6",
       "lowered_ir_sha256": "c350c9bf31f5948562b8050c244126969a27de1670cca6a41f1f0aebb42a692a",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "fresh_after_helper": {
       "expected": 1,
-      "source_sha256": "5348cddfcda15f9afb1f93f003873755d19d4d2db7576166d2e2b77394146356",
+      "source_sha256": "3168cf9c5c0490d7f55c31ef388429edf7c62e29f5b105d43bb02ba687efa705",
       "lowered_ir_sha256": "adf1135059dbefeadf13d0b5e364a3e9f6098f32d3bcd10ce43ec6ffa0e8da30",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "lookup_preserves_packet": {
       "expected": 1,
-      "source_sha256": "9c06c2be13c280ebb8071c02b3e760db4fcaeef6418d70499dff2fb04d8f1ff8",
+      "source_sha256": "08357e69838c5150697178ba394368e718b2679ca5229b7eed8482fa95ef14da",
       "lowered_ir_sha256": "de050a2e8ff2c1056131560cde2363a9f0997cc8cb357a1ab6b9fe52c48c4aaf",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=1\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "pull_data_barrier": {
       "expected": 0,
-      "source_sha256": "1d365ff596bf9566d33b1eb74657ffa02dc2f195ee860b4c848a6590d6cdfda2",
+      "source_sha256": "50f93aca7756c36f425a24a14a87b3bbc5b29a26f345d4d5e06736d0506f5a07",
       "lowered_ir_sha256": "98febfe9460eef3e10cb7b8a96da06d2e962b35040f92f53a2f1a32d1af0e178",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "store_bytes_barrier": {
       "expected": 0,
-      "source_sha256": "7f3beb2124310665390ab309059946248b98e552f89f89ab5508dd8beb404ec3",
+      "source_sha256": "3adc9c840c6b7a1e557d75e8edac5ca0180285dd9a47461006484a3a96ee749b",
       "lowered_ir_sha256": "7610cc7b166bc194b4dedbbe1d82f6e2f4c7c6c8e24b965d46bc2cb185433cb6",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "tail_transfer_barrier": {
       "expected": 0,
-      "source_sha256": "84548fcf06a275d801981e42de94c28161ece3da2b758c0934bc9aafc3db428b",
+      "source_sha256": "f44ffafebc90008424f6959cbf166f2d5f7239330f9c510d59a46dbcb0a93824",
       "lowered_ir_sha256": "f075b1308122e109756685a07504753339cf0da5675313a409f328682353eded",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_u8": {
       "expected": 1,
-      "source_sha256": "5f85ddf5c20ded42d51ac6c902157000261ec211c29d51cb34ce2cf03094b3f5",
+      "source_sha256": "bf23f16321bcd06a7e9e1139883accd57da2299499e35b27e38c68fdf002759f",
       "lowered_ir_sha256": "c8c335be9ba69a7133dff50d9703f3284a7fbf7b5b2f4e76aea3be05b94c9c21",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_u16": {
       "expected": 1,
-      "source_sha256": "6cb9538216312f9364dd762ac1ee7bd1c6dbf3a9b0cd2848a32f529875a46069",
+      "source_sha256": "6753a8bc7e2733f97e8f60807af9fd2b73d13a8ca90667ac40ea104e29f6ebb9",
       "lowered_ir_sha256": "f63d914cb7469639fbcbbbe72d125e461c482eaabb78443b51b82b655eb83a02",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_u32": {
       "expected": 1,
-      "source_sha256": "0c4301ba5ee974df8d8732805e5f8eadf21da107728f9a48949a45707342f546",
+      "source_sha256": "c344fc48e9cca87dbdbda6a3e12a928bcf05e27050aa1f0b51a17e048cc17678",
       "lowered_ir_sha256": "c89b77172952509afe510ca5005d738248fd860556250fb63a68b4c8e89a51c7",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_u64": {
       "expected": 1,
-      "source_sha256": "0618c1db72414d92bc658c0cbcfafe12f1481f22a8f5a43f617e92c3c930b3ab",
+      "source_sha256": "9bbfaa077ed8abe17771e76ec85a89d48c4694aa2f8905a7f3930c436dd80f73",
       "lowered_ir_sha256": "f23d71c9e5ca253f74d908d4054d1d723c6c3292292e87dc524ae752638b6d67",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_last_valid_byte": {
       "expected": 1,
-      "source_sha256": "d8b57e74e71c16313db045916af078870ebb98929f97b976675eb0d00f752bc9",
+      "source_sha256": "014b01fbbfc2b0d54853d08921ab87eef55c6a277be1e8f70f34eee5dc7da839",
       "lowered_ir_sha256": "f9bde3244951e1837d50ac39069450be25b525f48a756134d3a1edeae0fd0536",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_before_start": {
       "expected": 0,
-      "source_sha256": "c1757d140453cd3837574a31313c24fc2c81288524b7824b6d46ec32a7bfe580",
+      "source_sha256": "594353594847138c21974849ad59a222aa487c278fea099578c135b6d96d2ec5",
       "lowered_ir_sha256": "230928d564445530b8642b0ed8d5dbeeeeac5918fab96977ab26de7fdd54c052",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_crosses_end": {
       "expected": 0,
-      "source_sha256": "254cd1eb53957f0bc269d0f27865788dfb81b3fe2e4b85ebd038227a6e6baee5",
+      "source_sha256": "24c1e57d4c93d40982d488f03a2b8eb50a1825945262ef3969accfb1b54b7163",
       "lowered_ir_sha256": "1650cda8aecbbea782ea12397bed4cdc64ada74be30feec0862bca3249034554",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_other_context": {
       "expected": 0,
-      "source_sha256": "edffb0483172a44ab4ae20af6b463a18f93ca5f1def97348128b8ac1e509117f",
+      "source_sha256": "16beb4d9fb94567bd049d6ab1dc9ff95bf98aa123b5d8e9641ad02fd490348ac",
       "lowered_ir_sha256": "f1c2352107cd46490e49cec548b1a26a2b13f41f4dd97a728766877d86ebc492",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_wrong_template": {
       "expected": 0,
-      "source_sha256": "029b159be4965c1ea2a16eadb7066a23c91edd4f00cacac90c85a3f5d38e37cb",
+      "source_sha256": "629409966f2ec88408c8805b35651325000b5253763a34ec4f3ee89bfb7e6692",
       "lowered_ir_sha256": "7ace3a5720d98b15a9bd8035262602e4dd476a0cceafe172b5ef89facae63e43",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_wrong_width": {
       "expected": 0,
-      "source_sha256": "4ae26d7661416e49abfc64ae23de32bc85e7c1b8ae1f49ef54253ac5ef29f98a",
+      "source_sha256": "c195071d425ef476593d60d9d92dd620a2efdd9455af33b7cde30af578d0b43c",
       "lowered_ir_sha256": "8474e99dd21b653d9a586e10db30dbbf2967058e038adb6f0aa5a5909f0cc708",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "cb_packet_field": {
       "expected": 0,
-      "source_sha256": "a0708bb984ae2137868150df269730cc5dfb4a40b82fa63c5e4e6ce8082eb144",
+      "source_sha256": "e71aa5d47b5f74d7605bc9d47a16ed6d86a0dc9983d32579b2ac143b0fa5b3d4",
       "lowered_ir_sha256": "bfd5cbacf9621e933b76cf8483f6f78ccea8c67329587093f2300d187cae9b90",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "private_store": {
       "expected": 1,
-      "source_sha256": "a5c5c69189441d3dfe252a8f433c308106d74a366641908169c97430ac8a9f57",
+      "source_sha256": "d952cd96f9a122b0065bea150fc8ee8f9f2268525d41499088f96357a001a4b9",
       "lowered_ir_sha256": "86f34ba0fed01597eda91f0f5627052ec3fced253bb6c23c5b9021cedbfca4e3",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
+    "private_arena_store": {
+      "expected": 1,
+      "source_sha256": "4cc304a8c3d2d54b62a4cffb047e3f9a120644c777f7111badc9b71533170d4d",
+      "lowered_ir_sha256": "b40e4aa472c0fc2c90585045d6f3195b13f8b7d696fb871fa9ec9c9bf910f0ea",
+      "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
+    },
+    "private_arena_index": {
+      "expected": 1,
+      "source_sha256": "acafd149b6e9208e229b137ffa6005d42b033db403d7a687cc9dc1215dbc6e81",
+      "lowered_ir_sha256": "35ac8a996ef0566b1e561dd96bd2d3b0405a3a992d4f3d4ea11622503971d60f",
+      "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
+    },
+    "external_arena_store": {
+      "expected": 0,
+      "source_sha256": "21097703d95b23121ebe0ea7d9e52d385c080ad9152e402aae6f1703789b479b",
+      "lowered_ir_sha256": "dd43db480bcf96a7f8caa4f1187fb4f310ecad1f593d86a7c23ad547cc5796a0",
+      "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
+    },
+    "other_section_store": {
+      "expected": 0,
+      "source_sha256": "d50cacbe7c018551fc6d62764f75bda5e44ca2f225418ff34648c0e8279e426b",
+      "lowered_ir_sha256": "94b1a27cd3c812335bd7f1e22cc2e7d6635376057119302cedb89d5e69acb642",
+      "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
+    },
+    "arena_or_context_store": {
+      "expected": 0,
+      "source_sha256": "09d69935645bbea56f1b53276f4b31fe40fd7c67af01eae297847b1727299c04",
+      "lowered_ir_sha256": "a3ee95625ce543ef7a2370f9a1794804c637c3c94aac499e2dc90a94ec29f71c",
+      "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
+    },
     "stale_after_helper": {
       "expected": 0,
-      "source_sha256": "e010bd6e7af7fed0a9c8a46502685a33f29df0b2159edb0c46b008b8dd622347",
+      "source_sha256": "913c10e61aeae19b1829f482e139db6fb8fdd1dbe33ef5e32b335e9224861cdb",
       "lowered_ir_sha256": "5d3ccf62c1bff30c806da0cc6fd5781e37e1fbb5141c75a1dd821368df3c1cfe",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "stale_data_only": {
       "expected": 0,
-      "source_sha256": "f3c78a9a0c760f2c07262b9f08917d5ccb420bb732177083d5bcec6d55fcba54",
+      "source_sha256": "30a092c5d219f03178f5a5a6bf45067706b52cea11b1e9201f03b25c78173c73",
       "lowered_ir_sha256": "3e045bb64fe3646e9bd53ed5a5ccd1828270c7263d8b80cf5cb92cb1bc67d26c",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wrong_data_field": {
       "expected": 0,
-      "source_sha256": "f9425578eb53e1b1b35c277957ab2e09e610dd68720e6fdf78f02cd5fc9970ad",
+      "source_sha256": "0d29f5e78a10f76fd1d9e24576121b28326536353a1f4cecbcdc5ba6bdee6aa6",
       "lowered_ir_sha256": "638fe94268dd287cfab34ea0df6086fc8ca8ad83fad3d7406f6645668717b975",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wrong_length_field": {
       "expected": 0,
-      "source_sha256": "09bc9aba9fd4b1bf26f5934a7f867a5657e06910a7872333427fa0086c8038be",
+      "source_sha256": "f5924f91b78c843ab6fb0a898c1d5de6181730015a3f991533cb91096467766a",
       "lowered_ir_sha256": "1e1681c35bf54cbd762cedcd280f420d917197a4c54fd2ffca9bced5745e0598",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wrong_nonlinear_field": {
       "expected": 0,
-      "source_sha256": "107a2701f05face711d8fe46fad34b8f0f68149837b118d9f0077d31bf33d5fc",
+      "source_sha256": "c524f64d4e7fd52c7d6046280ca988137b08d0b95e5f52876f08051164dd122a",
       "lowered_ir_sha256": "0b092f9ac010ca6a4147e88d3ef5f0abdfacdafad7587d43a5dc1770aa8189c4",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wrong_context": {
       "expected": 0,
-      "source_sha256": "752d46cd8c3c2bc5bdae6a1c8e7632374b56469c3f7cbd565724b311a378e004",
+      "source_sha256": "2ccec5711802d5e30a2a32fe9e95641b228b96680ce75db9535abbcb1a23f4cb",
       "lowered_ir_sha256": "7316944411c1bec0c925b0511f04a12b5da890e0bf010c1c7f6b82fccbc81d68",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "signed_headlen": {
       "expected": 0,
-      "source_sha256": "cf89d4cec600e63903c98be0ad77e7254cf5f9ba513f3e6bdf754ce997dd48f4",
+      "source_sha256": "a0040aa68af944ed796c6e2ec2dc871365e101d633fe39a071f3993544fb1026",
       "lowered_ir_sha256": "4398f7773fcf92fdb0e62b24f0fcf77f1f793e441d96f9b1629a5b2bdfd1636d",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "reversed_headlen": {
       "expected": 0,
-      "source_sha256": "57fdd3d8a5cef64c4bd868678fbb6738f3adf9584971fe3d7a7ffe7ce0d542ed",
+      "source_sha256": "ac12dc634f95dd7faeccc7b385ef14a3ea60ab2e9be274ee534adb0f92b3a0d7",
       "lowered_ir_sha256": "1feae2eedbe783848f74ddaa6ab57c7e06a41ed0325c94996c58d5e451dcb7f5",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "xdp_section": {
       "expected": 0,
-      "source_sha256": "150a9c4c3dd43e949ff93c678cb6f45a9ec2b18b08907d2c51bac2e952eea9cc",
+      "source_sha256": "9c31cbecbdb09b1ab6fc26e84eca4821a6ecb364ec4d96731d30c9ff2e696d78",
       "lowered_ir_sha256": "b8939c18fff2f8a00068a5ea2d8667ec19310177a861f9c81516d9408634f3b3",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "one_mutating_predecessor": {
       "expected": 0,
-      "source_sha256": "5ccb89d6a66b487f044e976c1cc9dcbb030be067ccb664bc4a59a6fdb605ed9c",
+      "source_sha256": "56b51b932c56032a87320989803555e5e5f83bdc6948d9be4f2ba1e4d7a241c3",
       "lowered_ir_sha256": "15342a692149765b649ea6c315da0788d3187f56abc29b781cb5874b3fa0ac44",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=0\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wide_headlen": {
       "expected": 1,
-      "source_sha256": "652fcad377dada24d8f557d3e6c18f38326b821a27b78bd0e808f0457067f7d6",
+      "source_sha256": "b30fa3b11a1d1423f0a8ab4e25c79979ef1df95cc6b67ae4560507f0c29ea2f9",
       "lowered_ir_sha256": "f0c55de75b92faa7ab299b97d516b82a06cc6b70f8ee1876acff9d7774200e33",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "wide_masked_headlen": {
       "expected": 1,
-      "source_sha256": "d41b1d9f8e6115e55dca0fa1c3d4b7133dd2f4f776de7a2f7b2df1ce82b69c42",
+      "source_sha256": "133d99df8a22ff04f36603efb6bf0444efa947b5d0f65256f22950795ca15e10",
       "lowered_ir_sha256": "4807ec7741c45569655d612548d49e74fe70aa8405f0395a01b6a9e6c2aa6d49",
       "diagnostic": "native SKB packet endpoints canonicalized=1\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     },
     "inexact_masked_end": {
       "expected": 0,
-      "source_sha256": "0222666f238833883115608e492bf2f4f3c3a07b9e36d3aba79f62dbd93d6f79",
+      "source_sha256": "069b9083c4f3c5e28f8e8e97f45ded45f50d2279c30c586107d497720dfa3c20",
       "lowered_ir_sha256": "0279219ed09716ab336536ebf5efa89f54debb29db53959e3cadb2f358b7e76b",
       "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=0\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=0\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n"
     }
   },
-  "tool_sha256": "9ef23f106a49c78dec8a7739280715c68a4519dc7474e589444ae63fceca0485",
-  "source_sha256": "0b88fbcec689c7482bc0219756f671a5b3f66e48853f7092b8361b335394b8fa",
+  "tool_sha256": "8bfdc145acf247041087aa807138371d17eb9193754be6cda23abf063552a0bd",
+  "source_sha256": "e9cf3c16b5a4938c301cf84d1136e0d6dc688d7d3254c1c995fee035a1001b95",
   "raw": "/workspaces/kprog-raw/perf/packet-bounds-patterns-20261201",
-  "scope": "33 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged."
+  "scope": "38 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged."
 }
