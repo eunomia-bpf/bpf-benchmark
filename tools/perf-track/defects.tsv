@@ -1,9 +1,12 @@
 # Documented defect windows for full timing runs (receipts: kprog/results/timing-history-20261127/README.md).
-# A row inside a window whose ratio is at least min_ratio (empty: any ratio) carries the reason and stays out of the latest and 11-27 values.
-arch	app	from	to	min_ratio	reason
-x86	OTel	2026-05-01	2026-11-16	2	native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)
-x86	Cilium	2026-11-10	2026-11-19	2	native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)
-x86	Cilium	2026-11-22	2026-11-22		x86 linker dropped the jiffies_64 GOT read (fixed in dcf4a1aef)
-x86	Katran	2026-05-01	2026-11-14	1.15	old linker bound three LRU lookups by call order
-x86	Tetragon	2026-11-11	2026-11-27		filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)
-arm64	Tracee	2026-11-23	2026-11-26		runs 5, 6, 8 native read task_struct at wrong offsets: one Tracee code in all three (disassembly sha 7c0ebcb0853f) with no access at 2320/2272/2256/2360, runs 9-11 (eebbca680337) use them 869/482/498/1558 times (coordinator 2026-11-30, kept Spark roots; arm64-spark-run9-20261129)
+# A matching row carries its reason; optional batch/stats narrow an individual timing window. Raw values remain recorded.
+arch	app	from	to	min_ratio	batch	stats	reason
+x86	OTel	2026-05-01	2026-11-16	2			native read the public perf-event layout and returned before unwinding the stack (perf-history-review-20261120)
+x86	Cilium	2026-11-10	2026-11-19	2			native compiled from the example configuration instead of the agent constants; 11-19 packets also went through cil_to_host (best-numbers-20261121)
+x86	Cilium	2026-11-22	2026-11-22				x86 linker dropped the jiffies_64 GOT read (fixed in dcf4a1aef)
+x86	Katran	2026-05-01	2026-11-14	1.15			old linker bound three LRU lookups by call order
+x86	Tetragon	2026-11-11	2026-11-27				filter on PFILTER_CONTINUE jumped to return and skipped the tail call (aaba957ee; fixed in 2d006f5d8)
+arm64	Tracee	2026-11-23	2026-11-26				runs 5, 6, 8 native read task_struct at wrong offsets: one Tracee code in all three (disassembly sha 7c0ebcb0853f) with no access at 2320/2272/2256/2360, runs 9-11 (eebbca680337) use them 869/482/498/1558 times (coordinator 2026-11-30, kept Spark roots; arm64-spark-run9-20261129)
+arm64	Tetragon	2026-11-30	2026-11-30		run13	off	post native loading incomplete:287 baseline vs85 recorded post programs;7 replacements after start request8944.406638,5 after finish9683.497986,last9790.139907; kprog/results/arm64-perf-analysis-20261130/run13-load-windows.tsv and load-window-evidence.tsv
+arm64	Cilium	2026-11-30	2026-11-30		run13	off	post loading/lifecycle defect:4 replacements after start request1508.118863,last1845.933875; next load1845.934742 unfinished; lifecycle timeout1800s, no completed post measurement; kprog/results/arm64-perf-analysis-20261130/run13-load-windows.tsv and load-window-evidence.tsv
+arm64	Cilium	2026-12-01	2026-12-01		run13	on	post startup defect:28 replacements,last1150.645158,next load1150.646112 unfinished; endpoint generation timeout, no post measurement start or result; kprog/results/arm64-perf-analysis-20261130/run13-load-windows.tsv and load-window-evidence.tsv

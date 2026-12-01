@@ -21,7 +21,7 @@ for key in sorted(set(on) | set(off), key=lambda k: (k[0], min(x['end'] for x in
     a, b = on.get(key, {}), off.get(key, {})
     vals = [a[x]['per_call'] for x in a if a[x]['per_call']]
     gm = math.exp(sum(map(math.log, vals)) / len(vals)) if vals else None
-    clean = vals and all(not a[x]['defect'] for x in a)
+    clean = vals and all(not r['defect'] for r in list(a.values()) + list(b.values()))
     for app in pt.APP_ORDER:
         r, s = a.get(app), b.get(app)
         if not r and not s:

@@ -112,6 +112,10 @@ def defect_of(rules, row):
     for r in rules:
         if r['arch'] != row['arch'] or r['app'] != row['app'] or not (r['from'] <= day <= r['to']):
             continue
+        if r.get('batch') and r['batch'] != row.get('batch'):
+            continue
+        if r.get('stats') and r['stats'] != row.get('stats'):
+            continue
         value = row['per_call'] if row['stats'] == 'on' else row['throughput']
         if r['min_ratio'] and (value is None or value < float(r['min_ratio'])):
             continue
