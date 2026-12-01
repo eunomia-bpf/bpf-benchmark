@@ -546,3 +546,27 @@ The packaged a64_written_regs source explicitly classifies LSE RMW as writing Rt
 The bundled generator recognizes LDADD/LDADDAL/LDSETAL and encodes destination=operand2, input=operand1, base=memory operand, with width from the register spelling. Its plain LDADD gives ordering AUX0; the sampled AL forms give AUX3. The simulator source dispatches these to fetch_add/fetch_or, resolves the address and input into temporaries before the atomic operation, and writes the old value to the destination at the macro's end. The32-bit path writes a32-bit register result. Source order therefore accommodates the sampled input/result and address/result aliases. These observations do not prove generated B, fault-recovery/tag paths, memory-model refinement, stock-verifier acceptance or runtime behavior.
 
 No CAS/CASP/SWP, byte/halfword or XZR store alias occurs in this eight-site sample, so this is not a certificate for all LSE encodings. No new defect, production fix, test or acceptance gate is introduced. The pass adds source/input evidence for the delivered common flag change and leaves actual prepared-proof/kernel output and runtime interpretation pending. No compiler, native-link, generator/simulator execution, check, cache replay, process collection, guest, image, timing or Spark job ran; required normal Git hooks remain in use.
+
+
+## Separate native means from speedup denominators (step 24)
+
+The original arm64-versus-x86 question has two different quantities: measured native ns per counted dispatch, and the within-ISA eBPF/native speedup. `app_comparison.py` recomputes both directly from the immutable b8efddcb56 counter ledger's included raw time/count sums, without using rounded app means. `app-cross-isa-factors.tsv` retains those sums, included-instance counts, input commit/hash and factors for all six apps. The existing>=100 per-phase inclusion definition is unchanged.
+
+Let E be the eBPF phase mean and N the native phase mean. The accounting identity is `(E_ARM/N_ARM)/(E_x86/N_x86) = (E_ARM/E_x86)/(N_ARM/N_x86)`. It separates the baseline comparison from the native comparison; it is not a causal decomposition or an equal-work normalization.
+
+| App | eBPF mean ARM/x86 | Native mean ARM/x86 | Speedup ARM/x86 |
+|---|---:|---:|---:|
+| OTel | 0.092242 | 0.094053 | 0.980746 |
+| BCC | 0.815859 | 0.956363 | 0.853085 |
+| Cilium | 1.448232 | 1.960433 | 0.738731 |
+| Tetragon | 0.540777 | 0.505876 | 1.068993 |
+| Tracee | 1.112594 | 1.989673 | 0.559184 |
+| Katran | 0.908281 | 1.139933 | 0.796785 |
+
+OTel and BCC have lower observed ARM native means, despite lower ARM speedup ratios. OTel's292.29/290.48ns eBPF/native pair is compared with3168.74/3088.50ns on x86: the baseline factor is0.09224 and native factor0.09405, leaving speedup near parity on both. BCC native is103.10ns on ARM versus107.80ns on x86, but ARM's94.55ns eBPF baseline has a larger relative advantage over x86's115.89ns baseline. Its below-one ARM result still has the independently localized sys_exit within-ARM regression; lower cross-ISA aggregate native time does not remove that issue. Tetragon's ARM native mean is also lower, and its speedup ratio is actually higher than x86's (relative factor1.06899). None of these three supports a blanket statement that every ARM native mean is higher.
+
+Cilium, Tracee and Katran instead have higher observed ARM native means. Cilium's native factor1.96043 exceeds its baseline factor1.44823. Tracee's native factor1.98967 exceeds baseline1.11259; the existing shape partition places54.4% of its native aggregate difference in the larger raw shape, while exact x86 source-input matching remains missing. Katran has native factor1.13993 while its ARM baseline is lower (factor0.90828); its selected P has no exclusive loop, so the BCC atomic explanation cannot simply be transferred. These numbers localize which comparison is unfavorable without attributing a hardware, compiler, helper or frame cost.
+
+The means use each phase's own observed invocation distribution, attachments and retained instances on different machines. They do not establish identical dynamic work or control for tail chains. Caller durations can include descendants, and the per-program/source identity limitations in earlier steps remain. This arithmetic cannot assign a fraction of the gap to C1/C2/C4, forecast run14, or turn a lower ns mean into a portable architecture speed claim. It does sharpen the original diagnosis: distinguish a smaller relative benefit against an already lower baseline from a higher observed native mean before selecting a source explanation.
+
+No source correction, new timing comparison, benchmark setting, raw counter, acceptance gate or test is introduced. This step runs only offline table arithmetic and required Git publication hooks; no compiler, native-link, generator/simulator, cache replay, check, process collection, guest, image, timing or Spark job ran.
