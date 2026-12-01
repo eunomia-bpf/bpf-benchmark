@@ -1,0 +1,350 @@
+app	object	section	function	old_bytes	new_bytes	status
+bcc	biosnoop.native.o	kprobe/blk_account_io_merge_bio	blk_account_io_merge_bio	121	121	same bytes and relocations
+bcc	biosnoop.native.o	tp_btf/block_rq_complete	block_rq_complete	459	450	different bytes
+bcc	biosnoop.native.o	tp_btf/block_rq_insert	block_rq_insert	328	452	different bytes
+bcc	biosnoop.native.o	tp_btf/block_rq_issue	block_rq_issue	385	366	different bytes
+bcc	capable.native.o	kprobe/cap_capable	kprobe__cap_capable_entry	131	131	same bytes and relocations
+bcc	capable.native.o	kretprobe/cap_capable	kprobe__cap_capable_exit	515	515	same bytes and relocations
+bcc	opensnoop.native.o	tracepoint/syscalls/sys_enter_open	tracepoint__syscalls__sys_enter_open	148	148	same bytes and relocations
+bcc	opensnoop.native.o	tracepoint/syscalls/sys_enter_openat	tracepoint__syscalls__sys_enter_openat	148	148	same bytes and relocations
+bcc	opensnoop.native.o	tracepoint/syscalls/sys_exit_open	tracepoint__syscalls__sys_exit_open	264	264	same bytes and relocations
+bcc	opensnoop.native.o	tracepoint/syscalls/sys_exit_openat	tracepoint__syscalls__sys_exit_openat	264	264	same bytes and relocations
+bcc	runqlat.native.o	.text	handle_switch	856	1036	different bytes
+bcc	runqlat.native.o	raw_tp/sched_switch	handle_sched_switch	21	21	same bytes and relocations
+bcc	runqlat.native.o	raw_tp/sched_wakeup	handle_sched_wakeup	164	137	different bytes
+bcc	runqlat.native.o	raw_tp/sched_wakeup_new	handle_sched_wakeup_new	164	137	different bytes
+bcc	runqlat.native.o	tp_btf/sched_switch	sched_switch	21	21	same bytes and relocations
+bcc	runqlat.native.o	tp_btf/sched_wakeup	sched_wakeup	119	119	same bytes, different relocations
+bcc	runqlat.native.o	tp_btf/sched_wakeup_new	sched_wakeup_new	119	119	same bytes, different relocations
+bcc	syscount.native.o	tracepoint/raw_syscalls/sys_enter	sys_enter	112	112	same bytes, different relocations
+bcc	syscount.native.o	tracepoint/raw_syscalls/sys_exit	sys_exit	428	656	different bytes
+bcc	tcpconnect.native.o	kprobe/tcp_v4_connect	tcp_v4_connect	100	100	same bytes and relocations
+bcc	tcpconnect.native.o	kprobe/tcp_v6_connect	tcp_v6_connect	100	100	same bytes and relocations
+bcc	tcpconnect.native.o	kretprobe/tcp_v4_connect	tcp_v4_connect_ret	665	656	different bytes
+bcc	tcpconnect.native.o	kretprobe/tcp_v6_connect	tcp_v6_connect_ret	707	839	different bytes
+bcc	tcplife.native.o	tracepoint/sock/inet_sock_set_state	inet_sock_set_state	1514	1522	different bytes
+bcc	vfsstat.native.o	fentry/vfs_create	fentry_vfs_create	15	15	same bytes and relocations
+bcc	vfsstat.native.o	fentry/vfs_fsync	fentry_vfs_fsync	15	15	same bytes and relocations
+bcc	vfsstat.native.o	fentry/vfs_open	fentry_vfs_open	15	15	same bytes and relocations
+bcc	vfsstat.native.o	fentry/vfs_read	fentry_vfs_read	14	14	same bytes and relocations
+bcc	vfsstat.native.o	fentry/vfs_write	fentry_vfs_write	15	15	same bytes and relocations
+bcc	vfsstat.native.o	kprobe/vfs_create	kprobe_vfs_create	15	15	same bytes and relocations
+bcc	vfsstat.native.o	kprobe/vfs_fsync	kprobe_vfs_fsync	15	15	same bytes and relocations
+bcc	vfsstat.native.o	kprobe/vfs_open	kprobe_vfs_open	15	15	same bytes and relocations
+bcc	vfsstat.native.o	kprobe/vfs_read	kprobe_vfs_read	14	14	same bytes and relocations
+bcc	vfsstat.native.o	kprobe/vfs_write	kprobe_vfs_write	15	15	same bytes and relocations
+cilium	bpf_alignchecker.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_alignchecker.native.o	tc/tail	tail_icmp6_handle_ns	2417	2098	different bytes
+cilium	bpf_alignchecker.native.o	tc/tail	tail_icmp6_send_time_exceeded	1513	1437	different bytes
+cilium	bpf_host.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_host.native.o	.text	__check_device_mtu	11	11	same bytes and relocations
+cilium	bpf_host.native.o	.text	__check_eth_header_length	11	11	same bytes and relocations
+cilium	bpf_host.native.o	tc/entry	cil_from_host	3048	5988	different bytes
+cilium	bpf_host.native.o	tc/entry	cil_from_netdev	2876	5526	different bytes
+cilium	bpf_host.native.o	tc/entry	cil_host_policy	3	3	same bytes and relocations
+cilium	bpf_host.native.o	tc/entry	cil_to_host	2544	3186	different bytes
+cilium	bpf_host.native.o	tc/entry	cil_to_netdev	5777	5525	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_drop_notify	943	701	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_ipv4_cont_from_host	910	886	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_ipv4_cont_from_netdev	894	223	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_ipv4_from_host	964	940	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_ipv4_from_netdev	10274	6552	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_nat_fwd_ipv4	4636	4406	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_handle_snat_fwd_ipv4	11903	11577	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_icmp6_handle_ns	2543	1483	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_icmp6_send_time_exceeded	1568	1490	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_no_service_ipv4	1908	1885	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_nodeport_ipv4_dsr	2412		only in 05-29
+cilium	bpf_host.native.o	tc/tail	tail_nodeport_nat_egress_ipv4	5397	5456	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_nodeport_nat_ingress_ipv4	7272	7248	different bytes
+cilium	bpf_host.native.o	tc/tail	tail_nodeport_rev_dnat_ipv4	3129	3016	different bytes
+cilium	bpf_lxc.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_lxc.native.o	.text	__check_device_mtu	11	11	same bytes and relocations
+cilium	bpf_lxc.native.o	tc/entry	cil_from_container	1268	1843	different bytes
+cilium	bpf_lxc.native.o	tc/entry	cil_lxc_policy	4594	4358	different bytes
+cilium	bpf_lxc.native.o	tc/entry	cil_lxc_policy_egress	3	3	same bytes and relocations
+cilium	bpf_lxc.native.o	tc/entry	cil_to_container	1714	2345	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_drop_notify	699	681	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_handle_arp	617	618	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_handle_ipv4	5176	5082	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_handle_ipv4_cont	12147	7815	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_icmp6_handle_ns	3589	3045	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_icmp6_send_time_exceeded	1568	1490	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_ipv4_ct_egress	5496	5240	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_ipv4_ct_ingress	4158	3851	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_ipv4_ct_ingress_policy_only	4158	3851	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_ipv4_policy	7357	6438	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_ipv4_to_endpoint	6900	6143	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_no_service_ipv4	1883	1860	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_nodeport_ipv4_dsr	2207		only in 05-29
+cilium	bpf_lxc.native.o	tc/tail	tail_nodeport_nat_egress_ipv4	5226	5234	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_nodeport_nat_ingress_ipv4	7297	6977	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_nodeport_rev_dnat_ipv4	2905	2792	different bytes
+cilium	bpf_lxc.native.o	tc/tail	tail_policy_denied_ipv4	2092	2062	different bytes
+cilium	bpf_overlay.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_overlay.native.o	.text	__check_device_mtu	11	11	same bytes and relocations
+cilium	bpf_overlay.native.o	tc/entry	cil_from_overlay	1244	1212	different bytes
+cilium	bpf_overlay.native.o	tc/entry	cil_to_overlay	3595	3574	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_drop_notify	699	682	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_handle_ipv4	8296	8070	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_handle_nat_fwd_ipv4	2879	2814	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_handle_snat_fwd_ipv4	6506	6381	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_icmp6_send_time_exceeded	1568	1490	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_no_service_ipv4	1883	1860	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_nodeport_ipv4_dsr	2207	2133	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_nodeport_nat_egress_ipv4	5784	5879	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_nodeport_nat_ingress_ipv4	7569	7376	different bytes
+cilium	bpf_overlay.native.o	tc/tail	tail_nodeport_rev_dnat_ipv4	3257	3229	different bytes
+cilium	bpf_sock.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_sock.native.o	cgroup/connect4	cil_sock4_connect	1886	1703	different bytes
+cilium	bpf_sock.native.o	cgroup/connect6	cil_sock6_connect	1995	1811	different bytes
+cilium	bpf_sock.native.o	cgroup/post_bind4	cil_sock4_post_bind	420	402	different bytes
+cilium	bpf_sock.native.o	cgroup/post_bind6	cil_sock6_post_bind	644	624	different bytes
+cilium	bpf_sock.native.o	cgroup/recvmsg4	cil_sock4_recvmsg	712	688	different bytes
+cilium	bpf_sock.native.o	cgroup/recvmsg6	cil_sock6_recvmsg	772	748	different bytes
+cilium	bpf_sock.native.o	cgroup/sendmsg4	cil_sock4_sendmsg	1864	1681	different bytes
+cilium	bpf_sock.native.o	cgroup/sendmsg6	cil_sock6_sendmsg	1998	1804	different bytes
+cilium	bpf_sock.native.o	cgroup/sock_release	cil_sock_release	177	169	different bytes
+cilium	bpf_wireguard.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_wireguard.native.o	.text	__check_device_mtu	11	11	same bytes and relocations
+cilium	bpf_wireguard.native.o	tc/entry	cil_from_wireguard	744	726	different bytes
+cilium	bpf_wireguard.native.o	tc/entry	cil_to_wireguard	3472	3469	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_drop_notify	897	877	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_handle_ipv4	10190	10111	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_handle_nat_fwd_ipv4	2863	2784	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_handle_snat_fwd_ipv4	295	285	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_icmp6_send_time_exceeded	1568	1490	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_no_service_ipv4	1883	1860	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_nodeport_ipv4_dsr	2324	2245	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_nodeport_nat_egress_ipv4	5939	5850	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_nodeport_nat_ingress_ipv4	7744	7506	different bytes
+cilium	bpf_wireguard.native.o	tc/tail	tail_nodeport_rev_dnat_ipv4	3475	3360	different bytes
+cilium	bpf_xdp.native.o	.text	__check_cluster_id_bits	10	10	same bytes and relocations
+cilium	bpf_xdp.native.o	.text	__check_device_mtu	11	11	same bytes and relocations
+cilium	bpf_xdp.native.o	xdp/entry	cil_xdp_entry	920	904	different bytes
+cilium	bpf_xdp.native.o	xdp/tail	tail_drop_notify	895	862	different bytes
+cilium	bpf_xdp.native.o	xdp/tail	tail_no_service_ipv4	1861	1841	different bytes
+cilium	bpf_xdp.native.o	xdp/tail	tail_nodeport_ipv4_dsr	2668		only in 05-29
+cilium	bpf_xdp.native.o	xdp/tail	tail_nodeport_nat_egress_ipv4	5961	6078	different bytes
+cilium	bpf_xdp.native.o	xdp/tail	tail_nodeport_nat_ingress_ipv4	7898	7898	different bytes
+cilium	bpf_xdp.native.o	xdp/tail	tail_nodeport_rev_dnat_ipv4	3706	3620	different bytes
+katran	balancer.native.o	.text	jhash	223	223	same bytes and relocations
+katran	balancer.native.o	.text	jhash_2words	88	88	same bytes and relocations
+katran	balancer.native.o	xdp	balancer_ingress	7965	8021	different bytes
+katran	healthchecking.native.o	tc	healthcheck_encap	1154	1155	different bytes
+katran	healthchecking_ipip.native.o	tc	healthcheck_encap	381	352	different bytes
+katran	xdp_root.native.o	xdp	xdp_root	68	69	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/dummy	kprobe__dummy	23	19	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/finish_task_switch	finish_task_switch	5800	5340	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/go_labels	kprobe_go_labels	3295	2865	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_dotnet	kprobe_unwind_dotnet	35991	34288	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_hotspot	kprobe_unwind_hotspot	40686	38957	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_native	kprobe_unwind_native	30265	28346	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_perl	kprobe_unwind_perl	37493	34042	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_php	kprobe_unwind_php	35081	31835	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_python	kprobe_unwind_python	18729	18421	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_ruby	kprobe_unwind_ruby	28295	24742	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_stop	kprobe_unwind_stop	7240	6670	different bytes
+otel	otelcol-ebpf-profiler.native.o	kprobe/unwind_v8	kprobe_unwind_v8	36982	32698	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/go_labels	perf_go_labels	3295	2865	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/native_tracer_entry	native_tracer_entry	6793	6213	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_dotnet	perf_unwind_dotnet	35991	34288	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_hotspot	perf_unwind_hotspot	40686	38957	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_native	perf_unwind_native	30265	28346	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_perl	perf_unwind_perl	37493	34042	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_php	perf_unwind_php	35081	31835	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_python	perf_unwind_python	18729	18421	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_ruby	perf_unwind_ruby	28295	24742	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_stop	perf_unwind_stop	7240	6670	different bytes
+otel	otelcol-ebpf-profiler.native.o	perf_event/unwind_v8	perf_unwind_v8	36982	32698	different bytes
+otel	otelcol-ebpf-profiler.native.o	raw_tracepoint/sys_enter	read_task_struct	262	503	different bytes
+otel	otelcol-ebpf-profiler.native.o	tracepoint/sched/sched_process_free/v1	tracepoint__sched_process_free_pre616	1257	1163	different bytes
+otel	otelcol-ebpf-profiler.native.o	tracepoint/sched/sched_process_free/v2	tracepoint__sched_process_free	1257	1163	different bytes
+otel	otelcol-ebpf-profiler.native.o	tracepoint/sched/sched_switch	tracepoint__sched_switch	229	213	different bytes
+otel	otelcol-ebpf-profiler.native.o	tracepoint/syscalls/sys_enter_bpf	read_kernel_memory	229	473	different bytes
+otel	otelcol-ebpf-profiler.native.o	uprobe/custom__generic	custom__generic	5700	5291	different bytes
+otel	otelcol-ebpf-profiler.native.o	uprobe/generic	uprobe__generic	5576	5127	different bytes
+tracee	kprobe_check.native.o	kprobe/security_bpf	security_bpf_kprobe	48	42	different bytes
+tracee	lsm_check.native.o	lsm/bpf	lsm_bpf_check	48	42	different bytes
+tracee	tracee.native.o	.text	hash_task_id	198	198	same bytes and relocations
+tracee	tracee.native.o	.text	hash_u32_and_u64	166	166	same bytes and relocations
+tracee	tracee.native.o	.text	murmur32	482	482	same bytes and relocations
+tracee	tracee.native.o	cgroup_skb/egress	cgroup_skb_egress	7760	5541	different bytes
+tracee	tracee.native.o	cgroup_skb/ingress	cgroup_skb_ingress	7760	5541	different bytes
+tracee	tracee.native.o	kprobe/__cgroup_bpf_run_filter_skb	cgroup_bpf_run_filter_skb	3949	4009	different bytes
+tracee	tracee.native.o	kprobe/__debugfs_create_file	trace___debugfs_create_file	6690	7875	different bytes
+tracee	tracee.native.o	kprobe/__kernel_write	kernel_write_magic_enter	244	176	different bytes
+tracee	tracee.native.o	kprobe/__kernel_write	trace_kernel_write	119	111	different bytes
+tracee	tracee.native.o	kprobe/__register_chrdev	trace___register_chrdev	119	111	different bytes
+tracee	tracee.native.o	kprobe/arch_prctl	trace_arch_prctl	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/bpf_check	trace_bpf_check	4785	4990	different bytes
+tracee	tracee.native.o	kprobe/call_usermodehelper	trace_call_usermodehelper	24313	31808	different bytes
+tracee	tracee.native.o	kprobe/cap_capable	trace_cap_capable	5829	6654	different bytes
+tracee	tracee.native.o	kprobe/check_helper_call	trace_check_helper_call	4972	5095	different bytes
+tracee	tracee.native.o	kprobe/check_map_func_compatibility	trace_check_map_func_compatibility	4970	5093	different bytes
+tracee	tracee.native.o	kprobe/chmod_common	trace_chmod_common	13212	12633	different bytes
+tracee	tracee.native.o	kprobe/commit_creds	trace_commit_creds	7780	8270	different bytes
+tracee	tracee.native.o	kprobe/debugfs_create_dir	trace_debugfs_create_dir	6527	7571	different bytes
+tracee	tracee.native.o	kprobe/device_add	trace_device_add	6122	7023	different bytes
+tracee	tracee.native.o	kprobe/do_exit	trace_do_exit	5810	6671	different bytes
+tracee	tracee.native.o	kprobe/do_init_module	trace_do_init_module	119	111	different bytes
+tracee	tracee.native.o	kprobe/do_mmap	trace_do_mmap	119	111	different bytes
+tracee	tracee.native.o	kprobe/do_sigaction	trace_do_sigaction	7465	8102	different bytes
+tracee	tracee.native.o	kprobe/do_splice	trace_do_splice	119	111	different bytes
+tracee	tracee.native.o	kprobe/do_truncate	trace_do_truncate	7063	7842	different bytes
+tracee	tracee.native.o	kprobe/dup	trace_dup	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/dup2	trace_dup2	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/dup3	trace_dup3	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/empty_kprobe	empty_kprobe	3	3	same bytes and relocations
+tracee	tracee.native.o	kprobe/exec_binprm	trace_exec_binprm	13691	12859	different bytes
+tracee	tracee.native.o	kprobe/fd_install	trace_fd_install	12452	11183	different bytes
+tracee	tracee.native.o	kprobe/file_modified	trace_file_modified	377	288	different bytes
+tracee	tracee.native.o	kprobe/file_update_time	trace_file_update_time	377	288	different bytes
+tracee	tracee.native.o	kprobe/filldir64	trace_filldir64	5904	6837	different bytes
+tracee	tracee.native.o	kprobe/filp_close	trace_filp_close	12351	11039	different bytes
+tracee	tracee.native.o	kprobe/inotify_find_inode	trace_inotify_find_inode	119	111	different bytes
+tracee	tracee.native.o	kprobe/kallsyms_lookup_name	trace_kallsyms_lookup_name	119	111	different bytes
+tracee	tracee.native.o	kprobe/load_elf_phdrs	trace_load_elf_phdrs	14096	13858	different bytes
+tracee	tracee.native.o	kprobe/proc_create	trace_proc_create	5969	6812	different bytes
+tracee	tracee.native.o	kprobe/process_execute_failed_tail	process_execute_failed_tail	9052	8319	different bytes
+tracee	tracee.native.o	kprobe/process_vm_writev	trace_process_vm_writev	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/ptrace	trace_ptrace	1730	1564	different bytes
+tracee	tracee.native.o	kprobe/register_kprobe	trace_register_kprobe	119	111	different bytes
+tracee	tracee.native.o	kprobe/security_bpf	trace_security_bpf	12520	15055	different bytes
+tracee	tracee.native.o	kprobe/security_bpf_map	trace_security_bpf_map	5990	6821	different bytes
+tracee	tracee.native.o	kprobe/security_bpf_prog	trace_security_bpf_prog	6817	8017	different bytes
+tracee	tracee.native.o	kprobe/security_bprm_check	trace_security_bprm_check	31825	38575	different bytes
+tracee	tracee.native.o	kprobe/security_bprm_creds_for_exec	trace_security_bprm_creds_for_exec	13426	12930	different bytes
+tracee	tracee.native.o	kprobe/security_file_ioctl	trace_security_file_ioctl	8091	9660	different bytes
+tracee	tracee.native.o	kprobe/security_file_mprotect	trace_security_file_mprotect	27391	26059	different bytes
+tracee	tracee.native.o	kprobe/security_file_open	trace_security_file_open	15686	15439	different bytes
+tracee	tracee.native.o	kprobe/security_file_permission	trace_security_file_permission	6464	7251	different bytes
+tracee	tracee.native.o	kprobe/security_inode_mknod	trace_security_inode_mknod	6564	7664	different bytes
+tracee	tracee.native.o	kprobe/security_inode_rename	trace_security_inode_rename	6970	8299	different bytes
+tracee	tracee.native.o	kprobe/security_inode_symlink	trace_security_inode_symlink	6535	7684	different bytes
+tracee	tracee.native.o	kprobe/security_inode_unlink	trace_security_inode_unlink	7392	8261	different bytes
+tracee	tracee.native.o	kprobe/security_kernel_post_read_file	trace_security_kernel_post_read_file	13944	13997	different bytes
+tracee	tracee.native.o	kprobe/security_kernel_read_file	trace_security_kernel_read_file	14080	13655	different bytes
+tracee	tracee.native.o	kprobe/security_mmap_addr	trace_mmap_alert	15376	14901	different bytes
+tracee	tracee.native.o	kprobe/security_mmap_file	trace_security_mmap_file	26743	26167	different bytes
+tracee	tracee.native.o	kprobe/security_path_notify	trace_security_path_notify	13906	13831	different bytes
+tracee	tracee.native.o	kprobe/security_sb_mount	trace_security_sb_mount	14276	13297	different bytes
+tracee	tracee.native.o	kprobe/security_sb_umount	trace_security_sb_umount	7078	7865	different bytes
+tracee	tracee.native.o	kprobe/security_settime64	trace_security_settime64	6212	7033	different bytes
+tracee	tracee.native.o	kprobe/security_sk_clone	trace_security_sk_clone	305	206	different bytes
+tracee	tracee.native.o	kprobe/security_socket_accept	trace_security_socket_accept	7918	8687	different bytes
+tracee	tracee.native.o	kprobe/security_socket_bind	trace_security_socket_bind	7365	8372	different bytes
+tracee	tracee.native.o	kprobe/security_socket_connect	trace_security_socket_connect	7182	8070	different bytes
+tracee	tracee.native.o	kprobe/security_socket_create	trace_security_socket_create	6090	6943	different bytes
+tracee	tracee.native.o	kprobe/security_socket_listen	trace_security_socket_listen	7513	8235	different bytes
+tracee	tracee.native.o	kprobe/security_socket_recvmsg	trace_security_socket_recvmsg	6134	5924	different bytes
+tracee	tracee.native.o	kprobe/security_socket_sendmsg	trace_security_socket_sendmsg	6134	5924	different bytes
+tracee	tracee.native.o	kprobe/security_socket_setsockopt	trace_security_socket_setsockopt	7804	8561	different bytes
+tracee	tracee.native.o	kprobe/security_task_prctl	trace_security_task_prctl	35357	33883	different bytes
+tracee	tracee.native.o	kprobe/security_task_setrlimit	trace_security_task_setrlimit	6173	6992	different bytes
+tracee	tracee.native.o	kprobe/send_bin	send_bin	905	803	different bytes
+tracee	tracee.native.o	kprobe/set_fs_pwd	trace_set_fs_pwd	14119	13483	different bytes
+tracee	tracee.native.o	kprobe/sock_alloc_file	trace_sock_alloc_file	280	209	different bytes
+tracee	tracee.native.o	kprobe/switch_task_namespaces	trace_switch_task_namespaces	7812	8079	different bytes
+tracee	tracee.native.o	kprobe/sys_dup	sys_dup_exit_tail	8829	9226	different bytes
+tracee	tracee.native.o	kprobe/syscall_checker	syscall_checker	15804	10679	different bytes
+tracee	tracee.native.o	kprobe/tracepoint_probe_register_prio_may_exist	trace_tracepoint_probe_register_prio_may_exist	7044	8360	different bytes
+tracee	tracee.native.o	kprobe/utimes_common	trace_utimes_common	14193	14219	different bytes
+tracee	tracee.native.o	kprobe/vfs_read	trace_vfs_read	119	111	different bytes
+tracee	tracee.native.o	kprobe/vfs_readv	trace_vfs_readv	119	111	different bytes
+tracee	tracee.native.o	kprobe/vfs_utimes	trace_vfs_utimes	14193	14219	different bytes
+tracee	tracee.native.o	kprobe/vfs_write	trace_vfs_write	119	111	different bytes
+tracee	tracee.native.o	kprobe/vfs_write	vfs_write_magic_enter	244	176	different bytes
+tracee	tracee.native.o	kprobe/vfs_writev	trace_vfs_writev	119	111	different bytes
+tracee	tracee.native.o	kprobe/vfs_writev	vfs_writev_magic_enter	244	176	different bytes
+tracee	tracee.native.o	kretprobe/__kernel_write	kernel_write_magic_return	17028	15423	different bytes
+tracee	tracee.native.o	kretprobe/__kernel_write	trace_ret_kernel_write	15216	14111	different bytes
+tracee	tracee.native.o	kretprobe/__kernel_write_tail	trace_ret_kernel_write_tail	24160	21229	different bytes
+tracee	tracee.native.o	kretprobe/__register_chrdev	trace_ret__register_chrdev	6370	7243	different bytes
+tracee	tracee.native.o	kretprobe/arch_prctl	trace_ret_arch_prctl	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/do_init_module	trace_ret_do_init_module	10693	12450	different bytes
+tracee	tracee.native.o	kretprobe/do_mmap	trace_ret_do_mmap	14941	14487	different bytes
+tracee	tracee.native.o	kretprobe/do_splice	trace_ret_do_splice	48	14390	different bytes
+tracee	tracee.native.o	kretprobe/dup	trace_ret_dup	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/dup2	trace_ret_dup2	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/dup3	trace_ret_dup3	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/execute_finished	trace_execute_finished	25523	32455	different bytes
+tracee	tracee.native.o	kretprobe/file_modified	trace_ret_file_modified	14947	14203	different bytes
+tracee	tracee.native.o	kretprobe/file_update_time	trace_ret_file_update_time	14947	14203	different bytes
+tracee	tracee.native.o	kretprobe/inotify_find_inode	trace_ret_inotify_find_inode	13892	12972	different bytes
+tracee	tracee.native.o	kretprobe/kallsyms_lookup_name	trace_ret_kallsyms_lookup_name	6097	6990	different bytes
+tracee	tracee.native.o	kretprobe/process_vm_writev	trace_ret_process_vm_writev	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/ptrace	trace_ret_ptrace	9443	11366	different bytes
+tracee	tracee.native.o	kretprobe/register_kprobe	trace_ret_register_kprobe	6319	7133	different bytes
+tracee	tracee.native.o	kretprobe/sock_alloc_file	trace_ret_sock_alloc_file	5976	5939	different bytes
+tracee	tracee.native.o	kretprobe/vfs_read	trace_ret_vfs_read	15216	14111	different bytes
+tracee	tracee.native.o	kretprobe/vfs_read_tail	trace_ret_vfs_read_tail	14771	13137	different bytes
+tracee	tracee.native.o	kretprobe/vfs_readv	trace_ret_vfs_readv	15216	14111	different bytes
+tracee	tracee.native.o	kretprobe/vfs_readv_tail	trace_ret_vfs_readv_tail	14716	13253	different bytes
+tracee	tracee.native.o	kretprobe/vfs_write	trace_ret_vfs_write	15210	14108	different bytes
+tracee	tracee.native.o	kretprobe/vfs_write	vfs_write_magic_return	17028	15423	different bytes
+tracee	tracee.native.o	kretprobe/vfs_write_tail	trace_ret_vfs_write_tail	24160	21229	different bytes
+tracee	tracee.native.o	kretprobe/vfs_writev	trace_ret_vfs_writev	15216	14111	different bytes
+tracee	tracee.native.o	kretprobe/vfs_writev	vfs_writev_magic_return	17078	15557	different bytes
+tracee	tracee.native.o	kretprobe/vfs_writev_tail	trace_ret_vfs_writev_tail	24723	21510	different bytes
+tracee	tracee.native.o	lsm/file_open	lsm_file_open_test	5702	6556	different bytes
+tracee	tracee.native.o	raw_tracepoint/cgroup_attach_task	tracepoint__cgroup__cgroup_attach_task	6204	7166	different bytes
+tracee	tracee.native.o	raw_tracepoint/cgroup_mkdir	tracepoint__cgroup__cgroup_mkdir	6533	7091	different bytes
+tracee	tracee.native.o	raw_tracepoint/cgroup_mkdir_signal	cgroup_mkdir_signal	741	828	different bytes
+tracee	tracee.native.o	raw_tracepoint/cgroup_rmdir	tracepoint__cgroup__cgroup_rmdir	6533	7091	different bytes
+tracee	tracee.native.o	raw_tracepoint/cgroup_rmdir_signal	cgroup_rmdir_signal	708	828	different bytes
+tracee	tracee.native.o	raw_tracepoint/exec_test	tracepoint__exec_test	44379	44198	different bytes
+tracee	tracee.native.o	raw_tracepoint/module_free	tracepoint__module__module_free	6707	7514	different bytes
+tracee	tracee.native.o	raw_tracepoint/module_load	tracepoint__module__module_load	14997	14371	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_exec	sched_process_exec_signal	19169	18383	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_exec	tracepoint__sched__sched_process_exec	16541	15707	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_exec_event_submit_tail	sched_process_exec_event_submit_tail	18247	16562	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_exit	sched_process_exit_signal	910	1004	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_exit	tracepoint__sched__sched_process_exit	6236	7057	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_fork	sched_process_fork_signal	3373	3519	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_fork	tracepoint__sched__sched_process_fork	14255	14957	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_process_free	tracepoint__sched__sched_process_free	188	179	different bytes
+tracee	tracee.native.o	raw_tracepoint/sched_switch	tracepoint__sched__sched_switch	6417	7525	different bytes
+tracee	tracee.native.o	raw_tracepoint/send_bin_tp	send_bin_tp	905	803	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_enter	tracepoint__raw_syscalls__sys_enter	112	86	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_enter_init	sys_enter_init	1800	1609	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_enter_submit	sys_enter_submit	14269	13402	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_execve	syscall__execve_enter	22625	28920	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_execve	syscall__execve_exit	22725	29036	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_execveat	syscall__execveat_enter	22824	29176	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_execveat	syscall__execveat_exit	22913	29311	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_exit	tracepoint__raw_syscalls__sys_exit	150	108	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_exit_init	sys_exit_init	1620	1355	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_exit_submit	sys_exit_submit	9483	11158	different bytes
+tracee	tracee.native.o	raw_tracepoint/sys_init_module	syscall__init_module	530	578	different bytes
+tracee	tracee.native.o	raw_tracepoint/syscall__accept4	syscall__accept4	6369	7153	different bytes
+tracee	tracee.native.o	raw_tracepoint/task_rename	tracepoint__task__task_rename	6088	7199	different bytes
+tracee	tracee.native.o	raw_tracepoint/trace_sys_enter	trace_sys_enter	5894	6663	different bytes
+tracee	tracee.native.o	raw_tracepoint/trace_sys_exit	trace_sys_exit	5920	6679	different bytes
+tracee	tracee.native.o	uprobe/capture_heartbeat	heartbeat_capture	110	94	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_arena_tailcall	uprobe__features_fallback_arena_tailcall	1477	1714	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_helper_tailcall	uprobe__features_fallback_helper_tailcall	1477	1714	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_minimal_tailcall	uprobe__features_fallback_minimal_tailcall	1477	1714	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_test	uprobe__features_fallback_arena	2661	2715	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_test	uprobe__features_fallback_helper	2661	2715	different bytes
+tracee	tracee.native.o	uprobe/features_fallback_test	uprobe__features_fallback_minimal	2654	2710	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker	uprobe_lkm_seeker	3444	3525	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_kset_tail	lkm_seeker_kset_tail	49267	41333	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_mod_tree_tail	lkm_seeker_mod_tree_tail	482	548	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_modtree_loop_tail	lkm_seeker_modtree_loop	55534	46743	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_new_mod_only_tail	lkm_seeker_new_mod_only_tail	2787	3483	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_proc_tail	lkm_seeker_proc_tail	43918	39698	different bytes
+tracee	tracee.native.o	uprobe/lkm_seeker_submitter	uprobe_lkm_seeker_submitter	4478	5366	different bytes
+tracee	tracee.native.o	uprobe/syscall_table_check	uprobe_syscall_table_check	42970	39644	different bytes
+tracee	tracee.native.o	uprobe/trigger_mem_dump_event	uprobe_mem_dump_trigger	4883	5084	different bytes
+tracee	tracee.native.o	uprobe/trigger_seq_ops_event	uprobe_seq_ops_trigger	5368	5786	different bytes
+tetragon	bpf_cgroup.native.o	raw_tracepoint/cgroup_rmdir	tg_cgroup_rmdir	118	67	different bytes
+tetragon	bpf_execve_bprm_commit_creds.native.o	kprobe/security_bprm_committing_creds	tg_kp_bprm_committing_creds	1291	740	different bytes
+tetragon	bpf_execve_event.native.o	tracepoint	execve_rate	783	733	different bytes
+tetragon	bpf_execve_event.native.o	tracepoint	execve_send	1090	962	different bytes
+tetragon	bpf_execve_event.native.o	tracepoint/sys_execve	event_execve	13469	20050	different bytes
+tetragon	bpf_exit.native.o	kprobe/acct_process	event_exit_acct_process	528	516	different bytes
+tetragon	bpf_exit.native.o	kprobe/disassociate_ctty	event_exit_disassociate_ctty	538	526	different bytes
+tetragon	bpf_fork.native.o	kprobe/wake_up_new_task	event_wake_up_new_task	3094	2596	different bytes
+tetragon	bpf_loader.native.o	kprobe/perf_event_mmap_output	loader_kprobe	647	698	different bytes
+tetragon	bpf_prog_iter.native.o	iter/bpf_prog	iter	64	49	different bytes
