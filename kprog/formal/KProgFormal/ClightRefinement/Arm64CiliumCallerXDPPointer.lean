@@ -136,23 +136,23 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load .Mint64 m entry 0 = some (.Vptr table 0)) :
     CC.doStep ge (.State reader root k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'124 (.Vptr table 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'126 (.Vptr table 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
     CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned,CC.Mem.loadv,ite_true]
   change (match CC.Mem.load .Mint64 m entry 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'124 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'126 value) m)
     | none => none) = _
   rw [read]
 
 private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (table cell : CC.Block)
-    (hroot : le.get Arm64Program._t'124 = some (.Vptr table 0))
+    (hroot : le.get Arm64Program._t'126 = some (.Vptr table 0))
     (hreg : le.get Arm64Program.___a64_l_reg__3 = some (.Vlong 19))
     (read : CC.Mem.load .Mint64 m table 152 = some (.Vptr cell 0)) :
     CC.doStep ge (.State reader slot k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'125 (.Vptr cell 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'127 (.Vptr cell 0)) m) := by
   simp only [slot,CC.doStep,CC.doEvalExpr,hroot,hreg,CC.doEvalLvalue,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,
@@ -162,7 +162,7 @@ private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Ptrofs.add,CC.Integers.Ptrofs.mul,CC.Integers.Ptrofs.repr,CC.Integers.MI.add,CC.Integers.MI.mul,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,ite_true,ite_false]
   change (match CC.Mem.load .Mint64 m table 152 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'125 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'127 value) m)
     | none => none) = _
   rw [read]
 
@@ -184,10 +184,10 @@ private theorem union_layout :
 
 private theorem word_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
-    (hcell : le.get Arm64Program._t'125 = some (.Vptr cell 0))
+    (hcell : le.get Arm64Program._t'127 = some (.Vptr cell 0))
     (read : CC.Mem.load .Mint64 m cell 0 = some (.Vptr ctx ofs)) :
     CC.doStep ge (.State reader word k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'126 (.Vptr ctx ofs)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'128 (.Vptr ctx ofs)) m) := by
   simp only [word,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hcell,CC.lvalOfField,
     union_layout.1,union_layout.2,
     CC.typeof,CC.tptr,CC.tvoid,CC.tattr,CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,
@@ -196,8 +196,8 @@ private theorem word_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,read]
 
 def readTemps (le : CC.TempEnv) (table cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  ((((le.set Arm64Program._t'124 (.Vptr table 0)).set Arm64Program._t'125 (.Vptr cell 0)).set
-    Arm64Program._t'126 (.Vptr ctx ofs)).set Arm64Program._t'19 (.Vptr ctx ofs))
+  ((((le.set Arm64Program._t'126 (.Vptr table 0)).set Arm64Program._t'127 (.Vptr cell 0)).set
+    Arm64Program._t'128 (.Vptr ctx ofs)).set Arm64Program._t'19 (.Vptr ctx ofs))
 
 /-- The real three-load pointer-member path at CURRENT R19 preserves pointer
 block and offset, using actual header/table/cell reads, not a final-pointer oracle. -/
@@ -210,9 +210,9 @@ theorem read (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (wordRead : CC.Mem.load .Mint64 m cell 0 = some (.Vptr ctx ofs)) :
     InternalRun ge 10 (.State reader inner k e le m)
       (.State reader .Sskip k e (readTemps le table cell ctx ofs) m) := by
-  let l1 := le.set Arm64Program._t'124 (.Vptr table 0)
-  let l2 := l1.set Arm64Program._t'125 (.Vptr cell 0)
-  let l3 := l2.set Arm64Program._t'126 (.Vptr ctx ofs)
+  let l1 := le.set Arm64Program._t'126 (.Vptr table 0)
+  let l2 := l1.set Arm64Program._t'127 (.Vptr cell 0)
+  let l3 := l2.set Arm64Program._t'128 (.Vptr ctx ofs)
   have reg : l1.get Arm64Program.___a64_l_reg__3 = some (.Vlong 19) := by
     simpa +decide only [l1,CC.PTree.gso] using hreg
   rw [read_source]

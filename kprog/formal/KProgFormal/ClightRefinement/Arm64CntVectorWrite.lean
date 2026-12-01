@@ -45,10 +45,10 @@ def lowWrites : CC.Stmt := by run_tac cachePart (← `(pieces.lowWrites))
 def highChoice : CC.Stmt := by run_tac cachePart (← `(pieces.highChoice))
 private def highOther : CC.Stmt := by run_tac cachePart (← `(pieces.highOther))
 
-private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2832 else Arm64Program._t'2833
+private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2842 else Arm64Program._t'2843
 private def field (upper : Bool) : CC.Ident := if upper then Arm64Program._vector_hi else Arm64Program._vector_lo
 private def fieldOffset (upper : Bool) : Int := if upper then 352 else 96
-private def valueKey (upper : Bool) : CC.Ident := if upper then Arm64Program.___a64_red_hi else Arm64Program._t'2792
+private def valueKey (upper : Bool) : CC.Ident := if upper then Arm64Program.___a64_red_hi else Arm64Program._t'2802
 private def pointer (upper : Bool) : CC.Stmt :=
   .Sset (pointerKey upper)
     (.Ederef (.Ebinop .Oadd
@@ -128,8 +128,8 @@ private theorem store_step (upper : Bool) (world : CC.CGenv) (e : CC.Env) (le : 
   rw [offset,written]
 
 def temps (le : CC.TempEnv) (vb : CC.Block) : CC.TempEnv :=
-  (le.set Arm64Program._t'2833 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
-    Arm64Program._t'2832 (.Vptr vb (CC.Integers.Ptrofs.repr 8))
+  (le.set Arm64Program._t'2843 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
+    Arm64Program._t'2842 (.Vptr vb (CC.Integers.Ptrofs.repr 8))
 
 set_option hygiene false in
 /-- The original low pointer/store and high choice/pointer/store execute
@@ -138,7 +138,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
     (b vb : CC.Block) (lowValue highValue : BitVec 64)
     (entry : le.get Arm64Program._entry = some (.Vptr b 0))
     (op : le.get Arm64Program._op = some (.Vint (36#32)))
-    (lowResult : le.get Arm64Program._t'2792 = some (.Vlong lowValue))
+    (lowResult : le.get Arm64Program._t'2802 = some (.Vlong lowValue))
     (highResult : le.get Arm64Program.___a64_red_hi = some (.Vlong highValue))
     (low : CC.Mem.loadv CC.Mptr before (.Vptr b (CC.Integers.Ptrofs.repr 96)) =
       some (.Vptr vb (CC.Integers.Ptrofs.repr 0)))
@@ -207,7 +207,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic| simp +decide only [CC.doStep,condition,CC.doEvalExpr,
         pointerKey,Bool.false_eq_true,
-        CC.PTree.gso Arm64Program._t'2833 Arm64Program._op _ _ (by decide +kernel),op,CC.typeof,
+        CC.PTree.gso Arm64Program._t'2843 Arm64Program._op _ _ (by decide +kernel),op,CC.typeof,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,CC.Cop.classifyBinarith,
         CC.Cop.semCast,CC.Cop.classifyCast,
         CC.Cop.binarithType,CC.Cop.boolVal,CC.Cop.classifyBool,CC.typeconv,CC.removeAttributes,
@@ -217,7 +217,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
     unless finished do throwError "original CNT vector writes still have transitions"
 
 theorem retained (le : CC.TempEnv) (vb : CC.Block) (id : CC.Ident)
-    (lowOther : id ≠ Arm64Program._t'2833) (highOther : id ≠ Arm64Program._t'2832) :
+    (lowOther : id ≠ Arm64Program._t'2843) (highOther : id ≠ Arm64Program._t'2842) :
     (temps le vb).get id = le.get id :=
   (CC.PTree.gso _ _ _ _ (Ne.symm highOther)).trans (CC.PTree.gso _ _ _ _ (Ne.symm lowOther))
 
