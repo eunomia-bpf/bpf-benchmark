@@ -15,3 +15,13 @@ Differential link (lse_store_compare.py): all 721 global functions of the 112 st
 Words that differ: only the expected LD<op> -> ST<op> transformation, 0 other differences, section lengths and relocations equal.
 Rewritten sites summed over the entries' reachable closures (shared callees count once per entry): BCC 14 (of 15 atomics), Cilium 28 (of 94), Tetragon 223 (of 370);
 Katran, Tracee, OTel 0 (no atomics). By operation: 220 add, 44 set, 1 clr. Not run on a device; STADD is the zero-register alias family the simulator already covers.
+
+## Removed (2026-12-01)
+
+The rewrite described above is removed from native_link (rewrite_arm64_pass, a64_lse_rmw, a64_reg_dead_from, a64_reg_dead_after,
+a64_relaxed_store_form and their three unit tests; cargo test --release: 24 passed). native P keeps clang's LD<op> words, so the
+atomics keep clang's ordering. Reason: the design (kprog/docs/design.md, compilation pipeline) makes link-time optimization the
+only transformation of the code after verification, and LTO keeps semantics; turning a LDADDAL into a relaxed STADD is an extra
+rewrite of P that changes memory ordering. Operator, 2026-12-01 17:2xZ: "带原子加 LD→ST 的改写??? 为啥要这样?" and
+"我们是不是要确保完全符合设计, 也不做多余的事情". The freeze-open row for this change is closed. The findings and the differential-link
+numbers above stay as the record of what the rewrite did; the root built after the removal is root-20261201g.md.
