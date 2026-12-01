@@ -27,17 +27,17 @@ theorem entered_unshadowed {args : List CC.Val} {before after : CC.Mem}
 private theorem pointer_form (le : CC.TempEnv) (table cell ctx : CC.Block) (origin : CC.Integers.Ptrofs) :
     Arm64CiliumCallerXDPPointer.pointerTemps le table cell ctx origin =
       (((((((le.set Arm64Program.___a64_l_reg__3 (CC.Val.Vlong 19)).set
-        Arm64Program._t'124 (CC.Val.Vptr table 0)).set Arm64Program._t'125 (CC.Val.Vptr cell 0)).set
-        Arm64Program._t'126 (CC.Val.Vptr ctx origin)).set Arm64Program._t'19 (CC.Val.Vptr ctx origin)).set
+        Arm64Program._t'126 (CC.Val.Vptr table 0)).set Arm64Program._t'127 (CC.Val.Vptr cell 0)).set
+        Arm64Program._t'128 (CC.Val.Vptr ctx origin)).set Arm64Program._t'19 (CC.Val.Vptr ctx origin)).set
         Arm64Program._t'19 (CC.Val.Vptr ctx origin)).set Arm64Program.___a64_xdp_pointer (CC.Val.Vptr ctx origin)) := rfl
 
 private theorem context_form (le : CC.TempEnv) (helper ctx : CC.Block)
     (pointer origin : CC.Integers.Ptrofs) (extra : BitVec 64) :
     Arm64CiliumCallerXDPContext.temps le helper ctx pointer origin extra =
-      (((((le.set Arm64Program._t'122 (CC.Val.Vptr helper 0)).set
-        Arm64Program._t'123 (CC.Val.Vptr ctx origin)).set Arm64Program.___a64_xdp_off
+      (((((le.set Arm64Program._t'124 (CC.Val.Vptr helper 0)).set
+        Arm64Program._t'125 (CC.Val.Vptr ctx origin)).set Arm64Program.___a64_xdp_off
         (CC.Val.Vlong (Arm64CiliumCallerXDPContext.displacement pointer origin extra))).set
-        Arm64Program._t'121 (CC.Val.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx (CC.Val.Vptr ctx origin)) := rfl
+        Arm64Program._t'123 (CC.Val.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx (CC.Val.Vptr ctx origin)) := rfl
 
 private def prepared (le : CC.TempEnv) (table cell helper ctx : CC.Block)
     (origin : CC.Integers.Ptrofs) (extra : BitVec 64) : CC.TempEnv :=
