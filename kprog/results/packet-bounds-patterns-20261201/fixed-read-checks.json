@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "fixed_reads": {
+      "expected": 1,
+      "source_sha256": "ae8f64c1eda6af1fd719d5e34c877b80f150084ac36a2c9a32a20e39d1fa84d6"
+    },
+    "fixed_other_read_between": {
+      "expected": 1,
+      "source_sha256": "e06db62785bde2b34199c56b1a53ff2f5e59b25285f4efa87946c9c55339c10d"
+    },
+    "fixed_cb_store_between": {
+      "expected": 1,
+      "source_sha256": "1a4c10930185ab655e8f6e3b51d10d9c19f92022790eb40502ff0a9634921c67"
+    },
+    "wrong_length_offset": {
+      "expected": 0,
+      "source_sha256": "d59a32aef14fb2d1ca5746f8193c61f6687cfe83d2e16d90650ef464727a1c35"
+    },
+    "wrong_nonlinear_offset": {
+      "expected": 0,
+      "source_sha256": "2c2abfe392192524b2f9db016c35dc3bf5b672258e994e792aa0bf7c2a0faa96"
+    },
+    "wrong_context": {
+      "expected": 0,
+      "source_sha256": "23c02f60352125c01ba283ee0ab89e4daafd4614cf9b30144098a3622b03bb9b"
+    },
+    "wrong_width": {
+      "expected": 0,
+      "source_sha256": "319363408c77719b911d13f317dc4926293086088c4f6b7b00724930b83fe5bb"
+    },
+    "helper_between": {
+      "expected": 0,
+      "source_sha256": "fd72e633ab0014d56c6a7e083647c05583d2aef1a87f9c607edb685edf8b667a"
+    },
+    "fixed_store_between": {
+      "expected": 0,
+      "source_sha256": "3105419f98030ca11140d2f3c0dd846ad8882ef8b60ec03a22935a59cd745bfb"
+    }
+  },
+  "tool_sha256": "8c6b7e99284b3087f18eed8748410d2c0301e424be991f3d2278ef4acd76214e",
+  "scope": "9 offline IR cases (3 positive); host compiler only, no B load."
+}

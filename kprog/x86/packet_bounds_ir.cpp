@@ -562,16 +562,35 @@ static bool field(Value *value,Function &function,int64_t offset,bool kernel=fal
     address=load->getPointerOperand();
   } else if (auto *call=dyn_cast<CallInst>(value)) {
     auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-    if (!assembly || call->arg_size()!=2 || !call->getType()->isIntegerTy(64) ||
-        assembly->getAsmString()!="$0 = *(u32 *)($1 + $2)" ||
-        assembly->getConstraintString()!="=r,r,i,~{memory}") return false;
-    address=call->getArgOperand(0);
-    displacement=dyn_cast<ConstantInt>(call->getArgOperand(1));
-    if (!displacement) return false;
+    if (!assembly || !call->getType()->isIntegerTy(64)) return false;
+    if (call->arg_size()==1 && assembly->getAsmString()=="$0 = *(u32 *)($1 + 0)" &&
+        assembly->getConstraintString()=="=r,r,~{memory}") {
+      // The simulator's fixed-displacement u32 read: the displacement is
+      // already folded into the address as inttoptr(ptrtoint(base) + C).
+      address=call->getArgOperand(0);
+    } else {
+      if (call->arg_size()!=2 ||
+          assembly->getAsmString()!="$0 = *(u32 *)($1 + $2)" ||
+          assembly->getConstraintString()!="=r,r,i,~{memory}") return false;
+      address=call->getArgOperand(0);
+      displacement=dyn_cast<ConstantInt>(call->getArgOperand(1));
+      if (!displacement) return false;
+    }
   } else return false;
   if (!address->getType()->isPointerTy()) return false;
   int64_t actual=0;
+  // inttoptr(ptrtoint(base) + C) names the same address as base + C.
+  if (auto *cast=dyn_cast<IntToPtrInst>(origin(address))) {
+    Value *integer=cast->getOperand(0);int64_t extra=0;
+    if (auto *add=dyn_cast<BinaryOperator>(integer))
+      if (add->getOpcode()==Instruction::Add)
+        if (auto *constant=dyn_cast<ConstantInt>(add->getOperand(1)))
+          { extra=constant->getSExtValue();integer=add->getOperand(0); }
+    if (auto *pointer=dyn_cast<PtrToIntInst>(integer)) { address=pointer->getOperand(0);actual=extra; }
+  }
+  int64_t folded=actual;actual=0;
   auto *base=origin(GetPointerBaseWithConstantOffset(origin(address),actual,function.getParent()->getDataLayout()));
+  actual+=folded;
   if (kernel) {
     auto *cast=dyn_cast<CallInst>(base);
     if (!cast || !kernel_context_cast(cast)) return false;
@@ -712,7 +731,13 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
               skb_cb_read(call,assembly) || (text=="$0 = $0" && assembly->getConstraintString()=="=w,0") ||
               (assembly->getConstraintString()=="=r,r,i,~{memory}" &&
                (text=="$0 = *(u8 *)($1 + $2)" || text=="$0 = *(u16 *)($1 + $2)" ||
-                text=="$0 = *(u32 *)($1 + $2)" || text=="$0 = *(u64 *)($1 + $2)"))) continue;
+                text=="$0 = *(u32 *)($1 + $2)" || text=="$0 = *(u64 *)($1 + $2)")) ||
+              // The fixed-displacement read: the address is already formed and
+              // the asm writes only its result register.
+              (assembly->getConstraintString()=="=r,r,~{memory}" && call->arg_size()==1 &&
+               call->getType()->isIntegerTy(64) &&
+               (text=="$0 = *(u8 *)($1 + 0)" || text=="$0 = *(u16 *)($1 + 0)" ||
+                text=="$0 = *(u32 *)($1 + 0)" || text=="$0 = *(u64 *)($1 + 0)"))) continue;
         }
       }
       return false;

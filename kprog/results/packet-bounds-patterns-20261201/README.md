@@ -212,3 +212,26 @@ before or past the array, packet fields, changed shifts and unsupported widths
 remain barriers. The endpoint suite passes 49 cases (20 positive, 29
 negative), 11 of them new CB-read cases with live-reload assertions. The
 register, dynamic and entry suites pass. Offline IR checks only; no B load.
+
+## Fixed-displacement SKB reads (replay finding)
+
+The stock-verifier replay of the image generator on the 135 Cilium programs of
+one frozen check (x86, 1 sample) accepted 33 and refused 102, every refusal
+'offset is outside of the packet'; none of the 47 earlier refusals changed.
+Reading the full tail_ipv4_policy B showed why: its len/data_len reads are
+`$0 = *(u32 *)($1 + 0)` on `inttoptr(ptrtoint(ctx)+disp)` (the simulator's
+fixed-displacement template). The offline slices of the earlier rules used the
+`$1 + $2` template, so the real entries lowered 0 predicates (packet-bounds
+stderr: lowered=0 on all 60 retained x86 requests).
+
+The headlen recognizer (`field`) now accepts that template and the
+inttoptr/ptrtoint/add address form; the freshness walk accepts the same
+read-only asm as non-mutating. Result on the 60 retained x86 bounds inputs,
+with the image's packet-bounds against the new one: lowered predicates
+0 of 60 entries before, 26 of 60 after (fixed-read-entry-counts.txt; the
+full tail_ipv4_policy entry changes from 0 to 1 lowered predicate and 1
+unified data reload). check_fixed_reads.py: 9 offline IR cases, 3 positive and
+6 negative (wrong length/data_len offset, wrong width, other context, helper
+and context store between read and compare); the old tool lowers 0 on the
+positives. The five earlier suites pass unchanged. This is generation/IR
+evidence; the stock-verifier replay of the new B needs an image carrying it.
