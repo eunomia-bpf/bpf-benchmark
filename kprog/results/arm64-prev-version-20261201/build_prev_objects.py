@@ -23,13 +23,14 @@ with tarfile.open(fileobj=arc.stdout, mode='r|') as t: t.extractall(OVL)
 assert arc.wait() == 0
 (OVL / 'vendor/repos').symlink_to(ROOT / 'vendor/repos')  # tracee vmlinux.h source, as in the checkout
 # 2. stand-in for native-link's proof step, which is not part of P (outputs are discarded)
+btf = SCR / 'btf-older-than-sources'; btf.write_text(''); os.utime(btf, (0, 0))  # the vmlinux.h files of that commit are used as committed
 stub = SCR / 'no-proof-link'
 stub.write_text('#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" = --output ] && : > "$2"; shift; done\n'); stub.chmod(0o755)
 sysroot = ROOT / '.cache/aarch64-sysroot'
 inc = f'-I/usr/aarch64-linux-gnu/include -I{sysroot}/usr/include -I{sysroot}/usr/include/aarch64-linux-gnu'
 KR = '6.15.11-061511-generic'
 make = ['taskset', '-c', '12-19', 'make', '-j6', '-C', str(BPF), f'ROOT={OVL}', 'ARCH=arm64', 'GOARCH=arm64',
-        f'KERNEL_RELEASE={KR}', f'NATIVE_LINK={stub}', f'NATIVE_SYS_INCLUDE_FLAGS={inc}']
+        f'KERNEL_RELEASE={KR}', f'VMLINUX_BTF={btf}', f'NATIVE_LINK={stub}', f'NATIVE_SYS_INCLUDE_FLAGS={inc}']
 out = OVL / f'vendor/build/native-bpf/arm64/{KR}/native'
 objs = [f'{out}/katran/{n}.native.o' for n in ('balancer', 'healthchecking_ipip', 'healthchecking', 'xdp_root')]
 objs += [f'{out}/bcc/{n}.native.o' for n in ('capable', 'biosnoop', 'vfsstat', 'opensnoop', 'syscount', 'tcpconnect', 'tcplife', 'runqlat')]
