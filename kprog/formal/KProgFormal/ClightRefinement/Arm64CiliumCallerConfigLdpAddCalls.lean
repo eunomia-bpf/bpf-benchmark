@@ -30,30 +30,30 @@ noncomputable def entryType : CC.Ty := .Tstruct _kprog_arm64_entry CC.noattr
 
 /-- A call of one of the three register readers (`read`, `tag`, `pointer`) with
 evaluated arguments runs the reader body and stores its result in the call temporary. -/
-theorem call_into {fname tmp : CC.Ident} {f : CC.Function} {tyres : CC.Ty}
+theorem call_into {fname tmp : CC.Ident} {f : CC.Function} {tyargs : List CC.Ty} {tyres : CC.Ty}
     (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (args : List CC.Expr) (vals : List CC.Val) (n : Nat) (v : CC.Val)
     (free : e.get fname = none)
     (lookup : ∃ b, CC.Genv.findSymbol ge.genv_genv fname = some b ∧
       CC.Genv.findFunctPtr ge.genv_genv b = some (.Internal f))
-    (signature : CC.typeOfFundef (.Internal f) = .Tfunction [CC.tptr entryType,CC.tulong] tyres CC.cc_default)
-    (argsEval : CC.doEvalExprlist ge e le memory args [CC.tptr entryType,CC.tulong] = some vals)
+    (signature : CC.typeOfFundef (.Internal f) = .Tfunction tyargs tyres CC.cc_default)
+    (argsEval : CC.doEvalExprlist ge e le memory args tyargs = some vals)
     (body : InternalRun ge n
       (.Callstate (.Internal f) vals (.Kcall (some tmp) procedure e le k) memory)
       (.Returnstate v (.Kcall (some tmp) procedure e le k) memory)) :
     InternalRun ge (1 + n + 1)
-      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction [CC.tptr entryType,CC.tulong] tyres CC.cc_default)) args) k e le memory)
+      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction tyargs tyres CC.cc_default)) args) k e le memory)
       (.State procedure .Sskip k e (le.set tmp v) memory) := by
   obtain ⟨b,symbol,function⟩ := lookup
   have fn : CC.doEvalExpr ge e le memory
-      (.Evar fname (.Tfunction [CC.tptr entryType,CC.tulong] tyres CC.cc_default)) = some (.Vptr b 0) := by
+      (.Evar fname (.Tfunction tyargs tyres CC.cc_default)) = some (.Vptr b 0) := by
     simp only [CC.doEvalExpr,CC.lvalOfVar,free,symbol]
     rfl
   have callable : CC.Genv.findFunct ge.genv_genv (.Vptr b 0) = some (.Internal f) := by
     simpa [CC.Genv.findFunct,CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,
       CC.Integers.MI.eq,CC.Integers.MI.zero] using function
   have step : CC.Step2 ge
-      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction [CC.tptr entryType,CC.tulong] tyres CC.cc_default)) args) k e le memory) CC.E0
+      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction tyargs tyres CC.cc_default)) args) k e le memory) CC.E0
       (.Callstate (.Internal f) vals (.Kcall (some tmp) procedure e le k) memory) := by
     apply CC.Step.call
     · rfl
@@ -65,7 +65,7 @@ theorem call_into {fname tmp : CC.Ident} {f : CC.Function} {tyres : CC.Ty}
       (.State procedure .Sskip k e (le.set tmp v) memory) :=
     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have first : InternalRun ge 1
-      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction [CC.tptr entryType,CC.tulong] tyres CC.cc_default)) args) k e le memory)
+      (.State procedure (.Scall (some tmp) (.Evar fname (.Tfunction tyargs tyres CC.cc_default)) args) k e le memory)
       (.Callstate (.Internal f) vals (.Kcall (some tmp) procedure e le k) memory) :=
     .step trivial step (.refl _)
   exact first.trans (body.trans back)
