@@ -653,3 +653,8 @@ Regeneration also exposed that versions.py's version-wide defect_free column ins
 ## BCC cause follow-up (one-shot task)
 
 `bcc-cause-followup.md` and the four `bcc-*.tsv` receipt tables extend the1.392x investigation to both stats settings in runs11/13. The run13 stats-off sockfd baseline has lower CPU seconds and lower operations per CPU second; post has more CPU seconds with nearly the run11 post CPU-normalized rate. Stats-on retains the same13 active rows but measures throughput0.990x. This localizes the asymmetry without identifying an unrecorded host competitor, guest wait or kernel cause. The report lists the exact missing phase-aligned evidence; no experiment or production change was made.
+
+
+## B generation, blocking installation and source options (one-shot task)
+
+b-generation-options.md reports590 matched load-to-replacement intervals across run13/check4, distributions, app wall spans, generation-versus-verifier failure counts and the exact wait before P installation. The logs do not timestamp B generation separately; these are generation-inclusive upper bounds, with absent per-stage receipts named. loader-wait-sources.tsv pins source blocks; guest-oom-evidence.tsv pins actual compiler OOMs. Four coordinator choices preserve the frozen entry and ordinary P path: a B-only flag, same-generator pre-generation/cache with live verification, existing compiler resources outside the guest, or reducing synchronous generator cost. The report states code scope, timing effect, verdict meaning and limits of background work and quiet/threshold-based completion. None was implemented; no production code changed.
