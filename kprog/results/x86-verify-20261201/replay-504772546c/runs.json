@@ -1,0 +1,16 @@
+{
+ "title": "HEAD 504772546c image, Tetragon, BCC and Cilium, 2026-12-01",
+ "image": "sha256:4ec5d5265ee8aaa08b87554f594f3663f64b0e69c1727671ea7d01bae1d3cc1b",
+ "note": "Image rebuilt from HEAD 504772546c (receipt image-receipt.json, equality in image-vs-head.json). Frozen make check, defaults (one 10 s sample per app, stats on), one guest of 4 vCPU and 16 GB on CPUs 8-11, order tetragon/observer, bcc/set, cilium/agent. Compiler intermediates of finished requests were deleted as the runs went. Entry log: entry-check.log.",
+ "runs": {
+  "tetragon": [
+   "x86_kvm_corpus_20261201_164031_677736"
+  ],
+  "bcc": [
+   "x86_kvm_corpus_20261201_171741_396360"
+  ],
+  "cilium": [
+   "x86_kvm_corpus_20261201_172035_497709"
+  ]
+ }
+}

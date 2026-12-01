@@ -1,0 +1,568 @@
+{
+ "tetragon": [
+  {
+   "name": "event_execve",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "{\"command\": [\"/artifacts/user/native-bpf/x86_64/kprog-service/llc-18\", \"-O1\", \"-march=bpf\", \"-mcpu=v"
+   ],
+   "new_first": [
+    "invalid write to stack R10 off=-520 size=8"
+   ]
+  },
+  {
+   "name": "event_exit_acct",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R3 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "event_exit_disa",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R3 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "event_wake_up_n",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R2 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "execve_map_upda",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "The sequence of 65537 jumps is too complex."
+   ],
+   "new_first": [
+    "The sequence of 65537 jumps is too complex."
+   ]
+  },
+  {
+   "name": "execve_rate",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R0 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R0 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "execve_send",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "invalid write to stack R10 off=-592 size=8"
+   ],
+   "new_first": [
+    "R0 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "generic_kprobe_",
+   "old_emitted": 98,
+   "old_accepted": 14,
+   "new_emitted": 98,
+   "new_accepted": 14,
+   "old_first": [
+    "invalid write to stack R10 off=-1096 size=8"
+   ],
+   "new_first": [
+    "helper call might sleep in a non-sleepable prog"
+   ]
+  },
+  {
+   "name": "generic_retkpro",
+   "old_emitted": 8,
+   "old_accepted": 2,
+   "new_emitted": 11,
+   "new_accepted": 3,
+   "old_first": [
+    "R0 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R9 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tg_kp_bprm_comm",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R1 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R1 invalid mem access 'scalar'"
+   ]
+  }
+ ],
+ "bcc": [
+  {
+   "name": "blk_account_io_",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "block_rq_comple",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R4 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "block_rq_insert",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R3 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "block_rq_issue",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "fentry_vfs_crea",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "fentry_vfs_fsyn",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "fentry_vfs_open",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "fentry_vfs_read",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "fentry_vfs_writ",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "inet_sock_set_s",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "dereference of modified ctx ptr R2 off=30 disallowed"
+   ],
+   "new_first": [
+    "dereference of modified ctx ptr R2 off=30 disallowed"
+   ]
+  },
+  {
+   "name": "kprobe__cap_cap",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 2,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "sched_switch",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "sched_wakeup",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "sched_wakeup_ne",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "sys_enter",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "sys_exit",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tcp_v4_connect",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tcp_v4_connect_",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R1 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R1 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tcp_v6_connect",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tcp_v6_connect_",
+   "old_emitted": 1,
+   "old_accepted": 0,
+   "new_emitted": 1,
+   "new_accepted": 0,
+   "old_first": [
+    "R1 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R7 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tracepoint__sys",
+   "old_emitted": 4,
+   "old_accepted": 4,
+   "new_emitted": 4,
+   "new_accepted": 4,
+   "old_first": [],
+   "new_first": []
+  }
+ ],
+ "cilium": [
+  {
+   "name": "cil_from_contai",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 2,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_from_host",
+   "old_emitted": 3,
+   "old_accepted": 3,
+   "new_emitted": 3,
+   "new_accepted": 3,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_from_netdev",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 3,
+   "new_accepted": 3,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_host_policy",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 3,
+   "new_accepted": 3,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_lxc_policy",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R1 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "cil_lxc_policy_",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 2,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_to_containe",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 2,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_to_host",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 3,
+   "new_accepted": 3,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "cil_to_netdev",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 3,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "cil_xdp_entry",
+   "old_emitted": 1,
+   "old_accepted": 1,
+   "new_emitted": 1,
+   "new_accepted": 1,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tail_drop_notif",
+   "old_emitted": 4,
+   "old_accepted": 4,
+   "new_emitted": 5,
+   "new_accepted": 5,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tail_handle_arp",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 2,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tail_handle_ipv",
+   "old_emitted": 9,
+   "old_accepted": 3,
+   "new_emitted": 10,
+   "new_accepted": 3,
+   "old_first": [
+    "R4 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R0 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_handle_sna",
+   "old_emitted": 3,
+   "old_accepted": 3,
+   "new_emitted": 3,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R1 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_ipv4_ct_eg",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_ipv4_ct_in",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_ipv4_polic",
+   "old_emitted": 2,
+   "old_accepted": 0,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R2 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_ipv4_to_en",
+   "old_emitted": 2,
+   "old_accepted": 0,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [
+    "R2 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R4 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_no_service",
+   "old_emitted": 4,
+   "old_accepted": 4,
+   "new_emitted": 4,
+   "new_accepted": 4,
+   "old_first": [],
+   "new_first": []
+  },
+  {
+   "name": "tail_nodeport_n",
+   "old_emitted": 5,
+   "old_accepted": 0,
+   "new_emitted": 6,
+   "new_accepted": 0,
+   "old_first": [
+    "R3 invalid mem access 'scalar'"
+   ],
+   "new_first": [
+    "R1 invalid mem access 'scalar'"
+   ]
+  },
+  {
+   "name": "tail_nodeport_r",
+   "old_emitted": 2,
+   "old_accepted": 2,
+   "new_emitted": 2,
+   "new_accepted": 0,
+   "old_first": [],
+   "new_first": [
+    "R7 invalid mem access 'scalar'"
+   ]
+  }
+ ]
+}

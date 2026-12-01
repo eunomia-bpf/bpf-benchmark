@@ -1,0 +1,269 @@
+{
+  "collected": "2026-12-01T17:26:00.784278+00:00",
+  "launch": {
+    "title": "HEAD 504772546c image, Tetragon, BCC and Cilium, 2026-12-01",
+    "image": "sha256:4ec5d5265ee8aaa08b87554f594f3663f64b0e69c1727671ea7d01bae1d3cc1b",
+    "note": "Image rebuilt from HEAD 504772546c (receipt image-receipt.json, equality in image-vs-head.json). Frozen make check, defaults (one 10 s sample per app, stats on), one guest of 4 vCPU and 16 GB on CPUs 8-11, order tetragon/observer, bcc/set, cilium/agent. Compiler intermediates of finished requests were deleted as the runs went. Entry log: entry-check.log.",
+    "runs": {
+      "tetragon": [
+        "x86_kvm_corpus_20261201_164031_677736"
+      ],
+      "bcc": [
+        "x86_kvm_corpus_20261201_171741_396360"
+      ],
+      "cilium": [
+        "x86_kvm_corpus_20261201_172035_497709"
+      ]
+    }
+  },
+  "apps": {
+    "otel": {
+      "passed": 0,
+      "total": 0,
+      "state": "not run",
+      "suite_status": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    },
+    "bcc": {
+      "passed": 19,
+      "total": 25,
+      "state": "completed (suite status completed)",
+      "suite_status": [
+        "completed"
+      ],
+      "result_present": true,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_171741_396360"
+      ],
+      "top_failure_classes": {
+        "scalar provenance": 5,
+        "modified context pointer": 1
+      },
+      "last_verifier_line_counts": {
+        "R2 invalid mem access 'scalar'": 2,
+        "dereference of modified ctx ptr R2 off=30 disallowed": 1,
+        "R1 invalid mem access 'scalar'": 1,
+        "R3 invalid mem access 'scalar'": 1,
+        "R7 invalid mem access 'scalar'": 1
+      },
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    },
+    "cilium": {
+      "passed": 33,
+      "total": 64,
+      "state": "completed (suite status completed)",
+      "suite_status": [
+        "completed"
+      ],
+      "result_present": true,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709"
+      ],
+      "top_failure_classes": {
+        "scalar provenance": 31
+      },
+      "last_verifier_line_counts": {
+        "R1 invalid mem access 'scalar'": 11,
+        "R2 invalid mem access 'scalar'": 11,
+        "R0 invalid mem access 'scalar'": 5,
+        "R4 invalid mem access 'scalar'": 2,
+        "R7 invalid mem access 'scalar'": 2
+      },
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    },
+    "tetragon": {
+      "passed": 17,
+      "total": 117,
+      "state": "completed (suite status completed)",
+      "suite_status": [
+        "completed"
+      ],
+      "result_present": true,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736"
+      ],
+      "top_failure_classes": {
+        "scalar provenance": 67,
+        "helper call might sleep in a non-sleepable prog": 14,
+        "unbounded memory/arithmetic": 14,
+        "R1 type=scalar expected=ctx": 3,
+        "stack access": 1,
+        "verifier complexity": 1
+      },
+      "last_verifier_line_counts": {
+        "R2 invalid mem access 'scalar'": 17,
+        "helper call might sleep in a non-sleepable prog": 14,
+        "math between map_value pointer and register with unbounded min value is not allowed": 14,
+        "R7 invalid mem access 'scalar'": 14,
+        "R8 invalid mem access 'scalar'": 14,
+        "R5 invalid mem access 'scalar'": 14,
+        "R9 invalid mem access 'scalar'": 3,
+        "R1 type=scalar expected=ctx": 3,
+        "R3 invalid mem access 'scalar'": 2,
+        "R0 invalid mem access 'scalar'": 2,
+        "invalid write to stack R10 off=-520 size=8": 1,
+        "R1 invalid mem access 'scalar'": 1,
+        "The sequence of 65537 jumps is too complex.": 1
+      },
+      "parse_errors": [],
+      "requests_without_verdict": 1
+    },
+    "tracee": {
+      "passed": 0,
+      "total": 0,
+      "state": "not run",
+      "suite_status": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    },
+    "katran": {
+      "passed": 0,
+      "total": 0,
+      "state": "not run",
+      "suite_status": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": [],
+      "requests_without_verdict": 0
+    }
+  },
+  "requests_without_verdict": [
+    {
+      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-k7zlFg",
+      "metadata": {
+        "version": 1,
+        "prog_type": 2,
+        "kernel_kfunc_context": false,
+        "maps": [
+          {
+            "name": "CONFIG_ITER_NUM",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 2,
+            "max_entries": 1,
+            "map_flags": 1152,
+            "value_offset": 0
+          },
+          {
+            "name": "buffer_heap_map",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 4352,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "config_map",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 736,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "execve_map",
+            "map_type": 1,
+            "key_size": 4,
+            "value_size": 896,
+            "max_entries": 32768,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "fdinstall_map",
+            "map_type": 9,
+            "key_size": 16,
+            "value_size": 4104,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "process_call_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 25632,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "retkprobe_calls",
+            "map_type": 3,
+            "key_size": 4,
+            "value_size": 4,
+            "max_entries": 13,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "retprobe_map",
+            "map_type": 1,
+            "key_size": 16,
+            "value_size": 24,
+            "max_entries": 1024,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "socktrack_map",
+            "map_type": 9,
+            "key_size": 8,
+            "value_size": 16,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          },
+          {
+            "name": "tg_ipv6_ext_heap",
+            "map_type": 6,
+            "key_size": 4,
+            "value_size": 8,
+            "max_entries": 1,
+            "map_flags": 0,
+            "value_offset": null
+          }
+        ],
+        "globals": {
+          "CONFIG_ITER_NUM": "01",
+          "PARENTS_MAP_ENABLED": "00"
+        }
+      },
+      "recent_files": [
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-k7zlFg/source.bpf.o",
+          "bytes": 26848,
+          "mtime": "2026-12-01T17:15:03.921380+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-k7zlFg/metadata.json",
+          "bytes": 1319,
+          "mtime": "2026-12-01T17:15:03.923862+00:00"
+        },
+        {
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-k7zlFg/cache.log",
+          "bytes": 0,
+          "mtime": "2026-12-01T17:15:03.924146+00:00"
+        }
+      ],
+      "app": "tetragon",
+      "state": "segment completed without an emitted verdict"
+    }
+  ],
+  "scope": "Denominator is emitted per-program verdicts so far, not expected programs. Pending/unstarted programs have no inferred verdict. Completed functional status is not stock-verifier acceptance. Frozen10s check diagnostics are not performance measurements."
+}

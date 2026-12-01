@@ -1,0 +1,207 @@
+app	name	source_prog_id	b_stock_passed	b_prog_id	failure_class	last_verifier_line
+bcc	fentry_vfs_read	124	True	130	accepted	
+bcc	kprobe__cap_cap	118	True	135	accepted	
+bcc	sys_enter	114	True	141	accepted	
+bcc	tcp_v4_connect	123	True	147	accepted	
+bcc	tracepoint__sys	113	True	153	accepted	
+bcc	blk_account_io_	126	True	159	accepted	
+bcc	sched_wakeup	127	True	165	accepted	
+bcc	inet_sock_set_s	111	False	0	modified context pointer	dereference of modified ctx ptr R2 off=30 disallowed
+bcc	fentry_vfs_writ	132	True	174	accepted	
+bcc	kprobe__cap_cap	138	True	177	accepted	
+bcc	tracepoint__sys	156	True	180	accepted	
+bcc	sched_wakeup_ne	168	True	183	accepted	
+bcc	tcp_v4_connect_	150	False	0	scalar provenance	R1 invalid mem access 'scalar'
+bcc	sys_exit	144	True	188	accepted	
+bcc	block_rq_insert	162	False	0	scalar provenance	R3 invalid mem access 'scalar'
+bcc	fentry_vfs_fsyn	176	True	193	accepted	
+bcc	tcp_v6_connect	187	True	196	accepted	
+bcc	tracepoint__sys	182	True	199	accepted	
+bcc	block_rq_issue	192	False	0	scalar provenance	R2 invalid mem access 'scalar'
+bcc	sched_switch	185	True	204	accepted	
+bcc	fentry_vfs_open	195	True	206	accepted	
+bcc	tcp_v6_connect_	198	False	0	scalar provenance	R7 invalid mem access 'scalar'
+bcc	fentry_vfs_crea	208	True	211	accepted	
+bcc	block_rq_comple	203	False	0	scalar provenance	R2 invalid mem access 'scalar'
+bcc	tracepoint__sys	201	True	215	accepted	
+cilium	cil_xdp_entry	236	True	239	accepted	
+cilium	tail_drop_notif	241	True	243	accepted	
+cilium	cil_lxc_policy	242	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_nodeport_n	245	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	cil_to_host	249	True	250	accepted	
+cilium	cil_from_host	252	True	253	accepted	
+cilium	tail_handle_ipv	255	False	0	scalar provenance	R0 invalid mem access 'scalar'
+cilium	tail_handle_ipv	247	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_nodeport_n	257	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_ipv4_ct_eg	259	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_handle_ipv	261	True	264	accepted	
+cilium	tail_ipv4_polic	263	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	cil_lxc_policy_	268	True	269	accepted	
+cilium	cil_to_containe	271	True	272	accepted	
+cilium	tail_handle_sna	266	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_handle_arp	274	True	277	accepted	
+cilium	cil_to_netdev	276	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_handle_ipv	279	False	0	scalar provenance	R0 invalid mem access 'scalar'
+cilium	tail_no_service	283	True	284	accepted	
+cilium	cil_from_netdev	281	True	287	accepted	
+cilium	cil_host_policy	289	True	290	accepted	
+cilium	tail_drop_notif	286	True	293	accepted	
+cilium	tail_ipv4_ct_in	295	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	cil_from_netdev	292	True	298	accepted	
+cilium	tail_nodeport_n	300	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	cil_host_policy	302	True	303	accepted	
+cilium	tail_ipv4_to_en	297	False	0	scalar provenance	R4 invalid mem access 'scalar'
+cilium	tail_drop_notif	305	True	308	accepted	
+cilium	cil_from_contai	307	True	311	accepted	
+cilium	cil_to_host	310	True	314	accepted	
+cilium	tail_nodeport_r	313	False	0	scalar provenance	R7 invalid mem access 'scalar'
+cilium	tail_handle_ipv	316	True	319	accepted	
+cilium	tail_nodeport_r	318	False	0	scalar provenance	R7 invalid mem access 'scalar'
+cilium	tail_handle_ipv	321	False	0	scalar provenance	R0 invalid mem access 'scalar'
+cilium	cil_lxc_policy	323	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_ipv4_ct_in	327	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_handle_arp	329	True	330	accepted	
+cilium	tail_handle_sna	325	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	cil_to_containe	332	True	335	accepted	
+cilium	cil_from_contai	337	True	338	accepted	
+cilium	tail_drop_notif	340	True	341	accepted	
+cilium	tail_nodeport_n	334	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_no_service	343	True	346	accepted	
+cilium	tail_no_service	345	True	349	accepted	
+cilium	cil_from_host	351	True	352	accepted	
+cilium	tail_ipv4_to_en	348	False	0	scalar provenance	R4 invalid mem access 'scalar'
+cilium	cil_to_netdev	354	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	cil_from_host	358	True	359	accepted	
+cilium	tail_handle_ipv	356	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_handle_sna	361	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_ipv4_ct_eg	363	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	tail_no_service	365	True	368	accepted	
+cilium	tail_nodeport_n	370	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	tail_ipv4_polic	367	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	cil_lxc_policy_	374	True	375	accepted	
+cilium	tail_handle_ipv	372	False	0	scalar provenance	R0 invalid mem access 'scalar'
+cilium	tail_handle_ipv	377	False	0	scalar provenance	R0 invalid mem access 'scalar'
+cilium	cil_to_netdev	379	False	0	scalar provenance	R2 invalid mem access 'scalar'
+cilium	cil_to_host	382	True	383	accepted	
+cilium	tail_handle_ipv	385	True	386	accepted	
+cilium	tail_drop_notif	388	True	389	accepted	
+cilium	tail_nodeport_n	391	False	0	scalar provenance	R1 invalid mem access 'scalar'
+cilium	cil_from_netdev	393	True	394	accepted	
+cilium	cil_host_policy	396	True	397	accepted	
+tetragon	event_exit_disa	333	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tetragon	event_exit_acct	337	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tetragon	event_wake_up_n	339	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	execve_send	341	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tetragon	execve_rate	343	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tetragon	event_execve	345	False	0	stack access	invalid write to stack R10 off=-520 size=8
+tetragon	tg_kp_bprm_comm	347	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tetragon	execve_map_upda	349	False	0	verifier complexity	The sequence of 65537 jumps is too complex.
+tetragon	generic_kprobe_	353	True	354	accepted	
+tetragon	generic_kprobe_	356	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	358	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	360	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	362	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	364	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	366	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	368	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	370	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	372	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	374	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	376	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	378	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	380	True	381	accepted	
+tetragon	generic_kprobe_	383	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	385	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	387	True	388	accepted	
+tetragon	generic_kprobe_	390	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	392	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	394	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	396	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	398	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	400	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	402	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	404	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	406	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	408	True	409	accepted	
+tetragon	generic_kprobe_	411	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_retkpro	413	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tetragon	generic_retkpro	415	True	416	accepted	
+tetragon	generic_retkpro	418	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_retkpro	420	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tetragon	generic_kprobe_	422	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	424	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	426	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	428	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	430	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	432	True	433	accepted	
+tetragon	generic_kprobe_	435	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	437	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	439	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	441	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	443	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	445	True	446	accepted	
+tetragon	generic_kprobe_	448	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	450	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	452	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	454	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	456	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	458	True	459	accepted	
+tetragon	generic_kprobe_	461	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	463	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	465	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_retkpro	467	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tetragon	generic_retkpro	469	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tetragon	generic_retkpro	471	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_retkpro	473	True	474	accepted	
+tetragon	generic_kprobe_	476	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	478	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	480	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	482	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	484	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	486	True	487	accepted	
+tetragon	generic_kprobe_	489	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	491	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	493	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	495	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	497	True	498	accepted	
+tetragon	generic_kprobe_	500	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	502	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	504	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	506	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	508	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	510	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	512	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	514	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	516	True	517	accepted	
+tetragon	generic_kprobe_	519	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	521	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	523	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	525	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	527	True	528	accepted	
+tetragon	generic_kprobe_	530	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	532	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	534	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	536	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	538	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	540	True	541	accepted	
+tetragon	generic_kprobe_	543	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	545	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	547	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	549	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	551	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_kprobe_	553	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	555	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	557	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	559	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	561	True	562	accepted	
+tetragon	generic_kprobe_	564	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	566	False	0	scalar provenance	R8 invalid mem access 'scalar'
+tetragon	generic_kprobe_	568	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+tetragon	generic_kprobe_	570	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tetragon	generic_kprobe_	572	False	0	scalar provenance	R7 invalid mem access 'scalar'
+tetragon	generic_kprobe_	574	False	0	helper call might sleep in a non-sleepable prog	helper call might sleep in a non-sleepable prog
+tetragon	generic_kprobe_	576	True	577	accepted	
+tetragon	generic_kprobe_	579	False	0	scalar provenance	R5 invalid mem access 'scalar'
+tetragon	generic_retkpro	581	False	0	R1 type=scalar expected=ctx	R1 type=scalar expected=ctx
+tetragon	generic_retkpro	583	False	0	scalar provenance	R9 invalid mem access 'scalar'
+tetragon	generic_retkpro	585	True	586	accepted	
