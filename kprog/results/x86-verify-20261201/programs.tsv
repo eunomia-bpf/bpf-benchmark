@@ -98,3 +98,8 @@ cilium	tail_drop_notif	362	True	363	accepted
 cilium	tail_handle_sna	365	False	0	packet bounds	R1 offset is outside of the packet
 cilium	cil_from_netdev	367	False	0	packet bounds	R2 offset is outside of the packet
 cilium	tail_no_service	369	False	0	packet bounds	R2 offset is outside of the packet
+tetragon	event_exit_acct	333	False	0	scalar provenance	R3 invalid mem access 'scalar'
+tetragon	event_exit_disa	337	False	0	modified context pointer	dereference of modified ctx ptr R6 off=112 disallowed
+tetragon	event_wake_up_n	339	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
+tetragon	execve_rate	341	False	0	scalar provenance	R0 invalid mem access 'scalar'
+tetragon	execve_send	343	False	0	stack access	invalid write to stack R10 off=-600 size=8
