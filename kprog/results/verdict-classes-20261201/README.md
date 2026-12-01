@@ -14,3 +14,12 @@ Two patterns (last verifier instructions before the marker):
 What each needs (general rules, no per-program setting):
 - Pattern A: keep the return-address value visible to the verifier from the call to the matching return when the native code saves and restores LR through its own stack frame (the saved-LR slot's value at the return is a member of the call sites' set that the generator already knows), with the soundness argument for writes that alias that slot; check against the C1/C4 frame changes (aa078ade1d, 9cd68c247e).
 - Pattern B: find, per program, which instruction drops the tag that 0xa denotes and carry the provenance through it.
+
+## Pattern B cause and change (coordinator, 2026-12-01T03:4xZ)
+
+- Names, read from the BPF_PROG_LOAD line before each verdict (the verdict line follows its own program's load; the `replaced prog=` line before it belongs to the previous program): source 264 `sys_dup_exit_tail`, 302 `syscall__accept4`, 354 one of `trace_security_socket_{accept,listen,setsockopt}`.
+- All three inline Tracee's `get_unix_sock_addr` (pkg/ebpf/c/common/network.h): `int len = addr->len; len -= offsetof(struct sockaddr_un, sun_path); update_min(len, UNIX_PATH_MAX); bpf_core_read(&sockaddr.sun_path, len, ...)`.
+- Tracee's `update_min` is BPF inline asm, an unsigned register compare, so a negative `len` takes the cap 108. The native `MICRO_NATIVE` branch is a signed C compare (`cmp w9, #0x6c; csel w2, w9, w10, lt`), so a negative `len` reaches the copy as 0xfffffffe bytes.
+- B follows P: the verifier sees the copy length as 0..0xffffffff, the copy loop at sp+66 runs over the saved LR slot at sp+200 and clears its RETURN tag (tag byte 10 written in the prologue, 0 at the epilogue), and the final `ret` takes the marker. The verifier refusal is a correct reading of P.
+- Change f4477d133f: `vendor/bpf/native_compat.h` predefines `update_min` for arm64 with the unsigned meaning. Arm64 Tracee object: `csel lt` becomes `csel lo`; 5 of 173 functions change (the three programs plus `trace_security_socket_{listen,setsockopt}` / `accept`), each 4-8 bytes smaller. x86 stays on d29537538491.
+- Verdicts with the change come from the next arm64 check.
