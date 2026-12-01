@@ -22,6 +22,7 @@ arc = subprocess.Popen(['git', 'archive', OLD, 'vendor/bpf'], cwd=ROOT, stdout=s
 with tarfile.open(fileobj=arc.stdout, mode='r|') as t: t.extractall(OVL)
 assert arc.wait() == 0
 (OVL / 'vendor/repos').symlink_to(ROOT / 'vendor/repos')  # tracee vmlinux.h source, as in the checkout
+(OVL / 'vendor/build').mkdir(); (OVL / 'vendor/build/arm64').symlink_to(ROOT / 'vendor/build/arm64')  # eBPF objects the tetragon manifest reads
 # 2. stand-in for native-link's proof step, which is not part of P (outputs are discarded)
 btf = SCR / 'btf-older-than-sources'; btf.write_text(''); os.utime(btf, (0, 0))  # the vmlinux.h files of that commit are used as committed
 stub = SCR / 'no-proof-link'
