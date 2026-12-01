@@ -1,0 +1,284 @@
+--- a/module/arm64/bpf_arm64_native_lab.c	2026-12-01 22:45:11.460894732 +0000
++++ b/module/arm64/bpf_arm64_native_lab.c	2026-12-01 22:45:11.470827098 +0000
+@@ -1,24 +1,15 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * BpfReJIT arm64 native-code lab kinsn.
++ * BpfReJIT arm64 native-code lab.
+  *
+- * Test-only escape hatch matching the x86 native_lab shape: userspace
+- * uploads an arbitrary AArch64 instruction stream through debugfs, then a
+- * BPF kinsn call splats those instructions inline into the BPF JIT image.
++ * Test-only: userspace uploads a program's linked AArch64 bytes as chunks blob0..blobN-1 (at most 256 bytes each), then
++ * writes the callee-saved mask to "arm". The module arms the concatenated image for the writing task
++ * (bpf_native_image_arm); that task's next BPF_PROG_LOAD with BPF_F_NATIVE_IMAGE binds it and the arm64 JIT emits it
++ * in place of the loaded program: stock prologue, the image, stock epilogue.
+  *
+- * Safety: this intentionally bypasses verifier guarantees for the emitted
+- * native instructions. Do not load on production kernels.
++ * Safety: the image runs without verifier guarantees. Do not load on production kernels.
+  *
+- * ABI contract:
+- *  - Blob length must be a non-zero multiple of 4 bytes.
+- *  - Blob is emitted in the middle of a JITted BPF function and must fall
+- *    through to the next BPF instruction; do not end it with RET.
+- *  - Sidecar bits 4..7 mirror x86 native_lab: request BPF r6..r9 use so
+- *    the arm64 BPF JIT saves x19..x22 for raw native code.
+- *  - BPF r0 is arm64 x7 in the kernel BPF JIT. Set x7 before falling
+- *    through if the native blob wants to choose the BPF program retval.
+- *  - BPF r1 is arm64 x0 on entry, so an XDP native blob sees the xdp_buff
+- *    pointer in x0 when the stub calls this kfunc.
++ * ABI the image respects: it falls through to the stock epilogue; mask bits 0..3 ask the JIT frame to save x19..x22.
+  */
+ 
+ #include <linux/capability.h>
+@@ -31,9 +22,9 @@
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/uaccess.h>
+-#include <linux/unaligned.h>
+ 
+-#include "kinsn_common.h"
++#include <linux/bpf_native.h>
++#include <linux/string.h>
+ 
+ #define NATIVE_LAB_MAX_BLOBS		512
+ #define NATIVE_LAB_ABI_X19		(1U << 0)
+@@ -44,10 +35,7 @@
+ 					 NATIVE_LAB_ABI_X20 | \
+ 					 NATIVE_LAB_ABI_X21 | \
+ 					 NATIVE_LAB_ABI_X22)
+-/*
+- * arch/arm64/net/bpf_jit_comp.c currently allows at most 64 arm64
+- * instructions from one kinsn callback.
+- */
++/* Userspace uploads a program as consecutive chunks of at most this size. */
+ #define NATIVE_LAB_MAX_BLOB_BYTES	256
+ 
+ struct native_blob {
+@@ -59,119 +47,38 @@
+ static DEFINE_MUTEX(blobs_lock);
+ static struct dentry *debugfs_root;
+ 
+-__bpf_kfunc_start_defs();
+-__bpf_kfunc void bpf_arm64_native_lab_emit(u64 arg0)
+-{
+-	(void)arg0;
+-}
+-__bpf_kfunc_end_defs();
+-
+-BTF_KFUNCS_START(bpf_arm64_native_lab_kfunc_ids)
+-BTF_ID_FLAGS(func, bpf_arm64_native_lab_emit)
+-BTF_KFUNCS_END(bpf_arm64_native_lab_kfunc_ids)
++static u32 callee_saved_mask;
+ 
+-static int decode_native_lab_payload(u64 payload, u32 *blob_id, u32 *abi_mask)
++/* Arm the concatenation of the uploaded chunks for the calling task. The caller holds blobs_lock. */
++static int native_lab_arm(void)
+ {
+-	payload = kinsn_payload_decode(payload);
+-
+-	if (payload & 0xf)
+-		return -EINVAL;
+-	if (((payload >> 4) & 0xf) & ~NATIVE_LAB_ABI_MASK)
+-		return -EINVAL;
+-	if ((payload >> 8) & 0xfff)
+-		return -EINVAL;
+-
+-	*blob_id = (u32)(payload >> 20);
+-	if (*blob_id >= NATIVE_LAB_MAX_BLOBS)
+-		return -EINVAL;
+-	if (abi_mask)
+-		*abi_mask = (u32)((payload >> 4) & 0xf);
+-
+-	return 0;
+-}
+-
+-static int instantiate_native_lab(u64 payload, struct bpf_insn *insn_buf)
+-{
+-	u32 abi_mask = 0;
+-	u32 blob_id;
+-	int err;
+-	int cnt = 0;
+-
+-	err = decode_native_lab_payload(payload, &blob_id, &abi_mask);
+-	if (err)
+-		return err;
+-
+-	if (abi_mask & NATIVE_LAB_ABI_X19)
+-		insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_6, BPF_REG_1);
+-	if (abi_mask & NATIVE_LAB_ABI_X20)
+-		insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_7, BPF_REG_1);
+-	if (abi_mask & NATIVE_LAB_ABI_X21)
+-		insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_8, BPF_REG_1);
+-	if (abi_mask & NATIVE_LAB_ABI_X22)
+-		insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_9, BPF_REG_1);
+-	insn_buf[cnt++] = BPF_ALU64_IMM(BPF_MOV, BPF_REG_0, 0);
+-	return cnt;
+-}
+-
+-static int emit_native_lab_arm64(u32 *image, int *idx, bool emit, u64 payload,
+-				 const struct bpf_prog *prog)
+-{
+-	size_t snapshot_len = 0;
+-	u8 snapshot[NATIVE_LAB_MAX_BLOB_BYTES];
+-	u32 blob_id;
+-	size_t i;
+-	int err;
+-
+-	(void)prog;
+-
+-	err = decode_native_lab_payload(payload, &blob_id, NULL);
+-	if (err)
+-		return err;
+-	if (!idx)
+-		return -EINVAL;
+-	if (emit && !image)
+-		return -EINVAL;
+-
+-	mutex_lock(&blobs_lock);
+-	if (blobs[blob_id].bytes && blobs[blob_id].len) {
+-		snapshot_len = blobs[blob_id].len;
+-		if (snapshot_len > NATIVE_LAB_MAX_BLOB_BYTES) {
+-			mutex_unlock(&blobs_lock);
+-			return -E2BIG;
+-		}
+-		if (snapshot_len & 3) {
+-			mutex_unlock(&blobs_lock);
+-			return -EINVAL;
+-		}
+-		memcpy(snapshot, blobs[blob_id].bytes, snapshot_len);
+-	}
+-	mutex_unlock(&blobs_lock);
++	struct bpf_native_image *image;
++	size_t len = 0, off = 0;
++	u8 *bytes;
++	u32 i;
+ 
+-	if (!snapshot_len)
++	for (i = 0; i < NATIVE_LAB_MAX_BLOBS && blobs[i].bytes; i++)
++		len += blobs[i].len;
++	if (!len)
+ 		return -ENOENT;
+-
+-	if (emit) {
+-		for (i = 0; i < snapshot_len; i += sizeof(u32))
+-			image[*idx + (i / sizeof(u32))] =
+-				get_unaligned_le32(snapshot + i);
++	image = kzalloc(sizeof(*image), GFP_KERNEL);
++	bytes = kvmalloc(len, GFP_KERNEL);
++	if (!image || !bytes) {
++		kfree(image);
++		kvfree(bytes);
++		return -ENOMEM;
+ 	}
+-
+-	*idx += snapshot_len / sizeof(u32);
+-	return snapshot_len / sizeof(u32);
++	for (i = 0; i < NATIVE_LAB_MAX_BLOBS && blobs[i].bytes; i++) {
++		memcpy(bytes + off, blobs[i].bytes, blobs[i].len);
++		off += blobs[i].len;
++	}
++	image->bytes = bytes;
++	image->len = len;
++	image->callee_saved_mask = callee_saved_mask;
++	bpf_native_image_arm(image);
++	return 0;
+ }
+ 
+-const struct bpf_kinsn bpf_arm64_native_lab_desc = {
+-	.owner = THIS_MODULE,
+-	.max_insn_cnt = 5,
+-	.max_emit_bytes = NATIVE_LAB_MAX_BLOB_BYTES,
+-	.instantiate_insn = instantiate_native_lab,
+-	.emit_arm64 = emit_native_lab_arm64,
+-};
+-
+-static const struct bpf_kinsn * const bpf_arm64_native_lab_kinsn_descs[] = {
+-	&bpf_arm64_native_lab_desc,
+-};
+-
+ struct blob_file_priv {
+ 	u32 id;
+ };
+@@ -267,6 +174,33 @@
+ 	.llseek = default_llseek,
+ };
+ 
++/* "arm": write the callee-saved mask after the last chunk. */
++static ssize_t arm_write(struct file *file, const char __user *ubuf,
++			 size_t len, loff_t *ppos)
++{
++	u32 mask;
++	int err;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	err = kstrtou32_from_user(ubuf, len, 0, &mask);
++	if (err)
++		return err;
++	if (mask & ~NATIVE_LAB_ABI_MASK)
++		return -EINVAL;
++	mutex_lock(&blobs_lock);
++	callee_saved_mask = mask;
++	err = native_lab_arm();
++	mutex_unlock(&blobs_lock);
++	return err ? err : len;
++}
++
++static const struct file_operations arm_fops = {
++	.owner = THIS_MODULE,
++	.write = arm_write,
++	.llseek = default_llseek,
++};
++
+ static int map_ptr_open(struct inode *inode, struct file *file)
+ {
+ 	struct map_ptr_file_priv *priv;
+@@ -388,6 +322,7 @@
+ 			    &map_ptr_fops);
+ 	debugfs_create_file("map_value_ptr", 0600, debugfs_root, NULL,
+ 			    &map_value_ptr_fops);
++	debugfs_create_file("arm", 0200, debugfs_root, NULL, &arm_fops);
+ 
+ 	for (i = 0; i < NATIVE_LAB_MAX_BLOBS; i++) {
+ 		char name[24];
+@@ -415,28 +350,9 @@
+ 	mutex_unlock(&blobs_lock);
+ }
+ 
+-static const struct btf_kfunc_id_set bpf_arm64_native_lab_kfunc_set = {
+-	.owner = THIS_MODULE,
+-	.set = &bpf_arm64_native_lab_kfunc_ids,
+-	.kinsn_descs = bpf_arm64_native_lab_kinsn_descs,
+-};
+-
+ static int __init bpf_arm64_native_lab_init(void)
+ {
+-	int err;
+-
+-	err = bpf_arm64_native_lab_debugfs_init();
+-	if (err)
+-		return err;
+-
+-	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC,
+-					&bpf_arm64_native_lab_kfunc_set);
+-	if (err) {
+-		bpf_arm64_native_lab_debugfs_exit();
+-		return err;
+-	}
+-
+-	return 0;
++	return bpf_arm64_native_lab_debugfs_init();
+ }
+ 
+ static void __exit bpf_arm64_native_lab_exit(void)
+@@ -447,7 +363,7 @@
+ module_init(bpf_arm64_native_lab_init);
+ module_exit(bpf_arm64_native_lab_exit);
+ 
+-MODULE_DESCRIPTION("BpfReJIT arm64 native-code lab kinsn (test only; bypasses verifier guarantees)");
++MODULE_DESCRIPTION("BpfReJIT arm64 native-code lab (test only; bypasses verifier guarantees)");
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("BpfReJIT");
+ MODULE_IMPORT_NS("BPF_INTERNAL");
