@@ -13,5 +13,5 @@
 | Katran | 1.202x（196.9 / 163.9） | 1.126x（190.9 / 169.6） | 1.033 | 1.085 |
 
 - Tetragon stats 开：原生 641.0 → 997.8 ns，eBPF 持平；运行 ≥100 次的程序原生 22/287、eBPF 21/287，原生一侧多一个。perf 15:21Z 起逐程序比 `x86_kvm_corpus_20261129_031935_123087` 和 `x86_kvm_corpus_20261129_142751_966728`。
-- 和真实 05-29 比每次调用：Cilium 1.297x 低于 05-29 的 1.863x，Tetragon 0.738x 低于 05-29 的 2.230x；BCC 1.075x、Tracee 2.476x 高于 05-29；OTel、Katran 的 05-29 数是缺陷。
-- 看板 `tools/perf-track/perf_track.py` 自动收这一轮，每一次变化的原因写在 `tools/perf-track/causes.tsv`。
+- 和 05-29 比每次调用：Cilium 1.297x 低于 05-29 的 1.863x，Tetragon 0.738x 低于 05-29 的 2.230x；BCC 1.075x、Tracee 2.476x 高于 05-29；OTel、Katran 的 05-29 数 14.812x、1.252x。
+- 看板 `tools/perf-track/perf_track.py` 自动收这一轮。
