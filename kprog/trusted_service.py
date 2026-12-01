@@ -391,7 +391,7 @@ def cached_post(arch, native, entry, context, identities, output, linker, cache)
                         # Failed compiler intermediates can be gigabytes; keep diagnostics.
                         shutil.rmtree(generated, ignore_errors=True)
                 if error: generated.mkdir()
-                (job/'result.json').write_text(json.dumps(dict(origin=str(generated), error=error)))
+                (job/'result.json').write_text(json.dumps(dict(origin=str(generated), origin_real=os.path.realpath(generated), error=error)))
                 (job/'source-identities.json').write_text(json.dumps(identities, sort_keys=True))
                 fcntl.flock(gate, fcntl.LOCK_EX)
                 os.rename(job, target)
@@ -400,7 +400,11 @@ def cached_post(arch, native, entry, context, identities, output, linker, cache)
         shutil.copyfile(target/'generation.log', output.parent/'generation.log')
         if not result['error']:
             artifacts = output/'artifacts.json'
-            artifacts.write_text(artifacts.read_text().replace(result['origin'], str(output)))
+            # The producer writes resolved paths; the recorded origin can carry symlinks.
+            text = artifacts.read_text()
+            for origin in {result['origin'], result.get('origin_real', ''), os.path.realpath(result['origin'])} - {''}:
+                text = text.replace(origin, str(output))
+            artifacts.write_text(text)
         record = dict(key=key, cache='hit' if hit else 'miss', error=result['error'])
         (output.parent/'cache.json').write_text(json.dumps(record))
         os.utime(target, None)

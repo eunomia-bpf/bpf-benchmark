@@ -45,6 +45,30 @@ class CacheTests(unittest.TestCase):
   self.assertIn('compiler stderr: known failure',again['error']);self.assertEqual(self.calls.read_text().splitlines(),['P','fail'])
   self.assertEqual(list((self.cache/failed['key']/'generated').iterdir()),[])
   early,out=self.load('early',b'early');self.assertIn('fails before creating',early['error']);self.assertEqual(list(out.iterdir()),[])
+ def test_symlinked_cache_directory(self):
+  # The guest root reaches the cache through a symlink while the producer writes resolved paths.
+  real=self.root/'real-user';real.mkdir();link=self.root/'link-user';link.symlink_to(real)
+  cache=link/'post-b-cache'
+  def produce(native,entry,context,output,linker):
+   output.mkdir(mode=0o700);resolved=Path(os.path.realpath(output))
+   (output/'B.o').write_bytes(b'B');(output/'P.proof.o').write_bytes(b'proof')
+   (output/'artifacts.json').write_text(json.dumps(dict(simulator_object=str(resolved/'B.o'),native_proof_object=str(resolved/'P.proof.o'),simulator_frontend={'path':str(resolved/'B.o')})))
+  with mock.patch.object(service,'adapter',return_value=mock.Mock(specialize=produce)):
+   outputs=[]
+   for name in ('miss','hit'):
+    out=self.root/name/'generated';out.parent.mkdir();record=service.cached_post(2,b'P','entry',CONTEXT,{'generator':'v1'},out,Path('linker'),cache)
+    outputs.append((record,out))
+    artifacts=json.loads((out/'artifacts.json').read_text())
+    for value in (artifacts['simulator_object'],artifacts['native_proof_object'],artifacts['simulator_frontend']['path']):
+     self.assertTrue(value.startswith(str(out)+'/'),value);self.assertTrue(Path(value).is_file())
+   self.assertEqual([r['cache'] for r,_ in outputs],['miss','hit'])
+   # Entries cached before origin_real existed still relocate (symlink-form origin, resolved artifact paths).
+   key=outputs[0][0]['key'];entry=cache/key/'result.json';data=json.loads(entry.read_text());del data['origin_real']
+   data['origin']=data['origin'].replace(str(real),str(link));entry.write_text(json.dumps(data))
+   (cache/key/'generated/artifacts.json').write_text(json.dumps(dict(simulator_object=data['origin'].replace(str(link),str(real))+'/B.o',native_proof_object=data['origin'].replace(str(link),str(real))+'/P.proof.o',simulator_frontend={'path':data['origin'].replace(str(link),str(real))+'/B.o'})))
+   out=self.root/'legacy'/'generated';out.parent.mkdir();service.cached_post(2,b'P','entry',CONTEXT,{'generator':'v1'},out,Path('linker'),cache)
+   for value in json.loads((out/'artifacts.json').read_text()).values():
+    self.assertTrue((value['path'] if isinstance(value,dict) else value).startswith(str(out)+'/'))
  def test_generate_post_protocol_rebinds_without_live_ids_in_key(self):
   native=self.root/'native.o';native.write_bytes(b'P');metadata=self.root/'metadata.json'
   envelope=copy.deepcopy(CONTEXT);envelope['maps'].append(dict(envelope['maps'][0],name='second',map_id=1))
