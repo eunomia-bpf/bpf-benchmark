@@ -160,14 +160,40 @@ def adapter(arch):
     return worker
 
 
+def file_digest(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as source:
+        for chunk in iter(lambda: source.read(1024*1024), b''): digest.update(chunk)
+    return digest.hexdigest()
+
+
+def tree_digest(top):
+    """Content digest of a directory tree ('' when absent); symlinks by target text."""
+    top = Path(top)
+    if not top.is_dir(): return ''
+    digest = hashlib.sha256()
+    for path in sorted(top.rglob('*')):
+        if path.is_symlink(): body = 'link:' + os.readlink(path)
+        elif path.is_file(): body = file_digest(path)
+        else: continue
+        digest.update((str(path.relative_to(top)) + '\0' + body + '\0').encode())
+    return digest.hexdigest()
+
+
 def source_identities(arch, linker, loader, bounds):
-    """One source manifest for service receipts and ordinary-post cache keys."""
+    """One source manifest for service receipts and ordinary-post cache keys.
+
+    Every entry is content: files inside the service root by root-relative path,
+    tools by role, the target kernel BTF and the target include tree by digest.
+    No absolute path, environment path or install location enters, so the guest
+    and a host producer that hold the same inputs compute the same manifest.
+    `loader` is receipt-only (generation never runs it); None leaves it out."""
     isa = {1:'x86',2:'arm64'}[arch]
     paths = [Path(__file__), ROOT/'kprog/trusted_generation.py',
         ROOT/'kprog'/isa/'trusted_specializer.py',
         ROOT/'kprog/libnativeloader/src/native_loader.cpp',
         ROOT/'kinsn/module/include/native_lab_trusted_wire.h',
-        Path(linker), Path(loader), Path(bounds), ROOT/'kprog/x86/packet_bounds_ir.cpp',
+        ROOT/'kprog/x86/packet_bounds_ir.cpp',
         ROOT/'kprog/stock-path/bin/clang', ROOT/'kprog/stock-path/include/stock_native_input.h']
     # Include transitive generator/header inputs shipped by package_service.py.
     for pattern in ('kprog/*.py', f'kprog/{isa}/*.h', f'kprog/{isa}/micro-prog/*.py',
@@ -175,22 +201,26 @@ def source_identities(arch, linker, loader, bounds):
                     'kprog/formal/c/*.h', 'vendor/libbpf/src/*.h',
                     'vendor/libbpf/include/**/*.h', 'kinsn/module/include/native_lab_input.h'):
         paths.extend(ROOT.glob(pattern))
-    paths.extend(Path(shutil.which(value) or value) for value in (
-        os.environ.get('CLANG', str(ROOT/'kprog/stock-path/bin/clang')),
-        os.environ.get('KPROG_REAL_CLANG', '/usr/lib/llvm-18/bin/clang'),
-        os.environ.get('KPROG_KERNEL_BTF', '/sys/kernel/btf/vmlinux')))
-    if os.environ.get('KPROG_TRUSTED_COMPILE_STATE'):
-        ready = strict_json((Path(os.environ['KPROG_TRUSTED_COMPILE_STATE'])/'ready.json').read_text())
-    else:
-        ready = {}
     identities = {}
     for path in sorted(set(paths)):
-        digest = hashlib.sha256()
-        with path.open('rb') as source:
-            for chunk in iter(lambda: source.read(1024*1024), b''): digest.update(chunk)
-        identities[str(path)] = digest.hexdigest()
-    identities['compiler_resource'] = ready.get('compiler_sha256', '')
-    identities['arm64_sysroot'] = os.environ.get('KPROG_ARM64_SYSROOT', '')
+        identities[str(path.resolve().relative_to(ROOT.resolve()))] = file_digest(path)
+    tools = {'tool:native_link': linker, 'tool:packet_bounds': bounds,
+             'tool:bpf_clang_wrapper': os.environ.get('CLANG', str(ROOT/'kprog/stock-path/bin/clang'))}
+    if loader is not None: tools['tool:loader'] = loader
+    for role, tool in tools.items():
+        tool = Path(shutil.which(str(tool)) or tool)
+        identities[role] = file_digest(tool)
+    state = os.environ.get('KPROG_TRUSTED_COMPILE_STATE')
+    if state:
+        # The compiler runs on the broker side; its recorded content digest is the identity.
+        identities['tool:real_clang'] = strict_json((Path(state)/'ready.json').read_text())['compiler_sha256']
+    else:
+        real = os.environ.get('KPROG_REAL_CLANG', '/usr/lib/llvm-18/bin/clang')
+        identities['tool:real_clang'] = file_digest(shutil.which(real) or real)
+    identities['target_btf'] = file_digest(os.environ.get('KPROG_KERNEL_BTF', '/sys/kernel/btf/vmlinux'))
+    multiarch = {1:'x86_64-linux-gnu',2:'aarch64-linux-gnu'}[arch]
+    sysroot = Path(os.environ.get('KPROG_ARM64_SYSROOT') or '/') if arch == 2 else Path('/')
+    identities['target_include'] = tree_digest(sysroot/'usr/include'/multiarch)
     return identities
 
 
@@ -425,9 +455,7 @@ def generate_post(arguments):
     native, metadata, output, linker, cache = map(Path, (native, metadata, output, linker, cache))
     context = normalize(strict_json(metadata.read_text()))
     context['maps'].sort(key=lambda item: item['name'])
-    identities = source_identities(int(arch), linker,
-        os.environ.get('BPFREJIT_NATIVE_LOADER_SO', '/usr/local/lib/bpfrejit/libnative_loader.so'),
-        packet_bounds_compiler())
+    identities = source_identities(int(arch), linker, None, packet_bounds_compiler())
     record = cached_post(int(arch), native.read_bytes(), entry, context, identities, output, linker, cache)
     print(json.dumps(record), flush=True)
 
