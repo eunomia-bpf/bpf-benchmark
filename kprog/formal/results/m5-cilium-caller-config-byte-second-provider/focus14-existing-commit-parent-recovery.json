@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-30T06:56:40.451941+00:00",
+  "old_status": {
+    "utc": "2026-11-30T06:53:15.198983+00:00",
+    "state": "STOP-parent-repair-not-published",
+    "parent": {
+      "utc": "2026-11-30T06:53:15.186118+00:00",
+      "state": "STOP-publication-only-retry1-failure",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-mov-header-publication-only-retry1-local.py\", line 8, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-publish-retry1-local.py'))],stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-mov-base-header-repair-20261130-publish-retry1-local.py']' returned non-zero exit status 1.\n"
+    }
+  },
+  "old_script_sha256": "8424e71167dfbd68fb3b8f7f12ba0f1db32cf68d75fef0a680cd129fe0bfe05d",
+  "new_script_sha256": "60fdb02ae67bc3c5cb331c52b8c396703720f8f4af7a7938b6d141dced65aa29",
+  "reason": "Previous controller stopped BEFORE any focused14 call when private commit succeeded but shared-index archive refresh failed. Existing commit ee485d6f07 resumed only exact index/push/audit/cleanup by18241; same unused focus14/root/public and accepted checks retained."
+}

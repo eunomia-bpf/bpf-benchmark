@@ -1,0 +1,67 @@
+{
+  "utc": "2026-11-30T05:36:27.355074+00:00",
+  "reason": "Actual focused7 negative and all four source/log/terminal snapshots retained before three reported source-binding repairs. Retain accepted checks; only missing focused8/root/public/publication resumes after scoped repair publication. Default limits unchanged.",
+  "failed_focus7": {
+    "utc": "2026-11-30T05:32:57.157018+00:00",
+    "terminal": {
+      "requested_command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "command": [
+        "lake",
+        "build",
+        "+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondProvider"
+      ],
+      "exit": 1,
+      "seconds": 95.37276482582092,
+      "cpu_set": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "workers": 4,
+      "nice": 0,
+      "address_space_bytes": 51539607552,
+      "timing_lock": "not-taken; coordinator 2026-11-29T00:17Z",
+      "resource_assignment": "coordinator 2026-11-29T09:17Z; next invocations only"
+    },
+    "sources": {
+      "provider": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+        "sha256": "974e5a0d6377b04f582d9c978109ce5757d29bef7fe491c868d0c97a47505f5c"
+      },
+      "initializers": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean",
+        "sha256": "c59ca7fd42cc40df32aa5f451ba0f2664b82549a0d2f4a091a7be8b1c79e17b4"
+      },
+      "compare-stores": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareStores.lean",
+        "sha256": "6488d083657255f39f4d9753980943eed6a34c63197d1e86e172f1dbcfb469e5"
+      },
+      "fmov-read-operands": {
+        "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovReadOperands.lean",
+        "sha256": "f28b31a4c530d3e23f577e2f05595287147ab409a762fdab619ce06b6867595c"
+      }
+    },
+    "log_sha256": "14347f322ff107022a1b2bb29d4efa821999e288e3512d7384dfecf27cc669d8"
+  },
+  "repairs": {
+    "Arm64CiliumCallerInitializers": {
+      "path": "KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean",
+      "sha256": "2514cbf68799cfdf52072418abc67603f9c26536048d348f4cb5475871cb035a"
+    },
+    "Arm64CompareStores": {
+      "path": "KProgFormal/ClightRefinement/Arm64CompareStores.lean",
+      "sha256": "3285e93a74b4d86ac26facb0d15ac6e0443ab2c42b6c0a4cac233a151b3cb5f0"
+    },
+    "Arm64FmovReadOperands": {
+      "path": "KProgFormal/ClightRefinement/Arm64FmovReadOperands.lean",
+      "sha256": "6a18fd90fc22de063c5b72d2125b3f181cda2f1e0157732da82c2f9478efe033"
+    }
+  },
+  "controller_sha256": "76850b3978f2a2675c021128887b0a73a8dde68eaaae8ba4d9853d92d97f51a4",
+  "finisher_sha256": "3a898013da4e1db30b4636eb3723884e17b6da7befa0a5cc4f40faccbda629e4"
+}

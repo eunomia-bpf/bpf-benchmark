@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-30T05:39:23.573070+00:00",
+  "old_status": {
+    "utc": "2026-11-30T05:36:37Z",
+    "state": "STOP-parent-repairs-not-published",
+    "parent": {
+      "utc": "2026-11-30T05:36:37.568773+00:00",
+      "state": "STOP-actual-continuation-failure",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/finish-initializers-flags-operands-direct-repairs-local.py\", line 24, in <module>\n    subprocess.run(['python3',str(r/('publish-'+phase+'-local.py'))],cwd=root,stdin=subprocess.DEVNULL,check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/formal/m5-cneg/20261122T123023Z/publish-provider-initializers-flags-operands-repair-20261130-local.py']' returned non-zero exit status 1.\n"
+    }
+  },
+  "old_script_sha256": "76850b3978f2a2675c021128887b0a73a8dde68eaaae8ba4d9853d92d97f51a4",
+  "new_script_sha256": "402947327bab78cabf2e4a25f9f0a5e0407012b6fe6176407e07ffa293a6ee5b",
+  "new_publication_parent_pid": 3150901,
+  "reason": "Initial normal commit HEAD race; proof direct checks all passed. Only missing publication recovery and UNUSED focused8 resume, no accepted check replay."
+}

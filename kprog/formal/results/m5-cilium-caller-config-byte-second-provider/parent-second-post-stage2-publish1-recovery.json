@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T03:25:42Z",
+  "old_status": {
+    "utc": "2026-11-30T03:25:04Z",
+    "state": "STOP-parent-not-complete",
+    "parent": {
+      "utc": "2026-11-30T03:25:04Z",
+      "state": "STOP-actual-finisher-failure",
+      "returncode": 1
+    }
+  },
+  "old_script_sha256": "0a220939d2129fde5d0dafd1fe3c7fc8b7e0cf66c9e040d14486ce810a68d4f4",
+  "new_script_sha256": "0b6341151e68281c66997e8e5cde9385c00dfebb77316f93e0a93464829c2c5b",
+  "new_parent_pid": 3101606,
+  "new_parent_controller": "stage2-publish1",
+  "sources_unchanged": {
+    "Arm64CiliumCallerConfigByteSecondProvider": {
+      "path": "results/m5-cilium-caller-config-byte-second-provider/Proof.lean",
+      "sha256": "a3954f0424468e8ebf33bf476b15ec4d8ac7374bbb44cf3186d388f2ee081417"
+    }
+  },
+  "reason": "Post2 FOUR proof checks PASS but actual normal commit refused concurrentHEAD change. FULLpublicationattempt retained, ONLYmissingpublication recovered. Own FIRSTDirect1 unused/source unchanged; preserve full stopped-parent recovery and follow current controller/direct labels."
+}
