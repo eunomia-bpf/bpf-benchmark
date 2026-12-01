@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-01T01:08:29.896297+00:00",
+  "parent_pid": 263780,
+  "parent_controller": "stage2-focus100",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondCopyPath",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyPath.lean",
+      "baseline_sha256": "3437ddfaa7530926eac2c17d418720fc73efce3c3e273a4877b541feaaededaf",
+      "label": "cilium-config-byte-second-copy-path-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_810": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_812",
+          "count": 1
+        },
+        "s810": {
+          "new": "s812",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_copy": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean",
+      "sha256": "9c80914444d49012908754bc3742946077812bf3fb8e5b613d8764a2b3856d28"
+    },
+    "second_copy_read": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyRead.lean",
+      "sha256": "09477bba81de2caea1a78e7fa0caf8462d2f7874900716bcbfcd124fab0c67bb"
+    },
+    "actual_width_dispatch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    }
+  },
+  "scope": "One-shot M5. Actualfocus100 negative4.516471862792969s SecondCopyPath only. FULL6335proof/all7actualprooferrors reviewed; linterdiagnostics remain fullarchive. ActualPart006812 width8/4/2/1dispatch checked; nested final width1choice is SAMESecondCopy.one. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. One statementreference810to812 plus explanatorycomment s810to s812 only. Same chosenwidth1branch/realmemcpy/read-extension/twoloop-exits/SAMEStores heap; no newpremise/C/model/axiom/defaultlimit-resourcechange/replay. Parent-first privateindex/normalhooks/nonblockinggitlock; no lane loop/childchain. Preserve all4publicationrecoveries.",
+  "script_sha256": "f061b972982641d34f57a4ed50d919e9f19bd61f62f08f0e6e69857e67160bc5",
+  "publisher_sha256": "b6b9482dc4dc5b989e4178f1623a8ccd62182210e5d2eb0b3d761f8c2cd90b25"
+}

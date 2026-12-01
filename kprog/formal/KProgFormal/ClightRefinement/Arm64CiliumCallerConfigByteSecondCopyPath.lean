@@ -7,11 +7,11 @@ open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 
-/-- Exact original final width>=2 conditional, inside the exported s810
+/-- Exact original final width>=2 conditional, inside the exported s812
 width8/4/2 dispatch. The actual pointer-prefix endpoint must reach this node. -/
 noncomputable def choice : CC.Stmt := by
   run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_810)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_812)) none
     let mut current := original
     for _ in [:2] do
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf current)
