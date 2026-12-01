@@ -87,15 +87,15 @@ def displacement (pointer origin : CC.Integers.Ptrofs) (extra : BitVec 64) : Bit
   CC.Integers.Ptrofs.to_int64 (CC.Integers.Ptrofs.sub pointer origin) + extra
 
 private def rootTemps (le : CC.TempEnv) (helper : CC.Block) : CC.TempEnv :=
-  le.set Arm64Program._t'122 (.Vptr helper 0)
+  le.set Arm64Program._t'124 (.Vptr helper 0)
 private def loadTemps (le : CC.TempEnv) (helper ctx : CC.Block) (origin : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (rootTemps le helper).set Arm64Program._t'123 (.Vptr ctx origin)
+  (rootTemps le helper).set Arm64Program._t'125 (.Vptr ctx origin)
 private def offsetTemps (le : CC.TempEnv) (helper ctx : CC.Block)
     (pointer origin : CC.Integers.Ptrofs) (extra : BitVec 64) : CC.TempEnv :=
   (loadTemps le helper ctx origin).set Arm64Program.___a64_xdp_off (.Vlong (displacement pointer origin extra))
 def temps (le : CC.TempEnv) (helper ctx : CC.Block)
     (pointer origin : CC.Integers.Ptrofs) (extra : BitVec 64) : CC.TempEnv :=
-  ((offsetTemps le helper ctx pointer origin extra).set Arm64Program._t'121 (.Vptr helper 0)).set
+  ((offsetTemps le helper ctx pointer origin extra).set Arm64Program._t'123 (.Vptr helper 0)).set
     Arm64Program.___a64_xdp_ctx (.Vptr ctx origin)
 
 private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
@@ -122,7 +122,7 @@ private theorem load_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m helper 0 with
     | some value => some (CC.E0,CC.State.State reader .Sskip k e
-      ((rootTemps le helper).set Arm64Program._t'123 value) m)
+      ((rootTemps le helper).set Arm64Program._t'125 value) m)
     | none => none) = _
   rw [read]
   rfl
@@ -134,10 +134,10 @@ private theorem calculate_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : 
     CC.doStep ge (.State reader calculate k e (loadTemps le helper ctx origin) m) =
       some (CC.E0,.State reader .Sskip k e (offsetTemps le helper ctx pointer origin extra) m) := by
   have ptr : (loadTemps le helper ctx origin).get Arm64Program.___a64_xdp_pointer = some (.Vptr ctx pointer) := by
-    simpa only [loadTemps,rootTemps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'123 ≠ Arm64Program.___a64_xdp_pointer),CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'122 ≠ Arm64Program.___a64_xdp_pointer)] using hptr
+    simpa only [loadTemps,rootTemps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'125 ≠ Arm64Program.___a64_xdp_pointer),CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'124 ≠ Arm64Program.___a64_xdp_pointer)] using hptr
   have off : (loadTemps le helper ctx origin).get Arm64Program.___a64_memory_off = some (.Vlong extra) := by
-    simpa only [loadTemps,rootTemps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'123 ≠ Arm64Program.___a64_memory_off),CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'122 ≠ Arm64Program.___a64_memory_off)] using hoff
-  have loaded : (loadTemps le helper ctx origin).get Arm64Program._t'123 = some (.Vptr ctx origin) := CC.PTree.gss _ _ _
+    simpa only [loadTemps,rootTemps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'125 ≠ Arm64Program.___a64_memory_off),CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'124 ≠ Arm64Program.___a64_memory_off)] using hoff
+  have loaded : (loadTemps le helper ctx origin).get Arm64Program._t'125 = some (.Vptr ctx origin) := CC.PTree.gss _ _ _
   have oneByte : (1 : Int) ≤ CC.Integers.MI.modulus 64 / 2 - 1 := by decide +kernel
   simp [calculate,CC.doStep,CC.doEvalExpr,ptr,off,loaded,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.semBinaryOperation,CC.Cop.semSub,CC.Cop.classifySub,
@@ -153,7 +153,7 @@ private theorem context_root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load .Mint64 m entry 680 = some (.Vptr helper 0)) :
     CC.doStep ge (.State reader contextRoot k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'121 (.Vptr helper 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'123 (.Vptr helper 0)) m) := by
   simp only [contextRoot,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tvoid,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -164,15 +164,15 @@ private theorem context_root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k
 private theorem context_load_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (helper ctx : CC.Block) (origin : CC.Integers.Ptrofs)
     (read : CC.Mem.load .Mint64 m helper 0 = some (.Vptr ctx origin)) :
-    CC.doStep ge (.State reader contextLoad k e (le.set Arm64Program._t'121 (.Vptr helper 0)) m) =
+    CC.doStep ge (.State reader contextLoad k e (le.set Arm64Program._t'123 (.Vptr helper 0)) m) =
       some (CC.E0,.State reader .Sskip k e
-        ((le.set Arm64Program._t'121 (.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx (.Vptr ctx origin)) m) := by
+        ((le.set Arm64Program._t'123 (.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx (.Vptr ctx origin)) m) := by
   simp only [contextLoad,CC.doStep,CC.doEvalExpr,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tptr,CC.tvoid,CC.tattr,CC.Mem.loadv,CC.Mptr,CC.Archi.ptr64,ite_true,
     CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m helper 0 with
     | some value => some (CC.E0,CC.State.State reader .Sskip k e
-      ((le.set Arm64Program._t'121 (CC.Val.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx value) m)
+      ((le.set Arm64Program._t'123 (CC.Val.Vptr helper 0)).set Arm64Program.___a64_xdp_ctx value) m)
     | none => none) = _
   rw [read]
 
@@ -202,8 +202,8 @@ theorem after_pointer (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.C
       some (.Vptr entry 0) := by
     simpa only [offsetTemps,loadTemps,rootTemps,
       CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program.___a64_xdp_off ≠ Arm64Program._entry),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'123 ≠ Arm64Program._entry),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'122 ≠ Arm64Program._entry)] using hentry
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'125 ≠ Arm64Program._entry),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'124 ≠ Arm64Program._entry)] using hentry
   rw [after_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   rw [offset_source]

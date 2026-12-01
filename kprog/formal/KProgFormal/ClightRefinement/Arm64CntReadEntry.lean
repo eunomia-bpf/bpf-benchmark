@@ -6,7 +6,7 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64Cnt.ReadEntry
 
-private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2836 else Arm64Program._t'2834
+private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2846 else Arm64Program._t'2844
 private def field (upper : Bool) : CC.Ident := if upper then Arm64Program._vector_hi else Arm64Program._vector_lo
 private def fieldOffset (upper : Bool) : Int := if upper then 352 else 96
 

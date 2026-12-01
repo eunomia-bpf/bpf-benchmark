@@ -32,9 +32,9 @@ noncomputable def continuation {m : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) : CC
 theorem temp_frame (le : CC.TempEnv) :
     (resultEnv le).get _i = le.get _i ∧
     ∀ id,id ≠ _t'133 → id ≠ ___a64_l_width → id ≠ _t'134 → id ≠ _t'135 →
-      id ≠ _t'13901 → id ≠ _t'136 → id ≠ _t'137 → id ≠ ___a64_l_pp → id ≠ _t'13900 →
+      id ≠ _t'13939 → id ≠ _t'136 → id ≠ _t'137 → id ≠ ___a64_l_pp → id ≠ _t'13938 →
       (resultEnv le).get id = le.get id := by
-  have names : _t'137 ≠ _i ∧ ___a64_l_pp ≠ _i ∧ _t'13900 ≠ _i := by decide +kernel
+  have names : _t'137 ≠ _i ∧ ___a64_l_pp ≠ _i ∧ _t'13938 ≠ _i := by decide +kernel
   have frame := Arm64CiliumCallerSPAlignmentEntry.temp_frame le
   constructor
   · simpa [resultEnv,Arm64CiliumCallerSPPreindex.resultEnv,CC.PTree.gso,names.1,names.2.1,names.2.2] using frame.1
@@ -91,10 +91,10 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
         (Arm64CiliumCallerWidthPrefix.resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
       (Arm64CiliumCallerSPAlignmentEntry.resultEnv beforeWidthLe).get _i = some (.Vint (32#32)) ∧
       (∀ id,id ≠ _t'133 → id ≠ ___a64_l_width → id ≠ _t'134 → id ≠ _t'135 →
-        id ≠ _t'13901 → id ≠ _t'136 → (Arm64CiliumCallerSPAlignmentEntry.resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
+        id ≠ _t'13939 → id ≠ _t'136 → (Arm64CiliumCallerSPAlignmentEntry.resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
       (resultEnv beforeWidthLe).get _i = some (.Vint (32#32)) ∧
       (∀ id,id ≠ _t'133 → id ≠ ___a64_l_width → id ≠ _t'134 → id ≠ _t'135 →
-        id ≠ _t'13901 → id ≠ _t'136 → id ≠ _t'137 → id ≠ ___a64_l_pp → id ≠ _t'13900 →
+        id ≠ _t'13939 → id ≠ _t'136 → id ≠ _t'137 → id ≠ ___a64_l_pp → id ≠ _t'13938 →
         (resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
       Reads finalMem header.block ctx ctxOfs inputs flagInputs vectorInputs ∧
       FrameBelow m.nextblock m finalMem ∧ finalMem.access = (allocation m).2.access ∧
