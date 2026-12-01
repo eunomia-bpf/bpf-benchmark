@@ -35,13 +35,3 @@ for a,nm in APPS:
     t=[float(c[(n,a,'off')]['thr_median']) for n in RUNS if (n,a,'off') in c and c[(n,a,'off')]['thr_median']]
     f=lambda v:'%d | %.3f | %.3f | %.3f | %.3f'%(len(v),statistics.mean(v),statistics.stdev(v),min(v),max(v))
     print('| %s | %s | %s |'%(nm,f(p),f(t)))
-
-print('\nDeepSeek paused (runs 5-8) vs serving (runs 9-11): mean eBPF ns, native ns, ratio per app\n')
-print('| App | paused: eBPF / native / ratio | serving: eBPF / native / ratio |'); print('|---|---|---|')
-for a,nm in APPS:
-    out=[]
-    for grp in (['5','6','7','8'],['9','10','11']):
-        v=[(float(c[(n,a,'on')]['ebpf_ns']),float(c[(n,a,'on')]['native_ns'])) for n in grp if (n,a,'on') in c and c[(n,a,'on')]['native_ns'] not in ('','nan')]
-        e=statistics.mean(x[0] for x in v); m=statistics.mean(x[1] for x in v)
-        out.append('%.1f / %.1f / %.3f (n=%d)'%(e,m,e/m,len(v)))
-    print('| %s | %s |'%(nm,' | '.join(out)))
