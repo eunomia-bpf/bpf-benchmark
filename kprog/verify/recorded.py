@@ -10,7 +10,7 @@ from pathlib import Path
 req, out = sys.argv[1:3]
 n = 0
 for l in Path(req).read_text().splitlines():
-    run, app, post, entry, native, meta, _ = l.split('\t')
+    run, app, post, entry, native, meta = l.split('\t')[:6]
     if not entry: continue
     g = Path(native).parent
     if not (g / 'trusted_x86.bpf.o').is_file(): continue

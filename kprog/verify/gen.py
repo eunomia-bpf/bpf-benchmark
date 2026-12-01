@@ -13,7 +13,7 @@ LINK = ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'
 TIMEOUT = 7200
 
 def one(row, out, scratch):
-    run, app, post, entry, native, meta, _ = row
+    run, app, post, entry, native, meta = row[:6]
     key = f'{run}-{post}'
     dst = Path(out) / key
     if (dst / 'gen.json').exists(): return key, json.loads((dst / 'gen.json').read_text())['status']

@@ -2,7 +2,8 @@
 //   verify-b NATIVE ENTRY PROOF_OBJ B_OBJ B_PROGRAM NATIVE_LINK PROG_TYPE [MAP_NAME MAP_ID VALUE_OFFSET|null]...
 // Calls the loader library's load_trusted_worker with trusted_verify_only and no service fd (the library skips
 // the service activation then): B is relocated against the given live maps and passed to bpf_prog_load; the
-// kernel's verdict is printed. Exit 0 accepted, 2 refused by the verifier, 1 other error.
+// kernel's verdict is printed. VERIFY_B_EXPECTED_ATTACH and VERIFY_B_ATTACH_BTF_ID (tracing and LSM programs) give the
+// expected attach type and the attach target's BTF id the application used. Exit 0 accepted, 2 refused by the verifier, 1 other error.
 #include "libnativeloader/include/native_loader.hpp"
 #include <bpf/bpf.h>
 #include <cstdlib>
@@ -24,6 +25,8 @@ int main(int argc, char **argv) {
         context.type = std::strtoul(argv[7], nullptr, 10); context.gpl_compatible = 1;
         std::strncpy(context.name, argv[2], sizeof(context.name) - 1);
         o.native_context = context;
+        if (const char *v = std::getenv("VERIFY_B_EXPECTED_ATTACH")) o.expected_attach_type = std::strtoul(v, nullptr, 10);
+        if (const char *v = std::getenv("VERIFY_B_ATTACH_BTF_ID")) o.attach_btf_id = std::strtoul(v, nullptr, 10);
         for (int i = 8; i < argc; i += 3) {
             native_loader::TrustedMapBinding map;
             map.native_symbol = argv[i]; map.map_id = std::strtoul(argv[i + 1], nullptr, 10);

@@ -3,7 +3,7 @@
 
 usage: verify_guest.py REQUESTS.tsv GEN_DIR OUT_DIR WORKERS
 For each request whose B was generated (GEN_DIR/<run>-<post>/gen.json status generated): create maps of the
-metadata's recorded shape (a stub inner array for map-in-map, the metadata records no inner shape), then run
+metadata's recorded shape and globals (a stub inner array for map-in-map, the metadata records no inner shape), then run
 verify-b (verify_b.cpp: the loader library's verify-only path, B relocated against those maps, bpf_prog_load, no native image) and write
 OUT_DIR/<run>-<post>.json (rc, errno line) and OUT_DIR/<run>-<post>.log.gz (loader stdout/stderr, verifier log in full).
 """
@@ -24,13 +24,20 @@ def bpf(cmd, attr):
 
 def u32s(*v): return b''.join(x.to_bytes(4, 'little') for x in v)
 
-def create(m, name):
+def create(m, name, globals_=None):
     inner = 0
     if m['map_type'] in (12, 13):  # the metadata records no inner shape: stub array, key 4, value 4, 1 entry
         inner = create(m.get('inner_map') or dict(map_type=2, key_size=4, value_size=4, max_entries=1, map_flags=0), 'inner')
     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
     fd = bpf(0, attr)
     if inner: os.close(inner)
+    # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were
+    off, hexval = m.get('value_offset'), (globals_ or {}).get(name)
+    if m['map_type'] == 2 and off is not None and hexval is not None:
+        value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw
+        key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))
+        bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))
+    if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))
     return fd
 
 def map_id(fd):
@@ -39,7 +46,7 @@ def map_id(fd):
     return int.from_bytes(info.raw[4:8], 'little')
 
 def one(row, gen, out):
-    run, app, post, entry, native, meta, _ = row
+    run, app, post, entry, native, meta = row[:6]
     key = f'{run}-{post}'
     g = Path(gen) / key
     try:
@@ -51,12 +58,13 @@ def one(row, gen, out):
     rec = dict(key=key, app=app, entry=entry)
     try:
         for m in md['maps']:
-            fd = create(m, m['name']); fds.append(fd)
+            fd = create(m, m['name'], md.get('globals')); fds.append(fd)
             triples += [m['name'], map_id(fd), 'null' if m.get('value_offset') is None else m['value_offset']]
     except OSError as e:
         rec.update(status='map-create-failed', error=f'{e}'); (Path(out) / (key + '.json')).write_text(json.dumps(rec)); return
     argv = [LOADER, native, entry, art['native_proof_object'], art['simulator_object'], art['simulator_program'], LINK, md['prog_type']] + triples
-    p = subprocess.run([str(x) for x in argv], stdin=subprocess.DEVNULL, capture_output=True, text=True, errors='replace')
+    env = dict(os.environ, VERIFY_B_EXPECTED_ATTACH=row[7] or '0', VERIFY_B_ATTACH_BTF_ID=row[8] or '0')
+    p = subprocess.run([str(x) for x in argv], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors='replace')
     for fd in fds: os.close(fd)
     rec.update(rc=p.returncode, status='accepted' if p.returncode == 0 else 'refused' if p.returncode == 2 else 'load-error')
     with gzip.open(Path(out) / (key + '.log.gz'), 'wt') as f:
