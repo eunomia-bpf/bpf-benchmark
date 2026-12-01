@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-01T01:11:25.405401+00:00",
+  "parent_pid": 266046,
+  "parent_controller": "stage2-focus101",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondDataRead",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRead.lean",
+      "baseline_sha256": "e7bb22c964b4c7f934dde2924b899cfae17122d12fea88b6337c82737eff0745",
+      "label": "cilium-config-byte-second-data-read-repair1",
+      "bindings": {
+        "_t'13429": {
+          "new": "_t'13467",
+          "count": 1
+        },
+        "_t'826": {
+          "new": "_t'830",
+          "count": 1
+        },
+        "_t'13421": {
+          "new": "_t'13459",
+          "count": 1
+        },
+        "_t'825": {
+          "new": "_t'829",
+          "count": 1
+        },
+        "_t'13390": {
+          "new": "_t'13428",
+          "count": 1
+        },
+        "_t'13391": {
+          "new": "_t'13429",
+          "count": 1
+        },
+        "_t'824": {
+          "new": "_t'828",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_select": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataSelect.lean",
+      "sha256": "604901864885969b0c499cf04f9583f4be6a69647bee58cd5b9860bc5507dd98"
+    },
+    "second_pointer": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean",
+      "sha256": "b5a3bd48e3705e83166edf01cfe0771e9f60603acc71419350843532a4a36428"
+    },
+    "second_copy_path": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyPath.lean",
+      "sha256": "3a16f6446159ecece5f5d0f0c8113fd1b8c0f3a37fc70a758cd5fa71dc2bc7ff"
+    },
+    "second_copy_read": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyRead.lean",
+      "sha256": "09477bba81de2caea1a78e7fa0caf8462d2f7874900716bcbfcd124fab0c67bb"
+    },
+    "actual_byte_dispatch": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    }
+  },
+  "scope": "One-shot M5. Actualfocus101 negative5.580142498016357s SecondDataRead only. FULL9621proof/all4actualprooferrors reviewed. Producerselect/pointercurrentenv and actualPart006 dispatch checked. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. SevenIDs8refs simultaneous mapping only; collision13391to13429 and13429to13467 handledsinglepass. Same dispatch21/pointer34/memcpy-read11/continuation13, actual3scalarassignments/SAMEStores-postcopyheap. No heapidentity/completedLOAD/nativeagreement/newpremise/C/model/axiom/defaultlimit-resourcechange/replay. Parent-first privateindex/normalhooks/nonblockinggitlock; no lane loop/childchain. Preserve all4publicationrecoveries.",
+  "script_sha256": "3aa04f03be827d84ef73aab32207ea9696522f1a86f8090c722404852248275d",
+  "publisher_sha256": "b57c1c3665307d5fe82779b105fd6566c6b8803c8dcc3af773c114b545282c79"
+}

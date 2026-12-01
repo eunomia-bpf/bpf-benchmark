@@ -56,12 +56,12 @@ noncomputable def resultEnv (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
 The accepted executions and source AST are unchanged. -/
 private theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv le xdp abi =
-      (((le.set _t'13429 (.Vint (xdp.setWidth 32))).set _t'826 (.Vint (0#32))).set
-        _t'13421 (.Vint (abi.setWidth 32))).set _t'825 (.Vint (0#32)) := rfl
+      (((le.set _t'13467 (.Vint (xdp.setWidth 32))).set _t'830 (.Vint (0#32))).set
+        _t'13459 (.Vint (abi.setWidth 32))).set _t'829 (.Vint (0#32)) := rfl
 private theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv le cell src =
-      ((((((((le.set ___a64_l_reg__119 (.Vlong (8#64))).set _t'13390 (.Vptr cell 0)).set
-        _t'13391 (.Vptr src 0)).set _t'824 (.Vptr src 0)).set _t'824 (.Vptr src 0)).set
+      ((((((((le.set ___a64_l_reg__119 (.Vlong (8#64))).set _t'13428 (.Vptr cell 0)).set
+        _t'13429 (.Vptr src 0)).set _t'828 (.Vptr src 0)).set _t'828 (.Vptr src 0)).set
         ___a64_mrd_pointer__15 (.Vptr src 0)).set ___kprog_a64_lb_addr__11 (.Vptr src 0)).set
         ___kprog_a64_lb_width__11 (.Vint (1#32))) := rfl
 
