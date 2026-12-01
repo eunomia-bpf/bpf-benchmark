@@ -267,7 +267,10 @@ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
 #endif
 #if defined(__bpf__) || defined(__BPF__)
 /* Architectural bytes live in a private verification map. Typed pointer
- * representatives remain local so the stock verifier retains their types. */
+ * representatives remain local so the stock verifier retains their types.
+ * Code addresses (saved link registers) keep a local representative too, so
+ * a return through a restored LR dispatches on the known return sites; any
+ * narrower or unaligned overwrite of that word retags it SCALAR as before. */
 static volatile union {
     __u8 b[ARM64_SIM_STACK_BYTES];
     __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];
@@ -276,7 +279,7 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
     ((TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
      (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
-     (TAG) == ARM64_SIM_TAG_MAP_VALUE)
+     (TAG) == ARM64_SIM_TAG_MAP_VALUE || (TAG) == ARM64_SIM_TAG_CODE)
 #ifdef ARM64_SIM_STACK_POINTER_WORDS
 #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
 #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
