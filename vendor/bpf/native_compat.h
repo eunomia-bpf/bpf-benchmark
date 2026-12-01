@@ -70,6 +70,14 @@
 #define _(P) (__builtin_preserve_access_index(P))
 #endif
 
+/* Tracee's update_min is BPF inline asm, "if size <= max goto +1; size = max":
+ * an unsigned compare of the register.  The arm64 native build keeps that
+ * meaning, so a negative int length takes the cap as it does in the eBPF
+ * program (Tracee get_unix_sock_addr: addr->len - 2 for an unnamed socket). */
+#if defined(__aarch64__) && !defined(update_min)
+#define update_min(__value, __max_value)                                           ({                                                                                 if ((unsigned long long)(__value) > (unsigned long long)(__max_value))             (__value) = (__max_value);                                             })
+#endif
+
 #if defined(__aarch64__)
 #define __PT_PARM1_REG regs[0]
 #define __PT_PARM2_REG regs[1]
