@@ -102,7 +102,8 @@ target P ─┬─ 验证侧（只在 load / 验证期）：native P + 已验证
 
    | 应用 | 吞吐 stats 关 | 每次调用 stats 开 | 吞吐 stats 开 | 5/29 |
    |---|---|---|---|---|
-   | OTel | 1.847x（作废） | 19.3x（作废） | 1.850x（作废） | 1.849x |
+   | OTel | 1.847x | 19.3x | 1.850x | 1.849x |
+   | （OTel 行的条件） | 这一批镜像上的原生读 public perf-event 布局，在展开栈之前返回，原生一侧的工作量小于 eBPF 一侧（perf-history-review-20261120，tools/perf-track/defects.tsv）；数字照测量值保留 | | | |
    | BCC | 1.014x | 0.999x | 0.999x | 0.985x |
    | Cilium | 1.026x | 1.108x | 1.048x | 1.319x |
    | Tetragon | 1.335x | 2.439x | 1.982x | 1.009x |
