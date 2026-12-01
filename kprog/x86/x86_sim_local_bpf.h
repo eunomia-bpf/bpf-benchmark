@@ -1008,8 +1008,25 @@ do { \
          else __x86_data_observed=X86_SIM_L_NATIVE_DATA_LOAD((BASE),(OFF),(WIDTH)); \
          X86_SIM_L_OBSERVE_STACK_LOAD(__x86_data_observed,KPROG_PTR_ADD64_BITS((BASE),(OFF)),WIDTH,TAG); \
          (OUTPUT)=__x86_data_observed; } while(0)
+/* A context-tagged base is the verifier's ctx register. The verifier accepts
+ * a context access only with the displacement in the load instruction, so B
+ * reads the field through a base-plus-displacement pointer, not through a
+ * pointer the generated code has already advanced. */
+#if defined(__bpf__) || defined(__BPF__)
+#define X86_SIM_L_CTX_FIXED_LOAD(BASE, OFF, WIDTH) \
+    ((WIDTH)==X86_WIDTH_8 ? (__u64)*(volatile const __u8 *)((const __u8 *)(BASE)+(OFF)) : \
+     (WIDTH)==X86_WIDTH_16 ? (__u64)*(volatile const __u16 *)((const __u8 *)(BASE)+(OFF)) : \
+     (WIDTH)==X86_WIDTH_32 ? (__u64)*(volatile const __u32 *)((const __u8 *)(BASE)+(OFF)) : \
+     (__u64)*(volatile const __u64 *)((const __u8 *)(BASE)+(OFF)))
+#define X86_SIM_L_FIXED_LOAD_RAW(BASE, OFF, WIDTH, TAG) \
+    ((TAG)==X86_SIM_TAG_ABI && ((WIDTH)==X86_WIDTH_8 || (WIDTH)==X86_WIDTH_16 || \
+        (WIDTH)==X86_WIDTH_32 || (WIDTH)==X86_WIDTH_64) ? \
+     X86_SIM_L_CTX_FIXED_LOAD((BASE),(OFF),(WIDTH)) : KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)))
+#else
+#define X86_SIM_L_FIXED_LOAD_RAW(BASE, OFF, WIDTH, TAG) KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH))
+#endif
 #define X86_SIM_L_FIXED_LOAD_TAGGED_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
-    do { __u64 __x86_fixed_observed=KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)); \
+    do { __u64 __x86_fixed_observed=X86_SIM_L_FIXED_LOAD_RAW((BASE),(OFF),(WIDTH),(TAG)); \
          X86_SIM_L_OBSERVE_STACK_LOAD(__x86_fixed_observed,KPROG_PTR_ADD64_BITS((BASE),(OFF)),WIDTH,TAG); \
          (OUTPUT)=__x86_fixed_observed; } while(0)
 #define X86_SIM_L_NATIVE_DATA_LOAD_TAGGED(BASE, OFF, WIDTH, TAG) \
@@ -1644,8 +1661,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 		case KPROG_X86_MEM_SRC_ABI_PTR_LOAD:                     \
 			if (__x86_l_arm != KPROG_X86_MOV_LOAD_ARM_ABI_PTR) {\
 				if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE) \
-					__x86_l_value = KPROG_X86_MEM_LOAD_FIXED( \
-						__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width); \
+					__x86_l_value = X86_SIM_L_FIXED_LOAD_RAW( \
+						__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width, X86_SIM_TAG_ABI); \
 				else                                      \
 					X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__x86_l_value,  \
 					__x86_l_base_ptr, __x86_l_disp, __x86_l_mem_width, X86_SIM_L_REG_TAG(SRC)); \
@@ -1658,8 +1675,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 				X86_SIM_TAG_PACKET_END);                   \
 			void *__x86_l_ptr_value;                            \
 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)          \
-				__x86_l_ptr_value = (void *)(long)KPROG_X86_MEM_LOAD_FIXED( \
-					__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width); \
+				__x86_l_ptr_value = (void *)(long)X86_SIM_L_FIXED_LOAD_RAW( \
+					__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width, X86_SIM_TAG_ABI); \
 			else __x86_l_ptr_value = X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
 			__x86_l_value = (__u64)(long)__x86_l_ptr_value; \
 			__x86_l_write_width = X86_WIDTH_64;              \
