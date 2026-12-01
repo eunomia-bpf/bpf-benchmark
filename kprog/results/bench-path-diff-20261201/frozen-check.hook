@@ -1,0 +1,21 @@
+#!/bin/sh
+# Benchmark workload freeze point: commit 9f3855f6f, 2026-05-29 02:22:18 UTC.
+# Operator 2026-11-09: "是不是 5 月份之后就应该冻结", "明确记录冻结时间, 以后也要想办法防止继续改动".
+# Reads changed paths on stdin; exits 1 when any of them is frozen.
+frozen='^(runner/libs/workload\.py$|runner/libs/app_runners/|corpus/driver\.py$|corpus/config/|micro/driver\.py$|micro/config/|micro/programs/|Makefile$|micro/Makefile$|runner/mk/)'
+# Timing path added 2026-12-01 (operator 22:3x-22:5xZ: "我们说了所有 benchmark 相关的路径不允许任何更改, 强调了很多遍, 也没有 git hook 阻止?"):
+# the framework trees and the timing entries; result directories stay open.
+frozen2='^(runner/|corpus/|micro/|e2e/|bpfopt/shim/|kprog/perf/one-image/|kprog/perf/one-image-arm64/)'
+paths=$(cat)
+hits=$(printf '%s\n' "$paths" | { grep -E "$frozen"; grep -E "$frozen2" <<EOF2 | grep -v '/results/'
+$paths
+EOF2
+} | sort -u)
+[ -z "$hits" ] && exit 0
+{
+  echo "BLOCKED: the benchmark workload is frozen at 9f3855f6f (2026-05-29 02:22:18 UTC)."
+  echo "Changing these paths needs the operator's explicit words:"
+  echo "$hits" | sed 's/^/  /'
+  echo "Native-side changes belong in the loader, shim or the native compile of P."
+} >&2
+exit 1

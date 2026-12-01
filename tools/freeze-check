@@ -14,12 +14,21 @@ TODAY=$(date -u +%F)
 opened() { [ -f "$OPENED" ] && awk -F'\t' -v p="$1" -v d="$TODAY" '$1==p && $2>=d {f=1} END {exit !f}' "$OPENED"; }
 FROZEN='^(kprog/|kinsn/|bpfopt/shim/|runner/|vendor/bpf/|micro/|corpus/|e2e/|Makefile$)'
 OPEN='^(kprog/trusted_generation\.py$|kprog/x86/trusted_specializer\.py$|kprog/x86/compile_sim_ir\.cpp$|kprog/x86/micro-prog/|kprog/results/|kprog/docs/|corpus/results/|micro/results/|kprog/formal/)'
+# Timing path (operator 2026-12-01 22:3x-22:5xZ: "我们说了所有 benchmark 相关的路径不允许任何更改, 强调了很多遍, 也没有 git hook 阻止?",
+# "停掉这个, 清理所有不必要的改动"): what a timing run executes or is built from. Additions are refused here and no
+# freeze-open.tsv row opens them; deletions pass. Records (kprog/results, kprog/docs, */results/) stay open above.
+TIMING='^(runner/|corpus/|micro/|e2e/|Makefile$|bpfopt/shim/|kprog/perf/one-image(-arm64)?/|kprog/libnativeloader/|kprog/trusted_service\.py$|kprog/trusted_loader\.cpp$|kprog/x86/native_lab/native_link/|vendor/bpf/)'
 bad=0
 while IFS=$'\t' read -r add del path; do
   [ -n "$path" ] || continue
   case $path in *' => '*) path=${path##* => }; path=${path//\}/}; path=${path//\{/} ;; esac
   [[ $path =~ $OPEN ]] && continue
   [[ $path =~ $FROZEN ]] || continue
+  if [ "$add" != 0 ] && [[ $path =~ $TIMING ]]; then
+    echo "frozen: $path is on the timing path and adds lines ($add). Operator 2026-12-01: no change to benchmark-related paths; deletions only." >&2
+    bad=1
+    continue
+  fi
   if [ "$add" != 0 ]; then
     opened "$path" && continue
     echo "frozen: $path adds lines ($add). Operator 2026-11-16: only dead-code deletion here." >&2
