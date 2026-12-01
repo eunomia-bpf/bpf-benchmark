@@ -85,11 +85,11 @@ theorem labels_20_28 {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
         (Arm64Compare.Stores.value (Arm64CiliumCallerConfigLdpCmpFlags.left (result1+14))
           (Arm64CiliumCallerConfigLdpCmpFlags.right result2) (Arm64CiliumCallerConfigLdpCmpFlags.result (result1+14) result2)
           Arm64CiliumCallerConfigLdpCmpFlags.sign 3),
-    ∃ reached C, CC.Star (CC.Step2 ge)
+    ∃ reached K', CC.Star (CC.Step2 ge)
       (.State procedure Arm64CiliumCallerConfigByteSecondLabel20.landed
         (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
       (CC.Eapp trace1 trace2)
-      (.State procedure .Sskip C e reached S.after) := by
+      (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel28.landing K') e reached S.after) := by
   obtain ⟨effect1,effect2,effect12,reached,K',run24,gpr12⟩ := Arm64CiliumCallerConfigLdpSequence.labels_20_24 entered le memory
     supplied1 supplied2 K tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx result1 result2 ofs trace1 trace2
     tagBinding xdpBinding abiBinding cellsBinding helperBinding unshadowed f0 f1 f2 outcome1 outcome2
@@ -120,12 +120,12 @@ theorem labels_20_28 {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
     ((Arm64CiliumCallerConfigLdpDone.valid effect12 c b 0 p).trans
       ((Arm64CiliumCallerConfigLdpDone.valid effect2 c b 0 p).trans
         (Arm64CiliumCallerConfigLdpDone.valid effect1 c b 0 p)))
-  obtain ⟨n1,C,fall⟩ := Arm64CiliumCallerConfigLdpLabel28.fall e reached effect12.after K'
-  obtain ⟨S,reached2,run28⟩ := Arm64CiliumCallerConfigLdpCmpLink.instruction_run entered reached effect12.after C
+  have fall := Arm64CiliumCallerConfigLdpLabel28.fall e reached effect12.after K'
+  obtain ⟨S,reached2,run28⟩ := Arm64CiliumCallerConfigLdpCmpLink.instruction_run entered reached effect12.after (Arm64CiliumCallerConfigLdpLabel28.landing K')
     entry wordTable tagTable' wc8 tc8 bz bn bc bv (result1+14) result2 entryBinding freeRead freeModified gpr12
     wordRoot' tagRoot' wordSlot' tagSlot' word8 kind8 zBinding nBinding cBinding vBinding
     ((rights _ _ _).trans rz) ((rights _ _ _).trans rn) ((rights _ _ _).trans rc) ((rights _ _ _).trans rv)
-  refine ⟨effect1,effect2,effect12,S,reached2,C,?_⟩
+  refine ⟨effect1,effect2,effect12,S,reached2,K',?_⟩
   have all := star_trans run24 (star_trans fall.sound run28)
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using all
 

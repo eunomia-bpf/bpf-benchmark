@@ -81,17 +81,12 @@ theorem goto (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
   apply CC.doStep_sound
   simp only [CC.doStep,found]
 
-/-- Label 24 falls through into label 28. -/
+/-- Label 24 falls through into label 28, with the continuation of label 28. -/
 theorem fall (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (K : CC.Cont) :
-    ∃ n C, InternalRun ge n
+    InternalRun ge 3
       (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel24.landing K) e le memory)
-      (.State procedure landed C e le memory) := by
-  have step : ∃ C, InternalRun ge 3
-      (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel24.landing K) e le memory)
-      (.State procedure landed C e le memory) :=
-    ⟨_,.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl)
-      (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))⟩
-  obtain ⟨C,step⟩ := step
-  exact ⟨_,_,step⟩
+      (.State procedure landed (landing K) e le memory) :=
+  .step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+    (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpLabel28
