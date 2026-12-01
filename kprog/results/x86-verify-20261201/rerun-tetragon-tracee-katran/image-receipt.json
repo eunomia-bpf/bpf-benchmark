@@ -1,0 +1,849 @@
+{
+  "pid": 24878,
+  "started": "2026-12-01T04:10:35.627355+00:00",
+  "status": 0,
+  "source_commit": "a3601435bfa092cf208bcfa790ee91aaa274f97a",
+  "phase": "image-ready",
+  "native_p_before": {
+    "vendor/build/native-bpf/x86/stage/bcc/biosnoop.native.o": {
+      "bytes": 1795608,
+      "sha256": "4e74da571122bd68c4e468b251abab0a197103af9993aa555886809063026329"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/capable.native.o": {
+      "bytes": 1779576,
+      "sha256": "f5dac643a1fd1485a6aa40e4178be8f20af794640d906abcec4a6552518ab107"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/manifest.json": {
+      "bytes": 3652,
+      "sha256": "e2ed376e4c431edb74859ef35a3b626f226d1f54b1332d514da8df2dc7d0cd6f"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/opensnoop.native.o": {
+      "bytes": 39456,
+      "sha256": "8ca8be698f0d334c7c77627daa2fbf596ee1815d942c39a4be68e87b71b9cdd9"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/runqlat.native.o": {
+      "bytes": 1812408,
+      "sha256": "109bb0f9268e78c29322d69321055a2f9ad2fe91f1cd92f2092e236c6b909e57"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/syscount.native.o": {
+      "bytes": 1785656,
+      "sha256": "63221dfb4949be3306b9f514cfe633ff804deb732d4e9b0ec05708abec0dbaed"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/tcpconnect.native.o": {
+      "bytes": 1802552,
+      "sha256": "34a8e5d7b142b8154069988426de80da6302ec1f0ed72ea6f6726c088f141a16"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/tcplife.native.o": {
+      "bytes": 1846944,
+      "sha256": "c00647d6c46510c820ccf7bb8fd21d21d65342fe75886e87519b944d43b16cba"
+    },
+    "vendor/build/native-bpf/x86/stage/bcc/vfsstat.native.o": {
+      "bytes": 29896,
+      "sha256": "bee00baa56769a36ea8bcf70091bc70541a24c4b290bf99752662d87ef1e96d0"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_alignchecker.native.o": {
+      "bytes": 222944,
+      "sha256": "7db1540ef360892feafe09186bb94676f1b7b6a4834df19e489265c3a28a08f7"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_host.native.o": {
+      "bytes": 1233480,
+      "sha256": "949ac928670a2a5a8c61f82d4ba84f64a870fda88949850aa4875d4c563dc5f1"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_lxc.native.o": {
+      "bytes": 1303056,
+      "sha256": "1178750c38d0ae609fa3b6dd56840c76ef379462bb1963f9f8bb3f855edb3e96"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_overlay.native.o": {
+      "bytes": 1052480,
+      "sha256": "f80a78bdb6be796d2fcf13da400cc069b97c8601bbf985b483fe2e498f87db55"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_sock.native.o": {
+      "bytes": 265040,
+      "sha256": "6c0d8abaae7f244314c72389ceb7643a92102c06a1342322e85e12418a82a8a1"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_wireguard.native.o": {
+      "bytes": 1028544,
+      "sha256": "06c198d7058393b2003da99cc02bf1a0dfd24bf86dfda117b41886dbc90aca8f"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/bpf_xdp.native.o": {
+      "bytes": 702408,
+      "sha256": "85249129a9ed9b7c8043eeb8bd3685e8b3e83fcbeac337f94b5a65f0d5af27fa"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/cilium_placeholders.native.o": {
+      "bytes": 11568,
+      "sha256": "73d20c18f4c9226fcb6c8dd4c0bf239bf92f5a0c066e9f2b47d76b8c97b64297"
+    },
+    "vendor/build/native-bpf/x86/stage/cilium/manifest.json": {
+      "bytes": 17316,
+      "sha256": "ee3de799819ac8fab9f5aa7eabe86a98b479d1d756804ae10c0fe6f2c8291f05"
+    },
+    "vendor/build/native-bpf/x86/stage/katran/balancer.native.o": {
+      "bytes": 187456,
+      "sha256": "2cd161cd41335b50a7abda503a5bddf8ddd5064625e7dafbe5e2de330e6f4ae5"
+    },
+    "vendor/build/native-bpf/x86/stage/katran/healthchecking.native.o": {
+      "bytes": 64384,
+      "sha256": "4b6cdb5791ea5b015736ad96346c1446c71912de4a180dddd229294e3f0d84c7"
+    },
+    "vendor/build/native-bpf/x86/stage/katran/healthchecking_ipip.native.o": {
+      "bytes": 30280,
+      "sha256": "0f73c5915ebda823161887d900e7068847a96839c33b1d591f3b48bf2efba46a"
+    },
+    "vendor/build/native-bpf/x86/stage/katran/manifest.json": {
+      "bytes": 481,
+      "sha256": "c089a79823d0cca636878c64c290cbf3b36413927a05afc5c9e69066e3437f4e"
+    },
+    "vendor/build/native-bpf/x86/stage/katran/xdp_root.native.o": {
+      "bytes": 18208,
+      "sha256": "106341e90662445996751a04e92724f809838b4c586f0d6038ae0f6174d56786"
+    },
+    "vendor/build/native-bpf/x86/stage/kprog-perf-context-lto": {
+      "bytes": 63086200,
+      "sha256": "d97b774640d16fa6c4bf933de3c409fce0afc1b1fcef5b8cded51c926c7c8ea9"
+    },
+    "vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/manifest.json": {
+      "bytes": 3728,
+      "sha256": "424f1992d9f053d884ea7b16ec1738dc8667d6c6b56ccc8b16941d9b6be99488"
+    },
+    "vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o": {
+      "bytes": 2704072,
+      "sha256": "6dc562d4d3e945060eeb4d96164cf29801bafccbaf03b8183eca847f750f902d"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup.native.o": {
+      "bytes": 1805032,
+      "sha256": "d3134224a0786e85612900475702a1aff0df5e4bdff09ee51cecaf5908f7a1c8"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_mkdir.native.o": {
+      "bytes": 1851528,
+      "sha256": "b36220a625b03075eb57c30cd3c9d97471292549971579324f1786c0ffe329fd"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_mkdir_v511.native.o": {
+      "bytes": 1857440,
+      "sha256": "4b4c1e098db858525566fab50a9190d062d68ead1a35720d2533d74423c8f7e9"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_release.native.o": {
+      "bytes": 1845760,
+      "sha256": "5eed7144feef475dc3fd433054314fe1389c4dad3e54b19b6a8a572f2158b3aa"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_release_v511.native.o": {
+      "bytes": 1851688,
+      "sha256": "29167b689ca52e74fe3951b66e1091290d1217f89f1fc6b3bcbd408222b3c197"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_rmdir.native.o": {
+      "bytes": 1845728,
+      "sha256": "ffa7c544ccccb7d1095b74867306080ed5998e7a6096bacf967d395ba7fb5022"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgroup_rmdir_v511.native.o": {
+      "bytes": 1851640,
+      "sha256": "6e55bbd243aec75b96a044cfd4fe27106cc5d103557fbe5c3afa0954be5d8649"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_cgtracker.native.o": {
+      "bytes": 1822416,
+      "sha256": "c47921ca06da9899f799aa1784cab61b5cb0f879f97986d07543e290be10205f"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_enforcer.native.o": {
+      "bytes": 24624,
+      "sha256": "c7cca2e75a0716e52e546e4889a79f307a5515809ef042680ac68ec4b2cb5201"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_bprm_commit_creds.native.o": {
+      "bytes": 1821168,
+      "sha256": "5d659d8b6872280e4060a7db65b91d302b2caf99faf118e759590670f60fac59"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_event.native.o": {
+      "bytes": 2083656,
+      "sha256": "eff8f9901bfbff60045403ba063676f4dd43f9537bbf91faf6b5815a21c04815"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_event_v310.native.o": {
+      "bytes": 2072640,
+      "sha256": "6b7da897b2cab3bebcd08eed8549ccc8a31d9a5155aec670c17b4d33cfd06287"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_event_v511.native.o": {
+      "bytes": 2601960,
+      "sha256": "361877d15ce64f1fbd62d22ab0f62eb04e5207e853bbd2e80f90c35e9ad05b66"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_event_v53.native.o": {
+      "bytes": 2599912,
+      "sha256": "a6c4708f95de462140fcb58c7baa1c38936407d09c7cb4babeddf7d50a1878f7"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_event_v61.native.o": {
+      "bytes": 2095576,
+      "sha256": "cbfc9a15850f80ecfda716e3f796b7e87f285eaafdb97145c39858e29618c248"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_map_update.native.o": {
+      "bytes": 48640,
+      "sha256": "2bc1748b50b5ae6a282bd437aba65943a138b905142a0fc235881275606ca595"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_map_update_v511.native.o": {
+      "bytes": 56504,
+      "sha256": "befd2881da01d5b2b392552b9f4e8ba69067a33d648277f44ae82a22f5a86e56"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_map_update_v53.native.o": {
+      "bytes": 52272,
+      "sha256": "a30e862127edd5f295b1fd43a2c003524dd70b7693c57d0a6d8b4b2592ae6959"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_execve_map_update_v61.native.o": {
+      "bytes": 56520,
+      "sha256": "20ea4d1b19f70af1549abd4b148f75ddd5b9905852bf3753a6a2add89ac95e6a"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_exit.native.o": {
+      "bytes": 1829072,
+      "sha256": "1b25bb6debfda01e1e5d405dcef9cef07e300e0c929a7af9ec90daa5d1a67153"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_exit_v310.native.o": {
+      "bytes": 1829104,
+      "sha256": "b6920a1ffd11ace118d4434b650ebaa2538489c820eb26fd67d7ac3c4f01c9e1"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_exit_v511.native.o": {
+      "bytes": 1836304,
+      "sha256": "abcea48fb1536b2549a13cf80f20a0edbe3c09d4a6494d6bb9b591571efbdc1d"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_fmodret_enforcer.native.o": {
+      "bytes": 23896,
+      "sha256": "33bbf311c20a393c420b1ed5b719b55d493ecd96b78522c89bb4643bcecb8249"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_fork.native.o": {
+      "bytes": 1886840,
+      "sha256": "1be5d04a7ff8c1264bdc706cc047781e796bf1e492c93d62c6c2300c839027b0"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_fork_v310.native.o": {
+      "bytes": 1857256,
+      "sha256": "1e689ce852ae2408ef78128b322b4eeebc95191e0e2d52722d6937bad58ea4f5"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_fork_v511.native.o": {
+      "bytes": 1893520,
+      "sha256": "e27ca1d1c99175c0e4171290610b7e7e4dfc0df68218a9162103c87a55bd51e8"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fentry.native.o": {
+      "bytes": 2678040,
+      "sha256": "a8d5830214a9946ede14ac187b59afcaf1391153fdc5b72ee431e6a0419ba793"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fentry_v511.native.o": {
+      "bytes": 3468800,
+      "sha256": "f841197d9005110630a51743df44d36d89fdcbdf08ab5983b7c2b309a35adbd2"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fentry_v53.native.o": {
+      "bytes": 3410440,
+      "sha256": "bc21b4c68302649d1686270f0a36ee1cc058569c48d852ab127ce6140e46e99a"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fentry_v61.native.o": {
+      "bytes": 2598112,
+      "sha256": "06112ef573088fbea8168a11d9f0a7680ac7b4c1ba865132dd2737eb5cd6ccd3"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fexit.native.o": {
+      "bytes": 2355768,
+      "sha256": "367258def7c5caf49b8bed3f1b356cf003fc2b7b3d417a3cb49b151b5ac3c263"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fexit_v511.native.o": {
+      "bytes": 2673328,
+      "sha256": "a0ea22778e435df71a564eb33bac4aacc296349bc7fb08b768a5bfa0afa8e122"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fexit_v53.native.o": {
+      "bytes": 2637440,
+      "sha256": "ca506b1c71a89504d7a0f9a0c8d1e9ae3b71917f3545e4b898cdcca08035bfac"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_fexit_v61.native.o": {
+      "bytes": 2388040,
+      "sha256": "6b20b2a22430700e10267388adc86daf225da30f51da2ff9f32f80c38e9b23c2"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_kprobe.native.o": {
+      "bytes": 2800176,
+      "sha256": "aa5524e5ed303ea9c4f7d27df7ea3fcc4757124dd380ae5b534c66f6cb32e7c4"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_kprobe_v511.native.o": {
+      "bytes": 3494488,
+      "sha256": "e7836e5262104189417e2944c0b804b1bd620437734441bb45a5d6fb182b16e7"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_kprobe_v53.native.o": {
+      "bytes": 3434248,
+      "sha256": "b7a973c69e685404bbb50ef07d00e855fec11e3939fb42b98242ed594ba9e884"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_kprobe_v61.native.o": {
+      "bytes": 2626608,
+      "sha256": "7b02ee97a5d3b0e188e49e59290b0b35af32cff962617e0d6bdcef0990ae0213"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_core.native.o": {
+      "bytes": 3400552,
+      "sha256": "d76fef131287b0d814da5a3f16d435b630fb69a21a9abfca61e0fc5e3a576f78"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_core_v511.native.o": {
+      "bytes": 3459080,
+      "sha256": "9a8f2864e4483614b07f1099edc992703e95961dbe6b4135a0c6fd59ff5a7157"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_core_v61.native.o": {
+      "bytes": 2591568,
+      "sha256": "85c4e886f58ceac61f06add69125647f5467e07c7714196b91bfc13e2edbc538"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_ima_bprm_v511.native.o": {
+      "bytes": 1827952,
+      "sha256": "b9a78ddfc443025e3590126ba5fadf00f493d863fa7fae5d1895076308a4da67"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_ima_bprm_v61.native.o": {
+      "bytes": 1827280,
+      "sha256": "f2f6d516c782011aa5fa60f18fdfb9a9a83575ed8c86334e4d446561fd411022"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_ima_file_v511.native.o": {
+      "bytes": 1827576,
+      "sha256": "2470885bffa5fcb811da60084aeda540239f4c1572133ada2cfe4aee3007bbc3"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_ima_file_v61.native.o": {
+      "bytes": 1826904,
+      "sha256": "3597a825ea33450296778b370c70a820119af2303bec3168e81550da26dd4008"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_output.native.o": {
+      "bytes": 1867944,
+      "sha256": "3c34f7298df3060fb246dcb35d69d498d94314df056421d9069a110e3a007531"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_output_v511.native.o": {
+      "bytes": 1882856,
+      "sha256": "5df03d0cba8eb0ea05ab52863807f942b55b4cd24c09544d4406f882a068aa0a"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_lsm_output_v61.native.o": {
+      "bytes": 1882008,
+      "sha256": "0de6859640569398a62b5680699d67ddabcf3e4c446cb6f3c7b47bcef18a4cc8"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_rawtp.native.o": {
+      "bytes": 2673264,
+      "sha256": "1fe959d4292ca46ef6af9ce7dad00dbc336e06dd3028bba2123a28c831d3a935"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_rawtp_v511.native.o": {
+      "bytes": 3461184,
+      "sha256": "d4daedf05f63985392c883f9d5c5eccdbcbc11e9de84e1e81e8833648a16b1f2"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_rawtp_v53.native.o": {
+      "bytes": 3402912,
+      "sha256": "1e3fb24198c8b4967fd76a5571f3de7f3cf89d94439b47c7d8a3cbdb1df21861"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_rawtp_v61.native.o": {
+      "bytes": 2593728,
+      "sha256": "01b3f5003bfecbcec095bb52ac1a7a92a90ad904c7a6988e61d5042a4446223b"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retkprobe.native.o": {
+      "bytes": 2357056,
+      "sha256": "d6c05764d73d710bf57a46235751fc4fbb8ea23082427839f852933235c056d9"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retkprobe_v511.native.o": {
+      "bytes": 2672264,
+      "sha256": "83986ba2fd258c5c8ae9085fb3646db348f9273b92678c65b8f64f150ee14168"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retkprobe_v53.native.o": {
+      "bytes": 2635960,
+      "sha256": "654ef2f78f82534b89ee52589accfe67c31e9a349478e471aee85b8b09e5ffaf"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retkprobe_v61.native.o": {
+      "bytes": 2389224,
+      "sha256": "69f24c7b8c8c16a303c8d7a0290f4f4994241a617ac847927fcd9231a8e3d42b"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retuprobe.native.o": {
+      "bytes": 2357056,
+      "sha256": "a21b873ea4df7cc78ccd3cd99310dd58027a967c20a825532f74926e0176fb36"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retuprobe_v511.native.o": {
+      "bytes": 2671992,
+      "sha256": "3140377cfd6aedca8b5ee2b097405aaa002e803f007c104120132988cc05b7b6"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retuprobe_v53.native.o": {
+      "bytes": 2638480,
+      "sha256": "ece3bb7e9ce2d7000a324867c55bb9baf93869217330a69def807366feb1bfa3"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_retuprobe_v61.native.o": {
+      "bytes": 2388432,
+      "sha256": "e0d98f0c822f92e58fc74d29a3e54da8cd81314e9161bc40b5eb07e18ab62baa"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_tracepoint.native.o": {
+      "bytes": 2683928,
+      "sha256": "62a4f7d365f91ec012e7acab433a7778512a0805f826cac84281180d2ac21bd7"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_tracepoint_v511.native.o": {
+      "bytes": 3255048,
+      "sha256": "2e1a0f7d0838037dc51aa719f9c414216961060c423a7b6aa33d879505024007"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_tracepoint_v53.native.o": {
+      "bytes": 3197264,
+      "sha256": "a7db3a91bdd2b8ba2af717afbd30bdb3672b6d76f1674096071e1bc6546f94f4"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_tracepoint_v61.native.o": {
+      "bytes": 2695240,
+      "sha256": "3e201a2930c6b2e1bb65f32cf4122cdbabe0924317f6df6fa84f2c16e91623dc"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_uprobe.native.o": {
+      "bytes": 2852128,
+      "sha256": "36a9fa122e4fc5691618056969030f3d22572d047bf1c6f5470e79a1c225c21d"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_uprobe_v511.native.o": {
+      "bytes": 3583432,
+      "sha256": "6e97e809ee554669d3fc3a8ed2097c54a9a5093381d369dad876f431069a6d85"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_uprobe_v53.native.o": {
+      "bytes": 3498856,
+      "sha256": "eb12b96628bcc076dcc91635db15289a233b8c8eb50228b7ea76c5223c18056e"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_uprobe_v61.native.o": {
+      "bytes": 2653736,
+      "sha256": "cfcc81b7f437df60c146a4fb03cb97dbb3c296e6c96d12e79dbfd2e0178f42d1"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_usdt.native.o": {
+      "bytes": 2720048,
+      "sha256": "4d2246e6626c7f8fdb01d69c529b1baf827ba0e1237b3d2a79fbc153986f3bf9"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_usdt_v511.native.o": {
+      "bytes": 3550048,
+      "sha256": "85fc278e1e39096e1590e529d4121a6aa0a9f57b7b3016b8301e4a064c360a08"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_usdt_v53.native.o": {
+      "bytes": 3462440,
+      "sha256": "185c8870c0fc6ecf91e4b3118c6208366e6bbdea6ac789e912a6455a6fb0fbee"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_generic_usdt_v61.native.o": {
+      "bytes": 2645352,
+      "sha256": "0db9ca96e28e39c35fe84784979f01f300c6dbd273a83da93cc7a1b9d40c084d"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_loader.native.o": {
+      "bytes": 1825536,
+      "sha256": "7cbc700ce47bb1b549f1a0a556e4a249f4c18c7fe2facae04818ee606ac58e42"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_loader_v511.native.o": {
+      "bytes": 1831464,
+      "sha256": "c5989766e1cfb2f68e2823f968b2dd34dfbb9c5d278e6eb25375520dbcbf7c7b"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_enforcer.native.o": {
+      "bytes": 24696,
+      "sha256": "9cd4475524b72b2d1e10f6ce75fee9f85476cedc4fa2854f361fd03c38654a9b"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_kprobe_v511.native.o": {
+      "bytes": 3495496,
+      "sha256": "03fced1893e5d8525eda85ce3823c4ac291b65f6599c604cdff9d45990938078"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_kprobe_v53.native.o": {
+      "bytes": 3435264,
+      "sha256": "957e77044c6275434ee7531469a19f1b824a922385bcf30da293edee01db2b56"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_kprobe_v61.native.o": {
+      "bytes": 2627656,
+      "sha256": "bb4e63bbe5bafb45407b0e9c04020f2e35fe7437aa300a3fa224e35707214df1"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_retkprobe_v511.native.o": {
+      "bytes": 2674760,
+      "sha256": "332e71d817e5dfec77c561ed87186c75584b383a47b0ba616a522a238253239e"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_retkprobe_v53.native.o": {
+      "bytes": 2636792,
+      "sha256": "c9b61e39880b35831839c682baa1e5d3a5c258d43e70f963472bd13dfb2cceb2"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_retkprobe_v61.native.o": {
+      "bytes": 2388160,
+      "sha256": "e58dbcba28d083eea82f7cf65da84a8505e5a61f394a3e27819f0222fd3672bb"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_retuprobe_v511.native.o": {
+      "bytes": 2678192,
+      "sha256": "250c50c742a544e081618d87fabe8e280ec86efbee1b61be704d1598c3e88dcd"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_retuprobe_v61.native.o": {
+      "bytes": 2389392,
+      "sha256": "85dccf05841e700fe88127f15505eefd9ab4ed950de7c82752496957b257a94b"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_uprobe_v511.native.o": {
+      "bytes": 3584656,
+      "sha256": "dde3f573d1cb35e3b55103525b3be8632f6627ee9626a54b3a456abb10582471"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_uprobe_v61.native.o": {
+      "bytes": 2654968,
+      "sha256": "fd916d148046a38d24a808b3b1db8b749f8c155476ddf1d96f72309e9996e25f"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_usdt_v511.native.o": {
+      "bytes": 3551216,
+      "sha256": "934febc232c620d90910bc74071193e3fbabca47133e27868991a8ef68a51a59"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_multi_usdt_v61.native.o": {
+      "bytes": 2646568,
+      "sha256": "fdc07426abdac2a60da88febf78b3951b36e71fe448740456993aacaac50a705"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/bpf_prog_iter.native.o": {
+      "bytes": 1762648,
+      "sha256": "58f3b3cd033e18656c19028da640f7a0e3b4ba9baaae3d50409a6e8098cd6835"
+    },
+    "vendor/build/native-bpf/x86/stage/tetragon/manifest.json": {
+      "bytes": 25630,
+      "sha256": "aae438b40af940934f2001f9911f95b55716fb00bbb5df23da6733aa39e29a62"
+    },
+    "vendor/build/native-bpf/x86/stage/tracee/kprobe_check.native.o": {
+      "bytes": 22864,
+      "sha256": "cbceee99a4a62e2e696fc08d13e840091768514fa1983b90304e1a46466db8f9"
+    },
+    "vendor/build/native-bpf/x86/stage/tracee/lsm_check.native.o": {
+      "bytes": 19592,
+      "sha256": "3942436e6029a7e7ff77ef1ed853a36ea9ba05af36d7a5d840f34e5a61a9a55c"
+    },
+    "vendor/build/native-bpf/x86/stage/tracee/manifest.json": {
+      "bytes": 25230,
+      "sha256": "2bc637d934823adeb63b006fc745f85ea36da1ce4539b8a1373862fec6af02d2"
+    },
+    "vendor/build/native-bpf/x86/stage/tracee/tracee.native.o": {
+      "bytes": 12543080,
+      "sha256": "69d46195688439d52491436f7ee51dc21e739440afff2088178d5429d9be106f"
+    }
+  },
+  "p_baseline": "kprog/results/post-verdict-20261130/x86-image-native-p-before.json.gz",
+  "d295_receipt": "kprog/results/core-header-route-20261128/image-x86-map-identity-20261129-controller.json",
+  "producer_sha256_before": {
+    "kprog/x86/native_lab/native_link/Cargo.lock": "31c9de5a098920f3600c987c85e5a309dde4cd401766e3978eb2965440aca65f",
+    "kprog/x86/native_lab/native_link/Cargo.toml": "52ae348d7ba92c420fa3a3041f8e84a403265082d608d7f71bdcf6384d41705a",
+    "kprog/x86/native_lab/native_link/src/frozen_ir.rs": "0850c790ca18855fa05810fb739935838d2a668346f3d07346323567152eb585",
+    "kprog/x86/native_lab/native_link/src/main.rs": "18b65c4d5f2cc42c72e4764fee0f502ecb92c9af1686de5f7a07f3ad9de8215d",
+    "kprog/x86/native_lab/native_link/src/testdata/tracee-exit-arm64.json": "b0ddf2084a0d7058201127b1983b9357828973c09ff76449edcd1f13ff298e5a",
+    "kprog/x86/native_lab/native_link/src/x86.rs": "c13dd4217d5ae499fb4cb5baa8f500d4d341e980142455a6b2e308048978be5d",
+    "kprog/x86/native_lab/native_link/src/x86_effects.rs": "2a80b0dcab93a2c5ada0d8314a1d37091702e8df9ec262ee2f425ef7d876de22",
+    "kprog/x86/native_lab/native_link/src/x86_readonly_relocs.rs": "7d12f7d75097f43fe54ebdc0dab943a233b4160e6cbfd7e57e88e087444d65dd",
+    "kprog/x86/native_lab/native_link/target/release/native-link": "062b00631df7b6596a75d2f63c17018833b4c459c4f2a35a8483cfb6692b10fc",
+    "vendor/bpf/Makefile": "7005187c76aaa2951b56dd530578a52b29bfcd976141f1b7904e1034e5113397",
+    "vendor/bpf/cilium_placeholders.c": "23892487917dc2092eb3f2641b9f74ec51effab8020652e3239cd53938ab0ef0",
+    "vendor/bpf/core-answers.py": "28030643b6ddf8087160f4de14859c06159dedfd5d8a242f4f4ab38e774b4fd6",
+    "vendor/bpf/core-compat.h": "1272352faee1886a8a1909eb8090c980b5d33ae0e61284a9f085cbfa2c61e900",
+    "vendor/bpf/katran-helpers.h": "dfd525f28e4d675067e352622923b8e81472de79043e1561c8220cea8fad9657",
+    "vendor/bpf/merge-text.ld": "db619c0cea844387645b2dc092df1d11a89b6fd35a2bcfa1b8a009524716f337",
+    "vendor/bpf/native-helpers.h": "5a7c6c823c5e20a326aa0033adcd4cfaee146cd704cfb7690e81f4eae6dd18ef",
+    "vendor/bpf/native-lpm.h": "54d3ae02f0048cd718de98006b238ceccd51e51bf0af111e88de60a8e9df035b",
+    "vendor/bpf/native_compat.h": "d78e066300cce63ec0fb378a92e79e364d053485831b4d8d9400c935c554f405",
+    "vendor/bpf/write_native_manifest.py": "947782b5a580a628feabcf7a031c88fbb0b3aad4c263c584762d7e44def4d3e2",
+    "vendor/build/native-bpf/x86/stage/kprog-perf-context-lto": "d97b774640d16fa6c4bf933de3c409fce0afc1b1fcef5b8cded51c926c7c8ea9"
+  },
+  "verification_history": "a3601435bf Preserve packet range captures across bytewise CB reads in the shared generator\n15f567e625 post cache: let the producer create generated/; test the producer directory contract\nf270bec35d Cache post B artifacts while preserving live stock verification\n7d86596e43 Preserve packet range captures across private simulator stack accesses\n7b05eea2f7 Carry bounded register headlen guards into packet pointer ranges\n9282a832ff Preserve packet bounds across native CB bookkeeping stores\n420d176e96 Retain packet range identity across readonly map lookup helpers\nffadba4ea7 Expose SKB headlen bounds carried by wide masked registers\nd4a0e258c8 Carry native SKB computed packet endpoints into verifier IR\n0942897f30 Unify post B generation with shared normalization and packaged bounds lowering\n",
+  "component_build_status": 0,
+  "service_sha256": {
+    "kinsn/module/include/native_lab_input.h": "e48ddf8c7158b23115028b51a0b36e9ab199e821f31943f963c8bdc82f053918",
+    "kinsn/module/include/native_lab_trusted_wire.h": "2a476b9b47f02497c515f65874b6061ad60540cc1e9177d546e0520d8ca1227a",
+    "kprog/arm64/arm64_sim.h": "6f5ea8b98f7c5f0b00e98aacc423a9600ea4136d0de07ebfe070a93a9b5f51bd",
+    "kprog/arm64/arm64_sim_direct.h": "0694204d6372920a1bfb37841be08f0061eedbebdc3642b053c9aa331b2ccba1",
+    "kprog/arm64/arm64_sim_local_bpf.h": "2e3eb295b4169b4f1942492cf786f234fd0303123f3160994ba4ece994361ad9",
+    "kprog/arm64/generate_sim_dispatch.py": "583d0681ee41f7cb92e967cdf6624809cf977b285199ffc0ffaa90cd9ec9dc0a",
+    "kprog/arm64/micro-prog/arm64_abi.py": "3650db8111e5e18c1355a08e86a7658ed0c2f2bcfa8014c3390ad80f86e43461",
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "f3ae7b9918863149c7555790f3806dbdc2227264b933041826cf1e288f32ecba",
+    "kprog/arm64/micro-prog/generated_arm64_cc_decode.py": "da883b8b8f40516b8cfe88cc08adaed1e66376cee82787a91715b8c459e29511",
+    "kprog/arm64/micro-prog/generated_arm64_decode.py": "2a2ae48c6b70328e5a389adb91a9503cdbc856c85d390d6b1c81e291d27d36d2",
+    "kprog/arm64/micro-prog/generated_arm64_helper_idents.py": "3e115004d8a313b932b9497432083ace190d8629b2ec22fd80d071aca042af90",
+    "kprog/arm64/micro-prog/test_read_recovery.py": "7e9f9e76fe64950da84abad55dfab7ab756ae1413a317e294f6de09cb84cac58",
+    "kprog/arm64/trusted_specializer.py": "b0123c6b8dd16888781116c842d167fe0718b19a03d1f90b79a73c496a398848",
+    "kprog/formal/c/Arm64Access.h": "511cec88e168976846c4c83bc137158da19a4d550bc0b35839ec56c766e9dc5e",
+    "kprog/formal/c/Arm64Address.h": "2b26e8d138843cc973effd1c87fa921eb61cbcfa8b1b7b8bdd59ec28f54830b3",
+    "kprog/formal/c/Arm64Addressing.h": "8184650481d7867a95bd3cb5425a2819f3bfa7421dc51e2885ec3846ac3fcbae",
+    "kprog/formal/c/Arm64Entry.h": "983b1113eb49932f0e853eed10baf600b9f66312bc52258932881922604a2cf7",
+    "kprog/formal/c/Arm64HelperCalls.h": "09e4cae8ac99687eafb31f64823967011c74b92990c7e730058e505a9af0dc8c",
+    "kprog/formal/c/Arm64OriginalLinkBinding.h": "8039a80e423b48389273baa729c1a6f6b79af2b00416ebc5fec233c4a88cace4",
+    "kprog/formal/c/Arm64Program.h": "173019f1436b08c689cff46e6aa27535f7ea74a1e31a5c6e172713e5b7cbec36",
+    "kprog/formal/c/Arm64ProgramBinding.h": "a81feca5abc76f34005aec5d0c283fd9d58cd4fa062ee8dbaf1f89cbe3501cd7",
+    "kprog/formal/c/Arm64ProgramExpressions.h": "35f92399ddda4c675f9b3276907232190119a518ca6b3dc3ae51c0ad1f2fa4ab",
+    "kprog/formal/c/Arm64Stack.h": "3dc8b93f9b4c23c58bda65c50ffc54ac2cfadf57ce9b419706980044807d0302",
+    "kprog/formal/c/Platform.h": "7e849c24b4e9850cf54493552c8bba6f62c5c466697575e45c1e291a0ba87201",
+    "kprog/formal/c/ProgramSections.h": "212ca001c75400b4f1eb9f8385d2233e3f693fda6135dbde0a6069111e7cd7af",
+    "kprog/formal/c/X86Context.h": "091e910dec6f0bb61a54c93ae8607c857cbba8d327b00d8aa9c34e1577a694b2",
+    "kprog/formal/c/X86HelperCalls.h": "aeb782c5ffebf150597c1f7a8d0d0f8ea8515ebf590578a29f6bd4e36bfa0e13",
+    "kprog/formal/c/X86Helpers.h": "bf3a3ea94fa06944568df7f391dd3eeeb78c7dddc28da4301f274f021bd8b30d",
+    "kprog/formal/c/X86Memory.h": "0705fb755964c88706feddf28db67647a3214acde6851c957fcbd1b9b0e43f35",
+    "kprog/formal/c/X86Pointer.h": "4675c1701347f8c032cf8e710b8d5deeef9590eaa6c389aa808894ba92dcdcf8",
+    "kprog/formal/c/X86ProgramCallees.h": "82bc9a872c368013948d069ba7458aefdcbfaabec5597505632323e4d03127d8",
+    "kprog/formal/generated/abi_load.h": "c19f12c7a53673e7924339abbd888675fc32189c7f880b680e9346f8c125a7d0",
+    "kprog/formal/generated/arm64_adrp.h": "30292ff8a6ab9da663cc72a3de5c139f8f29a8591825b7648a26e86e76427180",
+    "kprog/formal/generated/arm64_alu_handler.h": "a1a858acc2a8f285b2594be4ca3c5795dffd998f128c2dc69d05ea816ab0c2ad",
+    "kprog/formal/generated/arm64_alu_operand.h": "b3655de90a7a59bd1ca81e2f421f5060639ee1e0b53187bc2e82aae786ea9573",
+    "kprog/formal/generated/arm64_alu_operand_select.h": "68b4a829db6980fec70f053f4a9f15fb3f024565d672d592c2feba237f01530b",
+    "kprog/formal/generated/arm64_alu_result.h": "46a4823435a3271e6f0319d89022813162b90190c9adfc9c1beea565e777dce4",
+    "kprog/formal/generated/arm64_aux.h": "157bb24a73de350f3098579df35841b0ad729e2ae1a786106353b6939f0bc748",
+    "kprog/formal/generated/arm64_bitfield.h": "2b3c15fe73c1b161623581b5fa946ee09440770fc2a170e42248f534c2613490",
+    "kprog/formal/generated/arm64_branch.h": "55c536d50553aceaf96b61148c8cc2a73f4f4a7506304036dc3cf14ca13ebb39",
+    "kprog/formal/generated/arm64_branch_emit.h": "ca3d322f1f4bb3df84d08273b083b2b38fb53a670f955b95929d49c5ff78b6ea",
+    "kprog/formal/generated/arm64_byte_lane.h": "d13c21f614e807a0da673bfd6f4413a7890bbf68352ce803c8eaa294930b7e00",
+    "kprog/formal/generated/arm64_cc_decode.h": "aecbaa26cd23317270123de25eb57f1db6a4ca5c613f37455ea04c52637455b6",
+    "kprog/formal/generated/arm64_ccmp_decode.h": "092352151105f272d00651144ad28e19fb8ed8b8c6bf76b3449464fb870d1876",
+    "kprog/formal/generated/arm64_ccmp_handler.h": "b4f8fc4a7b04166e4e328402048eae109aaf36d6a9494c1fa2ee303c18b97f45",
+    "kprog/formal/generated/arm64_cneg.h": "f45aefbd2b7e8fde7a8e5c9ba6ce2667e6960fc9dea3c7b515934dff915a8c3a",
+    "kprog/formal/generated/arm64_cond.h": "2b81d2e273495985471ae865136ddd3f4f422067b81789a0a2cce34052617168",
+    "kprog/formal/generated/arm64_csel.h": "816f7a34fbbabacdf9b128354f099d5510caeb48d4e0da4c4120a26c54654913",
+    "kprog/formal/generated/arm64_csel_ptr.h": "0ed1884c9d7d789b10c210d247c02d8a434c2f80158fa1262cb1b41c76ac3051",
+    "kprog/formal/generated/arm64_decode.h": "c72bcc47b9a4d0a5481089d6b89da2bf8649d7d5ec531f877ecaaea4cc7ca4e6",
+    "kprog/formal/generated/arm64_dispatch_family.h": "e6e52690a4a19d278d27f32731e5be773b462f0e3c73c42523bdba7a3a46074a",
+    "kprog/formal/generated/arm64_dispatch_singleton.h": "4874fbd243dbcbaa6b8f2ce36eec0ef5857ba7195d968835a740d584945cd76a",
+    "kprog/formal/generated/arm64_dq_mem.h": "848210b37ee2ab90a5f778f9f18c647f4a40484c74fffb2218d4acb15797aaf9",
+    "kprog/formal/generated/arm64_dq_mem_extra.h": "19d45473fd6692219e7ddcdd61997ac5d2e23e1569ffbd9b1e2bc92316fcc471",
+    "kprog/formal/generated/arm64_extrev.h": "6cce55fcc1761c6f50269ed6f5b8b550fc9065e27b3730b3ca7726e4c797ee2d",
+    "kprog/formal/generated/arm64_flag_handler.h": "df51bf430cc2ab3353243b9ecf0b0e84fa468a292dc20deadb2408a55f625eed",
+    "kprog/formal/generated/arm64_flag_operand.h": "6c99a0b1105ab22044f81beef478695f356a8c300effb70ec89ad4a4b48305d2",
+    "kprog/formal/generated/arm64_flags.h": "6e19692d7e8af016b99e2f30bb7508fead052e7f903c41171251b17850bf6e93",
+    "kprog/formal/generated/arm64_fmov.h": "42400724627a22397797d66cad617acc2868f6dff1807382a5eaf25d062caff2",
+    "kprog/formal/generated/arm64_fmov_dest.h": "5ada3159243d87c5960a014f3ff09a69e46a4a48aa0cc3c7ca1685dc33a23d05",
+    "kprog/formal/generated/arm64_helper_arg_ptr.h": "c6ba192451c2860370d2c7ec06df7a2fe1a1e06f224a94b7915df4a77631d48c",
+    "kprog/formal/generated/arm64_helper_idents.h": "c6a99d608d2102be1ad1ed420b5a5184bc068ff079f61363fd5fa1628904b5dd",
+    "kprog/formal/generated/arm64_imm_operand.h": "3edf65f07eba1f1ca3b0cdb74b7a2858f15d92f90db16d695aa3b09c41df64f8",
+    "kprog/formal/generated/arm64_ldrsx.h": "0822e4b3fc3a61aeb73027f96f76f2493808e42f36a59dae2e13a6c5b4d14009",
+    "kprog/formal/generated/arm64_ldrsx_op.h": "dc83baad8862163c41bcfea6d416dda615c340491b671fecf6ccdf8f302e1862",
+    "kprog/formal/generated/arm64_load_bytes.h": "8039cf12ea310511f2de1fff9b3a0a952e14061a9cebbe7afe7001d18ff489d6",
+    "kprog/formal/generated/arm64_load_tag.h": "10be30ec174cb62ad001c32f18d92770f1deda068c654132c4a577fe6d3cc318",
+    "kprog/formal/generated/arm64_logic_flag_handler.h": "b3cfada43a045029f59c695a0b070c19910288f36201efb7172deaa26c553321",
+    "kprog/formal/generated/arm64_mem_base_src.h": "64c4248415dbfd6450138d6218c1b7bad69c14b07483e3711294ff432e7c6088",
+    "kprog/formal/generated/arm64_mem_dispatch.h": "e43dcb10291c959d3583cc122d589e3a261c662e8c3d1361bc5cfa85dbe73e53",
+    "kprog/formal/generated/arm64_mem_index.h": "23cd13c4b0b9deffb9b799adfb222e9511514be6b696de996f43c0ee4701d3c0",
+    "kprog/formal/generated/arm64_mem_index_value.h": "39a58eb1a52f399ffbc9c6c548fa1bfc3ad59badd4028473bc7c0577b37937b7",
+    "kprog/formal/generated/arm64_mem_offset.h": "0bad72265ef9f192981280a24912f024893f4e17fdee65f8f0bfa19be60799dc",
+    "kprog/formal/generated/arm64_mem_prepost.h": "417af3e04490b8e22b00a9035aa82a40acf022ae531f1372f66b98158fd69362",
+    "kprog/formal/generated/arm64_mem_write_arm.h": "acb64b1c193a186d37214cb9ddd1bd2068df2b1f0699c6a1a3bbb3be4251b168",
+    "kprog/formal/generated/arm64_mod.h": "327af93a1c716259d3806ecd867ec032c36edc9f8cacb971c90d615285dd7764",
+    "kprog/formal/generated/arm64_mov.h": "49441db011ee509dfc07ac7510d107551462a10d3599567c33cf659cf508ce89",
+    "kprog/formal/generated/arm64_movk.h": "3cd4076a9bb81cdf490670177f7c5f76dd497bd12f0b517a9f5196b90cd1bc28",
+    "kprog/formal/generated/arm64_mul.h": "40c87cab735b2b48a6251b2b9f4b1d0721a593a6c8423c293a3d2e725955f6ad",
+    "kprog/formal/generated/arm64_orn.h": "6f0ec8779946400493c188c120ccc747bee710a7c769b4e125f312dff1de9dd5",
+    "kprog/formal/generated/arm64_pair_load_tag.h": "8a4ef71533372cbf6cf05c6e16da1a0d68c27bada44bf75647f460a6db8bf561",
+    "kprog/formal/generated/arm64_pair_mem.h": "b74bd4cdab3c7651e138002fb6af8407ccc844de2faa7def7a690c26640eb69c",
+    "kprog/formal/generated/arm64_reduction.h": "612cccde5bb81aae1e364fdf70079f6087367c3eca7137cb9e2a3d340baad804",
+    "kprog/formal/generated/arm64_reg_dispatch.h": "9304faea78d2da229dd7920135b49ac887fa6e4169e7a69fd111fe3241158471",
+    "kprog/formal/generated/arm64_reg_presence.h": "9d4d2a398bb91b262e478c3d388f957e613cf9e05044597ffa32edb6a5ffb90e",
+    "kprog/formal/generated/arm64_shift.h": "0f6cdeb7942d9b5d17a667e18737f16d4741505cd80a4ceb0a41d1a4e095088a",
+    "kprog/formal/generated/arm64_stack_arena.h": "8ef351d82b42d9bf0e8fb806836f8079d9016f83b8d91ec0bda6fc642bc04ff7",
+    "kprog/formal/generated/arm64_stack_arm.h": "d33dd983562393c8ad2b2c008e1e1270320b857705768a90e88f4b1f787fe710",
+    "kprog/formal/generated/arm64_stack_index.h": "722f1f2b98f7a0c44dc4d117610449e716b5a27681b65b18d592cd96f37ea2af",
+    "kprog/formal/generated/arm64_stack_read_tag_source.h": "2a100cfb413347233afaee95d84fb6a1ef8f015992eb6ab1ae6016c6d040a787",
+    "kprog/formal/generated/arm64_stack_tag.h": "df779a5f46b36f1b9150b81786d6007e46e0028f05e5531da76aa4471f3517d7",
+    "kprog/formal/generated/arm64_stack_write_lanes.h": "4d2ff1bd4fceec597f1fa636b76cc4883af469434b2cbe6bbfcfcc8b08fb427f",
+    "kprog/formal/generated/arm64_stack_write_tag_action.h": "cd89a10e172b57ab6e2b06a4a859bd7a55c436334d715cef4ee3f7a6d112b559",
+    "kprog/formal/generated/arm64_stlxr.h": "5f4fef2eaf54fc0aac1b14a6afa82d28212378546f624d3967a1fd2e0725728d",
+    "kprog/formal/generated/arm64_store_bytes.h": "b1ce8c3a005c75733b80882111fcf0925cce634d1c93f88e5f81ee8a93261730",
+    "kprog/formal/generated/arm64_unary.h": "1e46047d8aadf5b408fc643e89f55e3c26c2e356b711f390318d542e2f70a419",
+    "kprog/formal/generated/arm64_vreg.h": "11607bf2858d00c8930161c8eef4305e098ae4bcd0afad6aab704cf316a08d7d",
+    "kprog/formal/generated/arm64_vreg_field.h": "5d18d07424cd813cf01c1f069dc82aa52d6b0ec9f55439909f1e822186617022",
+    "kprog/formal/generated/arm64_width.h": "4e9a7903d54437fb4ab25f21b8eeb28a855dd7cecd43dd7a3229f3bf9a6d7a0e",
+    "kprog/formal/generated/arm64_write_arm.h": "8202d47836e5a6ef66c06fdc07af84b8fe58e24c9aae4c109c21b9b8527c5c13",
+    "kprog/formal/generated/control_flow_trace.h": "9b75b16893312b2e6a512fc8071921e4d6cc4681fb1d231de880cb7b932d85a0",
+    "kprog/formal/generated/ptr_add.h": "df56d528ecc8e5e377794f22d3aa7d660cd6854f49b0ce71ca5b540e6b798940",
+    "kprog/formal/generated/x86_adc.h": "9cf9b86bd5e1b9e43c38943e0128ac85c2d62bc01b3c87e28620a30d18a261ac",
+    "kprog/formal/generated/x86_add_flags.h": "093b6ad40d5552a7d91b3b3a3750e43369bf3899f8e9d915ad690b92a3600ca6",
+    "kprog/formal/generated/x86_alu_decode.h": "d276122a93afa35e04bc9065ef3e679b258f31e6907c57aedf90b6133ec0cded",
+    "kprog/formal/generated/x86_alu_flag_arm.h": "222960ff9f5284a82e865712929279c96504166261189ffab07fb4582eb54137",
+    "kprog/formal/generated/x86_alu_result.h": "eec1a81c6349f7955a880585686274438d9d4694cffc50fe3d29271f56ca5447",
+    "kprog/formal/generated/x86_andn.h": "4dfdbcb1d386a49eebf70957e5c57318806a6312428d4ab375b494d986b8d7f2",
+    "kprog/formal/generated/x86_aux_flags.h": "5c2b68dab9084d1dfc0da5117684984ad4dcd1da406e39b9588d20e60b7c16b6",
+    "kprog/formal/generated/x86_bitops.h": "0f35486fc2022f2cf80183d68649667d204f09329363c4e1dd37d4dd8c12bc20",
+    "kprog/formal/generated/x86_branch_emit.h": "ad48458e59bce05b39eca63790197eff049312842b81a11283c093d17db9f43f",
+    "kprog/formal/generated/x86_bswap.h": "cf55373e06d1d59d92f3e197dae420adb04746d08bde8a5a950ec63b59469945",
+    "kprog/formal/generated/x86_bt.h": "9f72b8909506df0f4cfbe92853df7732dc7fa8bc7a2c095f313cb773efbae60d",
+    "kprog/formal/generated/x86_bzhi.h": "4091d1625598e8a1d7d5877b726e8de10aec082403b4a79f996d7cf74f8bc31e",
+    "kprog/formal/generated/x86_bzhi_flags.h": "07302cf1ff2bac679557b7456cfa94b5f2a77b4573b94f0301f4e815a216b577",
+    "kprog/formal/generated/x86_callmem.h": "695aeb7c6e985c61f517ff227c030a3a63610cbf48588a8bff630d3e87710f2b",
+    "kprog/formal/generated/x86_cc_decode.h": "69316e67a1f073d7fa7f04ec106246ab324791eac9783dc64add2c25c4c67055",
+    "kprog/formal/generated/x86_cmov.h": "79b1bb7e142a3563745483349ec4b85e6c1ca995b0bdb1429d9e8fa0f5116717",
+    "kprog/formal/generated/x86_cmpop.h": "ece7c2eff734295c62b20d2aa063a30c8caad9048e831041d078f2674344beb0",
+    "kprog/formal/generated/x86_cond.h": "b48da74fa47ba08f3ced14fd0219dd4cb15f4c4afa964741276d2f66f6ef014a",
+    "kprog/formal/generated/x86_dispatch_family.h": "8f408464291eb97a1a44ae38d8983241a53449a49e0c017ef355ebe4818b6d89",
+    "kprog/formal/generated/x86_dispatch_singleton.h": "c88f053f7cdebfc6ca2176c9266279dc0d6092219343c4205bd706eaa4118cd7",
+    "kprog/formal/generated/x86_div.h": "ed41533302e1c8c8e7c869a0196e174bd2d6440d1535abb86a9f8bf9f8205b2e",
+    "kprog/formal/generated/x86_doubleshift.h": "916653b549d0f667699de436e703e064e986136e914723c3097f6c8fc76904cf",
+    "kprog/formal/generated/x86_doubleshift_arm.h": "4bba0f391dcdc71c57e00bc216100f903f759315ea867eeb37de902fddc7b07c",
+    "kprog/formal/generated/x86_full_condition.h": "f842a9ad2c37b7e062f17e0667377494f54fafe5ad8f5e1eee341a1ed4b54015",
+    "kprog/formal/generated/x86_helper_dispatch.h": "ed78a976f1ffcb66db0bcd7a438dddab44fbe8e694f8421c0b9e3497f47286f3",
+    "kprog/formal/generated/x86_immediate.h": "ddadd568bb9b1f9834611c595a16a8e98280f77a9e6051cbfdc2497edc604f26",
+    "kprog/formal/generated/x86_imul_flags.h": "16b2351b0afc74c1c479cb8619264ddc41705d0b39d5cacaa983783f128a34ab",
+    "kprog/formal/generated/x86_logic_flags.h": "064e0a5bace813b5a24fd12fc41c2cabfca8fb78bbef218be3b1eb2849db6f05",
+    "kprog/formal/generated/x86_mem_access.h": "59a02a3abc5f6871705d0108628964849f8544e76473b2e20e0a1a813294ee45",
+    "kprog/formal/generated/x86_mem_aux.h": "aff4a73d37b74242f3128ee6154f3f0a2143b5b109e71d0eac5a9b3c719bdba4",
+    "kprog/formal/generated/x86_mem_dispatch.h": "815336780654b801ed3c13ef9b4c30486220d6cfcf1cd4f301e23963376bf358",
+    "kprog/formal/generated/x86_mem_index.h": "14db865114773bd17738f7d20b1af934a489997d943704fc5bf44831d4460fd7",
+    "kprog/formal/generated/x86_mem_offset.h": "dbba07bdb2f4bca6607a86aed820d933f12319eb3d7f21bf8d2b81a273cd8182",
+    "kprog/formal/generated/x86_mov_load.h": "60ab933a9a68f8b68debb877ba84f3c640246ad03479bdf2024fb677f313d68b",
+    "kprog/formal/generated/x86_mov_reg_arm.h": "5650fe59de44b5421e893d251f32bad3dbc1fb3e36a3d70b0a6a48764c5d8dd2",
+    "kprog/formal/generated/x86_movbe.h": "c28d776134720385eb93467bb9e9bb506cd52a42ade1ea068184f09c9ea4cdf7",
+    "kprog/formal/generated/x86_movx_shape.h": "0e03f1aac86c37cbe743603af7aa1ef7b3eeca4c96dbd8c21fd5715ca676eb05",
+    "kprog/formal/generated/x86_mulx_arm.h": "fb66201d543a237350c7abb0c55fea2d71208dc60de060f81cdf5b69cb86d8d7",
+    "kprog/formal/generated/x86_not.h": "d27f0b82c52cda9382e4b1ceadd293e505f2d9e004f3bf1d7c8fae3b886415fd",
+    "kprog/formal/generated/x86_opcode.h": "4ac191487cee63e12d97f91634aa513914c0ccc3c8ad7b41f123b01e41005a13",
+    "kprog/formal/generated/x86_popcnt_flags.h": "20667b27016294184744962ba3a61f5a5896c25205919849063a520d1b4c073a",
+    "kprog/formal/generated/x86_popcount.h": "98b1bcfedee0b28b540569080ab4d7a78b2c6d46b0e137e1992418247e921266",
+    "kprog/formal/generated/x86_ptr_write.h": "309f5b115427cd7ff39947de10f0d268aaab73411301e18f162258a6c856c169",
+    "kprog/formal/generated/x86_pushpop.h": "793c4a78942cf458b5847e18c6c3b4b6b26217c45edcb4b42fd3421db5485477",
+    "kprog/formal/generated/x86_reg_dispatch.h": "00a667523cac14fed3600f0b1ec4ebc84e91c7abfccb6fda5fe8604fd614881c",
+    "kprog/formal/generated/x86_reg_lane_aux.h": "fed3e2116c9ff5338606b739891357cd3a6afd7e3c1742d1f4e40cf1deea2bf4",
+    "kprog/formal/generated/x86_reg_presence.h": "23b48f1437dc2118fa26149c6930df51a9bcd7391dedfafe667fe2f8536946e5",
+    "kprog/formal/generated/x86_reg_read.h": "d29fa703cfd0c7d82ff4a6eef69da2883e8a242b2f1960507db180ec3e501c0f",
+    "kprog/formal/generated/x86_reg_write.h": "bd8bebbd58996476839b5ed842a5d826dabe144ffa3a708c8a3deee1752440c0",
+    "kprog/formal/generated/x86_rep_movs.h": "2aea47b503fcd5321a185e7479a207dd1248f13e70dc1644650d52415dd9c1a0",
+    "kprog/formal/generated/x86_sbb_flags.h": "12d4a74bdcd7035ccf4d772da0d698eb104f54af4448a00756e2c14bc6efae37",
+    "kprog/formal/generated/x86_sbb_result.h": "e12e288d27f45ee45008acd13268b061be6968af51132c8ca83a9c5d56275bde",
+    "kprog/formal/generated/x86_setcc.h": "f7def51120f40f5498298d36f77ffc1685262394e636a60c9d0758a4157d3d41",
+    "kprog/formal/generated/x86_setcc_mem.h": "40cfe2e4f11dc52c1a20fb3a0e8686cbd5f8dc8274060f0c3af0603b5720f3b7",
+    "kprog/formal/generated/x86_shift_count.h": "058e40d78b45a164e755e275e95db47b48c50345c916114e606609edc6114064",
+    "kprog/formal/generated/x86_shift_flags.h": "17a0d39d85f0d2d2822ed5efc1f150de8feb150dcc6dbaf3890f22f31aa7491b",
+    "kprog/formal/generated/x86_shift_result.h": "d616ab60c82957d4bab170e2f80750c57a9c4f785c46cc2874af6be4c3d17c00",
+    "kprog/formal/generated/x86_signed.h": "784a2201993c8e49e6666ff2c35dcfa4d7bfc7631f12acca28cd00a243a7e716",
+    "kprog/formal/generated/x86_specialization.h": "b4e9e6a71e877bb20b50ea40e20c25cb73d08e5d428a2f11ee5977e82201ee15",
+    "kprog/formal/generated/x86_stack_arena.h": "f2c98a8b9a7a23691e161a18fb386082fea70bc6bdad949dc38dbe510857f17e",
+    "kprog/formal/generated/x86_stack_arm.h": "2e56243be269eb691ac04fd43c74d142712d30434a743f0aa581d31fe406a292",
+    "kprog/formal/generated/x86_stack_index.h": "a8d4e4ad98a2ff926e8801271038026a31fa4e684811790c3999d079d634bdc3",
+    "kprog/formal/generated/x86_stack_write_lanes.h": "269b9eb5c40ef899dfb2593c27807a218dc613403890c5877af2050ffea46038",
+    "kprog/formal/generated/x86_store.h": "97b0125c2a7b942c49ca09cb76b0e8e4c0121fc697083c4d6b5c4c4d708504be",
+    "kprog/formal/generated/x86_sub_flags.h": "5feda5094551ef5d1bbd52b4861c21f2300cdf9c708befea9d444316fc25a128",
+    "kprog/formal/generated/x86_width.h": "253e7c250877bdd5089ff6e82520b55e37a7b3c0ff46eb45eb1e677aa7788ad4",
+    "kprog/formal/generated/x86_write_width_arm.h": "0b27cff03c0348cb26b8226294606cbd76061ff0370725f9c1b0f70f18284b19",
+    "kprog/formal/generated/x86_xchg.h": "4254f840c3a67b0fc30ceaf6de4b47a3f8197709d75bb63a9791aa4af07ae3f7",
+    "kprog/formal/generated/x86_xmm0.h": "77295c75bd6547d576e2ae601527ad0727db63eb9977d1f1baad06b8f765821b",
+    "kprog/helper_abi.py": "7e6e4e345f01df72dcea8807ff6cc1b0ea158f0add29b912429a07e274379205",
+    "kprog/kernel_function_abi.py": "f8f021f4636d99ed96086501574971030f664fea825b1779a8199e3777ea648d",
+    "kprog/libnativeloader/src/native_loader.cpp": "778b7ba0ba29ef8a2f99936516ee55fca3aa1c72593be619b1dc80e5c9777486",
+    "kprog/run_micro_sim_batch.py": "8a72e8c5ba9a6fca71c81a094ade4660fd480b4633fe584d71597662591eb42e",
+    "kprog/stock-path/bin/clang": "a33c492fe50fe646bdcc4b263d1ada44e6d6eb8f46236c47ca0f8158b440b8ed",
+    "kprog/stock-path/include/stock_native_input.h": "6db7ea3964833165e696448742efa154dc3454fe057a2a1d6c9a40408445ed33",
+    "kprog/trusted_compile.py": "0e8823048ff2f32c8aac750c375c0a89c62bcf2a64962fa029c49dbf2046f475",
+    "kprog/trusted_generation.py": "67e5f9c0229bde342d25614a79bbaf013ac03de545646ef572f340fdad004105",
+    "kprog/trusted_service.py": "dd017a7790ca5940aa589fb5641a2ace6cb86345491e3d3589c2b3dac29af737",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "4302df998b9b74af060ed8d17361d2a5d29945e2e6bb04baadd98fe415b53320",
+    "kprog/x86/micro-prog/generated_x86_alu_decode.py": "106ba0f45de9218244ac1ca9aed6686306a3fa91fc358bdb9a4ec5c5a4040a90",
+    "kprog/x86/micro-prog/generated_x86_cc_decode.py": "099d0b7ed401af1ceca7e57264cea88cce566434646036d59d02bd7b941d98ea",
+    "kprog/x86/micro-prog/generated_x86_full_condition.py": "648c6e0f09083376768900eddfe3454e6f3e506797cf641bd0dc4c51a3dbb276",
+    "kprog/x86/micro-prog/generated_x86_opcode.py": "cadf347e5a8acf877b5d5f6149014da541a2298407b1d1fb664bd56e331fc77a",
+    "kprog/x86/micro-prog/generated_x86_reg_lane_aux.py": "f71f20841ee367aa4f738a8bde3852f483ce395716a5fe4608b36dbe95687ac9",
+    "kprog/x86/micro-prog/generated_x86_specialization.py": "7ddfb38da81912f5f61eabbe6abff965d4a0b1ab1b9e5a021ea37cb67d7368bf",
+    "kprog/x86/micro-prog/inline_array.py": "369bcfeaa3684aaab4de035ca7f68c1963c3511cb87f34516390ac0ab5f019b1",
+    "kprog/x86/micro-prog/inline_scalar.py": "e22d5a56ca2fb9a81fdb77780926acd53b464668956022de689cbcf4b1cf026e",
+    "kprog/x86/micro-prog/kfunc_codegen.py": "b820d52e33c25662399648a6b94ecff2c33cd4666033a48bb58f6a8f20285a0a",
+    "kprog/x86/micro-prog/native_hash.h": "78f2d359fb144603fdc5782cbd6c7a90eca500a9088e2aeccd6cf9952e6cbc26",
+    "kprog/x86/micro-prog/native_lpm.h": "dece3ae48eba11316df09c79305bce95d7dffa9fc19b22e12bca797b2933ace8",
+    "kprog/x86/micro-prog/region_spike.py": "78819fcd46bc1298b5c0df090b53145a696f4e43900f9d8a99aa08d184c89577",
+    "kprog/x86/micro-prog/x86_abi.py": "b5d6f8eb465f50d094d252aba34014d2a4cb505794a23bc440a78428673e7ea5",
+    "kprog/x86/micro-prog/x86_map_tables.py": "c92b8682e4b3ea24888970e41115e00381a208b2cd0fe450228a98e4f4ae04f8",
+    "kprog/x86/micro-prog/x86_relative_tables.py": "ed762e5d5a4ffa3383345cb3c32e6e1c0464bec89374ce942388e8c2e7bc818e",
+    "kprog/x86/packet_bounds_ir.cpp": "a5000bcbe7ba7e567014d14f442f960080d29868fd5d4e6f0ac4e33b37e09c11",
+    "kprog/x86/trusted_specializer.py": "799ef4949bad8774b31591fe74683625d3124db4878c4177fa12a78a3d10ca91",
+    "kprog/x86/whole_word_spills.py": "5fa0a4490af83349984dbcd685f7f5295fca09b27f0dcb489c8d341bd865727f",
+    "kprog/x86/x86_sim.h": "4b37022e43140d15c244a5df0d46fd5d916fa3d5e00b7a2d482a1e0d75d18895",
+    "kprog/x86/x86_sim_inline.h": "a75c144e04a1340bdb1eeafac763a6b7edcdc8d8f5e0a55017470f1831544614",
+    "kprog/x86/x86_sim_local_bpf.h": "0eb33b76cc55ba4f9ea9e2f0035ccd877cbb5bcde0f58cd61ed1c2af0470120f",
+    "vendor/libbpf/include/asm/barrier.h": "a84d0a77e672ca9ccff1a422b7a7b74be5ca72c316aeeca2eecc6ee77e81a505",
+    "vendor/libbpf/include/linux/compiler.h": "3ac4146cd35a9c0b53b05dec28c78aa632eef0450fa1a323b4eb41222974fed9",
+    "vendor/libbpf/include/linux/err.h": "245fdff3371ec43620a091edeb674059bdbb65606d2c63bf6689bbcb48cf17e4",
+    "vendor/libbpf/include/linux/filter.h": "7309722fb636f11bc16903e7252396a637e5bfacbafc319c1a1a34faff8a2e42",
+    "vendor/libbpf/include/linux/kernel.h": "fe14d0776380db304c05ba2ccb8ff1349781f0ba903d02fa2940a5a21d6e09ff",
+    "vendor/libbpf/include/linux/list.h": "176a9979d21ffd72852deb9795616308e800643ce597bcc2391d5fe9aa307394",
+    "vendor/libbpf/include/linux/overflow.h": "e7a26cac1fd3a8167206a78256b69581c6a76636dda1b8b90ddcd1783ca804ee",
+    "vendor/libbpf/include/linux/ring_buffer.h": "8f0764e60adef7feace9c8d26bc7cb9a0970b45de091f687a3e6fc76412dd8f3",
+    "vendor/libbpf/include/linux/types.h": "7a5c4332e1159e3a35d958d7165ed904db73ed36223fa2934df6ef69c8d9b644",
+    "vendor/libbpf/include/uapi/linux/bpf.h": "d116a84a62207260a394206e2b1f0811ac72f3563b88d4f49b8dce7377c08ab4",
+    "vendor/libbpf/include/uapi/linux/bpf_common.h": "7475540d7fb41f7da5987d78532403d47ee493aba277694df6fa9025b9a767aa",
+    "vendor/libbpf/include/uapi/linux/btf.h": "795e2124df618d4053e34af8b2eb58d020437cedf67ede5202de9ac754e85797",
+    "vendor/libbpf/include/uapi/linux/fcntl.h": "97a6f7544099b95d90b217acd59ec32301ef9f950d12532deed07eea50ab2356",
+    "vendor/libbpf/include/uapi/linux/if_link.h": "7ebfd6c205b499fc0ca1e957a1519f7bee901792caa45d3b3a665f8fa9a240aa",
+    "vendor/libbpf/include/uapi/linux/if_xdp.h": "1c76a34deec54cf1fcb2c2b0e510a08a9ecaf7c1989705779c522aebdf1e97d6",
+    "vendor/libbpf/include/uapi/linux/netdev.h": "056bd2a4e55002eb2d3e5b90a7f38daa48a2f1e07561cfd110ad582bbde99137",
+    "vendor/libbpf/include/uapi/linux/netlink.h": "4b51e1017b257ed7cbc9c3e329c97e62d197124801d53d1c954c138f10569d2f",
+    "vendor/libbpf/include/uapi/linux/openat2.h": "d152b660d23065a6fb368a9304700a9aedceb226a7e317b12cef615b5f82b27a",
+    "vendor/libbpf/include/uapi/linux/perf_event.h": "4c2e217b87afecaa002ec35dd748319b02fbf98ddc301c60238146fa2ab057b7",
+    "vendor/libbpf/include/uapi/linux/pkt_cls.h": "d99e1de1badbe85bb5b9281d1846bd9c39a125ea276ccc04b0227453b99be1b2",
+    "vendor/libbpf/include/uapi/linux/pkt_sched.h": "438a8aa1a22671d12ae1cf46615cb64765e426d28a4bbf861f6d9308f411286d",
+    "vendor/libbpf/include/uapi/linux/stddef.h": "c2c7d115bf7e719ecd8634319f218273d0b1ebebb0bc7036bfcd1e340a749d9c",
+    "vendor/libbpf/src/bpf.h": "45c534693a962a9ea3209c797a03c7d920b479a1a253120843c482565e7dcc62",
+    "vendor/libbpf/src/bpf_core_read.h": "ffd0d663cb7f3a5c243c7dfc13313438bb83c73d6646da92ef1e912a8d5d9e35",
+    "vendor/libbpf/src/bpf_endian.h": "64b77c97b089ca06203d0451407844fe93933b4e36e7315a294745fa29d058fb",
+    "vendor/libbpf/src/bpf_gen_internal.h": "b784e9adca5f5477c9cb3a8c6bd201c6d32bc85de4d8a0fff88b0166c512e169",
+    "vendor/libbpf/src/bpf_helper_defs.h": "05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697",
+    "vendor/libbpf/src/bpf_helpers.h": "04575f99655917175eef6f44ecc50c081f4e4bfe9b1242d5ecc82f2a57cb3865",
+    "vendor/libbpf/src/bpf_tracing.h": "84f497bcc97544189255ded585b11f82442fc4f518cf56f6adc4b9d1575756d7",
+    "vendor/libbpf/src/btf.h": "bc73429e701401d8c731c793deb624e98efb2d59449b4c575a366cdc607ebfe8",
+    "vendor/libbpf/src/hashmap.h": "5563ef4e25ee58e146b298727ce492357bd9787faafaebe9eb1e9a20c936c2d7",
+    "vendor/libbpf/src/libbpf.h": "b974e03e2036d2b478f40c8ff2ac54823a0dfce0afb32e900b23b5d5f86e48d4",
+    "vendor/libbpf/src/libbpf_common.h": "d58d7044c3e30f322614da76e3832c5b31e61469d31c29c53ee8abf736664414",
+    "vendor/libbpf/src/libbpf_internal.h": "0a8bd1810aed568c97cb309fd03d7e0ab5aa3203f98437e8e1ce3bd90d1aca32",
+    "vendor/libbpf/src/libbpf_legacy.h": "7c728386dee398a1f520c1c7d03eb2d0fa6b8c0a09900127a651d43d385f4522",
+    "vendor/libbpf/src/libbpf_version.h": "789b020145ae794421f9273520fcb754983794c3ab6f2a1ab7006a8a9be3b920",
+    "vendor/libbpf/src/nlattr.h": "5668e2130357bf0752797855655f7cf8c92bfd32823c9aae993d7e88306c7dcd",
+    "vendor/libbpf/src/relo_core.h": "d82819c5ca7e1b4a5e09f8462d4a839db4322b84f35d1f9650bc9fa2898ecb94",
+    "vendor/libbpf/src/skel_internal.h": "238bfbe14392f75dbae627526a6f2d42eb0503cebba07919d452889fc0b1a7f0",
+    "vendor/libbpf/src/strset.h": "7f9a1ff121988235141ac90f6298486835a495f79138c7c4a969e30e8870947e",
+    "vendor/libbpf/src/usdt.bpf.h": "c88a507912c9ea1dcc793be4d63e627f51ffa877e3521969860dc0665d93fb73",
+    "vendor/libbpf/src/zip.h": "a20f25184b292aabf4f14f594820c73392ee0b5e939b24fd83ee16d3d8db35e8",
+    "packet-bounds": "ffe6939c7e6945b7584149bdc6c874db785be42d7fc1f0a242c43bb95c3e2dac",
+    "llc-18": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181",
+    "elftools/__init__.py": "7721a58c264f851794cb7be259afa700e38fe490cdce8eb34262833aea2cc872",
+    "elftools/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elftools/common/construct_utils.py": "eff52808e18c26c6393cec06a70eee8b58a0c069b9fbf444a519478f76ec3953",
+    "elftools/common/exceptions.py": "ce89c2d8b856b6615f5dce6f5b6b6eeba9be278eaac34d1f2f854b23bb25abe1",
+    "elftools/common/utils.py": "0dbb874f1e57920ee58ea0e4ab9e0f379dc541be1d61baed19eb9115bab3747e",
+    "elftools/construct/__init__.py": "1322ad8e77c1af77cddff18c667a066dbb663c0870903e614e0867edc4ef14dd",
+    "elftools/construct/adapters.py": "a38b669214aafe7a276475579d473b4aa774e5af6c0afd7f401a9f48ccaf8e4d",
+    "elftools/construct/core.py": "881e295dc79650e0cfeb0c74b7afb502e72bfe73e18f0a12e39e10d407422705",
+    "elftools/construct/debug.py": "9d4236d5c22e3a3870fb1fead00fad635e026e37dae0caba89783f3746a03f04",
+    "elftools/construct/lib/__init__.py": "322a9b5b2cbe036a5ccf8e939dcbc3734203073db70fc4f2cb00f0f98ba107cf",
+    "elftools/construct/lib/binary.py": "84bcfc07721fd26eade06f88e7113384087ea9f2751af3330d5c438e76a0d92d",
+    "elftools/construct/lib/bitstream.py": "473cce713c620fb0beea8015ef5b9c3ea779571f35b1c3ca862b97f769687927",
+    "elftools/construct/lib/container.py": "960ff000de7b3d6b38f1081e4336c257c93a6eaec05c0d1ac424c04d73f79a8d",
+    "elftools/construct/lib/hex.py": "ccbb4145ff260b78b789dd6e91baac94cc0c72946736b463834842c43f589989",
+    "elftools/construct/lib/py3compat.py": "8a5e6f6672502925668427589e0822590c077c2a74e92ba6b2f15df15e9a5e5b",
+    "elftools/construct/macros.py": "4a56e9de34473b454b1778da986206ee46ddf7f3332995017d928e0282cb1682",
+    "elftools/dwarf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elftools/dwarf/abbrevtable.py": "4a61bf8e0541d8229ba6757122511a503fb17ac72630d9bb8e4a1aa9c3590898",
+    "elftools/dwarf/aranges.py": "a7ab5ca6e4f202ecc2c2253b6cdf0e7dc21e5827230b11021a34354e964f0174",
+    "elftools/dwarf/callframe.py": "b6bdd27d104993a49304b948ae2fc0d67ec72d525071bb54fee721f25f8f20bb",
+    "elftools/dwarf/compileunit.py": "c95b2f496c173197e6ed92ee99602297f0ae432f966850a9229de802f0eba6b4",
+    "elftools/dwarf/constants.py": "b03f55b0938708d1d017f24bb4230b1aa3bfbcaf9d87922cc57c71bc977be956",
+    "elftools/dwarf/datatype_cpp.py": "dfc8bf2c3df61d9862584b02be24aae7730667054b6e7d0920e0b6666dd66631",
+    "elftools/dwarf/descriptions.py": "f6423d9c511d4ec528c4ef6a0b000b21e25fe172545c48cc192a1e2ec733225d",
+    "elftools/dwarf/die.py": "3677fdac0cce57450803c164ffada607e0533e24d80c888c33bff75069af3574",
+    "elftools/dwarf/dwarf_expr.py": "577f7303557f4251950d2035072fb09c18da845abb6ce9bb906c8f5e2ebcd1d1",
+    "elftools/dwarf/dwarf_util.py": "34f2087adbe7d71a1bcbb7397b26c692448d0be6d5f013f79358c0e800ad697f",
+    "elftools/dwarf/dwarfinfo.py": "97921bef1ca64e09746545ced7c92d8d007f40d47a1b470f8f900658934cdf6e",
+    "elftools/dwarf/enums.py": "8d37c71a81f067dd6b8fc2c5c6cc8cd56c372c0ee449072f9b5efd1e02950f77",
+    "elftools/dwarf/lineprogram.py": "e31eeaf711af8771757386e35981f2f05420d605f514016337f609242a43fa2e",
+    "elftools/dwarf/locationlists.py": "b1cb14c0a0eef624b96d3e0843b279e0f2172e2cdcb31397f2638f86fd584cfa",
+    "elftools/dwarf/namelut.py": "306bb668971ffff71e933210f83b3e039234e71c2e7e02f6b8a66d41ccaf3d09",
+    "elftools/dwarf/ranges.py": "2874629ba2a361a450e5fb08744da7df88053930b8131e7fcfdd8da6030c1d05",
+    "elftools/dwarf/structs.py": "b7f4d190c9edd4a27a1a7700dc470ae9a8616fd87026e7176fa9f3e2c0c91347",
+    "elftools/ehabi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elftools/ehabi/constants.py": "806ec1b44bd08e0dd9d0c220a6172727bf293ffd9f27220ef8a9fb5201685dfa",
+    "elftools/ehabi/decoder.py": "06e514ff4baa6707d5cd0ab0f89059dd0a523322c05a3a87ce69bfc0f497722b",
+    "elftools/ehabi/ehabiinfo.py": "493c558d639374dae6d431fb143703224e11bd6816ffc55cd44f0196f353a19b",
+    "elftools/ehabi/structs.py": "d04988b9d25349d2f99cb190063639684e47ded57872bd71831568b2f97c0e3d",
+    "elftools/elf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elftools/elf/constants.py": "5888b186de1add5dc2f8cfde70a22c858609236c33d7d2d9cae6cdbdf7c8ae65",
+    "elftools/elf/descriptions.py": "bd356b09d0c36b07a397be5d89d83775de5efe0acdb7bfd755876874fddd6a5f",
+    "elftools/elf/dynamic.py": "44d6731a7d0caa87932021a5a53a169d36741806f972afbd285e28893cf982f6",
+    "elftools/elf/elffile.py": "457c93c8be327cbce2a86869aa40d9067f12f7c33052730f7e1cbcccb99b9b54",
+    "elftools/elf/enums.py": "1fc4e118c3faadf5b235e3aeef8589a40373738bff755ee9775c7453a4983175",
+    "elftools/elf/gnuversions.py": "07b918f9ce7a0f1fe160c5e1dca397cde87cf33670139588b7cfbc51e8cb1a41",
+    "elftools/elf/hash.py": "9b42ef8ec830cec2cb70c9af30c305bc89cdabd71e8defe99c26c3f666e538fc",
+    "elftools/elf/notes.py": "29c8b99eaa9059d6875c1332d396683d2d7e8a163b7136a6ee83324a54a3b149",
+    "elftools/elf/relocation.py": "cba7d6e9a6e1e9dd4a03c661c8af9241b8f632a453a19719ee1bc9d41cb6da03",
+    "elftools/elf/sections.py": "3e083b1e843fe49fd5a7c991477fb05b4d97e2de5dfb1c6577341ba906c0edf4",
+    "elftools/elf/segments.py": "290470abb9326531fdddfa2fa6ca655b60730dba0716f8aafa83d88a27168fb6",
+    "elftools/elf/structs.py": "926d228e2db188b113a43466da2b6f99fcc0d9eed02f8b1a2ce4ea546f61eb27",
+    "files.json": "153209edd661914648031c87c97f950c7c8a56436c6b58e46bd28896693e5115"
+  },
+  "loader_sha256": "3583259391ee67e0ced2500dece2c259aa3d0eaba046bcd9a6b1cf1ec3739e25",
+  "command": [
+    "make",
+    "--no-print-directory",
+    "x86-runner-runtime-image-tar",
+    "-ohost-kinsn-x86",
+    "-ohost-rust-x86",
+    "-ohost-shim-x86",
+    "-ohost-source-apps-x86",
+    "-ohost-runner-x86",
+    "-ohost-micro-programs-x86",
+    "-ohost-stage2-programs-x86",
+    "-ohost-x86-sim-proofs",
+    "-ohost-bpfopt-llvm-x86",
+    "-ohost-native-bpf-x86",
+    "-o/workspaces/repository/vendor/build/x86/linux/arch/x86/boot/bzImage",
+    "HOST_KERNEL_BUILD_DIR_X86=/workspaces/.agent-state/kprog-ck/build-x86",
+    "X86_RUNNER_RUNTIME_IMAGE=bpf-benchmark/kprog:current",
+    "KERNEL_OFFSETS_INPUT=/workspaces/repository/micro/programs/build-x86/kernel_offsets.h",
+    "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+    "ARTIFACT_ROOT=/var/tmp/kprog-tmp/x86verify/build",
+    "-ohost-kernel-x86",
+    "-o/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage"
+  ],
+  "recipe_status": 0,
+  "image": "sha256:f7aca9da8481a8012cb482edf5f1c1e16a96c5e8f942db4703a078d854b7085c",
+  "image_payload_files_equal": 418,
+  "export": {
+    "path": "/workspaces/repository/.cache/container-images/x86_64-runner-runtime.image.tar",
+    "bytes": 770511872,
+    "sha256": "8ce388a9e41834b424a3a7d3a4f7cae6ce598709c9de9661dbfa57da2c191f1f",
+    "regular": true
+  },
+  "producer_changed": [],
+  "native_p_files_equal": 119,
+  "frozen_files_equal": 255,
+  "finished": "2026-12-01T04:12:29.356388+00:00"
+}
