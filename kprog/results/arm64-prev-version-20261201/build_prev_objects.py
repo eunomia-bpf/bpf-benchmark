@@ -5,12 +5,15 @@ Recipe: vendor/bpf at bd6fae74be (identical at f5aed4c468, the tree of the June 
 app sources, vmlinux headers. The compile step is that Makefile's own object targets; its proof step is not run
 (the current loader derives the proof from the staged .native.o at load time). The staging step is the current
 one (merge-text.ld, write_native_manifest.py with the current native-<app> arguments).
-Usage: build_prev_objects.py SCRATCH RECEIPT_DIR STAGE_OUT
+Optional 4th argument: flags appended to that Makefile's arm64 NATIVE_ARCH_CFLAGS (-mtune=neoverse-n1 -mgeneral-regs-only
+-mno-outline-atomics), e.g. -ffixed-x26, which current native-link requires of P.
+Usage: build_prev_objects.py SCRATCH RECEIPT_DIR STAGE_OUT [EXTRA_ARCH_FLAGS]
 """
 import hashlib, json, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 OLD = 'bd6fae74be'
 ROOT = Path('/workspaces/repository')
+EXTRA = sys.argv[4] if len(sys.argv) > 4 else ''
 SCR = Path(sys.argv[1]); RECEIPT = Path(sys.argv[2]); STAGE_OUT = Path(sys.argv[3])
 for d in (SCR, RECEIPT, STAGE_OUT):
     d.mkdir(parents=True, exist_ok=False)
@@ -31,7 +34,7 @@ sysroot = ROOT / '.cache/aarch64-sysroot'
 inc = f'-I/usr/aarch64-linux-gnu/include -I{sysroot}/usr/include -I{sysroot}/usr/include/aarch64-linux-gnu'
 KR = '6.15.11-061511-generic'
 make = ['taskset', '-c', '12-19', 'make', '-j6', '-C', str(BPF), f'ROOT={OVL}', 'ARCH=arm64', 'GOARCH=arm64',
-        f'KERNEL_RELEASE={KR}', f'VMLINUX_BTF={btf}', f'NATIVE_LINK={stub}', f'NATIVE_SYS_INCLUDE_FLAGS={inc}']
+        f'KERNEL_RELEASE={KR}', f'VMLINUX_BTF={btf}', f'NATIVE_LINK={stub}', *([f'NATIVE_ARCH_CFLAGS=-mtune=neoverse-n1 -mgeneral-regs-only -mno-outline-atomics {EXTRA}'] if EXTRA else []), f'NATIVE_SYS_INCLUDE_FLAGS={inc}']
 out = OVL / f'vendor/build/native-bpf/arm64/{KR}/native'
 objs = [f'{out}/katran/{n}.native.o' for n in ('balancer', 'healthchecking_ipip', 'healthchecking', 'xdp_root')]
 objs += [f'{out}/bcc/{n}.native.o' for n in ('capable', 'biosnoop', 'vfsstat', 'opensnoop', 'syscount', 'tcpconnect', 'tcplife', 'runqlat')]
@@ -70,7 +73,7 @@ tg = put('tetragon', sorted((out / 'tetragon').glob('*.native.o')))
 manifest('tetragon', tg, sum((['--object', str(f)] for f in sorted(tg.glob('*.native.o'))), []),
          ['--dedupe-program', 'last', '--source-object-root', str(ROOT / 'vendor/build/arm64/tetragon'), '--helper-disambiguate', '174'])
 # 4. deliver
-rec = {'recipe_commit': OLD, 'objects': {}}
+rec = {'recipe_commit': OLD, 'extra_arch_flags': EXTRA, 'objects': {}}
 for app in sorted(p.name for p in stage.iterdir()):
     shutil.copytree(stage / app, STAGE_OUT / app)
     for f in sorted((STAGE_OUT / app).iterdir()): rec['objects'][f'{app}/{f.name}'] = sha(f)
