@@ -649,6 +649,32 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
   }
   return true;
 }
+// The simulator can carry u32 headlen in a wide register, with a low-u32
+// mask, or with a bit-clearing mask exposed by software condition flags.
+// An exact endpoint needs all low 32 bits. An unsigned lower-bound test may
+// use any constant AND mask: (headlen & mask) never exceeds headlen. Its
+// original masked predicate remains in place when bounds are exposed.
+static BinaryOperator *skb_headlen_difference(Value *value,Function &function,
+    Instruction **length_read,Instruction **nonlinear_read,bool lower_bound=false) {
+  value=origin(value);
+  if (auto *truncate=dyn_cast<TruncInst>(value))
+    if (truncate->getType()->isIntegerTy(32)) value=origin(truncate->getOperand(0));
+  if (auto *mask=dyn_cast<BinaryOperator>(value))
+    if (mask->getOpcode()==Instruction::And) {
+      auto *constant=dyn_cast<ConstantInt>(mask->getOperand(1));unsigned side=0;
+      if (!constant) { constant=dyn_cast<ConstantInt>(mask->getOperand(0));side=1; }
+      if (!constant || (!lower_bound &&
+          constant->getValue().zextOrTrunc(64)!=APInt(64,0xffffffff) &&
+          !constant->isMinusOne())) return nullptr;
+      value=origin(mask->getOperand(side));
+    }
+  auto *difference=dyn_cast<BinaryOperator>(value);
+  if (!difference || difference->getOpcode()!=Instruction::Sub ||
+      (!difference->getType()->isIntegerTy(32) && !difference->getType()->isIntegerTy(64)) ||
+      !field(difference->getOperand(0),function,112,true,length_read) ||
+      !field(difference->getOperand(1),function,116,true,nonlinear_read)) return nullptr;
+  return difference;
+}
 // Native SKB programs also form data_end explicitly as data + headlen.
 // Preserve that exact endpoint identity, rather than leaving an unbounded
 // packet-plus-scalar register where the verifier expects a packet-end value.
@@ -667,12 +693,8 @@ static unsigned canonical_skb_packet_ends(Module &module) {
           additions.push_back(add);
     for (auto *add:additions) for (unsigned side=0;side<2;++side) {
       Instruction *data_read=nullptr,*length_read=nullptr,*nonlinear_read=nullptr;
-      auto *difference=dyn_cast<BinaryOperator>(origin(add->getOperand(1-side)));
-      if (!difference || difference->getOpcode()!=Instruction::Sub ||
-          !difference->getType()->isIntegerTy(32) ||
-          !field(add->getOperand(side),function,offsetof(__sk_buff,data),false,&data_read) ||
-          !field(difference->getOperand(0),function,112,true,&length_read) ||
-          !field(difference->getOperand(1),function,116,true,&nonlinear_read) ||
+      if (!field(add->getOperand(side),function,offsetof(__sk_buff,data),false,&data_read) ||
+          !skb_headlen_difference(add->getOperand(1-side),function,&length_read,&nonlinear_read) ||
           !current_headlen(data_read,add) || !current_headlen(length_read,add) ||
           !current_headlen(nonlinear_read,add)) continue;
       IRBuilder<> builder(add);builder.SetCurrentDebugLocation(add->getDebugLoc());
@@ -1003,19 +1025,21 @@ int main(int argc,char **argv) {
       auto *span=compare->getOperand(0);
       auto *difference=dyn_cast<BinaryOperator>(origin(span));
       auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
-      if (!difference || difference->getOpcode()!=Instruction::Sub || !constant) continue;
+      if (!constant) continue;
       // The one frozen kernel's sk_buff u32 len/data_len fields are112/116
       // (the target vmlinux.h layout is checked by the regression recipe).
       Instruction *length_read=nullptr,*nonlinear_read=nullptr;
-      bool headlen=data==offsetof(__sk_buff,data) &&
-          (constant->getType()->isIntegerTy(32) || constant->getType()->isIntegerTy(64)) &&
-          difference->getType()->isIntegerTy(32) &&
-          field(difference->getOperand(0),function,112,true,&length_read) &&
-          field(difference->getOperand(1),function,116,true,&nonlinear_read);
+      auto *headlen_difference=data==offsetof(__sk_buff,data)?
+          skb_headlen_difference(span,function,&length_read,&nonlinear_read,
+              ICmpInst::isUnsigned(compare->getPredicate())):nullptr;
+      bool headlen=headlen_difference &&
+          (constant->getType()->isIntegerTy(32) || constant->getType()->isIntegerTy(64));
+      if (headlen) difference=headlen_difference;
       if (headlen && (!current_headlen(length_read,compare) || !current_headlen(nonlinear_read,compare))) {
         ++stale_headlen;continue;
       }
-      if (!headlen && (!constant->getType()->isIntegerTy(64) || !difference->getType()->isIntegerTy(64) ||
+      if (!headlen && (!difference || difference->getOpcode()!=Instruction::Sub ||
+          !constant->getType()->isIntegerTy(64) || !difference->getType()->isIntegerTy(64) ||
           !field(difference->getOperand(0),function,end) || !field(difference->getOperand(1),function,data))) continue;
       auto predicate=ordered_boundary(compare,dominators);auto size=constant->getValue();
       bool signed_compare=ICmpInst::isSigned(predicate);

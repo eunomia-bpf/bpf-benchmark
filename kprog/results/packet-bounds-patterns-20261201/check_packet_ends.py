@@ -20,6 +20,9 @@ cases={
  'reversed_headlen':dict(reverse=True,expected=0),
  'xdp_section':dict(section='xdp',expected=0),
  'one_mutating_predecessor':dict(diamond=True,expected=0),
+ 'wide_headlen':dict(wide=True),
+ 'wide_masked_headlen':dict(wide=True,mask=4294967295),
+ 'inexact_masked_end':dict(wide=True,mask=4294967294,expected=0),
 }
 results={}
 for name,c in cases.items():
@@ -48,6 +51,8 @@ entry:
  if c.get('diamond'):
   preamble+=' br i1 %choice, label %a, label %b\na:\n call void @mutate(ptr %ctx)\n br label %join\nb:\n br label %join\njoin:\n'
  args='%wide, '+start if c.get('commute') else start+', %wide'
+ if c.get('wide'):
+  preamble=preamble.replace(' %headlen = sub i32 '+difference, ' %headlen = sub i64 %length64, %nonlinear64').replace(" %wide = zext i32 %headlen to i64", " %wide = and i64 %headlen, "+str(c.get('mask',18446744073709551615)))
  text=preamble+f' %end = add i64 {args}\n ret i64 %end\n}}\n'
  source=TMP/(name+'.ll');source.write_text(text)
  out=TMP/(name+'.bc')
@@ -72,6 +77,6 @@ for length in [0,1,13,14,34,65535,2**32-1]:
    assert data+((length-nonlinear)&0xffffffff)==data+length-nonlinear
 report=dict(cases=results,tool_sha256=hashlib.sha256(TOOL.read_bytes()).hexdigest(),
  source_sha256=hashlib.sha256((ROOT/'kprog/x86/packet_bounds_ir.cpp').read_bytes()).hexdigest(),
- raw=str(RAW),scope='15 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
+ raw=str(RAW),scope='18 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
 (HERE/'packet-end-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(cases=len(results),rewritten=sum(v['expected'] for v in results.values()))))

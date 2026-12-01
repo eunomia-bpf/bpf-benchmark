@@ -66,3 +66,32 @@ including a mutation on only one predecessor. The canonical host packet-bounds
 compiler was rebuilt with its existing CMake target; the ARM root, export and
 packaged ARM compiler were not rebuilt or changed. This is IR/compiler
 validation, not a full historical request or stock-verifier pass.
+
+## Wide-register / software-flags headlen predicates
+
+The actual cil_from_container slice, rendered without the entry fast rule,
+compiles its native unsigned guard to sub i64, and with 4294967294,
+and icmp ugt against 13. The old common pass lowered zero length predicates:
+it required a bare i32 subtraction. The same actual slice now lowers one.
+
+The common rule recognizes the u32 SKB fields carried in wide simulator
+registers. Exact computed endpoints may unwrap the full low-u32 mask;
+a mask that clears any required low bit is not an exact endpoint. For an
+unsigned lower-bound predicate, constant bit clearing can only reduce headlen,
+so an accepted masked bound also bounds the unmasked span. The original
+masked predicate remains a conjunct; it is not replaced by an unmasked test.
+Unknown masks, signed masked predicates, wrong fields/context and stale
+captures do not acquire this fact. The valid frozen SKB contract supplies
+the u32 len/data_len relation, as in the existing headlen lowering.
+
+check_register_spans.py records the actual before=0/after=1 regression and
+18 synthetic cases (9 positive, 9 negative), including fresh post-helper
+captures versus stale values. The endpoint suite now has 18 cases (7 positive,
+11 negative), including wide/u32-masked endpoints and rejection of an end
+whose low bit was cleared. Boundary checks retain the exact native predicate.
+
+These common headlen representations occur in both ISA generation paths;
+x86 changes are confined to this same packet-bound pattern. No x86 target
+program, kernel, guest, benchmark or verifier was executed. Only the canonical
+host offline IR utility was rebuilt. No root/export/native P was changed.
+No full historical request or new stock-verifier acceptance is claimed.

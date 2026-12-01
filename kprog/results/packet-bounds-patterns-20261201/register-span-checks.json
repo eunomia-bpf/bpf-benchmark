@@ -1,0 +1,122 @@
+{
+  "lowered": 1,
+  "expected": 1,
+  "native_object_sha256": "b5dc04f04629f7c065728880fb06864e92c4466e4b36f2e314a99a0eac3a0541",
+  "native_disassembly_sha256": "fe4b166579b1a2ee919d2e0306b791b0b887641b822f5a15a018b40207bdf423",
+  "input_ir_sha256": "6b7e2c32855da58cbc8c81f40fe0572db0bb82e7da42b54661d912903c803d90",
+  "normalized_ir_sha256": "7abcefb1cedaaba43d41b37a5c6df45d1f6de42c8e5182379203f95b25a37862",
+  "tool_sha256": "e69bc7477902d87f580393485cc9bae14fa30a21dd21786e0900810010437e2f",
+  "diagnostic": "native SKB packet endpoints canonicalized=0\npacket length predicates lowered=1\nhead length predicates with intervening writes=0\npacket data reload values unified=1\nTC class stores canonicalized=0\nmap extern debug declarations restored=0\nunused private inputs removed=0\nconstant context loads canonicalized=0\ndebug variable intrinsics removed=423\nequality-edge PHI expressions folded=0\ntied integer constant identities folded=0\nguard projections carried onto PHI arms=0\nlive integer identities normalized=0\nempty memory barriers removed=0\nhelper memory contracts described=0\nprivate stack accesses normalized=0\nstack pointer subtractions eliminated=0\npointer differences anchored=0\n",
+  "scope": "Actual cil_from_container headlen slice, ARM generator software-flags path without the entry fast recognizer. Offline BPF-target IR only, no B load or target execution.",
+  "synthetic_cases": {
+    "wide_u32_mask": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "e499ce86decc9a6c813a143583dd7382592c5f3152d4e03aa9991e0daff5a3ab",
+      "output_sha256": "8678258beb0f774c2dee0f4708fc19bc91a5e6cb8d23eadb0083d09a3f8890dc"
+    },
+    "wide_unmasked": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "6c0e243c465900111f36ff460d350a6f7c17b5043c499b135862d56c1941bd1d",
+      "output_sha256": "f5cef950e91cf5ad876ff9bd10d4bf7fb8a1bb78c2e92388fb709fa511949f51"
+    },
+    "fresh_after_helper": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "38b2cac9d9314f7980433e4de42aaa7af877318cb357efccfee78e952060e6bf",
+      "output_sha256": "54611dd83aed2db471f82e456d16b4bbcc3bcd618e5189e74296c7e4b936b8e0"
+    },
+    "sparse_bit_mask": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "55631d9e3abfea29bdabc40c3b0c5ef6552dca5aa7bb2790b9f5cc8b7f35c827",
+      "output_sha256": "febf6d7126e9ae3bb01bd644cdee7eac72a2524057d75860dd90108f420ec906"
+    },
+    "commuted_mask": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "6dcb8c1482654666f81e95dd61b3b954616289820f7fa499c29138c581428a44",
+      "output_sha256": "91e425b44e593725f1a426134a28e0f0e98531432d20b0d6b98f8bfb9368bdf1"
+    },
+    "uge_guard": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "0f98b02f1b79e5dcefdfa03f5980a3bad8c8e00f58b98cc09e7d8c2d27d9ed1b",
+      "output_sha256": "9888538494eeed48008b77d0b1483c11b7cb19b23ed638b6244738d157795d73"
+    },
+    "ult_guard": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "84798d9b1a8da2001220efe2bf939bf92a72ba69e3e04fdea54116e41a2fb44a",
+      "output_sha256": "a6cb2aae1826534b4cdab0433822540d3c77db459a74f4f394d38062ab84edfe"
+    },
+    "ule_guard": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "71f9585cdf00ff5e52d2a1e59ea59362d1a7327cc7cd0843d995cf54103126d7",
+      "output_sha256": "c9371eb88111a8ecd46783cf4e119684038d000820839c539bf1b588fd43094b"
+    },
+    "u32_register": {
+      "expected": 1,
+      "lowered": 1,
+      "input_sha256": "59f7cbc5ab642352ded6b447f6f35462f1d022e2ab11b18835c2cf220e223ae9",
+      "output_sha256": "5ca932c0d777fcf1dfdaf5103e6cf4b99f96c230f9e3d5524fd980f6bfe8443c"
+    },
+    "unknown_mask": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "b4b3d226475140ceebb075f139619e5ca741de67913bd05f76f54a175d255e7c",
+      "output_sha256": "f7c79c21b8e29bc23aeec5145beaa85f64de5e7f369080723275e426b947b3ad"
+    },
+    "signed_masked_guard": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "d1edab413db1c23c6fe2dd316dcb3d1cb8e4f48e59f1cd1fe7f2dfb0c36d53bf",
+      "output_sha256": "49c1e293416c07b67bb1462e4343aa9372a342ac1956cf0eb2a797f8a2c2cdeb"
+    },
+    "stale_guard": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "6a36410c9d3a166cf910b7ab2c151c1bb270edfd4ffe2e27584152548e365884",
+      "output_sha256": "66faae77d128bd9245623b3cfbf404b65ce18f68ef8d00d66df83acc2d652a8e"
+    },
+    "wrong_length": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "104e2b206b05467c21f3056f9af2b9c3266496fc1a7f218c0625504c764add05",
+      "output_sha256": "75beab578aaaa5cfd7dd44a663ecf12e08335f274509ea81aaa20fb9b785a60f"
+    },
+    "wrong_data_len": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "538b14b5ead20525a51d3dbfd127dff9252ec086ce905432854a5ede4310510f",
+      "output_sha256": "c91ad4e65c8490f200ab1ad8d48f73784bd1dbbf92d5e9d821180f07d02c3ee1"
+    },
+    "wide_kernel_load": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "232783cf846922401a3e99533a1ad9e0a4d0f3a09120554922a6b96725ec6370",
+      "output_sha256": "44a5f3de3d1ed9d40287dbf4c67956503b4a652cc3ebc1d072774dda2f4c809f"
+    },
+    "reversed_subtract": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "68f2d78ea9e1b56fdfaef406083fc0ffed7ec2422830a0497e5ca3f05bcdf013",
+      "output_sha256": "48676e1f8259c6bb4e26bfa553b4d2b25d51eb5e808ad7543422e631ba25c54c"
+    },
+    "raw_context": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "edc581d00459690857ba49a425132576db954f24fa67c297041158b845240deb",
+      "output_sha256": "4ffcac04ca9a38d4bc6da4fb9d698961e8a270231ba7b8a8ffa0eaa225897523"
+    },
+    "xdp_context": {
+      "expected": 0,
+      "lowered": 0,
+      "input_sha256": "7ab85448a90920ba06b3b71ab434dd51d4219dc406816213edef218744d937e8",
+      "output_sha256": "d29f33f168e1cf6ba590a97051542c2f2186b0cb7f0895394fadeb42377d3660"
+    }
+  },
+  "unsigned_mask_lower_bound_implication": true
+}
