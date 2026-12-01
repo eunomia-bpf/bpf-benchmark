@@ -1,5 +1,5 @@
-#ifndef __VMLINUX_GENERATED_X86_H__
-#define __VMLINUX_GENERATED_X86_H__
+#ifndef __VMLINUX_GENERATED_ARM64_H__
+#define __VMLINUX_GENERATED_ARM64_H__
 
 #ifndef BPF_NO_PRESERVE_ACCESS_INDEX
 #pragma clang attribute push (__attribute__((preserve_access_index)), apply_to = record)
@@ -127350,4 +127350,4 @@ struct bpf_iter;
 #pragma clang attribute pop
 #endif
 
-#endif /* __VMLINUX_GENERATED_X86_H__ */
+#endif /* __VMLINUX_GENERATED_ARM64_H__ */
