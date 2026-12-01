@@ -57,7 +57,7 @@ try:
         with LINKER.open('rb') as s:assert ELFFile(s)['e_machine']=='EM_AARCH64'
         assert subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(LINKER),'--help'],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
     with (OUT/'build.log').open('w') as log:
-        rc=subprocess.run(['taskset','-c','0-7','make','-f','kprog/results/post-verdict-20261130/Makefile','build-arm64'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT).returncode
+        rc=subprocess.run(['taskset','-c','16-19','make','-f','kprog/results/post-verdict-20261130/Makefile','build-arm64'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT).returncode
     assert rc==0,'loader/service component build failed'
     with open(LOCK,'a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
