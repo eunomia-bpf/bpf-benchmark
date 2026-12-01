@@ -61,15 +61,17 @@ theorem second_read (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem)
     (outcome : CC.externalCall Arm64CiliumCallerContext.effect ge.genv_genv.toSenv
       [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)] memory trace (.Vptr result resultOfs) supplied) :
     ∃ reached, CC.Star (CC.Step2 ge) (.State procedure rest k e le memory) trace
-      (.State procedure afterSecond k e (secondEnv reached tagCell regCell ctx result ofs resultOfs) supplied) := by
-  obtain ⟨n1,reached,r1,fw⟩ := Arm64CiliumCallerConfigLdpSecondHead.head e le memory tagTable tagCell xdpBlock k
+      (.State procedure afterSecond k e (secondEnv reached tagCell regCell ctx result ofs resultOfs) supplied) ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧ reached.get ___a64_l_width__6 = some (.Vint 8) ∧
+      reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧ reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by
+  obtain ⟨n1,reached,r1,fw,fv0,fs,fh⟩ := Arm64CiliumCallerConfigLdpSecondHead.head e le memory tagTable tagCell xdpBlock k
     tagBinding tagSlot tag xdpBinding xdpRead slots hi width
   have run := Arm64CiliumCallerConfigLdpSecondXdpCall.execute e (headEnv reached tagCell) memory supplied cellsTable regCell ctx hb result
     ofs resultOfs (.Kloop1 xdp .Sbreak (.Kseq setV0 (loopCont k))) trace cellsBinding cellsSlot stored
     helperBinding helperRead (headEnv_off reached tagCell) (headEnv_width reached tagCell fw) unshadowed outcome
   obtain ⟨n3,r3⟩ := done e (resultEnv (headEnv reached tagCell) regCell ctx ofs result resultOfs) supplied (.Vptr result resultOfs) k
     (CC.PTree.gss _ _ _)
-  refine ⟨reached,?_⟩
+  refine ⟨reached,?_,fv0,fw,fs,fh⟩
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil,secondEnv] using
     star_trans r1.sound (star_trans run r3.sound)
 

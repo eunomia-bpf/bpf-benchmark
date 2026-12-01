@@ -194,7 +194,9 @@ theorem context_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Con
       reached.get ___a64_mrt_off__4 = le.get ___a64_mrt_off__4 ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
       reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 ∧
-      reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 := by
+      reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧
+      reached.get ___a64_pm_v1__1 = le.get ___a64_pm_v1__1 := by
   ldp_component_with [CC.PTree.gss,reg_value,local_byte e _ memory _ xdpB _ xdpBinding xdpRead,
       cell_value e memory cellsTable regCell cellsBinding cellsSlot,
       ptr_value e memory regCell ctx ofs stored,helper_value e _ memory hb ctx ofs helperBinding helperRead]
@@ -212,7 +214,9 @@ theorem abi_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (
       reached.get ___a64_mrt_value_tag__4 = some (CC.Val.Vint 2) ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
       reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 ∧
-      reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 := by
+      reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧
+      reached.get ___a64_pm_v1__1 = le.get ___a64_pm_v1__1 := by
   ldp_component_with [CC.PTree.gss,local_byte e _ memory _ abiB _ abiBinding abiRead] [context,off,CC.typeof]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpMrtSwitch

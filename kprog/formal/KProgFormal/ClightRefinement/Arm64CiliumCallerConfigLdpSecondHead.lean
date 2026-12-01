@@ -97,7 +97,8 @@ theorem mbo_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 ∧
       reached.get ___a64_pm_load__1 = le.get ___a64_pm_load__1 ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
-      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by ldp_component
+      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 := by ldp_component
 
 /-- Adding the high-half offset (8) to the memory offset 0 gives 8. -/
 theorem setOff_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
@@ -210,9 +211,12 @@ theorem head (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell xdpBlo
     ∃ n reached, InternalRun ge n
       (.State procedure rest k e le memory)
       (.State procedure xdp (.Kloop1 xdp .Sbreak (.Kseq setV0 (loopCont k))) e (headEnv reached cell) memory) ∧
-      reached.get ___a64_l_width__6 = some (.Vint 8) := by
+      reached.get ___a64_l_width__6 = some (.Vint 8) ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧
+      reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
+      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by
   obtain ⟨n1,r1⟩ := enter e le memory k slots
-  obtain ⟨n2,reached,r2,off,fw,fl,fs,fh⟩ := mbo_run e (le.set ___a64_pm_v1__1 (.Vlong (0#64))) memory (.Kseq afterMbo (loopCont k))
+  obtain ⟨n2,reached,r2,off,fw,fl,fs,fh,fv0⟩ := mbo_run e (le.set ___a64_pm_v1__1 (.Vlong (0#64))) memory (.Kseq afterMbo (loopCont k))
   have widthR : reached.get ___a64_l_width__6 = some (.Vint 8) := by
     rw [fw,CC.PTree.gso _ _ _ _ (by decide +kernel)]; exact width
   have hiR : reached.get ___a64_pm_hi__1 = some (.Vint 8) := by
@@ -234,7 +238,12 @@ theorem head (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell xdpBlo
     exact tagEnv_memory_tag _ _
   obtain ⟨n6,r6⟩ := route_run e (srcEnv (tagEnv (reached.set ___a64_memory_off__5 (.Vlong (8#64))) cell)) memory
     xdpBlock (loopCont k) xdpBinding xdpRead mtagS
-  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n5 + 1 + n6, reached, ?_, widthR⟩
+  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n5 + 1 + n6, reached, ?_, widthR, ?_, ?_, ?_⟩
+  rotate_left
+  · rw [fv0,CC.PTree.gso _ _ _ _ (by decide +kernel)]
+  · rw [fs,CC.PTree.gso _ _ _ _ (by decide +kernel)]
+  · rw [fh,CC.PTree.gso _ _ _ _ (by decide +kernel)]
+  rotate_right 3
   have c1 := r1.trans r2
   have c2 := c1.trans (skipSeq afterMbo _ e reached memory)
   have c3 := c2.trans (enterSeq setOff afterOff _ e reached memory)

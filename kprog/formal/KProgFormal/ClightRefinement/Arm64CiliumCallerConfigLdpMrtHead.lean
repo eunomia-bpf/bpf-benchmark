@@ -72,7 +72,9 @@ theorem addr_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) 
       reached.get ___a64_mrt_off__4 = some (CC.Val.Vlong (0#64)) ∧
       reached.get ___a64_l_width__6 = le.get ___a64_l_width__6 ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
-      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by ldp_component
+      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧
+      reached.get ___a64_pm_v1__1 = le.get ___a64_pm_v1__1 := by ldp_component
 
 /-- Adding the zero offset keeps the tag offset 0. -/
 theorem off_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
@@ -155,9 +157,11 @@ theorem head (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : CC.B
       (.State procedure switch (.Kseq setTag (loopCont k)) e (headEnv reached cell) memory) ∧
       reached.get ___a64_l_width__6 = some (.Vint 8) ∧
       reached.get ___a64_pm_slots__1 = le.get ___a64_pm_slots__1 ∧
-      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 := by
+      reached.get ___a64_pm_hi__1 = le.get ___a64_pm_hi__1 ∧
+      reached.get ___a64_pm_v0__1 = le.get ___a64_pm_v0__1 ∧
+      reached.get ___a64_pm_v1__1 = le.get ___a64_pm_v1__1 := by
   obtain ⟨n1,r1⟩ := enter e le memory k
-  obtain ⟨n2,reached,r2,off,fw,fs,fh⟩ := addr_run e le memory (.Kseq afterAddr (loopCont k))
+  obtain ⟨n2,reached,r2,off,fw,fs,fh,fv0,fv1⟩ := addr_run e le memory (.Kseq afterAddr (loopCont k))
   have widthR : reached.get ___a64_l_width__6 = some (.Vint 8) := fw.trans width
   obtain ⟨n3,r3⟩ := off_run e reached memory (.Kseq afterOff (loopCont k)) off
   obtain ⟨n4,r4⟩ := tag_run e (reached.set ___a64_mrt_off__4 (.Vlong (0#64))) memory table cell
@@ -170,7 +174,7 @@ theorem head (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : CC.B
     exact widthR
   obtain ⟨n5,r5⟩ := src_run e (tagEnv (reached.set ___a64_mrt_off__4 (.Vlong (0#64))) cell) memory
     (.Kseq afterSrc (loopCont k)) widthT (tagEnv_mrt_tag _ _)
-  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n5 + 1 + 1, reached, ?_, widthR, fs, fh⟩
+  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n5 + 1 + 1, reached, ?_, widthR, fs, fh, fv0, fv1⟩
   have c1 := r1.trans r2
   have c2 := c1.trans (skipSeq afterAddr _ e reached memory)
   have c3 := c2.trans (enterSeq offAdd afterOff _ e reached memory)
