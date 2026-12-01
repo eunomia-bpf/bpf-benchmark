@@ -6,7 +6,7 @@
 3. proof/native/manifest file counts per app;
 4. root h unchanged (hashes of the files this root replaced, read in root h).
 """
-import hashlib, subprocess, sys
+import hashlib, os, subprocess, sys, tempfile
 from pathlib import Path
 from elftools.elf.elffile import ELFFile
 ROOT = Path(sys.argv[1]); OUT = Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
@@ -47,18 +47,24 @@ def info(p):
         e = ELFFile(s); code = b''.join(sec.data() for sec in e.iter_sections() if sec['sh_flags'] & 4 and sec['sh_type'] == 'SHT_PROGBITS')
         funcs = sum(1 for sym in e.get_section_by_name('.symtab').iter_symbols() if sym['st_info']['type'] == 'STT_FUNC' and sym['st_shndx'] != 'SHN_UNDEF')
     return len(code), hashlib.sha256(code).hexdigest()[:16], funcs
-prow = ['app\tobject\tcode_bytes_rootA\tcode_bytes_this\tcode_equal\tfuncs_rootA\tfuncs_this']
-neq = 0; nobj = 0
+def merged(p):
+    # root A's staging merged .text.* sections with merge-text.ld (current vendor/bpf staging); the 05-29/30 Makefile stages the raw object
+    t = tempfile.mkdtemp(prefix='merge-', dir='/var/tmp/kprog-tmp'); o = Path(t) / 'm.o'
+    subprocess.run(['aarch64-linux-gnu-ld', '-r', '-T', REPO + '/vendor/bpf/merge-text.ld', str(p), '-o', str(o)], check=True)
+    r = info(o); os.unlink(o); os.rmdir(t); return r
+prow = ['app\tobject\tcode_bytes_rootA\tcode_bytes_this\tcode_equal\tfuncs_rootA\tfuncs_this\tcode_bytes_this_after_merge_text\tequal_after_merge_text']
+neq = 0; nmeq = 0; nobj = 0
 for app in ('bcc', 'cilium', 'katran', 'otelcol-ebpf-profiler', 'tetragon', 'tracee'):
     for p in sorted((ROOT / N / app).glob('*.native.o')):
         a = A / N / app / p.name
         x = info(a) if a.exists() else None; y = info(p); nobj += 1
         eq = bool(x) and x[:2] == y[:2]; neq += eq
-        prow.append('\t'.join([app, p.name, str(x[0]) if x else '-', str(y[0]), str(eq), str(x[2]) if x else '-', str(y[2])]))
+        m = merged(p); meq = bool(x) and x[:2] == m[:2]; nmeq += meq
+        prow.append('\t'.join([app, p.name, str(x[0]) if x else '-', str(y[0]), str(eq), str(x[2]) if x else '-', str(y[2]), str(m[0]), str(meq)]))
     for a in sorted((A / N / app).glob('*.native.o')):
         if not (ROOT / N / app / a.name).exists(): prow.append(f'{app}\t{a.name}\t{info(a)[0]}\t-\t-\t-\t-')
 (OUT / 'p-compare-rootA.tsv').write_text('\n'.join(prow) + '\n')
-summary.append(f'P objects: {nobj} in this root, {neq} with executable sections equal to root A (bd6fae74be P)')
+summary.append(f'P objects: {nobj} in this root, {neq} with executable sections equal to root A (bd6fae74be P); {nmeq} equal after the same merge-text.ld step root A was staged with (root A has {sum(1 for a in (A / N).rglob("*.native.o"))} objects)')
 # 3. counts
 for app in ('bcc', 'cilium', 'katran', 'otelcol-ebpf-profiler', 'tetragon', 'tracee'):
     d = ROOT / N / app
