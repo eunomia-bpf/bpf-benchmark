@@ -1,0 +1,106 @@
+{
+  "collected": "2026-12-01T00:59:27.827983+00:00",
+  "launch": {
+    "launched": "2026-12-01T00:54:41.538629+00:00",
+    "pid": 260833,
+    "raw": "/var/tmp/kprog-tmp/x86verify/check",
+    "command": [
+      "setsid",
+      "nohup",
+      "flock",
+      "-s",
+      "/workspaces/.agent-state/kprog-lanes/locks/image",
+      "taskset",
+      "-c",
+      "16-19",
+      "make",
+      "-f",
+      "kprog/perf/one-image/Makefile",
+      "check",
+      "CPUS=16-19",
+      "LOGS=/var/tmp/kprog-tmp/x86verify/check/logs",
+      "STATE=/var/tmp/kprog-tmp/x86verify/check/state"
+    ],
+    "image": "sha256:706d57ffb42ecdea25925e906f19739fd96c5fd54fcab83b41bb826e15960d65",
+    "scope": "Direct frozen entry, all6 default apps, one10s sample, stats on; no timing; CPU0-7 untouched."
+  },
+  "job_present": true,
+  "apps": {
+    "otel": {
+      "passed": 0,
+      "total": 3,
+      "state": "running",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [
+        "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_005600_058291"
+      ],
+      "top_failure_classes": {
+        "scalar provenance": 2,
+        "unbounded memory/arithmetic": 1
+      },
+      "last_verifier_line_counts": {
+        "R3 invalid mem access 'scalar'": 1,
+        "R1 invalid mem access 'scalar'": 1,
+        "math between map_value pointer and register with unbounded min value is not allowed": 1
+      },
+      "parse_errors": []
+    },
+    "bcc": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": []
+    },
+    "cilium": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": []
+    },
+    "tetragon": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": []
+    },
+    "tracee": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": []
+    },
+    "katran": {
+      "passed": 0,
+      "total": 0,
+      "state": "not started",
+      "entry_exit_codes": [],
+      "result_present": false,
+      "runs": [],
+      "top_failure_classes": {},
+      "last_verifier_line_counts": {},
+      "parse_errors": []
+    }
+  },
+  "scope": "Denominator is emitted per-program verdicts so far, not expected programs. Pending/unstarted programs have no inferred verdict. Completed functional status is not stock-verifier acceptance. Frozen10s check diagnostics are not performance measurements."
+}
