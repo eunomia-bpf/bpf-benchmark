@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-01T00:56:00.417832+00:00",
+  "parent_pid": 260284,
+  "parent_controller": "stage2-focus98",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondCopy",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean",
+      "baseline_sha256": "211c5e3b98d73d5fbe2ae753b0be20f3a9294044c56a2c6c5093cd74f08c4448",
+      "label": "cilium-config-byte-second-copy-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_810": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_812",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_pointer": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean",
+      "sha256": "b5a3bd48e3705e83166edf01cfe0771e9f60603acc71419350843532a4a36428"
+    },
+    "copy_relation": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "31af4295860adc2c691aec1244d65c0029334b32806d59dbc4746ab76cd652d0"
+    },
+    "actual_width_copy": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    }
+  },
+  "scope": "One-shot M5. Actualfocus98 negative47.67768168449402s SecondCopy only. FULL4457proof/all3headers/actualprooferrorcontexts read; fullfailurelog retains unused-simp warnings (not claimed allwarningtext read). ActualPart006812 FULL3407char width8-4-2-1 dispatch reviewed. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. Single statement reference810to812 only. SameactualEF_memcpy1-1/twoarguments/currentrawloadbytes-storebytesStores witness/permissions/frontier/disjointloadframes/selfcopy/actualafterheap/caller. No externaloracle/newpremise/C/model/axiom/defaultlimit-resourcechange/replay. Parent-first privateindex/normalhooks/nonblockinggitlock; no lane loop/childchain. Preserve all3olderpublicationrecoveries and pointer publication-parent-retry/failurearchives.",
+  "script_sha256": "9ad819ad3bc7ab6f694d910d1c5aa2406e83288e495b968e7648a779d151d8cc",
+  "publisher_sha256": "8036eb8122ea05b809de2ef85e3bf12e6633916ebdb0a9a675d249c3bdcc033d"
+}
