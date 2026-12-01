@@ -1,0 +1,193 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTag
+import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnProvider
+
+set_option Elab.async false
+
+namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFault
+open Arm64CiliumCallerUnit
+open Arm64CiliumCallerLink (procedure)
+open Arm64CiliumCallerLinkedMOVProgram (ge)
+
+private structure Parts where
+  call : CC.Stmt
+  setFault : CC.Stmt
+private noncomputable def parts : Parts := by
+  run_tac do
+    let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless node.isAppOfArity ctor arity do throwError "actual byte-load kind6 fault call changed"
+      pure node.getAppArgs
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteSecondTag.checks)) none
+    let root ← peel original ``CC.Stmt.Ssequence 2
+    let choose ← peel root[1]! ``CC.Stmt.Sifthenelse 3
+    let body ← peel choose[1]! ``CC.Stmt.Ssequence 2
+    let whenZero ← peel body[1]! ``CC.Stmt.Sifthenelse 3
+    let group ← peel whenZero[1]! ``CC.Stmt.Ssequence 2
+    Lean.Elab.Tactic.closeMainGoal `actual_byte_fault_parts (← Lean.Meta.mkAppM ``Parts.mk #[group[0]!,group[1]!])
+private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
+  let term ← Lean.Elab.Term.elabTerm source none
+  Lean.Elab.Tactic.closeMainGoal `actual_byte_fault_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
+noncomputable def call : CC.Stmt := by run_tac cache (← `(parts.call))
+private noncomputable def setFault : CC.Stmt := by run_tac cache (← `(parts.setFault))
+noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
+  let a := (Arm64CiliumCallerConfigByteSecondTag.resultEnv le cell).set _t'763 (CC.Val.Vint 1)
+  let b := a.set _t'13456 (CC.Val.Vint 1)
+  let c := b.set _t'765 (CC.Val.Vint 1)
+  let d := c.set _t'766 (CC.Val.Vint 0)
+  d.set _t'764 (CC.Val.Vint 1)
+noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont) : CC.Cont :=
+  .Kcall (some _t'762) procedure e (resultEnv le cell)
+    (.Kseq setFault (Arm64CiliumCallerConfigByteSecondTag.checkContinuation k))
+
+private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+    (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+  cases entered with
+  | intro _ _ _ allocated _ =>
+    simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other allocated absent
+
+private noncomputable abbrev tagExpr : CC.Expr := .Etempvar ___a64_fault_tag__2 CC.tuchar
+private theorem neq4 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__2 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ebinop .One tagExpr (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) = some (CC.Val.Vint 1) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+private theorem neq7 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__2 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Ebinop .One tagExpr (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tint) CC.tbool) = some (CC.Val.Vint 1) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+private theorem eq1 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__2 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Ebinop .Oeq tagExpr (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) CC.tbool) = some (CC.Val.Vint 0) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+private theorem eq0 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__2 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ebinop .Oeq tagExpr (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+private theorem not_zero (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident)
+    (read : le.get id = some (CC.Val.Vint 0)) :
+    CC.doEvalExpr ge e le m (.Eunop .Onotbool (.Etempvar id CC.tint) CC.tint) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,read]; rfl
+private theorem not_cast_zero (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident)
+    (read : le.get id = some (CC.Val.Vint 0)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Eunop .Onotbool (.Etempvar id CC.tint) CC.tint) CC.tbool) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,read]; rfl
+private theorem xdp_value (e : CC.Env) (memory : CC.Mem) (block : CC.Block)
+    (binding : e.get ___a64_sim_is_xdp = some (block,CC.tuchar))
+    (read : CC.Mem.load .Mint8unsigned memory block 0 = some (CC.Val.Vint 1)) (le : CC.TempEnv) :
+    CC.doEvalExpr ge e le memory (.Evar ___a64_sim_is_xdp CC.tuchar) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
+  exact read
+private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
+    CC.doEvalExpr ge e le m (.Etempvar id ty) = le.get id := rfl
+private theorem bool_int (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint 0) CC.tint m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint 1) CC.tint m = some true := ⟨rfl,rfl⟩
+private theorem bool_byte (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint 0) CC.tuchar m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint 1) CC.tuchar m = some true := ⟨rfl,rfl⟩
+
+private theorem bool_int_literal (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 1)) CC.tint m = some true := ⟨rfl,rfl⟩
+
+private theorem frame624 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'763 value).get ___a64_fault_tag__2 = le.get ___a64_fault_tag__2 ∧
+    (le.set _t'763 value).get ___a64_fault_result__2 = le.get ___a64_fault_result__2 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'763 ≠ ___a64_fault_tag__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'763 ≠ ___a64_fault_result__2)⟩
+private theorem frame13569 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'13456 value).get ___a64_fault_tag__2 = le.get ___a64_fault_tag__2 ∧
+    (le.set _t'13456 value).get ___a64_fault_result__2 = le.get ___a64_fault_result__2 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13456 ≠ ___a64_fault_tag__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13456 ≠ ___a64_fault_result__2)⟩
+private theorem frame626 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'765 value).get ___a64_fault_tag__2 = le.get ___a64_fault_tag__2 ∧
+    (le.set _t'765 value).get ___a64_fault_result__2 = le.get ___a64_fault_result__2 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'765 ≠ ___a64_fault_tag__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'765 ≠ ___a64_fault_result__2)⟩
+private theorem frame627 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'766 value).get ___a64_fault_tag__2 = le.get ___a64_fault_tag__2 ∧
+    (le.set _t'766 value).get ___a64_fault_result__2 = le.get ___a64_fault_result__2 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'766 ≠ ___a64_fault_tag__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'766 ≠ ___a64_fault_result__2)⟩
+private theorem frame625 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'764 value).get ___a64_fault_tag__2 = le.get ___a64_fault_tag__2 ∧
+    (le.set _t'764 value).get ___a64_fault_result__2 = le.get ___a64_fault_result__2 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'764 ≠ ___a64_fault_tag__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'764 ≠ ___a64_fault_result__2)⟩
+
+private theorem initial_tag (le : CC.TempEnv) (cell : CC.Block) :
+    (Arm64CiliumCallerConfigByteSecondTag.resultEnv le cell).get ___a64_fault_tag__2 = some (CC.Val.Vint 6) := by
+  unfold Arm64CiliumCallerConfigByteSecondTag.resultEnv
+  exact CC.PTree.gss _ _ _
+private theorem initial_fault (le : CC.TempEnv) (cell : CC.Block) :
+    (Arm64CiliumCallerConfigByteSecondTag.resultEnv le cell).get ___a64_fault_result__2 = some (CC.Val.Vint 0) := by
+  unfold Arm64CiliumCallerConfigByteSecondTag.resultEnv
+  rw [CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_fault_tag__2 ≠ ___a64_fault_result__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'745 ≠ ___a64_fault_result__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'745 ≠ ___a64_fault_result__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13459 ≠ ___a64_fault_result__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13458 ≠ ___a64_fault_result__2),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_reg__104 ≠ ___a64_fault_result__2)]
+  exact CC.PTree.gss _ _ _
+
+/-- The real map-value tag6 reaches kind6 input. No external return, no fault-free
+heap identity and no completed LOAD result are assumed. -/
+theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+    (entered : CC.FunctionEntry2 ge procedure args initial e temps heap)
+    (memory : CC.Mem) (block cell : CC.Block)
+    (binding : e.get ___a64_sim_is_xdp = some (block,CC.tuchar))
+    (read : CC.Mem.load .Mint8unsigned memory block 0 = some (CC.Val.Vint 1))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 26
+      (.State procedure Arm64CiliumCallerConfigByteSecondTag.checks
+        (Arm64CiliumCallerConfigByteSecondTag.checkContinuation k) e
+        (Arm64CiliumCallerConfigByteSecondTag.resultEnv le cell) memory)
+      (.Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6] (continuation e le cell k) memory) := by
+  obtain ⟨b,symbol,found⟩ := Arm64CiliumCallerMOVReturnProvider.callee_lookup
+  have hidden := unshadowed entered
+  run_tac do
+    for _ in [:25] do
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
+      Lean.Elab.Tactic.evalTactic (← `(tactic|
+        simp only [s_trusted_arm64_arm64_sim_xdp_732,s_trusted_arm64_arm64_sim_xdp_742,
+          CC.doStep,neq4,neq7,eq1,eq0,not_zero,not_cast_zero,temp_value,CC.typeof,
+          (frame624 _ _).1,(frame624 _ _).2,(frame13569 _ _).1,(frame13569 _ _).2,(frame626 _ _).1,(frame626 _ _).2,(frame627 _ _).1,(frame627 _ _).2,(frame625 _ _).1,(frame625 _ _).2,
+          xdp_value $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `block) $(Lean.mkIdent `binding) $(Lean.mkIdent `read),
+          (bool_int $(Lean.mkIdent `memory)).1,(bool_int $(Lean.mkIdent `memory)).2,
+          (bool_int_literal $(Lean.mkIdent `memory)).1,(bool_int_literal $(Lean.mkIdent `memory)).2,
+          (bool_byte $(Lean.mkIdent `memory)).1,(bool_byte $(Lean.mkIdent `memory)).2,
+          initial_tag,initial_fault,CC.PTree.gss,CC.PTree.gso,
+          ite_true,ite_false,Bool.false_eq_true] <;> rfl))
+  refine InternalRun.step (mid := .Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6]
+    (continuation e le cell k) memory) trivial ?_ (.refl _)
+  apply CC.Step.call (tyargs := [CC.tuint]) (tyres := CC.tulong) (cconv := CC.cc_default) (vf := .Vptr b 0)
+  · rfl
+  · apply CC.doEvalExpr_sound
+    simp only [CC.doEvalExpr,CC.lvalOfVar,hidden,symbol]
+    rfl
+  · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ rfl
+  · simpa [CC.Genv.findFunct,CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,CC.Integers.MI.eq,CC.Integers.MI.zero] using found
+  · rfl
+
+/-- Reach the ORIGINAL second kind6 boundary through its actual nonzero
+fallthrough width/tag prefix. All reads are from the SAME current heap. -/
+theorem from_fallthrough {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+    (entered : CC.FunctionEntry2 ge procedure args initial e temps heap)
+    (memory : CC.Mem) (table cell xdp : CC.Block)
+    (tableBinding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
+    (slot : CC.Mem.load .Mint64 memory table 64 = some (.Vptr cell 0))
+    (tag : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint 6))
+    (xdpBinding : e.get ___a64_sim_is_xdp = some (xdp,CC.tuchar))
+    (xdpRead : CC.Mem.load .Mint8unsigned memory xdp 0 = some (.Vint 1))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 68
+      (.State procedure Arm64CiliumCallerConfigByteCBZContinue.fallCall
+        (Arm64CiliumCallerConfigByteCBZContinue.fallCont k) e le memory)
+      (.Callstate Arm64OriginCache.inputFunction [.Vint 6] (continuation e le cell k) memory) :=
+  (Arm64CiliumCallerConfigByteSecondTag.execute entered memory table cell tableBinding slot tag le k).trans
+    (execute entered memory xdp cell xdpBinding xdpRead le k)
+
+end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFault
