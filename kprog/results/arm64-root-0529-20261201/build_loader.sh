@@ -12,12 +12,14 @@ git -C $R/vendor/libbpf archive 6ddc03d4fe0535ac0fb6c8525db31ac88a018ddd | tar -
 make -C "$OUT/libbpf-src/src" -j8 BUILD_STATIC_ONLY=1 CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld AR=aarch64-linux-gnu-ar \
   CFLAGS="-O2 -fPIC -Werror -Wall -std=gnu89" OBJDIR="$OUT/libbpf/pic-obj" DESTDIR= PREFIX="$OUT/libbpf/prefix" \
   "$OUT/libbpf/pic-obj/libbpf.a" install_headers
+# the repository root the CMake file expects: vendor/libbpf is that submodule commit
+install -d "$OUT/repo/vendor"; ln -s "$OUT/libbpf-src" "$OUT/repo/vendor/libbpf"
 # kernel_offsets.h of the one kernel (the file in the runtime image's /artifacts/kernel)
 install -d "$OUT/offsets"; cp $R/micro/programs/build-arm64/kernel_offsets.h "$OUT/offsets/"
 PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/aarch64-linux-gnu/pkgconfig:$SYSROOT/usr/share/pkgconfig" PKG_CONFIG_SYSROOT_DIR="$SYSROOT" \
 cmake -S "$SRC/native-sim/libnativeloader" -B "$OUT/build" -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
-  -DNATIVE_LOADER_REPO_ROOT="$SRC" -DNATIVE_LOADER_LIBBPF_PREFIX="$OUT/libbpf/prefix" \
+  -DNATIVE_LOADER_REPO_ROOT="$OUT/repo" -DNATIVE_LOADER_LIBBPF_PREFIX="$OUT/libbpf/prefix" \
   -DNATIVE_LOADER_LIBBPF_LIBRARY="$OUT/libbpf/pic-obj/libbpf.a" -DNATIVE_LOADER_KERNEL_OFFSETS_INCLUDE="$OUT/offsets" \
   -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
   -DCMAKE_FIND_ROOT_PATH="$SYSROOT;/usr/aarch64-linux-gnu" -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
