@@ -21,7 +21,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "original byte post-index/loop exit changed"
       pure node.getAppArgs
-    let fullBody ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_868)) none
+    let fullBody ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_870)) none
     let body ← peel fullBody ``CC.Stmt.Ssequence 2
     let writeback ← peel body[1]! ``CC.Stmt.Sifthenelse 3
     let prepared ← peel body[0]! ``CC.Stmt.Ssequence 2
@@ -45,19 +45,19 @@ private noncomputable def outerBody : CC.Stmt := by run_tac cache (← `(parts.o
 noncomputable def rest : CC.Stmt := by run_tac cache (← `(parts.rest))
 private noncomputable def body : CC.Stmt := .Ssequence
   (.Ssequence (.Sifthenelse guard other zero)
-    (.Sset ___a64_l_pp__7 (.Ecast (.Etempvar _t'877 CC.tulong) CC.tlong)))
+    (.Sset ___a64_l_pp__7 (.Ecast (.Etempvar _t'881 CC.tulong) CC.tlong)))
   (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_l_pp__7 CC.tlong)
     (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tint) writeback .Sskip)
 
 theorem source (k : CC.Cont) :
     Arm64CiliumCallerConfigByteSecondWriterReady.post = .Sloop body .Sbreak ∧
-    zero = .Sset _t'877 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong) ∧
+    zero = .Sset _t'881 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong) ∧
     Arm64CiliumCallerConfigByteSecondExit.continuation k =
       .Kloop1 mainBody .Sbreak (.Kloop1 outerBody .Sbreak
         (.Kseq (.Ssequence (.Sgoto _arm64_l_20) rest)
           (Arm64CiliumCallerConfigByteCBZContinue.outer (CC.callCont k)))) := ⟨rfl,rfl,rfl⟩
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'877 (.Vlong (0#64))).set ___a64_l_pp__7 (.Vlong (0#64))
+  (le.set _t'881 (.Vlong (0#64))).set ___a64_l_pp__7 (.Vlong (0#64))
 private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory guard = some (.Vint (0#32)) := rfl
 private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -65,8 +65,8 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
       some (.Vlong (0#64)) := rfl
 private theorem zero_cast : CC.Cop.castIntLong .Signed (CC.Integers.Int.repr 0) = 0#64 := rfl
 private theorem cast_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'877 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'877 CC.tulong) CC.tlong) =
+    (read : le.get _t'881 = some (.Vlong (0#64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'881 CC.tulong) CC.tlong) =
       some (.Vlong (0#64)) := by simp only [CC.doEvalExpr,read]; rfl
 private theorem compare_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (read : le.get ___a64_l_pp__7 = some (.Vlong (0#64))) :
@@ -114,7 +114,7 @@ theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
   exact first.trans exit
 
-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notTemporary : id ≠ _t'877)
+theorem frame (le : CC.TempEnv) (id : CC.Ident) (notTemporary : id ≠ _t'881)
     (notPostIndex : id ≠ ___a64_l_pp__7) : (resultEnv le).get id = le.get id := by
   simp only [resultEnv,CC.PTree.gso _ _ _ _ notPostIndex.symm,CC.PTree.gso _ _ _ _ notTemporary.symm]
 

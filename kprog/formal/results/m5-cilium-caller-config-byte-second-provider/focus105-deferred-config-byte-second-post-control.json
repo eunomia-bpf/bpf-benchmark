@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-01T02:33:38.658116+00:00",
+  "parent_pid": 285080,
+  "parent_controller": "stage2-focus105",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondPost",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPost.lean",
+      "baseline_sha256": "5a0369f0c280897eed562067be9bfc882979d70389cbbe71e6eeef782db6c856",
+      "label": "cilium-config-byte-second-post-repair1",
+      "bindings": {
+        "s_trusted_arm64_arm64_sim_xdp_868": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_870",
+          "count": 1
+        },
+        "_t'877": {
+          "new": "_t'881",
+          "count": 6
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "Arm64CiliumCallerConfigByteSecondPair": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPair.lean",
+      "sha256": "7699b23309bb3851bf93ab4d0621f4d49ebd94ef4fc94e39bcca541eb3da23f1"
+    },
+    "Arm64CiliumCallerConfigByteSecondExit": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondExit.lean",
+      "sha256": "a02ec5df0489ad3d27e636e6184ef55f15ece65e7e90ffcf80d82c6bf27c6b6c"
+    },
+    "Arm64CiliumCallerConfigByteSecondWriterReady": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean",
+      "sha256": "90c4946569a585804d27f2794a9cc12f5b790aa07c5587df8ba62a7a54be9906"
+    },
+    "Part006": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    }
+  },
+  "scope": "Task3 M5 actualfocus105 negative5.672775506973267s SecondPost only. FULL7328proof/all6actualerrors reviewed. CurrentPart006SHA d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce same FULLpreviouslyreviewed actual870 post-index AST;868 is now scalarwriterchoice, notpostbody. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. One statement868to870 and one temp877to881x6 only. Same fixedinstruction-derived postindexzero/no-writeback/11poststeps/17step bothLOADloop exits to actualgoto20/unchanged arbitraryheap/currentcontinuations/genericframe. No completedbranch/newpremise/C/model/axiom/sorry/defaultlimit-resourcechange/replay. Parent-first privateindex on var/tmp/normalhooks/commit-tree/update-ref expectedparent; retry movedHEAD. No handoff/state/COORD writes.",
+  "script_sha256": "42060b35ad6db082f1c580b98ea3b7b4dbf8f6df89df08a0a66743ebe50ec1d2",
+  "publisher_sha256": "db0c7237de2961f4cbbfc762124cbda7a4fc9d22c0055c542f1a4a7bfe505a15",
+  "parent_cas_publisher_sha256": "281315f1e03607d6d7c9d3f1ec109d22c2bf8a16405845082982aea8f155af9c"
+}
