@@ -9,7 +9,7 @@ Side rule used: B-side = B loses a fact P has or cannot express what P does; P-s
 | 2 | plain load from a scalar kernel pointer | 3 | 9 | P (rule of d29b5b8ead) |
 | 3 | divide by zero faults in P | 0 | 1 | P |
 | 4 | B frame above 512 bytes (write to R10 off -784..-1168) | 0 | 13 | B |
-| 5 | unsupported-helper arm reachable (`call unknown#-1`) | 0 | 5 | B (probable) |
+| 5 | return-address dispatch default arm reachable (`call unknown#-1`) | 0 | 5 | B |
 | 6 | llc stack limit | 0 | 1 | B |
 | 7 | 65537 jumps too complex | 0 | 1 | B (loop form) |
 
@@ -25,13 +25,13 @@ Verifier lines: BCC `54: (79) r4 = *(u64 *)(r3 +0)` / `R3 invalid mem access 'sc
 Construct: P's inlined kernel read (`kprog/x86/micro-prog/inline_probe.c`, `copy_from_kernel_nofault` semantics, address-range guard, exception-table fixup for every P load per `x86_load_sites` in native_link) where the source called `bpf_probe_read_kernel` or dereferenced a BTF pointer. After d29b5b8ead B models P's plain load with fault tolerance, and the stock verifier refuses a plain load from a scalar. Pointer provenance is also lost on the way (the saved `request` pointer is stored to and reloaded from the `.bss.kprog_stack` arena: `31: *(u64 *)(r8 +0) = r1` with R1=trusted_ptr_request, `44: r3 = *(u64 *)(r8 +0)` gives R3=scalar), which B-side tracking could keep, but with provenance lost the plain load is the faithful model of P. Finding about P: plain loads where the program had a fault-tolerant helper.
 
 ## 3. Divide by zero (P-side, 1)
-Tetragon `execve_rate`: `179: (55) if r4 != 0x0 goto pc+3 ; R4=0`, then `180: (b7) r0 = 0`, `181: (7b) *(u64 *)(r0 +0) = r0`, `R0 invalid mem access 'scalar'`. Source: `vendor/bpf/tetragon/bpf/process/bpf_rate.h` lines 94, 112, 140 (`time / interval`, `... / interval`) with `interval` read from a map. eBPF defines division by zero as 0; x86 `div` raises #DE, and B models that fault as a store through address 0. P is faithful to x86 where the eBPF program has a defined result (same kind as the signed update_min). Confidence: medium, the native compile of this division was not inspected.
+Tetragon `execve_rate`: `179: (55) if r4 != 0x0 goto pc+3 ; R4=0`, then `180: (b7) r0 = 0`, `181: (7b) *(u64 *)(r0 +0) = r0`, `R0 invalid mem access 'scalar'`. Source: `vendor/bpf/tetragon/bpf/process/bpf_rate.h` lines 94, 112, 140 (`time / interval`, `... / interval`) with `interval` read from a map. eBPF defines division by zero as 0; x86 `div` raises #DE, and B models that fault as a store through address 0. P is faithful to x86 where the eBPF program has a defined result (same kind as the signed update_min). Confidence: medium, the native compile of this division was not inspected. On arm64 `udiv` by zero returns 0, so arm64 P matches eBPF here; this is a real x86-only P-side difference (coordinator note, 2026-12-01).
 
 ## 4. B frame above 512 bytes (B-side, 13)
 Tetragon `execve_send` (`5: (7b) *(u64 *)(r10 -600) = r0` / `invalid write to stack R10 off=-600 size=8`) and 12 `generic_kprobe` variants (`1: (7b) *(u64 *)(r10 -1168) = r0`, -896, -784). The write is at insn 1 to 5 of B, an initializer of local state. P frames are 280 to 488 bytes (`X86_SIM_STACK_BYTES 488U`, 27 pointer cells); each stack word gets a ghost cell (`struct x86_sim_stack_value`, x86_sim_local_bpf.h:330, `X86_SIM_L_DECLARE_STACK_VALUES`), 16 bytes per cell kept in memory, so the B frame is about 2.4x the P frame and passes 512 once P uses more than about 200 bytes. llc runs with `-bpf-stack-size=4096`, which only lifts the compiler's check. B loses nothing P has; B needs a different cell storage (arena map or fewer cells). Generator place: stack value cells in x86_sim_local_bpf.h.
 
-## 5. Unsupported helper arm (B-side probable, 5)
-`generic_kprobe` x4 and `generic_retkprobe`: `3469: (85) call unknown#-1` / `invalid func unknown#-1` (retkprobe at 3040). Source of the call is the default arm `X86_SIM_L_UNSUPPORTED_HELPER()` (`__x86_sim_unsupported_helper`, x86_sim_local_bpf.h:3966, :4497) of the helper dispatch; every helper id in the program's call sites has a case in the switch (checked: tail_call, get_stackid, send_signal, probe_read_user, map_*, get_current_pid_tgid), so the arm stays reachable only where LLVM does not fold the dispatch. Not pinned to one call site; the next step is to read the helper id operand at that site in `trusted_x86.bpf.c`.
+## 5. Return-address dispatch default arm (B-side, 5; corrected 2026-12-01)
+`generic_kprobe` x4 (`call unknown#-1` at B insn 3469) and `generic_retkprobe` (insn 3040). The marker is `__x86_sim_unresolved_indirect_target()`, the default arm of the generated return dispatch `x86_sim_ret_dispatch_e6e` (emitted by `kprog/x86/micro-prog/generate_micro_sim_proofs.py` lines 1511-1550 and 2039-2042); the earlier reading as an unsupported-helper arm was wrong. Details in `group1-5-receipt.md`.
 
 ## 6. llc stack limit (B-side, 1)
 Tetragon `event_execve`: B generation fails in `llc-18` with the compiler's BPF stack limit message; same cell storage as group 4 on the largest program (2806 insns, many cells).
