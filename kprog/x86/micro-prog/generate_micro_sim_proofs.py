@@ -1878,7 +1878,8 @@ def render_program(name: str, insns: list[NativeInsn],
     stack_value_offsets = set()
     stack_bytes = check_definedness(all_insns, targets, exit_addr,
         sys.modules[__name__], return_sites=native_return_sites,
-        stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc)
+        stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
+        packet_abi=kind != "raw")
     if kind == "raw":
         if not program_section:
             raise ValueError("raw context requires its real BPF program section")

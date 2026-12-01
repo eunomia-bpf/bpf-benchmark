@@ -30,9 +30,70 @@ class State:
     opaque: dict[int, int]
     pointers: dict[int, int | bool | frozenset[ReturnAddress] | PointerAlternatives | None]
     constants: tuple[int | None, ...]
+    tags: tuple[int, ...] = ()
+
+# May-hold-tag analysis: per register, the set of simulator tags (bit n = tag
+# n of X86_SIM_TAG_*) its value may carry. A 64-bit store whose source can only
+# carry the scalar tag needs no ghost stack cell.
+TAG_SCALAR, TAG_ABI, TAG_PACKET, TAG_PACKET_END, TAG_STACK, TAG_MAP_VALUE, TAG_CODE = 1, 1 << 1, 1 << 2, 1 << 3, 1 << 4, 1 << 6, 1 << 8
+TAG_ALL = (1 << 9) - 1
+RMW_OPS = {'and', 'or', 'xor', 'add', 'sub', 'adc', 'sbb', 'shl', 'shr', 'sar', 'rol', 'ror', 'not', 'neg', 'inc', 'dec', 'bts', 'btr', 'btc'}
+# What a symbol-relative mov/lea can load: map pointer, map value, helper id or code address (or data).
+TAG_SYMBOL = TAG_SCALAR | 1 << 5 | TAG_MAP_VALUE | 1 << 7 | TAG_CODE
+
+class CellTags:
+    """Tags that stores may leave in stack cells: per exact offset, and for stores to unknown addresses."""
+    def __init__(self, by_offset=None, unknown=TAG_SCALAR):
+        self.by_offset = dict(by_offset or {})
+        self.unknown = unknown
+
+    def key(self):
+        return (tuple(sorted(self.by_offset.items())), self.unknown)
+
+    def add(self, location, tags):
+        if type(location) is int:
+            self.by_offset[location] = self.by_offset.get(location, TAG_SCALAR) | tags
+        elif isinstance(location, PointerAlternatives) and not location.external:
+            for offset in location.offsets:
+                self.add(offset, tags)
+        elif location is not False:
+            self.unknown |= tags
+
+    def everything(self):
+        result = self.unknown
+        for tags in self.by_offset.values():
+            result |= tags
+        return result
+
+    def read(self, location):
+        if type(location) is int:
+            result = self.unknown
+            for offset, tags in self.by_offset.items():
+                if abs(offset - location) < 8:
+                    result |= tags
+            return result
+        if isinstance(location, PointerAlternatives) and not location.external:
+            result = TAG_SCALAR
+            for offset in location.offsets:
+                result |= self.read(offset)
+            return result
+        return self.everything()
 
 def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None):
+                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True):
+    # The tags a stack cell may hold are a property of the whole program; rerun
+    # the dataflow until the tags stored anywhere stop growing.
+    stored = CellTags()
+    while True:
+        grown = CellTags(stored.by_offset, stored.unknown)
+        extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi)
+        if grown.key() == stored.key():
+            return extent
+        stored = grown
+
+def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
+                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi):
     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
     index = {reg: i for i, reg in enumerate(regs)}
 
@@ -49,10 +110,15 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
     defined[ri('rdi')[0]] = defined[rsp] = FULL
     aliases[ri('rdi')[0]], aliases[rsp] = (False, 0)
     outer_return = frozenset({ReturnAddress((), None)})
-    initial = State(tuple(defined), tuple(aliases), 0, {}, {0: outer_return}, (None,) * len(regs))
+    # X86_SIM_L_DECLARE_REG starts every register as an unspecified scalar; the
+    # entry sets the ABI tag on rdi and rsp addresses the private stack.
+    tags0 = [TAG_SCALAR] * len(regs)
+    tags0[ri('rdi')[0]], tags0[rsp] = (TAG_ABI, TAG_STACK | TAG_SCALAR)
+    initial = State(tuple(defined), tuple(aliases), 0, {}, {0: outer_return}, (None,) * len(regs), tuple(tags0))
     states = {((), insns[0].addr): initial}
     queue = deque(states)
     lowest_stack = 0
+    caller_saved_regs = {ri(r)[0] for r in CALLER_SAVED} | {index['X86_XMM0']}
 
     def same(a, b):
         return type(a) is type(b) and a == b
@@ -101,7 +167,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
         opaque = {p: a.opaque.get(p, 255) & b.opaque.get(p, 255) for p in a.opaque.keys() | b.opaque.keys()}
         opaque = {p: v for p, v in opaque.items() if v != 255}
         pointers = {p: joined_pointer(a.pointers.get(p, False), b.pointers.get(p, False), widen) for p in a.pointers.keys() | b.pointers.keys()}
-        return State(tuple((x & y for x, y in zip(a.defined, b.defined))), tuple((joined_pointer(x, y, widen) for x, y in zip(a.aliases, b.aliases))), a.flags & b.flags, opaque, pointers, tuple((x if x == y else None for x, y in zip(a.constants, b.constants))))
+        return State(tuple((x & y for x, y in zip(a.defined, b.defined))), tuple((joined_pointer(x, y, widen) for x, y in zip(a.aliases, b.aliases))), a.flags & b.flags, opaque, pointers, tuple((x if x == y else None for x, y in zip(a.constants, b.constants))), tuple((x | y for x, y in zip(a.tags, b.tags))))
 
     def push(context, addr, state, backedge=False):
         nonlocal lowest_stack
@@ -145,7 +211,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 returned_alias[rsp] += 8
                 push(destination.context, destination.target, State(
                     state.defined, tuple(returned_alias), state.flags,
-                    state.opaque, state.pointers, state.constants))
+                    state.opaque, state.pointers, state.constants, state.tags))
 
     while queue:
         context, addr = queue.popleft()
@@ -158,6 +224,26 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
         opaque, pointers = (dict(incoming.opaque), dict(incoming.pointers))
         flags = incoming.flags
         constants = list(incoming.constants)
+        tg = list(incoming.tags)
+        mem_location = {}
+
+        def tag_of(operand):
+            parsed = ri(operand)
+            return incoming.tags[parsed[0]] if parsed else TAG_SCALAR
+
+        def loaded_tags(operand):
+            if insn.reloc_symbol is not None:
+                return TAG_ALL
+            base, ix, _, _ = decode.parse_mem_terms(operand)
+            base_tags = (incoming.tags[index[base]] if base != 'X86_REG_NONE' else TAG_SCALAR) | (
+                incoming.tags[index[ix]] if ix != 'X86_REG_NONE' else TAG_SCALAR)
+            result = TAG_SCALAR
+            if base_tags & TAG_STACK:
+                result |= stored_tags.read(mem_location.get(operand))
+            # Only XDP and skb contexts hand out packet pointers; a raw context loads scalars.
+            if base_tags & TAG_ABI and packet_abi:
+                result |= TAG_PACKET | TAG_PACKET_END
+            return result
 
         def shift_count(operand, width):
             if decode.is_int(operand):
@@ -175,6 +261,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
             if parsed is None:
                 return
             reg, width, shift = parsed
+            tg[reg] = TAG_ALL
             if value is None:
                 value = (1 << width) - 1
             lane = (1 << width) - 1 << shift
@@ -228,12 +315,20 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
         def read_memory(operand, width):
             return read_alias(address(operand), width)
 
-        def store(operand, width, value=FULL, pointer=False):
+        def store(operand, width, value=FULL, pointer=False, src_tags=None):
             location = address(operand)
+            if src_tags is None:
+                # Arithmetic on memory leaves a value; every other store form
+                # (xchg, xadd, string moves) may move a tagged value.
+                src_tags = TAG_SCALAR if op in RMW_OPS or op.startswith('set') else TAG_ALL
+                for arg in args:
+                    src_tags |= tag_of(arg) if ri(arg) else TAG_SCALAR
             # Only full-width stores can create ghost-cache facts. Track
             # destinations regardless of the source's coarse alias class.
             immediate_store = op in {'mov', 'movabs'} and decode.is_int(args[1])
-            if stack_value_offsets is not None and width == 64 and not immediate_store:
+            if width == 64 and not immediate_store:
+                stored_out.add(location, src_tags)
+            if stack_value_offsets is not None and width == 64 and not immediate_store and src_tags & ~TAG_SCALAR:
                 if type(location) is int:
                     stack_value_offsets.add(location)
                 elif isinstance(location, PointerAlternatives):
@@ -266,7 +361,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 pointers[location] = pointer
         for arg in args:
             if decode.is_mem(arg) and op not in {'lea', 'nop', 'data16', 'cs'}:
-                address(arg)
+                mem_location[arg] = address(arg)
         if insn.map_table is not None:
             write(args[0], FULL, pointer=False)
         elif op in {'mov', 'movabs', 'movzx', 'movsx', 'movsxd', 'movaps', 'movups', 'movbe'}:
@@ -302,7 +397,8 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 value = mask(incoming, args[1])
                 if op == 'movbe':
                     value = int.from_bytes((value & (1 << width) - 1).to_bytes(width // 8, 'little'), 'big')
-                store(args[0], width, value, incoming.aliases[src[0]] if src and op != 'movbe' else False)
+                store(args[0], width, value, incoming.aliases[src[0]] if src and op != 'movbe' else False,
+                      tag_of(args[1]) if op != 'movbe' else TAG_SCALAR)
         elif op == 'lea':
             location = address(args[1])
             write(args[0], FULL, location)
@@ -320,6 +416,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 else:
                     opaque.pop(at + j, None)
             pointers[at] = pointer
+            stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
         elif op == 'pop':
             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
             size = 2 if width == 16 else 8
@@ -562,7 +659,56 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
         # unknown; it must never justify dropping cache destinations.
         if stack_value_offsets is not None and type(alias[rsp]) is not int:
             stack_value_offsets.add(None)
-        state = State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants))
+        # Tags of the register an instruction wrote. write() set every written
+        # register to any-tag; the forms below have exact tag rules in the
+        # simulator (a 32/64-bit value write stores the scalar tag, 8/16-bit
+        # writes keep the old tag, pointer arithmetic and copies keep the tag).
+        dst = ri(args[0]) if args else None
+        if dst is not None and not insn.map_table and insn.reloc_symbol is not None and \
+                op in {'mov', 'movabs', 'lea'} and len(args) == 2:
+            tg[dst[0]] = TAG_SYMBOL if dst[1] == 64 else TAG_SCALAR if dst[1] == 32 else incoming.tags[dst[0]] | TAG_SCALAR
+        elif dst is not None and not insn.map_table and insn.reloc_symbol is None:
+            old = incoming.tags[dst[0]]
+            if op in {'mov', 'movabs', 'movzx', 'movsx', 'movsxd'} and len(args) == 2:
+                src = ri(args[1])
+                copy = op in {'mov', 'movabs'} and dst[1] == 64
+                if decode.is_int(args[1]):
+                    new = TAG_SCALAR
+                elif src:
+                    new = incoming.tags[src[0]] if copy and src[1] == 64 else TAG_SCALAR
+                elif decode.is_mem(args[1]):
+                    new = loaded_tags(args[1]) if copy else TAG_SCALAR
+                else:
+                    new = TAG_ALL
+                # xmm0 holds a 128-bit value; moves through it may carry any tag.
+                tg[dst[0]] = TAG_ALL if dst[1] == 128 else new if dst[1] >= 32 else old | new
+            elif op == 'xor' and len(args) == 2 and args[0] == args[1]:
+                tg[dst[0]] = TAG_SCALAR
+            elif op in {'and', 'or', 'xor', 'add', 'sub', 'shl', 'shr', 'sar', 'inc', 'dec', 'neg', 'not'}:
+                new = old
+                for arg in args[1:]:
+                    new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR
+                tg[dst[0]] = new
+            elif op == 'lea' and len(args) == 2:
+                # A 64-bit lea keeps the tag of its base or index register; a
+                # narrower one is a scalar value write.
+                base, ix, _, _ = decode.parse_mem_terms(args[1])
+                new = TAG_SCALAR
+                for reg in (base, ix):
+                    new |= incoming.tags[index[reg]] if reg != 'X86_REG_NONE' else TAG_SCALAR
+                tg[dst[0]] = new if dst[1] == 64 else TAG_SCALAR if dst[1] == 32 else old | TAG_SCALAR
+            elif op == 'pop' and len(args) == 1:
+                # The popped value is whatever a cell holds.
+                width = insn.stack_width or dst[1]
+                tg[dst[0]] = (stored_tags.read(incoming.aliases[rsp]) | TAG_SCALAR) if width == 64 else old | TAG_SCALAR
+            elif op in {'imul', 'andn', 'popcnt', 'bzhi', 'shlx', 'shrx', 'sarx', 'rorx'}:
+                new = old
+                for arg in args[1:] if op != 'imul' or len(args) == 2 else args:
+                    new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR
+                tg[dst[0]] = new
+            elif op.startswith('set') and op in decode.CC_AUX:
+                tg[dst[0]] = old | TAG_SCALAR
+        state = State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants), tuple(tg))
         next_pc = following.get(addr)
         direct = insn.reloc_target if insn.reloc_target is not None else decode.branch_target(args[0]) if args else None
         if op == 'call' or (op == 'jmp' and decode.is_helper_symbol(insn.reloc_symbol)):
@@ -583,7 +729,8 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 bits[index['X86_XMM0']] = 0
                 alias[index['X86_XMM0']] = None
                 constants[index['X86_XMM0']] = None
-                push(context, next_pc, State(tuple(bits), tuple(alias), 0, opaque, pointers, tuple(constants)))
+                tg = [TAG_ALL if n in caller_saved_regs else t for n, t in enumerate(tg)]
+                push(context, next_pc, State(tuple(bits), tuple(alias), 0, opaque, pointers, tuple(constants), tuple(tg)))
                 continue
             choices = targets.get(addr, ())
             names = [helper_idents()[v] for kind, v in choices if kind == 'scalar']
@@ -605,6 +752,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 arg_regs = ('rdi', 'rsi', 'rdx', 'rcx', 'r8')
                 for name in names:
                     written, saved = (dict(state.opaque), dict(state.pointers))
+                    copy_precise = False
                     effect = HELPER_FULL_WRITES.get(name)
                     if effect is not None:
                         dst, size = (ri(arg_regs[n])[0] for n in effect)
@@ -622,13 +770,28 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                                         if origin <= p < origin + length:
                                             target = start + p - origin
                                             written[target] = written.get(target, 255) & v
+                                if origins and not (isinstance(source, PointerAlternatives) and source.external):
+                                    # The cells copied out of [origin, origin + length) land in the destination range.
+                                    copied = TAG_SCALAR
+                                    for origin in origins:
+                                        for offset, tags in stored_tags.by_offset.items():
+                                            if origin - 8 < offset < origin + length:
+                                                copied |= tags
+                                    for offset in range(start // 8 * 8, end, 8):
+                                        stored_out.add(offset, copied)
+                                    copy_precise = True
                                 if len(origins) == 1 and (not (isinstance(source, PointerAlternatives) and source.external)):
                                     origin = next(iter(origins))
                                     saved.update({start + p - origin: v for p, v in state.pointers.items() if origin <= p and p + 8 <= origin + length})
                                 elif origins:
                                     for n in range(max(0, length - 7)):
                                         saved[start + n] = None
-                    effects.append(State(state.defined, state.aliases, state.flags, written, saved, state.constants))
+                    if not copy_precise and (name == 'memcpy' or name in HELPER_COPY_SOURCES and
+                            incoming.tags[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] & TAG_STACK and
+                            incoming.aliases[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] is not False):
+                        # Cells copied out of the stack land at offsets no store named.
+                        stored_out.unknown |= stored_out.everything()
+                    effects.append(State(state.defined, state.aliases, state.flags, written, saved, state.constants, state.tags))
                 effect = effects[0]
                 for branch in effects[1:]:
                     effect = joined(effect, branch)
@@ -643,7 +806,13 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 bits[rax] = FULL
                 alias[rax] = False
                 constants[rax] = None
-                after_helper = State(tuple(bits), tuple(alias), 0, opaque, pointers, tuple(constants))
+                # A helper returns a scalar or a map-value pointer in rax and
+                # clobbers the other caller-saved registers with the scalar tag
+                # (X86_SIM_L_HELPER_REGISTER_CLOBBERS); memcpy/memset keep any tag.
+                helper_call = all(name not in {'memcpy', 'memset'} for name in names)
+                tg = [(TAG_SCALAR if helper_call else TAG_ALL) if n in caller_saved_regs else t for n, t in enumerate(tg)]
+                tg[rax] = TAG_SCALAR | TAG_MAP_VALUE if helper_call else TAG_ALL
+                after_helper = State(tuple(bits), tuple(alias), 0, opaque, pointers, tuple(constants), tuple(tg))
                 if op == 'jmp':
                     return_from(after_helper)
                 else:
@@ -666,7 +835,8 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                     for j in range(8):
                         opaque.pop(alias[rsp] + j, None)
                     pointers[alias[rsp]] = frozenset({ReturnAddress(context, next_pc)})
-                push(child, target, State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants)))
+                stored_out.add(alias[rsp] if type(alias[rsp]) is int else None, TAG_CODE)
+                push(child, target, State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants), tuple(tg)))
         elif op == 'ret':
             return_from(state)
         elif op == 'jmp':
