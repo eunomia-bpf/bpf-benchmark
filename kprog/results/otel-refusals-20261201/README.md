@@ -111,3 +111,28 @@ OTel: 14 verdicts, 2 accepted (was 1): tracepoint__sched_process_free passes
 (context displacement); the two 'modified context pointer' refusals are gone;
 custom__generic now ends in the scalar class; the four arena-base refusals
 remain in this image (the rule is later). Raw runs: /var/tmp/kprog-tmp/packet/replay2.
+
+## Replay at 6ecb944f6c (x86, 07:44-08:10Z)
+
+Image bpf-benchmark/kprog:current ec7a49bad10b (07:39Z; its packaged
+packet_bounds_ir.cpp equals 6ecb944f6c, so it carries 37c0b2625a, 167f1ee044
+and the jiffies rule); guest tar regen-ec7a49b.image.tar (config c5f886545326),
+4 vCPU, 16 GB, CPUs 0-7, one 10 s sample.
+
+Cilium, 135 programs: 56 -> 73 accepted; packet refusals 27 (unchanged);
+"invalid mem access 'scalar'" 52 -> 35. Flipped: tail_handle_snat_fwd_ipv4,
+tail_ipv4_ct_egress, tail_ipv4_ct_ingress, tail_nodeport_rev_dnat_ipv4,
+cil_lxc_policy (the jiffies group). Still refused: cil_from_host,
+cil_from_netdev, cil_to_netdev (packet; their compare of the u8 config
+threshold against len - data_len is not among the lowered predicates: the
+generator lowers one predicate elsewhere in the entry and leaves
+`w3 > w4` unguarded; the headlen operands reach it through register copies
+(`r7 = r6; w4 = w7; w4 -= w2`)); tail_handle_ipv4_from_netdev
+(a store to address 0 at the end of an entry, the P null-dereference path),
+tail_nodeport_nat_ingress_ipv4, tail_ipv4_policy, tail_ipv4_to_endpoint,
+tail_nodeport_nat_egress_ipv4, tail_handle_ipv4, tail_handle_ipv4_cont
+(kernel pointer chains, P-side).
+OTel, 14 programs: 2 -> 6 accepted. The four arena-base programs
+(perf_unwind_native, hotspot, v8, dotnet) now pass; the rest are the scalar
+group (5), the 568-byte frame, and perf_go_labels' unbounded index.
+Raw runs: /var/tmp/kprog-tmp/packet/replay3.
