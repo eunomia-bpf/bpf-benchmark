@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T06:01:54.281093+00:00",
+  "collected": "2026-12-01T07:11:35.136459+00:00",
   "launch": {
     "launched": "2026-12-01T05:09:10Z",
     "pid": 54961,
@@ -49,8 +49,8 @@
       "requests_without_verdict": 1
     },
     "tracee": {
-      "passed": 2,
-      "total": 15,
+      "passed": 3,
+      "total": 35,
       "state": "running",
       "entry_exit_codes": [],
       "result_present": false,
@@ -58,21 +58,32 @@
         "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710"
       ],
       "top_failure_classes": {
-        "modified context pointer": 6,
-        "stack access": 6,
-        "scalar provenance": 1
+        "stack access": 16,
+        "modified context pointer": 10,
+        "scalar provenance": 5,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/request.native.o\", \"--symbol\", \"tracepoint__sched__sched_process_fork\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\\n\"}": 1
       },
       "last_verifier_line_counts": {
-        "dereference of modified ctx ptr R2 off=112 disallowed": 3,
-        "invalid write to stack R10 off=-704 size=8": 2,
+        "invalid write to stack R10 off=-704 size=8": 7,
+        "dereference of modified ctx ptr R2 off=112 disallowed": 6,
+        "R2 invalid mem access 'scalar'": 2,
         "dereference of modified ctx ptr R9 off=8 disallowed": 1,
         "dereference of modified ctx ptr R1 off=8 disallowed": 1,
         "invalid write to stack R10 off=-688 size=8": 1,
-        "R2 invalid mem access 'scalar'": 1,
         "dereference of modified ctx ptr R2 off=8 disallowed": 1,
         "invalid write to stack R10 off=-736 size=8": 1,
         "invalid write to stack R10 off=-560 size=8": 1,
-        "invalid write to stack R10 off=-576 size=8": 1
+        "invalid write to stack R10 off=-576 size=8": 1,
+        "invalid write to stack R10 off=-720 size=8": 1,
+        "invalid write to stack R10 off=-712 size=8": 1,
+        "invalid write to stack R10 off=-664 size=8": 1,
+        "{\"command\": [\"/usr/local/bin/native-link\", \"--input\", \"/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/request.native.o\", \"--symbol\", \"tracepoint__sched__sched_process_fork\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\\n\"}": 1,
+        "dereference of modified ctx ptr R7 off=8 disallowed": 1,
+        "R6 invalid mem access 'scalar'": 1,
+        "invalid write to stack R10 off=-584 size=8": 1,
+        "R1 invalid mem access 'scalar'": 1,
+        "invalid write to stack R10 off=-1000 size=8": 1,
+        "R3 invalid mem access 'scalar'": 1
       },
       "parse_errors": [],
       "requests_without_verdict": 1
@@ -355,54 +366,18 @@
       "state": "segment completed without an emitted verdict"
     },
     {
-      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI",
+      "evidence": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-wKIw5J",
       "metadata": {
         "version": 1,
         "prog_type": 2,
         "kernel_kfunc_context": false,
         "maps": [
           {
-            "name": "binary_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "cgroup_id_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "comm_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
             "name": "config_map",
             "map_type": 2,
             "key_size": 4,
             "value_size": 272,
             "max_entries": 1,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "containers_map",
-            "map_type": 1,
-            "key_size": 4,
-            "value_size": 1,
-            "max_entries": 10240,
             "map_flags": 0,
             "value_offset": null
           },
@@ -425,47 +400,47 @@
             "value_offset": null
           },
           {
-            "name": "events_map_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
+            "name": "ksymbols_map",
+            "map_type": 1,
+            "key_size": 64,
+            "value_size": 8,
+            "max_entries": 1024,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "generic_sys_exit_tails",
-            "map_type": 3,
+            "name": "last_module_insert_time",
+            "map_type": 2,
+            "key_size": 4,
+            "value_size": 19,
+            "max_entries": 1,
+            "map_flags": 1024,
+            "value_offset": 8
+          },
+          {
+            "name": "logs",
+            "map_type": 4,
             "key_size": 4,
             "value_size": 4,
-            "max_entries": 794,
+            "max_entries": 1024,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "mnt_ns_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
+            "name": "logs_count",
+            "map_type": 1,
+            "key_size": 88,
+            "value_size": 16,
+            "max_entries": 4096,
             "map_flags": 0,
             "value_offset": null
           },
           {
-            "name": "pid_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "pid_ns_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
+            "name": "modules_map",
+            "map_type": 1,
+            "key_size": 8,
+            "value_size": 1,
+            "max_entries": 660,
             "map_flags": 0,
             "value_offset": null
           },
@@ -479,11 +454,11 @@
             "value_offset": null
           },
           {
-            "name": "process_tree_map_version",
-            "map_type": 13,
-            "key_size": 2,
+            "name": "prog_array",
+            "map_type": 3,
+            "key_size": 4,
             "value_size": 4,
-            "max_entries": 64,
+            "max_entries": 15,
             "map_flags": 0,
             "value_offset": null
           },
@@ -506,13 +481,13 @@
             "value_offset": null
           },
           {
-            "name": "sys_32_to_64_map",
-            "map_type": 1,
+            "name": "start_scan_time_init_shown_mods",
+            "map_type": 2,
             "key_size": 4,
-            "value_size": 4,
-            "max_entries": 1024,
-            "map_flags": 0,
-            "value_offset": null
+            "value_size": 19,
+            "max_entries": 1,
+            "map_flags": 1024,
+            "value_offset": 0
           },
           {
             "name": "task_info_map",
@@ -520,24 +495,6 @@
             "key_size": 4,
             "value_size": 200,
             "max_entries": 10240,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "uid_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
-            "map_flags": 0,
-            "value_offset": null
-          },
-          {
-            "name": "uts_ns_filter_version",
-            "map_type": 13,
-            "key_size": 2,
-            "value_size": 4,
-            "max_entries": 64,
             "map_flags": 0,
             "value_offset": null
           }
@@ -550,19 +507,19 @@
       },
       "recent_files": [
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/source.bpf.o",
-          "bytes": 19896,
-          "mtime": "2026-12-01T06:01:29.689553+00:00"
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-wKIw5J/source.bpf.o",
+          "bytes": 106744,
+          "mtime": "2026-12-01T07:01:27.581422+00:00"
         },
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/metadata.json",
-          "bytes": 2764,
-          "mtime": "2026-12-01T06:01:29.692164+00:00"
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-wKIw5J/metadata.json",
+          "bytes": 1978,
+          "mtime": "2026-12-01T07:01:27.583422+00:00"
         },
         {
-          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-LgMluI/cache.log",
+          "path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_055639_849710/details/shim-logs/kprog-verdicts/post-wKIw5J/cache.log",
           "bytes": 0,
-          "mtime": "2026-12-01T06:01:29.692553+00:00"
+          "mtime": "2026-12-01T07:01:27.584422+00:00"
         }
       ],
       "app": "tracee",

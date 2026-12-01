@@ -51,3 +51,23 @@ tracee	trace_ret_ptrac	222	False	0	stack access	invalid write to stack R10 off=-
 tracee	trace_process_v	224	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
 tracee	trace_ret_proce	226	False	0	stack access	invalid write to stack R10 off=-704 size=8
 tracee	trace_arch_prct	228	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
+tracee	trace_ret_arch_	230	False	0	stack access	invalid write to stack R10 off=-704 size=8
+tracee	trace_dup	232	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
+tracee	trace_ret_dup	234	False	0	stack access	invalid write to stack R10 off=-704 size=8
+tracee	trace_dup2	236	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
+tracee	trace_ret_dup2	238	False	0	stack access	invalid write to stack R10 off=-704 size=8
+tracee	trace_dup3	240	False	0	modified context pointer	dereference of modified ctx ptr R2 off=112 disallowed
+tracee	trace_ret_dup3	242	False	0	stack access	invalid write to stack R10 off=-704 size=8
+tracee	syscall__execve	244	False	0	stack access	invalid write to stack R10 off=-704 size=8
+tracee	syscall__execve	246	False	0	stack access	invalid write to stack R10 off=-720 size=8
+tracee	syscall__execve	248	False	0	stack access	invalid write to stack R10 off=-712 size=8
+tracee	syscall__execve	250	False	0	stack access	invalid write to stack R10 off=-664 size=8
+tracee	sys_dup_exit_ta	252	False	0	scalar provenance	R2 invalid mem access 'scalar'
+tracee	tracepoint__sch	254	False	0	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/request.native.o", "--symbol", "tracepoint__sched__sched_process_fork", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\n"}	{"command": ["/usr/local/bin/native-link", "--input", "/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/request.native.o", "--symbol", "tracepoint__sched__sched_process_fork", "--mode", "proof", "--preserve-entry-abi", "--output", "/artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o"], "returncode": 0, "stdout": "", "stderr": "native-link: entry=tracepoint__sched__sched_process_fork (14957 bytes), 1 reachable symbol(s) total\n  - tracepoint__sched__sched_process_fork (vaddr 0x0, 14957 bytes) [entry]\nnative-link: wrote proof object 14997 bytes, 213 reloc(s) -> /artifacts/user/post-b-cache/.build-aac93113023d6c32a9588bfab1e590f6d02a2985458d3e79ffea54c86e9fe57f-km30pr2_/generated/trusted_x86.proof.o\n"}
+tracee	sched_process_f	256	False	0	modified context pointer	dereference of modified ctx ptr R7 off=8 disallowed
+tracee	lkm_seeker_modt	258	False	0	scalar provenance	R6 invalid mem access 'scalar'
+tracee	heartbeat_captu	260	True	261	accepted	
+tracee	uprobe_lkm_seek	263	False	0	stack access	invalid write to stack R10 off=-584 size=8
+tracee	uprobe_lkm_seek	265	False	0	scalar provenance	R1 invalid mem access 'scalar'
+tracee	lkm_seeker_kset	267	False	0	stack access	invalid write to stack R10 off=-1000 size=8
+tracee	lkm_seeker_mod_	269	False	0	scalar provenance	R3 invalid mem access 'scalar'

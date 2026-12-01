@@ -22,6 +22,7 @@ def klass(v):
   if re.search(pattern,line):return label
  return line
 runs=sorted(p for p in (ROOT/'corpus/results').glob('x86_kvm_corpus_*') if p.name[len('x86_kvm_corpus_'):len('x86_kvm_corpus_')+15]>=stamp)
+runs=[r for r in runs if '062614' not in r.name and '062312' not in r.name and any(list((r/'details/shim-logs').glob(x+'*post_rejit.log')) for x in ('tetragon','tracee','katran'))]
 checktext=capture(RAW/'logs/check.log').decode(errors='replace')
 for alias,app,mode in order:
  entries=sorted((RAW/'logs').glob('*check-'+app+('_'+mode if mode else '')+'.log'));rows=[];app_runs=[];result_present=False;parse_errors=[]
