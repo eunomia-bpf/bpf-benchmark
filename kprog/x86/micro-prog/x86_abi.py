@@ -660,6 +660,9 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                 at = alias[rsp]
                 alias[rsp] = at - 8 if type(at) is int else None
                 if type(alias[rsp]) is int:
+                    if stack_value_offsets is not None:
+                        # The pushed return address keeps a CODE-tagged ghost cell.
+                        stack_value_offsets.add(alias[rsp])
                     for j in range(8):
                         opaque.pop(alias[rsp] + j, None)
                     pointers[alias[rsp]] = frozenset({ReturnAddress(context, next_pc)})

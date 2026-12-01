@@ -505,16 +505,13 @@ x86_sim_inline_condition(const struct x86_sim_inline_bindings *__x86_bind, __u8 
 static __always_inline __attribute__((nodebug)) void
 x86_sim_inline_call(const struct x86_sim_inline_bindings *__x86_bind, __u64 address)
 {
-    __x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, -8);
-    X86_SIM_L_STACK_WRITE((__s64)(long)__x86_rsp.ptr, X86_WIDTH_64, address);
+    X86_SIM_L_CALL_PUSH(address);
 }
 
 static __always_inline __attribute__((nodebug)) void
 x86_sim_inline_subret(const struct x86_sim_inline_bindings *__x86_bind)
 {
-    __x86_sim_ret_addr = X86_SIM_L_STACK_READ((__s64)(long)__x86_rsp.ptr, X86_WIDTH_64);
-    __x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, +8);
-    X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - 8);
+    X86_SIM_L_RET_POP();
 }
 
 static __always_inline __attribute__((nodebug)) __u32

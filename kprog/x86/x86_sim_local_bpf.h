@@ -4507,27 +4507,24 @@ extern void __x86_sim_unsupported_helper(void)
 		return (__u32)X86_SIM_L_READ_REG(X86_RAX);                 \
 	} while (0)
 
-#define X86_SIM_X86_CALL(LABEL, RETURN_ADDR)                               \
-	do {                                                               \
-		__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, -8);                \
-		X86_SIM_L_STACK_WRITE((__s64)(long)__x86_rsp.ptr, X86_WIDTH_64,\
-				      (RETURN_ADDR));                     \
-		goto LABEL;                                               \
-	} while (0)
+/* The pushed return address keeps a local CODE-tagged representative next to
+ * its bytes in the private stack arena. The stock verifier gives every read of
+ * the arena an unknown scalar, so a return dispatch that reads only the bytes
+ * keeps its invalid-target arm reachable. Any overwrite or partial write of the
+ * word erases the representative through X86_SIM_L_STACK_WRITE and the other
+ * stack-value erasers, and the return then reads the bytes as before. */
+#define X86_SIM_L_CALL_PUSH(RETURN_ADDR)                                   	do {                                                               		__u64 __x86_call_return = (__u64)(RETURN_ADDR);            		__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, -8);   		X86_SIM_L_STACK_WRITE((__s64)(long)__x86_rsp.ptr, X86_WIDTH_64,				      __x86_call_return);                 		X86_SIM_L_STACK_VALUES_SAVE(                               			X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), 			X86_WIDTH_64, (void *)(long)__x86_call_return,     			X86_SIM_TAG_CODE);                                 	} while (0)
+
+#define X86_SIM_L_RET_POP()                                                	do {                                                               		__x86_sim_ret_addr = X86_SIM_L_STACK_READ(                 			(__s64)(long)__x86_rsp.ptr, X86_WIDTH_64);         		struct x86_sim_stack_value __x86_ret_value =               			X86_SIM_L_STACK_VALUES_READ(                       				X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr),				X86_WIDTH_64);                             		if (__x86_ret_value.tag == X86_SIM_TAG_CODE)               			__x86_sim_ret_addr = (__u64)(long)__x86_ret_value.pointer;		__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, +8);   		X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - 8);   	} while (0)
+
+#define X86_SIM_X86_CALL(LABEL, RETURN_ADDR)                               	do {                                                               		X86_SIM_L_CALL_PUSH(RETURN_ADDR);                          		goto LABEL;                                               	} while (0)
 
 /* Code addresses use linked-code offsets, in a namespace distinct from helper
  * numbers. MOV/CMOV preserve this representation through ordinary 64-bit copies. */
 #define X86_SIM_X86_CODE_ADDRESS(DST, ADDRESS)                              \
 	X86_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)(ADDRESS), X86_SIM_TAG_CODE)
 
-#define X86_SIM_X86_SUB_RET(DISPATCH_LABEL)                                \
-	do {                                                               \
-		__x86_sim_ret_addr = X86_SIM_L_STACK_READ(                 \
-			(__s64)(long)__x86_rsp.ptr, X86_WIDTH_64);         \
-		__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, +8); \
-            X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - 8);                \
-		goto DISPATCH_LABEL;                                      \
-	} while (0)
+#define X86_SIM_X86_SUB_RET(DISPATCH_LABEL)                                	do {                                                               		X86_SIM_L_RET_POP();                                       		goto DISPATCH_LABEL;                                      	} while (0)
 
 #define X86_SIM_X86_JMP(CURRENT, TARGET, LABEL)                             \
 	do {                                                               \
