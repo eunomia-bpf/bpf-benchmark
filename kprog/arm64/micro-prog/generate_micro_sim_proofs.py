@@ -923,6 +923,7 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: set[int]):
     uninterrupted entry prefix is considered: no changed X0, external store,
     helper, or alternate incoming edge may invalidate that relation.
     """
+    context_aliases = {"ARM64_X0"}
     for index, insn in enumerate(insns):
         op, args = insn.mnemonic, insn.operands
         if insn.addr in incoming:
@@ -933,7 +934,7 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: set[int]):
                     not all(re.fullmatch(r"w(?:[0-9]|[12][0-9]|30)", r)
                             for r in pair.operands[:2]) or
                     pair.operands[0] == pair.operands[1] or
-                    parse_mem(pair.operands, 2) != MemRef("ARM64_X0", "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0) or
+                    parse_mem(pair.operands, 2) not in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0) for base in context_aliases} or
                     sub.mnemonic != "sub" or
                     sub.operands != (pair.operands[0], *pair.operands[:2]) or
                     cmp.mnemonic != "cmp" or len(cmp.operands) != 2 or
@@ -948,7 +949,7 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: set[int]):
             load = next((i for i in insns if i.addr == load_addr), None)
             if (not 0 < size < 2**32 or load is None or load.mnemonic != "ldr" or
                     len(load.operands) != 2 or not re.fullmatch(r"x(?:[0-9]|[12][0-9]|30)", load.operands[0]) or
-                    parse_mem(load.operands, 1) != MemRef("ARM64_X0", "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) or
+                    parse_mem(load.operands, 1) not in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) for base in context_aliases} or
                     load_addr + 4 not in {i.addr for i in insns}):
                 return None
             return insn.addr, size, at_least, load_addr, reg_const(load.operands[0])
@@ -966,11 +967,24 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: set[int]):
         for position, arg in enumerate(args):
             if arg.startswith("["):
                 mem = parse_mem(args, position)
-                if mem.flags and mem.base == "ARM64_X0":
+                if mem.flags and mem.base in context_aliases:
                     return None
                 if op in {"str", "stur", "stp"} and (
                         mem.base != "ARM64_SP" or mem.index != "ARM64_REG_NONE"):
                     return None
+        # Only a full-width register move preserves context identity. Kill
+        # aliases on every explicit write; narrow moves and arithmetic do not
+        # establish one. The prefix's no-call/no-store/no-other-entry contract
+        # still applies, including before the alias was established.
+        copied_context = (op == "mov" and len(args) == 2 and
+                          args[0].startswith("x") and args[1].startswith("x") and
+                          reg_const(args[1]) in context_aliases)
+        if op not in {"str", "stur", "stp", "cmp"}:
+            for register in writes:
+                if re.fullmatch(r"[xw](?:[0-9]|[12][0-9]|30)", register):
+                    context_aliases.discard(reg_const(register))
+            if copied_context:
+                context_aliases.add(reg_const(args[0]))
     return None
 
 
