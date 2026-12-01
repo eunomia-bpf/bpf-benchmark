@@ -345,6 +345,53 @@ static unsigned launder_arena_indices(Module &module) {
   }
   return addresses.size();
 }
+// P tests a 16-bit field by its high bits, "(x & 0xff00) <= 0x7c00", and then
+// uses x itself as a map index. The verifier bounds the masked copy only, so
+// the later x + base is an unbounded map-value offset. For a contiguous mask
+// M = 2^n - 2^k and a constant K that is a multiple of 2^k, (x & M) cmp K is
+// the same predicate as (x & (2^n - 1)) cmp (K | (2^k - 1)) for ule/ugt, and
+// as (x & (2^n - 1)) cmp K for ult/uge. The rewritten test is on the low-bit
+// window, the value the field uses, so the verifier bounds that register.
+static unsigned widen_high_mask_compares(Module &module) {
+  SmallVector<ICmpInst *,16> compares;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *compare=dyn_cast<ICmpInst>(&instruction);
+    if (!compare || !compare->getOperand(0)->getType()->isIntegerTy()) continue;
+    auto predicate=compare->getPredicate();
+    if (predicate!=ICmpInst::ICMP_ULT && predicate!=ICmpInst::ICMP_ULE &&
+        predicate!=ICmpInst::ICMP_UGT && predicate!=ICmpInst::ICMP_UGE) continue;
+    auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
+    auto *mask=dyn_cast<BinaryOperator>(compare->getOperand(0));
+    if (!constant || !mask || mask->getOpcode()!=Instruction::And) continue;
+    auto *bits=dyn_cast<ConstantInt>(mask->getOperand(1));
+    if (!bits || bits->getBitWidth()>64) continue;
+    uint64_t m=bits->getZExtValue(),k=constant->getZExtValue();
+    if (!m) continue;
+    unsigned low=__builtin_ctzll(m);
+    if (!low) continue;
+    uint64_t span=m>>low;
+    if (span&(span+1)) continue;      // not one contiguous run of ones
+    if (k&((1ULL<<low)-1)) continue;  // K is not a multiple of 2^k
+    compares.push_back(compare);
+  }
+  for (auto *compare:compares) {
+    auto *mask=cast<BinaryOperator>(compare->getOperand(0));
+    auto *bits=cast<ConstantInt>(mask->getOperand(1));
+    auto *constant=cast<ConstantInt>(compare->getOperand(1));
+    uint64_t m=bits->getZExtValue(),k=constant->getZExtValue();
+    unsigned low=__builtin_ctzll(m);
+    uint64_t window=m|((1ULL<<low)-1);
+    auto predicate=compare->getPredicate();
+    uint64_t bound=(predicate==ICmpInst::ICMP_ULE || predicate==ICmpInst::ICMP_UGT)?
+        (k|((1ULL<<low)-1)):k;
+    IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
+    auto *type=bits->getType();
+    auto *field=builder.CreateAnd(mask->getOperand(0),ConstantInt::get(type,window),"field_bits");
+    compare->replaceAllUsesWith(builder.CreateICmp(predicate,field,ConstantInt::get(type,bound)));
+    compare->eraseFromParent();
+  }
+  return compares.size();
+}
 // P reads the kernel datum jiffies_64 by its symbol (vendor/bpf/native-helpers.h,
 // the body of bpf_jiffies64); the eBPF program calls bpf_jiffies64. The stock
 // verifier gives the symbol's kallsyms address no memory type (the target BTF
@@ -1328,6 +1375,7 @@ int main(int argc,char **argv) {
   unsigned pointer_differences=anchor_pointer_differences(*module);
   unsigned arena_differences=launder_arena_differences(*module);
   unsigned arena_indices=launder_arena_indices(*module);
+  unsigned high_masks=widen_high_mask_compares(*module);
   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
   if (verifyModule(*module,&errs())) return 1;
   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
@@ -1354,5 +1402,6 @@ int main(int argc,char **argv) {
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
   errs()<<"arena differences laundered="<<arena_differences<<'\n';
   errs()<<"arena indices laundered="<<arena_indices<<'\n';
+  errs()<<"high-mask compares widened="<<high_masks<<'\n';
   errs()<<"jiffies_64 reads through the helper="<<jiffies_reads<<'\n';
 }
