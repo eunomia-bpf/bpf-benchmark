@@ -180,6 +180,15 @@ def tree_digest(top):
     return digest.hexdigest()
 
 
+def clang_identity(real):
+    """Compiler identity independent of the host it runs on: the version line and the
+    digest of its resource headers (the target triple line of --version is the host's)."""
+    real = shutil.which(real) or real
+    version = subprocess.run([real, '--version'], check=True, text=True, capture_output=True).stdout.splitlines()[0]
+    resource = subprocess.run([real, '-print-resource-dir'], check=True, text=True, capture_output=True).stdout.strip()
+    return version + ' ' + tree_digest(Path(resource)/'include')
+
+
 def source_identities(arch, linker, loader, bounds):
     """One source manifest for service receipts and ordinary-post cache keys.
 
@@ -199,13 +208,15 @@ def source_identities(arch, linker, loader, bounds):
     for pattern in ('kprog/*.py', f'kprog/{isa}/*.h', f'kprog/{isa}/micro-prog/*.py',
                     f'kprog/{isa}/micro-prog/*.h', 'kprog/x86/micro-prog/*.py', 'kprog/formal/generated/*.h',
                     'kprog/formal/c/*.h', 'vendor/libbpf/src/*.h',
-                    'vendor/libbpf/include/**/*.h', 'kinsn/module/include/native_lab_input.h'):
+                    'vendor/libbpf/include/**/*.h', 'kinsn/module/include/native_lab_input.h',
+                    'kprog/x86/native_lab/native_link/Cargo.*', 'kprog/x86/native_lab/native_link/src/**/*.rs'):
         paths.extend(ROOT.glob(pattern))
     identities = {}
     for path in sorted(set(paths)):
         identities[str(path.resolve().relative_to(ROOT.resolve()))] = file_digest(path)
-    tools = {'tool:native_link': linker, 'tool:packet_bounds': bounds,
-             'tool:bpf_clang_wrapper': os.environ.get('CLANG', str(ROOT/'kprog/stock-path/bin/clang'))}
+    # native_link and packet-bounds are identified by the sources they are built from (the crate
+    # files and packet_bounds_ir.cpp above), not by the bytes a given host's build produced.
+    tools = {'tool:bpf_clang_wrapper': os.environ.get('CLANG', str(ROOT/'kprog/stock-path/bin/clang'))}
     if loader is not None: tools['tool:loader'] = loader
     for role, tool in tools.items():
         tool = Path(shutil.which(str(tool)) or tool)
@@ -215,8 +226,7 @@ def source_identities(arch, linker, loader, bounds):
         # The compiler runs on the broker side; its recorded content digest is the identity.
         identities['tool:real_clang'] = strict_json((Path(state)/'ready.json').read_text())['compiler_sha256']
     else:
-        real = os.environ.get('KPROG_REAL_CLANG', '/usr/lib/llvm-18/bin/clang')
-        identities['tool:real_clang'] = file_digest(shutil.which(real) or real)
+        identities['tool:real_clang'] = clang_identity(os.environ.get('KPROG_REAL_CLANG', '/usr/lib/llvm-18/bin/clang'))
     identities['target_btf'] = file_digest(os.environ.get('KPROG_KERNEL_BTF', '/sys/kernel/btf/vmlinux'))
     multiarch = {1:'x86_64-linux-gnu',2:'aarch64-linux-gnu'}[arch]
     sysroot = Path(os.environ.get('KPROG_ARM64_SYSROOT') or '/') if arch == 2 else Path('/')

@@ -24,6 +24,9 @@ paths.update(root/p for p in ('kprog/stock-path/bin/clang',
     'kprog/stock-path/include/stock_native_input.h',
     'kprog/libnativeloader/src/native_loader.cpp','kprog/x86/packet_bounds_ir.cpp',
     'kinsn/module/include/native_lab_input.h','kinsn/module/include/native_lab_trusted_wire.h'))
+crate = root/'kprog/x86/native_lab/native_link'
+paths.update(p for p in crate.glob('src/**/*.rs') if p.is_file())
+paths.update(crate/n for n in ('Cargo.toml','Cargo.lock'))
 manifest = []
 def copy(source, relative):
     target = stage/relative
