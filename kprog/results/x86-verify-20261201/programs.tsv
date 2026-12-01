@@ -2,3 +2,8 @@ app	name	source_prog_id	b_stock_passed	b_prog_id	failure_class	last_verifier_lin
 otel	read_task_struc	21	False	0	scalar provenance	R3 invalid mem access 'scalar'
 otel	perf_unwind_sto	25	False	0	scalar provenance	R1 invalid mem access 'scalar'
 otel	perf_unwind_nat	27	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+otel	perf_unwind_hot	29	False	0	unbounded memory/arithmetic	math between map_value pointer and register with unbounded min value is not allowed
+otel	perf_unwind_per	31	False	0	scalar provenance	R1 invalid mem access 'scalar'
+otel	perf_unwind_php	33	True	34	accepted	
+otel	perf_unwind_pyt	36	False	0	stack access	invalid write to stack R10 off=-560 size=8
+otel	perf_unwind_rub	38	False	0	scalar provenance	R0 invalid mem access 'scalar'

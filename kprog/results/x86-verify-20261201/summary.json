@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T00:59:27.827983+00:00",
+  "collected": "2026-12-01T01:10:32.469598+00:00",
   "launch": {
     "launched": "2026-12-01T00:54:41.538629+00:00",
     "pid": 260833,
@@ -27,8 +27,8 @@
   "job_present": true,
   "apps": {
     "otel": {
-      "passed": 0,
-      "total": 3,
+      "passed": 1,
+      "total": 8,
       "state": "running",
       "entry_exit_codes": [],
       "result_present": false,
@@ -36,13 +36,16 @@
         "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_005600_058291"
       ],
       "top_failure_classes": {
-        "scalar provenance": 2,
-        "unbounded memory/arithmetic": 1
+        "scalar provenance": 4,
+        "unbounded memory/arithmetic": 2,
+        "stack access": 1
       },
       "last_verifier_line_counts": {
+        "R1 invalid mem access 'scalar'": 2,
+        "math between map_value pointer and register with unbounded min value is not allowed": 2,
         "R3 invalid mem access 'scalar'": 1,
-        "R1 invalid mem access 'scalar'": 1,
-        "math between map_value pointer and register with unbounded min value is not allowed": 1
+        "invalid write to stack R10 off=-560 size=8": 1,
+        "R0 invalid mem access 'scalar'": 1
       },
       "parse_errors": []
     },
