@@ -305,36 +305,6 @@ static unsigned widen_high_mask_compares(Module &module) {
   }
   return compares.size();
 }
-// P reads the kernel datum jiffies_64 by its symbol (vendor/bpf/native-helpers.h,
-// the body of bpf_jiffies64); the eBPF program calls bpf_jiffies64. The stock
-// verifier gives the symbol's kallsyms address no memory type (the target BTF
-// has no VAR for it), so a plain 64-bit load from it is "invalid mem access
-// 'scalar'". The helper returns that same datum, so B reads it through the
-// helper the source program uses. Only an eight-byte read of exactly that
-// declared ksym is rewritten.
-static unsigned jiffies_helper_reads(Module &module) {
-  auto *global=module.getGlobalVariable("jiffies_64");
-  if (!global || !global->isDeclaration() || global->getSection()!=".ksyms") return 0;
-  SmallVector<CallInst *,16> reads;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *call=dyn_cast<CallInst>(&instruction);
-    if (!call || call->arg_size()!=1 || !call->getType()->isIntegerTy(64)) continue;
-    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-    if (!assembly || assembly->getAsmString()!="$0 = *(u64 *)($1 + 0)" ||
-        assembly->getConstraintString()!="=r,r,~{memory}" ||
-        assembly->isAlignStack() || assembly->canThrow()) continue;
-    if (call->getArgOperand(0)->stripPointerCasts()==global) reads.push_back(call);
-  }
-  auto *signature=FunctionType::get(Type::getInt64Ty(module.getContext()),{},false);
-  for (auto *read:reads) {
-    IRBuilder<> builder(read);builder.SetCurrentDebugLocation(read->getDebugLoc());
-    auto *target=ConstantExpr::getIntToPtr(builder.getInt64(BPF_FUNC_jiffies64),
-        PointerType::getUnqual(module.getContext()));
-    auto *helper=builder.CreateCall(signature,target,{},"jiffies64");
-    read->replaceAllUsesWith(helper);read->eraseFromParent();
-  }
-  return reads.size();
-}
 // A PTR_TO_STACK operand cannot take part in any subtraction, in either
 // position, and bounding the partner scalar does not help: the stock verifier
 // refuses "scalar - stack_ptr", "stack_ptr - scalar" and "0 - stack_ptr"
@@ -793,12 +763,6 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
                   call->arg_size()==2 &&
                   call->paramHasAttr(1,Attribute::ReadOnly) &&
                   call->paramHasAttr(1,Attribute::NoCapture)) continue;
-        // bpf_jiffies64 takes no argument and reads one kernel counter.
-        if (auto *target=dyn_cast<ConstantExpr>(call->getCalledOperand()))
-          if (target->getOpcode()==Instruction::IntToPtr)
-            if (auto *number=dyn_cast<ConstantInt>(target->getOperand(0)))
-              if (number->getValue().getActiveBits()<=32 &&
-                  number->getZExtValue()==BPF_FUNC_jiffies64 && call->arg_size()==0) continue;
         if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
           auto text=assembly->getAsmString();
           // The exact private-ISA unspecified-input marker supplies a scalar
@@ -1177,7 +1141,6 @@ int main(int argc,char **argv) {
   if (!module) { error.print(argv[0],errs());return 1; }
   unsigned externs=restore_map_extern_debug_info(*module);
   unsigned constants=fold_constant_identities(*module);
-  unsigned jiffies_reads=jiffies_helper_reads(*module);
   unsigned live_identities=normalize_live_integer_identities(*module);
   unsigned memory_barriers=remove_empty_memory_barriers(*module);
   unsigned helper_memory=describe_helper_memory(*module);
@@ -1312,5 +1275,4 @@ int main(int argc,char **argv) {
   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
   errs()<<"high-mask compares widened="<<high_masks<<'\n';
-  errs()<<"jiffies_64 reads through the helper="<<jiffies_reads<<'\n';
 }
