@@ -1211,16 +1211,33 @@ int main(int argc,char **argv) {
     DominatorTree dominators(function);
     for (auto *compare:comparisons) {
       auto *span=compare->getOperand(0);
-      auto *difference=dyn_cast<BinaryOperator>(origin(span));
       auto *threshold=compare->getOperand(1);
+      auto compare_predicate=compare->getPredicate();
+      // `threshold > span` is `span < threshold`: when only the second
+      // operand is a packet span (a headlen or end-minus-data difference)
+      // and the first is not, read the compare with its operands exchanged.
+      // The same predicate on the same two values, so nothing is assumed.
+      if (!compare->isEquality() && !isa<ConstantInt>(span)) {
+        auto span_shaped=[&](Value *value) {
+          Instruction *ignored_length=nullptr,*ignored_nonlinear=nullptr;
+          if (data==offsetof(__sk_buff,data) &&
+              skb_headlen_difference(value,function,&ignored_length,&ignored_nonlinear,true)) return true;
+          auto *sub=dyn_cast<BinaryOperator>(origin(value));
+          return sub && sub->getOpcode()==Instruction::Sub;
+        };
+        if (!span_shaped(span) && span_shaped(threshold)) {
+          std::swap(span,threshold);compare_predicate=compare->getSwappedPredicate();
+        }
+      }
+      auto *difference=dyn_cast<BinaryOperator>(origin(span));
       auto *constant=dyn_cast<ConstantInt>(threshold);
-      if (!constant && !ICmpInst::isUnsigned(compare->getPredicate())) continue;
+      if (!constant && !ICmpInst::isUnsigned(compare_predicate)) continue;
       // The one frozen kernel's sk_buff u32 len/data_len fields are112/116
       // (the target vmlinux.h layout is checked by the regression recipe).
       Instruction *length_read=nullptr,*nonlinear_read=nullptr;
       auto *headlen_difference=data==offsetof(__sk_buff,data)?
           skb_headlen_difference(span,function,&length_read,&nonlinear_read,
-              ICmpInst::isUnsigned(compare->getPredicate())):nullptr;
+              ICmpInst::isUnsigned(compare_predicate)):nullptr;
       bool headlen=headlen_difference &&
           (threshold->getType()->isIntegerTy(32) || threshold->getType()->isIntegerTy(64));
       if (headlen) difference=headlen_difference;
@@ -1230,7 +1247,7 @@ int main(int argc,char **argv) {
       if (!headlen && (!constant || !difference || difference->getOpcode()!=Instruction::Sub ||
           !constant->getType()->isIntegerTy(64) || !difference->getType()->isIntegerTy(64) ||
           !field(difference->getOperand(0),function,end) || !field(difference->getOperand(1),function,data))) continue;
-      auto predicate=constant?ordered_boundary(compare,dominators):compare->getPredicate();
+      auto predicate=constant?ordered_boundary(compare,dominators):compare_predicate;
       auto size=constant?constant->getValue():
           computeKnownBits(threshold,module->getDataLayout()).getMaxValue();
       bool signed_compare=ICmpInst::isSigned(predicate);
