@@ -1,0 +1,77 @@
+"""Offline IR regressions for the shared native SKB endpoint identity."""
+from pathlib import Path
+import subprocess,json,hashlib
+ROOT=Path('/workspaces/repository');HERE=Path(__file__).resolve().parent
+RAW=Path('/workspaces/kprog-raw/perf/packet-bounds-patterns-20261201')
+TMP=Path('/var/tmp/kprog-tmp/perf/packet-bounds-patterns-20261201/ends')
+TMP.mkdir(parents=True,exist_ok=True)
+TOOL=ROOT/'runner/build-llvmbpf/native_loader/packet-bounds'
+cases={
+ 'fresh':{},'commuted':dict(commute=True),'frozen_registers':dict(frozen=True),
+ 'fresh_after_helper':dict(before='call void @mutate(ptr %ctx)'),
+ 'private_store':dict(middle='%slot = alloca i64\nstore i64 9, ptr %slot'),
+ 'stale_after_helper':dict(middle='call void @mutate(ptr %ctx)',expected=0),
+ 'stale_data_only':dict(after_data='call void @mutate(ptr %ctx)',expected=0),
+ 'wrong_data_field':dict(data=72,expected=0),
+ 'wrong_length_field':dict(length=108,expected=0),
+ 'wrong_nonlinear_field':dict(nonlinear=120,expected=0),
+ 'wrong_context':dict(context='%other',expected=0),
+ 'signed_headlen':dict(extension='sext',expected=0),
+ 'reversed_headlen':dict(reverse=True,expected=0),
+ 'xdp_section':dict(section='xdp',expected=0),
+ 'one_mutating_predecessor':dict(diamond=True,expected=0),
+}
+results={}
+for name,c in cases.items():
+ start='%start'
+ difference='%length, %nonlinear' if not c.get('reverse') else '%nonlinear, %length'
+ preamble=f"""
+target triple = "bpfel"
+declare ptr @bpf_cast_to_kern_ctx(ptr) section ".ksyms"
+declare void @mutate(ptr)
+define i64 @packet_end(ptr %ctx, ptr %other, i1 %choice) section "{c.get('section','tc')}" {{
+entry:
+ {c.get('before','')}
+ %start = call i64 asm sideeffect "$0 = *(u32 *)($1 + $2)", "=r,r,i,~{{memory}}"(ptr {c.get('context','%ctx')}, i64 {c.get('data',76)})
+ {c.get('after_data','')}
+ %kernel = call ptr @bpf_cast_to_kern_ctx(ptr %ctx)
+ %length64 = call i64 asm sideeffect "$0 = *(u32 *)($1 + $2)", "=r,r,i,~{{memory}}"(ptr %kernel, i64 {c.get('length',112)})
+ %length = trunc i64 %length64 to i32
+ %nonlinear64 = call i64 asm sideeffect "$0 = *(u32 *)($1 + $2)", "=r,r,i,~{{memory}}"(ptr %kernel, i64 {c.get('nonlinear',116)})
+ %nonlinear = trunc i64 %nonlinear64 to i32
+ %headlen = sub i32 {difference}
+ %wide = {c.get('extension','zext')} i32 %headlen to i64
+ {c.get('middle','')}
+"""
+ if c.get('frozen'):
+  preamble+=' %saved = freeze i64 %start\n';start='%saved'
+ if c.get('diamond'):
+  preamble+=' br i1 %choice, label %a, label %b\na:\n call void @mutate(ptr %ctx)\n br label %join\nb:\n br label %join\njoin:\n'
+ args='%wide, '+start if c.get('commute') else start+', %wide'
+ text=preamble+f' %end = add i64 {args}\n ret i64 %end\n}}\n'
+ source=TMP/(name+'.ll');source.write_text(text)
+ out=TMP/(name+'.bc')
+ run=subprocess.run([str(TOOL),str(source),'-o',str(out)],stdin=subprocess.DEVNULL,capture_output=True,text=True)
+ assert run.returncode==0,(name,run.stderr)
+ expected=c.get('expected',1)
+ assert f'native SKB packet endpoints canonicalized={expected}\n' in run.stderr,(name,run.stderr)
+ listing=subprocess.check_output(['llvm-dis-18',str(out),'-o','-'],text=True)
+ assert ('%native_packet_end =' in listing)==bool(expected),name
+ results[name]=dict(expected=expected,source_sha256=hashlib.sha256(text.encode()).hexdigest(),
+  lowered_ir_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),diagnostic=run.stderr)
+ # Preserve compact exact source/rewrite text and diagnostics as durable raw,
+ # not a second compiler or a root product.
+ (RAW/(name+'.input.ll')).write_text(text)
+ (RAW/(name+'.lowered.ll')).write_text(listing)
+ (RAW/(name+'.stderr')).write_text(run.stderr)
+# Preserve unsigned modular headlen semantics under the frozen valid-SKB
+# invariant 0 <= data_len <= len and no pointer wrap through valid packet data.
+for length in [0,1,13,14,34,65535,2**32-1]:
+ for nonlinear in {0,length//2,length}:
+  for data in [0,0xffff800000001000]:
+   assert data+((length-nonlinear)&0xffffffff)==data+length-nonlinear
+report=dict(cases=results,tool_sha256=hashlib.sha256(TOOL.read_bytes()).hexdigest(),
+ source_sha256=hashlib.sha256((ROOT/'kprog/x86/packet_bounds_ir.cpp').read_bytes()).hexdigest(),
+ raw=str(RAW),scope='15 offline IR positive/negative cases; host compiler only, no target execution, no B load/guest/root. This identity is common to both native ISA generators; XDP/non-SKB and unproven/stale captures remain unchanged.')
+(HERE/'packet-end-checks.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(dict(cases=len(results),rewritten=sum(v['expected'] for v in results.values()))))

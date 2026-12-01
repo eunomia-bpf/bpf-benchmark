@@ -649,6 +649,43 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
   }
   return true;
 }
+// Native SKB programs also form data_end explicitly as data + headlen.
+// Preserve that exact endpoint identity, rather than leaving an unbounded
+// packet-plus-scalar register where the verifier expects a packet-end value.
+// All three captures must still describe the same current SKB state.
+static unsigned canonical_skb_packet_ends(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) {
+    if (function.isDeclaration() || function.arg_empty()) continue;
+    auto section=function.getSection();
+    if (section!="classifier" && section!="tc" && !section.starts_with("tc/") &&
+        !section.starts_with("cgroup_skb/")) continue;
+    SmallVector<BinaryOperator *,16> additions;
+    for (auto &instruction:instructions(function))
+      if (auto *add=dyn_cast<BinaryOperator>(&instruction))
+        if (add->getOpcode()==Instruction::Add && add->getType()->isIntegerTy(64))
+          additions.push_back(add);
+    for (auto *add:additions) for (unsigned side=0;side<2;++side) {
+      Instruction *data_read=nullptr,*length_read=nullptr,*nonlinear_read=nullptr;
+      auto *difference=dyn_cast<BinaryOperator>(origin(add->getOperand(1-side)));
+      if (!difference || difference->getOpcode()!=Instruction::Sub ||
+          !difference->getType()->isIntegerTy(32) ||
+          !field(add->getOperand(side),function,offsetof(__sk_buff,data),false,&data_read) ||
+          !field(difference->getOperand(0),function,112,true,&length_read) ||
+          !field(difference->getOperand(1),function,116,true,&nonlinear_read) ||
+          !current_headlen(data_read,add) || !current_headlen(length_read,add) ||
+          !current_headlen(nonlinear_read,add)) continue;
+      IRBuilder<> builder(add);builder.SetCurrentDebugLocation(add->getDebugLoc());
+      auto *wide=Type::getInt64Ty(module.getContext());
+      auto *signature=FunctionType::get(wide,{function.getArg(0)->getType(),wide},false);
+      auto *operation=InlineAsm::get(signature,"$0 = *(u32 *)($1 + $2)","=r,r,i,~{memory}",true);
+      auto *end=builder.CreateCall(operation,{function.getArg(0),
+          ConstantInt::get(wide,offsetof(__sk_buff,data_end))},"native_packet_end");
+      add->replaceAllUsesWith(end);add->eraseFromParent();++count;break;
+    }
+  }
+  return count;
+}
 // Context data reloads produce fresh verifier packet registers. Keep every
 // original read (including its ordering effect), but share the proven equal
 // SSA value while no context write can intervene. Bounds then describe the
@@ -946,6 +983,7 @@ int main(int argc,char **argv) {
   unsigned equality_edges=fold_equality_edges(*module);
   unsigned guard_projections=carry_guard_projections(*module);
   unsigned class_stores=canonical_tc_class_stores(*module);
+  unsigned packet_ends=canonical_skb_packet_ends(*module);
   unsigned count=0,stale_headlen=0;
   for (auto &function:*module) {
     if (function.isDeclaration() || function.arg_empty()) continue;
@@ -1015,6 +1053,7 @@ int main(int argc,char **argv) {
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
   WriteBitcodeToFile(*module,output.os());output.keep();output.os().flush();
   if (output.os().has_error()) { errs()<<"write packet bounds IR failed\n";return 1; }
+  errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
   errs()<<"packet length predicates lowered="<<count<<'\n';
   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';
   errs()<<"packet data reload values unified="<<packet_values<<'\n';
