@@ -1,0 +1,91 @@
+run	host	app	stats	status	ebpf_ns	native_ns	per_call	thr_median	thr_samples	run_dir
+5	spark-9773	bcc/set	on	ok	93.3	98.0	0.952	0.927	0.943,0.944,0.894	arm64_qemu_corpus_19700101_000002_087865
+5	spark-9773	cilium/agent	on	ok	1000.6	985.7	1.015	1.061	1.078,1.061,1.066	arm64_qemu_corpus_19700101_000002_132688
+5	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	253.1	252.1	1.004	0.988	1.003,0.988,0.971	arm64_qemu_corpus_19700101_000002_452685
+5	spark-9773	bcc/set	off	ok				1.011	1.010,1.097,1.005	arm64_qemu_corpus_19700101_000002_564980
+5	spark-9773	cilium/agent	off	ok				1.084	1.084,1.084,1.087	arm64_qemu_corpus_19700101_000002_880668
+5	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.013	1.005,1.013,1.008	arm64_qemu_corpus_19700101_000003_775097
+5	spark-d5fe	tracee/monitor	off	ok				1.398	1.428,1.410,1.369	arm64_qemu_corpus_19700101_000002_571091
+5	spark-d5fe	tracee/monitor	on	ok	334.1	210.8	1.585	1.283	1.221,1.306,1.292	arm64_qemu_corpus_19700101_000002_584947
+5	spark-d5fe	katran	off	ok				1.008	1.009,1.005,1.010	arm64_qemu_corpus_19700101_000002_857585
+5	spark-d5fe	katran	on	ok	165.3	172.8	0.957	0.991	0.994,0.968,1.002	arm64_qemu_corpus_19700101_000002_899917
+5	spark-d5fe	tetragon/observer	off	ok				1.237	1.208,1.241,1.232	arm64_qemu_corpus_19700101_000002_968942
+5	spark-d5fe	tetragon/observer	on	ok	446.0	322.2	1.384	1.171	1.199,1.137,1.133	arm64_qemu_corpus_19700101_000003_927215
+6	spark-9773	bcc/set	off	ok				0.980	0.979,1.008,0.980	arm64_qemu_corpus_19700101_000002_137153
+6	spark-9773	bcc/set	on	ok	93.0	99.2	0.938	0.988	0.988,0.912,1.034	arm64_qemu_corpus_19700101_000002_142305
+6	spark-9773	cilium/agent	off	ok				1.050	1.056,1.046,1.053	arm64_qemu_corpus_19700101_000002_384046
+6	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	261.8	257.5	1.017	0.990	0.987,0.989,1.001	arm64_qemu_corpus_19700101_000002_407621
+6	spark-9773	cilium/agent	on	ok	995.3	978.7	1.017	1.091	1.078,1.100,1.095	arm64_qemu_corpus_19700101_000002_975793
+6	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.016	1.014,1.027,0.992	arm64_qemu_corpus_19700101_000003_627372
+6	spark-d5fe	tracee/monitor	on	ok	332.9	217.0	1.534	1.233	1.250,1.209,1.226	arm64_qemu_corpus_19700101_000002_334477
+6	spark-d5fe	katran	off	ok				0.991	0.989,0.991,0.993	arm64_qemu_corpus_19700101_000002_354064
+6	spark-d5fe	tetragon/observer	off	ok				1.222	1.324,1.200,1.210	arm64_qemu_corpus_19700101_000002_622418
+6	spark-d5fe	katran	on	ok	162.8	174.6	0.932	0.823	0.823,0.914,0.810	arm64_qemu_corpus_19700101_000002_826399
+6	spark-d5fe	tracee/monitor	off	ok				1.404	1.409,1.370,1.397	arm64_qemu_corpus_19700101_000003_124112
+6	spark-d5fe	tetragon/observer	on	ok	446.8	322.7	1.384	1.181	1.081,1.203,1.106	arm64_qemu_corpus_19700101_000003_266384
+7	spark-9773	bcc/set	off	ok				1.071	1.004,1.074,1.059	arm64_qemu_corpus_19700101_000002_407766
+7	spark-9773	cilium/agent	on	ok	1012.3	978.2	1.035	1.098	1.093,1.095,1.121	arm64_qemu_corpus_19700101_000002_467162
+7	spark-9773	bcc/set	on	ok	93.2	97.5	0.956	0.940	0.940,0.897,0.976	arm64_qemu_corpus_19700101_000002_552743
+7	spark-9773	cilium/agent	off	ok				1.124	1.131,1.142,1.075	arm64_qemu_corpus_19700101_000006_115573
+7	spark-d5fe	tetragon/observer	on	ok	450.4	321.7	1.400	1.130	1.162,1.130,1.137	arm64_qemu_corpus_19700101_000002_104398
+7	spark-d5fe	katran	on	ok	164.5	172.4	0.954	0.923	1.182,0.923,0.903	arm64_qemu_corpus_19700101_000002_751078
+7	spark-d5fe	tetragon/observer	off	ok				1.245	1.164,1.245,1.285	arm64_qemu_corpus_19700101_000002_968931
+7	spark-d5fe	katran	off	ok				1.001	0.994,1.011,1.007	arm64_qemu_corpus_19700101_000004_582535
+8	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	253.6	240.4	1.055	1.001	1.005,0.995,1.009	arm64_qemu_corpus_19700101_000002_112322
+8	spark-9773	cilium/agent	on	ok	988.4	969.4	1.020	0.958	0.950,0.982,0.958	arm64_qemu_corpus_19700101_000002_474574
+8	spark-9773	cilium/agent	off	ok				1.009	1.009,0.992,1.019	arm64_qemu_corpus_19700101_000002_512543
+8	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				0.999	1.000,0.992,1.007	arm64_qemu_corpus_19700101_000002_570402
+8	spark-9773	bcc/set	on	ok	94.6	97.5	0.971	0.923	0.926,0.923,0.943	arm64_qemu_corpus_19700101_000002_710250
+8	spark-9773	bcc/set	off	ok				1.021	1.023,0.979,1.042	arm64_qemu_corpus_19700101_000003_052810
+8	spark-d5fe	tetragon/observer	on	ok	447.8	312.1	1.435	1.150	1.142,1.189,1.150	arm64_qemu_corpus_19700101_000002_146969
+8	spark-d5fe	katran	off	ok				1.015	1.016,1.016,1.008	arm64_qemu_corpus_19700101_000002_345659
+8	spark-d5fe	tracee/monitor	off	ok				1.512	1.493,1.538,1.507	arm64_qemu_corpus_19700101_000002_788826
+8	spark-d5fe	katran	on	ok	164.2	165.3	0.993	1.259	1.251,1.273,1.242	arm64_qemu_corpus_19700101_000002_839333
+8	spark-d5fe	tracee/monitor	on	ok	334.2	203.1	1.645	1.255	1.255,1.286,1.232	arm64_qemu_corpus_19700101_000003_310820
+8	spark-d5fe	tetragon/observer	off	ok				1.230	1.232,1.288,1.189	arm64_qemu_corpus_19700101_000003_459735
+9	spark-9773	bcc/set	on	ok	95.2	105.2	0.905	0.791	0.775,0.772,0.800	arm64_qemu_corpus_19700101_000003_145161
+9	spark-9773	cilium/agent	off	ok				1.031	1.005,1.029,1.056	arm64_qemu_corpus_19700101_000003_637486
+9	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.004	1.015,0.974,1.006	arm64_qemu_corpus_19700101_000003_709099
+9	spark-9773	cilium/agent	on	ok	1081.3	1314.7	0.822	0.966	0.995,0.927,0.966	arm64_qemu_corpus_19700101_000003_778060
+9	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	291.3	278.9	1.044	1.017	1.035,1.017,1.006	arm64_qemu_corpus_19700101_000003_918036
+9	spark-9773	bcc/set	off	ok				1.036	1.033,1.041,1.035	arm64_qemu_corpus_19700101_000004_532638
+9	spark-d5fe	tracee/monitor	off	ok				1.327	1.448,1.268,1.314	arm64_qemu_corpus_19700101_000002_887109
+9	spark-d5fe	katran	on	ok	181.1	181.0	1.001	1.682	1.699,1.832,1.640	arm64_qemu_corpus_19700101_000003_028211
+9	spark-d5fe	tetragon/observer	off	ok				1.359	1.329,1.519,1.393	arm64_qemu_corpus_19700101_000003_231913
+9	spark-d5fe	katran	off	ok				1.028	1.030,1.027,1.028	arm64_qemu_corpus_19700101_000003_582436
+9	spark-d5fe	tracee/monitor	on	ok	399.7	315.6	1.267	1.163	1.220,1.117,1.163	arm64_qemu_corpus_19700101_000004_288473
+9	spark-d5fe	tetragon/observer	on	ok	425.0	294.3	1.444	1.064	1.027,1.113,1.064	arm64_qemu_corpus_19700101_000004_309038
+10	spark-9773	bcc/set	on	ok	95.4	99.4	0.959	0.877	0.877,0.909,0.897	arm64_qemu_corpus_19700101_000003_263478
+10	spark-9773	cilium/agent	on	ok	1044.0	1076.2	0.970	0.940	0.915,0.940,0.927	arm64_qemu_corpus_19700101_000003_437298
+10	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	293.0	277.9	1.054	0.966	0.980,0.973,0.949	arm64_qemu_corpus_19700101_000003_455225
+10	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.020	1.020,1.038,0.993	arm64_qemu_corpus_19700101_000003_895370
+10	spark-9773	cilium/agent	off	ok				0.919	0.913,0.903,0.919	arm64_qemu_corpus_19700101_000003_904605
+10	spark-9773	bcc/set	off	ok				1.036	1.055,1.022,1.034	arm64_qemu_corpus_19700101_000005_624555
+10	spark-d5fe	tracee/monitor	on	ok	421.7	266.6	1.582	1.094	1.092,1.094,1.111	arm64_qemu_corpus_19700101_000003_205360
+10	spark-d5fe	tracee/monitor	off	ok				1.412	1.193,1.573,1.336	arm64_qemu_corpus_19700101_000003_288414
+10	spark-d5fe	katran	off	ok				0.999	0.999,0.990,1.010	arm64_qemu_corpus_19700101_000003_949790
+10	spark-d5fe	katran	on	ok	184.7	189.4	0.975	1.076	0.440,1.416,1.335	arm64_qemu_corpus_19700101_000004_088908
+11	spark-9773	cilium/agent	off	ok				0.883	0.889,0.883,0.882	arm64_qemu_corpus_19700101_000002_737838
+11	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.015	1.021,1.015,1.016	arm64_qemu_corpus_19700101_000003_252339
+11	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	292.3	290.5	1.006	0.997	1.016,0.997,1.021	arm64_qemu_corpus_19700101_000003_288551
+11	spark-9773	bcc/set	on	ok	94.5	103.1	0.917	0.617	0.631,0.617,0.577	arm64_qemu_corpus_19700101_000003_362385
+11	spark-9773	cilium/agent	on	ok	1036.8	1082.1	0.958	0.949	0.924,0.981,0.864	arm64_qemu_corpus_19700101_000003_385127
+11	spark-9773	bcc/set	off	ok				1.037	1.046,1.004,1.037	arm64_qemu_corpus_19700101_000006_190526
+11	spark-d5fe	tetragon/observer	on	ok	415.7	299.3	1.389	0.918	1.120,0.775,0.918	arm64_qemu_corpus_19700101_000002_852093
+11	spark-d5fe	katran	off	ok				1.020	1.020,1.015,1.019	arm64_qemu_corpus_19700101_000003_092324
+11	spark-d5fe	tracee/monitor	on	ok	410.2	296.3	1.384	0.999	0.973,1.088,0.999	arm64_qemu_corpus_19700101_000003_095957
+11	spark-d5fe	tetragon/observer	off	ok				1.427	1.360,1.427,1.355	arm64_qemu_corpus_19700101_000003_654810
+11	spark-d5fe	katran	on	ok	178.8	186.8	0.957	2.174	1.293,2.174,0.977	arm64_qemu_corpus_19700101_000003_672201
+11	spark-d5fe	tracee/monitor	off	ok				1.558	1.414,1.650,1.492	arm64_qemu_corpus_19700101_000005_140933
+13	spark-9773	otelcol-ebpf-profiler/profiling	on	ok	249.9	243.7	1.025	0.998	1.002,1.000,0.998	arm64_qemu_corpus_19700101_000002_367419
+13	spark-9773	cilium/agent	off	error						arm64_qemu_corpus_19700101_000002_419543
+13	spark-9773	cilium/agent	on	error	1025.0	nan	nan			arm64_qemu_corpus_19700101_000002_575797
+13	spark-9773	bcc/set	off	ok				1.392	1.345,1.424,1.468	arm64_qemu_corpus_19700101_000002_806834
+13	spark-9773	bcc/set	on	ok	95.6	102.8	0.929	0.990	0.750,0.878,1.555	arm64_qemu_corpus_19700101_000004_644246
+13	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.018	1.021,1.004,1.027	arm64_qemu_corpus_19700101_000005_315364
+13	spark-d5fe	tracee/monitor	off	ok				1.514	1.507,1.478,1.545	arm64_qemu_corpus_19700101_000002_510424
+13	spark-d5fe	katran	off	ok				1.018	1.012,1.017,1.018	arm64_qemu_corpus_19700101_000004_194930
+13	spark-d5fe	tetragon/observer	off	ok				3.720	2.932,3.725,3.641	arm64_qemu_corpus_19700101_000005_364290
+14	spark-9773	cilium/agent	off	error						arm64_qemu_corpus_19700101_000002_843402
+14	spark-9773	otelcol-ebpf-profiler/profiling	off	ok				1.041	1.074,1.029,1.016	arm64_qemu_corpus_19700101_000002_963148
+14	spark-9773	bcc/set	off	ok				1.090	1.071,1.095,1.182	arm64_qemu_corpus_19700101_000007_174524
