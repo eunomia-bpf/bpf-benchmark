@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-01T00:45:07.925525+00:00",
+  "parent_pid": 256478,
+  "parent_controller": "stage2-focus97",
+  "sources": [
+    {
+      "module": "Arm64CiliumCallerConfigByteSecondDataPointer",
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean",
+      "baseline_sha256": "61819d8dfb04936079b6b0cd0845ea773763cee09ca60b1024dee710a63a9103",
+      "label": "cilium-config-byte-second-data-pointer-repair1",
+      "bindings": {
+        "_t'13390": {
+          "new": "_t'13428",
+          "count": 3
+        },
+        "_t'13391": {
+          "new": "_t'13429",
+          "count": 1
+        },
+        "_t'824": {
+          "new": "_t'828",
+          "count": 2
+        },
+        "s_trusted_arm64_arm64_sim_xdp_810": {
+          "new": "s_trusted_arm64_arm64_sim_xdp_812",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "actual_dependencies": {
+    "second_data_select": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataSelect.lean",
+      "sha256": "604901864885969b0c499cf04f9583f4be6a69647bee58cd5b9860bc5507dd98"
+    },
+    "reader_layout": {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean",
+      "sha256": "d2754b9f5e6556bc3a5fb9aec24058b09633a3e78e2d6e8308a30e57a6c0ac63"
+    },
+    "actual_pointer_width": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part006.lean",
+      "sha256": "d07693f14286dd8ba64bbaab3048a71e646aebc955dda37c5e13a9ca33b966ce"
+    },
+    "actual_second_data": {
+      "path": "kprog/formal/KProgFormal/Clight/Arm64CiliumCallerParts/Part034.lean",
+      "sha256": "8dea60608e15402a056e02cdc755c1f692df99af33905cffa413fd76a4a917ee"
+    }
+  },
+  "scope": "One-shot M5. Actualfocus97 negative50.932114362716675s SecondDataPointer only; FULL11534proof/all2headers/135+5112contexts and FULLPart006810-811-812(283/1342/3407chars) reviewed. Archive/fsync FULLProvider+ALLreported/log/receipt BEFOREedit. Three tempIDs6refs13390to13428x3/13391to13429x1/824to828x2 and widthdispatch810to812x1 only. Same34actualpointer-table64-cell-pointerfield-load-casts-width1setupsteps/currentarbitrarypostproviderheap/originalcelllayout-widthpremise/caller; no completedreader/nativeaddress-GOTidentity/newpremise/C/model/axiom/defaultlimit-resourcechange/replay. Publisher captures parent BEFOREprivateindex, normalhooks/nonblockinggitlock; no lane loop/child-chain relaunch. All3priorpublicationrecoveries retained.",
+  "script_sha256": "00d1454f820526e4cd78d5f74d14c4583d6f41ac9b0f4b67130c12c406ed52df",
+  "publisher_sha256": "ec73f687a9e0d59a5d8faed0a42b92429f6822bdfca82993c9b245072d725927"
+}

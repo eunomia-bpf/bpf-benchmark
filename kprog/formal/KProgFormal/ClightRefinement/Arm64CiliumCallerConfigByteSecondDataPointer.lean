@@ -39,10 +39,10 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq setResult (.Kloop1 body .Sbreak (.Kseq .Sbreak k))
 private noncomputable def pointerEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   let a := le.set ___a64_l_reg__119 (.Vlong (8#64))
-  let b := a.set _t'13390 (.Vptr cell 0)
-  let c := b.set _t'13391 (.Vptr src 0)
-  let d := c.set _t'824 (.Vptr src 0)
-  (d.set _t'824 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
+  let b := a.set _t'13428 (.Vptr cell 0)
+  let c := b.set _t'13429 (.Vptr src 0)
+  let d := c.set _t'828 (.Vptr src 0)
+  (d.set _t'828 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
 noncomputable def resultEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   ((pointerEnv le cell src).set ___kprog_a64_lb_addr__11 (.Vptr src 0)).set ___kprog_a64_lb_width__11 (.Vint (1#32))
 
@@ -61,7 +61,7 @@ private noncomputable abbrev tableExpr : CC.Expr := .Ederef
     (.Ecast (.Etempvar ___a64_l_reg__119 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))) (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr))
 private noncomputable abbrev valueExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'13390 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'13428 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
     (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
@@ -73,7 +73,7 @@ private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bloc
   exact slot
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (cell src : CC.Block)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
-    (le : CC.TempEnv) (read : le.get _t'13390 = some (.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'13428 = some (.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory valueExpr = some (.Vptr src 0) := by
   simp only [valueExpr,CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -119,7 +119,7 @@ private theorem bool_int (memory : CC.Mem) :
 the preceding34 steps already executed its width8 and width4 guards. -/
 noncomputable def choice : CC.Stmt := by
   run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_810)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_812)) none
     let mut current := original
     for _ in [:2] do
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf current)
