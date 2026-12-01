@@ -160,7 +160,7 @@ theorem low_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (wordSlot : CC.Mem.load .Mint64 memory wordTable 72 = some (.Vptr wordCell 0))
     (tagRoot : CC.Mem.load .Mint64 memory entry 8 = some (.Vptr tagTable 0))
     (tagSlot : CC.Mem.load .Mint64 memory tagTable 72 = some (.Vptr tagCell 0))
-    (wordHeader : entry ≠ wordCell) (wordTableOther : tagTable ≠ wordCell) (valid : CC.isCallCont k = true) :
+    (wordHeader : entry ≠ wordCell) (wordTableOther : tagTable ≠ wordCell) :
     ∃ n, InternalRun ge n (.State procedure writeLow k e le memory)
       (.State procedure .Sskip k e le effect.after) := by
   have sel : InternalRun ge 1 (.State procedure writeLow k e le memory) (.State procedure lowThen k e le memory) :=
@@ -194,7 +194,7 @@ theorem high_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (wordSlot : CC.Mem.load .Mint64 memory wordTable 64 = some (.Vptr wordCell 0))
     (tagRoot : CC.Mem.load .Mint64 memory entry 8 = some (.Vptr tagTable 0))
     (tagSlot : CC.Mem.load .Mint64 memory tagTable 64 = some (.Vptr tagCell 0))
-    (wordHeader : entry ≠ wordCell) (wordTableOther : tagTable ≠ wordCell) (valid : CC.isCallCont k = true) :
+    (wordHeader : entry ≠ wordCell) (wordTableOther : tagTable ≠ wordCell) :
     ∃ n, InternalRun ge n (.State procedure writeHigh k e le memory)
       (.State procedure .Sskip k e le effect.after) := by
   have sel : InternalRun ge 1 (.State procedure writeHigh k e le memory) (.State procedure highThen k e le memory) :=
