@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Audit indirect calls and use the root's linker for every manifest program."""
 import csv, json, re, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BASE = Path('/workspaces/repository')
@@ -33,6 +32,9 @@ def links(root, scratch):
     # Helper addresses come from the guest kernel. Contextual names follow the loader's
     # helper_alias_for_call and kernel bpf_func_proto.func; map addresses remain stand-ins.
     addition = """
+import threading
+LOG_LOCK = threading.Lock()
+LINK_LOG = Path('/workspaces/repository/kprog/results/arm64-root-i-prev2-20261202/link-invocations.jsonl')
 SYSTEM_MAP = Path('/workspaces/.agent-state/kprog-ck/build-arm64/System.map')
 KERNEL_SYMBOLS = {l.split()[2]: int(l.split()[0], 16) for l in SYSTEM_MAP.read_text().splitlines() if len(l.split()) == 3}
 """
@@ -51,6 +53,13 @@ KERNEL_SYMBOLS = {l.split()[2]: int(l.split()[0], 16) for l in SYSTEM_MAP.read_t
 """ + source[end:]
     source = source.replace("if u not in helpers)", "if u not in helpers and u not in calls)")
     source = source.replace("text=True)", "text=True, stdin=subprocess.DEVNULL)")
+    source = source.replace("    return p.returncode, p.stderr.strip().splitlines()", """
+    with LOG_LOCK:
+        with LINK_LOG.open('a') as log:
+            log.write(json.dumps(dict(argv=argv, rc=p.returncode, stdout=p.stdout, stderr=p.stderr)) + chr(10))
+    return p.returncode, p.stderr.strip().splitlines()
+""")
+
     # All generated proof objects and blobs are build products, kept in container scratch.
     # The per-program link results and called-symbol records are retained on the PVC.
     sys.argv = ['link_check.py', str(root), str(scratch), str(OUT / 'link-check.tsv'), *APPS]

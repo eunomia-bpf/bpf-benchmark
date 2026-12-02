@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build May/June arm64 application logic with root i's P recipe, in the sole source tree."""
-import hashlib, json, os, shutil, subprocess
+import hashlib, json, subprocess
 from pathlib import Path
 
 REPO = Path('/workspaces/repository')
