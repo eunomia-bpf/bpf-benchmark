@@ -10,6 +10,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -17,7 +22,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-A3LRBC",
@@ -30,6 +35,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -37,7 +47,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-DNdLhD",
@@ -50,6 +60,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/trusted_x86.bpf.o",
     "B_sha256": "acac2a7eecb796c5f60d07fec2b33e959634d8cf7c5ceb5050c4a4b653795265",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -57,7 +72,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-DuDiAg",
@@ -70,6 +85,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -77,7 +97,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-FSFcR6",
@@ -90,6 +110,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/trusted_x86.bpf.o",
     "B_sha256": "acac2a7eecb796c5f60d07fec2b33e959634d8cf7c5ceb5050c4a4b653795265",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -97,7 +122,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-JQ9EHS",
@@ -110,6 +135,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/trusted_x86.bpf.o",
     "B_sha256": "acac2a7eecb796c5f60d07fec2b33e959634d8cf7c5ceb5050c4a4b653795265",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -117,7 +147,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-LcbOEZ",
@@ -130,6 +160,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -137,7 +172,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-PHtzZr",
@@ -150,6 +185,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/trusted_x86.bpf.o",
     "B_sha256": "acac2a7eecb796c5f60d07fec2b33e959634d8cf7c5ceb5050c4a4b653795265",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -157,7 +197,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-TwlW9v",
@@ -170,6 +210,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -177,7 +222,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-V9UXHn",
@@ -190,6 +235,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -197,7 +247,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-ZI3mEr",
@@ -210,6 +260,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -217,7 +272,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-bcL5ql",
@@ -230,6 +285,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -237,7 +297,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-lVqhBV",
@@ -250,6 +310,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.bpf.o",
     "B_sha256": "19652e1c7ef186757c25dca329d6ec1356c655e9a315b9241ec00b40cae170d8",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -257,7 +322,7 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   },
   {
     "key": "x86_kvm_corpus_20261201_164031_677736-post-lhWYB9",
@@ -270,6 +335,11 @@
     "native_copy_from_user_pc": "0x46e",
     "native_copy_size_pc": "0x469",
     "native_copy_size": 8,
+    "native_flag_store_pc": "0x43f",
+    "native_flag_offset": "rsp+0x88",
+    "native_flag_initial_value": 0,
+    "native_flag_test_pc": "0x4a6",
+    "native_flag_branch_pc": "0x4ae",
     "B_object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/trusted_x86.bpf.o",
     "B_sha256": "acac2a7eecb796c5f60d07fec2b33e959634d8cf7c5ceb5050c4a4b653795265",
     "B_generator_commit": "062ef0f79798e5a791462353452ab73b4a7fb7a5",
@@ -277,6 +347,6 @@
     "B_instruction": "47062: (85) call bpf_copy_from_user#148",
     "error": "helper call might sleep in a non-sleepable prog",
     "verdict_receipt": "kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv",
-    "classification": "P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P"
+    "classification": "P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read"
   }
 ]

@@ -6,8 +6,12 @@ and each retained B refusal instruction. Their metadata uses prog_type=2
 and CONFIG_ITER_NUM=1. The native objects share one SHA-256; the retained
 B objects have two SHA-256 identities. B-sleep-windows.json retains both
 instruction windows. helper-contracts.json records the stock sleeping-helper
-and legacy task-helper declarations. P also directly reads the legacy
-bpf_get_current_task scalar result at PC 0xa51, after adding 0xd50.
+and legacy task-helper declarations. P initializes the sleep-selection byte at RSP+0x88 to zero at PC 0x43f;
+PC 0x4a6 tests that byte before the PC 0x4ae branch to the sleeping call.
+sleep-copy-arguments.txt keeps the loop and argument instructions. The sleeping
+call instruction alone does not establish a reachable sleeping call in P.
+B must retain that flag and the exact helper-output addresses. P also directly
+reads the legacy bpf_get_current_task scalar result at PC 0xa51, after adding 0xd50.
 
 skb-programs.json records both entry instructions under the existing physical
 sk_buff ABI. P reads 4 bytes at offset 88 and 8 bytes at offset 168. The physical

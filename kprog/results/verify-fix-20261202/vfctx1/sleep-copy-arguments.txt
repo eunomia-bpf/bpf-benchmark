@@ -1,0 +1,54 @@
+     459:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 460 <generic_kprobe_process_event+0x260>
+			45c: R_X86_64_REX_GOTPCRELX	CONFIG_ITER_NUM-0x4
+     460:	80 38 00             	cmpb   $0x0,(%rax)
+     463:	74 6d                	je     4d2 <generic_kprobe_process_event+0x2d2>
+     465:	31 db                	xor    %ebx,%ebx
+     467:	eb 17                	jmp    480 <generic_kprobe_process_event+0x280>
+     469:	be 08 00 00 00       	mov    $0x8,%esi
+     46e:	e8 00 00 00 00       	call   473 <generic_kprobe_process_event+0x273>
+			46f: R_X86_64_PLT32	bpf_copy_from_user-0x4
+     473:	85 c0                	test   %eax,%eax
+     475:	78 7c                	js     4f3 <generic_kprobe_process_event+0x2f3>
+     477:	48 ff c3             	inc    %rbx
+     47a:	48 83 fb 0a          	cmp    $0xa,%rbx
+     47e:	74 7f                	je     4ff <generic_kprobe_process_event+0x2ff>
+     480:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+     485:	66 83 7c d8 06 00    	cmpw   $0x0,0x6(%rax,%rbx,8)
+     48b:	74 72                	je     4ff <generic_kprobe_process_event+0x2ff>
+     48d:	48 8b bc 24 80 00 00 	mov    0x80(%rsp),%rdi
+     494:	00 
+     495:	8b 14 d8             	mov    (%rax,%rbx,8),%edx
+     498:	48 03 17             	add    (%rdi),%rdx
+     49b:	48 89 17             	mov    %rdx,(%rdi)
+     49e:	66 83 7c d8 04 00    	cmpw   $0x0,0x4(%rax,%rbx,8)
+     4a4:	74 d1                	je     477 <generic_kprobe_process_event+0x277>
+     4a6:	80 bc 24 88 00 00 00 	cmpb   $0x0,0x88(%rsp)
+     4ad:	00 
+     4ae:	75 b9                	jne    469 <generic_kprobe_process_event+0x269>
+     4b0:	48 85 d2             	test   %rdx,%rdx
+     4b3:	78 10                	js     4c5 <generic_kprobe_process_event+0x2c5>
+     4b5:	be 08 00 00 00       	mov    $0x8,%esi
+     4ba:	e8 00 00 00 00       	call   4bf <generic_kprobe_process_event+0x2bf>
+			4bb: R_X86_64_PLT32	bpf_probe_read_user-0x4
+     4bf:	85 c0                	test   %eax,%eax
+     4c1:	79 b4                	jns    477 <generic_kprobe_process_event+0x277>
+     4c3:	eb 2e                	jmp    4f3 <generic_kprobe_process_event+0x2f3>
+     4c5:	48 85 d2             	test   %rdx,%rdx
+     4c8:	79 22                	jns    4ec <generic_kprobe_process_event+0x2ec>
+     4ca:	48 8b 02             	mov    (%rdx),%rax
+     4cd:	48 89 07             	mov    %rax,(%rdi)
+     4d0:	eb a5                	jmp    477 <generic_kprobe_process_event+0x277>
+     4d2:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 4d9 <generic_kprobe_process_event+0x2d9>
+			4d5: R_X86_64_PC32	.text+0x11c
+     4d9:	48 8d 54 24 78       	lea    0x78(%rsp),%rdx
+     4de:	bf 0a 00 00 00       	mov    $0xa,%edi
+     4e3:	31 c9                	xor    %ecx,%ecx
+     4e5:	e8 00 00 00 00       	call   4ea <generic_kprobe_process_event+0x2ea>
+			4e6: R_X86_64_PLT32	bpf_loop-0x4
+     4ea:	eb 13                	jmp    4ff <generic_kprobe_process_event+0x2ff>
+     4ec:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+     4f3:	ff c3                	inc    %ebx
+     4f5:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+     4fc:	00 
+     4fd:	89 18                	mov    %ebx,(%rax)
+     4ff:	48 8b b4 24 e0 00 00 	mov    0xe0(%rsp),%rsi

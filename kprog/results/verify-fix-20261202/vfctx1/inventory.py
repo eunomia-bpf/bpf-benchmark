@@ -13,17 +13,18 @@ for r in requests:
  native_hash=sha(r[4]);assert native_hash==ident['P_sha256']
  if native_hash not in windows:
   lines=subprocess.check_output(['objdump','-dr','--disassemble='+r[3],r[4]],text=True).splitlines()
-  anchors=[i for i,l in enumerate(lines) if 'bpf_copy_from_user-0x4' in l or 'bpf_get_current_task-0x4' in l]
+  anchors=[i for i,l in enumerate(lines) if 'bpf_copy_from_user-0x4' in l or 'bpf_get_current_task-0x4' in l or l.strip().startswith(('43f:','4a6:'))]
   windows[native_hash]=['\n'.join(lines[max(0,i-8):i+13]) for i in anchors]
  source=ident['generation_input'];bp=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen')/source/'trusted_x86.bpf.o'
  assert sha(bp)==ident['B_sha256']
  record=dict(key=key,entry=r[3],native_object=r[4],native_sha256=native_hash,
      metadata=r[5],prog_type=meta['prog_type'],CONFIG_ITER_NUM=meta['globals']['CONFIG_ITER_NUM'],
      native_copy_from_user_pc='0x46e',native_copy_size_pc='0x469',native_copy_size=8,
+     native_flag_store_pc='0x43f',native_flag_offset='rsp+0x88',native_flag_initial_value=0,native_flag_test_pc='0x4a6',native_flag_branch_pc='0x4ae',
      B_object=str(bp),B_sha256=ident['B_sha256'],B_generator_commit=ident['source_parent'],
      retained_status=old['status'],B_instruction=old['insn'],error=old['error'],
      verdict_receipt='kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv',
-     classification='P calls the sleeping helper in a non-sleepable kprobe program; its legacy task-result raw read is also present in P')
+     classification='P contains the sleeping-helper call behind a stack-byte flag initialized to zero; B flag/address preservation remains a representation issue. P also has a later legacy task-result raw read')
  out.append(record)
 assert len(out)==14
 (D/'sleep-programs.json').write_text(json.dumps(out,indent=2)+'\n')
