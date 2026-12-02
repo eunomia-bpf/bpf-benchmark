@@ -4,8 +4,12 @@ r=Path(os.environ['R']);phase=sys.argv[1]
 baseline='kprog/results/verify-fix-20261202/vfsmall13/programs.tsv'
 latest='kprog/results/verify-fix-20261202/vfsmall17/rotate/programs.tsv'
 if subprocess.run(['git','cat-file','-e','HEAD:'+latest],capture_output=True).returncode==0:baseline=latest
-(r/'baseline-path.txt').write_text(baseline+chr(10))
 base={x['run']+'-'+x['post']:x for x in csv.DictReader(open(baseline),delimiter=chr(9)) if x['entry']}
+context='kprog/results/verify-fix-20261202/vfscalar20/all-verdicts.json'
+if subprocess.run(['git','cat-file','-e','HEAD:'+context],capture_output=True).returncode==0:
+ baseline=context
+ base={x['key']:dict(after_status=x['status']) for x in json.loads(subprocess.check_output(['git','show','HEAD:'+context],text=True))}
+(r/'baseline-path.txt').write_text(baseline+chr(10))
 rows=[x.split(chr(9)) for x in (r/(phase+'.tsv')).read_text().splitlines() if x.split(chr(9))[3]]
 out=[]
 for x in rows:
