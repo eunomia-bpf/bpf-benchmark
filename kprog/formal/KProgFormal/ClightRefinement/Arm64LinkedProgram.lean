@@ -24,11 +24,8 @@ theorem linked_wellformed : CC.compositesWellFormed program = true := by decide 
 /-- Assemble the independently checked complete composite and definition merges.
 The original linker still rebuilds and checks the composite environment. -/
 theorem linked_source : CC.Link.linkProgram Arm64Program.prog Arm64Entry.prog = some program := by
-  unfold CC.Link.linkProgram
-  rw [Arm64LinkedProgramSource.composites, Arm64LinkedProgramSource.definitions]
-  change (if CC.compositesWellFormed program then some program else none) = some program
-  rw [linked_wellformed]
-  rfl
+  exact ClightLinkChunks.link_from _ _ _ _ Arm64LinkedProgramSource.composites
+    Arm64LinkedProgramSource.definitions linked_wellformed
 
 /-- Every existing handler/global stays in order; the five actual entry-unit
 function definitions are appended.  No body or declaration is fabricated. -/
