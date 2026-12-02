@@ -1,0 +1,44 @@
+
+PC 0x2dd1
+0x2dc2 jns    2e76 <kernel_write_magic_return+0x2e76>
+0x2dc8 xor    ecx,ecx
+0x2dca cmp    esi,0x8
+0x2dcd jb     2de4 <kernel_write_magic_return+0x2de4>
+0x2dcf xor    ecx,ecx
+0x2dd1 mov    rdx,QWORD PTR [rax+rcx*1]
+0x2dd5 mov    QWORD PTR [rdi+rcx*1],rdx
+0x2dd9 add    rcx,0x8
+state () [('X86_RAX', '-104', 17, None), ('X86_RBX', 'False', 1, None), ('X86_RCX', 'False', 1, None), ('X86_RDX', 'None', 511, None), ('X86_RSP', '-360', 17, None), ('X86_RBP', 'False', 1, None), ('X86_RSI', 'False', 1, None), ('X86_RDI', 'False', 67, None), ('X86_R8', 'None', 511, None), ('X86_R9', 'None', 511, None), ('X86_R10', 'None', 511, None), ('X86_R11', 'None', 511, None), ('X86_R12', 'False', 67, None), ('X86_R13', 'False', 67, None), ('X86_R14', 'False', 67, None), ('X86_R15', 'False', 483, None)]
+
+PC 0x2e83
+0x2e76 mov    edx,esi
+0x2e78 xor    esi,esi
+0x2e7a call   65b8 <kernel_write_magic_return+0x65b8>
+0x2e7f jmp    2ed0 <kernel_write_magic_return+0x2ed0>
+0x2e81 mov    edx,ecx
+0x2e83 mov    r8d,DWORD PTR [rax+rdx*1]
+0x2e87 mov    DWORD PTR [rdi+rdx*1],r8d
+0x2e8b or     ecx,0x4
+state () [('X86_RAX', '-104', 17, None), ('X86_RBX', 'False', 1, None), ('X86_RCX', 'False', 1, None), ('X86_RDX', 'False', 1, None), ('X86_RSP', '-360', 17, None), ('X86_RBP', 'False', 1, None), ('X86_RSI', 'False', 1, None), ('X86_RDI', 'False', 67, None), ('X86_R8', 'None', 511, None), ('X86_R9', 'None', 511, None), ('X86_R10', 'None', 511, None), ('X86_R11', 'None', 511, None), ('X86_R12', 'False', 67, None), ('X86_R13', 'False', 67, None), ('X86_R14', 'False', 67, None), ('X86_R15', 'False', 483, None)]
+
+PC 0x2e9a
+0x2e87 mov    DWORD PTR [rdi+rdx*1],r8d
+0x2e8b or     ecx,0x4
+0x2e8e test   sil,0x2
+0x2e92 je     2df8 <kernel_write_magic_return+0x2df8>
+0x2e98 mov    edx,ecx
+0x2e9a movzx  r8d,WORD PTR [rax+rdx*1]
+0x2e9f mov    WORD PTR [rdi+rdx*1],r8w
+0x2ea4 add    ecx,0x2
+state () [('X86_RAX', '-104', 17, None), ('X86_RBX', 'False', 1, None), ('X86_RCX', 'False', 1, None), ('X86_RDX', 'False', 1, None), ('X86_RSP', '-360', 17, None), ('X86_RBP', 'False', 1, None), ('X86_RSI', 'False', 1, None), ('X86_RDI', 'False', 67, None), ('X86_R8', 'None', 511, None), ('X86_R9', 'None', 511, None), ('X86_R10', 'None', 511, None), ('X86_R11', 'None', 511, None), ('X86_R12', 'False', 67, None), ('X86_R13', 'False', 67, None), ('X86_R14', 'False', 67, None), ('X86_R15', 'False', 483, None)]
+
+PC 0x2eaf
+0x2e9f mov    WORD PTR [rdi+rdx*1],r8w
+0x2ea4 add    ecx,0x2
+0x2ea7 test   sil,0x1
+0x2eab je     2eb6 <kernel_write_magic_return+0x2eb6>
+0x2ead mov    ecx,ecx
+0x2eaf movzx  eax,BYTE PTR [rax+rcx*1]
+0x2eb3 mov    BYTE PTR [rdi+rcx*1],al
+0x2eb6 add    rbx,0x5
+state () [('X86_RAX', '-104', 17, None), ('X86_RBX', 'False', 1, None), ('X86_RCX', 'False', 1, None), ('X86_RDX', 'None', 511, None), ('X86_RSP', '-360', 17, None), ('X86_RBP', 'False', 1, None), ('X86_RSI', 'False', 1, None), ('X86_RDI', 'False', 67, None), ('X86_R8', 'None', 511, None), ('X86_R9', 'None', 511, None), ('X86_R10', 'None', 511, None), ('X86_R11', 'None', 511, None), ('X86_R12', 'False', 67, None), ('X86_R13', 'False', 67, None), ('X86_R14', 'False', 67, None), ('X86_R15', 'False', 483, None)]

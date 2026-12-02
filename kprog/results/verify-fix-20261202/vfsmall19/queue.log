@@ -1,0 +1,24 @@
+Wed Dec  2 20:36:02 UTC 2026
+    PID STAT     ELAPSED %CPU   RSS
+/workspaces/kprog-raw/verify-fix-scalar20-context-20261202 remaining-generation
+/workspaces/kprog-raw/verify-fix-scalar20-frame-20261202 waiting
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall18/cell-lifetime waiting-for-lock
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall19/readset waiting-for-lifetime
+Wed Dec  2 20:51:02 UTC 2026
+ 170760       1 Ss      01:31:40  0.0  3672 bash /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall18/cell-window.sh
+ 231985       1 Ss         27:41  0.0  3528 bash /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall19/readset-window.sh
+ 237966  142428 Sl         15:05  0.2 31920 python3 kprog/results/verify-fix-20261202/vfscalar20/generate.py /workspaces/kprog-raw/verify-fix-scalar20-context-20261202/remaining.tsv /workspaces/kprog-raw/verify-fix-scalar20-context-20261202/gen /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202 4
+ 246725  240080 R          03:43 99.9 1567912 /usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/cache/.build-86b777ebe2dcb8c3badff1c4dc49c50a724d86c64ed17473e220dd22819d183a-kqra394p/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/cache/.build-86b777ebe2dcb8c3badff1c4dc49c50a724d86c64ed17473e220dd22819d183a-kqra394p/generated/trusted_x86.bpf.before.mir
+ 249325  248021 R          00:20 99.9 514820 /usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-b5af473bc218f4797310df09471504ce22b619e5b8b02646ecba7ad870c8b503-mob9a65z/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-b5af473bc218f4797310df09471504ce22b619e5b8b02646ecba7ad870c8b503-mob9a65z/generated/trusted_x86.bpf.before.mir
+ 249360  249217 R          00:11 99.8 406924 /usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ/cache/.build-ba59545e990178a862345e3edc62fb08f7cea871786e20f1c96bcf933978eee0-3zg_k3h_/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/vfscalar20-verify-fix-scalar20-context-20261202/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ/cache/.build-ba59545e990178a862345e3edc62fb08f7cea871786e20f1c96bcf933978eee0-3zg_k3h_/generated/trusted_x86.bpf.before.mir
+ 249416  249412 S          00:00  0.0  2032 grep -E vfscalar20.*(generate.py|bpf.before.mir)|whole_word_spills.py|vfsmall18/cell-window.sh|vfsmall19/readset-window.sh
+/workspaces/kprog-raw/verify-fix-scalar20-context-20261202 remaining-generation
+/workspaces/kprog-raw/verify-fix-scalar20-frame-20261202 waiting
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall18/cell-lifetime waiting-for-lock
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall19/readset waiting-for-lifetime
+198
+Wed Dec  2 21:04:51 UTC 2026
+/workspaces/kprog-raw/verify-fix-scalar20-context-20261202 remaining-generation
+/workspaces/kprog-raw/verify-fix-scalar20-frame-20261202 waiting
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall18/cell-lifetime waiting-for-lock
+    PID STAT COMMAND
