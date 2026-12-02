@@ -80,20 +80,20 @@ class CellTags:
         return self.everything()
 
 def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True):
+                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None):
     # The tags a stack cell may hold are a property of the whole program; rerun
     # the dataflow until the tags stored anywhere stop growing.
     stored = CellTags()
     while True:
         grown = CellTags(stored.by_offset, stored.unknown)
         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi)
+                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
         if grown.key() == stored.key():
             return extent
         stored = grown
 
 def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi):
+                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads):
     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
     index = {reg: i for i, reg in enumerate(regs)}
 
@@ -192,8 +192,17 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             return FULL
         reg, width, shift = parsed
         return state.defined[reg] >> shift & (1 << width) - 1
+    def remember_stack_read(location):
+        if stack_value_reads is None or location is False:
+            return
+        if isinstance(location, PointerAlternatives):
+            stack_value_reads.update(location.offsets)
+        else:
+            stack_value_reads.add(location)
+
     def return_from(state):
         stack = state.aliases[rsp]
+        remember_stack_read(stack)
         # False marks an external pointer; Python otherwise aliases it with
         # private stack offset zero when looking up the saved return value.
         destinations = state.pointers.get(stack) if type(stack) is int else None
@@ -294,6 +303,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             return offset_pointer(origin, disp)
 
         def read_alias(location, width):
+            remember_stack_read(location)
             if type(location) is int:
                 value = sum((opaque.get(location + j, 255) << 8 * j for j in range(width // 8)))
                 return (value, pointers.get(location, False) if width == 64 else False)
@@ -427,6 +437,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 stack_value_offsets.add(at if type(alias[rsp]) is int else None)
             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
         elif op == 'pop':
+            remember_stack_read(alias[rsp])
             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
             size = 2 if width == 16 else 8
             offset = alias[rsp]

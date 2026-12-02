@@ -1876,10 +1876,11 @@ def render_program(name: str, insns: list[NativeInsn],
     native_return_sites = set()
     return_sites_by_pc = {}
     stack_value_offsets = set()
+    stack_value_reads = set()
     stack_bytes = check_definedness(all_insns, targets, exit_addr,
         sys.modules[__name__], return_sites=native_return_sites,
         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
-        packet_abi=kind != "raw")
+        packet_abi=kind != "raw", stack_value_reads=stack_value_reads)
     if kind == "raw":
         if not program_section:
             raise ValueError("raw context requires its real BPF program section")
@@ -1945,6 +1946,10 @@ def render_program(name: str, insns: list[NativeInsn],
     stack_value_words = range((stack_storage + 7) // 8) if None in stack_value_offsets else sorted(
         (offset + stack_storage) // 8 for offset in stack_value_offsets
         if -stack_storage <= offset <= -8 and offset % 8 == 0)
+    # Auxiliary cells represent values read by the native instruction stream.
+    # An unknown read keeps the complete set of possible written cells.
+    if None not in stack_value_reads:
+        stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage in stack_value_reads]
     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
                  ' '.join(f'M({i})' for i in stack_value_words))
     if original_source is not None:

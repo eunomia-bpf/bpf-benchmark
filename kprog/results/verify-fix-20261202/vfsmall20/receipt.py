@@ -1,6 +1,6 @@
 """Record each new-B load and its preceding program verdict."""
 from pathlib import Path
-import csv,json,os,shutil,subprocess,sys,tarfile
+import csv,gzip,json,os,shutil,subprocess,sys,tarfile
 D=Path(__file__).parent
 V=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall20/readset')
 phase=sys.argv[1]
@@ -25,6 +25,11 @@ def records(stage):
         r=line.split('\t');key=r[0]+'-'+r[2];p=V/'verdicts'/(key+'.json')
         gen=json.loads((V/'gen'/key/'gen.json').read_text())
         rec=json.loads(p.read_text()) if p.exists() else dict(status='generation-error',error=gen['error'])
+        log=V/'verdicts'/(key+'.log.gz')
+        if log.exists() and rec['status']=='refused':
+            lines=gzip.open(log,'rt').read().splitlines()
+            tail=next((i for i,l in enumerate(lines) if l.startswith('verification time ')),len(lines))
+            if tail:rec['error']=lines[tail-1]
         out.append(dict(rec,key=key,app=r[1],entry=r[3],before_status=base[key]['status']))
     return out
 if phase in ('affected','application','remaining'):
@@ -43,7 +48,7 @@ with (D/'counts.tsv').open('w') as f:
     for app in ('otel','tracee','tetragon','bcc','cilium','katran'):
         keys=[k for k,r in base.items() if r['app']==app]
         f.write('%s\t%d\t%d\t%d\t%d\n'%(app,sum(base[k]['status']=='accepted' for k in keys),sum(checked[k]['status']=='accepted' for k in keys if k in checked),sum(k in checked for k in keys),len(keys)))
-for name in ('baseline.json','baseline-programs.tsv','source.txt','verification-tool.txt','applied.patch','frames.json','hunk-state.txt','production-commit.txt'):
+for name in ('baseline.json','baseline-programs.tsv','source.txt','verification-tool.txt','applied.patch','before-frames.json','frames.json','hunk-state.txt','production-commit.txt'):
     if (V/name).exists():shutil.copyfile(V/name,D/name)
 with tarfile.open(D/'logs.tar.gz','w:gz') as tar:
     for r in rows:
