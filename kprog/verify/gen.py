@@ -22,9 +22,9 @@ LOCKS = Path('/workspaces/.agent-state/kprog-lanes/locks')
 
 def one(row, out, scratch):
     # Generator lock: a shared lock per request, so an exclusive window can open between requests.
-    # A writer that created locks/generator.want goes first; a writer inside its own window sets GEN_LOCK_HELD=1.
+    # A writer that created locks/generator.want.<task> goes first; a writer inside its own window sets GEN_LOCK_HELD=1.
     if os.environ.get('GEN_LOCK_HELD') == '1': return one_unlocked(row, out, scratch)
-    while (LOCKS / 'generator.want').exists(): time.sleep(5)
+    while any(LOCKS.glob('generator.want*')): time.sleep(5)
     with open(LOCKS / 'generator', 'a') as f:
         fcntl.flock(f, fcntl.LOCK_SH)
         try: return one_unlocked(row, out, scratch)
