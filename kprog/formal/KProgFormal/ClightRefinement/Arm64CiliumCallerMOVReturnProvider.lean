@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerR30Tag
 import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVAllocation
 
 set_option Elab.async false
+set_option maxRecDepth 4096
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnProvider
 open Arm64CiliumCallerUnit
@@ -87,17 +88,22 @@ theorem valid_frame {m before : CC.Mem} {header : Header m} {sources : Sources m
       (by decide +kernel : Arm64CiliumCallerDefaults.name 5 ≠ Arm64CiliumCallerEntryScalars.name 0)
   exact (result.otherBlocks _ different .Mint8unsigned 0).trans zero
 
+private theorem valid_value_at (world : CC.CGenv) (e : CC.Env) (memory : CC.Mem)
+    (block : CC.Block) (binding : e.get ___a64_numeric_return_valid = some (block,CC.tuchar))
+    (zero : CC.Mem.load .Mint8unsigned memory block 0 = some (.Vint (0#32)))
+    (le : CC.TempEnv) :
+    CC.doEvalExpr world e le memory (.Evar ___a64_numeric_return_valid CC.tuchar) =
+      some (.Vint (0#32)) := by
+  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
+  change CC.Mem.load .Mint8unsigned memory block 0 = _
+  exact zero
+
 theorem valid_value {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m)
     (zero : CC.Mem.load .Mint8unsigned memory (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) :
     CC.doEvalExpr ge (allocation m).1 le memory (.Evar ___a64_numeric_return_valid CC.tuchar) =
-      some (.Vint (0#32)) := by
-  have binding : (allocation m).1.get ___a64_numeric_return_valid = some (locals.block 5,CC.tuchar) :=
-    locals.binding 5
-  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-  change CC.Mem.load .Mint8unsigned memory (locals.block 5) 0 = _
-  exact zero
-
+      some (.Vint (0#32)) :=
+  valid_value_at ge (allocation m).1 memory (locals.block 5) (locals.binding 5) zero le
 
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
     CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
@@ -139,6 +145,24 @@ private theorem bools (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false ∧
     CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := ⟨rfl,rfl⟩
 
+private theorem execute_at (e : CC.Env) (memory : CC.Mem)
+    (validRead : ∀ temps,CC.doEvalExpr ge e temps memory
+      (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (0#32)))
+    (le : CC.TempEnv)
+    (word : le.get ___a64_read_value__1 = some (.Vlong (0#64)))
+    (tag : le.get ___a64_read_tag__1 = some (.Vint (10#32))) (k : CC.Cont) :
+    InternalRun ge 19 (.State procedure stage k e le memory)
+      (.State procedure call (continuation k) e (resultEnv le) memory) := by
+  have castRead := tag_cast e
+    (CC.PTree.set ___a64_mat_value__1 (CC.Val.Vlong (0#64)) le) memory ((tag_survives le).trans tag)
+  apply internalRun_of_steps
+  all_goals
+    simp only [source,body_source,returnBody,steps,InternalPath,InternalState,CC.doStep,
+      temp_value,word,castRead,eq_four,eq_ten,not_valid,validRead,
+      CC.PTree.gss,binop_type,unop_type,(bools memory).1,(bools memory).2,
+      continuation,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
+      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+
 /-- Nineteen original internal steps read the actual valid0 and reach the actual callback statement. -/
 theorem execute {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m)
     (zero : CC.Mem.load .Mint8unsigned memory (locals.block 5) 0 = some (.Vint (0#32)))
@@ -147,15 +171,7 @@ theorem execute {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m
     (tag : le.get ___a64_read_tag__1 = some (.Vint (10#32))) (k : CC.Cont) :
     InternalRun ge 19 (.State procedure stage k (allocation m).1 le memory)
       (.State procedure call (continuation k) (allocation m).1 (resultEnv le) memory) := by
-  have castRead := tag_cast (allocation m).1
-    (CC.PTree.set ___a64_mat_value__1 (CC.Val.Vlong (0#64)) le) memory ((tag_survives le).trans tag)
-  apply internalRun_of_steps
-  all_goals
-    simp only [source,body_source,returnBody,steps,InternalPath,InternalState,CC.doStep,
-      temp_value,word,castRead,eq_four,eq_ten,not_valid,valid_value locals zero,
-      CC.PTree.gss,binop_type,unop_type,(bools memory).1,(bools memory).2,
-      continuation,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
-      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+  exact execute_at (allocation m).1 memory (valid_value locals zero) le word tag k
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
     (h0 : id ≠ ___a64_mat_value__1) (h1 : id ≠ ___a64_mat_tag__1) (h2 : id ≠ _t'13919) :
@@ -183,14 +199,24 @@ theorem callee_lookup : ∃ b,
 private theorem unshadowed (m : CC.Mem) :
     (allocation m).1.get _native_lab_entry_input = none :=
   Arm64CiliumCallerMOVAllocation.unshadowed m _native_lab_entry_input
-    (by decide +kernel : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars)
+    (by
+      rw [Arm64CiliumCallerLink.variable_names_source]
+      decide +kernel : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars)
 
+
+private theorem callee_value_at (world : CC.CGenv) (e : CC.Env)
+    (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
+    (free : e.get _native_lab_entry_input = none)
+    (symbol : CC.Genv.findSymbol world.genv_genv _native_lab_entry_input = some b) :
+    CC.doEvalExpr world e le memory calleeExpr = some (.Vptr b 0) := by
+  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,free,symbol]
+  rfl
 
 private theorem callee_value {m : CC.Mem} (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
     (symbol : CC.Genv.findSymbol ge.genv_genv _native_lab_entry_input = some b) :
-    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) := by
-  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-  rfl
+    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) :=
+  callee_value_at ge (allocation m).1 le memory b (unshadowed m) symbol
+
 private theorem function_class :
     CC.Cop.classifyFun (CC.typeof calleeExpr) = .f [CC.tuint] CC.tulong CC.cc_default := rfl
 private theorem callee_type :
@@ -212,10 +238,14 @@ theorem call_ready {m : CC.Mem} (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont
       CC.Integers.MI.eq,CC.Integers.MI.zero] using function
   have target := callee_value (m := m) le memory block symbol
   have actuals := arguments_value (allocation m).1 le memory
-  apply internalRun_of_steps
-  all_goals
-    simp only [steps,InternalPath,InternalState,CC.doStep,call,function_class,target,
-      actuals,callable,callee_type,ite_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
+  refine .step trivial ?_ (.refl _)
+  apply CC.Step.call (tyargs := [CC.tuint]) (tyres := CC.tulong)
+    (cconv := CC.cc_default) (vf := .Vptr block 0)
+  · exact function_class
+  · exact CC.doEvalExpr_sound _ _ _ _ _ _ target
+  · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ actuals
+  · exact callable
+  · exact callee_type
 
 /-- Original materialization and actual current external-call entry; no outcome is assumed here. -/
 theorem prepared {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m)
