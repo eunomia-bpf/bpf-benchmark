@@ -1,0 +1,115 @@
+[
+  {
+    "entry": "cgroup_skb_ingress",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-Kz5ys3/generated/request.native.o",
+    "instructions": [
+      "       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp",
+      "      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax",
+      "      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp",
+      "      25: 48 89 fb                     \tmovq\t%rdi, %rbx",
+      "      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi",
+      "      2f: 48 85 ff                     \ttestq\t%rdi, %rdi",
+      "      6d: 48 c7 44 24 60 00 00 00 00   \tmovq\t$0x0, 0x60(%rsp)",
+      "      76: 48 c7 44 24 58 00 00 00 00   \tmovq\t$0x0, 0x58(%rsp)",
+      "      7f: 48 c7 44 24 50 00 00 00 00   \tmovq\t$0x0, 0x50(%rsp)",
+      "      9a: 48 c7 44 24 38 00 00 00 00   \tmovq\t$0x0, 0x38(%rsp)",
+      "      a3: 44 8b 73 58                  \tmovl\t0x58(%rbx), %r14d",
+      "      a7: 41 83 fe 02                  \tcmpl\t$0x2, %r14d",
+      "      fc: 48 c7 84 24 b0 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xb0(%rsp)",
+      "     108: 48 c7 84 24 a8 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xa8(%rsp)",
+      "     114: 48 c7 84 24 a0 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xa0(%rsp)",
+      "     230: 48 89 84 24 a4 00 00 00      \tmovq\t%rax, 0xa4(%rsp)",
+      "     238: 48 8b 44 24 58               \tmovq\t0x58(%rsp), %rax",
+      "     23d: 48 89 84 24 ac 00 00 00      \tmovq\t%rax, 0xac(%rsp)",
+      "     265: 44 89 b8 98 00 00 00         \tmovl\t%r15d, 0x98(%rax)",
+      "     26c: 8b 4b 58                     \tmovl\t0x58(%rbx), %ecx",
+      "     26f: bd 01 00 00 00               \tmovl\t$0x1, %ebp",
+      "     33c: 48 8b 44 24 50               \tmovq\t0x50(%rsp), %rax",
+      "     341: 48 8b 4c 24 58               \tmovq\t0x58(%rsp), %rcx",
+      "     346: 49 89 86 b2 00 00 00         \tmovq\t%rax, 0xb2(%r14)"
+    ],
+    "entry_parameter_type": "__sk_buff *"
+  },
+  {
+    "entry": "cgroup_skb_egress",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-v5OkZx/generated/request.native.o",
+    "instructions": [
+      "       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp",
+      "      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax",
+      "      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp",
+      "      25: 48 89 fb                     \tmovq\t%rdi, %rbx",
+      "      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi",
+      "      2f: 48 85 ff                     \ttestq\t%rdi, %rdi",
+      "      6d: 48 c7 44 24 60 00 00 00 00   \tmovq\t$0x0, 0x60(%rsp)",
+      "      76: 48 c7 44 24 58 00 00 00 00   \tmovq\t$0x0, 0x58(%rsp)",
+      "      7f: 48 c7 44 24 50 00 00 00 00   \tmovq\t$0x0, 0x50(%rsp)",
+      "      9a: 48 c7 44 24 38 00 00 00 00   \tmovq\t$0x0, 0x38(%rsp)",
+      "      a3: 44 8b 73 58                  \tmovl\t0x58(%rbx), %r14d",
+      "      a7: 41 83 fe 02                  \tcmpl\t$0x2, %r14d",
+      "      fc: 48 c7 84 24 b0 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xb0(%rsp)",
+      "     108: 48 c7 84 24 a8 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xa8(%rsp)",
+      "     114: 48 c7 84 24 a0 00 00 00 00 00 00 00  \tmovq\t$0x0, 0xa0(%rsp)",
+      "     230: 48 89 84 24 a4 00 00 00      \tmovq\t%rax, 0xa4(%rsp)",
+      "     238: 48 8b 44 24 58               \tmovq\t0x58(%rsp), %rax",
+      "     23d: 48 89 84 24 ac 00 00 00      \tmovq\t%rax, 0xac(%rsp)",
+      "     265: 44 89 b8 98 00 00 00         \tmovl\t%r15d, 0x98(%rax)",
+      "     26c: 8b 4b 58                     \tmovl\t0x58(%rbx), %ecx",
+      "     26f: bd 01 00 00 00               \tmovl\t$0x1, %ebp",
+      "     33c: 48 8b 44 24 50               \tmovq\t0x50(%rsp), %rax",
+      "     341: 48 8b 4c 24 58               \tmovq\t0x58(%rsp), %rcx",
+      "     346: 49 89 86 b2 00 00 00         \tmovq\t%rax, 0xb2(%r14)"
+    ],
+    "entry_parameter_type": "__sk_buff *"
+  },
+  {
+    "entry": "block_rq_insert",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_171741_396360/details/shim-logs/kprog-verdicts/post-MYuEid/generated/request.native.o",
+    "instructions": [
+      "\t\t000000000000002e:  R_X86_64_REX_GOTPCRELX\tLINUX_KERNEL_VERSION-0x4",
+      "      32: 81 38 00 0b 05 00            \tcmpl\t$0x50b00, (%rax)        # imm = 0x50B00",
+      "      38: 72 5a                        \tjb\t0x94 <block_rq_insert+0x94>",
+      "      3a: 48 8b 03                     \tmovq\t(%rbx), %rax",
+      "      8f: e9 a2 00 00 00               \tjmp\t0x136 <block_rq_insert+0x136>",
+      "      94: 48 8b 43 08                  \tmovq\t0x8(%rbx), %rax",
+      "      98: 48 89 04 24                  \tmovq\t%rax, (%rsp)"
+    ]
+  },
+  {
+    "entry": "execve_map_update",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-FxkVRC/generated/request.native.o",
+    "instructions": [
+      "      50: 49 ff c5                     \tincq\t%r13",
+      "      53: 49 81 fd 00 80 00 00         \tcmpq\t$0x8000, %r13           # imm = 0x8000",
+      "      5a: 74 3f                        \tje\t0x9b <execve_map_update+0x9b>"
+    ]
+  },
+  {
+    "entry": "event_execve",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-JnVyYp/generated/request.native.o",
+    "instructions": [
+      "0000000000000000 <event_execve>:",
+      "       0: 55                           \tpushq\t%rbp",
+      "       1: 41 57                        \tpushq\t%r15",
+      "       3: 41 56                        \tpushq\t%r14",
+      "       5: 41 55                        \tpushq\t%r13",
+      "       7: 41 54                        \tpushq\t%r12",
+      "       9: 53                           \tpushq\t%rbx",
+      "       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp",
+      "      11: 49 89 fd                     \tmovq\t%rdi, %r13"
+    ]
+  },
+  {
+    "entry": "perf_go_labels",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-VDKo39/generated/request.native.o",
+    "instructions": [
+      "     7d9: 0f 84 ac 00 00 00            \tje\t0x88b <perf_go_labels+0x88b>",
+      "     7df: 83 f8 0a                     \tcmpl\t$0xa, %eax",
+      "     7e2: 0f 83 17 fa ff ff            \tjae\t0x1ff <perf_go_labels+0x1ff>",
+      "     7e8: 41 80 3f 00                  \tcmpb\t$0x0, (%r15)",
+      "     824: 89 84 24 84 00 00 00         \tmovl\t%eax, 0x84(%rsp)",
+      "     82b: 48 c1 e5 06                  \tshlq\t$0x6, %rbp",
+      "     82f: 49 8d 3c 2e                  \tleaq\t(%r14,%rbp), %rdi",
+      "     833: 48 83 c7 3c                  \taddq\t$0x3c, %rdi"
+    ]
+  }
+]

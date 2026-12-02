@@ -1,0 +1,65 @@
+[
+  {
+    "app": "tracee",
+    "entry": "trace_security_socket_listen",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-BGAWas/generated/request.native.o",
+    "get_current_task_sites": [
+      "      d3:      \tcallq\t0xd8 <trace_security_socket_listen+0xd8>\n\t\t00000000000000d4:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      d8:      \tmovq\t%rax, 0x7dd0(%r14)\n      df:      \tmovq\t$0x0, 0x8(%r14)\n      e7:      \tmovq\t$0x0, 0x10(%r14)\n      ef:      \tmovq\t$0x0, 0x18(%r14)\n      f7:      \tmovq\t$0x0, 0x20(%r14)\n      ff:      \tmovq\t$0x0, 0x28(%r14)\n     107:      \tmovq\t$0x0, 0x30(%r14)\n     10f:      \tmovq\t$0x0, 0x38(%r14)\n     117:      \tmovq\t$0x0, 0x40(%r14)",
+      "     172:      \tcallq\t0x177 <trace_security_socket_listen+0x177>\n\t\t0000000000000173:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     177:      \tmovq\t%rax, %rbx\n     17a:      \taddq\t$0x2c, %rax\n     17e:      \ttestq\t%rax, %rax\n     181:      \tjns\t0x192 <trace_security_socket_listen+0x192>\n     183:      \tmovl\t(%rax), %ecx\n     185:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     18a:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     190:      \tjne\t0x1ca <trace_security_socket_listen+0x1ca>\n     192:      \tcallq\t0x197 <trace_security_socket_listen+0x197>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "trace_do_sigaction",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-hA2pHC/generated/request.native.o",
+    "get_current_task_sites": [
+      "      c1:      \tcallq\t0xc6 <trace_do_sigaction+0xc6>\n\t\t00000000000000c2:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      c6:      \tmovq\t%rax, 0x7dd0(%rbp)\n      cd:      \tmovq\t$0x0, 0x8(%rbp)\n      d5:      \tmovq\t$0x0, 0x10(%rbp)\n      dd:      \tmovq\t$0x0, 0x18(%rbp)\n      e5:      \tmovq\t$0x0, 0x20(%rbp)\n      ed:      \tmovq\t$0x0, 0x28(%rbp)\n      f5:      \tmovq\t$0x0, 0x30(%rbp)\n      fd:      \tmovq\t$0x0, 0x38(%rbp)\n     105:      \tmovq\t$0x0, 0x40(%rbp)",
+      "     15d:      \tcallq\t0x162 <trace_do_sigaction+0x162>\n\t\t000000000000015e:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     162:      \tmovq\t%rax, %rbx\n     165:      \taddq\t$0x2c, %rax\n     169:      \ttestq\t%rax, %rax\n     16c:      \tjns\t0x17d <trace_do_sigaction+0x17d>\n     16e:      \tmovl\t(%rax), %ecx\n     170:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     175:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     17b:      \tjne\t0x1b5 <trace_do_sigaction+0x1b5>\n     17d:      \tcallq\t0x182 <trace_do_sigaction+0x182>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "trace_security_socket_connect",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-lMhRCh/generated/request.native.o",
+    "get_current_task_sites": [
+      "      c5:      \tcallq\t0xca <trace_security_socket_connect+0xca>\n\t\t00000000000000c6:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      ca:      \tmovq\t%rax, 0x7dd0(%r14)\n      d1:      \tmovq\t$0x0, 0x8(%r14)\n      d9:      \tmovq\t$0x0, 0x10(%r14)\n      e1:      \tmovq\t$0x0, 0x18(%r14)\n      e9:      \tmovq\t$0x0, 0x20(%r14)\n      f1:      \tmovq\t$0x0, 0x28(%r14)\n      f9:      \tmovq\t$0x0, 0x30(%r14)\n     101:      \tmovq\t$0x0, 0x38(%r14)\n     109:      \tmovq\t$0x0, 0x40(%r14)",
+      "     164:      \tcallq\t0x169 <trace_security_socket_connect+0x169>\n\t\t0000000000000165:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     169:      \tmovq\t%rax, %rbx\n     16c:      \taddq\t$0x2c, %rax\n     170:      \ttestq\t%rax, %rax\n     173:      \tjns\t0x184 <trace_security_socket_connect+0x184>\n     175:      \tmovl\t(%rax), %ecx\n     177:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     17c:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     182:      \tjne\t0x1bc <trace_security_socket_connect+0x1bc>\n     184:      \tcallq\t0x189 <trace_security_socket_connect+0x189>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "lsm_file_open_test",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-nsrlzF/generated/request.native.o",
+    "get_current_task_sites": [
+      "      d4:      \tcallq\t0xd9 <lsm_file_open_test+0xd9>\n\t\t00000000000000d5:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      d9:      \tmovq\t%rax, 0x7dd0(%r15)\n      e0:      \tmovq\t$0x0, 0x8(%r15)\n      e8:      \tmovq\t$0x0, 0x10(%r15)\n      f0:      \tmovq\t$0x0, 0x18(%r15)\n      f8:      \tmovq\t$0x0, 0x20(%r15)\n     100:      \tmovq\t$0x0, 0x28(%r15)\n     108:      \tmovq\t$0x0, 0x30(%r15)\n     110:      \tmovq\t$0x0, 0x38(%r15)\n     118:      \tmovq\t$0x0, 0x40(%r15)",
+      "     173:      \tcallq\t0x178 <lsm_file_open_test+0x178>\n\t\t0000000000000174:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     178:      \tmovq\t%rax, %rbx\n     17b:      \taddq\t$0x2c, %rax\n     17f:      \ttestq\t%rax, %rax\n     182:      \tjns\t0x193 <lsm_file_open_test+0x193>\n     184:      \tmovl\t(%rax), %ecx\n     186:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     18b:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     191:      \tjne\t0x1cb <lsm_file_open_test+0x1cb>\n     193:      \tcallq\t0x198 <lsm_file_open_test+0x198>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "trace_security_socket_bind",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-oQtfDS/generated/request.native.o",
+    "get_current_task_sites": [
+      "      c5:      \tcallq\t0xca <trace_security_socket_bind+0xca>\n\t\t00000000000000c6:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      ca:      \tmovq\t%rax, 0x7dd0(%r14)\n      d1:      \tmovq\t$0x0, 0x8(%r14)\n      d9:      \tmovq\t$0x0, 0x10(%r14)\n      e1:      \tmovq\t$0x0, 0x18(%r14)\n      e9:      \tmovq\t$0x0, 0x20(%r14)\n      f1:      \tmovq\t$0x0, 0x28(%r14)\n      f9:      \tmovq\t$0x0, 0x30(%r14)\n     101:      \tmovq\t$0x0, 0x38(%r14)\n     109:      \tmovq\t$0x0, 0x40(%r14)",
+      "     164:      \tcallq\t0x169 <trace_security_socket_bind+0x169>\n\t\t0000000000000165:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     169:      \tmovq\t%rax, %rbx\n     16c:      \taddq\t$0x2c, %rax\n     170:      \ttestq\t%rax, %rax\n     173:      \tjns\t0x184 <trace_security_socket_bind+0x184>\n     175:      \tmovl\t(%rax), %ecx\n     177:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     17c:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     182:      \tjne\t0x1bc <trace_security_socket_bind+0x1bc>\n     184:      \tcallq\t0x189 <trace_security_socket_bind+0x189>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "trace_security_task_setrlimit",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-sx7JR4/generated/request.native.o",
+    "get_current_task_sites": [
+      "      c1:      \tcallq\t0xc6 <trace_security_task_setrlimit+0xc6>\n\t\t00000000000000c2:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      c6:      \tmovq\t%rax, 0x7dd0(%rbp)\n      cd:      \tmovq\t$0x0, 0x8(%rbp)\n      d5:      \tmovq\t$0x0, 0x10(%rbp)\n      dd:      \tmovq\t$0x0, 0x18(%rbp)\n      e5:      \tmovq\t$0x0, 0x20(%rbp)\n      ed:      \tmovq\t$0x0, 0x28(%rbp)\n      f5:      \tmovq\t$0x0, 0x30(%rbp)\n      fd:      \tmovq\t$0x0, 0x38(%rbp)\n     105:      \tmovq\t$0x0, 0x40(%rbp)",
+      "     15d:      \tcallq\t0x162 <trace_security_task_setrlimit+0x162>\n\t\t000000000000015e:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     162:      \tmovq\t%rax, %rbx\n     165:      \taddq\t$0x2c, %rax\n     169:      \ttestq\t%rax, %rax\n     16c:      \tjns\t0x17d <trace_security_task_setrlimit+0x17d>\n     16e:      \tmovl\t(%rax), %ecx\n     170:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     175:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     17b:      \tjne\t0x1b5 <trace_security_task_setrlimit+0x1b5>\n     17d:      \tcallq\t0x182 <trace_security_task_setrlimit+0x182>"
+    ]
+  },
+  {
+    "app": "tracee",
+    "entry": "trace_security_socket_setsockopt",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-ymB6y0/generated/request.native.o",
+    "get_current_task_sites": [
+      "      ca:      \tcallq\t0xcf <trace_security_socket_setsockopt+0xcf>\n\t\t00000000000000cb:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n      cf:      \tmovq\t%rax, 0x7dd0(%r14)\n      d6:      \tmovq\t$0x0, 0x8(%r14)\n      de:      \tmovq\t$0x0, 0x10(%r14)\n      e6:      \tmovq\t$0x0, 0x18(%r14)\n      ee:      \tmovq\t$0x0, 0x20(%r14)\n      f6:      \tmovq\t$0x0, 0x28(%r14)\n      fe:      \tmovq\t$0x0, 0x30(%r14)\n     106:      \tmovq\t$0x0, 0x38(%r14)\n     10e:      \tmovq\t$0x0, 0x40(%r14)",
+      "     169:      \tcallq\t0x16e <trace_security_socket_setsockopt+0x16e>\n\t\t000000000000016a:  R_X86_64_PLT32\tbpf_get_current_task-0x4\n     16e:      \tmovq\t%rax, %rbx\n     171:      \taddq\t$0x2c, %rax\n     175:      \ttestq\t%rax, %rax\n     178:      \tjns\t0x189 <trace_security_socket_setsockopt+0x189>\n     17a:      \tmovl\t(%rax), %ecx\n     17c:      \tmovl\t$0xffffffff, %eax       # imm = 0xFFFFFFFF\n     181:      \ttestl\t$0x200000, %ecx         # imm = 0x200000\n     187:      \tjne\t0x1c1 <trace_security_socket_setsockopt+0x1c1>\n     189:      \tcallq\t0x18e <trace_security_socket_setsockopt+0x18e>"
+    ]
+  }
+]

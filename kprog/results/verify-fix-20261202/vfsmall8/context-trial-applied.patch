@@ -1,0 +1,40 @@
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -950,7 +950,8 @@
+     if (function.isDeclaration() || function.arg_empty() ||
+         !function.getArg(0)->getType()->isPointerTy()) continue;
+     auto section=function.getSection();
+-    if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
++    if (section!="kprobe" && !section.starts_with("kprobe/") &&
++        section!="tracepoint" && !section.starts_with("tracepoint/")) continue;
+     SmallVector<LoadInst *,16> loads;
+     for (auto &instruction:instructions(function))
+       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
+@@ -959,8 +960,25 @@
+       unsigned width=load->getType()->getIntegerBitWidth();
+       if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+       int64_t offset=0;
+-      auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
+-          offset,module.getDataLayout());
++      Value *address=context_origin(load->getPointerOperand());
++      // LEA may already have put the displacement in an integer address.
++      // Recover only an exact 64-bit pointer round trip plus a constant.
++      if (auto *cast=dyn_cast<IntToPtrInst>(address)) {
++        Value *integer=cast->getOperand(0);
++        if (integer->getType()->isIntegerTy(64)) {
++          if (auto *add=dyn_cast<BinaryOperator>(integer))
++            if (add->getOpcode()==Instruction::Add)
++              for (unsigned side=0;side<2;++side)
++                if (auto *constant=dyn_cast<ConstantInt>(add->getOperand(side)))
++                  { offset=constant->getSExtValue();integer=add->getOperand(1-side);break; }
++          if (auto *pointer=dyn_cast<PtrToIntInst>(integer)) address=pointer->getOperand(0);
++          else continue;
++        } else continue;
++      }
++      int64_t folded=0;
++      auto *base=GetPointerBaseWithConstantOffset(context_origin(address),
++          folded,module.getDataLayout());
++      offset=(APInt(64,offset)+APInt(64,folded)).getSExtValue();
+       if (context_origin(base)!=function.getArg(0) || offset < -32768 || offset > 32767) continue;
+       std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);
+       std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";

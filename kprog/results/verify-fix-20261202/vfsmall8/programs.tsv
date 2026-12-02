@@ -1,0 +1,16 @@
+app	entry	key	before_status	after_status	classification	after_error
+otel	perf_go_labels	x86_kvm_corpus_20261201_143228_292165-post-VDKo39	refused	accepted	B scalar loop range projection	
+tracee	trace_security_socket_listen	x86_kvm_corpus_20261201_143829_608812-post-BGAWas	refused	refused	P raw read through scalar bpf_get_current_task result	R4 invalid mem access 'scalar'
+tracee	cgroup_skb_ingress	x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3	refused	refused	entry ABI correspondence remains open	access beyond struct (anon) at off 0 size 8
+tracee	lkm_seeker_proc_tail	x86_kvm_corpus_20261201_143829_608812-post-Sx01ES	refused	refused	P arena-end read	R4 min value is outside of the allowed memory range
+tracee	trace_do_sigaction	x86_kvm_corpus_20261201_143829_608812-post-hA2pHC	refused	refused	P raw read through scalar bpf_get_current_task result	R1 invalid mem access 'scalar'
+tracee	trace_security_socket_connect	x86_kvm_corpus_20261201_143829_608812-post-lMhRCh	refused	refused	P raw read through scalar bpf_get_current_task result	R3 invalid mem access 'scalar'
+tracee	lsm_file_open_test	x86_kvm_corpus_20261201_143829_608812-post-nsrlzF	refused	refused	P raw read through scalar bpf_get_current_task result	R1 invalid mem access 'scalar'
+tracee	trace_security_socket_bind	x86_kvm_corpus_20261201_143829_608812-post-oQtfDS	refused	refused	P raw read through scalar bpf_get_current_task result	R3 invalid mem access 'scalar'
+tracee	trace_security_task_setrlimit	x86_kvm_corpus_20261201_143829_608812-post-sx7JR4	refused	refused	P raw read through scalar bpf_get_current_task result	R1 invalid mem access 'scalar'
+tracee	cgroup_skb_egress	x86_kvm_corpus_20261201_143829_608812-post-v5OkZx	refused	refused	entry ABI correspondence remains open	access beyond struct (anon) at off 0 size 8
+tracee	trace_security_socket_setsockopt	x86_kvm_corpus_20261201_143829_608812-post-ymB6y0	refused	refused	P raw read through scalar bpf_get_current_task result	R4 invalid mem access 'scalar'
+tetragon	execve_map_update	x86_kvm_corpus_20261201_164031_677736-post-FxkVRC	refused	refused	P loop exceeds checker jump sequence limit	The sequence of 65537 jumps is too complex.
+tetragon	event_execve	x86_kvm_corpus_20261201_164031_677736-post-JnVyYp	refused	refused	B stack representation remains open	invalid write to stack R10 off=-520 size=8
+bcc	inet_sock_set_state	x86_kvm_corpus_20261201_171741_396360-post-AgV8jz	refused	refused	B context displacement; trial reaches scalar read	dereference of modified ctx ptr R2 off=30 disallowed
+bcc	block_rq_insert	x86_kvm_corpus_20261201_171741_396360-post-MYuEid	refused	refused	P legacy branch reads absent tracing argument	invalid bpf_context access off=8 size=8

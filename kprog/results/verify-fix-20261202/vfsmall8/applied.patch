@@ -1,0 +1,77 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index a7092552cc..3ba23319d3 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1056,13 +1056,31 @@ static bool low_word_mask(BinaryOperator *operation) {
+   }
+   return false;
+ }
++// A pointer-typed register PHI can carry only zero-extended scalar words.
++// Follow its PHI cycle to every external definition; actual pointer inputs
++// fail this test. Projecting these values to their low word is an identity.
++static bool scalar_word_pointer(Value *value,SmallPtrSetImpl<Value *> &seen) {
++  if (!seen.insert(value).second) return true;
++  if (auto *phi=dyn_cast<PHINode>(value)) {
++    for (auto &incoming:phi->incoming_values())
++      if (!scalar_word_pointer(incoming,seen)) return false;
++    return true;
++  }
++  auto *pointer=dyn_cast<IntToPtrInst>(value);
++  if (!pointer || !pointer->getOperand(0)->getType()->isIntegerTy(64)) return false;
++  auto *wide=dyn_cast<ZExtInst>(pointer->getOperand(0));
++  return wide && wide->getSrcTy()->isIntegerTy(32);
++}
+ static unsigned carry_guard_projections(Module &module) {
+   unsigned count=0;
+   for (auto &function:module) for (auto &block:function) for (auto &phi:block.phis()) {
+     auto *type=dyn_cast<IntegerType>(phi.getType());
+-    if (!type || type->getBitWidth()<=32) continue;
++    bool scalar_pointer=phi.getType()->isPointerTy();
++    SmallPtrSet<Value *,8> seen;
++    if (scalar_pointer ? !scalar_word_pointer(&phi,seen) :
++        (!type || type->getBitWidth()<=32)) continue;
+     bool narrow=true;
+-    for (auto &use:phi.uses()) {
++    if (!scalar_pointer) for (auto &use:phi.uses()) {
+       auto *instruction=dyn_cast<Instruction>(use.getUser());
+       if (!instruction) { narrow=false;break; }
+       if (isa<DbgInfoIntrinsic>(instruction)) continue;
+@@ -1076,6 +1094,11 @@ static unsigned carry_guard_projections(Module &module) {
+     if (!narrow) continue;
+     for (unsigned index=0;index<phi.getNumIncomingValues();++index) {
+       Value *arm=phi.getIncomingValue(index);
++      auto matches_arm=[&](Value *value) {
++        if (value==arm) return true;
++        auto *bits=dyn_cast<PtrToIntInst>(value);
++        return scalar_pointer && bits && bits->getOperand(0)==arm;
++      };
+       auto *incoming=phi.getIncomingBlock(index);
+       auto *branch=dyn_cast<BranchInst>(incoming->getTerminator());
+       if (!branch || !branch->isConditional() ||
+@@ -1089,16 +1112,19 @@ static unsigned carry_guard_projections(Module &module) {
+         if (auto *operation=dyn_cast<BinaryOperator>(origin(operand))) {
+           if (!low_word_mask(operation)) continue;
+           for (unsigned field_index=0;field_index<2;++field_index)
+-            if (operation->getOperand(field_index)==arm) guarded=operand;
++            if (matches_arm(operation->getOperand(field_index))) guarded=operand;
+         } else if (auto *truncate=dyn_cast<TruncInst>(origin(operand))) {
+-          if (truncate->getOperand(0)==arm) guarded=operand;
++          if (matches_arm(truncate->getOperand(0))) guarded=operand;
+         }
+       }
+-      /* The carried value has to be the very register the compare narrows,
+-       * and a value defined before the terminator is not narrowed, so a
+-       * widening would have to be inserted on the edge where a PHI incoming
+-       * value cannot live. Same width only. */
+-      if (!guarded || guarded==arm || guarded->getType()!=phi.getType()) continue;
++      // A pointer round trip adds no operation to the guarded 64-bit word.
++      // Integer PHIs keep the same width as the compared register.
++      if (!guarded || guarded==arm) continue;
++      if (scalar_pointer) {
++        if (!guarded->getType()->isIntegerTy(64)) continue;
++        IRBuilder<> builder(incoming->getTerminator());
++        guarded=builder.CreateIntToPtr(guarded,phi.getType(),"guarded_word");
++      } else if (guarded->getType()!=phi.getType()) continue;
+       phi.setIncomingValue(index,guarded);++count;
+     }
+   }
