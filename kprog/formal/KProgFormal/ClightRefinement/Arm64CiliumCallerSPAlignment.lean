@@ -44,16 +44,20 @@ theorem alignment_source : alignment = .Sloop
       (.Sifthenelse (.Etempvar _t'136 CC.tint) Arm64CiliumCallerOperandGuard.unsupported .Sskip))
     .Sbreak := rfl
 
+private theorem sp_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (block : CC.Block)
+    (bound : e.get ___a64_sp = some (block,CC.tlong))
+    (read : CC.Mem.load .Mint64 memory block 0 = some (.Vlong (0#64))) :
+    CC.doEvalExpr world e le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) := by
+  simp only [CC.doEvalExpr,CC.lvalOfVar,bound,ite_true]
+  exact read
+
 /-- The retained actual SP local binding and readback supply the original source read. -/
 theorem sp_value_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
     (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
     (le : CC.TempEnv) :
-    CC.doEvalExpr world (allocation m).1 le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) := by
-  have bound : (allocation m).1.get ___a64_sp = some (scalars.block 0,CC.tlong) := scalars.binding 0
-  have read : CC.Mem.load .Mint64 memory (scalars.block 0) 0 = some (.Vlong (0#64)) := reads 0
-  simp only [CC.doEvalExpr,CC.lvalOfVar,bound,ite_true]
-  change CC.Mem.load .Mint64 memory (scalars.block 0) 0 = some (.Vlong (0#64))
-  exact read
+    CC.doEvalExpr world (allocation m).1 le memory (.Evar ___a64_sp CC.tlong) = some (.Vlong (0#64)) :=
+  sp_value_at world (allocation m).1 le memory (scalars.block 0) (scalars.binding 0) (reads 0)
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'13939 (.Vlong (0#64))).set _t'136 (.Vint (0#32))
@@ -80,19 +84,29 @@ private theorem mask_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (me
   simp only [mask,CC.doEvalExpr,read,Option.bind_some]
   rfl
 
-/-- Actual zero-SP load and mask bypass the preserved unsupported branch. -/
-theorem alignment_execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
-    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+private theorem alignment_execute_at (world : CC.CGenv) (e : CC.Env)
+    (memory : CC.Mem) (block : CC.Block)
+    (bound : e.get ___a64_sp = some (block,CC.tlong))
+    (read : CC.Mem.load .Mint64 memory block 0 = some (.Vlong (0#64)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun world 11 (.State procedure alignment k (allocation m).1 le memory)
-      (.State procedure .Sskip k (allocation m).1 (resultEnv le) memory) := by
-  have currentSP := sp_value_in world scalars reads le
+    InternalRun world 11 (.State procedure alignment k e le memory)
+      (.State procedure .Sskip k e (resultEnv le) memory) := by
+  have currentSP := sp_value_at world e le memory block bound read
   apply internalRun_of_steps
   all_goals
     simp only [alignment_source,steps,InternalPath,InternalState,CC.doStep,
       currentSP,compare_value,compare_type,temp_eval,temp_type,mask_value,
       bool_one,bool_zero,CC.PTree.gss,resultEnv,
       ite_true,ite_false,Bool.false_eq_true,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
+
+/-- Actual zero-SP load and mask bypass the preserved unsupported branch. -/
+theorem alignment_execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
+    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 11 (.State procedure alignment k (allocation m).1 le memory)
+      (.State procedure .Sskip k (allocation m).1 (resultEnv le) memory) :=
+  alignment_execute_at world (allocation m).1 memory (scalars.block 0)
+    (scalars.binding 0) (reads 0) le k
 
 /-- Enter the original SP group, execute its alignment guard, and reach its real tail. -/
 theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
