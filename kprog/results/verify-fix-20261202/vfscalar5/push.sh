@@ -3,8 +3,8 @@ set -euo pipefail
 cd /workspaces/repository
 R=/workspaces/kprog-raw/verify-fix-scalar5-20261202
 exec 9>/workspaces/.agent-state/kprog-lanes/locks/generator
-flock -x 9
-echo acquired > "$R/push.lock"
+flock -s 9
+make -q -C runner/build-llvmbpf -f native_loader/CMakeFiles/native_loader_packet_bounds.dir/build.make native_loader/packet-bounds
 git diff --exit-code HEAD -- kprog/x86/micro-prog/x86_abi.py
 bash kprog/results/verify-fix-20261202/vfscalar5/run.sh build-unlocked
 python3 kprog/results/verify-fix-20261202/vfscalar5/requests.py prepare
@@ -17,6 +17,8 @@ PY
 taskset -c 8-15 python3 kprog/verify/gen.py "$R/push-affected.tsv" "$R/gen-before" /var/tmp/kprog-tmp/vfscalar5-before 2 < /dev/null
 mkdir -p "$R/v-before"
 REQ="$R/push-affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen-before" "$R/v-before" > "$R/v-before.log" 2>&1 < /dev/null
+flock -x 9
+echo acquired > "$R/push.lock"
 # The PUSH handler already records the saved value and its tags. Give its
 # stack destination the same ghost-cell enumeration as other 64-bit stores.
 python3 - <<'PY'
