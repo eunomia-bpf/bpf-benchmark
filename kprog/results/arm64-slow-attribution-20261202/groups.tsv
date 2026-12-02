@@ -1,0 +1,71 @@
+app	run	name	type	baseline_instances	baseline_eligible	baseline_calls	baseline_time_ns	baseline_ns	post_rejit_instances	post_rejit_eligible	post_rejit_calls	post_rejit_time_ns	post_rejit_ns	native_minus_ebpf_ns
+katran	arm64_qemu_corpus_19700101_000002_178698	balancer_ingres	xdp	1	1	1342536591	217908309888	162.3108907040583	1	1	1370803601	226713847840	165.3875490804171	3.0766583763588073
+bcc	arm64_qemu_corpus_19700101_000002_401464	blk_account_io_	kprobe	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	block_rq_comple	tracing	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	block_rq_insert	tracing	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	block_rq_issue	tracing	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	fentry_vfs_crea	tracing	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	fentry_vfs_fsyn	tracing	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	fentry_vfs_open	tracing	1	1	118876467	3173932400	26.699417303510543	1	1	124050752	3676621280	29.63804104952141	2.9386237460108653
+bcc	arm64_qemu_corpus_19700101_000002_401464	fentry_vfs_read	tracing	1	1	30076	877312	29.16983641441681	1	1	30756	1195840	38.881519053192875	9.711682638776065
+bcc	arm64_qemu_corpus_19700101_000002_401464	fentry_vfs_writ	tracing	1	1	29851	1102064	36.918830189943385	1	1	30535	1802016	59.014769936138855	22.09593974619547
+bcc	arm64_qemu_corpus_19700101_000002_401464	inet_sock_set_s	tracepoint	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	kprobe__cap_cap	kprobe	2	2	157299373	21005898688	133.54089267730265	2	2	146913696	19582594080	133.2931824137077	-0.2477102635949393
+bcc	arm64_qemu_corpus_19700101_000002_401464	sched_switch	tracing	1	1	134611599	17184611520	127.66070418642008	1	1	126937063	16172669616	127.40699393682993	-0.2537102495901422
+bcc	arm64_qemu_corpus_19700101_000002_401464	sched_wakeup	tracing	1	1	74733728	8755054032	117.14997051933499	1	1	70638315	8404752032	118.98290654300007	1.8329360236650842
+bcc	arm64_qemu_corpus_19700101_000002_401464	sched_wakeup_ne	tracing	1	1	123	34192	277.9837398373984	1	1	124	36656	295.61290322580646	17.629163388408074
+bcc	arm64_qemu_corpus_19700101_000002_401464	sys_enter	tracepoint	1	1	2646571336	268958806064	101.62537559652614	1	1	2531482908	259944904352	102.68483485727725	1.0594592607511117
+bcc	arm64_qemu_corpus_19700101_000002_401464	sys_exit	tracepoint	1	1	2646571226	199043188816	75.20794712063419	1	1	2531482795	209373646272	82.70790806302912	7.499960942394935
+bcc	arm64_qemu_corpus_19700101_000002_401464	tcp_v4_connect	kprobe	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	tcp_v4_connect_	kprobe	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	tcp_v6_connect	kprobe	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	tcp_v6_connect_	kprobe	1	0	0	0		1	0	0	0		
+bcc	arm64_qemu_corpus_19700101_000002_401464	tracepoint__sys	tracepoint	2	2	237752778	41114161712	172.9282074340263	2	2	248101490	40721205440	164.1312409691695	-8.79696646485678
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_from_contai	sched_cls	2	2	583058686	585069793984	1003.4492376707342	2	2	581082968	561146581792	965.6909816568569	-37.75825601387726
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_from_host	sched_cls	3	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_from_netdev	sched_cls	2	0	0	0		1	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_host_policy	sched_cls	3	0	0	0		1	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_lxc_policy	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_lxc_policy_	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_to_host	sched_cls	3	0	0	0		3	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_to_netdev	sched_cls	2	0	0	0		1	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	cil_xdp_entry	xdp	1	0	0	0		1	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_drop_notif	sched_cls	5	0	0	0		5	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_handle_arp	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_handle_ipv	sched_cls	10	0	0	0		10	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_handle_sna	sched_cls	3	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_ipv4_ct_eg	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_ipv4_ct_in	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_ipv4_polic	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_ipv4_to_en	sched_cls	2	0	0	0		2	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_no_service	sched_cls	4	0	0	0		4	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_nodeport_n	sched_cls	6	0	0	0		6	0	0	0		
+cilium	arm64_qemu_corpus_19700101_000002_441202	tail_nodeport_r	sched_cls	2	0	0	0		2	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	event_execve	tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	event_exit_acct	kprobe	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	event_wake_up_n	kprobe	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	execve_map_upda	socket_filter	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	execve_rate	tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	execve_send	tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_kprobe_	kprobe	231	15	646900702	428164999392	661.8712857603299	231	17	751442591	319786793584	425.5638386938331	-236.30744706649682
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_a	raw_tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_e	raw_tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_f	raw_tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_o	raw_tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_p	raw_tracepoint	2	0	0	0		2	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_rawtp_s	raw_tracepoint	1	0	0	0		1	0	0	0		
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_retkpro	kprobe	36	5	177032719	8280535632	46.77404085964471	36	5	197681560	9285940832	46.97423893255395	0.20019807290924518
+tetragon	arm64_qemu_corpus_19700101_000002_659850	generic_tracepo	tracepoint	6	1	1048370616	398906272400	380.5011951994656	6	1	1157912007	333309419360	287.8538415225191	-92.64735367694652
+tetragon	arm64_qemu_corpus_19700101_000002_659850	tg_kp_bprm_comm	kprobe	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	custom__generic	kprobe	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	native_tracer_e	perf_event	1	1	217570218	56860889600	261.3450044895391	1	1	217966094	53805915824	246.8545214376324	-14.490483051906722
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_go_labels	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_hot	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_nat	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_per	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_php	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_pyt	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_rub	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_sto	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	perf_unwind_v8	perf_event	1	0	0	0		1	0	0	0		
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	tracepoint__sch	tracepoint	1	0	0	0		1	0	0	0		

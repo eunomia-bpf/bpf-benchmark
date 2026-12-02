@@ -1,0 +1,53 @@
+
+/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/bcc/syscount.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <sys_enter>:
+       0:      	sub	sp, sp, #0x20
+       4:      	stp	x30, x19, [sp, #0x10]
+       8:      	bl	0x8 <sys_enter+0x8>
+		0000000000000008:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+       c:      	mov	x19, x0
+      10:      	adrp	x8, 0x0 <sys_enter>
+		0000000000000010:  R_AARCH64_ADR_GOT_PAGE	filter_cg
+      14:      	str	w19, [sp, #0xc]
+      18:      	ldr	x8, [x8]
+		0000000000000018:  R_AARCH64_LD64_GOT_LO12_NC	filter_cg
+      1c:      	ldrb	w8, [x8]
+      20:      	cbz	w8, 0x38 <sys_enter+0x38>
+      24:      	adrp	x0, 0x0 <sys_enter>
+		0000000000000024:  R_AARCH64_ADR_GOT_PAGE	cgroup_map
+      28:      	mov	w1, wzr
+      2c:      	ldr	x0, [x0]
+		000000000000002c:  R_AARCH64_LD64_GOT_LO12_NC	cgroup_map
+      30:      	bl	0x30 <sys_enter+0x30>
+		0000000000000030:  R_AARCH64_CALL26	bpf_current_task_under_cgroup
+      34:      	cbz	x0, 0x78 <sys_enter+0x78>
+      38:      	adrp	x8, 0x0 <sys_enter>
+		0000000000000038:  R_AARCH64_ADR_GOT_PAGE	filter_pid
+      3c:      	ldr	x8, [x8]
+		000000000000003c:  R_AARCH64_LD64_GOT_LO12_NC	filter_pid
+      40:      	ldr	w9, [x8]
+      44:      	cbz	w9, 0x58 <sys_enter+0x58>
+      48:      	ldr	w8, [x8]
+      4c:      	lsr	x9, x19, #32
+      50:      	cmp	w8, w9
+      54:      	b.ne	0x78 <sys_enter+0x78>
+      58:      	bl	0x58 <sys_enter+0x58>
+		0000000000000058:  R_AARCH64_CALL26	bpf_ktime_get_ns
+      5c:      	str	x0, [sp]
+      60:      	adrp	x0, 0x0 <sys_enter>
+		0000000000000060:  R_AARCH64_ADR_GOT_PAGE	start
+      64:      	add	x1, sp, #0xc
+      68:      	mov	x2, sp
+      6c:      	ldr	x0, [x0]
+		000000000000006c:  R_AARCH64_LD64_GOT_LO12_NC	start
+      70:      	mov	x3, xzr
+      74:      	bl	0x74 <sys_enter+0x74>
+		0000000000000074:  R_AARCH64_CALL26	bpf_map_update_elem
+      78:      	ldp	x30, x19, [sp, #0x10]
+      7c:      	mov	w0, wzr
+      80:      	add	sp, sp, #0x20
+      84:      	ret
+		...

@@ -1,0 +1,1980 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/katran/balancer.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000150 <balancer_ingress>:
+     150:      	sub	sp, sp, #0x100
+     154:      	str	x29, [sp, #0xa0]
+     158:      	stp	x30, x28, [sp, #0xb0]
+     15c:      	stp	x27, x25, [sp, #0xc0]
+     160:      	stp	x24, x23, [sp, #0xd0]
+     164:      	stp	x22, x21, [sp, #0xe0]
+     168:      	stp	x20, x19, [sp, #0xf0]
+     16c:      	ldp	x21, x22, [x0]
+     170:      	add	x8, x21, #0xe
+     174:      	cmp	x8, x22
+     178:      	b.ls	0x184 <balancer_ingress+0x34>
+     17c:      	mov	w20, #0x1               // =1
+     180:      	b	0x1b20 <balancer_ingress+0x19d0>
+     184:      	mov	w8, #0x210              // =528
+     188:      	mov	x19, x0
+     18c:      	adrp	x0, 0x0 <jhash_2words>
+		000000000000018c:  R_AARCH64_ADR_GOT_PAGE	stats
+     190:      	str	w8, [sp, #0x14]
+     194:      	mov	w20, #0x1               // =1
+     198:      	add	x1, sp, #0x14
+     19c:      	ldr	x0, [x0]
+		000000000000019c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     1a0:      	blr	x20
+     1a4:      	cbz	x0, 0x1b20 <balancer_ingress+0x19d0>
+     1a8:      	ldp	x8, x9, [x0]
+     1ac:      	sub	x24, x22, x21
+     1b0:      	add	x8, x8, #0x1
+     1b4:      	add	x9, x9, x24
+     1b8:      	stp	x8, x9, [x0]
+     1bc:      	mov	w9, #0xdd86             // =56710
+     1c0:      	ldrh	w8, [x21, #0xc]
+     1c4:      	cmp	w8, w9
+     1c8:      	b.eq	0x2a8 <balancer_ingress+0x158>
+     1cc:      	cmp	w8, #0x8
+     1d0:      	b.ne	0x1ad8 <balancer_ingress+0x1988>
+     1d4:      	ldp	x22, x28, [x19]
+     1d8:      	add	x10, x22, #0x22
+     1dc:      	stp	xzr, xzr, [sp, #0x60]
+     1e0:      	str	wzr, [sp, #0x38]
+     1e4:      	stp	xzr, xzr, [sp, #0x50]
+     1e8:      	stp	xzr, xzr, [sp, #0x40]
+     1ec:      	str	wzr, [sp, #0x20]
+     1f0:      	cmp	x10, x28
+     1f4:      	stp	xzr, xzr, [sp, #0x28]
+     1f8:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     1fc:      	ldrb	w8, [x22, #0xe]
+     200:      	and	w8, w8, #0xf
+     204:      	cmp	w8, #0x5
+     208:      	b.ne	0x1ab8 <balancer_ingress+0x1968>
+     20c:      	ldrb	w8, [x22, #0xf]
+     210:      	strb	w8, [sp, #0x6d]
+     214:      	ldrb	w8, [x22, #0x17]
+     218:      	strb	w8, [sp, #0x64]
+     21c:      	ldrh	w9, [x22, #0x14]
+     220:      	tst	w9, #0xffffff3f
+     224:      	b.ne	0x1ab8 <balancer_ingress+0x1968>
+     228:      	ldrh	w25, [x22, #0x10]
+     22c:      	cmp	w8, #0x1
+     230:      	b.ne	0x4f8 <balancer_ingress+0x3a8>
+     234:      	add	x20, x22, #0x2a
+     238:      	cmp	x20, x28
+     23c:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     240:      	ldrb	w8, [x10]
+     244:      	cmp	w8, #0x3
+     248:      	b.eq	0xa74 <balancer_ingress+0x924>
+     24c:      	cmp	w8, #0x8
+     250:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     254:      	mov	w8, #0x40               // =64
+     258:      	ldrh	w11, [x22, #0xe]
+     25c:      	ldur	w10, [x22, #0x1e]
+     260:      	add	x11, x11, x25
+     264:      	strb	w8, [x22, #0x16]
+     268:      	ldrh	w8, [x22, #0x12]
+     26c:      	ldrh	w12, [x22, #0x16]
+     270:      	strb	wzr, [x22, #0x22]
+     274:      	add	x8, x11, x8
+     278:      	ldur	w11, [x22, #0x1a]
+     27c:      	stur	w10, [x22, #0x1a]
+     280:      	add	x9, x9, x12
+     284:      	ldrh	w12, [x22, #0x1c]
+     288:      	add	x8, x8, x9
+     28c:      	add	x8, x8, w10, uxth
+     290:      	ldrh	w10, [x22, #0x24]
+     294:      	stur	w11, [x22, #0x1e]
+     298:      	ldrh	w9, [x22, #0x20]
+     29c:      	add	x8, x8, x12
+     2a0:      	add	x8, x8, w11, uxth
+     2a4:      	b	0x430 <balancer_ingress+0x2e0>
+     2a8:      	ldp	x22, x23, [x19]
+     2ac:      	add	x9, x22, #0x36
+     2b0:      	stp	xzr, xzr, [sp, #0x60]
+     2b4:      	str	wzr, [sp, #0x38]
+     2b8:      	stp	xzr, xzr, [sp, #0x50]
+     2bc:      	stp	xzr, xzr, [sp, #0x40]
+     2c0:      	str	wzr, [sp, #0x20]
+     2c4:      	cmp	x9, x23
+     2c8:      	stp	xzr, xzr, [sp, #0x28]
+     2cc:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     2d0:      	ldrb	w8, [x22, #0x14]
+     2d4:      	strb	w8, [sp, #0x64]
+     2d8:      	cmp	w8, #0x2c
+     2dc:      	ldrb	w10, [x22, #0xe]
+     2e0:      	lsl	w11, w10, #4
+     2e4:      	strb	w11, [sp, #0x6d]
+     2e8:      	ldrb	w11, [x22, #0xf]
+     2ec:      	lsr	w11, w11, #4
+     2f0:      	bfi	w11, w10, #4, #28
+     2f4:      	strb	w11, [sp, #0x6d]
+     2f8:      	b.eq	0x1ab8 <balancer_ingress+0x1968>
+     2fc:      	ldrh	w25, [x22, #0x12]
+     300:      	cmp	w8, #0x3a
+     304:      	b.ne	0x398 <balancer_ingress+0x248>
+     308:      	add	x8, x22, #0x3e
+     30c:      	cmp	x8, x23
+     310:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     314:      	ldrb	w8, [x9]
+     318:      	cmp	w8, #0x1
+     31c:      	b.eq	0x79c <balancer_ingress+0x64c>
+     320:      	cmp	w8, #0x2
+     324:      	b.eq	0x754 <balancer_ingress+0x604>
+     328:      	cmp	w8, #0x80
+     32c:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     330:      	mov	w10, #0x40              // =64
+     334:      	ldur	x9, [x22, #0x16]
+     338:      	mov	w8, #0x81               // =129
+     33c:      	mov	w20, #0x3               // =3
+     340:      	strb	w10, [x22, #0x15]
+     344:      	ldur	x10, [x22, #0x26]
+     348:      	strb	w8, [x22, #0x36]
+     34c:      	ldur	x8, [x22, #0x1e]
+     350:      	stur	x9, [x22, #0x26]
+     354:      	stur	x10, [x22, #0x16]
+     358:      	ldur	x10, [x22, #0x2e]
+     35c:      	stp	x9, x8, [sp, #0x70]
+     360:      	stur	x8, [x22, #0x2e]
+     364:      	ldur	w9, [x22, #0x6]
+     368:      	stur	x10, [x22, #0x1e]
+     36c:      	ldrh	w10, [x22, #0x38]
+     370:      	sub	w8, w10, #0x1
+     374:      	ldr	w10, [x22]
+     378:      	str	w9, [x22]
+     37c:      	strh	w8, [x22, #0x38]
+     380:      	ldrh	w8, [x22, #0xa]
+     384:      	stur	w10, [x22, #0x6]
+     388:      	ldrh	w10, [x22, #0x4]
+     38c:      	strh	w8, [x22, #0x4]
+     390:      	strh	w10, [x22, #0xa]
+     394:      	b	0x1abc <balancer_ingress+0x196c>
+     398:      	ldur	x10, [x22, #0x16]
+     39c:      	ldur	x11, [x22, #0x1e]
+     3a0:      	cmp	w8, #0x1
+     3a4:      	stp	x10, x11, [sp, #0x40]
+     3a8:      	ldur	x10, [x22, #0x26]
+     3ac:      	ldur	x11, [x22, #0x2e]
+     3b0:      	stp	x10, x11, [sp, #0x50]
+     3b4:      	b.ne	0x4a0 <balancer_ingress+0x350>
+     3b8:      	add	x20, x22, #0x3e
+     3bc:      	cmp	x20, x23
+     3c0:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     3c4:      	ldrb	w8, [x9]
+     3c8:      	cmp	w8, #0x3
+     3cc:      	b.eq	0x7d8 <balancer_ingress+0x688>
+     3d0:      	cmp	w8, #0x8
+     3d4:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     3d8:      	mov	w8, #0x40               // =64
+     3dc:      	ldrh	w10, [x22, #0xe]
+     3e0:      	ldrh	w11, [x22, #0x10]
+     3e4:      	add	x10, x10, x11
+     3e8:      	ldrh	w12, [x22, #0x12]
+     3ec:      	strb	w8, [x22, #0x16]
+     3f0:      	ldrh	w8, [x22, #0x14]
+     3f4:      	ldur	w9, [x22, #0x1e]
+     3f8:      	ldrh	w11, [x22, #0x16]
+     3fc:      	strb	wzr, [x22, #0x22]
+     400:      	add	x8, x12, x8
+     404:      	ldur	w12, [x22, #0x1a]
+     408:      	stur	w9, [x22, #0x1a]
+     40c:      	add	x8, x10, x8
+     410:      	ldrh	w10, [x22, #0x1c]
+     414:      	add	x8, x8, x11
+     418:      	stur	w12, [x22, #0x1e]
+     41c:      	add	x8, x8, w9, uxth
+     420:      	ldrh	w9, [x22, #0x20]
+     424:      	add	x8, x8, x10
+     428:      	ldrh	w10, [x22, #0x24]
+     42c:      	add	x8, x8, w12, uxth
+     430:      	add	x8, x8, x9
+     434:      	lsr	x9, x8, #16
+     438:      	cmp	x8, #0x10, lsl #12      // =0x10000
+     43c:      	add	x9, x9, w8, uxth
+     440:      	csel	x8, x8, x9, lo
+     444:      	lsr	x9, x8, #16
+     448:      	cmp	x8, #0x10, lsl #12      // =0x10000
+     44c:      	add	x9, x9, w8, uxth
+     450:      	csel	x8, x8, x9, lo
+     454:      	lsr	x9, x8, #16
+     458:      	cmp	x8, #0x10, lsl #12      // =0x10000
+     45c:      	add	w9, w9, w8, uxth
+     460:      	ldr	w12, [x22]
+     464:      	csel	x8, x8, x9, lo
+     468:      	ldur	w11, [x22, #0x6]
+     46c:      	add	w10, w10, #0x8
+     470:      	mov	w20, #0x3               // =3
+     474:      	add	w8, w8, w8, lsr #16
+     478:      	strh	w10, [x22, #0x24]
+     47c:      	mvn	w8, w8
+     480:      	stur	w12, [x22, #0x6]
+     484:      	ldrh	w12, [x22, #0xa]
+     488:      	strh	w8, [x22, #0x18]
+     48c:      	ldrh	w8, [x22, #0x4]
+     490:      	str	w11, [x22]
+     494:      	strh	w8, [x22, #0xa]
+     498:      	strh	w12, [x22, #0x4]
+     49c:      	b	0x1abc <balancer_ingress+0x196c>
+     4a0:      	mov	w9, wzr
+     4a4:      	cmp	w8, #0x11
+     4a8:      	b.eq	0x548 <balancer_ingress+0x3f8>
+     4ac:      	cmp	w8, #0x6
+     4b0:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     4b4:      	tst	w9, #0x1
+     4b8:      	mov	w10, #0x66              // =102
+     4bc:      	mov	w11, #0x36              // =54
+     4c0:      	csel	x10, x11, x10, eq
+     4c4:      	add	x10, x22, x10
+     4c8:      	add	x11, x10, #0x14
+     4cc:      	cmp	x11, x23
+     4d0:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     4d4:      	ldrh	w12, [x10, #0xc]
+     4d8:      	mov	w11, w9
+     4dc:      	tbnz	w12, #0x9, 0xa54 <balancer_ingress+0x904>
+     4e0:      	tbnz	w12, #0xa, 0xa64 <balancer_ingress+0x914>
+     4e4:      	tbnz	w9, #0x0, 0x56c <balancer_ingress+0x41c>
+     4e8:      	ldrh	w9, [x10]
+     4ec:      	strh	w9, [sp, #0x60]
+     4f0:      	ldrh	w9, [x10, #0x2]
+     4f4:      	b	0x578 <balancer_ingress+0x428>
+     4f8:      	ldur	w9, [x22, #0x1a]
+     4fc:      	ldur	w11, [x22, #0x1e]
+     500:      	cmp	w8, #0x3a
+     504:      	str	w9, [sp, #0x40]
+     508:      	str	w11, [sp, #0x50]
+     50c:      	b.ne	0x6fc <balancer_ingress+0x5ac>
+     510:      	add	x8, x22, #0x2a
+     514:      	cmp	x8, x28
+     518:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     51c:      	ldrb	w8, [x10]
+     520:      	cmp	w8, #0x1
+     524:      	b.eq	0xb90 <balancer_ingress+0xa40>
+     528:      	cmp	w8, #0x2
+     52c:      	b.eq	0xb48 <balancer_ingress+0x9f8>
+     530:      	cmp	w8, #0x80
+     534:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     538:      	add	x8, x22, #0x3e
+     53c:      	cmp	x8, x28
+     540:      	b.ls	0x330 <balancer_ingress+0x1e0>
+     544:      	b	0x1ab8 <balancer_ingress+0x1968>
+     548:      	tst	w9, #0x1
+     54c:      	mov	w10, #0x66              // =102
+     550:      	mov	w11, #0x36              // =54
+     554:      	csel	x10, x11, x10, eq
+     558:      	add	x10, x22, x10
+     55c:      	add	x11, x10, #0x8
+     560:      	cmp	x11, x23
+     564:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     568:      	tbz	w9, #0x0, 0x4e8 <balancer_ingress+0x398>
+     56c:      	ldrh	w9, [x10, #0x2]
+     570:      	strh	w9, [sp, #0x60]
+     574:      	ldrh	w9, [x10]
+     578:      	ldp	x10, x11, [sp, #0x50]
+     57c:      	adrp	x0, 0x0 <jhash_2words>
+		000000000000057c:  R_AARCH64_ADR_GOT_PAGE	vip_map
+     580:      	add	x1, sp, #0x28
+     584:      	strh	w9, [sp, #0x62]
+     588:      	strh	w9, [sp, #0x38]
+     58c:      	strb	w8, [sp, #0x3a]
+     590:      	mov	w8, #0x1                // =1
+     594:      	stp	x10, x11, [sp, #0x28]
+     598:      	ldr	x0, [x0]
+		0000000000000598:  R_AARCH64_LD64_GOT_LO12_NC	vip_map
+     59c:      	blr	x8
+     5a0:      	mov	x21, x0
+     5a4:      	cbz	x0, 0x870 <balancer_ingress+0x720>
+     5a8:      	sub	x8, x23, x22
+     5ac:      	cmp	x8, #0x5ea
+     5b0:      	b.gt	0x1ab8 <balancer_ingress+0x1968>
+     5b4:      	mov	w8, #0x200              // =512
+     5b8:      	adrp	x0, 0x0 <jhash_2words>
+		00000000000005b8:  R_AARCH64_ADR_GOT_PAGE	stats
+     5bc:      	mov	w20, #0x1               // =1
+     5c0:      	str	w8, [sp, #0x1c]
+     5c4:      	add	x1, sp, #0x1c
+     5c8:      	ldr	x0, [x0]
+		00000000000005c8:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     5cc:      	blr	x20
+     5d0:      	cbz	x0, 0x103c <balancer_ingress+0xeec>
+     5d4:      	ldr	x8, [x0]
+     5d8:      	mov	x29, x0
+     5dc:      	add	x8, x8, #0x1
+     5e0:      	str	x8, [x0]
+     5e4:      	ldrb	w8, [x21]
+     5e8:      	tbz	w8, #0x0, 0x5f0 <balancer_ingress+0x4a0>
+     5ec:      	strh	wzr, [sp, #0x60]
+     5f0:      	ldr	w28, [x21, #0x4]
+     5f4:      	mov	w8, #0x8                // =8
+     5f8:      	str	w28, [sp, #0x24]
+     5fc:      	blr	x8
+     600:      	str	w0, [sp, #0x18]
+     604:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000604:  R_AARCH64_ADR_GOT_PAGE	lru_mapping
+     608:      	mov	w8, #0x1                // =1
+     60c:      	add	x1, sp, #0x18
+     610:      	ldr	x0, [x0]
+		0000000000000610:  R_AARCH64_LD64_GOT_LO12_NC	lru_mapping
+     614:      	blr	x8
+     618:      	mov	x20, x0
+     61c:      	cbnz	x0, 0x654 <balancer_ingress+0x504>
+     620:      	mov	w8, #0x203              // =515
+     624:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000624:  R_AARCH64_ADR_GOT_PAGE	stats
+     628:      	add	x1, sp, #0x70
+     62c:      	str	w8, [sp, #0x70]
+     630:      	mov	w8, #0x1                // =1
+     634:      	ldr	x0, [x0]
+		0000000000000634:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     638:      	blr	x8
+     63c:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     640:      	ldr	x8, [x0]
+     644:      	adrp	x20, 0x0 <jhash_2words>
+		0000000000000644:  R_AARCH64_ADR_GOT_PAGE	fallback_cache
+     648:      	add	x8, x8, #0x1
+     64c:      	str	x8, [x0]
+     650:      	ldr	x20, [x20]
+		0000000000000650:  R_AARCH64_LD64_GOT_LO12_NC	fallback_cache
+     654:      	ldrb	w8, [x21]
+     658:      	tbz	w8, #0x2, 0xdb4 <balancer_ingress+0xc64>
+     65c:      	ldrb	w8, [sp, #0x6c]
+     660:      	tbnz	w8, #0x0, 0xbf0 <balancer_ingress+0xaa0>
+     664:      	str	wzr, [sp, #0xac]
+     668:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000668:  R_AARCH64_ADR_GOT_PAGE	quic_stats_map
+     66c:      	mov	w8, #0x1                // =1
+     670:      	add	x1, sp, #0xac
+     674:      	ldr	x0, [x0]
+		0000000000000674:  R_AARCH64_LD64_GOT_LO12_NC	quic_stats_map
+     678:      	blr	x8
+     67c:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     680:      	ldrb	w8, [sp, #0x6c]
+     684:      	mov	w9, #0x36               // =54
+     688:      	tst	w8, #0x1
+     68c:      	mov	w8, #0x66               // =102
+     690:      	csel	x8, x9, x8, eq
+     694:      	add	x8, x22, x8
+     698:      	add	x9, x8, #0x9
+     69c:      	cmp	x9, x23
+     6a0:      	b.hi	0xda8 <balancer_ingress+0xc58>
+     6a4:      	ldrsb	w10, [x8, #0x8]
+     6a8:      	tbnz	w10, #0x1f, 0xc94 <balancer_ingress+0xb44>
+     6ac:      	add	x8, x8, #0x11
+     6b0:      	cmp	x8, x23
+     6b4:      	b.hi	0xda8 <balancer_ingress+0xc58>
+     6b8:      	ldrb	w10, [x9]
+     6bc:      	mov	x23, x0
+     6c0:      	lsr	x8, x10, #6
+     6c4:      	cmp	w8, #0x3
+     6c8:      	b.eq	0xd44 <balancer_ingress+0xbf4>
+     6cc:      	cmp	w8, #0x2
+     6d0:      	b.eq	0xd60 <balancer_ingress+0xc10>
+     6d4:      	cmp	w8, #0x1
+     6d8:      	mov	x0, x23
+     6dc:      	b.ne	0xda8 <balancer_ingress+0xc58>
+     6e0:      	ldrb	w11, [x9, #0x1]
+     6e4:      	ldrb	w9, [x9, #0x2]
+     6e8:      	and	x10, x10, #0x3f
+     6ec:      	lsl	x10, x10, #10
+     6f0:      	orr	x10, x10, x11, lsl #2
+     6f4:      	lsr	w9, w9, #6
+     6f8:      	b	0xd74 <balancer_ingress+0xc24>
+     6fc:      	mov	w9, wzr
+     700:      	cmp	w8, #0x11
+     704:      	b.eq	0x8a4 <balancer_ingress+0x754>
+     708:      	cmp	w8, #0x6
+     70c:      	b.ne	0xb40 <balancer_ingress+0x9f0>
+     710:      	tst	w9, #0x1
+     714:      	mov	w10, #0x3e              // =62
+     718:      	mov	w11, #0x22              // =34
+     71c:      	csel	x10, x11, x10, eq
+     720:      	add	x10, x22, x10
+     724:      	add	x11, x10, #0x14
+     728:      	cmp	x11, x28
+     72c:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     730:      	ldrh	w12, [x10, #0xc]
+     734:      	mov	w11, w9
+     738:      	tbnz	w12, #0x9, 0xbd0 <balancer_ingress+0xa80>
+     73c:      	tbnz	w12, #0xa, 0xbe0 <balancer_ingress+0xa90>
+     740:      	tbnz	w9, #0x0, 0x8c8 <balancer_ingress+0x778>
+     744:      	ldrh	w9, [x10]
+     748:      	strh	w9, [sp, #0x60]
+     74c:      	ldrh	w9, [x10, #0x2]
+     750:      	b	0x8d4 <balancer_ingress+0x784>
+     754:      	mov	w8, #0x20c              // =524
+     758:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000758:  R_AARCH64_ADR_GOT_PAGE	stats
+     75c:      	add	x1, sp, #0x70
+     760:      	str	w8, [sp, #0x70]
+     764:      	mov	w8, #0x1                // =1
+     768:      	ldr	x0, [x0]
+		0000000000000768:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     76c:      	blr	x8
+     770:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     774:      	ldr	x8, [x0]
+     778:      	add	x8, x8, #0x1
+     77c:      	str	x8, [x0]
+     780:      	ldur	w8, [x22, #0x3a]
+     784:      	rev	w8, w8
+     788:      	cmp	w8, #0x4ff
+     78c:      	b.hi	0x79c <balancer_ingress+0x64c>
+     790:      	ldr	x8, [x0, #0x8]
+     794:      	add	x8, x8, #0x1
+     798:      	str	x8, [x0, #0x8]
+     79c:      	add	x8, x22, #0x66
+     7a0:      	cmp	x8, x23
+     7a4:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     7a8:      	ldrb	w9, [sp, #0x6c]
+     7ac:      	ldrb	w8, [x22, #0x44]
+     7b0:      	orr	w9, w9, #0x1
+     7b4:      	strb	w8, [sp, #0x64]
+     7b8:      	strb	w9, [sp, #0x6c]
+     7bc:      	ldur	x10, [x22, #0x56]
+     7c0:      	ldur	x11, [x22, #0x5e]
+     7c4:      	stp	x10, x11, [sp, #0x40]
+     7c8:      	ldur	x10, [x22, #0x46]
+     7cc:      	ldur	x11, [x22, #0x4e]
+     7d0:      	stp	x10, x11, [sp, #0x50]
+     7d4:      	b	0x4a4 <balancer_ingress+0x354>
+     7d8:      	ldrb	w8, [x22, #0x37]
+     7dc:      	cmp	w8, #0x4
+     7e0:      	b.ne	0x82c <balancer_ingress+0x6dc>
+     7e4:      	mov	w8, #0x20d              // =525
+     7e8:      	adrp	x0, 0x0 <jhash_2words>
+		00000000000007e8:  R_AARCH64_ADR_GOT_PAGE	stats
+     7ec:      	add	x1, sp, #0x70
+     7f0:      	str	w8, [sp, #0x70]
+     7f4:      	mov	w8, #0x1                // =1
+     7f8:      	ldr	x0, [x0]
+		00000000000007f8:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     7fc:      	blr	x8
+     800:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     804:      	ldr	x8, [x0]
+     808:      	add	x8, x8, #0x1
+     80c:      	str	x8, [x0]
+     810:      	ldrh	w8, [x22, #0x3c]
+     814:      	ubfiz	w8, w8, #8, #8
+     818:      	cmp	w8, #0x4ff
+     81c:      	b.hi	0x82c <balancer_ingress+0x6dc>
+     820:      	ldr	x8, [x0, #0x8]
+     824:      	add	x8, x8, #0x1
+     828:      	str	x8, [x0, #0x8]
+     82c:      	add	x8, x22, #0x52
+     830:      	cmp	x8, x23
+     834:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     838:      	ldrb	w8, [x20]
+     83c:      	and	w8, w8, #0xf
+     840:      	cmp	w8, #0x5
+     844:      	b.ne	0x1ab8 <balancer_ingress+0x1968>
+     848:      	ldrb	w9, [sp, #0x6c]
+     84c:      	ldrb	w8, [x22, #0x47]
+     850:      	orr	w9, w9, #0x1
+     854:      	strb	w8, [sp, #0x64]
+     858:      	strb	w9, [sp, #0x6c]
+     85c:      	ldur	w10, [x22, #0x4e]
+     860:      	str	w10, [sp, #0x40]
+     864:      	ldur	w10, [x22, #0x4a]
+     868:      	str	w10, [sp, #0x50]
+     86c:      	b	0x4a4 <balancer_ingress+0x354>
+     870:      	strh	wzr, [sp, #0x38]
+     874:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000874:  R_AARCH64_ADR_GOT_PAGE	vip_map
+     878:      	mov	w8, #0x1                // =1
+     87c:      	add	x1, sp, #0x28
+     880:      	ldr	x0, [x0]
+		0000000000000880:  R_AARCH64_LD64_GOT_LO12_NC	vip_map
+     884:      	blr	x8
+     888:      	cbz	x0, 0xb40 <balancer_ingress+0x9f0>
+     88c:      	ldrb	w8, [x0]
+     890:      	mov	x21, x0
+     894:      	tst	w8, #0x88888888
+     898:      	b.ne	0x5a8 <balancer_ingress+0x458>
+     89c:      	strh	wzr, [sp, #0x62]
+     8a0:      	b	0x5a8 <balancer_ingress+0x458>
+     8a4:      	tst	w9, #0x1
+     8a8:      	mov	w10, #0x3e              // =62
+     8ac:      	mov	w11, #0x22              // =34
+     8b0:      	csel	x10, x11, x10, eq
+     8b4:      	add	x10, x22, x10
+     8b8:      	add	x11, x10, #0x8
+     8bc:      	cmp	x11, x28
+     8c0:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     8c4:      	tbz	w9, #0x0, 0x744 <balancer_ingress+0x5f4>
+     8c8:      	ldrh	w9, [x10, #0x2]
+     8cc:      	strh	w9, [sp, #0x60]
+     8d0:      	ldrh	w9, [x10]
+     8d4:      	ldr	w10, [sp, #0x50]
+     8d8:      	strh	w9, [sp, #0x62]
+     8dc:      	adrp	x0, 0x0 <jhash_2words>
+		00000000000008dc:  R_AARCH64_ADR_GOT_PAGE	vip_map
+     8e0:      	add	x1, sp, #0x28
+     8e4:      	strh	w9, [sp, #0x38]
+     8e8:      	strb	w8, [sp, #0x3a]
+     8ec:      	mov	w8, #0x1                // =1
+     8f0:      	str	w10, [sp, #0x28]
+     8f4:      	ldr	x0, [x0]
+		00000000000008f4:  R_AARCH64_LD64_GOT_LO12_NC	vip_map
+     8f8:      	blr	x8
+     8fc:      	mov	x21, x0
+     900:      	cbz	x0, 0xb0c <balancer_ingress+0x9bc>
+     904:      	sub	x8, x28, x22
+     908:      	cmp	x8, #0x5ea
+     90c:      	b.gt	0x1ab8 <balancer_ingress+0x1968>
+     910:      	mov	w8, #0x200              // =512
+     914:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000914:  R_AARCH64_ADR_GOT_PAGE	stats
+     918:      	mov	w20, #0x1               // =1
+     91c:      	str	w8, [sp, #0x1c]
+     920:      	add	x1, sp, #0x1c
+     924:      	ldr	x0, [x0]
+		0000000000000924:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     928:      	blr	x20
+     92c:      	cbz	x0, 0x1abc <balancer_ingress+0x196c>
+     930:      	ldr	x8, [x0]
+     934:      	str	x0, [sp, #0x8]
+     938:      	add	x8, x8, #0x1
+     93c:      	str	x8, [x0]
+     940:      	ldrb	w8, [x21]
+     944:      	tbz	w8, #0x0, 0x94c <balancer_ingress+0x7fc>
+     948:      	strh	wzr, [sp, #0x60]
+     94c:      	ldr	w27, [x21, #0x4]
+     950:      	mov	w8, #0x8                // =8
+     954:      	str	w27, [sp, #0x24]
+     958:      	blr	x8
+     95c:      	str	w0, [sp, #0x18]
+     960:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000960:  R_AARCH64_ADR_GOT_PAGE	lru_mapping
+     964:      	mov	w8, #0x1                // =1
+     968:      	add	x1, sp, #0x18
+     96c:      	ldr	x0, [x0]
+		000000000000096c:  R_AARCH64_LD64_GOT_LO12_NC	lru_mapping
+     970:      	blr	x8
+     974:      	mov	x20, x0
+     978:      	cbnz	x0, 0x9b0 <balancer_ingress+0x860>
+     97c:      	mov	w8, #0x203              // =515
+     980:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000980:  R_AARCH64_ADR_GOT_PAGE	stats
+     984:      	add	x1, sp, #0x70
+     988:      	str	w8, [sp, #0x70]
+     98c:      	mov	w8, #0x1                // =1
+     990:      	ldr	x0, [x0]
+		0000000000000990:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     994:      	blr	x8
+     998:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     99c:      	ldr	x8, [x0]
+     9a0:      	adrp	x20, 0x0 <jhash_2words>
+		00000000000009a0:  R_AARCH64_ADR_GOT_PAGE	fallback_cache
+     9a4:      	add	x8, x8, #0x1
+     9a8:      	str	x8, [x0]
+     9ac:      	ldr	x20, [x20]
+		00000000000009ac:  R_AARCH64_LD64_GOT_LO12_NC	fallback_cache
+     9b0:      	ldrb	w8, [x21]
+     9b4:      	tbz	w8, #0x2, 0x15d8 <balancer_ingress+0x1488>
+     9b8:      	ldrb	w8, [sp, #0x6c]
+     9bc:      	tbnz	w8, #0x0, 0xc48 <balancer_ingress+0xaf8>
+     9c0:      	str	wzr, [sp, #0xac]
+     9c4:      	adrp	x0, 0x0 <jhash_2words>
+		00000000000009c4:  R_AARCH64_ADR_GOT_PAGE	quic_stats_map
+     9c8:      	mov	w8, #0x1                // =1
+     9cc:      	add	x1, sp, #0xac
+     9d0:      	ldr	x0, [x0]
+		00000000000009d0:  R_AARCH64_LD64_GOT_LO12_NC	quic_stats_map
+     9d4:      	blr	x8
+     9d8:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     9dc:      	ldrb	w8, [sp, #0x6c]
+     9e0:      	mov	w9, #0x22               // =34
+     9e4:      	mov	x23, x0
+     9e8:      	tst	w8, #0x1
+     9ec:      	mov	w8, #0x3e               // =62
+     9f0:      	csel	x8, x9, x8, eq
+     9f4:      	add	x8, x22, x8
+     9f8:      	add	x9, x8, #0x9
+     9fc:      	cmp	x9, x28
+     a00:      	b.hi	0x15cc <balancer_ingress+0x147c>
+     a04:      	ldrsb	w10, [x8, #0x8]
+     a08:      	tbnz	w10, #0x1f, 0xcd4 <balancer_ingress+0xb84>
+     a0c:      	add	x8, x8, #0x11
+     a10:      	cmp	x8, x28
+     a14:      	b.hi	0x15cc <balancer_ingress+0x147c>
+     a18:      	ldrb	w10, [x9]
+     a1c:      	lsr	x8, x10, #6
+     a20:      	cmp	w8, #0x3
+     a24:      	b.eq	0x1428 <balancer_ingress+0x12d8>
+     a28:      	cmp	w8, #0x2
+     a2c:      	b.eq	0x1444 <balancer_ingress+0x12f4>
+     a30:      	cmp	w8, #0x1
+     a34:      	b.ne	0x15cc <balancer_ingress+0x147c>
+     a38:      	ldrb	w11, [x9, #0x1]
+     a3c:      	ldrb	w9, [x9, #0x2]
+     a40:      	and	x10, x10, #0x3f
+     a44:      	lsl	x10, x10, #10
+     a48:      	orr	x10, x10, x11, lsl #2
+     a4c:      	lsr	w9, w9, #6
+     a50:      	b	0x1458 <balancer_ingress+0x1308>
+     a54:      	orr	w11, w9, #0x2
+     a58:      	strb	w11, [sp, #0x6c]
+     a5c:      	ldrh	w12, [x10, #0xc]
+     a60:      	tbz	w12, #0xa, 0x4e4 <balancer_ingress+0x394>
+     a64:      	orr	w11, w11, #0x4
+     a68:      	strb	w11, [sp, #0x6c]
+     a6c:      	tbz	w9, #0x0, 0x4e8 <balancer_ingress+0x398>
+     a70:      	b	0x56c <balancer_ingress+0x41c>
+     a74:      	ldrb	w8, [x22, #0x23]
+     a78:      	cmp	w8, #0x4
+     a7c:      	b.ne	0xac8 <balancer_ingress+0x978>
+     a80:      	mov	w8, #0x20d              // =525
+     a84:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000a84:  R_AARCH64_ADR_GOT_PAGE	stats
+     a88:      	add	x1, sp, #0x70
+     a8c:      	str	w8, [sp, #0x70]
+     a90:      	mov	w8, #0x1                // =1
+     a94:      	ldr	x0, [x0]
+		0000000000000a94:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     a98:      	blr	x8
+     a9c:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     aa0:      	ldr	x8, [x0]
+     aa4:      	add	x8, x8, #0x1
+     aa8:      	str	x8, [x0]
+     aac:      	ldrh	w8, [x22, #0x28]
+     ab0:      	ubfiz	w8, w8, #8, #8
+     ab4:      	cmp	w8, #0x4ff
+     ab8:      	b.hi	0xac8 <balancer_ingress+0x978>
+     abc:      	ldr	x8, [x0, #0x8]
+     ac0:      	add	x8, x8, #0x1
+     ac4:      	str	x8, [x0, #0x8]
+     ac8:      	add	x8, x22, #0x3e
+     acc:      	cmp	x8, x28
+     ad0:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     ad4:      	ldrb	w8, [x20]
+     ad8:      	and	w8, w8, #0xf
+     adc:      	cmp	w8, #0x5
+     ae0:      	b.ne	0x1ab8 <balancer_ingress+0x1968>
+     ae4:      	ldrb	w9, [sp, #0x6c]
+     ae8:      	ldrb	w8, [x22, #0x33]
+     aec:      	orr	w9, w9, #0x1
+     af0:      	strb	w8, [sp, #0x64]
+     af4:      	strb	w9, [sp, #0x6c]
+     af8:      	ldur	w10, [x22, #0x3a]
+     afc:      	str	w10, [sp, #0x40]
+     b00:      	ldur	w10, [x22, #0x36]
+     b04:      	str	w10, [sp, #0x50]
+     b08:      	b	0x700 <balancer_ingress+0x5b0>
+     b0c:      	strh	wzr, [sp, #0x38]
+     b10:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000b10:  R_AARCH64_ADR_GOT_PAGE	vip_map
+     b14:      	mov	w8, #0x1                // =1
+     b18:      	add	x1, sp, #0x28
+     b1c:      	ldr	x0, [x0]
+		0000000000000b1c:  R_AARCH64_LD64_GOT_LO12_NC	vip_map
+     b20:      	blr	x8
+     b24:      	cbz	x0, 0xb40 <balancer_ingress+0x9f0>
+     b28:      	ldrb	w8, [x0]
+     b2c:      	mov	x21, x0
+     b30:      	tst	w8, #0x88888888
+     b34:      	b.ne	0x904 <balancer_ingress+0x7b4>
+     b38:      	strh	wzr, [sp, #0x62]
+     b3c:      	b	0x904 <balancer_ingress+0x7b4>
+     b40:      	mov	w20, #0x2               // =2
+     b44:      	b	0x1abc <balancer_ingress+0x196c>
+     b48:      	mov	w8, #0x20c              // =524
+     b4c:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000b4c:  R_AARCH64_ADR_GOT_PAGE	stats
+     b50:      	add	x1, sp, #0x70
+     b54:      	str	w8, [sp, #0x70]
+     b58:      	mov	w8, #0x1                // =1
+     b5c:      	ldr	x0, [x0]
+		0000000000000b5c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     b60:      	blr	x8
+     b64:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     b68:      	ldr	x8, [x0]
+     b6c:      	add	x8, x8, #0x1
+     b70:      	str	x8, [x0]
+     b74:      	ldur	w8, [x22, #0x26]
+     b78:      	rev	w8, w8
+     b7c:      	cmp	w8, #0x4ff
+     b80:      	b.hi	0xb90 <balancer_ingress+0xa40>
+     b84:      	ldr	x8, [x0, #0x8]
+     b88:      	add	x8, x8, #0x1
+     b8c:      	str	x8, [x0, #0x8]
+     b90:      	add	x8, x22, #0x52
+     b94:      	cmp	x8, x28
+     b98:      	b.hi	0x1ab8 <balancer_ingress+0x1968>
+     b9c:      	ldrb	w9, [sp, #0x6c]
+     ba0:      	ldrb	w8, [x22, #0x30]
+     ba4:      	add	x10, sp, #0x40
+     ba8:      	orr	w9, w9, #0x1
+     bac:      	strb	w8, [sp, #0x64]
+     bb0:      	strb	w9, [sp, #0x6c]
+     bb4:      	ldur	x11, [x22, #0x42]
+     bb8:      	ldur	x12, [x22, #0x4a]
+     bbc:      	stp	x11, x12, [sp, #0x40]
+     bc0:      	ldur	x11, [x22, #0x32]
+     bc4:      	ldur	x12, [x22, #0x3a]
+     bc8:      	stp	x11, x12, [x10, #0x10]
+     bcc:      	b	0x700 <balancer_ingress+0x5b0>
+     bd0:      	orr	w11, w9, #0x2
+     bd4:      	strb	w11, [sp, #0x6c]
+     bd8:      	ldrh	w12, [x10, #0xc]
+     bdc:      	tbz	w12, #0xa, 0x740 <balancer_ingress+0x5f0>
+     be0:      	orr	w11, w11, #0x4
+     be4:      	strb	w11, [sp, #0x6c]
+     be8:      	tbz	w9, #0x0, 0x744 <balancer_ingress+0x5f4>
+     bec:      	b	0x8c8 <balancer_ingress+0x778>
+     bf0:      	mov	w8, #0x20b              // =523
+     bf4:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000bf4:  R_AARCH64_ADR_GOT_PAGE	stats
+     bf8:      	add	x1, sp, #0x70
+     bfc:      	str	w8, [sp, #0x70]
+     c00:      	mov	w8, #0x1                // =1
+     c04:      	ldr	x0, [x0]
+		0000000000000c04:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     c08:      	blr	x8
+     c0c:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     c10:      	ldr	x8, [x0]
+     c14:      	add	x8, x8, #0x1
+     c18:      	str	x8, [x0]
+     c1c:      	ldrb	w8, [x22, #0x37]
+     c20:      	sub	w8, w8, #0x3
+     c24:      	cmp	w8, #0x1
+     c28:      	b.hi	0xdb4 <balancer_ingress+0xc64>
+     c2c:      	ldr	x8, [x0, #0x8]
+     c30:      	add	x8, x8, #0x1
+     c34:      	str	x8, [x0, #0x8]
+     c38:      	ldrh	w28, [sp, #0x60]
+     c3c:      	ldrb	w8, [sp, #0x6c]
+     c40:      	tbz	w8, #0x1, 0xdc0 <balancer_ingress+0xc70>
+     c44:      	b	0xe10 <balancer_ingress+0xcc0>
+     c48:      	mov	w8, #0x20b              // =523
+     c4c:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000c4c:  R_AARCH64_ADR_GOT_PAGE	stats
+     c50:      	add	x1, sp, #0x70
+     c54:      	str	w8, [sp, #0x70]
+     c58:      	mov	w8, #0x1                // =1
+     c5c:      	ldr	x0, [x0]
+		0000000000000c5c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     c60:      	blr	x8
+     c64:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+     c68:      	ldr	x8, [x0]
+     c6c:      	add	x8, x8, #0x1
+     c70:      	str	x8, [x0]
+     c74:      	ldrb	w8, [x22, #0x23]
+     c78:      	orr	w8, w8, #0x2
+     c7c:      	cmp	w8, #0x3
+     c80:      	b.ne	0x15d8 <balancer_ingress+0x1488>
+     c84:      	ldr	x8, [x0, #0x8]
+     c88:      	add	x8, x8, #0x1
+     c8c:      	str	x8, [x0, #0x8]
+     c90:      	b	0x15d8 <balancer_ingress+0x1488>
+     c94:      	add	x9, x8, #0x16
+     c98:      	cmp	x9, x23
+     c9c:      	b.hi	0xda8 <balancer_ingress+0xc58>
+     ca0:      	and	w9, w10, #0xff
+     ca4:      	tbnz	w9, #0x5, 0xd20 <balancer_ingress+0xbd0>
+     ca8:      	ldr	x8, [x0, #0x8]
+     cac:      	str	w28, [sp, #0x70]
+     cb0:      	add	x1, sp, #0x70
+     cb4:      	add	x8, x8, #0x1
+     cb8:      	str	x8, [x0, #0x8]
+     cbc:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000cbc:  R_AARCH64_ADR_GOT_PAGE	server_id_stats
+     cc0:      	mov	w8, #0x1                // =1
+     cc4:      	ldr	x0, [x0]
+		0000000000000cc4:  R_AARCH64_LD64_GOT_LO12_NC	server_id_stats
+     cc8:      	blr	x8
+     ccc:      	cbnz	x0, 0xda8 <balancer_ingress+0xc58>
+     cd0:      	b	0xdb4 <balancer_ingress+0xc64>
+     cd4:      	add	x9, x8, #0x16
+     cd8:      	cmp	x9, x28
+     cdc:      	b.hi	0x15cc <balancer_ingress+0x147c>
+     ce0:      	and	w9, w10, #0xff
+     ce4:      	tbnz	w9, #0x5, 0x1408 <balancer_ingress+0x12b8>
+     ce8:      	ldr	x8, [x23, #0x8]
+     cec:      	str	w27, [sp, #0x70]
+     cf0:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000cf0:  R_AARCH64_ADR_GOT_PAGE	server_id_stats
+     cf4:      	add	x1, sp, #0x70
+     cf8:      	add	x8, x8, #0x1
+     cfc:      	str	x8, [x23, #0x8]
+     d00:      	mov	w8, #0x1                // =1
+     d04:      	ldr	x0, [x0]
+		0000000000000d04:  R_AARCH64_LD64_GOT_LO12_NC	server_id_stats
+     d08:      	blr	x8
+     d0c:      	cbz	x0, 0x15d8 <balancer_ingress+0x1488>
+     d10:      	ldr	x8, [x0]
+     d14:      	add	x8, x8, #0x1
+     d18:      	str	x8, [x0]
+     d1c:      	b	0x15d8 <balancer_ingress+0x1488>
+     d20:      	ldrb	w9, [x8, #0xd]
+     d24:      	cmp	w9, #0x7
+     d28:      	b.ls	0xda8 <balancer_ingress+0xc58>
+     d2c:      	add	x9, x8, #0xe
+     d30:      	ldrb	w10, [x9]
+     d34:      	mov	x23, x0
+     d38:      	lsr	x8, x10, #6
+     d3c:      	cmp	w8, #0x3
+     d40:      	b.ne	0x6cc <balancer_ingress+0x57c>
+     d44:      	ldrb	w10, [x9, #0x1]
+     d48:      	ldrb	w11, [x9, #0x2]
+     d4c:      	lsl	x10, x10, #24
+     d50:      	orr	x10, x10, x11, lsl #16
+     d54:      	ldrb	w11, [x9, #0x3]
+     d58:      	ldrb	w9, [x9, #0x4]
+     d5c:      	b	0xd70 <balancer_ingress+0xc20>
+     d60:      	ldrb	w10, [x9, #0x1]
+     d64:      	ldrb	w11, [x9, #0x2]
+     d68:      	lsl	x10, x10, #16
+     d6c:      	ldrb	w9, [x9, #0x3]
+     d70:      	orr	x10, x10, x11, lsl #8
+     d74:      	mov	w9, w9
+     d78:      	mov	x0, x23
+     d7c:      	orr	x22, x10, x9
+     d80:      	cmp	w22, #0x1
+     d84:      	b.lt	0xda8 <balancer_ingress+0xc58>
+     d88:      	cmp	w8, #0x3
+     d8c:      	b.eq	0x1348 <balancer_ingress+0x11f8>
+     d90:      	cmp	w8, #0x2
+     d94:      	b.eq	0x1340 <balancer_ingress+0x11f0>
+     d98:      	cmp	w8, #0x1
+     d9c:      	b.ne	0x1350 <balancer_ingress+0x1200>
+     da0:      	add	x8, x23, #0x38
+     da4:      	b	0x1354 <balancer_ingress+0x1204>
+     da8:      	ldr	x8, [x0]
+     dac:      	add	x8, x8, #0x1
+     db0:      	str	x8, [x0]
+     db4:      	ldrh	w28, [sp, #0x60]
+     db8:      	ldrb	w8, [sp, #0x6c]
+     dbc:      	tbnz	w8, #0x1, 0xe10 <balancer_ingress+0xcc0>
+     dc0:      	ldrb	w8, [x21]
+     dc4:      	tbnz	w8, #0x1, 0xe10 <balancer_ingress+0xcc0>
+     dc8:      	mov	w8, #0x1                // =1
+     dcc:      	add	x1, sp, #0x40
+     dd0:      	mov	x0, x20
+     dd4:      	blr	x8
+     dd8:      	mov	x22, x0
+     ddc:      	cbz	x0, 0xe14 <balancer_ingress+0xcc4>
+     de0:      	ldrb	w8, [sp, #0x64]
+     de4:      	cmp	w8, #0x11
+     de8:      	b.ne	0xef4 <balancer_ingress+0xda4>
+     dec:      	mov	w8, #0x5                // =5
+     df0:      	blr	x8
+     df4:      	ldr	x8, [x22, #0x8]
+     df8:      	mov	x9, #0xac00             // =44032
+     dfc:      	movk	x9, #0xfc23, lsl #16
+     e00:      	movk	x9, #0x6, lsl #32
+     e04:      	sub	x8, x0, x8
+     e08:      	cmp	x8, x9
+     e0c:      	b.ls	0xef0 <balancer_ingress+0xda0>
+     e10:      	mov	x22, xzr
+     e14:      	ldrb	w8, [sp, #0x64]
+     e18:      	cmp	w8, #0x11
+     e1c:      	b.ne	0xf24 <balancer_ingress+0xdd4>
+     e20:      	ldrb	w8, [x21, #0x1]
+     e24:      	tbz	w8, #0x1, 0xf24 <balancer_ingress+0xdd4>
+     e28:      	mov	w8, #0x202              // =514
+     e2c:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000e2c:  R_AARCH64_ADR_GOT_PAGE	stats
+     e30:      	add	x1, sp, #0x70
+     e34:      	str	w8, [sp, #0x70]
+     e38:      	mov	w8, #0x1                // =1
+     e3c:      	ldr	x0, [x0]
+		0000000000000e3c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     e40:      	blr	x8
+     e44:      	cbz	x0, 0xf24 <balancer_ingress+0xdd4>
+     e48:      	mov	w8, #0x5                // =5
+     e4c:      	mov	x23, x0
+     e50:      	blr	x8
+     e54:      	ldr	x8, [x23, #0x8]
+     e58:      	mov	w9, #0xca00             // =51712
+     e5c:      	movk	w9, #0x3b9a, lsl #16
+     e60:      	sub	x8, x0, x8
+     e64:      	cmp	x8, x9
+     e68:      	b.ls	0xe78 <balancer_ingress+0xd28>
+     e6c:      	mov	w8, #0x1                // =1
+     e70:      	stp	x8, x0, [x23]
+     e74:      	b	0xe94 <balancer_ingress+0xd44>
+     e78:      	ldr	x8, [x23]
+     e7c:      	mov	w9, #0xe848             // =59464
+     e80:      	movk	w9, #0x1, lsl #16
+     e84:      	add	x8, x8, #0x1
+     e88:      	cmp	x8, x9
+     e8c:      	str	x8, [x23]
+     e90:      	b.hi	0xf24 <balancer_ingress+0xdd4>
+     e94:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000e94:  R_AARCH64_ADR_GOT_PAGE	vip_to_down_reals_map
+     e98:      	mov	w8, #0x1                // =1
+     e9c:      	add	x1, sp, #0x28
+     ea0:      	ldr	x0, [x0]
+		0000000000000ea0:  R_AARCH64_LD64_GOT_LO12_NC	vip_to_down_reals_map
+     ea4:      	blr	x8
+     ea8:      	cbz	x0, 0xf24 <balancer_ingress+0xdd4>
+     eac:      	add	x8, sp, #0x40
+     eb0:      	mov	w9, #0x1                // =1
+     eb4:      	add	x1, x8, #0x28
+     eb8:      	blr	x9
+     ebc:      	cbz	x0, 0xf24 <balancer_ingress+0xdd4>
+     ec0:      	mov	w8, #0x20f              // =527
+     ec4:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000ec4:  R_AARCH64_ADR_GOT_PAGE	stats
+     ec8:      	add	x1, sp, #0x70
+     ecc:      	str	w8, [sp, #0x70]
+     ed0:      	mov	w8, #0x1                // =1
+     ed4:      	ldr	x0, [x0]
+		0000000000000ed4:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     ed8:      	blr	x8
+     edc:      	cbz	x0, 0x1040 <balancer_ingress+0xef0>
+     ee0:      	ldr	x8, [x0]
+     ee4:      	add	x8, x8, #0x1
+     ee8:      	str	x8, [x0]
+     eec:      	b	0x1040 <balancer_ingress+0xef0>
+     ef0:      	str	x0, [x22, #0x8]
+     ef4:      	ldr	w8, [x22]
+     ef8:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000ef8:  R_AARCH64_ADR_GOT_PAGE	reals
+     efc:      	add	x1, sp, #0x70
+     f00:      	str	w8, [sp, #0x70]
+     f04:      	str	w8, [sp, #0x68]
+     f08:      	mov	w8, #0x1                // =1
+     f0c:      	ldr	x0, [x0]
+		0000000000000f0c:  R_AARCH64_LD64_GOT_LO12_NC	reals
+     f10:      	blr	x8
+     f14:      	mov	x22, x0
+     f18:      	ldrb	w8, [sp, #0x64]
+     f1c:      	cmp	w8, #0x11
+     f20:      	b.eq	0xe20 <balancer_ingress+0xcd0>
+     f24:      	cbz	x22, 0x1040 <balancer_ingress+0xef0>
+     f28:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000f28:  R_AARCH64_ADR_GOT_PAGE	ctl_array
+     f2c:      	mov	w20, #0x1               // =1
+     f30:      	add	x1, sp, #0x20
+     f34:      	ldr	x0, [x0]
+		0000000000000f34:  R_AARCH64_LD64_GOT_LO12_NC	ctl_array
+     f38:      	blr	x20
+     f3c:      	cbz	x0, 0x103c <balancer_ingress+0xeec>
+     f40:      	mov	x21, x0
+     f44:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000f44:  R_AARCH64_ADR_GOT_PAGE	stats
+     f48:      	mov	w20, #0x1               // =1
+     f4c:      	ldr	x0, [x0]
+		0000000000000f4c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     f50:      	add	x1, sp, #0x24
+     f54:      	blr	x20
+     f58:      	cbz	x0, 0x103c <balancer_ingress+0xeec>
+     f5c:      	rev	w8, w25
+     f60:      	mov	w23, #0x1               // =1
+     f64:      	lsr	w20, w8, #16
+     f68:      	ldp	x8, x9, [x0]
+     f6c:      	add	x8, x8, #0x1
+     f70:      	add	x9, x9, x20
+     f74:      	stp	x8, x9, [x0]
+     f78:      	adrp	x0, 0x0 <jhash_2words>
+		0000000000000f78:  R_AARCH64_ADR_GOT_PAGE	reals_stats
+     f7c:      	add	x8, sp, #0x40
+     f80:      	ldr	x0, [x0]
+		0000000000000f80:  R_AARCH64_LD64_GOT_LO12_NC	reals_stats
+     f84:      	add	x1, x8, #0x28
+     f88:      	blr	x23
+     f8c:      	cbz	x0, 0x17f8 <balancer_ingress+0x16a8>
+     f90:      	ldp	x8, x9, [x0]
+     f94:      	add	x8, x8, #0x1
+     f98:      	add	x9, x9, x20
+     f9c:      	stp	x8, x9, [x0]
+     fa0:      	strh	w28, [sp, #0x60]
+     fa4:      	ldrb	w8, [x22, #0x10]
+     fa8:      	tbnz	w8, #0x0, 0x1244 <balancer_ingress+0x10f4>
+     fac:      	ldrh	w23, [sp, #0x42]
+     fb0:      	mov	w8, #0x2c               // =44
+     fb4:      	mov	x0, x19
+     fb8:      	mov	w1, #-0x14              // =-20
+     fbc:      	blr	x8
+     fc0:      	cbnz	w0, 0x17e4 <balancer_ingress+0x1694>
+     fc4:      	ldp	x8, x9, [x19]
+     fc8:      	add	x10, x8, #0xe
+     fcc:      	cmp	x10, x9
+     fd0:      	b.hi	0x17e4 <balancer_ingress+0x1694>
+     fd4:      	add	x10, x8, #0x22
+     fd8:      	cmp	x10, x9
+     fdc:      	b.hi	0x17e4 <balancer_ingress+0x1694>
+     fe0:      	ldr	w11, [x21]
+     fe4:      	ldrh	w12, [x21, #0x4]
+     fe8:      	rev	w9, w28
+     fec:      	mov	w13, #0x45              // =69
+     ff0:      	mov	w10, #0x10ac            // =4268
+     ff4:      	eor	w9, w9, w23, lsl #16
+     ff8:      	orr	w10, w9, w10
+     ffc:      	str	w11, [x8]
+    1000:      	ldrh	w11, [x8, #0x18]
+    1004:      	strh	w12, [x8, #0x4]
+    1008:      	strh	w11, [x8, #0xa]
+    100c:      	ldr	w11, [x8, #0x14]
+    1010:      	stur	w11, [x8, #0x6]
+    1014:      	mov	w11, #0x8               // =8
+    1018:      	strh	w11, [x8, #0xc]
+    101c:      	ldrb	w11, [sp, #0x6d]
+    1020:      	ldr	w12, [x22]
+    1024:      	strb	w13, [x8, #0xe]
+    1028:      	mov	w13, #0x4               // =4
+    102c:      	strb	w13, [x8, #0x17]
+    1030:      	strb	w11, [x8, #0xf]
+    1034:      	add	w11, w20, #0x14
+    1038:      	b	0x1bb8 <balancer_ingress+0x1a68>
+    103c:      	b	0x1abc <balancer_ingress+0x196c>
+    1040:      	ldrb	w8, [sp, #0x64]
+    1044:      	cmp	w8, #0x6
+    1048:      	b.ne	0x1084 <balancer_ingress+0xf34>
+    104c:      	mov	w8, #0x201              // =513
+    1050:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001050:  R_AARCH64_ADR_GOT_PAGE	stats
+    1054:      	add	x1, sp, #0x70
+    1058:      	str	w8, [sp, #0x70]
+    105c:      	mov	w8, #0x1                // =1
+    1060:      	ldr	x0, [x0]
+		0000000000001060:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1064:      	blr	x8
+    1068:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    106c:      	ldrb	w8, [sp, #0x6c]
+    1070:      	tst	w8, #0x2
+    1074:      	cset	w8, eq
+    1078:      	ldr	x9, [x0, w8, uxtw #3]
+    107c:      	add	x9, x9, #0x1
+    1080:      	str	x9, [x0, w8, uxtw #3]
+    1084:      	mov	w8, #0x202              // =514
+    1088:      	stp	xzr, xzr, [sp, #0x70]
+    108c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000108c:  R_AARCH64_ADR_GOT_PAGE	stats
+    1090:      	add	x1, sp, #0xac
+    1094:      	str	w8, [sp, #0xac]
+    1098:      	mov	w8, #0x1                // =1
+    109c:      	ldr	x0, [x0]
+		000000000000109c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    10a0:      	blr	x8
+    10a4:      	cbz	x0, 0x10dc <balancer_ingress+0xf8c>
+    10a8:      	mov	w8, #0x5                // =5
+    10ac:      	mov	x22, x0
+    10b0:      	blr	x8
+    10b4:      	ldr	x8, [x22, #0x8]
+    10b8:      	mov	w9, #0xca00             // =51712
+    10bc:      	mov	x23, x0
+    10c0:      	movk	w9, #0x3b9a, lsl #16
+    10c4:      	sub	x8, x0, x8
+    10c8:      	cmp	x8, x9
+    10cc:      	b.ls	0x10e8 <balancer_ingress+0xf98>
+    10d0:      	mov	w8, #0x1                // =1
+    10d4:      	stp	x8, x23, [x22]
+    10d8:      	b	0x110c <balancer_ingress+0xfbc>
+    10dc:      	mov	w27, #0x1               // =1
+    10e0:      	mov	x23, xzr
+    10e4:      	b	0x1110 <balancer_ingress+0xfc0>
+    10e8:      	ldr	x8, [x22]
+    10ec:      	mov	w9, #0xe848             // =59464
+    10f0:      	movk	w9, #0x1, lsl #16
+    10f4:      	add	x8, x8, #0x1
+    10f8:      	cmp	x8, x9
+    10fc:      	str	x8, [x22]
+    1100:      	b.ls	0x110c <balancer_ingress+0xfbc>
+    1104:      	mov	w27, #0x1               // =1
+    1108:      	b	0x1110 <balancer_ingress+0xfc0>
+    110c:      	mov	w27, wzr
+    1110:      	ldrb	w8, [x21]
+    1114:      	tbz	w8, #0x3, 0x1124 <balancer_ingress+0xfd4>
+    1118:      	ldrh	w8, [sp, #0x62]
+    111c:      	stp	xzr, xzr, [sp, #0x40]
+    1120:      	strh	w8, [sp, #0x60]
+    1124:      	add	x0, sp, #0x40
+    1128:      	bl	0x1128 <balancer_ingress+0xfd8>
+		0000000000001128:  R_AARCH64_CALL26	.text+0x70
+    112c:      	ldr	w1, [sp, #0x60]
+    1130:      	bl	0x1130 <balancer_ingress+0xfe0>
+		0000000000001130:  R_AARCH64_CALL26	.text
+    1134:      	mov	w8, #-0xffff            // =-65535
+    1138:      	ldr	w9, [x21, #0x4]
+    113c:      	add	x1, sp, #0xa8
+    1140:      	umull	x8, w0, w8
+    1144:      	lsr	x8, x8, #48
+    1148:      	orr	w8, w8, w8, lsl #16
+    114c:      	add	w9, w9, w9, lsl #16
+    1150:      	sub	w8, w0, w8
+    1154:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001154:  R_AARCH64_ADR_GOT_PAGE	ch_rings
+    1158:      	add	w8, w9, w8
+    115c:      	str	w8, [sp, #0xa8]
+    1160:      	mov	w8, #0x1                // =1
+    1164:      	ldr	x0, [x0]
+		0000000000001164:  R_AARCH64_LD64_GOT_LO12_NC	ch_rings
+    1168:      	blr	x8
+    116c:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1170:      	ldr	w8, [x0]
+    1174:      	str	w8, [sp, #0xa8]
+    1178:      	cbz	w8, 0x1a34 <balancer_ingress+0x18e4>
+    117c:      	str	w8, [sp, #0x68]
+    1180:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001180:  R_AARCH64_ADR_GOT_PAGE	reals
+    1184:      	mov	w8, #0x1                // =1
+    1188:      	add	x1, sp, #0xa8
+    118c:      	ldr	x0, [x0]
+		000000000000118c:  R_AARCH64_LD64_GOT_LO12_NC	reals
+    1190:      	blr	x8
+    1194:      	cbz	x0, 0x1a48 <balancer_ingress+0x18f8>
+    1198:      	ldrb	w8, [x21]
+    119c:      	mov	x22, x0
+    11a0:      	and	w8, w8, #0x2
+    11a4:      	orr	w8, w27, w8, lsr #1
+    11a8:      	tbnz	w8, #0x0, 0x11e4 <balancer_ingress+0x1094>
+    11ac:      	ldrb	w8, [sp, #0x6c]
+    11b0:      	tbnz	w8, #0x2, 0x11e4 <balancer_ingress+0x1094>
+    11b4:      	ldrb	w8, [sp, #0x64]
+    11b8:      	cmp	w8, #0x11
+    11bc:      	b.ne	0x11c4 <balancer_ingress+0x1074>
+    11c0:      	str	x23, [sp, #0x78]
+    11c4:      	ldr	w8, [sp, #0xa8]
+    11c8:      	add	x1, sp, #0x40
+    11cc:      	add	x2, sp, #0x70
+    11d0:      	mov	x0, x20
+    11d4:      	str	w8, [sp, #0x70]
+    11d8:      	mov	w8, #0x2                // =2
+    11dc:      	mov	x3, xzr
+    11e0:      	blr	x8
+    11e4:      	str	wzr, [sp, #0x70]
+    11e8:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000011e8:  R_AARCH64_ADR_GOT_PAGE	vip_miss_stats
+    11ec:      	mov	w8, #0x1                // =1
+    11f0:      	add	x1, sp, #0x70
+    11f4:      	ldr	x0, [x0]
+		00000000000011f4:  R_AARCH64_LD64_GOT_LO12_NC	vip_miss_stats
+    11f8:      	blr	x8
+    11fc:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1200:      	ldr	w8, [x0]
+    1204:      	ldr	w9, [sp, #0x28]
+    1208:      	cmp	w8, w9
+    120c:      	b.ne	0x12e0 <balancer_ingress+0x1190>
+    1210:      	ldr	w8, [x0, #0x4]
+    1214:      	ldr	w9, [sp, #0x2c]
+    1218:      	cmp	w8, w9
+    121c:      	b.ne	0x12e0 <balancer_ingress+0x1190>
+    1220:      	ldr	w8, [x0, #0x8]
+    1224:      	ldr	w9, [sp, #0x30]
+    1228:      	cmp	w8, w9
+    122c:      	b.ne	0x12e0 <balancer_ingress+0x1190>
+    1230:      	ldr	w8, [x0, #0xc]
+    1234:      	ldr	w9, [sp, #0x34]
+    1238:      	cmp	w8, w9
+    123c:      	cset	w8, eq
+    1240:      	b	0x12e4 <balancer_ingress+0x1194>
+    1244:      	mov	w8, #0x2c               // =44
+    1248:      	mov	x0, x19
+    124c:      	mov	w1, #-0x28              // =-40
+    1250:      	blr	x8
+    1254:      	cbnz	w0, 0x1a8c <balancer_ingress+0x193c>
+    1258:      	ldp	x8, x9, [x19]
+    125c:      	add	x10, x8, #0xe
+    1260:      	cmp	x10, x9
+    1264:      	b.hi	0x1a8c <balancer_ingress+0x193c>
+    1268:      	add	x10, x8, #0x36
+    126c:      	cmp	x10, x9
+    1270:      	b.hi	0x1a8c <balancer_ingress+0x193c>
+    1274:      	ldr	w9, [x21]
+    1278:      	ldrh	w10, [x21, #0x4]
+    127c:      	str	w9, [x8]
+    1280:      	ldrh	w9, [x8, #0x2c]
+    1284:      	strh	w10, [x8, #0x4]
+    1288:      	strh	w9, [x8, #0xa]
+    128c:      	ldr	w9, [x8, #0x28]
+    1290:      	stur	w9, [x8, #0x6]
+    1294:      	mov	w9, #0xdd86             // =56710
+    1298:      	strh	w9, [x8, #0xc]
+    129c:      	ldrb	w11, [sp, #0x6d]
+    12a0:      	ldrh	w9, [sp, #0x60]
+    12a4:      	ldr	w10, [sp, #0x4c]
+    12a8:      	strh	wzr, [x8, #0x10]
+    12ac:      	lsr	w12, w11, #4
+    12b0:      	lsl	w11, w11, #4
+    12b4:      	eor	w9, w10, w9
+    12b8:      	strb	w11, [x8, #0xf]
+    12bc:      	add	w11, w20, #0x28
+    12c0:      	orr	w12, w12, #0x60
+    12c4:      	rev	w11, w11
+    12c8:      	strb	w12, [x8, #0xe]
+    12cc:      	mov	w12, #0x4029            // =16425
+    12d0:      	lsr	w11, w11, #16
+    12d4:      	strh	w12, [x8, #0x14]
+    12d8:      	strh	w11, [x8, #0x12]
+    12dc:      	b	0x1cc0 <balancer_ingress+0x1b70>
+    12e0:      	mov	w8, wzr
+    12e4:      	ldrh	w10, [x0, #0x10]
+    12e8:      	ldrh	w11, [sp, #0x38]
+    12ec:      	ldrb	w9, [sp, #0x3a]
+    12f0:      	strb	w9, [x0, #0x12]
+    12f4:      	cbz	w8, 0x1330 <balancer_ingress+0x11e0>
+    12f8:      	cmp	w10, w11
+    12fc:      	b.ne	0x1330 <balancer_ingress+0x11e0>
+    1300:      	cbz	w9, 0x1330 <balancer_ingress+0x11e0>
+    1304:      	ldr	w8, [sp, #0x68]
+    1308:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001308:  R_AARCH64_ADR_GOT_PAGE	lru_miss_stats
+    130c:      	add	x1, sp, #0xac
+    1310:      	str	w8, [sp, #0xac]
+    1314:      	mov	w8, #0x1                // =1
+    1318:      	ldr	x0, [x0]
+		0000000000001318:  R_AARCH64_LD64_GOT_LO12_NC	lru_miss_stats
+    131c:      	blr	x8
+    1320:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1324:      	ldr	w8, [x0]
+    1328:      	add	w8, w8, #0x1
+    132c:      	str	w8, [x0]
+    1330:      	ldr	x8, [x29, #0x8]
+    1334:      	add	x8, x8, #0x1
+    1338:      	str	x8, [x29, #0x8]
+    133c:      	b	0xf28 <balancer_ingress+0xdd8>
+    1340:      	add	x8, x23, #0x40
+    1344:      	b	0x1354 <balancer_ingress+0x1204>
+    1348:      	add	x8, x23, #0x48
+    134c:      	b	0x1354 <balancer_ingress+0x1204>
+    1350:      	add	x8, x23, #0x30
+    1354:      	ldr	x9, [x8]
+    1358:      	str	w22, [sp, #0xa8]
+    135c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000135c:  R_AARCH64_ADR_GOT_PAGE	server_id_map
+    1360:      	add	x1, sp, #0xa8
+    1364:      	add	x9, x9, #0x1
+    1368:      	str	x9, [x8]
+    136c:      	mov	w8, #0x1                // =1
+    1370:      	ldr	x0, [x0]
+		0000000000001370:  R_AARCH64_LD64_GOT_LO12_NC	server_id_map
+    1374:      	blr	x8
+    1378:      	cbz	x0, 0x13e0 <balancer_ingress+0x1290>
+    137c:      	ldr	w8, [x0]
+    1380:      	str	w8, [sp, #0xa8]
+    1384:      	cbz	w8, 0x13e0 <balancer_ingress+0x1290>
+    1388:      	str	w8, [sp, #0x68]
+    138c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000138c:  R_AARCH64_ADR_GOT_PAGE	reals
+    1390:      	mov	w8, #0x1                // =1
+    1394:      	add	x1, sp, #0xa8
+    1398:      	ldr	x0, [x0]
+		0000000000001398:  R_AARCH64_LD64_GOT_LO12_NC	reals
+    139c:      	blr	x8
+    13a0:      	cbz	x0, 0x15b0 <balancer_ingress+0x1460>
+    13a4:      	mov	x22, x0
+    13a8:      	mov	w8, #0x1                // =1
+    13ac:      	add	x1, sp, #0x40
+    13b0:      	mov	x0, x20
+    13b4:      	blr	x8
+    13b8:      	cbz	x0, 0x1488 <balancer_ingress+0x1338>
+    13bc:      	ldr	w9, [x0]
+    13c0:      	ldr	w8, [sp, #0x68]
+    13c4:      	cmp	w9, w8
+    13c8:      	b.ne	0x14d8 <balancer_ingress+0x1388>
+    13cc:      	ldr	x9, [x23, #0x50]
+    13d0:      	mov	x8, x23
+    13d4:      	add	x9, x9, #0x1
+    13d8:      	str	x9, [x23, #0x50]
+    13dc:      	b	0x1d34 <balancer_ingress+0x1be4>
+    13e0:      	ldr	x8, [x23, #0x10]
+    13e4:      	add	x8, x8, #0x1
+    13e8:      	stp	x8, x22, [x23, #0x10]
+    13ec:      	ldr	x8, [x23]
+    13f0:      	add	x8, x8, #0x1
+    13f4:      	str	x8, [x23]
+    13f8:      	ldrh	w28, [sp, #0x60]
+    13fc:      	ldrb	w8, [sp, #0x6c]
+    1400:      	tbz	w8, #0x1, 0xdc0 <balancer_ingress+0xc70>
+    1404:      	b	0xe10 <balancer_ingress+0xcc0>
+    1408:      	ldrb	w9, [x8, #0xd]
+    140c:      	cmp	w9, #0x7
+    1410:      	b.ls	0x15cc <balancer_ingress+0x147c>
+    1414:      	add	x9, x8, #0xe
+    1418:      	ldrb	w10, [x9]
+    141c:      	lsr	x8, x10, #6
+    1420:      	cmp	w8, #0x3
+    1424:      	b.ne	0xa28 <balancer_ingress+0x8d8>
+    1428:      	ldrb	w10, [x9, #0x1]
+    142c:      	ldrb	w11, [x9, #0x2]
+    1430:      	lsl	x10, x10, #24
+    1434:      	orr	x10, x10, x11, lsl #16
+    1438:      	ldrb	w11, [x9, #0x3]
+    143c:      	ldrb	w9, [x9, #0x4]
+    1440:      	b	0x1454 <balancer_ingress+0x1304>
+    1444:      	ldrb	w10, [x9, #0x1]
+    1448:      	ldrb	w11, [x9, #0x2]
+    144c:      	lsl	x10, x10, #16
+    1450:      	ldrb	w9, [x9, #0x3]
+    1454:      	orr	x10, x10, x11, lsl #8
+    1458:      	mov	w9, w9
+    145c:      	orr	x22, x10, x9
+    1460:      	cmp	w22, #0x1
+    1464:      	b.lt	0x15cc <balancer_ingress+0x147c>
+    1468:      	cmp	w8, #0x3
+    146c:      	b.eq	0x151c <balancer_ingress+0x13cc>
+    1470:      	cmp	w8, #0x2
+    1474:      	b.eq	0x1514 <balancer_ingress+0x13c4>
+    1478:      	cmp	w8, #0x1
+    147c:      	b.ne	0x1524 <balancer_ingress+0x13d4>
+    1480:      	add	x8, x23, #0x38
+    1484:      	b	0x1528 <balancer_ingress+0x13d8>
+    1488:      	mov	w8, #0x202              // =514
+    148c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000148c:  R_AARCH64_ADR_GOT_PAGE	stats
+    1490:      	add	x1, sp, #0x70
+    1494:      	str	w8, [sp, #0x70]
+    1498:      	mov	w8, #0x1                // =1
+    149c:      	ldr	x0, [x0]
+		000000000000149c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    14a0:      	blr	x8
+    14a4:      	cbz	x0, 0x1d24 <balancer_ingress+0x1bd4>
+    14a8:      	mov	w8, #0x5                // =5
+    14ac:      	mov	x21, x0
+    14b0:      	blr	x8
+    14b4:      	ldr	x8, [x21, #0x8]
+    14b8:      	mov	w9, #0xca00             // =51712
+    14bc:      	movk	w9, #0x3b9a, lsl #16
+    14c0:      	sub	x8, x0, x8
+    14c4:      	cmp	x8, x9
+    14c8:      	b.ls	0x1ce4 <balancer_ingress+0x1b94>
+    14cc:      	mov	w8, #0x1                // =1
+    14d0:      	stp	x8, x0, [x21]
+    14d4:      	b	0x1d00 <balancer_ingress+0x1bb0>
+    14d8:      	str	w8, [x0]
+    14dc:      	str	w28, [sp, #0x70]
+    14e0:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000014e0:  R_AARCH64_ADR_GOT_PAGE	server_id_stats
+    14e4:      	mov	w8, #0x1                // =1
+    14e8:      	add	x1, sp, #0x70
+    14ec:      	ldr	x9, [x23, #0x58]
+    14f0:      	add	x9, x9, #0x1
+    14f4:      	str	x9, [x23, #0x58]
+    14f8:      	ldr	x0, [x0]
+		00000000000014f8:  R_AARCH64_LD64_GOT_LO12_NC	server_id_stats
+    14fc:      	blr	x8
+    1500:      	cbz	x0, 0x1d34 <balancer_ingress+0x1be4>
+    1504:      	ldr	x8, [x0, #0x8]
+    1508:      	add	x8, x8, #0x1
+    150c:      	str	x8, [x0, #0x8]
+    1510:      	b	0x1d34 <balancer_ingress+0x1be4>
+    1514:      	add	x8, x23, #0x40
+    1518:      	b	0x1528 <balancer_ingress+0x13d8>
+    151c:      	add	x8, x23, #0x48
+    1520:      	b	0x1528 <balancer_ingress+0x13d8>
+    1524:      	add	x8, x23, #0x30
+    1528:      	ldr	x9, [x8]
+    152c:      	str	w22, [sp, #0xa8]
+    1530:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001530:  R_AARCH64_ADR_GOT_PAGE	server_id_map
+    1534:      	add	x1, sp, #0xa8
+    1538:      	add	x9, x9, #0x1
+    153c:      	str	x9, [x8]
+    1540:      	mov	w8, #0x1                // =1
+    1544:      	ldr	x0, [x0]
+		0000000000001544:  R_AARCH64_LD64_GOT_LO12_NC	server_id_map
+    1548:      	blr	x8
+    154c:      	cbz	x0, 0x15c0 <balancer_ingress+0x1470>
+    1550:      	ldr	w8, [x0]
+    1554:      	str	w8, [sp, #0xa8]
+    1558:      	cbz	w8, 0x15c0 <balancer_ingress+0x1470>
+    155c:      	str	w8, [sp, #0x68]
+    1560:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001560:  R_AARCH64_ADR_GOT_PAGE	reals
+    1564:      	mov	w8, #0x1                // =1
+    1568:      	add	x1, sp, #0xa8
+    156c:      	ldr	x0, [x0]
+		000000000000156c:  R_AARCH64_LD64_GOT_LO12_NC	reals
+    1570:      	blr	x8
+    1574:      	cbz	x0, 0x15b0 <balancer_ingress+0x1460>
+    1578:      	mov	x22, x0
+    157c:      	mov	w8, #0x1                // =1
+    1580:      	add	x1, sp, #0x40
+    1584:      	mov	x0, x20
+    1588:      	blr	x8
+    158c:      	cbz	x0, 0x1d48 <balancer_ingress+0x1bf8>
+    1590:      	ldr	w9, [x0]
+    1594:      	ldr	w8, [sp, #0x68]
+    1598:      	cmp	w9, w8
+    159c:      	b.ne	0x1d98 <balancer_ingress+0x1c48>
+    15a0:      	ldr	x8, [x23, #0x50]
+    15a4:      	add	x8, x8, #0x1
+    15a8:      	str	x8, [x23, #0x50]
+    15ac:      	b	0x1e20 <balancer_ingress+0x1cd0>
+    15b0:      	ldr	x8, [x23, #0x28]
+    15b4:      	add	x8, x8, #0x1
+    15b8:      	str	x8, [x23, #0x28]
+    15bc:      	b	0x1ab8 <balancer_ingress+0x1968>
+    15c0:      	ldr	x8, [x23, #0x10]
+    15c4:      	add	x8, x8, #0x1
+    15c8:      	stp	x8, x22, [x23, #0x10]
+    15cc:      	ldr	x8, [x23]
+    15d0:      	add	x8, x8, #0x1
+    15d4:      	str	x8, [x23]
+    15d8:      	ldrh	w28, [sp, #0x60]
+    15dc:      	ldrb	w8, [sp, #0x6c]
+    15e0:      	tbnz	w8, #0x1, 0x1634 <balancer_ingress+0x14e4>
+    15e4:      	ldrb	w8, [x21]
+    15e8:      	tbnz	w8, #0x1, 0x1634 <balancer_ingress+0x14e4>
+    15ec:      	mov	w8, #0x1                // =1
+    15f0:      	add	x1, sp, #0x40
+    15f4:      	mov	x0, x20
+    15f8:      	blr	x8
+    15fc:      	mov	x22, x0
+    1600:      	cbz	x0, 0x1638 <balancer_ingress+0x14e8>
+    1604:      	ldrb	w8, [sp, #0x64]
+    1608:      	cmp	w8, #0x11
+    160c:      	b.ne	0x1718 <balancer_ingress+0x15c8>
+    1610:      	mov	w8, #0x5                // =5
+    1614:      	blr	x8
+    1618:      	ldr	x8, [x22, #0x8]
+    161c:      	mov	x9, #0xac00             // =44032
+    1620:      	movk	x9, #0xfc23, lsl #16
+    1624:      	movk	x9, #0x6, lsl #32
+    1628:      	sub	x8, x0, x8
+    162c:      	cmp	x8, x9
+    1630:      	b.ls	0x1714 <balancer_ingress+0x15c4>
+    1634:      	mov	x22, xzr
+    1638:      	ldrb	w8, [sp, #0x64]
+    163c:      	cmp	w8, #0x11
+    1640:      	b.ne	0x1748 <balancer_ingress+0x15f8>
+    1644:      	ldrb	w8, [x21, #0x1]
+    1648:      	tbz	w8, #0x1, 0x1748 <balancer_ingress+0x15f8>
+    164c:      	mov	w8, #0x202              // =514
+    1650:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001650:  R_AARCH64_ADR_GOT_PAGE	stats
+    1654:      	add	x1, sp, #0x70
+    1658:      	str	w8, [sp, #0x70]
+    165c:      	mov	w8, #0x1                // =1
+    1660:      	ldr	x0, [x0]
+		0000000000001660:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1664:      	blr	x8
+    1668:      	cbz	x0, 0x1748 <balancer_ingress+0x15f8>
+    166c:      	mov	w8, #0x5                // =5
+    1670:      	mov	x23, x0
+    1674:      	blr	x8
+    1678:      	ldr	x8, [x23, #0x8]
+    167c:      	mov	w9, #0xca00             // =51712
+    1680:      	movk	w9, #0x3b9a, lsl #16
+    1684:      	sub	x8, x0, x8
+    1688:      	cmp	x8, x9
+    168c:      	b.ls	0x169c <balancer_ingress+0x154c>
+    1690:      	mov	w8, #0x1                // =1
+    1694:      	stp	x8, x0, [x23]
+    1698:      	b	0x16b8 <balancer_ingress+0x1568>
+    169c:      	ldr	x8, [x23]
+    16a0:      	mov	w9, #0xe848             // =59464
+    16a4:      	movk	w9, #0x1, lsl #16
+    16a8:      	add	x8, x8, #0x1
+    16ac:      	cmp	x8, x9
+    16b0:      	str	x8, [x23]
+    16b4:      	b.hi	0x1748 <balancer_ingress+0x15f8>
+    16b8:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000016b8:  R_AARCH64_ADR_GOT_PAGE	vip_to_down_reals_map
+    16bc:      	mov	w8, #0x1                // =1
+    16c0:      	add	x1, sp, #0x28
+    16c4:      	ldr	x0, [x0]
+		00000000000016c4:  R_AARCH64_LD64_GOT_LO12_NC	vip_to_down_reals_map
+    16c8:      	blr	x8
+    16cc:      	cbz	x0, 0x1748 <balancer_ingress+0x15f8>
+    16d0:      	add	x8, sp, #0x40
+    16d4:      	mov	w9, #0x1                // =1
+    16d8:      	add	x1, x8, #0x28
+    16dc:      	blr	x9
+    16e0:      	cbz	x0, 0x1748 <balancer_ingress+0x15f8>
+    16e4:      	mov	w8, #0x20f              // =527
+    16e8:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000016e8:  R_AARCH64_ADR_GOT_PAGE	stats
+    16ec:      	add	x1, sp, #0x70
+    16f0:      	str	w8, [sp, #0x70]
+    16f4:      	mov	w8, #0x1                // =1
+    16f8:      	ldr	x0, [x0]
+		00000000000016f8:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    16fc:      	blr	x8
+    1700:      	cbz	x0, 0x1800 <balancer_ingress+0x16b0>
+    1704:      	ldr	x8, [x0]
+    1708:      	add	x8, x8, #0x1
+    170c:      	str	x8, [x0]
+    1710:      	b	0x1800 <balancer_ingress+0x16b0>
+    1714:      	str	x0, [x22, #0x8]
+    1718:      	ldr	w8, [x22]
+    171c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000171c:  R_AARCH64_ADR_GOT_PAGE	reals
+    1720:      	add	x1, sp, #0x70
+    1724:      	str	w8, [sp, #0x70]
+    1728:      	str	w8, [sp, #0x68]
+    172c:      	mov	w8, #0x1                // =1
+    1730:      	ldr	x0, [x0]
+		0000000000001730:  R_AARCH64_LD64_GOT_LO12_NC	reals
+    1734:      	blr	x8
+    1738:      	mov	x22, x0
+    173c:      	ldrb	w8, [sp, #0x64]
+    1740:      	cmp	w8, #0x11
+    1744:      	b.eq	0x1644 <balancer_ingress+0x14f4>
+    1748:      	cbz	x22, 0x1800 <balancer_ingress+0x16b0>
+    174c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000174c:  R_AARCH64_ADR_GOT_PAGE	ctl_array
+    1750:      	mov	w21, #0x1               // =1
+    1754:      	add	x1, sp, #0x20
+    1758:      	ldr	x0, [x0]
+		0000000000001758:  R_AARCH64_LD64_GOT_LO12_NC	ctl_array
+    175c:      	blr	x21
+    1760:      	cbz	x0, 0x189c <balancer_ingress+0x174c>
+    1764:      	mov	x20, x0
+    1768:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001768:  R_AARCH64_ADR_GOT_PAGE	stats
+    176c:      	mov	w21, #0x1               // =1
+    1770:      	ldr	x0, [x0]
+		0000000000001770:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1774:      	add	x1, sp, #0x24
+    1778:      	blr	x21
+    177c:      	cbz	x0, 0x189c <balancer_ingress+0x174c>
+    1780:      	ldp	x8, x9, [x0]
+    1784:      	rev16	w21, w25
+    1788:      	mov	w23, #0x1               // =1
+    178c:      	add	x8, x8, #0x1
+    1790:      	add	x9, x9, x21
+    1794:      	stp	x8, x9, [x0]
+    1798:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001798:  R_AARCH64_ADR_GOT_PAGE	reals_stats
+    179c:      	add	x8, sp, #0x40
+    17a0:      	ldr	x0, [x0]
+		00000000000017a0:  R_AARCH64_LD64_GOT_LO12_NC	reals_stats
+    17a4:      	add	x1, x8, #0x28
+    17a8:      	blr	x23
+    17ac:      	cbz	x0, 0x17f8 <balancer_ingress+0x16a8>
+    17b0:      	ldp	x8, x9, [x0]
+    17b4:      	add	x8, x8, #0x1
+    17b8:      	add	x9, x9, x21
+    17bc:      	stp	x8, x9, [x0]
+    17c0:      	strh	w28, [sp, #0x60]
+    17c4:      	ldrb	w8, [x22, #0x10]
+    17c8:      	tbnz	w8, #0x0, 0x1a78 <balancer_ingress+0x1928>
+    17cc:      	ldrh	w23, [sp, #0x42]
+    17d0:      	mov	w8, #0x2c               // =44
+    17d4:      	mov	x0, x19
+    17d8:      	mov	w1, #-0x14              // =-20
+    17dc:      	blr	x8
+    17e0:      	cbz	w0, 0x1b44 <balancer_ingress+0x19f4>
+    17e4:      	mov	w8, #0x207              // =519
+    17e8:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000017e8:  R_AARCH64_ADR_GOT_PAGE	stats
+    17ec:      	add	x1, sp, #0x70
+    17f0:      	str	w8, [sp, #0x70]
+    17f4:      	b	0x1a58 <balancer_ingress+0x1908>
+    17f8:      	mov	w20, w23
+    17fc:      	b	0x1abc <balancer_ingress+0x196c>
+    1800:      	ldrb	w8, [sp, #0x64]
+    1804:      	cmp	w8, #0x6
+    1808:      	b.ne	0x1844 <balancer_ingress+0x16f4>
+    180c:      	mov	w8, #0x201              // =513
+    1810:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001810:  R_AARCH64_ADR_GOT_PAGE	stats
+    1814:      	add	x1, sp, #0x70
+    1818:      	str	w8, [sp, #0x70]
+    181c:      	mov	w8, #0x1                // =1
+    1820:      	ldr	x0, [x0]
+		0000000000001820:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1824:      	blr	x8
+    1828:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    182c:      	ldrb	w8, [sp, #0x6c]
+    1830:      	tst	w8, #0x2
+    1834:      	cset	w8, eq
+    1838:      	ldr	x9, [x0, w8, uxtw #3]
+    183c:      	add	x9, x9, #0x1
+    1840:      	str	x9, [x0, w8, uxtw #3]
+    1844:      	mov	w8, #0x202              // =514
+    1848:      	stp	xzr, xzr, [sp, #0x70]
+    184c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000184c:  R_AARCH64_ADR_GOT_PAGE	stats
+    1850:      	mov	w27, #0x1               // =1
+    1854:      	add	x1, sp, #0xac
+    1858:      	str	w8, [sp, #0xac]
+    185c:      	ldr	x0, [x0]
+		000000000000185c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1860:      	blr	x27
+    1864:      	cbz	x0, 0x18a4 <balancer_ingress+0x1754>
+    1868:      	mov	w8, #0x5                // =5
+    186c:      	mov	x22, x0
+    1870:      	blr	x8
+    1874:      	ldr	x8, [x22, #0x8]
+    1878:      	mov	w9, #0xca00             // =51712
+    187c:      	mov	x23, x0
+    1880:      	movk	w9, #0x3b9a, lsl #16
+    1884:      	sub	x8, x0, x8
+    1888:      	cmp	x8, x9
+    188c:      	b.ls	0x18ac <balancer_ingress+0x175c>
+    1890:      	mov	w8, #0x1                // =1
+    1894:      	stp	x8, x23, [x22]
+    1898:      	b	0x18d0 <balancer_ingress+0x1780>
+    189c:      	mov	w20, w21
+    18a0:      	b	0x1abc <balancer_ingress+0x196c>
+    18a4:      	mov	x23, xzr
+    18a8:      	b	0x18d4 <balancer_ingress+0x1784>
+    18ac:      	ldr	x8, [x22]
+    18b0:      	mov	w9, #0xe848             // =59464
+    18b4:      	movk	w9, #0x1, lsl #16
+    18b8:      	add	x8, x8, #0x1
+    18bc:      	cmp	x8, x9
+    18c0:      	str	x8, [x22]
+    18c4:      	b.ls	0x18d0 <balancer_ingress+0x1780>
+    18c8:      	mov	w27, #0x1               // =1
+    18cc:      	b	0x18d4 <balancer_ingress+0x1784>
+    18d0:      	mov	w27, wzr
+    18d4:      	ldrb	w8, [x21]
+    18d8:      	tbnz	w8, #0x3, 0x18e4 <balancer_ingress+0x1794>
+    18dc:      	ldr	w0, [sp, #0x40]
+    18e0:      	b	0x18f4 <balancer_ingress+0x17a4>
+    18e4:      	ldrh	w8, [sp, #0x62]
+    18e8:      	mov	w0, wzr
+    18ec:      	stp	xzr, xzr, [sp, #0x40]
+    18f0:      	strh	w8, [sp, #0x60]
+    18f4:      	ldr	w1, [sp, #0x60]
+    18f8:      	bl	0x18f8 <balancer_ingress+0x17a8>
+		00000000000018f8:  R_AARCH64_CALL26	.text
+    18fc:      	mov	w8, #-0xffff            // =-65535
+    1900:      	ldr	w9, [x21, #0x4]
+    1904:      	add	x1, sp, #0xa8
+    1908:      	umull	x8, w0, w8
+    190c:      	lsr	x8, x8, #48
+    1910:      	orr	w8, w8, w8, lsl #16
+    1914:      	add	w9, w9, w9, lsl #16
+    1918:      	sub	w8, w0, w8
+    191c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		000000000000191c:  R_AARCH64_ADR_GOT_PAGE	ch_rings
+    1920:      	add	w8, w9, w8
+    1924:      	str	w8, [sp, #0xa8]
+    1928:      	mov	w8, #0x1                // =1
+    192c:      	ldr	x0, [x0]
+		000000000000192c:  R_AARCH64_LD64_GOT_LO12_NC	ch_rings
+    1930:      	blr	x8
+    1934:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1938:      	ldr	w8, [x0]
+    193c:      	str	w8, [sp, #0xa8]
+    1940:      	cbz	w8, 0x1a34 <balancer_ingress+0x18e4>
+    1944:      	str	w8, [sp, #0x68]
+    1948:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001948:  R_AARCH64_ADR_GOT_PAGE	reals
+    194c:      	mov	w8, #0x1                // =1
+    1950:      	add	x1, sp, #0xa8
+    1954:      	ldr	x0, [x0]
+		0000000000001954:  R_AARCH64_LD64_GOT_LO12_NC	reals
+    1958:      	blr	x8
+    195c:      	cbz	x0, 0x1a48 <balancer_ingress+0x18f8>
+    1960:      	ldrb	w8, [x21]
+    1964:      	mov	x22, x0
+    1968:      	and	w8, w8, #0x2
+    196c:      	orr	w8, w27, w8, lsr #1
+    1970:      	tbnz	w8, #0x0, 0x19ac <balancer_ingress+0x185c>
+    1974:      	ldrb	w8, [sp, #0x6c]
+    1978:      	tbnz	w8, #0x2, 0x19ac <balancer_ingress+0x185c>
+    197c:      	ldrb	w8, [sp, #0x64]
+    1980:      	cmp	w8, #0x11
+    1984:      	b.ne	0x198c <balancer_ingress+0x183c>
+    1988:      	str	x23, [sp, #0x78]
+    198c:      	ldr	w8, [sp, #0xa8]
+    1990:      	add	x1, sp, #0x40
+    1994:      	add	x2, sp, #0x70
+    1998:      	mov	x0, x20
+    199c:      	str	w8, [sp, #0x70]
+    19a0:      	mov	w8, #0x2                // =2
+    19a4:      	mov	x3, xzr
+    19a8:      	blr	x8
+    19ac:      	str	wzr, [sp, #0x70]
+    19b0:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000019b0:  R_AARCH64_ADR_GOT_PAGE	vip_miss_stats
+    19b4:      	mov	w8, #0x1                // =1
+    19b8:      	add	x1, sp, #0x70
+    19bc:      	ldr	x0, [x0]
+		00000000000019bc:  R_AARCH64_LD64_GOT_LO12_NC	vip_miss_stats
+    19c0:      	blr	x8
+    19c4:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    19c8:      	ldr	w11, [x0]
+    19cc:      	ldr	w12, [sp, #0x28]
+    19d0:      	cmp	w11, w12
+    19d4:      	ldrh	w9, [x0, #0x10]
+    19d8:      	ldrh	w10, [sp, #0x38]
+    19dc:      	ldrb	w8, [sp, #0x3a]
+    19e0:      	strb	w8, [x0, #0x12]
+    19e4:      	b.ne	0x1a20 <balancer_ingress+0x18d0>
+    19e8:      	cmp	w9, w10
+    19ec:      	b.ne	0x1a20 <balancer_ingress+0x18d0>
+    19f0:      	cbz	w8, 0x1a20 <balancer_ingress+0x18d0>
+    19f4:      	ldr	w8, [sp, #0x68]
+    19f8:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		00000000000019f8:  R_AARCH64_ADR_GOT_PAGE	lru_miss_stats
+    19fc:      	add	x1, sp, #0xac
+    1a00:      	str	w8, [sp, #0xac]
+    1a04:      	mov	w8, #0x1                // =1
+    1a08:      	ldr	x0, [x0]
+		0000000000001a08:  R_AARCH64_LD64_GOT_LO12_NC	lru_miss_stats
+    1a0c:      	blr	x8
+    1a10:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1a14:      	ldr	w8, [x0]
+    1a18:      	add	w8, w8, #0x1
+    1a1c:      	str	w8, [x0]
+    1a20:      	ldr	x8, [sp, #0x8]
+    1a24:      	ldr	x9, [x8, #0x8]
+    1a28:      	add	x9, x9, #0x1
+    1a2c:      	str	x9, [x8, #0x8]
+    1a30:      	b	0x174c <balancer_ingress+0x15fc>
+    1a34:      	mov	w8, #0x209              // =521
+    1a38:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001a38:  R_AARCH64_ADR_GOT_PAGE	stats
+    1a3c:      	add	x1, sp, #0xac
+    1a40:      	str	w8, [sp, #0xac]
+    1a44:      	b	0x1a9c <balancer_ingress+0x194c>
+    1a48:      	mov	w8, #0x209              // =521
+    1a4c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001a4c:  R_AARCH64_ADR_GOT_PAGE	stats
+    1a50:      	add	x1, sp, #0xac
+    1a54:      	str	w8, [sp, #0xac]
+    1a58:      	mov	w8, #0x1                // =1
+    1a5c:      	ldr	x0, [x0]
+		0000000000001a5c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1a60:      	blr	x8
+    1a64:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1a68:      	ldr	x8, [x0]
+    1a6c:      	add	x8, x8, #0x1
+    1a70:      	str	x8, [x0]
+    1a74:      	b	0x1ab8 <balancer_ingress+0x1968>
+    1a78:      	mov	w8, #0x2c               // =44
+    1a7c:      	mov	x0, x19
+    1a80:      	mov	w1, #-0x28              // =-40
+    1a84:      	blr	x8
+    1a88:      	cbz	w0, 0x1c48 <balancer_ingress+0x1af8>
+    1a8c:      	mov	w8, #0x207              // =519
+    1a90:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001a90:  R_AARCH64_ADR_GOT_PAGE	stats
+    1a94:      	add	x1, sp, #0x70
+    1a98:      	str	w8, [sp, #0x70]
+    1a9c:      	mov	w8, #0x1                // =1
+    1aa0:      	ldr	x0, [x0]
+		0000000000001aa0:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1aa4:      	blr	x8
+    1aa8:      	cbz	x0, 0x1ab8 <balancer_ingress+0x1968>
+    1aac:      	ldr	x8, [x0, #0x8]
+    1ab0:      	add	x8, x8, #0x1
+    1ab4:      	str	x8, [x0, #0x8]
+    1ab8:      	mov	w20, #0x1               // =1
+    1abc:      	cmp	w20, #0x1
+    1ac0:      	b.eq	0x1ae4 <balancer_ingress+0x1994>
+    1ac4:      	cmp	w20, #0x3
+    1ac8:      	b.ne	0x1ad8 <balancer_ingress+0x1988>
+    1acc:      	mov	w8, #0x211              // =529
+    1ad0:      	mov	w20, #0x3               // =3
+    1ad4:      	b	0x1aec <balancer_ingress+0x199c>
+    1ad8:      	mov	w8, #0x213              // =531
+    1adc:      	mov	w20, #0x2               // =2
+    1ae0:      	b	0x1aec <balancer_ingress+0x199c>
+    1ae4:      	mov	w8, #0x212              // =530
+    1ae8:      	mov	w20, #0x1               // =1
+    1aec:      	str	w8, [sp, #0x14]
+    1af0:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001af0:  R_AARCH64_ADR_GOT_PAGE	stats
+    1af4:      	mov	w19, #0x1               // =1
+    1af8:      	add	x1, sp, #0x14
+    1afc:      	ldr	x0, [x0]
+		0000000000001afc:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1b00:      	blr	x19
+    1b04:      	cbz	x0, 0x1b1c <balancer_ingress+0x19cc>
+    1b08:      	ldp	x8, x9, [x0]
+    1b0c:      	add	x8, x8, #0x1
+    1b10:      	add	x9, x9, x24
+    1b14:      	stp	x8, x9, [x0]
+    1b18:      	b	0x1b20 <balancer_ingress+0x19d0>
+    1b1c:      	mov	w20, w19
+    1b20:      	mov	w0, w20
+    1b24:      	ldp	x20, x19, [sp, #0xf0]
+    1b28:      	ldr	x29, [sp, #0xa0]
+    1b2c:      	ldp	x22, x21, [sp, #0xe0]
+    1b30:      	ldp	x24, x23, [sp, #0xd0]
+    1b34:      	ldp	x27, x25, [sp, #0xc0]
+    1b38:      	ldp	x30, x28, [sp, #0xb0]
+    1b3c:      	add	sp, sp, #0x100
+    1b40:      	ret
+    1b44:      	ldp	x8, x9, [x19]
+    1b48:      	add	x10, x8, #0xe
+    1b4c:      	cmp	x10, x9
+    1b50:      	b.hi	0x17e4 <balancer_ingress+0x1694>
+    1b54:      	add	x10, x8, #0x22
+    1b58:      	cmp	x10, x9
+    1b5c:      	b.hi	0x17e4 <balancer_ingress+0x1694>
+    1b60:      	ldr	w11, [x20]
+    1b64:      	ldrh	w12, [x20, #0x4]
+    1b68:      	rev	w9, w28
+    1b6c:      	mov	w10, #0x10ac            // =4268
+    1b70:      	mov	w13, #0x45              // =69
+    1b74:      	eor	w9, w9, w23, lsl #16
+    1b78:      	orr	w10, w9, w10
+    1b7c:      	str	w11, [x8]
+    1b80:      	ldrh	w11, [x8, #0x18]
+    1b84:      	strh	w12, [x8, #0x4]
+    1b88:      	strh	w11, [x8, #0xa]
+    1b8c:      	ldr	w11, [x8, #0x14]
+    1b90:      	stur	w11, [x8, #0x6]
+    1b94:      	mov	w11, #0x8               // =8
+    1b98:      	strh	w11, [x8, #0xc]
+    1b9c:      	ldrb	w11, [sp, #0x6d]
+    1ba0:      	ldr	w12, [x22]
+    1ba4:      	strb	w13, [x8, #0xe]
+    1ba8:      	mov	w13, #0x4               // =4
+    1bac:      	strb	w13, [x8, #0x17]
+    1bb0:      	strb	w11, [x8, #0xf]
+    1bb4:      	add	w11, w21, #0x14
+    1bb8:      	stur	w10, [x8, #0x1a]
+    1bbc:      	mov	w10, #0x40              // =64
+    1bc0:      	stur	w12, [x8, #0x1e]
+    1bc4:      	lsr	w9, w9, #16
+    1bc8:      	rev	w11, w11
+    1bcc:      	mov	w20, #0x3               // =3
+    1bd0:      	strb	w10, [x8, #0x16]
+    1bd4:      	ldrh	w10, [x8, #0xe]
+    1bd8:      	lsr	w11, w11, #16
+    1bdc:      	stur	wzr, [x8, #0x12]
+    1be0:      	ldrh	w13, [x8, #0x16]
+    1be4:      	add	x10, x10, x13
+    1be8:      	strh	w11, [x8, #0x10]
+    1bec:      	add	x9, x10, x9
+    1bf0:      	ldrh	w10, [x8, #0x20]
+    1bf4:      	add	x9, x9, x11
+    1bf8:      	mov	w11, #0x10ac            // =4268
+    1bfc:      	add	x9, x9, w12, uxth
+    1c00:      	add	x10, x10, x11
+    1c04:      	add	x9, x9, x10
+    1c08:      	lsr	x10, x9, #16
+    1c0c:      	cmp	x9, #0x10, lsl #12      // =0x10000
+    1c10:      	add	x10, x10, w9, uxth
+    1c14:      	csel	x9, x9, x10, lo
+    1c18:      	lsr	x10, x9, #16
+    1c1c:      	cmp	x9, #0x10, lsl #12      // =0x10000
+    1c20:      	add	x10, x10, w9, uxth
+    1c24:      	csel	x9, x9, x10, lo
+    1c28:      	lsr	x10, x9, #16
+    1c2c:      	cmp	x9, #0x10, lsl #12      // =0x10000
+    1c30:      	add	w10, w10, w9, uxth
+    1c34:      	csel	x9, x9, x10, lo
+    1c38:      	add	w9, w9, w9, lsr #16
+    1c3c:      	mvn	w9, w9
+    1c40:      	strh	w9, [x8, #0x18]
+    1c44:      	b	0x1abc <balancer_ingress+0x196c>
+    1c48:      	ldp	x8, x9, [x19]
+    1c4c:      	add	x10, x8, #0xe
+    1c50:      	cmp	x10, x9
+    1c54:      	b.hi	0x1a8c <balancer_ingress+0x193c>
+    1c58:      	add	x10, x8, #0x36
+    1c5c:      	cmp	x10, x9
+    1c60:      	b.hi	0x1a8c <balancer_ingress+0x193c>
+    1c64:      	ldr	w9, [x20]
+    1c68:      	ldrh	w10, [x20, #0x4]
+    1c6c:      	str	w9, [x8]
+    1c70:      	ldrh	w9, [x8, #0x2c]
+    1c74:      	strh	w10, [x8, #0x4]
+    1c78:      	strh	w9, [x8, #0xa]
+    1c7c:      	ldr	w9, [x8, #0x28]
+    1c80:      	stur	w9, [x8, #0x6]
+    1c84:      	mov	w9, #0xdd86             // =56710
+    1c88:      	strh	w9, [x8, #0xc]
+    1c8c:      	ldrb	w10, [sp, #0x6d]
+    1c90:      	ldrh	w9, [sp, #0x60]
+    1c94:      	strh	wzr, [x8, #0x10]
+    1c98:      	strh	w25, [x8, #0x12]
+    1c9c:      	lsr	w11, w10, #4
+    1ca0:      	lsl	w10, w10, #4
+    1ca4:      	orr	w11, w11, #0x60
+    1ca8:      	strb	w10, [x8, #0xf]
+    1cac:      	mov	w10, #0x4004            // =16388
+    1cb0:      	strb	w11, [x8, #0xe]
+    1cb4:      	ldr	w11, [sp, #0x40]
+    1cb8:      	eor	w9, w11, w9
+    1cbc:      	strh	w10, [x8, #0x14]
+    1cc0:      	mov	w10, #0x1               // =1
+    1cc4:      	stur	wzr, [x8, #0x1e]
+    1cc8:      	stur	w9, [x8, #0x22]
+    1ccc:      	mov	w20, #0x3               // =3
+    1cd0:      	stur	x10, [x8, #0x16]
+    1cd4:      	ldp	x9, x10, [x22]
+    1cd8:      	stur	x10, [x8, #0x2e]
+    1cdc:      	stur	x9, [x8, #0x26]
+    1ce0:      	b	0x1abc <balancer_ingress+0x196c>
+    1ce4:      	ldr	x8, [x21]
+    1ce8:      	mov	w9, #0xe848             // =59464
+    1cec:      	movk	w9, #0x1, lsl #16
+    1cf0:      	add	x8, x8, #0x1
+    1cf4:      	cmp	x8, x9
+    1cf8:      	str	x8, [x21]
+    1cfc:      	b.hi	0x1d24 <balancer_ingress+0x1bd4>
+    1d00:      	ldr	w8, [sp, #0x68]
+    1d04:      	stp	xzr, xzr, [sp, #0x70]
+    1d08:      	add	x1, sp, #0x40
+    1d0c:      	add	x2, sp, #0x70
+    1d10:      	mov	x0, x20
+    1d14:      	mov	x3, xzr
+    1d18:      	str	w8, [sp, #0x70]
+    1d1c:      	mov	w8, #0x2                // =2
+    1d20:      	blr	x8
+    1d24:      	ldr	x9, [x23, #0x60]
+    1d28:      	mov	x8, x23
+    1d2c:      	add	x9, x9, #0x1
+    1d30:      	str	x9, [x23, #0x60]
+    1d34:      	ldr	x8, [x23, #0x20]
+    1d38:      	add	x8, x8, #0x1
+    1d3c:      	str	x8, [x23, #0x20]
+    1d40:      	ldrh	w28, [sp, #0x60]
+    1d44:      	b	0xf28 <balancer_ingress+0xdd8>
+    1d48:      	mov	w8, #0x202              // =514
+    1d4c:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001d4c:  R_AARCH64_ADR_GOT_PAGE	stats
+    1d50:      	add	x1, sp, #0x70
+    1d54:      	str	w8, [sp, #0x70]
+    1d58:      	mov	w8, #0x1                // =1
+    1d5c:      	ldr	x0, [x0]
+		0000000000001d5c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+    1d60:      	blr	x8
+    1d64:      	cbz	x0, 0x1e14 <balancer_ingress+0x1cc4>
+    1d68:      	mov	w8, #0x5                // =5
+    1d6c:      	mov	x21, x0
+    1d70:      	blr	x8
+    1d74:      	ldr	x8, [x21, #0x8]
+    1d78:      	mov	w9, #0xca00             // =51712
+    1d7c:      	movk	w9, #0x3b9a, lsl #16
+    1d80:      	sub	x8, x0, x8
+    1d84:      	cmp	x8, x9
+    1d88:      	b.ls	0x1dd4 <balancer_ingress+0x1c84>
+    1d8c:      	mov	w8, #0x1                // =1
+    1d90:      	stp	x8, x0, [x21]
+    1d94:      	b	0x1df0 <balancer_ingress+0x1ca0>
+    1d98:      	str	w8, [x0]
+    1d9c:      	str	w27, [sp, #0x70]
+    1da0:      	adrp	x0, 0x1000 <balancer_ingress+0xeb0>
+		0000000000001da0:  R_AARCH64_ADR_GOT_PAGE	server_id_stats
+    1da4:      	add	x1, sp, #0x70
+    1da8:      	ldr	x8, [x23, #0x58]
+    1dac:      	add	x8, x8, #0x1
+    1db0:      	str	x8, [x23, #0x58]
+    1db4:      	mov	w8, #0x1                // =1
+    1db8:      	ldr	x0, [x0]
+		0000000000001db8:  R_AARCH64_LD64_GOT_LO12_NC	server_id_stats
+    1dbc:      	blr	x8
+    1dc0:      	cbz	x0, 0x1e20 <balancer_ingress+0x1cd0>
+    1dc4:      	ldr	x8, [x0, #0x8]
+    1dc8:      	add	x8, x8, #0x1
+    1dcc:      	str	x8, [x0, #0x8]
+    1dd0:      	b	0x1e20 <balancer_ingress+0x1cd0>
+    1dd4:      	ldr	x8, [x21]
+    1dd8:      	mov	w9, #0xe848             // =59464
+    1ddc:      	movk	w9, #0x1, lsl #16
+    1de0:      	add	x8, x8, #0x1
+    1de4:      	cmp	x8, x9
+    1de8:      	str	x8, [x21]
+    1dec:      	b.hi	0x1e14 <balancer_ingress+0x1cc4>
+    1df0:      	ldr	w8, [sp, #0x68]
+    1df4:      	stp	xzr, xzr, [sp, #0x70]
+    1df8:      	add	x1, sp, #0x40
+    1dfc:      	add	x2, sp, #0x70
+    1e00:      	mov	x0, x20
+    1e04:      	mov	x3, xzr
+    1e08:      	str	w8, [sp, #0x70]
+    1e0c:      	mov	w8, #0x2                // =2
+    1e10:      	blr	x8
+    1e14:      	ldr	x8, [x23, #0x60]
+    1e18:      	add	x8, x8, #0x1
+    1e1c:      	str	x8, [x23, #0x60]
+    1e20:      	ldr	x8, [x23, #0x20]
+    1e24:      	add	x8, x8, #0x1
+    1e28:      	str	x8, [x23, #0x20]
+    1e2c:      	ldrh	w28, [sp, #0x60]
+    1e30:      	b	0x174c <balancer_ingress+0x15fc>

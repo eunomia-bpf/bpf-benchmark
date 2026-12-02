@@ -1,0 +1,15 @@
+
+/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/bcc/runqlat.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000560 <sched_switch>:
+     560:      	str	x30, [sp, #-0x10]!
+     564:      	ldp	x8, x1, [x0, #0x8]
+     568:      	mov	x0, x8
+     56c:      	bl	0x56c <sched_switch+0xc>
+		000000000000056c:  R_AARCH64_CALL26	.text
+     570:      	mov	w0, wzr
+     574:      	ldr	x30, [sp], #0x10
+     578:      	ret
+     57c:      	udf	#0x0

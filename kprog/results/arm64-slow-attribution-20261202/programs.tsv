@@ -1,0 +1,761 @@
+app	run	phase	id	name	type	calls	time_ns	ns	included	time_pct	bytes_jited	original_id	original_tag	post_original_bytes	post_original_log_line
+katran	arm64_qemu_corpus_19700101_000002_178698	baseline	9	balancer_ingres	xdp	1342536591	217908309888	162.3108907040583	1	100.0	14456				
+katran	arm64_qemu_corpus_19700101_000002_178698	post_rejit	16	balancer_ingres	xdp	1370803601	226713847840	165.3875490804171	1	100.0	9952	15	90e1a12c30a4bce5	14440	58
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	22	tracepoint__sys	tracepoint	118876389	11130468048	93.63060353389436	1	1.990292984320848	216				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	23	kprobe__cap_cap	kprobe	78649688	6558848080	83.39318625141908	1	1.1728194414246491	224				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	26	fentry_vfs_read	tracing	30076	877312	29.16983641441681	1	0.0001568764144625746	80				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	27	kprobe__cap_cap	kprobe	78649685	14447050608	183.6886010160117	1	2.583347200246205	464				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	29	tracepoint__sys	tracepoint	118876389	29983693664	252.2258113341582	1	5.36152971161062	544				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	30	fentry_vfs_writ	tracing	29851	1102064	36.918830189943385	1	0.00019706540982943676	88				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	31	fentry_vfs_fsyn	tracing	0	0		0		88				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	33	fentry_vfs_open	tracing	118876467	3173932400	26.699417303510543	1	0.5675462488357553	88				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	34	fentry_vfs_crea	tracing	20	640	32.0	0		88				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	38	blk_account_io_	kprobe	0	0		0		192				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	41	block_rq_insert	tracing	0	0		0		472				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	42	block_rq_issue	tracing	0	0		0		584				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	43	block_rq_comple	tracing	0	0		0		528				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	47	sched_wakeup	tracing	74733728	8755054032	117.14997051933499	1	1.565533681251672	192				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	50	sched_wakeup_ne	tracing	123	34192	277.9837398373984	1	6.114037381575028e-06	192				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	53	sched_switch	tracing	134611599	17184611520	127.66070418642008	1	3.0728637465233057	1160				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	61	tcp_v4_connect	kprobe	0	0		0		184				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	63	tcp_v4_connect_	kprobe	0	0		0		552				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	64	tcp_v6_connect	kprobe	0	0		0		184				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	66	tcp_v6_connect_	kprobe	0	0		0		552				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	67	inet_sock_set_s	tracepoint	0	0		0		1448				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	73	sys_enter	tracepoint	2646571336	268958806064	101.62537559652614	1	48.09382880144725	184				
+bcc	arm64_qemu_corpus_19700101_000002_401464	baseline	75	sys_exit	tracepoint	2646571226	199043188816	75.20794712063419	1	35.59187812847802	544				
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	125	fentry_vfs_read	tracing	30756	1195840	38.881519053192875	1	0.00021435456137517138	144	95	8aac7fd4c2e97bf7	80	251
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	127	fentry_vfs_writ	tracing	30535	1802016	59.014769936138855	1	0.0003230117317291952	152	126	ce6b1d10515738d0	88	256
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	129	fentry_vfs_fsyn	tracing	0	0		0		152	128	4153521805e1f9e0	88	261
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	131	fentry_vfs_open	tracing	124050752	3676621280	29.63804104952141	1	0.659035106550225	152	130	88848b4f70304f6c	88	266
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	133	fentry_vfs_crea	tracing	6	416	69.33333333333333	0		152	132	31fa7fcc5d9b6166	88	271
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	134	tracepoint__sys	tracepoint	124050745	10796033920	87.029174391496	1	1.9351912592931093	216	97	faeb442ee60dc635	224	285
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	137	blk_account_io_	kprobe	0	0		0		240	102	320f9ff613eee326	192	295
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	140	inet_sock_set_s	tracepoint	0	0		0		1208	113	7cdf701b320f8e4e	1448	305
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	143	tcp_v4_connect	kprobe	0	0		0		224	112	b0191210a7681449	184	332
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	146	kprobe__cap_cap	kprobe	73456850	6157599440	83.8260753081571	1	1.103750942505018	232	89	847f8f82e396f0ac	224	342
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	149	sched_wakeup	tracing	70638315	8404752032	118.98290654300007	1	1.5065534981991238	216	124	ee6ac51a86a93ae8	192	353
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	152	sys_enter	tracepoint	2531482908	259944904352	102.68483485727725	1	46.59517657385924	224	120	b384d88950b7bbb9	176	363
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	155	tracepoint__sys	tracepoint	124050745	29925171520	241.23330754684304	1	5.36409303522743	488	136	ae739a47b4daed15	552	373
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	157	block_rq_insert	tracing	0	0		0		600	139	05b8822023cd42b7	472	400
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	159	tcp_v4_connect_	kprobe	0	0		0		504	145	031117d210db70ba	552	405
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	161	kprobe__cap_cap	kprobe	73456846	13424994640	182.7602922129273	1	2.406432998997547	456	148	9c4de5389bc4f20c	464	410
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	163	sched_wakeup_ne	tracing	124	36656	295.61290322580646	1	6.57059539885627e-06	216	151	ee6ac51a86a93ae8	192	438
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	165	sys_exit	tracepoint	2531482795	209373646272	82.70790806302912	1	37.53026835542785	480	154	0704c0b615b10245	536	444
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	167	block_rq_issue	tracing	0	0		0		544	158	89355e738c3e8a16	584	465
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	169	tcp_v6_connect	kprobe	0	0		0		224	160	b0191210a7681449	184	471
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	171	sched_switch	tracing	126937063	16172669616	127.40699393682993	1	2.898954293051948	1104	164	045c6cb182381f25	1144	478
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	172	block_rq_comple	tracing	0	0		0		480	168	94563ffd43a60f7b	528	489
+bcc	arm64_qemu_corpus_19700101_000002_401464	post_rejit	173	tcp_v6_connect_	kprobe	0	0		0		536	170	85996673ee94640a	552	507
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	122	cil_xdp_entry	xdp	2	1760	880.0	0		640				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	123	cil_lxc_policy_	sched_cls	0	0		0		64				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	124	cil_from_host	sched_cls	2	2912	1456.0	0		4496				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	127	tail_handle_ipv	sched_cls	0	0		0		7176				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	129	cil_from_contai	sched_cls	291562738	281004445792	963.7872374212648	1	48.029217826905054	1392				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	130	tail_nodeport_n	sched_cls	0	0		0		9552				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	132	cil_host_policy	sched_cls	0	0		0		64				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	133	tail_ipv4_ct_in	sched_cls	0	0		0		6192				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	137	tail_nodeport_n	sched_cls	0	0		0		6792				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	138	tail_drop_notif	sched_cls	0	0		0		472				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	141	tail_no_service	sched_cls	0	0		0		3200				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	144	tail_ipv4_ct_eg	sched_cls	0	0		0		6376				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	146	tail_ipv4_polic	sched_cls	0	0		0		6080				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	149	tail_handle_ipv	sched_cls	0	0		0		6944				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	150	tail_handle_arp	sched_cls	0	0		0		1128				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	151	tail_handle_sna	sched_cls	0	0		0		13376				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	152	tail_ipv4_to_en	sched_cls	0	0		0		6424				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	153	tail_nodeport_r	sched_cls	0	0		0		4152				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	155	cil_lxc_policy	sched_cls	0	0		0		6824				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	158	tail_handle_ipv	sched_cls	0	0		0		9328				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	159	tail_handle_ipv	sched_cls	0	0		0		1544				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	160	cil_to_host	sched_cls	2	2352	1176.0	0		984				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	161	tail_drop_notif	sched_cls	0	0		0		504				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	162	tail_handle_arp	sched_cls	0	0		0		1128				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	163	cil_from_netdev	sched_cls	0	0		0		4048				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	164	tail_no_service	sched_cls	0	0		0		3216				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	165	tail_handle_ipv	sched_cls	0	0		0		6944				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	166	cil_to_netdev	sched_cls	0	0		0		5728				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	167	tail_no_service	sched_cls	0	0		0		3200				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	168	tail_nodeport_n	sched_cls	0	0		0		6792				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	169	tail_ipv4_polic	sched_cls	0	0		0		6080				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	170	cil_lxc_policy_	sched_cls	0	0		0		64				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	171	cil_from_host	sched_cls	0	0		0		4496				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	172	cil_from_contai	sched_cls	291495948	304065348192	1043.1203256108383	1	51.970782173094946	1392				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	173	cil_lxc_policy	sched_cls	0	0		0		6824				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	174	tail_ipv4_ct_in	sched_cls	0	0		0		6192				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	175	tail_handle_ipv	sched_cls	0	0		0		9368				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	176	tail_drop_notif	sched_cls	0	0		0		504				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	177	tail_handle_ipv	sched_cls	0	0		0		1544				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	178	cil_to_host	sched_cls	2	1824	912.0	0		984				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	179	cil_host_policy	sched_cls	0	0		0		64				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	180	tail_handle_ipv	sched_cls	0	0		0		7176				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	181	tail_ipv4_to_en	sched_cls	0	0		0		6424				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	182	tail_drop_notif	sched_cls	0	0		0		472				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	183	tail_ipv4_ct_eg	sched_cls	0	0		0		6376				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	184	tail_handle_sna	sched_cls	0	0		0		13400				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	186	tail_nodeport_r	sched_cls	0	0		0		4152				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	187	tail_nodeport_n	sched_cls	0	0		0		9552				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	188	cil_to_netdev	sched_cls	2	2576	1288.0	0		5728				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	189	cil_from_netdev	sched_cls	2	3120	1560.0	0		4048				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	190	tail_no_service	sched_cls	0	0		0		3216				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	191	cil_host_policy	sched_cls	0	0		0		64				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	192	cil_to_host	sched_cls	0	0		0		984				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	193	tail_nodeport_n	sched_cls	0	0		0		6792				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	194	cil_from_host	sched_cls	0	0		0		4496				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	195	tail_nodeport_n	sched_cls	0	0		0		9552				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	196	tail_handle_ipv	sched_cls	0	0		0		9368				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	197	tail_handle_ipv	sched_cls	0	0		0		1544				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	198	tail_handle_sna	sched_cls	0	0		0		13400				
+cilium	arm64_qemu_corpus_19700101_000002_441202	baseline	199	tail_drop_notif	sched_cls	0	0		0		504				
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	234	cil_xdp_entry	xdp	1	848	848.0	0		1248	233	b40241fdea6aac68	640	468
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	238	tail_handle_ipv	sched_cls	0	0		0		6016	235	1abd822672e38a11	9328	795
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	240	tail_nodeport_n	sched_cls	0	0		0		5288	239	895bc75433df429c	6792	810
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	242	tail_handle_sna	sched_cls	0	0		0		10896	241	ae490db4c8a04446	13376	848
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	245	cil_to_host	sched_cls	1	944	944.0	0		536	243	71e82f0009f3a76b	984	895
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	247	tail_nodeport_r	sched_cls	0	0		0		2744	244	d6d2e172087596dd	4152	900
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	249	tail_drop_notif	sched_cls	0	0		0		328	246	8e7438330e74e062	504	905
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	253	tail_handle_ipv	sched_cls	0	0		0		1952	250	854ce87f335884f1	1544	915
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	255	tail_handle_arp	sched_cls	0	0		0		992	252	b765989f1c3ad949	1128	920
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	259	tail_handle_ipv	sched_cls	0	0		0		5928	256	0c4d509e86c07e4b	6944	930
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	261	tail_nodeport_n	sched_cls	0	0		0		6152	258	115c9faa5d66d7f4	9552	935
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	263	cil_host_policy	sched_cls	0	0		0		120	262	691ef55febf78432	64	940
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	265	tail_ipv4_ct_in	sched_cls	0	0		0		3392	260	efbd688ee1f0f73a	6192	945
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	267	cil_from_host	sched_cls	1	3328	3328.0	0		2992	264	9b28ec2d81652ae1	4496	950
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	269	tail_drop_notif	sched_cls	0	0		0		328	266	17493b5dfc831c38	472	955
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	273	cil_lxc_policy	sched_cls	0	0		0		3848	270	52497018fcb6fd94	6824	987
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	275	tail_nodeport_n	sched_cls	0	0		0		5288	272	895bc75433df429c	6792	992
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	277	cil_from_contai	sched_cls	290574736	275734175456	948.9268724862577	1	49.137637901215314	952	274	5aab4cb104333426	1392	997
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	279	tail_no_service	sched_cls	0	0		0		2280	276	705fe169db33280d	3216	1002
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	281	tail_handle_ipv	sched_cls	0	0		0		4936	278	0481c3c74a1a5681	7176	1007
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	283	tail_nodeport_n	sched_cls	0	0		0		6152	280	115c9faa5d66d7f4	9552	1012
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	285	tail_ipv4_ct_eg	sched_cls	0	0		0		4360	282	4c9130241f09acf5	6376	1017
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	287	tail_handle_sna	sched_cls	0	0		0		10832	284	ae490db4c8a04446	13400	1022
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	289	tail_ipv4_to_en	sched_cls	0	0		0		5584	286	27ca8e01b35b0dd7	6424	1027
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	291	tail_handle_ipv	sched_cls	0	0		0		6160	288	ff5c3d2ea3cfdd26	9368	1032
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	293	tail_no_service	sched_cls	0	0		0		2280	290	9c2de255a63b2f76	3200	1037
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	297	tail_ipv4_polic	sched_cls	0	0		0		4840	294	5cc8eaf564b252b1	6080	1047
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	299	cil_lxc_policy_	sched_cls	0	0		0		120	298	691ef55febf78432	64	1052
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	301	cil_lxc_policy_	sched_cls	0	0		0		120	300	691ef55febf78432	64	1091
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	303	tail_handle_ipv	sched_cls	0	0		0		1952	296	854ce87f335884f1	1544	1096
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	305	tail_ipv4_polic	sched_cls	0	0		0		4840	302	5cc8eaf564b252b1	6080	1101
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	307	tail_drop_notif	sched_cls	0	0		0		328	304	8e7438330e74e062	504	1106
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	311	tail_handle_ipv	sched_cls	0	0		0		4936	306	0481c3c74a1a5681	7176	1116
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	315	tail_no_service	sched_cls	0	0		0		2280	312	9c2de255a63b2f76	3200	1126
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	319	tail_handle_ipv	sched_cls	0	0		0		5928	316	0c4d509e86c07e4b	6944	1136
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	321	cil_to_host	sched_cls	1	784	784.0	0		536	318	71e82f0009f3a76b	984	1141
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	323	tail_drop_notif	sched_cls	0	0		0		328	320	17493b5dfc831c38	472	1168
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	325	cil_to_netdev	sched_cls	0	0		0		3448	322	ab17e2c18c1d9042	5728	1173
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	327	tail_handle_arp	sched_cls	0	0		0		992	324	b765989f1c3ad949	1128	1178
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	329	tail_nodeport_n	sched_cls	0	0		0		5288	326	895bc75433df429c	6792	1183
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	331	tail_nodeport_r	sched_cls	0	0		0		2744	328	d6d2e172087596dd	4152	1188
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	333	tail_drop_notif	sched_cls	0	0		0		328	330	8e7438330e74e062	504	1193
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	337	tail_handle_ipv	sched_cls	0	0		0		1952	334	854ce87f335884f1	1544	1203
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	339	cil_from_contai	sched_cls	290508232	285412406336	982.4589285166969	1	50.862362098784686	952	336	5aab4cb104333426	1392	1208
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	341	cil_to_host	sched_cls	0	0		0		536	338	71e82f0009f3a76b	984	1213
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	343	cil_lxc_policy	sched_cls	0	0		0		3848	340	52497018fcb6fd94	6824	1218
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	345	cil_from_host	sched_cls	0	0		0		2992	342	9b28ec2d81652ae1	4496	1223
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	347	tail_ipv4_to_en	sched_cls	0	0		0		5584	344	27ca8e01b35b0dd7	6424	1228
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	349	tail_no_service	sched_cls	0	0		0		2280	346	705fe169db33280d	3216	1233
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	351	tail_ipv4_ct_eg	sched_cls	0	0		0		4360	348	4c9130241f09acf5	6376	1238
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	353	cil_from_netdev	sched_cls	0	0		0		2896	350	f963956d70bc23c4	4048	1243
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	355	tail_ipv4_ct_in	sched_cls	0	0		0		3392	352	efbd688ee1f0f73a	6192	1248
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	356	tail_handle_ipv	sched_cls	0	0		0		6160	354	ff5c3d2ea3cfdd26	9368	1274
+cilium	arm64_qemu_corpus_19700101_000002_441202	post_rejit	358	tail_nodeport_n	sched_cls	0	0		0		6152	357	115c9faa5d66d7f4	9552	1285
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	100	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	101	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	102	generic_kprobe_	kprobe	102764849	67557681776	657.4006815890908	1	8.087332926749712	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	103	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	104	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	105	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	106	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	107	generic_kprobe_	kprobe	101625526	68108490496	670.1907795881913	1	8.153270261786856	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	108	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	109	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	110	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	111	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	112	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	113	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	114	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	115	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	116	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	117	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	118	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	119	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	120	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	121	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	122	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	123	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	124	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	125	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	126	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	127	generic_kprobe_	kprobe	136518346	22518299808	164.94705999441277	1	2.695666617091591	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	128	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	129	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	130	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	131	generic_kprobe_	kprobe	108929314	54316199536	498.63712109671417	1	6.502194530888313	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	132	generic_kprobe_	kprobe	0	0		0		1560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	133	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	134	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	135	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	136	generic_kprobe_	kprobe	0	0		0		19064				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	137	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	138	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	139	generic_retkpro	kprobe	108929314	5005088240	45.948037825704105	1	0.5991593237146806	15376				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	140	generic_retkpro	kprobe	0	0		0		19912				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	141	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	142	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	143	generic_kprobe_	kprobe	0	0		0		19064				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	144	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	145	generic_kprobe_	kprobe	54445410	149318145712	2742.529548624944	1	17.87488150321443	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	146	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	147	generic_kprobe_	kprobe	0	0		0		1560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	148	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	149	generic_retkpro	kprobe	0	0		0		19912				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	150	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	151	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	152	generic_retkpro	kprobe	54445410	2596853408	47.69646161173183	1	0.3108694306902856	15376				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	153	generic_kprobe_	kprobe	0	0		0		1560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	154	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	155	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	156	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	157	generic_kprobe_	kprobe	0	0		0		21088				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	158	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	159	generic_kprobe_	kprobe	0	0		0		19064				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	160	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	161	generic_retkpro	kprobe	0	0		0		15376				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	162	generic_retkpro	kprobe	0	0		0		19912				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	163	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	164	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	165	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	166	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	167	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	168	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	169	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	170	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	171	generic_retkpro	kprobe	0	0		0		19920				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	172	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	173	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	174	generic_retkpro	kprobe	0	0		0		15384				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	175	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	176	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	177	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	178	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	179	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	180	generic_kprobe_	kprobe	0	0		0		6160				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	181	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	182	generic_retkpro	kprobe	0	0		0		15384				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	183	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	184	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	185	generic_retkpro	kprobe	0	0		0		19920				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	186	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	187	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	188	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	189	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	190	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	191	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	192	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	193	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	194	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	195	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	196	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	197	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	198	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	199	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	200	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	201	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	202	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	203	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	204	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	205	generic_kprobe_	kprobe	3	19280	6426.666666666667	0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	206	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	207	generic_tracepo	tracepoint	0	0		0		5888				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	208	generic_tracepo	tracepoint	0	0		0		20024				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	209	generic_tracepo	tracepoint	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	210	generic_tracepo	tracepoint	1048370616	398906272400	380.5011951994656	1	47.75308664622628	15520				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	211	generic_tracepo	tracepoint	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	212	generic_tracepo	tracepoint	0	0		0		15848				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	213	generic_rawtp_p	raw_tracepoint	0	0		0		18072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	214	generic_rawtp_p	raw_tracepoint	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	215	generic_rawtp_o	raw_tracepoint	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	216	generic_rawtp_e	raw_tracepoint	3	16624	5541.333333333333	0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	217	generic_rawtp_a	raw_tracepoint	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	218	generic_rawtp_s	raw_tracepoint	0	0		0		952				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	219	generic_rawtp_f	raw_tracepoint	0	0		0		20024				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	22	event_exit_acct	kprobe	47	56192	1195.5744680851064	0		1200				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	220	generic_kprobe_	kprobe	14295	65641328	4591.908219657223	1	0.007857926135626638	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	221	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	222	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	223	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	224	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	225	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	226	generic_kprobe_	kprobe	0	0		0		21320				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	227	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	228	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	229	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	230	generic_kprobe_	kprobe	205	613072	2990.5951219512194	1	7.33908749046164e-05	2144				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	231	generic_kprobe_	kprobe	0	0		0		21384				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	232	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	233	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	234	generic_kprobe_	kprobe	0	0		0		13072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	235	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	236	generic_kprobe_	kprobe	0	0		0		21336				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	237	generic_kprobe_	kprobe	0	0		0		6688				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	238	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	239	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	24	event_wake_up_n	kprobe	42	84528	2012.5714285714287	0		6560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	240	generic_kprobe_	kprobe	0	0		0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	241	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	242	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	243	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	244	generic_kprobe_	kprobe	4552665	1942615936	426.6986338770808	1	0.23255063540120952	2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	245	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	246	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	247	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	248	generic_retkpro	kprobe	0	0		0		952				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	249	generic_retkpro	kprobe	4552665	238644192	52.41857066135989	1	0.02856810626123075	17704				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	25	execve_rate	tracepoint	0	0		0		1576				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	250	generic_retkpro	kprobe	0	0		0		20160				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	251	generic_retkpro	kprobe	0	0		0		5176				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	252	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	253	generic_kprobe_	kprobe	0	0		0		13072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	254	generic_kprobe_	kprobe	0	0		0		6688				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	255	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	256	generic_kprobe_	kprobe	0	0		0		21336				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	257	generic_kprobe_	kprobe	4552712	2873184416	631.0929432830366	1	0.3439490272799106	2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	258	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	259	generic_kprobe_	kprobe	0	0		0		21360				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	26	execve_send	tracepoint	0	0		0		4776				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	260	generic_kprobe_	kprobe	0	0		0		1752				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	261	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	262	generic_kprobe_	kprobe	0	0		0		21336				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	263	generic_kprobe_	kprobe	427	711200	1665.5737704918033	1	8.513778191168931e-05	2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	264	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	265	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	266	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	267	generic_kprobe_	kprobe	98	512128	5225.7959183673465	0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	268	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	269	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	27	event_execve	tracepoint	3	18384	6128.0	0		12536				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	270	generic_kprobe_	kprobe	0	0		0		21336				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	271	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	272	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	273	generic_kprobe_	kprobe	47	233968	4978.04255319149	0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	274	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	275	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	276	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	277	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	278	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	279	generic_kprobe_	kprobe	0	0		0		6688				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	28	tg_kp_bprm_comm	kprobe	3	2624	874.6666666666666	0		1632				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	280	generic_retkpro	kprobe	0	0		0		5176				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	281	generic_retkpro	kprobe	0	0		0		952				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	282	generic_retkpro	kprobe	47	140096	2980.7659574468084	0		17704				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	283	generic_retkpro	kprobe	0	0		0		20152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	284	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	285	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	286	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	287	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	288	generic_kprobe_	kprobe	48	378000	7875.0	0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	289	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	29	execve_map_upda	socket_filter	0	0		0		440				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	290	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	291	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	292	generic_kprobe_	kprobe	0	0		0		6688				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	293	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	294	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	295	generic_kprobe_	kprobe	98	508048	5184.163265306122	0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	296	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	297	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	298	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	299	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	300	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	301	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	302	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	303	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	304	generic_kprobe_	kprobe	115286199	52357983616	454.15656054372994	1	6.267776420746358	2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	305	generic_kprobe_	kprobe	0	0		0		2296				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	306	generic_kprobe_	kprobe	0	0		0		6680				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	307	generic_kprobe_	kprobe	0	0		0		13080				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	308	generic_kprobe_	kprobe	0	0		0		1760				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	309	generic_kprobe_	kprobe	0	0		0		21344				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	310	generic_kprobe_	kprobe	0	0		0		21368				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	311	generic_kprobe_	kprobe	0	0		0		2544				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	32	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	33	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	34	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	35	generic_kprobe_	kprobe	0	0		0		6160				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	36	generic_kprobe_	kprobe	0	0		0		19048				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	37	generic_kprobe_	kprobe	0	0		0		2144				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	38	generic_kprobe_	kprobe	0	0		0		1560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	39	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	40	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	41	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	42	generic_kprobe_	kprobe	0	0		0		19048				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	43	generic_kprobe_	kprobe	0	0		0		6152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	44	generic_kprobe_	kprobe	0	0		0		2144				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	45	generic_kprobe_	kprobe	0	0		0		1560				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	46	generic_kprobe_	kprobe	0	0		0		11968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	47	generic_kprobe_	kprobe	0	0		0		6152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	48	generic_kprobe_	kprobe	0	0		0		2144				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	49	generic_kprobe_	kprobe	0	0		0		1552				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	50	generic_kprobe_	kprobe	0	0		0		19040				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	51	generic_kprobe_	kprobe	0	0		0		21096				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	52	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	53	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	54	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	55	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	56	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	57	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	58	generic_kprobe_	kprobe	4552665	1876920880	412.26861190094155	1	0.22468627748444317	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	59	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	60	generic_retkpro	kprobe	0	0		0		19920				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	61	generic_retkpro	kprobe	4552665	220388912	48.40876980845285	1	0.026382765924649165	15384				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	62	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	63	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	64	generic_kprobe_	kprobe	4552712	2508989248	551.0977298805635	1	0.30035120840128987	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	65	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	66	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	67	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	68	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	69	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	70	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	71	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	72	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	73	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	74	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	75	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	76	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	77	generic_kprobe_	kprobe	0	0		0		2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	78	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	79	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	80	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	81	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	82	generic_kprobe_	kprobe	4552665	1911800208	419.9299109422723	1	0.2288616833062799	2152				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	83	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	84	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	85	generic_retkpro	kprobe	0	0		0		19920				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	86	generic_retkpro	kprobe	4552665	219560880	48.22689128235879	1	0.026283642179103752	15384				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	87	generic_retkpro	kprobe	0	0		0		928				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	88	generic_retkpro	kprobe	0	0		0		4840				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	89	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	90	generic_kprobe_	kprobe	0	0		0		1968				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	91	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	92	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	93	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	94	generic_kprobe_	kprobe	0	0		0		19072				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	95	generic_kprobe_	kprobe	4552712	2807722160	616.7142046323158	1	0.33611253786093537	2144				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	96	generic_kprobe_	kprobe	0	0		0		21104				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	97	generic_kprobe_	kprobe	0	0		0		11976				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	98	generic_kprobe_	kprobe	0	0		0		6168				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	baseline	99	generic_kprobe_	kprobe	0	0		0		1568				
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	331	event_exit_acct	kprobe	48	73152	1524.0	0		1232	330	c7b36778aecbdebe	1200	261
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	335	event_wake_up_n	kprobe	43	75520	1756.2790697674418	0		3304	334	c069c3957d4b2d8b	6560	410
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	337	execve_send	tracepoint	0	0		0		5064	336	b73aec2045e6952b	4816	548
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	341	event_execve	tracepoint	3	16592	5530.666666666667	0		10440	338	8a916128511f68cd	12568	554
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	343	execve_rate	tracepoint	0	0		0		1296	342	ced0e930cd488737	1576	560
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	345	tg_kp_bprm_comm	kprobe	3	2928	976.0	0		1128	344	65e083b4328f143f	1632	677
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	347	execve_map_upda	socket_filter	0	0		0		368	346	b178daf5a66198f7	440	815
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	351	generic_kprobe_	kprobe	0	0		0		1304	350	65d2d3da33ab5312	2152	1052
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	353	generic_kprobe_	kprobe	0	0		0		9536	352	72efd64faa85844d	12000	1058
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	355	generic_kprobe_	kprobe	0	0		0		20840	354	26629ffcc0482376	19080	1064
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	357	generic_kprobe_	kprobe	0	0		0		4904	356	7becb5bdc8d074d0	6176	1070
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	359	generic_kprobe_	kprobe	0	0		0		1240	358	37107893baf0b8d8	1968	1076
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	361	generic_kprobe_	kprobe	0	0		0		1072	360	3afd1bb3fbd69f55	1576	1082
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	363	generic_kprobe_	kprobe	0	0		0		13792	362	286017eccef32873	21096	1088
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	365	generic_kprobe_	kprobe	0	0		0		1304	364	65d2d3da33ab5312	2152	1305
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	367	generic_kprobe_	kprobe	0	0		0		20840	366	26629ffcc0482376	19088	1310
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	369	generic_kprobe_	kprobe	0	0		0		13792	368	27d29d9ee4c148b0	21104	1316
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	371	generic_kprobe_	kprobe	0	0		0		1072	370	3afd1bb3fbd69f55	1576	1321
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	373	generic_kprobe_	kprobe	0	0		0		1240	372	37107893baf0b8d8	1968	1326
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	375	generic_kprobe_	kprobe	0	0		0		4904	374	7becb5bdc8d074d0	6184	1332
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	377	generic_kprobe_	kprobe	0	0		0		9536	376	72efd64faa85844d	12008	1337
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	379	generic_kprobe_	kprobe	0	0		0		20840	378	26629ffcc0482376	19088	1555
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	381	generic_kprobe_	kprobe	0	0		0		1240	380	37107893baf0b8d8	1968	1560
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	383	generic_kprobe_	kprobe	0	0		0		4904	382	7becb5bdc8d074d0	6192	1566
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	385	generic_kprobe_	kprobe	0	0		0		13792	384	69e5423e17a80361	21104	1571
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	387	generic_kprobe_	kprobe	0	0		0		1304	386	65d2d3da33ab5312	2152	1577
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	389	generic_kprobe_	kprobe	0	0		0		1072	388	3afd1bb3fbd69f55	1576	1582
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	391	generic_kprobe_	kprobe	0	0		0		9536	390	72efd64faa85844d	12008	1587
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	393	generic_kprobe_	kprobe	0	0		0		20840	392	26629ffcc0482376	19088	2183
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	395	generic_kprobe_	kprobe	0	0		0		4904	394	7becb5bdc8d074d0	6200	2188
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	397	generic_kprobe_	kprobe	0	0		0		9536	396	72efd64faa85844d	12008	2194
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	399	generic_kprobe_	kprobe	4749996	1339501216	282.00049347409976	1	0.2022248347670586	1304	398	65d2d3da33ab5312	2152	2200
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	401	generic_kprobe_	kprobe	0	0		0		1240	400	37107893baf0b8d8	1968	2206
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	403	generic_kprobe_	kprobe	0	0		0		1072	402	3afd1bb3fbd69f55	1576	2212
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	405	generic_kprobe_	kprobe	0	0		0		13792	404	4ec0427034d41ee9	21104	2218
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	407	generic_retkpro	kprobe	0	0		0		3984	406	74973a2ecdb6d64e	4840	2336
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	409	generic_retkpro	kprobe	4749996	229413120	48.29753961898073	1	0.034634556304423234	17696	408	2bf8fdff9f0c4d21	15384	2342
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	411	generic_retkpro	kprobe	0	0		0		13728	410	b298a5d7b9fe975f	19920	2348
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	413	generic_retkpro	kprobe	0	0		0		792	412	c6e22fd3ca09e77d	928	2354
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	415	generic_kprobe_	kprobe	0	0		0		4904	414	7becb5bdc8d074d0	6200	2451
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	417	generic_kprobe_	kprobe	0	0		0		9536	416	72efd64faa85844d	12008	2456
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	419	generic_kprobe_	kprobe	0	0		0		1072	418	3afd1bb3fbd69f55	1576	2462
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	421	generic_kprobe_	kprobe	4750051	1897133520	399.39224231487196	1	0.28641072365629583	1304	420	65d2d3da33ab5312	2152	2467
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	423	generic_kprobe_	kprobe	0	0		0		1240	422	37107893baf0b8d8	1968	2472
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	425	generic_kprobe_	kprobe	0	0		0		20840	424	26629ffcc0482376	19088	2478
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	427	generic_kprobe_	kprobe	0	0		0		13792	426	4ec0427034d41ee9	21104	2483
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	429	generic_kprobe_	kprobe	0	0		0		1072	428	3afd1bb3fbd69f55	1568	2589
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	431	generic_kprobe_	kprobe	0	0		0		9536	430	72efd64faa85844d	12008	2594
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	433	generic_kprobe_	kprobe	0	0		0		20840	432	26629ffcc0482376	19080	2600
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	435	generic_kprobe_	kprobe	0	0		0		13792	434	69e5423e17a80361	21104	2606
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	437	generic_kprobe_	kprobe	0	0		0		4904	436	7becb5bdc8d074d0	6192	2612
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	439	generic_kprobe_	kprobe	0	0		0		1240	438	37107893baf0b8d8	1968	2617
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	441	generic_kprobe_	kprobe	0	0		0		1304	440	65d2d3da33ab5312	2144	2622
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	443	generic_kprobe_	kprobe	0	0		0		9536	442	72efd64faa85844d	12008	3582
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	445	generic_kprobe_	kprobe	0	0		0		1240	444	37107893baf0b8d8	1968	3587
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	447	generic_kprobe_	kprobe	0	0		0		4904	446	7becb5bdc8d074d0	6200	3593
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	449	generic_kprobe_	kprobe	4749996	1344680336	283.09083544491403	1	0.2030067278133123	1304	448	65d2d3da33ab5312	2144	3598
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	451	generic_kprobe_	kprobe	0	0		0		1072	450	3afd1bb3fbd69f55	1568	3604
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	453	generic_kprobe_	kprobe	0	0		0		13792	452	27d29d9ee4c148b0	21096	3610
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	455	generic_kprobe_	kprobe	0	0		0		20840	454	26629ffcc0482376	19080	3615
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	457	generic_retkpro	kprobe	0	0		0		3984	456	74973a2ecdb6d64e	4848	3733
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	459	generic_retkpro	kprobe	4749996	236883728	49.870300522358335	1	0.03576239586915377	17696	458	2bf8fdff9f0c4d21	15376	3738
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	461	generic_retkpro	kprobe	0	0		0		13728	460	b298a5d7b9fe975f	19912	3744
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	463	generic_retkpro	kprobe	0	0		0		792	462	c6e22fd3ca09e77d	928	3750
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	465	generic_kprobe_	kprobe	0	0		0		9536	464	72efd64faa85844d	12008	3847
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	467	generic_kprobe_	kprobe	0	0		0		1072	466	3afd1bb3fbd69f55	1576	3852
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	469	generic_kprobe_	kprobe	0	0		0		4904	468	7becb5bdc8d074d0	6200	3858
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	471	generic_kprobe_	kprobe	0	0		0		1240	470	37107893baf0b8d8	1968	3863
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	473	generic_kprobe_	kprobe	0	0		0		13792	472	286017eccef32873	21104	3869
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	475	generic_kprobe_	kprobe	0	0		0		20840	474	26629ffcc0482376	19088	3874
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	477	generic_kprobe_	kprobe	4750051	2081413904	438.18769608999986	1	0.31423157947940106	1304	476	65d2d3da33ab5312	2152	3880
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	479	generic_kprobe_	kprobe	0	0		0		4904	478	7becb5bdc8d074d0	6200	3988
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	481	generic_kprobe_	kprobe	0	0		0		13792	480	c8c3c61098d0c1b9	21104	3993
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	483	generic_kprobe_	kprobe	128980412	46700397568	362.0735648448696	1	7.050370741690125	1304	482	65d2d3da33ab5312	2152	3999
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	485	generic_kprobe_	kprobe	0	0		0		9536	484	72efd64faa85844d	12008	4005
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	487	generic_kprobe_	kprobe	0	0		0		1072	486	3afd1bb3fbd69f55	1576	4010
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	489	generic_kprobe_	kprobe	0	0		0		20840	488	26629ffcc0482376	19088	4016
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	491	generic_kprobe_	kprobe	0	0		0		1240	490	37107893baf0b8d8	1968	4021
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	493	generic_kprobe_	kprobe	0	0		0		20840	492	26629ffcc0482376	19088	4133
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	495	generic_kprobe_	kprobe	0	0		0		13792	494	4ec0427034d41ee9	21104	4138
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	497	generic_kprobe_	kprobe	127544068	46324770112	363.2059949036595	1	6.993662170382961	1304	496	65d2d3da33ab5312	2152	4143
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	499	generic_kprobe_	kprobe	0	0		0		9536	498	72efd64faa85844d	12008	4148
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	501	generic_kprobe_	kprobe	0	0		0		4904	500	7becb5bdc8d074d0	6200	4153
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	503	generic_kprobe_	kprobe	0	0		0		1072	502	3afd1bb3fbd69f55	1576	4158
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	505	generic_kprobe_	kprobe	0	0		0		1240	504	37107893baf0b8d8	1968	4163
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	507	generic_kprobe_	kprobe	0	0		0		1304	506	65d2d3da33ab5312	2152	4274
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	509	generic_kprobe_	kprobe	0	0		0		4904	508	7becb5bdc8d074d0	6200	4279
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	511	generic_kprobe_	kprobe	0	0		0		1240	510	37107893baf0b8d8	1968	4284
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	513	generic_kprobe_	kprobe	0	0		0		9536	512	72efd64faa85844d	12008	4289
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	515	generic_kprobe_	kprobe	0	0		0		1072	514	3afd1bb3fbd69f55	1576	4294
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	517	generic_kprobe_	kprobe	0	0		0		20840	516	26629ffcc0482376	19088	4299
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	519	generic_kprobe_	kprobe	0	0		0		13792	518	6582bd5df7333024	21104	4304
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	521	generic_kprobe_	kprobe	0	0		0		9536	520	72efd64faa85844d	12008	4415
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	523	generic_kprobe_	kprobe	0	0		0		4904	522	7becb5bdc8d074d0	6200	4420
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	525	generic_kprobe_	kprobe	0	0		0		1240	524	37107893baf0b8d8	1968	4425
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	527	generic_kprobe_	kprobe	0	0		0		1304	526	65d2d3da33ab5312	2152	4430
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	529	generic_kprobe_	kprobe	0	0		0		13792	528	c1561e7933ce3109	21104	4435
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	531	generic_kprobe_	kprobe	0	0		0		1072	530	3afd1bb3fbd69f55	1576	4440
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	533	generic_kprobe_	kprobe	0	0		0		20840	532	26629ffcc0482376	19080	4445
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	535	generic_kprobe_	kprobe	0	0		0		13792	534	4ec0427034d41ee9	21096	4686
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	537	generic_kprobe_	kprobe	0	0		0		4904	536	7becb5bdc8d074d0	6200	4691
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	539	generic_kprobe_	kprobe	0	0		0		9536	538	72efd64faa85844d	12008	4696
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	541	generic_kprobe_	kprobe	0	0		0		1072	540	3afd1bb3fbd69f55	1576	4701
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	543	generic_kprobe_	kprobe	147905103	10814658384	73.1188996501358	1	1.6326916904915934	1304	542	65d2d3da33ab5312	2152	4706
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	545	generic_kprobe_	kprobe	0	0		0		1240	544	37107893baf0b8d8	1960	4711
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	547	generic_kprobe_	kprobe	0	0		0		20840	546	26629ffcc0482376	19088	4716
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	549	generic_kprobe_	kprobe	123215570	37534018256	304.62074116120226	1	5.666520156382868	1304	548	65d2d3da33ab5312	2152	5545
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	551	generic_kprobe_	kprobe	0	0		0		13792	550	c8c3c61098d0c1b9	21104	5550
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	553	generic_kprobe_	kprobe	0	0		0		9536	552	72efd64faa85844d	12008	5555
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	555	generic_kprobe_	kprobe	0	0		0		4904	554	7becb5bdc8d074d0	6200	5560
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	557	generic_kprobe_	kprobe	0	0		0		1240	556	37107893baf0b8d8	1968	5565
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	559	generic_kprobe_	kprobe	0	0		0		20840	558	26629ffcc0482376	19088	5570
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	561	generic_kprobe_	kprobe	0	0		0		1072	560	3afd1bb3fbd69f55	1576	5575
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	563	generic_retkpro	kprobe	0	0		0		792	562	c6e22fd3ca09e77d	928	5694
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	565	generic_retkpro	kprobe	123215570	5652776304	45.877126600152884	1	0.8534010573466655	17696	564	2bf8fdff9f0c4d21	15384	5699
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	567	generic_retkpro	kprobe	0	0		0		3984	566	74973a2ecdb6d64e	4848	5704
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	569	generic_retkpro	kprobe	0	0		0		13728	568	b298a5d7b9fe975f	19920	5709
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	571	generic_kprobe_	kprobe	0	0		0		20840	570	26629ffcc0482376	19088	5803
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	573	generic_kprobe_	kprobe	0	0		0		4904	572	7becb5bdc8d074d0	6200	5808
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	575	generic_kprobe_	kprobe	0	0		0		1240	574	37107893baf0b8d8	1968	5813
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	577	generic_kprobe_	kprobe	60216002	126496499488	2100.712356957873	1	19.097208275749793	1304	576	65d2d3da33ab5312	2152	5818
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	579	generic_kprobe_	kprobe	0	0		0		1072	578	3afd1bb3fbd69f55	1576	5823
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	581	generic_kprobe_	kprobe	0	0		0		9536	580	72efd64faa85844d	12008	5828
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	583	generic_kprobe_	kprobe	0	0		0		13792	582	4ec0427034d41ee9	21096	5833
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	585	generic_retkpro	kprobe	0	0		0		13728	584	b298a5d7b9fe975f	19920	5952
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	587	generic_retkpro	kprobe	0	0		0		3984	586	74973a2ecdb6d64e	4848	5957
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	589	generic_retkpro	kprobe	0	0		0		792	588	c6e22fd3ca09e77d	928	5962
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	591	generic_retkpro	kprobe	60216002	2918012656	48.45908992762422	1	0.4405331030380982	17696	590	2bf8fdff9f0c4d21	15384	5967
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	593	generic_kprobe_	kprobe	0	0		0		1304	592	65d2d3da33ab5312	2152	6061
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	595	generic_kprobe_	kprobe	0	0		0		20840	594	26629ffcc0482376	19088	6066
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	597	generic_kprobe_	kprobe	0	0		0		1072	596	3afd1bb3fbd69f55	1576	6071
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	599	generic_kprobe_	kprobe	0	0		0		13792	598	286017eccef32873	21096	6076
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	601	generic_kprobe_	kprobe	0	0		0		9536	600	72efd64faa85844d	12000	6081
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	603	generic_kprobe_	kprobe	0	0		0		4904	602	7becb5bdc8d074d0	6200	6086
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	605	generic_kprobe_	kprobe	0	0		0		1240	604	37107893baf0b8d8	1968	6091
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	607	generic_retkpro	kprobe	0	0		0		3984	606	74973a2ecdb6d64e	4848	6210
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	609	generic_retkpro	kprobe	0	0		0		17696	608	2bf8fdff9f0c4d21	15384	6215
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	611	generic_retkpro	kprobe	0	0		0		13728	610	b298a5d7b9fe975f	19920	6220
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	613	generic_retkpro	kprobe	0	0		0		792	612	c6e22fd3ca09e77d	928	6225
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	615	generic_kprobe_	kprobe	0	0		0		13792	614	4ec0427034d41ee9	21104	6713
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	617	generic_kprobe_	kprobe	0	0		0		1240	616	37107893baf0b8d8	1968	6718
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	619	generic_kprobe_	kprobe	0	0		0		1072	618	3afd1bb3fbd69f55	1576	6723
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	621	generic_kprobe_	kprobe	0	0		0		20840	620	26629ffcc0482376	19080	6728
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	623	generic_kprobe_	kprobe	0	0		0		9536	622	72efd64faa85844d	12000	6733
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	625	generic_kprobe_	kprobe	0	0		0		4904	624	7becb5bdc8d074d0	6200	6738
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	627	generic_kprobe_	kprobe	0	0		0		1304	626	65d2d3da33ab5312	2152	6743
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	629	generic_retkpro	kprobe	0	0		0		3984	628	74973a2ecdb6d64e	4848	6964
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	631	generic_retkpro	kprobe	0	0		0		17696	630	2bf8fdff9f0c4d21	15384	6969
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	633	generic_retkpro	kprobe	0	0		0		792	632	c6e22fd3ca09e77d	928	6974
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	635	generic_retkpro	kprobe	0	0		0		13728	634	b298a5d7b9fe975f	19920	6979
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	637	generic_kprobe_	kprobe	0	0		0		1072	636	3afd1bb3fbd69f55	1576	7073
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	639	generic_kprobe_	kprobe	0	0		0		20840	638	26629ffcc0482376	19088	7078
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	641	generic_kprobe_	kprobe	0	0		0		9536	640	72efd64faa85844d	12008	7083
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	643	generic_kprobe_	kprobe	0	0		0		4904	642	7becb5bdc8d074d0	6200	7088
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	645	generic_kprobe_	kprobe	0	0		0		1240	644	37107893baf0b8d8	1968	7093
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	647	generic_kprobe_	kprobe	0	0		0		1304	646	65d2d3da33ab5312	2152	7098
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	649	generic_kprobe_	kprobe	0	0		0		13792	648	c8c3c61098d0c1b9	21104	7103
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	651	generic_retkpro	kprobe	0	0		0		13728	650	b298a5d7b9fe975f	19920	7220
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	653	generic_retkpro	kprobe	0	0		0		792	652	c6e22fd3ca09e77d	928	7225
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	655	generic_retkpro	kprobe	0	0		0		17696	654	2bf8fdff9f0c4d21	15384	7230
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	657	generic_retkpro	kprobe	0	0		0		3984	656	74973a2ecdb6d64e	4848	7235
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	659	generic_kprobe_	kprobe	0	0		0		20840	658	26629ffcc0482376	19088	7443
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	661	generic_kprobe_	kprobe	0	0		0		4904	660	7becb5bdc8d074d0	6184	7448
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	663	generic_kprobe_	kprobe	0	0		0		1240	662	37107893baf0b8d8	1968	7453
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	665	generic_kprobe_	kprobe	0	0		0		1072	664	3afd1bb3fbd69f55	1576	7458
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	667	generic_kprobe_	kprobe	0	0		0		13792	666	286017eccef32873	21104	7463
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	669	generic_kprobe_	kprobe	0	0		0		1304	668	65d2d3da33ab5312	2152	7468
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	671	generic_kprobe_	kprobe	0	0		0		9536	670	72efd64faa85844d	12008	7473
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	673	generic_kprobe_	kprobe	0	0		0		4904	672	7becb5bdc8d074d0	6200	7690
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	675	generic_kprobe_	kprobe	0	0		0		9536	674	72efd64faa85844d	12008	7695
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	677	generic_kprobe_	kprobe	0	0		0		1072	676	3afd1bb3fbd69f55	1576	7700
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	679	generic_kprobe_	kprobe	0	0		0		20840	678	26629ffcc0482376	19088	7705
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	681	generic_kprobe_	kprobe	0	0		0		1304	680	65d2d3da33ab5312	2152	7710
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	683	generic_kprobe_	kprobe	0	0		0		1240	682	37107893baf0b8d8	1968	7715
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	685	generic_kprobe_	kprobe	0	0		0		13792	684	6582bd5df7333024	21104	7720
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	687	generic_kprobe_	kprobe	0	0		0		4904	686	7becb5bdc8d074d0	6200	7955
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	689	generic_kprobe_	kprobe	0	0		0		1072	688	3afd1bb3fbd69f55	1576	7960
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	691	generic_kprobe_	kprobe	0	0		0		20840	690	26629ffcc0482376	19088	7965
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	693	generic_kprobe_	kprobe	0	0		0		9536	692	72efd64faa85844d	12008	7970
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	695	generic_kprobe_	kprobe	3	18848	6282.666666666667	0		1304	694	65d2d3da33ab5312	2152	7975
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	697	generic_kprobe_	kprobe	0	0		0		1240	696	37107893baf0b8d8	1968	7980
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	699	generic_kprobe_	kprobe	0	0		0		13792	698	6582bd5df7333024	21104	7985
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	701	generic_tracepo	tracepoint	0	0		0		1240	700	a0a8dea876d2cb42	1968	8218
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	703	generic_tracepo	tracepoint	0	0		0		17944	702	53bb6663badb8594	15864	8223
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	705	generic_tracepo	tracepoint	0	0		0		9536	704	4957960a26830d69	12008	8228
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	707	generic_tracepo	tracepoint	0	0		0		13792	706	84e20bf4b3d3d1e2	20024	8233
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	709	generic_tracepo	tracepoint	0	0		0		4640	708	3cadf8cf6e306373	5912	8238
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	711	generic_tracepo	tracepoint	1157912007	333309419360	287.8538415225191	1	50.31980669465868	13520	710	4462453a4dda1451	15960	8243
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	713	generic_rawtp_f	raw_tracepoint	0	0		0		13792	712	84e20bf4b3d3d1e2	20176	8475
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	715	generic_rawtp_a	raw_tracepoint	0	0		0		3984	714	74973a2ecdb6d64e	5184	8480
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	717	generic_rawtp_e	raw_tracepoint	3	17440	5813.333333333333	0		1304	716	65d2d3da33ab5312	2544	8485
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	719	generic_rawtp_p	raw_tracepoint	0	0		0		9536	718	72efd64faa85844d	13112	8490
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	721	generic_rawtp_o	raw_tracepoint	0	0		0		1240	720	a0a8dea876d2cb42	2296	8495
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	723	generic_rawtp_s	raw_tracepoint	0	0		0		832	722	0f0bad0be98fb42a	1040	8500
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	725	generic_rawtp_p	raw_tracepoint	0	0		0		20040	724	27fb2045ef6f9916	20384	8505
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	727	generic_kprobe_	kprobe	0	0		0		1072	726	3afd1bb3fbd69f55	1768	8741
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	729	generic_kprobe_	kprobe	0	0		0		13792	728	4ec0427034d41ee9	21344	8746
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	731	generic_kprobe_	kprobe	0	0		0		4904	730	7becb5bdc8d074d0	6720	8751
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	733	generic_kprobe_	kprobe	0	0		0		1240	732	37107893baf0b8d8	2296	8756
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	735	generic_kprobe_	kprobe	15401	55770480	3621.2245958054673	1	0.008419683362855227	1304	734	65d2d3da33ab5312	2544	8761
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	737	generic_kprobe_	kprobe	0	0		0		20840	736	26629ffcc0482376	21376	8766
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	739	generic_kprobe_	kprobe	0	0		0		9536	738	72efd64faa85844d	13112	8771
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	741	generic_kprobe_	kprobe	0	0		0		20840	740	26629ffcc0482376	21376	9008
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	743	generic_kprobe_	kprobe	0	0		0		13792	742	6582bd5df7333024	21336	9013
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	745	generic_kprobe_	kprobe	0	0		0		9536	744	72efd64faa85844d	13104	9018
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	747	generic_kprobe_	kprobe	205	625648	3051.941463414634	1	9.445423558491243e-05	1304	746	65d2d3da33ab5312	2544	9023
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	749	generic_kprobe_	kprobe	0	0		0		4904	748	7becb5bdc8d074d0	6720	9028
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	751	generic_kprobe_	kprobe	0	0		0		1072	750	3afd1bb3fbd69f55	1768	9033
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	753	generic_kprobe_	kprobe	0	0		0		1240	752	37107893baf0b8d8	2296	9038
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	755	generic_kprobe_	kprobe	0	0		0		4904	754	7becb5bdc8d074d0	6720	9273
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	757	generic_kprobe_	kprobe	0	0		0		9536	756	72efd64faa85844d	13112	9278
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	759	generic_kprobe_	kprobe	0	0		0		13792	758	27d29d9ee4c148b0	21344	9283
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	761	generic_kprobe_	kprobe	0	0		0		1240	760	37107893baf0b8d8	2296	9288
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	763	generic_kprobe_	kprobe	0	0		0		20840	762	26629ffcc0482376	21376	9293
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	765	generic_kprobe_	kprobe	0	0		0		1304	764	65d2d3da33ab5312	2544	9298
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	767	generic_kprobe_	kprobe	0	0		0		1072	766	3afd1bb3fbd69f55	1768	9303
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	769	generic_kprobe_	kprobe	0	0		0		4904	768	7becb5bdc8d074d0	6720	10032
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	771	generic_kprobe_	kprobe	0	0		0		20840	770	26629ffcc0482376	21376	10037
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	773	generic_kprobe_	kprobe	0	0		0		9536	772	72efd64faa85844d	13112	10042
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	775	generic_kprobe_	kprobe	4749996	1353908336	285.0335739230096	1	0.20439988128935246	1304	774	65d2d3da33ab5312	2544	10047
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	777	generic_kprobe_	kprobe	0	0		0		1240	776	37107893baf0b8d8	2296	10052
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	779	generic_kprobe_	kprobe	0	0		0		1072	778	3afd1bb3fbd69f55	1768	10057
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	781	generic_kprobe_	kprobe	0	0		0		13792	780	c1561e7933ce3109	21344	10062
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	783	generic_retkpro	kprobe	0	0		0		13728	782	b298a5d7b9fe975f	20160	10179
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	785	generic_retkpro	kprobe	0	0		0		3984	784	74973a2ecdb6d64e	5184	10184
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	787	generic_retkpro	kprobe	0	0		0		792	786	c6e22fd3ca09e77d	952	10189
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	789	generic_retkpro	kprobe	4749996	248855024	52.39057548680041	1	0.037569705430825384	17696	788	2bf8fdff9f0c4d21	17704	10194
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	791	generic_kprobe_	kprobe	0	0		0		1240	790	37107893baf0b8d8	2296	10290
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	793	generic_kprobe_	kprobe	0	0		0		1072	792	3afd1bb3fbd69f55	1768	10295
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	795	generic_kprobe_	kprobe	0	0		0		4904	794	7becb5bdc8d074d0	6696	10300
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	797	generic_kprobe_	kprobe	0	0		0		9536	796	72efd64faa85844d	13104	10305
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	799	generic_kprobe_	kprobe	0	0		0		20840	798	26629ffcc0482376	21376	10310
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	801	generic_kprobe_	kprobe	0	0		0		13792	800	4ec0427034d41ee9	21336	10315
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	803	generic_kprobe_	kprobe	4750051	2209884608	465.2338696995043	1	0.33362683390581266	1304	802	65d2d3da33ab5312	2544	10320
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	805	generic_kprobe_	kprobe	496	672512	1355.8709677419354	1	0.00010152930542682247	1304	804	65d2d3da33ab5312	2544	10427
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	807	generic_kprobe_	kprobe	0	0		0		13792	806	c8c3c61098d0c1b9	21344	10432
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	809	generic_kprobe_	kprobe	0	0		0		4904	808	7becb5bdc8d074d0	6712	10437
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	811	generic_kprobe_	kprobe	0	0		0		1240	810	37107893baf0b8d8	2296	10442
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	813	generic_kprobe_	kprobe	0	0		0		20840	812	26629ffcc0482376	21376	10447
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	815	generic_kprobe_	kprobe	0	0		0		1072	814	3afd1bb3fbd69f55	1768	10452
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	817	generic_kprobe_	kprobe	0	0		0		9536	816	72efd64faa85844d	13112	10457
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	819	generic_kprobe_	kprobe	0	0		0		9536	818	72efd64faa85844d	13112	10564
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	821	generic_kprobe_	kprobe	0	0		0		1240	820	37107893baf0b8d8	2296	10569
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	823	generic_kprobe_	kprobe	0	0		0		4904	822	7becb5bdc8d074d0	6712	10574
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	825	generic_kprobe_	kprobe	0	0		0		1072	824	3afd1bb3fbd69f55	1768	10579
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	827	generic_kprobe_	kprobe	0	0		0		13792	826	c8c3c61098d0c1b9	21344	10584
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	829	generic_kprobe_	kprobe	114	505872	4437.473684210527	1	7.637162280357457e-05	1304	828	65d2d3da33ab5312	2544	10589
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	831	generic_kprobe_	kprobe	0	0		0		20840	830	26629ffcc0482376	21376	10594
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	833	generic_kprobe_	kprobe	0	0		0		1072	832	3afd1bb3fbd69f55	1768	10811
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	835	generic_kprobe_	kprobe	0	0		0		20840	834	26629ffcc0482376	21376	10816
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	837	generic_kprobe_	kprobe	0	0		0		13792	836	0d7e655921155c13	21336	10821
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	839	generic_kprobe_	kprobe	0	0		0		4904	838	7becb5bdc8d074d0	6712	10826
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	841	generic_kprobe_	kprobe	55	338528	6155.054545454545	0		1304	840	65d2d3da33ab5312	2544	10831
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	843	generic_kprobe_	kprobe	0	0		0		9536	842	72efd64faa85844d	13104	10836
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	845	generic_kprobe_	kprobe	0	0		0		1240	844	37107893baf0b8d8	2296	10841
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	847	generic_retkpro	kprobe	55	181840	3306.181818181818	0		17696	846	2bf8fdff9f0c4d21	17704	11062
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	849	generic_retkpro	kprobe	0	0		0		13728	848	b298a5d7b9fe975f	20160	11067
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	851	generic_retkpro	kprobe	0	0		0		3984	850	74973a2ecdb6d64e	5184	11072
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	853	generic_retkpro	kprobe	0	0		0		792	852	c6e22fd3ca09e77d	952	11077
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	855	generic_kprobe_	kprobe	0	0		0		4904	854	7becb5bdc8d074d0	6720	11543
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	857	generic_kprobe_	kprobe	0	0		0		9536	856	72efd64faa85844d	13112	11548
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	859	generic_kprobe_	kprobe	0	0		0		13792	858	4ec0427034d41ee9	21344	11553
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	861	generic_kprobe_	kprobe	0	0		0		1240	860	37107893baf0b8d8	2296	11558
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	863	generic_kprobe_	kprobe	0	0		0		1072	862	3afd1bb3fbd69f55	1768	11563
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	865	generic_kprobe_	kprobe	57	395024	6930.245614035088	0		1304	864	65d2d3da33ab5312	2544	11568
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	867	generic_kprobe_	kprobe	0	0		0		20840	866	26629ffcc0482376	21376	11573
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	869	generic_kprobe_	kprobe	0	0		0		1072	868	3afd1bb3fbd69f55	1760	11680
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	871	generic_kprobe_	kprobe	0	0		0		9536	870	72efd64faa85844d	13112	11685
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	873	generic_kprobe_	kprobe	114	539136	4729.263157894737	1	8.139349723216146e-05	1304	872	65d2d3da33ab5312	2544	11690
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	875	generic_kprobe_	kprobe	0	0		0		20840	874	26629ffcc0482376	21368	11695
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	877	generic_kprobe_	kprobe	0	0		0		1240	876	37107893baf0b8d8	2296	11700
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	879	generic_kprobe_	kprobe	0	0		0		13792	878	c1561e7933ce3109	21336	11705
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	881	generic_kprobe_	kprobe	0	0		0		4904	880	7becb5bdc8d074d0	6720	11710
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	883	generic_kprobe_	kprobe	0	0		0		13792	882	69e5423e17a80361	21344	11817
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	885	generic_kprobe_	kprobe	135064965	41631814208	308.23547918588656	1	6.285165439719678	1304	884	65d2d3da33ab5312	2544	11822
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	887	generic_kprobe_	kprobe	0	0		0		1072	886	3afd1bb3fbd69f55	1768	11827
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	889	generic_kprobe_	kprobe	0	0		0		20840	888	26629ffcc0482376	21376	11832
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	891	generic_kprobe_	kprobe	0	0		0		9536	890	72efd64faa85844d	13112	11838
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	893	generic_kprobe_	kprobe	0	0		0		4904	892	7becb5bdc8d074d0	6712	11843
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	895	generic_kprobe_	kprobe	0	0		0		1240	894	37107893baf0b8d8	2296	11848
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	897	generic_kprobe_	kprobe	0	0		0		13792	896	286017eccef32873	21336	12085
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	899	generic_kprobe_	kprobe	0	0		0		1304	898	65d2d3da33ab5312	2544	12090
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	901	generic_kprobe_	kprobe	0	0		0		20840	900	26629ffcc0482376	19160	12095
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	903	generic_kprobe_	kprobe	0	0		0		1072	902	3afd1bb3fbd69f55	1768	12100
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	905	generic_kprobe_	kprobe	0	0		0		9536	904	72efd64faa85844d	12000	12105
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	907	generic_kprobe_	kprobe	0	0		0		4904	906	7becb5bdc8d074d0	6720	12110
+tetragon	arm64_qemu_corpus_19700101_000002_659850	post_rejit	909	generic_kprobe_	kprobe	0	0		0		1240	908	37107893baf0b8d8	1968	12115
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	10	perf_unwind_php	perf_event	0	0		0		15168				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	11	perf_unwind_pyt	perf_event	0	0		0		18776				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	12	perf_unwind_rub	perf_event	0	0		0		18496				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	13	perf_unwind_v8	perf_event	0	0		0		20496				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	14	perf_go_labels	perf_event	0	0		0		1640				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	15	tracepoint__sch	tracepoint	98	153600	1567.3469387755101	0		928				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	16	native_tracer_e	perf_event	217570218	56860889600	261.3450044895391	1	100.0	4112				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	17	custom__generic	kprobe	0	0		0		3928				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	6	perf_unwind_sto	perf_event	0	0		0		3880				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	7	perf_unwind_nat	perf_event	0	0		0		21952				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	8	perf_unwind_hot	perf_event	0	0		0		14888				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	baseline	9	perf_unwind_per	perf_event	0	0		0		18272				
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	25	perf_unwind_sto	perf_event	0	0		0		2600	22	3f37c5a1a9ff4698	3880	182
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	27	perf_unwind_nat	perf_event	0	0		0		15384	26	3dd14106407e33a5	21952	190
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	29	perf_unwind_hot	perf_event	0	0		0		11896	28	f6c362ea303ecc52	14888	198
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	31	perf_unwind_per	perf_event	0	0		0		13136	30	6d0ddc2d3348a472	18272	206
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	33	perf_unwind_php	perf_event	0	0		0		11528	32	3d7b558c4f34c348	15168	214
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	35	perf_unwind_pyt	perf_event	0	0		0		9040	34	9d8826935bceabba	18776	222
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	37	perf_unwind_rub	perf_event	0	0		0		15336	36	d62dbb20adc42aaa	18496	230
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	39	perf_unwind_v8	perf_event	0	0		0		16032	38	84d12c20649c29d7	20496	238
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	41	perf_go_labels	perf_event	0	0		0		1200	40	b7ef8d34620680ba	1640	246
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	43	tracepoint__sch	tracepoint	95	189376	1993.4315789473685	0		1176	42	451fa1e5c20b1ceb	928	254
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	45	native_tracer_e	perf_event	217966094	53805915824	246.8545214376324	1	100.0	2968	44	97fe0ea589356d49	4112	260
+otelcol-ebpf-profiler	arm64_qemu_corpus_19700101_000002_852634	post_rejit	47	custom__generic	kprobe	0	0		0		2592	46	2b78366e9a566a5a	3928	266

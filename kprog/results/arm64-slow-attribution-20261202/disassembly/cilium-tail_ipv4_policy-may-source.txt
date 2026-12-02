@@ -1,0 +1,1792 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/cilium/bpf_lxc.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000ad60 <tail_ipv4_policy>:
+    ad60:      	sub	sp, sp, #0x130
+    ad64:      	str	x29, [sp, #0xd0]
+    ad68:      	stp	x30, x28, [sp, #0xe0]
+    ad6c:      	stp	x27, x25, [sp, #0xf0]
+    ad70:      	stp	x24, x23, [sp, #0x100]
+    ad74:      	stp	x22, x21, [sp, #0x110]
+    ad78:      	stp	x20, x19, [sp, #0x120]
+    ad7c:      	ldp	w8, w9, [x0, #0x70]
+    ad80:      	ldp	w23, w21, [x0, #0x28]
+    ad84:      	mov	x19, x0
+    ad88:      	sub	w8, w8, w9
+    ad8c:      	ldp	w29, w27, [x0, #0x34]
+    ad90:      	stur	xzr, [sp, #0x66]
+    ad94:      	cmp	w8, #0x22
+    ad98:      	str	xzr, [sp, #0x60]
+    ad9c:      	str	wzr, [x0, #0x28]
+    ada0:      	str	xzr, [x0, #0x30]
+    ada4:      	str	wzr, [x0, #0x38]
+    ada8:      	b.hs	0xadb8 <tail_ipv4_policy+0x58>
+    adac:      	mov	w28, wzr
+    adb0:      	mov	w0, #-0x86              // =-134
+    adb4:      	b	0xae60 <tail_ipv4_policy+0x100>
+    adb8:      	adrp	x8, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000adb8:  R_AARCH64_ADR_GOT_PAGE	__config_interface_ifindex
+    adbc:      	ldr	x22, [x19, #0xd0]
+    adc0:      	adrp	x0, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000adc0:  R_AARCH64_ADR_GOT_PAGE	cilium_tail_call_buffer4
+    adc4:      	add	x1, sp, #0xd8
+    adc8:      	ldr	x8, [x8]
+		000000000000adc8:  R_AARCH64_LD64_GOT_LO12_NC	__config_interface_ifindex
+    adcc:      	ldr	w28, [x8]
+    add0:      	ldrh	w25, [x22, #0x14]
+    add4:      	mov	w8, #0xff3f             // =65343
+    add8:      	str	wzr, [sp, #0xd8]
+    addc:      	tst	w25, w8
+    ade0:      	ldur	w8, [x22, #0x1a]
+    ade4:      	str	w8, [sp, #0x5c]
+    ade8:      	adrp	x8, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000ade8:  R_AARCH64_ADR_GOT_PAGE	__config_enable_ipv4_fragments
+    adec:      	ldr	x8, [x8]
+		000000000000adec:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_ipv4_fragments
+    adf0:      	ldrb	w8, [x8]
+    adf4:      	ccmp	w8, #0x0, #0x0, ne
+    adf8:      	mov	w8, #0x1                // =1
+    adfc:      	ldr	x0, [x0]
+		000000000000adfc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_tail_call_buffer4
+    ae00:      	cset	w24, eq
+    ae04:      	blr	x8
+    ae08:      	cbz	x0, 0xae58 <tail_ipv4_policy+0xf8>
+    ae0c:      	ldr	w8, [x0, #0x4]
+    ae10:      	mov	x20, x0
+    ae14:      	cbz	w8, 0xae58 <tail_ipv4_policy+0xf8>
+    ae18:      	ldp	w9, w8, [x20, #0x30]
+    ae1c:      	stp	w28, w8, [sp, #0x4c]
+    ae20:      	and	w8, w8, #0xfffffffe
+    ae24:      	cmp	w8, #0x2
+    ae28:      	stp	w9, w21, [sp, #0x54]
+    ae2c:      	ldr	w21, [x20, #0x38]
+    ae30:      	b.ne	0xaf44 <tail_ipv4_policy+0x1e4>
+    ae34:      	ldrh	w28, [x20, #0x24]
+    ae38:      	tbz	w28, #0x4, 0xb000 <tail_ipv4_policy+0x2a0>
+    ae3c:      	ldrh	w8, [x19, #0x86]
+    ae40:      	str	w8, [sp, #0x70]
+    ae44:      	ldr	w8, [sp, #0x70]
+    ae48:      	tbnz	w8, #0x1, 0xb000 <tail_ipv4_policy+0x2a0>
+    ae4c:      	mov	w22, wzr
+    ae50:      	mov	w28, wzr
+    ae54:      	b	0xb6f4 <tail_ipv4_policy+0x994>
+    ae58:      	mov	w28, wzr
+    ae5c:      	mov	w0, #-0xb8              // =-184
+    ae60:      	adrp	x8, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000ae60:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    ae64:      	adrp	x9, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000ae64:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    ae68:      	cmp	w0, #0x0
+    ae6c:      	ldr	x8, [x8]
+		000000000000ae6c:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    ae70:      	cneg	w10, w0, mi
+    ae74:      	adrp	x0, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000ae74:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    ae78:      	add	x1, sp, #0xb0
+    ae7c:      	ldr	w8, [x8]
+    ae80:      	ldr	x9, [x9]
+		000000000000ae80:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    ae84:      	and	w11, w10, #0xff
+    ae88:      	bfi	w11, w28, #8, #8
+    ae8c:      	ldrh	w9, [x9]
+    ae90:      	stp	w23, w8, [x19, #0x28]
+    ae94:      	mov	w8, #0x202              // =514
+    ae98:      	ldr	w20, [x19, #0x70]
+    ae9c:      	movk	w8, #0x961, lsl #16
+    aea0:      	str	w8, [x19, #0x38]
+    aea4:      	mov	x8, #0x100              // =256
+    aea8:      	movk	x8, #0x90f, lsl #16
+    aeac:      	movk	x8, #0x2, lsl #32
+    aeb0:      	stp	w11, w9, [x19, #0x30]
+    aeb4:      	add	x8, x8, #0x520, lsl #12 // =0x520000
+    aeb8:      	str	x8, [sp, #0xb0]
+    aebc:      	strb	w10, [sp, #0xb0]
+    aec0:      	mov	w8, #0x1                // =1
+    aec4:      	ldr	x0, [x0]
+		000000000000aec4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    aec8:      	blr	x8
+    aecc:      	cbz	x0, 0xaee4 <tail_ipv4_policy+0x184>
+    aed0:      	ldp	x8, x9, [x0]
+    aed4:      	add	x8, x8, #0x1
+    aed8:      	add	x9, x9, x20
+    aedc:      	stp	x8, x9, [x0]
+    aee0:      	b	0xaf08 <tail_ipv4_policy+0x1a8>
+    aee4:      	mov	w8, #0x1                // =1
+    aee8:      	adrp	x0, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000aee8:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    aeec:      	add	x1, sp, #0xb0
+    aef0:      	stp	x8, x20, [sp, #0x70]
+    aef4:      	mov	w8, #0x2                // =2
+    aef8:      	add	x2, sp, #0x70
+    aefc:      	mov	w3, wzr
+    af00:      	ldr	x0, [x0]
+		000000000000af00:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    af04:      	blr	x8
+    af08:      	mov	w8, #0xc                // =12
+    af0c:      	adrp	x1, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000af0c:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    af10:      	mov	x0, x19
+    af14:      	ldr	x1, [x1]
+		000000000000af14:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    af18:      	mov	w2, #0x1                // =1
+    af1c:      	blr	x8
+    af20:      	mov	w0, #0x2                // =2
+    af24:      	ldp	x20, x19, [sp, #0x120]
+    af28:      	ldr	x29, [sp, #0xd0]
+    af2c:      	ldp	x22, x21, [sp, #0x110]
+    af30:      	ldp	x24, x23, [sp, #0x100]
+    af34:      	ldp	x27, x25, [sp, #0xf0]
+    af38:      	ldp	x30, x28, [sp, #0xe0]
+    af3c:      	add	sp, sp, #0x130
+    af40:      	ret
+    af44:      	ldrh	w8, [x19, #0x86]
+    af48:      	str	w8, [sp, #0x70]
+    af4c:      	ldr	w8, [sp, #0x70]
+    af50:      	tbnz	w8, #0x0, 0xb01c <tail_ipv4_policy+0x2bc>
+    af54:      	ldr	w8, [sp, #0x50]
+    af58:      	cbnz	w8, 0xafb4 <tail_ipv4_policy+0x254>
+    af5c:      	adrp	x9, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000af5c:  R_AARCH64_ADR_GOT_PAGE	__config_service_loopback_ipv4
+    af60:      	ldur	w8, [x22, #0x1a]
+    af64:      	ldr	x9, [x9]
+		000000000000af64:  R_AARCH64_LD64_GOT_LO12_NC	__config_service_loopback_ipv4
+    af68:      	ldr	w9, [x9]
+    af6c:      	cmp	w8, w9
+    af70:      	b.ne	0xafb4 <tail_ipv4_policy+0x254>
+    af74:      	adrp	x8, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000af74:  R_AARCH64_ADR_GOT_PAGE	cilium_ct_any4_global
+    af78:      	adrp	x9, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000af78:  R_AARCH64_ADR_GOT_PAGE	cilium_ct4_global
+    af7c:      	mov	x1, x20
+    af80:      	ldr	x8, [x8]
+		000000000000af80:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct_any4_global
+    af84:      	ldr	x9, [x9]
+		000000000000af84:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct4_global
+    af88:      	ldrb	w10, [x20, #0xc]
+    af8c:      	ldrb	w22, [x20, #0xd]
+    af90:      	cmp	w10, #0x6
+    af94:      	strb	wzr, [x20, #0xd]
+    af98:      	csel	x0, x9, x8, eq
+    af9c:      	mov	w8, #0x1                // =1
+    afa0:      	blr	x8
+    afa4:      	strb	w22, [x20, #0xd]
+    afa8:      	cbz	x0, 0xafb4 <tail_ipv4_policy+0x254>
+    afac:      	ldrh	w8, [x0, #0x24]
+    afb0:      	tbnz	w8, #0x3, 0xbfc0 <tail_ipv4_policy+0x1260>
+    afb4:      	ldrh	w8, [x20, #0x24]
+    afb8:      	tbnz	w8, #0x0, 0xb01c <tail_ipv4_policy+0x2bc>
+    afbc:      	adrp	x8, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000afbc:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    afc0:      	adrp	x22, 0xa000 <tail_handle_ipv4+0x7e0>
+		000000000000afc0:  R_AARCH64_ADR_GOT_PAGE	__config_allow_icmp_frag_needed
+    afc4:      	ldr	x8, [x8]
+		000000000000afc4:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    afc8:      	ldr	wzr, [x8]
+    afcc:      	ldrh	w25, [x20, #0x8]
+    afd0:      	ldrb	w28, [x20, #0xc]
+    afd4:      	mov	w8, #0x40               // =64
+    afd8:      	strb	wzr, [sp, #0xc8]
+    afdc:      	stp	w8, w23, [sp, #0xc0]
+    afe0:      	strb	w28, [sp, #0xc9]
+    afe4:      	strh	w25, [sp, #0xca]
+    afe8:      	ldr	x22, [x22]
+		000000000000afe8:  R_AARCH64_LD64_GOT_LO12_NC	__config_allow_icmp_frag_needed
+    afec:      	ldrb	w8, [x22]
+    aff0:      	cbz	w8, 0xb02c <tail_ipv4_policy+0x2cc>
+    aff4:      	cmp	w28, #0x1
+    aff8:      	b.eq	0xb044 <tail_ipv4_policy+0x2e4>
+    affc:      	b	0xb0b0 <tail_ipv4_policy+0x350>
+    b000:      	ldrh	w10, [x20, #0x22]
+    b004:      	ldrh	w8, [x20, #0x20]
+    b008:      	cbnz	w10, 0xc004 <tail_ipv4_policy+0x12a4>
+    b00c:      	cbnz	w8, 0xc01c <tail_ipv4_policy+0x12bc>
+    b010:      	ldr	w21, [sp, #0x58]
+    b014:      	mov	w28, wzr
+    b018:      	b	0xb734 <tail_ipv4_policy+0x9d4>
+    b01c:      	ldr	w21, [sp, #0x58]
+    b020:      	mov	w22, wzr
+    b024:      	mov	w28, wzr
+    b028:      	b	0xb4fc <tail_ipv4_policy+0x79c>
+    b02c:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b02c:  R_AARCH64_ADR_GOT_PAGE	__config_enable_icmp_rule
+    b030:      	cmp	w28, #0x1
+    b034:      	ldr	x8, [x8]
+		000000000000b034:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_icmp_rule
+    b038:      	ldrb	w8, [x8]
+    b03c:      	b.ne	0xb0b0 <tail_ipv4_policy+0x350>
+    b040:      	cbz	w8, 0xb0b0 <tail_ipv4_policy+0x350>
+    b044:      	mov	w8, #0x1a               // =26
+    b048:      	add	x2, sp, #0x70
+    b04c:      	mov	x0, x19
+    b050:      	mov	w1, w21
+    b054:      	mov	w3, #0x8                // =8
+    b058:      	blr	x8
+    b05c:      	tbnz	w0, #0x1f, 0xb1b4 <tail_ipv4_policy+0x454>
+    b060:      	ldrb	w8, [x22]
+    b064:      	ldr	w21, [sp, #0x58]
+    b068:      	cbz	w8, 0xb094 <tail_ipv4_policy+0x334>
+    b06c:      	ldrb	w8, [sp, #0x70]
+    b070:      	cmp	w8, #0x3
+    b074:      	b.ne	0xb094 <tail_ipv4_policy+0x334>
+    b078:      	ldrb	w8, [sp, #0x71]
+    b07c:      	cmp	w8, #0x4
+    b080:      	b.ne	0xb094 <tail_ipv4_policy+0x334>
+    b084:      	mov	w12, wzr
+    b088:      	mov	w11, wzr
+    b08c:      	mov	w22, wzr
+    b090:      	b	0xb268 <tail_ipv4_policy+0x508>
+    b094:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b094:  R_AARCH64_ADR_GOT_PAGE	__config_enable_icmp_rule
+    b098:      	ldr	x8, [x8]
+		000000000000b098:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_icmp_rule
+    b09c:      	ldrb	w8, [x8]
+    b0a0:      	cbz	w8, 0xb0b0 <tail_ipv4_policy+0x350>
+    b0a4:      	ldrb	w8, [sp, #0x70]
+    b0a8:      	lsl	w8, w8, #8
+    b0ac:      	strh	w8, [sp, #0xca]
+    b0b0:      	mov	w8, #0x1                // =1
+    b0b4:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b0b4:  R_AARCH64_ADR_GOT_PAGE	cilium_policy_v2
+    b0b8:      	add	x1, sp, #0xc0
+    b0bc:      	ldr	x0, [x0]
+		000000000000b0bc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policy_v2
+    b0c0:      	blr	x8
+    b0c4:      	mov	x21, x0
+    b0c8:      	cbz	x0, 0xc064 <tail_ipv4_policy+0x1304>
+    b0cc:      	ldr	w8, [x21, #0x4]
+    b0d0:      	cmn	w8, #0x1
+    b0d4:      	b.ne	0xc064 <tail_ipv4_policy+0x1304>
+    b0d8:      	mov	x13, xzr
+    b0dc:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b0dc:  R_AARCH64_ADR_GOT_PAGE	__config_enable_policy_accounting
+    b0e0:      	ldrh	w9, [x21, #0x2]
+    b0e4:      	ldr	x8, [x8]
+		000000000000b0e4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_policy_accounting
+    b0e8:      	and	w24, w9, #0xff
+    b0ec:      	ldrb	w8, [x8]
+    b0f0:      	cbz	w8, 0xb20c <tail_ipv4_policy+0x4ac>
+    b0f4:      	str	w27, [sp, #0x48]
+    b0f8:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b0f8:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    b0fc:      	mov	w27, w29
+    b100:      	mov	x22, x13
+    b104:      	ldr	x8, [x8]
+		000000000000b104:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    b108:      	ldrb	w9, [sp, #0xc8]
+    b10c:      	ldr	w29, [x19, #0x70]
+    b110:      	cmp	w24, #0x47
+    b114:      	and	w9, w9, #0x1
+    b118:      	ldrh	w10, [x8]
+    b11c:      	lsr	w8, w24, #3
+    b120:      	strb	wzr, [sp, #0xb2]
+    b124:      	str	w23, [sp, #0xb4]
+    b128:      	strb	w8, [sp, #0xb3]
+    b12c:      	strb	w9, [sp, #0xb8]
+    b130:      	strh	w10, [sp, #0xb0]
+    b134:      	b.hi	0xb148 <tail_ipv4_policy+0x3e8>
+    b138:      	cmp	w8, #0x8
+    b13c:      	mov	w25, wzr
+    b140:      	csel	w28, w28, wzr, eq
+    b144:      	b	0xb168 <tail_ipv4_policy+0x408>
+    b148:      	cmp	w24, #0xbf
+    b14c:      	b.hi	0xb168 <tail_ipv4_policy+0x408>
+    b150:      	mov	w9, #0x18               // =24
+    b154:      	sub	w8, w9, w8
+    b158:      	mov	w9, #0xffff             // =65535
+    b15c:      	lsl	w8, w9, w8
+    b160:      	rev	w8, w8
+    b164:      	and	w25, w25, w8, lsr #16
+    b168:      	strb	w28, [sp, #0xb9]
+    b16c:      	strh	w25, [sp, #0xba]
+    b170:      	mov	w8, #0x1                // =1
+    b174:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b174:  R_AARCH64_ADR_GOT_PAGE	cilium_policystats
+    b178:      	add	x1, sp, #0xb0
+    b17c:      	ldr	x0, [x0]
+		000000000000b17c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policystats
+    b180:      	blr	x8
+    b184:      	cbz	x0, 0xb1d8 <tail_ipv4_policy+0x478>
+    b188:      	ldaxr	x8, [x0]
+    b18c:      	add	x8, x8, #0x1
+    b190:      	stlxr	w9, x8, [x0]
+    b194:      	cbnz	w9, 0xb188 <tail_ipv4_policy+0x428>
+    b198:      	add	x8, x0, #0x8
+    b19c:      	mov	x13, x22
+    b1a0:      	ldaxr	x9, [x8]
+    b1a4:      	add	x9, x9, x29
+    b1a8:      	stlxr	w10, x9, [x8]
+    b1ac:      	cbnz	w10, 0xb1a0 <tail_ipv4_policy+0x440>
+    b1b0:      	b	0xb200 <tail_ipv4_policy+0x4a0>
+    b1b4:      	ldr	w21, [sp, #0x58]
+    b1b8:      	mov	w13, wzr
+    b1bc:      	mov	w28, wzr
+    b1c0:      	mov	w22, wzr
+    b1c4:      	mov	w11, wzr
+    b1c8:      	mov	w12, wzr
+    b1cc:      	mov	w0, #-0x86              // =-134
+    b1d0:      	mov	w10, #0x1               // =1
+    b1d4:      	b	0xb28c <tail_ipv4_policy+0x52c>
+    b1d8:      	mov	w8, #0x1                // =1
+    b1dc:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b1dc:  R_AARCH64_ADR_GOT_PAGE	cilium_policystats
+    b1e0:      	add	x1, sp, #0xb0
+    b1e4:      	stp	x8, x29, [sp, #0x70]
+    b1e8:      	mov	w8, #0x2                // =2
+    b1ec:      	add	x2, sp, #0x70
+    b1f0:      	mov	w3, #0x1                // =1
+    b1f4:      	ldr	x0, [x0]
+		000000000000b1f4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policystats
+    b1f8:      	blr	x8
+    b1fc:      	mov	x13, x22
+    b200:      	ldrh	w9, [x21, #0x2]
+    b204:      	mov	w29, w27
+    b208:      	ldr	w27, [sp, #0x48]
+    b20c:      	ldr	w11, [x21, #0x8]
+    b210:      	cmp	w24, #0x8
+    b214:      	mov	w8, #0x5                // =5
+    b218:      	mov	w10, #0x2               // =2
+    b21c:      	csinc	w8, w8, wzr, hs
+    b220:      	cmp	w24, #0x47
+    b224:      	csel	w12, w10, w8, hi
+    b228:      	tbnz	w9, #0x0, 0xc0fc <tail_ipv4_policy+0x139c>
+    b22c:      	ldrh	w22, [x21]
+    b230:      	lsr	w8, w9, #8
+    b234:      	cbz	x13, 0xb25c <tail_ipv4_policy+0x4fc>
+    b238:      	tbnz	w9, #0xf, 0xb25c <tail_ipv4_policy+0x4fc>
+    b23c:      	ldr	w9, [x13, #0x4]
+    b240:      	ldr	w10, [x21, #0x4]
+    b244:      	cmp	w9, w10
+    b248:      	b.ne	0xb25c <tail_ipv4_policy+0x4fc>
+    b24c:      	ldrh	w9, [x13, #0x2]
+    b250:      	ubfx	w10, w9, #8, #7
+    b254:      	cmp	w10, w8
+    b258:      	b.hi	0xc2c8 <tail_ipv4_policy+0x1568>
+    b25c:      	ldr	w21, [sp, #0x58]
+    b260:      	ands	w28, w8, #0x7f
+    b264:      	b.ne	0xc2d8 <tail_ipv4_policy+0x1578>
+    b268:      	mov	w28, wzr
+    b26c:      	mov	w0, wzr
+    b270:      	ldr	w8, [sp, #0x50]
+    b274:      	cmp	w0, #0x0
+    b278:      	mov	w13, w28
+    b27c:      	cset	w10, ne
+    b280:      	cmp	w8, #0x1
+    b284:      	b.ne	0xb28c <tail_ipv4_policy+0x52c>
+    b288:      	cbz	w0, 0xb6ec <tail_ipv4_policy+0x98c>
+    b28c:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b28c:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    b290:      	ldrh	w15, [x20, #0x8]
+    b294:      	ldrb	w14, [x20, #0xc]
+    b298:      	mov	w9, #0x1                // =1
+    b29c:      	ldr	w24, [x19, #0x70]
+    b2a0:      	ldr	x8, [x8]
+		000000000000b2a0:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    b2a4:      	ldr	w8, [x8]
+    b2a8:      	cmp	w24, w8
+    b2ac:      	csel	w25, w24, w8, lo
+    b2b0:      	mov	w8, #0x2                // =2
+    b2b4:      	str	x8, [sp, #0xc0]
+    b2b8:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b2b8:  R_AARCH64_ADR_GOT_PAGE	__config_policy_verdict_log_filter
+    b2bc:      	ldr	x8, [x8]
+		000000000000b2bc:  R_AARCH64_LD64_GOT_LO12_NC	__config_policy_verdict_log_filter
+    b2c0:      	ldr	w8, [x8]
+    b2c4:      	strb	w9, [sp, #0x70]
+    b2c8:      	ldrb	w9, [sp, #0x70]
+    b2cc:      	tst	w8, w9
+    b2d0:      	b.eq	0xb4f0 <tail_ipv4_policy+0x790>
+    b2d4:      	str	x10, [sp, #0x30]
+    b2d8:      	str	w0, [sp, #0x38]
+    b2dc:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b2dc:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_rate_limit
+    b2e0:      	cmp	w0, #0x0
+    b2e4:      	ldr	x8, [x8]
+		000000000000b2e4:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_rate_limit
+    b2e8:      	csel	w10, w22, w0, eq
+    b2ec:      	ldr	w9, [x8]
+    b2f0:      	cbz	w9, 0xb470 <tail_ipv4_policy+0x710>
+    b2f4:      	stp	w10, w15, [sp, #0x18]
+    b2f8:      	stp	w14, w13, [sp, #0x20]
+    b2fc:      	adrp	x9, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b2fc:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_burst_limit
+    b300:      	stp	w11, w12, [sp, #0x28]
+    b304:      	str	w22, [sp, #0x40]
+    b308:      	str	w29, [sp, #0x48]
+    b30c:      	ldr	x9, [x9]
+		000000000000b30c:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_burst_limit
+    b310:      	ldr	w9, [x9]
+    b314:      	str	x9, [sp, #0x10]
+    b318:      	ldr	w29, [x8]
+    b31c:      	mov	w8, #0x5                // =5
+    b320:      	blr	x8
+    b324:      	ldr	w8, [sp, #0xc0]
+    b328:      	mov	x22, x0
+    b32c:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b32c:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b330:      	add	x1, sp, #0xa8
+    b334:      	str	w8, [sp, #0xa8]
+    b338:      	mov	w8, #0x1                // =1
+    b33c:      	ldr	x0, [x0]
+		000000000000b33c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b340:      	blr	x8
+    b344:      	mov	x21, x0
+    b348:      	cbnz	x0, 0xb374 <tail_ipv4_policy+0x614>
+    b34c:      	str	xzr, [sp, #0xb0]
+    b350:      	mov	w8, #0x2                // =2
+    b354:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b354:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b358:      	add	x1, sp, #0xa8
+    b35c:      	add	x2, sp, #0xb0
+    b360:      	mov	w3, wzr
+    b364:      	add	x21, sp, #0xb0
+    b368:      	ldr	x0, [x0]
+		000000000000b368:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b36c:      	blr	x8
+    b370:      	tbnz	w0, #0x1f, 0xbff0 <tail_ipv4_policy+0x1290>
+    b374:      	mov	w8, #0x1                // =1
+    b378:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b378:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    b37c:      	add	x1, sp, #0xc0
+    b380:      	ldr	x0, [x0]
+		000000000000b380:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    b384:      	blr	x8
+    b388:      	cbz	x0, 0xb404 <tail_ipv4_policy+0x6a4>
+    b38c:      	ldr	x8, [x0]
+    b390:      	mov	w9, #0xca00             // =51712
+    b394:      	movk	w9, #0x3b9a, lsl #16
+    b398:      	sub	x10, x22, x8
+    b39c:      	cmp	x10, x9
+    b3a0:      	b.ls	0xb444 <tail_ipv4_policy+0x6e4>
+    b3a4:      	mov	x11, #0x5a53            // =23123
+    b3a8:      	lsr	x8, x10, #9
+    b3ac:      	neg	x10, x10
+    b3b0:      	ldp	w14, w13, [sp, #0x20]
+    b3b4:      	ldr	w15, [sp, #0x1c]
+    b3b8:      	movk	x11, #0xa09b, lsl #16
+    b3bc:      	movk	x11, #0xb82f, lsl #32
+    b3c0:      	movk	x11, #0x44, lsl #48
+    b3c4:      	umulh	x8, x8, x11
+    b3c8:      	lsr	x11, x8, #11
+    b3cc:      	ldr	x8, [x0, #0x8]
+    b3d0:      	madd	x9, x11, x9, x10
+    b3d4:      	madd	x8, x11, x29, x8
+    b3d8:      	ldr	w29, [sp, #0x48]
+    b3dc:      	ldp	w11, w12, [sp, #0x28]
+    b3e0:      	add	x9, x22, x9
+    b3e4:      	ldr	w22, [sp, #0x40]
+    b3e8:      	stp	x9, x8, [x0]
+    b3ec:      	ldr	x9, [sp, #0x10]
+    b3f0:      	cmp	x8, x9
+    b3f4:      	b.ls	0xb45c <tail_ipv4_policy+0x6fc>
+    b3f8:      	mov	x8, x9
+    b3fc:      	str	x9, [x0, #0x8]
+    b400:      	b	0xb45c <tail_ipv4_policy+0x6fc>
+    b404:      	sub	x8, x29, #0x1
+    b408:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b408:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    b40c:      	add	x1, sp, #0xc0
+    b410:      	stp	x22, x8, [sp, #0x70]
+    b414:      	mov	w8, #0x2                // =2
+    b418:      	add	x2, sp, #0x70
+    b41c:      	mov	w3, wzr
+    b420:      	ldr	x0, [x0]
+		000000000000b420:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    b424:      	blr	x8
+    b428:      	ldr	w29, [sp, #0x48]
+    b42c:      	ldr	w22, [sp, #0x40]
+    b430:      	ldp	w11, w12, [sp, #0x28]
+    b434:      	ldp	w14, w13, [sp, #0x20]
+    b438:      	ldr	w15, [sp, #0x1c]
+    b43c:      	tbz	w0, #0x1f, 0xb468 <tail_ipv4_policy+0x708>
+    b440:      	b	0xbfe4 <tail_ipv4_policy+0x1284>
+    b444:      	ldr	x8, [x0, #0x8]
+    b448:      	ldr	w29, [sp, #0x48]
+    b44c:      	ldr	w22, [sp, #0x40]
+    b450:      	ldp	w11, w12, [sp, #0x28]
+    b454:      	ldp	w14, w13, [sp, #0x20]
+    b458:      	ldr	w15, [sp, #0x1c]
+    b45c:      	cbz	x8, 0xbfe4 <tail_ipv4_policy+0x1284>
+    b460:      	sub	x8, x8, #0x1
+    b464:      	str	x8, [x0, #0x8]
+    b468:      	ldr	w21, [sp, #0x58]
+    b46c:      	ldr	w10, [sp, #0x18]
+    b470:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b470:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    b474:      	mov	w9, #0x5                // =5
+    b478:      	adrp	x1, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b478:  R_AARCH64_ADR_GOT_PAGE	cilium_events
+    b47c:      	ldr	x8, [x8]
+		000000000000b47c:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    b480:      	add	x3, sp, #0x70
+    b484:      	mov	x0, x19
+    b488:      	mov	w4, #0x28               // =40
+    b48c:      	ldrh	w8, [x8]
+    b490:      	strh	w9, [sp, #0x70]
+    b494:      	rev16	w9, w15
+    b498:      	strh	w25, [sp, #0x7c]
+    b49c:      	stp	w23, w10, [sp, #0x80]
+    b4a0:      	strb	w14, [sp, #0x8a]
+    b4a4:      	strb	w13, [sp, #0x8c]
+    b4a8:      	sturh	wzr, [sp, #0x8d]
+    b4ac:      	strb	wzr, [sp, #0x8f]
+    b4b0:      	stp	w11, wzr, [sp, #0x90]
+    b4b4:      	strh	w9, [sp, #0x88]
+    b4b8:      	mov	w9, #-0x1               // =-1
+    b4bc:      	orr	x2, x9, x25, lsl #32
+    b4c0:      	strh	w8, [sp, #0x72]
+    b4c4:      	ldr	w8, [x19, #0x98]
+    b4c8:      	stp	w8, w24, [sp, #0x74]
+    b4cc:      	mov	w8, #0x1                // =1
+    b4d0:      	strh	w8, [sp, #0x7e]
+    b4d4:      	orr	w8, w8, w12, lsl #3
+    b4d8:      	strb	w8, [sp, #0x8b]
+    b4dc:      	mov	w8, #0x19               // =25
+    b4e0:      	ldr	x1, [x1]
+		000000000000b4e0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_events
+    b4e4:      	blr	x8
+    b4e8:      	ldr	w0, [sp, #0x38]
+    b4ec:      	ldr	x10, [sp, #0x30]
+    b4f0:      	tbz	w10, #0x0, 0xb4fc <tail_ipv4_policy+0x79c>
+    b4f4:      	cbnz	w0, 0xae60 <tail_ipv4_policy+0x100>
+    b4f8:      	b	0xbb4c <tail_ipv4_policy+0xdec>
+    b4fc:      	ldr	w8, [sp, #0x50]
+    b500:      	cbnz	w8, 0xb6ec <tail_ipv4_policy+0x98c>
+    b504:      	cmp	w27, #0x0
+    b508:      	mov	w21, w22
+    b50c:      	str	w27, [sp, #0x48]
+    b510:      	cset	w8, ne
+    b514:      	tst	w22, #0xffff
+    b518:      	cset	w9, ne
+    b51c:      	lsl	w8, w8, #10
+    b520:      	lsl	w9, w9, #6
+    b524:      	adrp	x10, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b524:  R_AARCH64_ADR_GOT_PAGE	cilium_ct_any4_global
+    b528:      	adrp	x11, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b528:  R_AARCH64_ADR_GOT_PAGE	cilium_ct4_global
+    b52c:      	orr	w8, w8, w9
+    b530:      	ldr	x10, [x10]
+		000000000000b530:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct_any4_global
+    b534:      	ldr	x11, [x11]
+		000000000000b534:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct4_global
+    b538:      	ldrb	w12, [x20, #0xc]
+    b53c:      	adrp	x24, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b53c:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    b540:      	adrp	x22, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b540:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    b544:      	stp	xzr, xzr, [sp, #0x98]
+    b548:      	mov	w27, w29
+    b54c:      	cmp	w12, #0x6
+    b550:      	stp	xzr, xzr, [sp, #0x88]
+    b554:      	stp	xzr, xzr, [sp, #0x78]
+    b558:      	ldrb	w25, [x20, #0xc]
+    b55c:      	str	w23, [sp, #0x9c]
+    b560:      	strh	wzr, [sp, #0x98]
+    b564:      	csel	x10, x11, x10, eq
+    b568:      	stp	xzr, xzr, [sp, #0x70]
+    b56c:      	strh	w8, [sp, #0x94]
+    b570:      	str	x10, [sp, #0x40]
+    b574:      	ldr	x24, [x24]
+		000000000000b574:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    b578:      	ldrb	w9, [x24]
+    b57c:      	ldr	x22, [x22]
+		000000000000b57c:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    b580:      	cbz	w9, 0xb598 <tail_ipv4_policy+0x838>
+    b584:      	ldr	w9, [x22]
+    b588:      	lsl	w10, w9, #6
+    b58c:      	sub	w9, w10, w9, lsl #2
+    b590:      	lsr	w29, w9, #8
+    b594:      	b	0xb59c <tail_ipv4_policy+0x83c>
+    b598:      	mov	w29, #0x3c              // =60
+    b59c:      	cmp	w25, #0x6
+    b5a0:      	b.ne	0xb5c8 <tail_ipv4_policy+0x868>
+    b5a4:      	strh	w8, [sp, #0x94]
+    b5a8:      	ldrb	w8, [x24]
+    b5ac:      	cbz	w8, 0xb5c4 <tail_ipv4_policy+0x864>
+    b5b0:      	ldr	w8, [x22]
+    b5b4:      	lsl	w9, w8, #6
+    b5b8:      	sub	w8, w9, w8, lsl #2
+    b5bc:      	lsr	w29, w8, #8
+    b5c0:      	b	0xb5c8 <tail_ipv4_policy+0x868>
+    b5c4:      	mov	w29, #0x3c              // =60
+    b5c8:      	ldrb	w8, [x24]
+    b5cc:      	cbz	w8, 0xb5e0 <tail_ipv4_policy+0x880>
+    b5d0:      	mov	w8, #0x76               // =118
+    b5d4:      	blr	x8
+    b5d8:      	lsr	x8, x0, #8
+    b5dc:      	b	0xb604 <tail_ipv4_policy+0x8a4>
+    b5e0:      	mov	w8, #0x5                // =5
+    b5e4:      	blr	x8
+    b5e8:      	mov	x9, #0x5a53             // =23123
+    b5ec:      	lsr	x8, x0, #9
+    b5f0:      	movk	x9, #0xa09b, lsl #16
+    b5f4:      	movk	x9, #0xb82f, lsl #32
+    b5f8:      	movk	x9, #0x44, lsl #48
+    b5fc:      	umulh	x8, x8, x9
+    b600:      	lsr	x8, x8, #11
+    b604:      	add	w9, w29, w8
+    b608:      	cmp	w25, #0x6
+    b60c:      	str	w9, [sp, #0x90]
+    b610:      	cset	w10, eq
+    b614:      	ldrb	w9, [sp, #0x9b]
+    b618:      	ldr	w11, [sp, #0xa4]
+    b61c:      	ldrb	w12, [x24]
+    b620:      	cbz	w12, 0xb634 <tail_ipv4_policy+0x8d4>
+    b624:      	ldr	w12, [x22]
+    b628:      	add	w12, w12, w12, lsl #2
+    b62c:      	lsr	w12, w12, #8
+    b630:      	b	0xb638 <tail_ipv4_policy+0x8d8>
+    b634:      	mov	w12, #0x5               // =5
+    b638:      	mov	w29, w27
+    b63c:      	ldr	w27, [sp, #0x48]
+    b640:      	add	w11, w12, w11
+    b644:      	mov	w22, w21
+    b648:      	orr	w10, w9, w10, lsl #1
+    b64c:      	cmp	w11, w8
+    b650:      	b.lo	0xb65c <tail_ipv4_policy+0x8fc>
+    b654:      	cmp	w9, w10
+    b658:      	b.eq	0xb670 <tail_ipv4_policy+0x910>
+    b65c:      	strb	w10, [sp, #0x9b]
+    b660:      	str	w8, [sp, #0xa4]
+    b664:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b664:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    b668:      	ldr	x8, [x8]
+		000000000000b668:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    b66c:      	ldr	wzr, [x8]
+    b670:      	ldp	w8, w9, [x20]
+    b674:      	str	wzr, [sp, #0xb8]
+    b678:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b678:  R_AARCH64_ADR_GOT_PAGE	cilium_ct_any4_global
+    b67c:      	add	x1, sp, #0xb0
+    b680:      	add	x2, sp, #0x70
+    b684:      	mov	w3, wzr
+    b688:      	stp	w8, w9, [sp, #0xb0]
+    b68c:      	mov	w8, #0x1                // =1
+    b690:      	strb	w8, [sp, #0xbc]
+    b694:      	ldrb	w8, [x20, #0xd]
+    b698:      	orr	w8, w8, #0x2
+    b69c:      	strb	w8, [sp, #0xbd]
+    b6a0:      	mov	w8, #0x2                // =2
+    b6a4:      	ldr	x0, [x0]
+		000000000000b6a4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct_any4_global
+    b6a8:      	blr	x8
+    b6ac:      	ldr	w21, [sp, #0x58]
+    b6b0:      	tbnz	w0, #0x1f, 0xbbb8 <tail_ipv4_policy+0xe58>
+    b6b4:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b6b4:  R_AARCH64_ADR_GOT_PAGE	__config_enable_conntrack_accounting
+    b6b8:      	ldr	x8, [x8]
+		000000000000b6b8:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_conntrack_accounting
+    b6bc:      	ldrb	w8, [x8]
+    b6c0:      	cbz	w8, 0xb6d0 <tail_ipv4_policy+0x970>
+    b6c4:      	ldr	w9, [x19, #0x70]
+    b6c8:      	mov	w8, #0x1                // =1
+    b6cc:      	stp	x8, x9, [sp, #0x80]
+    b6d0:      	mov	w8, #0x2                // =2
+    b6d4:      	add	x2, sp, #0x70
+    b6d8:      	mov	x1, x20
+    b6dc:      	ldr	x0, [sp, #0x40]
+    b6e0:      	mov	w3, wzr
+    b6e4:      	blr	x8
+    b6e8:      	tbnz	w0, #0x1f, 0xbbb8 <tail_ipv4_policy+0xe58>
+    b6ec:      	tst	w22, #0xffff
+    b6f0:      	b.eq	0xb734 <tail_ipv4_policy+0x9d4>
+    b6f4:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b6f4:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    b6f8:      	ldr	x8, [x8]
+		000000000000b6f8:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    b6fc:      	ldr	w21, [x8]
+    b700:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b700:  R_AARCH64_ADR_GOT_PAGE	__config_tracing_ip_option_type
+    b704:      	ldr	x8, [x8]
+		000000000000b704:  R_AARCH64_LD64_GOT_LO12_NC	__config_tracing_ip_option_type
+    b708:      	ldrb	w8, [x8]
+    b70c:      	cbz	w8, 0xb918 <tail_ipv4_policy+0xbb8>
+    b710:      	str	wzr, [sp, #0x70]
+    b714:      	mov	w8, #0x1                // =1
+    b718:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b718:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    b71c:      	add	x1, sp, #0x70
+    b720:      	ldr	x0, [x0]
+		000000000000b720:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    b724:      	blr	x8
+    b728:      	cbz	x0, 0xb924 <tail_ipv4_policy+0xbc4>
+    b72c:      	ldr	x24, [x0]
+    b730:      	b	0xb928 <tail_ipv4_policy+0xbc8>
+    b734:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b734:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    b738:      	ldr	x8, [x8]
+		000000000000b738:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    b73c:      	ldr	w20, [x8]
+    b740:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b740:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    b744:      	ldr	x8, [x8]
+		000000000000b744:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    b748:      	ldrh	w22, [x8]
+    b74c:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b74c:  R_AARCH64_ADR_GOT_PAGE	__config_tracing_ip_option_type
+    b750:      	ldr	x8, [x8]
+		000000000000b750:  R_AARCH64_LD64_GOT_LO12_NC	__config_tracing_ip_option_type
+    b754:      	ldrb	w8, [x8]
+    b758:      	cbz	w8, 0xb780 <tail_ipv4_policy+0xa20>
+    b75c:      	str	wzr, [sp, #0x70]
+    b760:      	mov	w8, #0x1                // =1
+    b764:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b764:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    b768:      	add	x1, sp, #0x70
+    b76c:      	ldr	x0, [x0]
+		000000000000b76c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    b770:      	blr	x8
+    b774:      	cbz	x0, 0xb780 <tail_ipv4_policy+0xa20>
+    b778:      	ldr	x25, [x0]
+    b77c:      	b	0xb784 <tail_ipv4_policy+0xa24>
+    b780:      	mov	x25, xzr
+    b784:      	mov	w8, #0x2                // =2
+    b788:      	stp	xzr, xzr, [sp, #0x90]
+    b78c:      	mov	w9, #0x1                // =1
+    b790:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b790:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    b794:      	add	x1, sp, #0xc0
+    b798:      	ldr	w24, [x19, #0x70]
+    b79c:      	stp	xzr, x8, [sp, #0xa0]
+    b7a0:      	mov	x8, #0x100              // =256
+    b7a4:      	movk	x8, #0x90f, lsl #16
+    b7a8:      	stp	xzr, xzr, [sp, #0x80]
+    b7ac:      	movk	x8, #0x2, lsl #32
+    b7b0:      	stp	xzr, xzr, [sp, #0x70]
+    b7b4:      	str	xzr, [sp, #0xb0]
+    b7b8:      	stp	xzr, x8, [sp, #0xb8]
+    b7bc:      	ldr	x0, [x0]
+		000000000000b7bc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    b7c0:      	blr	x9
+    b7c4:      	cbz	x0, 0xb7e4 <tail_ipv4_policy+0xa84>
+    b7c8:      	ldp	x8, x9, [x0]
+    b7cc:      	add	x8, x8, #0x1
+    b7d0:      	add	x9, x9, x24
+    b7d4:      	stp	x8, x9, [x0]
+    b7d8:      	ldr	w8, [sp, #0x54]
+    b7dc:      	cbnz	w8, 0xb810 <tail_ipv4_policy+0xab0>
+    b7e0:      	b	0xbb4c <tail_ipv4_policy+0xdec>
+    b7e4:      	mov	w8, #0x1                // =1
+    b7e8:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b7e8:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    b7ec:      	add	x1, sp, #0xc0
+    b7f0:      	stp	x8, x24, [sp, #0xb0]
+    b7f4:      	mov	w8, #0x2                // =2
+    b7f8:      	add	x2, sp, #0xb0
+    b7fc:      	mov	w3, wzr
+    b800:      	ldr	x0, [x0]
+		000000000000b800:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    b804:      	blr	x8
+    b808:      	ldr	w8, [sp, #0x54]
+    b80c:      	cbz	w8, 0xbb4c <tail_ipv4_policy+0xdec>
+    b810:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b810:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_rate_limit
+    b814:      	ldr	x8, [x8]
+		000000000000b814:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_rate_limit
+    b818:      	ldr	w9, [x8]
+    b81c:      	cbz	w9, 0xbab4 <tail_ipv4_policy+0xd54>
+    b820:      	str	w22, [sp, #0x38]
+    b824:      	str	w20, [sp, #0x40]
+    b828:      	adrp	x9, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b828:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_burst_limit
+    b82c:      	str	w27, [sp, #0x48]
+    b830:      	mov	w27, w29
+    b834:      	ldr	x9, [x9]
+		000000000000b834:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_burst_limit
+    b838:      	ldr	w22, [x9]
+    b83c:      	ldr	w29, [x8]
+    b840:      	mov	w8, #0x5                // =5
+    b844:      	blr	x8
+    b848:      	mov	w8, #0x2                // =2
+    b84c:      	mov	x21, x0
+    b850:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b850:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b854:      	str	w8, [sp, #0xdc]
+    b858:      	mov	w8, #0x1                // =1
+    b85c:      	add	x1, sp, #0xdc
+    b860:      	ldr	x0, [x0]
+		000000000000b860:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b864:      	blr	x8
+    b868:      	mov	x20, x0
+    b86c:      	cbnz	x0, 0xb898 <tail_ipv4_policy+0xb38>
+    b870:      	str	xzr, [sp, #0xc0]
+    b874:      	mov	w8, #0x2                // =2
+    b878:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b878:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b87c:      	add	x1, sp, #0xdc
+    b880:      	add	x2, sp, #0xc0
+    b884:      	mov	w3, wzr
+    b888:      	add	x20, sp, #0xc0
+    b88c:      	ldr	x0, [x0]
+		000000000000b88c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b890:      	blr	x8
+    b894:      	tbnz	w0, #0x1f, 0xbc00 <tail_ipv4_policy+0xea0>
+    b898:      	mov	w8, #0x1                // =1
+    b89c:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b89c:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    b8a0:      	add	x1, sp, #0xa8
+    b8a4:      	ldr	x0, [x0]
+		000000000000b8a4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    b8a8:      	blr	x8
+    b8ac:      	cbz	x0, 0xba5c <tail_ipv4_policy+0xcfc>
+    b8b0:      	ldr	x8, [x0]
+    b8b4:      	mov	w9, #0xca00             // =51712
+    b8b8:      	movk	w9, #0x3b9a, lsl #16
+    b8bc:      	sub	x10, x21, x8
+    b8c0:      	cmp	x10, x9
+    b8c4:      	b.ls	0xba90 <tail_ipv4_policy+0xd30>
+    b8c8:      	mov	x11, #0x5a53            // =23123
+    b8cc:      	lsr	x8, x10, #9
+    b8d0:      	neg	x10, x10
+    b8d4:      	movk	x11, #0xa09b, lsl #16
+    b8d8:      	movk	x11, #0xb82f, lsl #32
+    b8dc:      	movk	x11, #0x44, lsl #48
+    b8e0:      	umulh	x8, x8, x11
+    b8e4:      	lsr	x11, x8, #11
+    b8e8:      	ldr	x8, [x0, #0x8]
+    b8ec:      	madd	x9, x11, x9, x10
+    b8f0:      	madd	x8, x11, x29, x8
+    b8f4:      	mov	w29, w27
+    b8f8:      	add	x9, x21, x9
+    b8fc:      	ldr	w21, [sp, #0x58]
+    b900:      	cmp	x8, x22
+    b904:      	stp	x9, x8, [x0]
+    b908:      	b.ls	0xba9c <tail_ipv4_policy+0xd3c>
+    b90c:      	mov	x8, x22
+    b910:      	str	x22, [x0, #0x8]
+    b914:      	b	0xba9c <tail_ipv4_policy+0xd3c>
+    b918:      	mov	w25, w27
+    b91c:      	mov	x24, xzr
+    b920:      	b	0xb92c <tail_ipv4_policy+0xbcc>
+    b924:      	mov	x24, xzr
+    b928:      	mov	w25, w27
+    b92c:      	mov	w8, #0x2                // =2
+    b930:      	ldr	w27, [x19, #0x70]
+    b934:      	stp	xzr, xzr, [sp, #0x90]
+    b938:      	stp	xzr, xzr, [sp, #0x80]
+    b93c:      	stp	xzr, x8, [sp, #0xa0]
+    b940:      	ldr	w8, [sp, #0x54]
+    b944:      	stp	xzr, xzr, [sp, #0x70]
+    b948:      	cbz	w8, 0xbcd8 <tail_ipv4_policy+0xf78>
+    b94c:      	adrp	x9, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b94c:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_rate_limit
+    b950:      	mov	w8, w27
+    b954:      	ldr	x9, [x9]
+		000000000000b954:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_rate_limit
+    b958:      	ldr	w10, [x9]
+    b95c:      	cbz	w10, 0xbc3c <tail_ipv4_policy+0xedc>
+    b960:      	str	w21, [sp, #0x58]
+    b964:      	str	w22, [sp, #0x40]
+    b968:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b968:  R_AARCH64_ADR_GOT_PAGE	__config_events_map_burst_limit
+    b96c:      	str	w29, [sp, #0x48]
+    b970:      	ldr	x8, [x8]
+		000000000000b970:  R_AARCH64_LD64_GOT_LO12_NC	__config_events_map_burst_limit
+    b974:      	ldr	w8, [x8]
+    b978:      	str	x8, [sp, #0x38]
+    b97c:      	mov	w8, #0x5                // =5
+    b980:      	ldr	w29, [x9]
+    b984:      	blr	x8
+    b988:      	ldr	w8, [sp, #0xa8]
+    b98c:      	mov	x22, x0
+    b990:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b990:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b994:      	add	x1, sp, #0xdc
+    b998:      	str	w8, [sp, #0xdc]
+    b99c:      	mov	w8, #0x1                // =1
+    b9a0:      	ldr	x0, [x0]
+		000000000000b9a0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b9a4:      	blr	x8
+    b9a8:      	mov	x21, x0
+    b9ac:      	cbnz	x0, 0xb9d8 <tail_ipv4_policy+0xc78>
+    b9b0:      	str	xzr, [sp, #0xc0]
+    b9b4:      	mov	w8, #0x2                // =2
+    b9b8:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b9b8:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit_metrics
+    b9bc:      	add	x1, sp, #0xdc
+    b9c0:      	add	x2, sp, #0xc0
+    b9c4:      	mov	w3, wzr
+    b9c8:      	add	x21, sp, #0xc0
+    b9cc:      	ldr	x0, [x0]
+		000000000000b9cc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit_metrics
+    b9d0:      	blr	x8
+    b9d4:      	tbnz	w0, #0x1f, 0xbe14 <tail_ipv4_policy+0x10b4>
+    b9d8:      	mov	w8, #0x1                // =1
+    b9dc:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000b9dc:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    b9e0:      	add	x1, sp, #0xa8
+    b9e4:      	ldr	x0, [x0]
+		000000000000b9e4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    b9e8:      	blr	x8
+    b9ec:      	cbz	x0, 0xbb84 <tail_ipv4_policy+0xe24>
+    b9f0:      	ldr	x8, [x0]
+    b9f4:      	mov	w9, #0xca00             // =51712
+    b9f8:      	movk	w9, #0x3b9a, lsl #16
+    b9fc:      	sub	x10, x22, x8
+    ba00:      	cmp	x10, x9
+    ba04:      	b.ls	0xbc1c <tail_ipv4_policy+0xebc>
+    ba08:      	mov	x11, #0x5a53            // =23123
+    ba0c:      	lsr	x8, x10, #9
+    ba10:      	neg	x10, x10
+    ba14:      	movk	x11, #0xa09b, lsl #16
+    ba18:      	movk	x11, #0xb82f, lsl #32
+    ba1c:      	movk	x11, #0x44, lsl #48
+    ba20:      	umulh	x8, x8, x11
+    ba24:      	lsr	x11, x8, #11
+    ba28:      	ldr	x8, [x0, #0x8]
+    ba2c:      	madd	x9, x11, x9, x10
+    ba30:      	madd	x8, x11, x29, x8
+    ba34:      	ldr	w29, [sp, #0x48]
+    ba38:      	add	x9, x22, x9
+    ba3c:      	ldr	w22, [sp, #0x40]
+    ba40:      	stp	x9, x8, [x0]
+    ba44:      	ldr	x9, [sp, #0x38]
+    ba48:      	cmp	x8, x9
+    ba4c:      	b.ls	0xbc28 <tail_ipv4_policy+0xec8>
+    ba50:      	mov	x8, x9
+    ba54:      	str	x9, [x0, #0x8]
+    ba58:      	b	0xbc28 <tail_ipv4_policy+0xec8>
+    ba5c:      	sub	x8, x29, #0x1
+    ba60:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000ba60:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    ba64:      	add	x1, sp, #0xa8
+    ba68:      	stp	x21, x8, [sp, #0xb0]
+    ba6c:      	mov	w8, #0x2                // =2
+    ba70:      	add	x2, sp, #0xb0
+    ba74:      	mov	w3, wzr
+    ba78:      	ldr	x0, [x0]
+		000000000000ba78:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    ba7c:      	blr	x8
+    ba80:      	ldr	w21, [sp, #0x58]
+    ba84:      	mov	w29, w27
+    ba88:      	tbz	w0, #0x1f, 0xbaa8 <tail_ipv4_policy+0xd48>
+    ba8c:      	b	0xbbf4 <tail_ipv4_policy+0xe94>
+    ba90:      	ldr	x8, [x0, #0x8]
+    ba94:      	ldr	w21, [sp, #0x58]
+    ba98:      	mov	w29, w27
+    ba9c:      	cbz	x8, 0xbbf4 <tail_ipv4_policy+0xe94>
+    baa0:      	sub	x8, x8, #0x1
+    baa4:      	str	x8, [x0, #0x8]
+    baa8:      	ldr	w27, [sp, #0x48]
+    baac:      	ldr	w20, [sp, #0x40]
+    bab0:      	ldr	w22, [sp, #0x38]
+    bab4:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bab4:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    bab8:      	mov	w11, #0x4               // =4
+    babc:      	adrp	x1, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000babc:  R_AARCH64_ADR_GOT_PAGE	cilium_events
+    bac0:      	ldr	x8, [x8]
+		000000000000bac0:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    bac4:      	add	x3, sp, #0x70
+    bac8:      	mov	x0, x19
+    bacc:      	mov	w4, #0x38               // =56
+    bad0:      	ldr	w9, [x8]
+    bad4:      	ldr	w8, [x8]
+    bad8:      	ldr	w10, [sp, #0x54]
+    badc:      	cmp	w8, w10
+    bae0:      	csel	w8, w9, w10, eq
+    bae4:      	ldr	w9, [x19, #0x70]
+    bae8:      	adrp	x10, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bae8:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    baec:      	ldr	x10, [x10]
+		000000000000baec:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    baf0:      	cmp	w8, w9
+    baf4:      	ldrh	w10, [x10]
+    baf8:      	csel	w8, w8, w9, lo
+    bafc:      	ldr	w9, [x19, #0x98]
+    bb00:      	strh	w11, [sp, #0x70]
+    bb04:      	stp	w23, w20, [sp, #0x80]
+    bb08:      	strh	w22, [sp, #0x88]
+    bb0c:      	strb	wzr, [sp, #0x8b]
+    bb10:      	str	x25, [sp, #0xa0]
+    bb14:      	strh	w8, [sp, #0x7c]
+    bb18:      	stp	w9, w24, [sp, #0x74]
+    bb1c:      	mov	w9, #0x2                // =2
+    bb20:      	strh	w10, [sp, #0x72]
+    bb24:      	ldp	w11, w10, [sp, #0x4c]
+    bb28:      	strb	w10, [sp, #0x8a]
+    bb2c:      	mov	w10, #-0x1              // =-1
+    bb30:      	strh	w9, [sp, #0x7e]
+    bb34:      	ldr	w9, [sp, #0x5c]
+    bb38:      	orr	x2, x10, x8, lsl #32
+    bb3c:      	stp	w11, w9, [sp, #0x8c]
+    bb40:      	mov	w9, #0x19               // =25
+    bb44:      	ldr	x1, [x1]
+		000000000000bb44:  R_AARCH64_LD64_GOT_LO12_NC	cilium_events
+    bb48:      	blr	x9
+    bb4c:      	cbz	w21, 0xbc10 <tail_ipv4_policy+0xeb0>
+    bb50:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bb50:  R_AARCH64_ADR_GOT_PAGE	__config_interface_ifindex
+    bb54:      	ldr	x8, [x8]
+		000000000000bb54:  R_AARCH64_LD64_GOT_LO12_NC	__config_interface_ifindex
+    bb58:      	ldr	w0, [x8]
+    bb5c:      	cbnz	w29, 0xbb70 <tail_ipv4_policy+0xe10>
+    bb60:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bb60:  R_AARCH64_ADR_GOT_PAGE	__config_enable_netkit
+    bb64:      	ldr	x8, [x8]
+		000000000000bb64:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_netkit
+    bb68:      	ldrb	w8, [x8]
+    bb6c:      	cbz	w8, 0xbbc4 <tail_ipv4_policy+0xe64>
+    bb70:      	mov	w8, #0x17               // =23
+    bb74:      	mov	w1, wzr
+    bb78:      	blr	x8
+    bb7c:      	tbz	w0, #0x1f, 0xbfb4 <tail_ipv4_policy+0x1254>
+    bb80:      	b	0xae60 <tail_ipv4_policy+0x100>
+    bb84:      	sub	x8, x29, #0x1
+    bb88:      	adrp	x0, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bb88:  R_AARCH64_ADR_GOT_PAGE	cilium_ratelimit
+    bb8c:      	add	x1, sp, #0xa8
+    bb90:      	stp	x22, x8, [sp, #0xb0]
+    bb94:      	mov	w8, #0x2                // =2
+    bb98:      	add	x2, sp, #0xb0
+    bb9c:      	mov	w3, wzr
+    bba0:      	ldr	x0, [x0]
+		000000000000bba0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ratelimit
+    bba4:      	blr	x8
+    bba8:      	ldr	w29, [sp, #0x48]
+    bbac:      	ldr	w22, [sp, #0x40]
+    bbb0:      	tbz	w0, #0x1f, 0xbc34 <tail_ipv4_policy+0xed4>
+    bbb4:      	b	0xbe08 <tail_ipv4_policy+0x10a8>
+    bbb8:      	mov	w28, w0
+    bbbc:      	mov	w0, #-0x9b              // =-155
+    bbc0:      	b	0xae60 <tail_ipv4_policy+0x100>
+    bbc4:      	cbz	w27, 0xbbe0 <tail_ipv4_policy+0xe80>
+    bbc8:      	mov	w8, #0x20               // =32
+    bbcc:      	mov	w20, w0
+    bbd0:      	mov	x0, x19
+    bbd4:      	mov	w1, wzr
+    bbd8:      	blr	x8
+    bbdc:      	mov	w0, w20
+    bbe0:      	mov	w8, #0x9b               // =155
+    bbe4:      	mov	w1, wzr
+    bbe8:      	blr	x8
+    bbec:      	tbz	w0, #0x1f, 0xbfb4 <tail_ipv4_policy+0x1254>
+    bbf0:      	b	0xae60 <tail_ipv4_policy+0x100>
+    bbf4:      	ldr	x8, [x20]
+    bbf8:      	add	x8, x8, #0x1
+    bbfc:      	str	x8, [x20]
+    bc00:      	mov	w29, w27
+    bc04:      	ldr	w27, [sp, #0x48]
+    bc08:      	ldr	w21, [sp, #0x58]
+    bc0c:      	cbnz	w21, 0xbb50 <tail_ipv4_policy+0xdf0>
+    bc10:      	mov	w0, wzr
+    bc14:      	tbz	wzr, #0x1f, 0xbfb4 <tail_ipv4_policy+0x1254>
+    bc18:      	b	0xae60 <tail_ipv4_policy+0x100>
+    bc1c:      	ldr	x8, [x0, #0x8]
+    bc20:      	ldr	w29, [sp, #0x48]
+    bc24:      	ldr	w22, [sp, #0x40]
+    bc28:      	cbz	x8, 0xbe08 <tail_ipv4_policy+0x10a8>
+    bc2c:      	sub	x8, x8, #0x1
+    bc30:      	str	x8, [x0, #0x8]
+    bc34:      	ldr	w8, [x19, #0x70]
+    bc38:      	ldr	w21, [sp, #0x58]
+    bc3c:      	adrp	x10, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bc3c:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    bc40:      	rev	w9, w22
+    bc44:      	adrp	x1, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bc44:  R_AARCH64_ADR_GOT_PAGE	cilium_events
+    bc48:      	ldr	x10, [x10]
+		000000000000bc48:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    bc4c:      	lsr	w9, w9, #16
+    bc50:      	add	x3, sp, #0x70
+    bc54:      	mov	x0, x19
+    bc58:      	ldr	w11, [x10]
+    bc5c:      	ldr	w10, [x10]
+    bc60:      	ldr	w12, [sp, #0x54]
+    bc64:      	mov	w4, #0x38               // =56
+    bc68:      	cmp	w10, w12
+    bc6c:      	csel	w10, w11, w12, eq
+    bc70:      	adrp	x11, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bc70:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    bc74:      	mov	w12, #0x104             // =260
+    bc78:      	ldr	x11, [x11]
+		000000000000bc78:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    bc7c:      	cmp	w10, w8
+    bc80:      	csel	w8, w10, w8, lo
+    bc84:      	ldrh	w11, [x11]
+    bc88:      	ldr	w10, [x19, #0x98]
+    bc8c:      	strh	w9, [sp, #0x88]
+    bc90:      	ldr	w9, [sp, #0x5c]
+    bc94:      	strh	w12, [sp, #0x70]
+    bc98:      	strh	w8, [sp, #0x7c]
+    bc9c:      	stp	w23, w21, [sp, #0x80]
+    bca0:      	strb	wzr, [sp, #0x8b]
+    bca4:      	str	x24, [sp, #0xa0]
+    bca8:      	stp	w10, w27, [sp, #0x74]
+    bcac:      	mov	w10, #0x2               // =2
+    bcb0:      	strh	w11, [sp, #0x72]
+    bcb4:      	strh	w10, [sp, #0x7e]
+    bcb8:      	ldp	w11, w10, [sp, #0x4c]
+    bcbc:      	strb	w10, [sp, #0x8a]
+    bcc0:      	mov	w10, #-0x1              // =-1
+    bcc4:      	orr	x2, x10, x8, lsl #32
+    bcc8:      	stp	w11, w9, [sp, #0x8c]
+    bccc:      	mov	w9, #0x19               // =25
+    bcd0:      	ldr	x1, [x1]
+		000000000000bcd0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_events
+    bcd4:      	blr	x9
+    bcd8:      	ldr	x8, [x20]
+    bcdc:      	ldur	x9, [x20, #0x6]
+    bce0:      	stur	x9, [sp, #0x66]
+    bce4:      	str	x8, [sp, #0x60]
+    bce8:      	cbz	w25, 0xbcfc <tail_ipv4_policy+0xf9c>
+    bcec:      	mov	w8, #0x20               // =32
+    bcf0:      	mov	x0, x19
+    bcf4:      	mov	w1, wzr
+    bcf8:      	blr	x8
+    bcfc:      	adrp	x8, 0xb000 <tail_ipv4_policy+0x2a0>
+		000000000000bcfc:  R_AARCH64_ADR_GOT_PAGE	__config_enable_tproxy
+    bd00:      	ldr	x8, [x8]
+		000000000000bd00:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_tproxy
+    bd04:      	ldrb	w9, [x8]
+    bd08:      	cbnz	w29, 0xbd1c <tail_ipv4_policy+0xfbc>
+    bd0c:      	cbz	w9, 0xbd1c <tail_ipv4_policy+0xfbc>
+    bd10:      	ldr	w9, [x19, #0xa8]
+    bd14:      	orr	w9, w9, #0x200
+    bd18:      	b	0xbd24 <tail_ipv4_policy+0xfc4>
+    bd1c:      	mov	w9, #0x200              // =512
+    bd20:      	orr	w9, w9, w22, lsl #16
+    bd24:      	str	w9, [x19, #0xa8]
+    bd28:      	mov	w0, wzr
+    bd2c:      	ldrb	w8, [x8]
+    bd30:      	cbnz	w29, 0xbfa8 <tail_ipv4_policy+0x1248>
+    bd34:      	tst	w22, #0xffff
+    bd38:      	b.eq	0xbfa8 <tail_ipv4_policy+0x1248>
+    bd3c:      	cbz	w8, 0xbfa8 <tail_ipv4_policy+0x1248>
+    bd40:      	ldrb	w21, [sp, #0x6c]
+    bd44:      	ldr	w8, [sp, #0x68]
+    bd48:      	ror	w8, w8, #0x10
+    bd4c:      	cmp	w21, #0x6
+    bd50:      	str	w8, [sp, #0x68]
+    bd54:      	b.ne	0xbd9c <tail_ipv4_policy+0x103c>
+    bd58:      	mov	w8, #0x63               // =99
+    bd5c:      	add	x1, sp, #0x60
+    bd60:      	mov	x0, x19
+    bd64:      	mov	w2, #0xc                // =12
+    bd68:      	mov	x3, #-0x1               // =-1
+    bd6c:      	mov	x4, xzr
+    bd70:      	blr	x8
+    bd74:      	str	x0, [sp, #0x70]
+    bd78:      	cbz	x0, 0xbe60 <tail_ipv4_policy+0x1100>
+    bd7c:      	ldr	w8, [x0, #0x48]
+    bd80:      	cmp	w8, #0x6
+    bd84:      	b.eq	0xbd90 <tail_ipv4_policy+0x1030>
+    bd88:      	cmp	w8, #0xa
+    bd8c:      	b.ne	0xbe34 <tail_ipv4_policy+0x10d4>
+    bd90:      	mov	w8, #0x56               // =86
+    bd94:      	blr	x8
+    bd98:      	b	0xbe60 <tail_ipv4_policy+0x1100>
+    bd9c:      	mov	x8, #0x7f00000000       // =545460846592
+    bda0:      	cmp	w21, #0x11
+    bda4:      	strh	w22, [sp, #0x6a]
+    bda8:      	strh	wzr, [sp, #0x68]
+    bdac:      	movk	x8, #0x100, lsl #48
+    bdb0:      	str	x8, [sp, #0x60]
+    bdb4:      	b.ne	0xbed4 <tail_ipv4_policy+0x1174>
+    bdb8:      	mov	w8, #0x55               // =85
+    bdbc:      	add	x1, sp, #0x60
+    bdc0:      	mov	x0, x19
+    bdc4:      	mov	w2, #0xc                // =12
+    bdc8:      	mov	x3, #-0x1               // =-1
+    bdcc:      	mov	x4, xzr
+    bdd0:      	blr	x8
+    bdd4:      	str	x0, [sp, #0x70]
+    bdd8:      	cbz	x0, 0xbecc <tail_ipv4_policy+0x116c>
+    bddc:      	ldr	x8, [sp, #0x70]
+    bde0:      	mov	w8, #0x7c               // =124
+    bde4:      	mov	x0, x19
+    bde8:      	mov	x2, xzr
+    bdec:      	ldr	x1, [sp, #0x70]
+    bdf0:      	blr	x8
+    bdf4:      	cmp	w0, #0x0
+    bdf8:      	mov	w8, #-0xb3              // =-179
+    bdfc:      	csel	w20, wzr, w8, eq
+    be00:      	mov	w8, #0x56               // =86
+    be04:      	b	0xbec0 <tail_ipv4_policy+0x1160>
+    be08:      	ldr	x8, [x21]
+    be0c:      	add	x8, x8, #0x1
+    be10:      	str	x8, [x21]
+    be14:      	ldr	w29, [sp, #0x48]
+    be18:      	ldr	w22, [sp, #0x40]
+    be1c:      	ldr	x8, [x20]
+    be20:      	ldur	x9, [x20, #0x6]
+    be24:      	stur	x9, [sp, #0x66]
+    be28:      	str	x8, [sp, #0x60]
+    be2c:      	cbnz	w25, 0xbcec <tail_ipv4_policy+0xf8c>
+    be30:      	b	0xbcfc <tail_ipv4_policy+0xf9c>
+    be34:      	ldr	x8, [sp, #0x70]
+    be38:      	mov	w8, #0x7c               // =124
+    be3c:      	mov	x0, x19
+    be40:      	mov	x2, xzr
+    be44:      	ldr	x1, [sp, #0x70]
+    be48:      	blr	x8
+    be4c:      	mov	w8, #0x56               // =86
+    be50:      	mov	w20, w0
+    be54:      	ldr	x0, [sp, #0x70]
+    be58:      	blr	x8
+    be5c:      	cbz	w20, 0xbf38 <tail_ipv4_policy+0x11d8>
+    be60:      	mov	x8, #0x7f00000000       // =545460846592
+    be64:      	strh	w22, [sp, #0x6a]
+    be68:      	strh	wzr, [sp, #0x68]
+    be6c:      	add	x1, sp, #0x60
+    be70:      	mov	x0, x19
+    be74:      	mov	w2, #0xc                // =12
+    be78:      	movk	x8, #0x100, lsl #48
+    be7c:      	mov	x3, #-0x1               // =-1
+    be80:      	str	x8, [sp, #0x60]
+    be84:      	mov	w8, #0x63               // =99
+    be88:      	mov	x4, xzr
+    be8c:      	blr	x8
+    be90:      	str	x0, [sp, #0x70]
+    be94:      	cbz	x0, 0xbecc <tail_ipv4_policy+0x116c>
+    be98:      	ldr	x8, [sp, #0x70]
+    be9c:      	mov	w8, #0x7c               // =124
+    bea0:      	mov	x0, x19
+    bea4:      	mov	x2, xzr
+    bea8:      	ldr	x1, [sp, #0x70]
+    beac:      	blr	x8
+    beb0:      	cmp	w0, #0x0
+    beb4:      	mov	w8, #-0xb3              // =-179
+    beb8:      	csel	w20, wzr, w8, eq
+    bebc:      	mov	w8, #0x56               // =86
+    bec0:      	ldr	x0, [sp, #0x70]
+    bec4:      	blr	x8
+    bec8:      	b	0xbed0 <tail_ipv4_policy+0x1170>
+    becc:      	mov	w20, #-0xb2             // =-178
+    bed0:      	cbz	w20, 0xbf38 <tail_ipv4_policy+0x11d8>
+    bed4:      	cmp	w21, #0x11
+    bed8:      	str	wzr, [sp, #0x64]
+    bedc:      	b.eq	0xbf40 <tail_ipv4_policy+0x11e0>
+    bee0:      	cmp	w21, #0x6
+    bee4:      	b.ne	0xbf9c <tail_ipv4_policy+0x123c>
+    bee8:      	mov	w8, #0x63               // =99
+    beec:      	add	x1, sp, #0x60
+    bef0:      	mov	x0, x19
+    bef4:      	mov	w2, #0xc                // =12
+    bef8:      	mov	x3, #-0x1               // =-1
+    befc:      	mov	x4, xzr
+    bf00:      	blr	x8
+    bf04:      	str	x0, [sp, #0x70]
+    bf08:      	cbz	x0, 0xbfa4 <tail_ipv4_policy+0x1244>
+    bf0c:      	ldr	x8, [sp, #0x70]
+    bf10:      	mov	w8, #0x7c               // =124
+    bf14:      	mov	x0, x19
+    bf18:      	mov	x2, xzr
+    bf1c:      	ldr	x1, [sp, #0x70]
+    bf20:      	blr	x8
+    bf24:      	cmp	w0, #0x0
+    bf28:      	mov	w8, #-0xb3              // =-179
+    bf2c:      	csel	w20, wzr, w8, eq
+    bf30:      	mov	w8, #0x56               // =86
+    bf34:      	b	0xbf8c <tail_ipv4_policy+0x122c>
+    bf38:      	mov	w0, wzr
+    bf3c:      	b	0xbfa8 <tail_ipv4_policy+0x1248>
+    bf40:      	mov	w8, #0x55               // =85
+    bf44:      	add	x1, sp, #0x60
+    bf48:      	mov	x0, x19
+    bf4c:      	mov	w2, #0xc                // =12
+    bf50:      	mov	x3, #-0x1               // =-1
+    bf54:      	mov	x4, xzr
+    bf58:      	blr	x8
+    bf5c:      	str	x0, [sp, #0x70]
+    bf60:      	cbz	x0, 0xbfa4 <tail_ipv4_policy+0x1244>
+    bf64:      	ldr	x8, [sp, #0x70]
+    bf68:      	mov	w8, #0x7c               // =124
+    bf6c:      	mov	x0, x19
+    bf70:      	mov	x2, xzr
+    bf74:      	ldr	x1, [sp, #0x70]
+    bf78:      	blr	x8
+    bf7c:      	cmp	w0, #0x0
+    bf80:      	mov	w8, #-0xb3              // =-179
+    bf84:      	csel	w20, wzr, w8, eq
+    bf88:      	mov	w8, #0x56               // =86
+    bf8c:      	ldr	x0, [sp, #0x70]
+    bf90:      	blr	x8
+    bf94:      	mov	w0, w20
+    bf98:      	b	0xbfa8 <tail_ipv4_policy+0x1248>
+    bf9c:      	mov	w0, #-0xb4              // =-180
+    bfa0:      	b	0xbfa8 <tail_ipv4_policy+0x1248>
+    bfa4:      	mov	w0, #-0xb2              // =-178
+    bfa8:      	ldr	w8, [x19, #0xa8]
+    bfac:      	str	w8, [x19, #0x28]
+    bfb0:      	tbnz	w0, #0x1f, 0xae60 <tail_ipv4_policy+0x100>
+    bfb4:      	cmp	w0, #0x2
+    bfb8:      	b.ne	0xaf24 <tail_ipv4_policy+0x1c4>
+    bfbc:      	b	0xae60 <tail_ipv4_policy+0x100>
+    bfc0:      	cmp	w27, #0x0
+    bfc4:      	mov	w8, #0x408              // =1032
+    bfc8:      	mov	w10, #0x8               // =8
+    bfcc:      	str	w27, [sp, #0x48]
+    bfd0:      	mov	w21, wzr
+    bfd4:      	mov	w28, wzr
+    bfd8:      	mov	w9, wzr
+    bfdc:      	csel	w8, w10, w8, eq
+    bfe0:      	b	0xb524 <tail_ipv4_policy+0x7c4>
+    bfe4:      	ldr	x8, [x21]
+    bfe8:      	add	x8, x8, #0x1
+    bfec:      	str	x8, [x21]
+    bff0:      	ldr	w0, [sp, #0x38]
+    bff4:      	ldr	w29, [sp, #0x48]
+    bff8:      	ldr	w21, [sp, #0x58]
+    bffc:      	ldr	w22, [sp, #0x40]
+    c000:      	b	0xb4ec <tail_ipv4_policy+0x78c>
+    c004:      	tst	w28, #0x1
+    c008:      	str	w29, [sp, #0x48]
+    c00c:      	cset	w9, eq
+    c010:      	cbz	w8, 0xc130 <tail_ipv4_policy+0x13d0>
+    c014:      	ldr	w10, [x20, #0x1c]
+    c018:      	b	0xc02c <tail_ipv4_policy+0x12cc>
+    c01c:      	ldr	w10, [x20, #0x1c]
+    c020:      	tst	w28, #0x1
+    c024:      	str	w29, [sp, #0x48]
+    c028:      	cset	w9, eq
+    c02c:      	strh	w8, [sp, #0x74]
+    c030:      	str	w10, [sp, #0x70]
+    c034:      	add	x11, sp, #0x70
+    c038:      	add	x22, sp, #0x70
+    c03c:      	ldr	w8, [x20, #0x4]
+    c040:      	add	x24, x11, #0x4
+    c044:      	str	w8, [sp, #0xb0]
+    c048:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c048:  R_AARCH64_ADR_GOT_PAGE	__config_debug_lb
+    c04c:      	ldr	x8, [x8]
+		000000000000c04c:  R_AARCH64_LD64_GOT_LO12_NC	__config_debug_lb
+    c050:      	ldrb	wzr, [x8]
+    c054:      	str	w10, [x20, #0x4]
+    c058:      	tbz	w9, #0x0, 0xc178 <tail_ipv4_policy+0x1418>
+    c05c:      	mov	w28, wzr
+    c060:      	b	0xc1c8 <tail_ipv4_policy+0x1468>
+    c064:      	str	w29, [sp, #0x48]
+    c068:      	str	wzr, [sp, #0xc4]
+    c06c:      	mov	w8, #0x1                // =1
+    c070:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c070:  R_AARCH64_ADR_GOT_PAGE	cilium_policy_v2
+    c074:      	add	x1, sp, #0xc0
+    c078:      	ldr	x0, [x0]
+		000000000000c078:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policy_v2
+    c07c:      	blr	x8
+    c080:      	cbz	x0, 0xc27c <tail_ipv4_policy+0x151c>
+    c084:      	mov	x22, x0
+    c088:      	cbz	x21, 0xc09c <tail_ipv4_policy+0x133c>
+    c08c:      	ldr	w8, [x22, #0x4]
+    c090:      	ldr	w9, [x21, #0x4]
+    c094:      	cmp	w8, w9
+    c098:      	b.ls	0xc288 <tail_ipv4_policy+0x1528>
+    c09c:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c09c:  R_AARCH64_ADR_GOT_PAGE	__config_enable_policy_accounting
+    c0a0:      	ldrh	w9, [x22, #0x2]
+    c0a4:      	ldr	x8, [x8]
+		000000000000c0a4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_policy_accounting
+    c0a8:      	and	w24, w9, #0xff
+    c0ac:      	ldrb	w8, [x8]
+    c0b0:      	cbz	w8, 0xc57c <tail_ipv4_policy+0x181c>
+    c0b4:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c0b4:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+    c0b8:      	cmp	w24, #0x47
+    c0bc:      	ldr	x8, [x8]
+		000000000000c0bc:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+    c0c0:      	ldrb	w9, [sp, #0xc8]
+    c0c4:      	ldr	w29, [x19, #0x70]
+    c0c8:      	ldrh	w10, [x8]
+    c0cc:      	lsr	w8, w24, #3
+    c0d0:      	and	w9, w9, #0x1
+    c0d4:      	strb	wzr, [sp, #0xb2]
+    c0d8:      	str	wzr, [sp, #0xb4]
+    c0dc:      	strb	w8, [sp, #0xb3]
+    c0e0:      	strb	w9, [sp, #0xb8]
+    c0e4:      	strh	w10, [sp, #0xb0]
+    c0e8:      	b.hi	0xc404 <tail_ipv4_policy+0x16a4>
+    c0ec:      	cmp	w8, #0x8
+    c0f0:      	mov	w25, wzr
+    c0f4:      	csel	w28, w28, wzr, eq
+    c0f8:      	b	0xc424 <tail_ipv4_policy+0x16c4>
+    c0fc:      	str	w12, [sp, #0x2c]
+    c100:      	mov	w25, w11
+    c104:      	str	w29, [sp, #0x48]
+    c108:      	mov	w0, #-0xb5              // =-181
+    c10c:      	ldr	w29, [sp, #0x48]
+    c110:      	ldr	w21, [sp, #0x58]
+    c114:      	mov	w13, wzr
+    c118:      	mov	w28, wzr
+    c11c:      	mov	w22, wzr
+    c120:      	mov	w10, #0x1               // =1
+    c124:      	ldr	w12, [sp, #0x2c]
+    c128:      	mov	w11, w25
+    c12c:      	b	0xb28c <tail_ipv4_policy+0x52c>
+    c130:      	strh	w10, [sp, #0xb0]
+    c134:      	adrp	x29, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c134:  R_AARCH64_ADR_GOT_PAGE	__config_debug_lb
+    c138:      	mov	w8, #0x1                // =1
+    c13c:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c13c:  R_AARCH64_ADR_GOT_PAGE	cilium_lb4_reverse_nat
+    c140:      	ldr	x29, [x29]
+		000000000000c140:  R_AARCH64_LD64_GOT_LO12_NC	__config_debug_lb
+    c144:      	add	x1, sp, #0xb0
+    c148:      	ldrb	wzr, [x29]
+    c14c:      	ldr	x0, [x0]
+		000000000000c14c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_lb4_reverse_nat
+    c150:      	blr	x8
+    c154:      	cbz	x0, 0xc238 <tail_ipv4_policy+0x14d8>
+    c158:      	ldr	w8, [x20, #0x4]
+    c15c:      	mov	x24, x0
+    c160:      	mov	x22, x0
+    c164:      	str	w8, [sp, #0xb0]
+    c168:      	ldr	w8, [x24], #0x4
+    c16c:      	ldrb	wzr, [x29]
+    c170:      	str	w8, [x20, #0x4]
+    c174:      	tbz	w28, #0x0, 0xc05c <tail_ipv4_policy+0x12fc>
+    c178:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c178:  R_AARCH64_ADR_GOT_PAGE	__config_debug_lb
+    c17c:      	ldr	w28, [x20]
+    c180:      	add	x2, sp, #0xb0
+    c184:      	mov	x0, x19
+    c188:      	ldr	x8, [x8]
+		000000000000c188:  R_AARCH64_LD64_GOT_LO12_NC	__config_debug_lb
+    c18c:      	mov	w1, #0x1e               // =30
+    c190:      	mov	w3, #0x4                // =4
+    c194:      	mov	w4, wzr
+    c198:      	ldrb	wzr, [x8]
+    c19c:      	mov	w8, #0x9                // =9
+    c1a0:      	blr	x8
+    c1a4:      	mov	w9, #-0x8d              // =-141
+    c1a8:      	tbnz	w0, #0x1f, 0xc244 <tail_ipv4_policy+0x14e4>
+    c1ac:      	cmp	w0, #0x2
+    c1b0:      	b.eq	0xc244 <tail_ipv4_policy+0x14e4>
+    c1b4:      	ldr	w9, [sp, #0xb0]
+    c1b8:      	mvn	w8, w28
+    c1bc:      	adds	w8, w9, w8
+    c1c0:      	str	w9, [x20, #0x4]
+    c1c4:      	cinc	w28, w8, hs
+    c1c8:      	mov	w8, #0x9                // =9
+    c1cc:      	mov	x0, x19
+    c1d0:      	mov	w1, #0x1a               // =26
+    c1d4:      	mov	x2, x22
+    c1d8:      	mov	w3, #0x4                // =4
+    c1dc:      	mov	w4, wzr
+    c1e0:      	blr	x8
+    c1e4:      	mov	w9, #-0x8d              // =-141
+    c1e8:      	tbnz	w0, #0x1f, 0xc244 <tail_ipv4_policy+0x14e4>
+    c1ec:      	cmp	w0, #0x2
+    c1f0:      	b.eq	0xc244 <tail_ipv4_policy+0x14e4>
+    c1f4:      	ldr	w8, [sp, #0xb0]
+    c1f8:      	ldr	w9, [x22]
+    c1fc:      	mov	x0, x19
+    c200:      	mov	w1, #0x18               // =24
+    c204:      	mov	w2, wzr
+    c208:      	mov	w4, wzr
+    c20c:      	mvn	w8, w8
+    c210:      	adds	w8, w9, w8
+    c214:      	cinc	w8, w8, hs
+    c218:      	adds	w8, w8, w28
+    c21c:      	cinc	w22, w8, hs
+    c220:      	mov	w8, #0xa                // =10
+    c224:      	mov	w3, w22
+    c228:      	blr	x8
+    c22c:      	tbnz	w0, #0x1f, 0xc240 <tail_ipv4_policy+0x14e0>
+    c230:      	and	w8, w25, #0xffffff1f
+    c234:      	cbz	w8, 0xc250 <tail_ipv4_policy+0x14f0>
+    c238:      	ldr	w29, [sp, #0x48]
+    c23c:      	b	0xb010 <tail_ipv4_policy+0x2b0>
+    c240:      	mov	w9, #-0x99              // =-153
+    c244:      	mov	w28, wzr
+    c248:      	mov	w0, w9
+    c24c:      	b	0xae60 <tail_ipv4_policy+0x100>
+    c250:      	ldrb	w8, [x20, #0xc]
+    c254:      	cmp	w8, #0x3a
+    c258:      	b.eq	0xc47c <tail_ipv4_policy+0x171c>
+    c25c:      	cmp	w8, #0x11
+    c260:      	b.eq	0xc46c <tail_ipv4_policy+0x170c>
+    c264:      	cmp	w8, #0x6
+    c268:      	b.ne	0xc48c <tail_ipv4_policy+0x172c>
+    c26c:      	mov	w29, wzr
+    c270:      	mov	w25, wzr
+    c274:      	mov	w28, #0x10              // =16
+    c278:      	b	0xc498 <tail_ipv4_policy+0x1738>
+    c27c:      	cbz	x21, 0xc5fc <tail_ipv4_policy+0x189c>
+    c280:      	ldr	w29, [sp, #0x48]
+    c284:      	b	0xb0d8 <tail_ipv4_policy+0x378>
+    c288:      	b.ne	0xc2a4 <tail_ipv4_policy+0x1544>
+    c28c:      	ldrh	w8, [x22, #0x2]
+    c290:      	ldrh	w9, [x21, #0x2]
+    c294:      	ubfx	w8, w8, #3, #5
+    c298:      	ubfx	w9, w9, #3, #5
+    c29c:      	cmp	w8, w9
+    c2a0:      	b.hi	0xc09c <tail_ipv4_policy+0x133c>
+    c2a4:      	ldr	w29, [sp, #0x48]
+    c2a8:      	mov	x13, x22
+    c2ac:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c2ac:  R_AARCH64_ADR_GOT_PAGE	__config_enable_policy_accounting
+    c2b0:      	ldrh	w9, [x21, #0x2]
+    c2b4:      	ldr	x8, [x8]
+		000000000000c2b4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_policy_accounting
+    c2b8:      	and	w24, w9, #0xff
+    c2bc:      	ldrb	w8, [x8]
+    c2c0:      	cbnz	w8, 0xb0f4 <tail_ipv4_policy+0x394>
+    c2c4:      	b	0xb20c <tail_ipv4_policy+0x4ac>
+    c2c8:      	lsr	w8, w9, #8
+    c2cc:      	ldr	w21, [sp, #0x58]
+    c2d0:      	ands	w28, w8, #0x7f
+    c2d4:      	b.eq	0xb268 <tail_ipv4_policy+0x508>
+    c2d8:      	mov	w25, w11
+    c2dc:      	mov	w24, w22
+    c2e0:      	str	w12, [sp, #0x2c]
+    c2e4:      	str	w29, [sp, #0x48]
+    c2e8:      	mov	w8, #0x40               // =64
+    c2ec:      	stur	xzr, [sp, #0x76]
+    c2f0:      	strh	wzr, [sp, #0x86]
+    c2f4:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c2f4:  R_AARCH64_ADR_GOT_PAGE	cilium_ipcache_v2
+    c2f8:      	add	x1, sp, #0x70
+    c2fc:      	str	w8, [sp, #0x70]
+    c300:      	mov	w8, #0x1                // =1
+    c304:      	stur	xzr, [sp, #0x7e]
+    c308:      	strh	wzr, [sp, #0x74]
+    c30c:      	strb	w8, [sp, #0x77]
+    c310:      	ldr	w8, [sp, #0x5c]
+    c314:      	str	w8, [sp, #0x78]
+    c318:      	mov	w8, #0x1                // =1
+    c31c:      	ldr	x0, [x0]
+		000000000000c31c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ipcache_v2
+    c320:      	blr	x8
+    c324:      	cbz	x0, 0xc3e0 <tail_ipv4_policy+0x1680>
+    c328:      	adrp	x8, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c328:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    c32c:      	ldr	x8, [x8]
+		000000000000c32c:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    c330:      	ldr	w9, [x8]
+    c334:      	ldr	w8, [x0, #0x4]
+    c338:      	strh	wzr, [sp, #0xb8]
+    c33c:      	strb	w28, [sp, #0xba]
+    c340:      	strb	wzr, [sp, #0xbb]
+    c344:      	stp	w9, w23, [sp, #0xb0]
+    c348:      	cbz	w8, 0xc37c <tail_ipv4_policy+0x161c>
+    c34c:      	mov	w9, #0x1                // =1
+    c350:      	stp	xzr, xzr, [sp, #0x70]
+    c354:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c354:  R_AARCH64_ADR_GOT_PAGE	cilium_node_map_v2
+    c358:      	add	x1, sp, #0x70
+    c35c:      	str	wzr, [sp, #0x80]
+    c360:      	strb	w9, [sp, #0x73]
+    c364:      	str	w8, [sp, #0x74]
+    c368:      	ldr	x0, [x0]
+		000000000000c368:  R_AARCH64_LD64_GOT_LO12_NC	cilium_node_map_v2
+    c36c:      	blr	x9
+    c370:      	cbz	x0, 0xc54c <tail_ipv4_policy+0x17ec>
+    c374:      	ldrh	w8, [x0]
+    c378:      	cbz	w8, 0xc54c <tail_ipv4_policy+0x17ec>
+    c37c:      	strh	w8, [sp, #0xb8]
+    c380:      	mov	w8, #0x1                // =1
+    c384:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c384:  R_AARCH64_ADR_GOT_PAGE	cilium_auth_map
+    c388:      	add	x1, sp, #0xb0
+    c38c:      	ldr	x0, [x0]
+		000000000000c38c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_auth_map
+    c390:      	blr	x8
+    c394:      	cbz	x0, 0xc62c <tail_ipv4_policy+0x18cc>
+    c398:      	mov	w8, #0x5                // =5
+    c39c:      	mov	x21, x0
+    c3a0:      	blr	x8
+    c3a4:      	str	wzr, [sp, #0x70]
+    c3a8:      	lsr	x22, x0, #9
+    c3ac:      	mov	w8, #0x1                // =1
+    c3b0:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c3b0:  R_AARCH64_ADR_GOT_PAGE	cilium_runtime_config
+    c3b4:      	add	x1, sp, #0x70
+    c3b8:      	ldr	x0, [x0]
+		000000000000c3b8:  R_AARCH64_LD64_GOT_LO12_NC	cilium_runtime_config
+    c3bc:      	blr	x8
+    c3c0:      	cbz	x0, 0xc618 <tail_ipv4_policy+0x18b8>
+    c3c4:      	ldr	x8, [x0]
+    c3c8:      	ldr	x9, [x21]
+    c3cc:      	add	x8, x8, x22
+    c3d0:      	cmp	x8, x9
+    c3d4:      	b.hs	0xc62c <tail_ipv4_policy+0x18cc>
+    c3d8:      	mov	w0, wzr
+    c3dc:      	b	0xc668 <tail_ipv4_policy+0x1908>
+    c3e0:      	ldr	w29, [sp, #0x48]
+    c3e4:      	ldr	w21, [sp, #0x58]
+    c3e8:      	mov	w13, wzr
+    c3ec:      	mov	w0, #-0xbd              // =-189
+    c3f0:      	mov	w22, w24
+    c3f4:      	mov	w11, w25
+    c3f8:      	ldr	w12, [sp, #0x2c]
+    c3fc:      	mov	w10, #0x1               // =1
+    c400:      	b	0xb28c <tail_ipv4_policy+0x52c>
+    c404:      	cmp	w24, #0xbf
+    c408:      	b.hi	0xc424 <tail_ipv4_policy+0x16c4>
+    c40c:      	mov	w9, #0x18               // =24
+    c410:      	sub	w8, w9, w8
+    c414:      	mov	w9, #0xffff             // =65535
+    c418:      	lsl	w8, w9, w8
+    c41c:      	rev	w8, w8
+    c420:      	and	w25, w25, w8, lsr #16
+    c424:      	strb	w28, [sp, #0xb9]
+    c428:      	strh	w25, [sp, #0xba]
+    c42c:      	mov	w8, #0x1                // =1
+    c430:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c430:  R_AARCH64_ADR_GOT_PAGE	cilium_policystats
+    c434:      	add	x1, sp, #0xb0
+    c438:      	ldr	x0, [x0]
+		000000000000c438:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policystats
+    c43c:      	blr	x8
+    c440:      	cbz	x0, 0xc554 <tail_ipv4_policy+0x17f4>
+    c444:      	ldaxr	x8, [x0]
+    c448:      	add	x8, x8, #0x1
+    c44c:      	stlxr	w9, x8, [x0]
+    c450:      	cbnz	w9, 0xc444 <tail_ipv4_policy+0x16e4>
+    c454:      	add	x8, x0, #0x8
+    c458:      	ldaxr	x9, [x8]
+    c45c:      	add	x9, x9, x29
+    c460:      	stlxr	w10, x9, [x8]
+    c464:      	cbnz	w10, 0xc458 <tail_ipv4_policy+0x16f8>
+    c468:      	b	0xc578 <tail_ipv4_policy+0x1818>
+    c46c:      	mov	w29, wzr
+    c470:      	mov	w25, #0x20              // =32
+    c474:      	mov	w28, #0x6               // =6
+    c478:      	b	0xc498 <tail_ipv4_policy+0x1738>
+    c47c:      	mov	w29, wzr
+    c480:      	mov	w25, wzr
+    c484:      	mov	w28, #0x2               // =2
+    c488:      	b	0xc498 <tail_ipv4_policy+0x1738>
+    c48c:      	mov	w28, wzr
+    c490:      	mov	w25, wzr
+    c494:      	mov	w29, #0x1               // =1
+    c498:      	ldrh	w10, [x24]
+    c49c:      	cbz	w10, 0xc520 <tail_ipv4_policy+0x17c0>
+    c4a0:      	ldrh	w20, [x20, #0x8]
+    c4a4:      	mov	w9, #-0x8e              // =-142
+    c4a8:      	cmp	w8, #0x10
+    c4ac:      	b.gt	0xc4c4 <tail_ipv4_policy+0x1764>
+    c4b0:      	cmp	w8, #0x1
+    c4b4:      	b.eq	0xc520 <tail_ipv4_policy+0x17c0>
+    c4b8:      	cmp	w8, #0x6
+    c4bc:      	b.eq	0xc4d4 <tail_ipv4_policy+0x1774>
+    c4c0:      	b	0xc244 <tail_ipv4_policy+0x14e4>
+    c4c4:      	cmp	w8, #0x3a
+    c4c8:      	b.eq	0xc520 <tail_ipv4_policy+0x17c0>
+    c4cc:      	cmp	w8, #0x11
+    c4d0:      	b.ne	0xc244 <tail_ipv4_policy+0x14e4>
+    c4d4:      	cmp	w10, w20
+    c4d8:      	b.eq	0xc520 <tail_ipv4_policy+0x17c0>
+    c4dc:      	strh	w10, [sp, #0xc0]
+    c4e0:      	mov	w8, #0x9                // =9
+    c4e4:      	add	x2, sp, #0xc0
+    c4e8:      	mov	x0, x19
+    c4ec:      	mov	w1, w21
+    c4f0:      	mov	w3, #0x2                // =2
+    c4f4:      	mov	w4, wzr
+    c4f8:      	blr	x8
+    c4fc:      	tbnz	w0, #0x1f, 0xc5f4 <tail_ipv4_policy+0x1894>
+    c500:      	ldrh	w3, [sp, #0xc0]
+    c504:      	mov	w8, #0xb                // =11
+    c508:      	add	w1, w28, w21
+    c50c:      	orr	w4, w25, #0x2
+    c510:      	mov	x0, x19
+    c514:      	mov	w2, w20
+    c518:      	blr	x8
+    c51c:      	tbnz	w0, #0x1f, 0xc544 <tail_ipv4_policy+0x17e4>
+    c520:      	tbnz	w29, #0x0, 0xc238 <tail_ipv4_policy+0x14d8>
+    c524:      	mov	w8, #0xb                // =11
+    c528:      	add	w1, w28, w21
+    c52c:      	orr	w4, w25, #0x10
+    c530:      	mov	x0, x19
+    c534:      	mov	w2, wzr
+    c538:      	mov	w3, w22
+    c53c:      	blr	x8
+    c540:      	tbz	w0, #0x1f, 0xc238 <tail_ipv4_policy+0x14d8>
+    c544:      	mov	w9, #-0x9a              // =-154
+    c548:      	b	0xc244 <tail_ipv4_policy+0x14e4>
+    c54c:      	mov	w0, #-0xc5              // =-197
+    c550:      	b	0xc668 <tail_ipv4_policy+0x1908>
+    c554:      	mov	w8, #0x1                // =1
+    c558:      	adrp	x0, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c558:  R_AARCH64_ADR_GOT_PAGE	cilium_policystats
+    c55c:      	add	x1, sp, #0xb0
+    c560:      	stp	x8, x29, [sp, #0x70]
+    c564:      	mov	w8, #0x2                // =2
+    c568:      	add	x2, sp, #0x70
+    c56c:      	mov	w3, #0x1                // =1
+    c570:      	ldr	x0, [x0]
+		000000000000c570:  R_AARCH64_LD64_GOT_LO12_NC	cilium_policystats
+    c574:      	blr	x8
+    c578:      	ldrh	w9, [x22, #0x2]
+    c57c:      	ldr	w25, [x22, #0x8]
+    c580:      	cmp	w24, #0x48
+    c584:      	mov	w8, #0x3                // =3
+    c588:      	mov	w10, #0x6               // =6
+    c58c:      	csel	w8, w10, w8, lo
+    c590:      	cmp	w24, #0x8
+    c594:      	mov	w10, #0x4               // =4
+    c598:      	csel	w8, w10, w8, lo
+    c59c:      	str	w8, [sp, #0x2c]
+    c5a0:      	tbnz	w9, #0x0, 0xc108 <tail_ipv4_policy+0x13a8>
+    c5a4:      	ldrh	w24, [x22]
+    c5a8:      	lsr	w8, w9, #8
+    c5ac:      	cbz	x21, 0xc5d4 <tail_ipv4_policy+0x1874>
+    c5b0:      	tbnz	w9, #0xf, 0xc5d4 <tail_ipv4_policy+0x1874>
+    c5b4:      	ldr	w9, [x21, #0x4]
+    c5b8:      	ldr	w10, [x22, #0x4]
+    c5bc:      	cmp	w9, w10
+    c5c0:      	b.ne	0xc5d4 <tail_ipv4_policy+0x1874>
+    c5c4:      	ldrh	w9, [x21, #0x2]
+    c5c8:      	ubfx	w10, w9, #8, #7
+    c5cc:      	cmp	w10, w8
+    c5d0:      	b.hi	0xc698 <tail_ipv4_policy+0x1938>
+    c5d4:      	ands	w28, w8, #0x7f
+    c5d8:      	b.ne	0xc2e8 <tail_ipv4_policy+0x1588>
+    c5dc:      	ldr	w29, [sp, #0x48]
+    c5e0:      	ldr	w21, [sp, #0x58]
+    c5e4:      	mov	w22, w24
+    c5e8:      	mov	w11, w25
+    c5ec:      	ldr	w12, [sp, #0x2c]
+    c5f0:      	b	0xb268 <tail_ipv4_policy+0x508>
+    c5f4:      	mov	w9, #-0x8d              // =-141
+    c5f8:      	b	0xc244 <tail_ipv4_policy+0x14e4>
+    c5fc:      	cmp	w24, #0x0
+    c600:      	mov	w8, #-0x85              // =-133
+    c604:      	mov	w9, #-0x9d              // =-157
+    c608:      	str	wzr, [sp, #0x2c]
+    c60c:      	mov	w25, wzr
+    c610:      	csel	w0, w9, w8, ne
+    c614:      	b	0xc10c <tail_ipv4_policy+0x13ac>
+    c618:      	mov	x8, xzr
+    c61c:      	ldr	x9, [x21]
+    c620:      	add	x8, xzr, x22
+    c624:      	cmp	x8, x9
+    c628:      	b.lo	0xc3d8 <tail_ipv4_policy+0x1678>
+    c62c:      	mov	w8, #0x2                // =2
+    c630:      	adrp	x1, 0xc000 <tail_ipv4_policy+0x12a0>
+		000000000000c630:  R_AARCH64_ADR_GOT_PAGE	cilium_signals
+    c634:      	add	x3, sp, #0x70
+    c638:      	str	w8, [sp, #0x70]
+    c63c:      	ldr	x8, [sp, #0xb0]
+    c640:      	mov	x0, x19
+    c644:      	mov	w2, #-0x1               // =-1
+    c648:      	mov	w4, #0x10               // =16
+    c64c:      	stur	x8, [sp, #0x74]
+    c650:      	ldr	w8, [sp, #0xb8]
+    c654:      	str	w8, [sp, #0x7c]
+    c658:      	mov	w8, #0x19               // =25
+    c65c:      	ldr	x1, [x1]
+		000000000000c65c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_signals
+    c660:      	blr	x8
+    c664:      	mov	w0, #-0xbd              // =-189
+    c668:      	ldr	w29, [sp, #0x48]
+    c66c:      	ldr	w21, [sp, #0x58]
+    c670:      	mov	w22, w24
+    c674:      	mov	w11, w25
+    c678:      	ldr	w12, [sp, #0x2c]
+    c67c:      	ldr	w8, [sp, #0x50]
+    c680:      	cmp	w0, #0x0
+    c684:      	mov	w13, w28
+    c688:      	cset	w10, ne
+    c68c:      	cmp	w8, #0x1
+    c690:      	b.eq	0xb288 <tail_ipv4_policy+0x528>
+    c694:      	b	0xb28c <tail_ipv4_policy+0x52c>
+    c698:      	lsr	w8, w9, #8
+    c69c:      	ands	w28, w8, #0x7f
+    c6a0:      	b.eq	0xc5dc <tail_ipv4_policy+0x187c>
+    c6a4:      	b	0xc2e8 <tail_ipv4_policy+0x1588>
+    c6a8:      	nop
+    c6ac:      	nop

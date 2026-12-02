@@ -1,0 +1,2158 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/tetragon/bpf_generic_kprobe_v61.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000007000 <generic_kprobe_process_filter>:
+    7000:      	sub	sp, sp, #0x120
+    7004:      	str	x29, [sp, #0xc0]
+    7008:      	stp	x30, x28, [sp, #0xd0]
+    700c:      	stp	x27, x25, [sp, #0xe0]
+    7010:      	stp	x24, x23, [sp, #0xf0]
+    7014:      	stp	x22, x21, [sp, #0x100]
+    7018:      	stp	x20, x19, [sp, #0x110]
+    701c:      	mov	x22, x0
+    7020:      	str	wzr, [sp, #0x48]
+    7024:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007024:  R_AARCH64_ADR_GOT_PAGE	process_call_heap
+    7028:      	mov	w8, #0x1                // =1
+    702c:      	ldr	x0, [x0]
+		000000000000702c:  R_AARCH64_LD64_GOT_LO12_NC	process_call_heap
+    7030:      	add	x9, sp, #0x48
+    7034:      	add	x1, sp, #0x48
+    7038:      	blr	x8
+    703c:      	cbz	x0, 0x8f8c <generic_kprobe_process_filter+0x1f8c>
+    7040:      	mov	w8, #0x5ec0             // =24256
+    7044:      	mov	x20, x0
+    7048:      	add	x28, x0, x8
+    704c:      	mov	w8, #0x23               // =35
+    7050:      	blr	x8
+    7054:      	str	x0, [sp, #0x60]
+    7058:      	add	x8, x0, #0x8d4
+    705c:      	mov	w9, #0x4                // =4
+    7060:      	mov	w10, #0x71              // =113
+    7064:      	add	x11, sp, #0xc8
+    7068:      	add	x0, sp, #0xc8
+    706c:      	mov	w1, #0x4                // =4
+    7070:      	ldr	x8, [sp, #0x60]
+    7074:      	add	x2, x8, #0x8d4
+    7078:      	blr	x10
+    707c:      	ldr	w8, [sp, #0xc8]
+    7080:      	adrp	x19, 0x7000 <generic_kprobe_process_filter>
+		0000000000007080:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7084:      	add	x9, sp, #0xb0
+    7088:      	add	x1, sp, #0xb0
+    708c:      	str	w8, [sp, #0xb0]
+    7090:      	mov	w8, #0x1                // =1
+    7094:      	ldr	x19, [x19]
+		0000000000007094:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7098:      	mov	x0, x19
+    709c:      	blr	x8
+    70a0:      	cbz	x0, 0x70b0 <generic_kprobe_process_filter+0xb0>
+    70a4:      	ldr	x8, [x0, #0x8]
+    70a8:      	mov	x21, x0
+    70ac:      	cbnz	x8, 0x7b48 <generic_kprobe_process_filter+0xb48>
+    70b0:      	ldr	x8, [sp, #0x60]
+    70b4:      	mov	w9, #0x8                // =8
+    70b8:      	mov	w10, #0x71              // =113
+    70bc:      	add	x11, sp, #0x60
+    70c0:      	add	x0, sp, #0x60
+    70c4:      	mov	w1, #0x8                // =8
+    70c8:      	add	x8, x8, #0x8e0
+    70cc:      	ldr	x8, [sp, #0x60]
+    70d0:      	add	x2, x8, #0x8e0
+    70d4:      	blr	x10
+    70d8:      	ldr	x8, [sp, #0x60]
+    70dc:      	cbz	x8, 0x7258 <generic_kprobe_process_filter+0x258>
+    70e0:      	add	x8, x8, #0x8d4
+    70e4:      	mov	w9, #0x4                // =4
+    70e8:      	mov	w10, #0x71              // =113
+    70ec:      	add	x11, sp, #0xc8
+    70f0:      	ldr	x8, [sp, #0x60]
+    70f4:      	add	x0, sp, #0xc8
+    70f8:      	mov	w1, #0x4                // =4
+    70fc:      	add	x2, x8, #0x8d4
+    7100:      	blr	x10
+    7104:      	ldr	w8, [sp, #0xc8]
+    7108:      	add	x9, sp, #0xb0
+    710c:      	add	x1, sp, #0xb0
+    7110:      	mov	x0, x19
+    7114:      	str	w8, [sp, #0xb0]
+    7118:      	mov	w8, #0x1                // =1
+    711c:      	blr	x8
+    7120:      	cbz	x0, 0x7130 <generic_kprobe_process_filter+0x130>
+    7124:      	ldr	x8, [x0, #0x8]
+    7128:      	mov	x21, x0
+    712c:      	cbnz	x8, 0x7b48 <generic_kprobe_process_filter+0xb48>
+    7130:      	ldr	x8, [sp, #0x60]
+    7134:      	mov	w9, #0x8                // =8
+    7138:      	mov	w10, #0x71              // =113
+    713c:      	add	x11, sp, #0x60
+    7140:      	add	x0, sp, #0x60
+    7144:      	mov	w1, #0x8                // =8
+    7148:      	add	x8, x8, #0x8e0
+    714c:      	ldr	x8, [sp, #0x60]
+    7150:      	add	x2, x8, #0x8e0
+    7154:      	blr	x10
+    7158:      	ldr	x8, [sp, #0x60]
+    715c:      	cbz	x8, 0x7258 <generic_kprobe_process_filter+0x258>
+    7160:      	add	x8, x8, #0x8d4
+    7164:      	mov	w9, #0x4                // =4
+    7168:      	mov	w10, #0x71              // =113
+    716c:      	add	x11, sp, #0xc8
+    7170:      	ldr	x8, [sp, #0x60]
+    7174:      	add	x0, sp, #0xc8
+    7178:      	mov	w1, #0x4                // =4
+    717c:      	add	x2, x8, #0x8d4
+    7180:      	blr	x10
+    7184:      	ldr	w8, [sp, #0xc8]
+    7188:      	add	x9, sp, #0xb0
+    718c:      	add	x1, sp, #0xb0
+    7190:      	mov	x0, x19
+    7194:      	str	w8, [sp, #0xb0]
+    7198:      	mov	w8, #0x1                // =1
+    719c:      	blr	x8
+    71a0:      	cbz	x0, 0x71b0 <generic_kprobe_process_filter+0x1b0>
+    71a4:      	ldr	x8, [x0, #0x8]
+    71a8:      	mov	x21, x0
+    71ac:      	cbnz	x8, 0x7b48 <generic_kprobe_process_filter+0xb48>
+    71b0:      	ldr	x8, [sp, #0x60]
+    71b4:      	mov	w9, #0x8                // =8
+    71b8:      	mov	w10, #0x71              // =113
+    71bc:      	add	x11, sp, #0x60
+    71c0:      	add	x0, sp, #0x60
+    71c4:      	mov	w1, #0x8                // =8
+    71c8:      	add	x8, x8, #0x8e0
+    71cc:      	ldr	x8, [sp, #0x60]
+    71d0:      	add	x2, x8, #0x8e0
+    71d4:      	blr	x10
+    71d8:      	ldr	x8, [sp, #0x60]
+    71dc:      	cbz	x8, 0x7258 <generic_kprobe_process_filter+0x258>
+    71e0:      	add	x8, x8, #0x8d4
+    71e4:      	mov	w9, #0x4                // =4
+    71e8:      	mov	w10, #0x71              // =113
+    71ec:      	add	x11, sp, #0xc8
+    71f0:      	ldr	x8, [sp, #0x60]
+    71f4:      	add	x0, sp, #0xc8
+    71f8:      	mov	w1, #0x4                // =4
+    71fc:      	add	x2, x8, #0x8d4
+    7200:      	blr	x10
+    7204:      	ldr	w8, [sp, #0xc8]
+    7208:      	add	x9, sp, #0xb0
+    720c:      	add	x1, sp, #0xb0
+    7210:      	mov	x0, x19
+    7214:      	str	w8, [sp, #0xb0]
+    7218:      	mov	w8, #0x1                // =1
+    721c:      	blr	x8
+    7220:      	cbz	x0, 0x7230 <generic_kprobe_process_filter+0x230>
+    7224:      	ldr	x8, [x0, #0x8]
+    7228:      	mov	x21, x0
+    722c:      	cbnz	x8, 0x7b48 <generic_kprobe_process_filter+0xb48>
+    7230:      	ldr	x8, [sp, #0x60]
+    7234:      	mov	w9, #0x8                // =8
+    7238:      	mov	w10, #0x71              // =113
+    723c:      	add	x11, sp, #0x60
+    7240:      	add	x0, sp, #0x60
+    7244:      	mov	w1, #0x8                // =8
+    7248:      	add	x8, x8, #0x8e0
+    724c:      	ldr	x8, [sp, #0x60]
+    7250:      	add	x2, x8, #0x8e0
+    7254:      	blr	x10
+    7258:      	mov	w8, #0x23               // =35
+    725c:      	blr	x8
+    7260:      	add	x2, x0, #0x8d4
+    7264:      	mov	w8, #0x4                // =4
+    7268:      	add	x9, sp, #0x60
+    726c:      	mov	w10, #0x71              // =113
+    7270:      	mov	x24, x0
+    7274:      	add	x0, sp, #0x60
+    7278:      	mov	w1, #0x4                // =4
+    727c:      	mov	w19, #0x71              // =113
+    7280:      	blr	x10
+    7284:      	ldr	w8, [sp, #0x60]
+    7288:      	mov	x21, x28
+    728c:      	str	w8, [x21, #0x50]!
+    7290:      	mov	w8, #0x7d               // =125
+    7294:      	blr	x8
+    7298:      	str	x0, [x20, #0x5f18]
+    729c:      	str	wzr, [x21, #0x10]
+    72a0:      	add	x2, x24, #0x60
+    72a4:      	mov	w8, #0x8                // =8
+    72a8:      	add	x9, sp, #0xb0
+    72ac:      	add	x0, sp, #0xb0
+    72b0:      	str	xzr, [x20, #0x5f28]
+    72b4:      	str	x21, [sp, #0x40]
+    72b8:      	mov	w1, #0x8                // =8
+    72bc:      	str	wzr, [x21, #0x20]
+    72c0:      	blr	x19
+    72c4:      	ldr	x8, [sp, #0xb0]
+    72c8:      	cbz	x8, 0x7338 <generic_kprobe_process_filter+0x338>
+    72cc:      	add	x8, x8, #0x4
+    72d0:      	mov	w9, #0x4                // =4
+    72d4:      	mov	w10, #0x71              // =113
+    72d8:      	add	x11, sp, #0xc8
+    72dc:      	ldr	x8, [sp, #0xb0]
+    72e0:      	add	x0, sp, #0xc8
+    72e4:      	mov	w1, #0x4                // =4
+    72e8:      	add	x2, x8, #0x4
+    72ec:      	blr	x10
+    72f0:      	ldr	w8, [sp, #0xc8]
+    72f4:      	cbz	w8, 0x7338 <generic_kprobe_process_filter+0x338>
+    72f8:      	ldr	x9, [sp, #0xb0]
+    72fc:      	lsl	w8, w8, #4
+    7300:      	mov	w10, #0x71              // =113
+    7304:      	add	x11, sp, #0x60
+    7308:      	add	x0, sp, #0x60
+    730c:      	mov	w1, #0x10               // =16
+    7310:      	add	x8, x9, x8
+    7314:      	mov	w9, #0x10               // =16
+    7318:      	add	x8, x8, #0x80
+    731c:      	ldr	w9, [sp, #0xc8]
+    7320:      	ldr	x8, [sp, #0xb0]
+    7324:      	lsl	w9, w9, #4
+    7328:      	add	x8, x8, x9
+    732c:      	add	x2, x8, #0x80
+    7330:      	blr	x10
+    7334:      	ldr	w8, [sp, #0x60]
+    7338:      	mov	w9, #0x5f60             // =24416
+    733c:      	str	w8, [x28, #0x74]
+    7340:      	add	x12, x20, x9
+    7344:      	cbz	x24, 0x737c <generic_kprobe_process_filter+0x37c>
+    7348:      	ldr	x9, [x24, #0xae0]
+    734c:      	cbz	x9, 0x7394 <generic_kprobe_process_filter+0x394>
+    7350:      	ldr	x10, [x9, #0x40]
+    7354:      	str	x10, [x20, #0x5f68]
+    7358:      	ldr	x10, [x9, #0x30]
+    735c:      	str	x10, [x20, #0x5f70]
+    7360:      	ldr	x9, [x9, #0x38]
+    7364:      	str	x9, [x12]
+    7368:      	ldr	x9, [x24, #0xb50]
+    736c:      	ldr	x11, [x24, #0x938]
+    7370:      	ldr	x10, [x24, #0x858]
+    7374:      	cbnz	x10, 0x73b0 <generic_kprobe_process_filter+0x3b0>
+    7378:      	b	0x73b4 <generic_kprobe_process_filter+0x3b4>
+    737c:      	mov	x9, xzr
+    7380:      	mov	x11, xzr
+    7384:      	mov	x10, xzr
+    7388:      	stp	xzr, xzr, [x12, #0x8]
+    738c:      	str	xzr, [x12]
+    7390:      	b	0x73b4 <generic_kprobe_process_filter+0x3b4>
+    7394:      	str	xzr, [x20, #0x5f70]
+    7398:      	str	xzr, [x20, #0x5f68]
+    739c:      	str	x9, [x12]
+    73a0:      	ldr	x9, [x24, #0xb50]
+    73a4:      	ldr	x11, [x24, #0x938]
+    73a8:      	ldr	x10, [x24, #0x858]
+    73ac:      	cbz	x10, 0x73b4 <generic_kprobe_process_filter+0x3b4>
+    73b0:      	ldr	x10, [x10, #0x520]
+    73b4:      	mov	x12, x28
+    73b8:      	str	xzr, [x12, #0x78]!
+    73bc:      	stp	xzr, xzr, [x12, #0x18]
+    73c0:      	stp	xzr, xzr, [x12, #0x8]
+    73c4:      	cbz	x9, 0x7474 <generic_kprobe_process_filter+0x474>
+    73c8:      	ldr	x13, [x9, #0x8]
+    73cc:      	cbz	x13, 0x73d8 <generic_kprobe_process_filter+0x3d8>
+    73d0:      	ldr	w13, [x13, #0x218]
+    73d4:      	str	w13, [x12]
+    73d8:      	ldr	x12, [x9, #0x10]
+    73dc:      	cbz	x12, 0x73e8 <generic_kprobe_process_filter+0x3e8>
+    73e0:      	ldr	w12, [x12, #0x4d8]
+    73e4:      	str	w12, [x28, #0x7c]
+    73e8:      	ldr	x12, [x9, #0x18]
+    73ec:      	cbz	x12, 0x73f8 <generic_kprobe_process_filter+0x3f8>
+    73f0:      	ldr	w12, [x12, #0x58]
+    73f4:      	str	w12, [x28, #0x80]
+    73f8:      	cbz	x11, 0x7418 <generic_kprobe_process_filter+0x418>
+    73fc:      	ldr	w12, [x11, #0x4]
+    7400:      	tbnz	w12, #0x1f, 0x7418 <generic_kprobe_process_filter+0x418>
+    7404:      	add	x11, x11, x12, lsl #4
+    7408:      	ldr	x11, [x11, #0x88]
+    740c:      	cbz	x11, 0x7418 <generic_kprobe_process_filter+0x418>
+    7410:      	ldr	w11, [x11, #0x158]
+    7414:      	str	w11, [x28, #0x84]
+    7418:      	ldr	x11, [x9, #0x20]
+    741c:      	cbz	x11, 0x7428 <generic_kprobe_process_filter+0x428>
+    7420:      	ldr	w11, [x11, #0x158]
+    7424:      	str	w11, [x28, #0x88]
+    7428:      	ldr	x11, [x9, #0x28]
+    742c:      	cbz	x11, 0x7438 <generic_kprobe_process_filter+0x438>
+    7430:      	ldr	w11, [x11, #0x118]
+    7434:      	str	w11, [x28, #0x8c]
+    7438:      	ldr	x11, [x9, #0x30]
+    743c:      	cbz	x11, 0x7448 <generic_kprobe_process_filter+0x448>
+    7440:      	ldr	w11, [x11, #0x98]
+    7444:      	str	w11, [x28, #0x90]
+    7448:      	ldr	x11, [x9, #0x38]
+    744c:      	cbz	x11, 0x7458 <generic_kprobe_process_filter+0x458>
+    7450:      	ldr	w11, [x11, #0x98]
+    7454:      	str	w11, [x28, #0x94]
+    7458:      	ldr	x9, [x9, #0x40]
+    745c:      	cbz	x9, 0x7468 <generic_kprobe_process_filter+0x468>
+    7460:      	ldr	w9, [x9, #0x58]
+    7464:      	str	w9, [x28, #0x98]
+    7468:      	cbz	x10, 0x7474 <generic_kprobe_process_filter+0x474>
+    746c:      	ldr	w9, [x10, #0x158]
+    7470:      	str	w9, [x28, #0x9c]
+    7474:      	cmp	w8, #0x1
+    7478:      	b.ne	0x7488 <generic_kprobe_process_filter+0x488>
+    747c:      	ldr	w8, [x28, #0x70]
+    7480:      	orr	w8, w8, #0x2000000
+    7484:      	str	w8, [x28, #0x70]
+    7488:      	add	x0, x28, #0xb8
+    748c:      	mov	w1, wzr
+    7490:      	mov	w2, #0x308              // =776
+    7494:      	bl	0x7494 <generic_kprobe_process_filter+0x494>
+		0000000000007494:  R_AARCH64_CALL26	memset
+    7498:      	mov	w8, #0x6290             // =25232
+    749c:      	add	x2, x24, #0x858
+    74a0:      	mov	w19, #0x8               // =8
+    74a4:      	mov	w9, #0x71               // =113
+    74a8:      	add	x0, sp, #0xb0
+    74ac:      	mov	w1, #0x8                // =8
+    74b0:      	mov	w21, #0x71              // =113
+    74b4:      	add	x23, x20, x8
+    74b8:      	add	x8, sp, #0xb0
+    74bc:      	blr	x9
+    74c0:      	ldr	x8, [sp, #0xb0]
+    74c4:      	add	x9, sp, #0x60
+    74c8:      	add	x0, sp, #0x60
+    74cc:      	mov	w1, #0x8                // =8
+    74d0:      	add	x8, x8, #0x528
+    74d4:      	ldr	x8, [sp, #0xb0]
+    74d8:      	add	x2, x8, #0x528
+    74dc:      	blr	x21
+    74e0:      	str	wzr, [sp, #0x4c]
+    74e4:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		00000000000074e4:  R_AARCH64_ADR_GOT_PAGE	buffer_heap_map
+    74e8:      	ldr	x21, [sp, #0x60]
+    74ec:      	mov	w8, #0x1                // =1
+    74f0:      	add	x9, sp, #0x4c
+    74f4:      	add	x1, sp, #0x4c
+    74f8:      	ldr	x0, [x0]
+		00000000000074f8:  R_AARCH64_LD64_GOT_LO12_NC	buffer_heap_map
+    74fc:      	blr	x8
+    7500:      	cbz	x0, 0x79a4 <generic_kprobe_process_filter+0x9a4>
+    7504:      	mov	w8, #0x1000             // =4096
+    7508:      	stp	x23, x22, [sp, #0x28]
+    750c:      	mov	x24, x0
+    7510:      	add	x22, x0, #0x1, lsl #12  // =0x1000
+    7514:      	str	x28, [sp, #0x38]
+    7518:      	str	w8, [x28, #0x550]
+    751c:      	mov	w8, #0x23               // =35
+    7520:      	blr	x8
+    7524:      	add	x2, x0, #0xb30
+    7528:      	mov	w28, #0x8               // =8
+    752c:      	add	x8, sp, #0x50
+    7530:      	mov	w9, #0x4                // =4
+    7534:      	add	x0, sp, #0x50
+    7538:      	mov	w1, #0x8                // =8
+    753c:      	mov	w29, #0x4               // =4
+    7540:      	blr	x9
+    7544:      	ldr	x19, [sp, #0x50]
+    7548:      	add	x25, x21, #0x48
+    754c:      	add	x8, sp, #0x58
+    7550:      	mov	w9, #0x4                // =4
+    7554:      	add	x0, sp, #0x58
+    7558:      	mov	w1, #0x8                // =8
+    755c:      	mov	x2, x25
+    7560:      	blr	x9
+    7564:      	ldr	x27, [sp, #0x58]
+    7568:      	add	x23, sp, #0x60
+    756c:      	add	x0, sp, #0x60
+    7570:      	mov	w1, #0x8                // =8
+    7574:      	add	x2, x27, #0x10
+    7578:      	blr	x29
+    757c:      	ldr	x8, [sp, #0x60]
+    7580:      	cbz	x8, 0x77a8 <generic_kprobe_process_filter+0x7a8>
+    7584:      	ldr	x8, [sp, #0x38]
+    7588:      	stp	xzr, xzr, [sp, #0x60]
+    758c:      	add	x28, x19, #0x18
+    7590:      	add	x2, x19, #0x20
+    7594:      	mov	w19, #0x8               // =8
+    7598:      	add	x0, sp, #0x60
+    759c:      	stp	x24, xzr, [sp, #0x70]
+    75a0:      	mov	w1, #0x8                // =8
+    75a4:      	add	x27, x21, #0x40
+    75a8:      	add	x29, x23, #0x8
+    75ac:      	add	x24, x23, #0x18
+    75b0:      	add	x21, x23, #0x20
+    75b4:      	stp	xzr, xzr, [sp, #0x80]
+    75b8:      	str	x22, [sp, #0x90]
+    75bc:      	str	x22, [sp, #0x20]
+    75c0:      	mov	w22, #0x4               // =4
+    75c4:      	ldr	w8, [x8, #0x550]
+    75c8:      	strb	wzr, [sp, #0x9c]
+    75cc:      	str	w8, [sp, #0x98]
+    75d0:      	mov	w8, #0x4                // =4
+    75d4:      	blr	x8
+    75d8:      	mov	w8, #0x4                // =4
+    75dc:      	mov	x0, x29
+    75e0:      	mov	w1, #0x8                // =8
+    75e4:      	mov	x2, x28
+    75e8:      	blr	x8
+    75ec:      	mov	w8, #0x4                // =4
+    75f0:      	mov	x0, x24
+    75f4:      	mov	w1, #0x8                // =8
+    75f8:      	mov	x2, x25
+    75fc:      	blr	x8
+    7600:      	mov	x0, x21
+    7604:      	mov	w1, #0x8                // =8
+    7608:      	mov	x2, x27
+    760c:      	blr	x22
+    7610:      	ldr	x8, [sp, #0x80]
+    7614:      	sub	x8, x8, #0x20
+    7618:      	str	x8, [sp, #0x88]
+    761c:      	adrp	x8, 0x7000 <generic_kprobe_process_filter>
+		000000000000761c:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    7620:      	ldr	x8, [x8]
+		0000000000007620:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    7624:      	ldrb	w8, [x8]
+    7628:      	cbz	w8, 0x77f8 <generic_kprobe_process_filter+0x7f8>
+    762c:      	mov	w21, #0x800             // =2048
+    7630:      	mov	w27, #0x8               // =8
+    7634:      	add	x28, sp, #0xa0
+    7638:      	add	x29, sp, #0xc8
+    763c:      	b	0x768c <generic_kprobe_process_filter+0x68c>
+    7640:      	add	x2, x23, #0x10
+    7644:      	mov	w8, #0x4                // =4
+    7648:      	add	x0, sp, #0xc8
+    764c:      	mov	w1, #0x8                // =8
+    7650:      	blr	x8
+    7654:      	ldr	x8, [sp, #0x88]
+    7658:      	ldr	x9, [sp, #0xc8]
+    765c:      	cmp	x8, x9
+    7660:      	b.eq	0x786c <generic_kprobe_process_filter+0x86c>
+    7664:      	add	x2, x23, #0x18
+    7668:      	mov	w8, #0x4                // =4
+    766c:      	mov	x0, x24
+    7670:      	mov	w1, #0x8                // =8
+    7674:      	blr	x8
+    7678:      	ldr	x8, [sp, #0xc8]
+    767c:      	add	x9, x8, #0x20
+    7680:      	stp	x9, x8, [sp, #0x80]
+    7684:      	subs	w21, w21, #0x1
+    7688:      	b.eq	0x781c <generic_kprobe_process_filter+0x81c>
+    768c:      	ldp	x19, x2, [sp, #0x78]
+    7690:      	ldp	x8, x9, [sp, #0x60]
+    7694:      	cmp	x19, x8
+    7698:      	ccmp	x2, x9, #0x0, eq
+    769c:      	b.eq	0x786c <generic_kprobe_process_filter+0x86c>
+    76a0:      	ldr	x23, [sp, #0x88]
+    76a4:      	mov	w8, #0x4                // =4
+    76a8:      	add	x0, sp, #0xa0
+    76ac:      	mov	w1, #0x8                // =8
+    76b0:      	blr	x8
+    76b4:      	ldr	x8, [sp, #0xa0]
+    76b8:      	cmp	x19, x8
+    76bc:      	b.eq	0x7640 <generic_kprobe_process_filter+0x640>
+    76c0:      	add	x25, x19, #0x18
+    76c4:      	mov	w8, #0x4                // =4
+    76c8:      	add	x0, sp, #0xc8
+    76cc:      	mov	w1, #0x8                // =8
+    76d0:      	mov	x2, x25
+    76d4:      	blr	x8
+    76d8:      	ldr	x8, [sp, #0xc8]
+    76dc:      	cmp	x8, x19
+    76e0:      	b.eq	0x7640 <generic_kprobe_process_filter+0x640>
+    76e4:      	mov	w8, #0x4                // =4
+    76e8:      	add	x9, sp, #0xa8
+    76ec:      	add	x0, sp, #0xa8
+    76f0:      	mov	w1, #0x8                // =8
+    76f4:      	mov	x2, x25
+    76f8:      	blr	x8
+    76fc:      	add	x2, x19, #0x20
+    7700:      	mov	w8, #0x4                // =4
+    7704:      	mov	w9, #0x10               // =16
+    7708:      	add	x10, sp, #0xb0
+    770c:      	add	x0, sp, #0xb0
+    7710:      	mov	w1, #0x10               // =16
+    7714:      	blr	x8
+    7718:      	ldr	w19, [sp, #0xb4]
+    771c:      	ldr	x8, [sp, #0x70]
+    7720:      	ldr	x10, [sp, #0x90]
+    7724:      	sub	x12, x10, x8
+    7728:      	ldr	w23, [sp, #0x98]
+    772c:      	subs	w10, w19, w23
+    7730:      	ldr	x9, [sp, #0xb8]
+    7734:      	csel	w10, wzr, w10, lo
+    7738:      	cmp	w23, w19
+    773c:      	csel	w11, w23, w19, lo
+    7740:      	cinc	w13, w11, hi
+    7744:      	sub	w14, w23, w13
+    7748:      	subs	x12, x12, x13
+    774c:      	str	w14, [sp, #0x98]
+    7750:      	b.lo	0x781c <generic_kprobe_process_filter+0x81c>
+    7754:      	cmp	x12, #0xfff
+    7758:      	b.hi	0x781c <generic_kprobe_process_filter+0x81c>
+    775c:      	cmp	w23, w19
+    7760:      	b.ls	0x776c <generic_kprobe_process_filter+0x76c>
+    7764:      	mov	w13, #0x2f              // =47
+    7768:      	strb	w13, [x8, x12]
+    776c:      	add	x22, x8, x12
+    7770:      	cmp	w23, w19
+    7774:      	add	x2, x9, x10
+    7778:      	and	w1, w11, #0xff
+    777c:      	mov	w8, #0x4                // =4
+    7780:      	cinc	x0, x22, hi
+    7784:      	blr	x8
+    7788:      	cmp	w23, w19
+    778c:      	str	x22, [sp, #0x90]
+    7790:      	b.ls	0x781c <generic_kprobe_process_filter+0x81c>
+    7794:      	ldr	x8, [sp, #0xa8]
+    7798:      	str	x8, [sp, #0x78]
+    779c:      	subs	w21, w21, #0x1
+    77a0:      	b.ne	0x768c <generic_kprobe_process_filter+0x68c>
+    77a4:      	b	0x781c <generic_kprobe_process_filter+0x81c>
+    77a8:      	add	x2, x27, #0x18
+    77ac:      	mov	w8, #0x8                // =8
+    77b0:      	mov	w9, #0x4                // =4
+    77b4:      	add	x10, sp, #0x60
+    77b8:      	add	x0, sp, #0x60
+    77bc:      	mov	w1, #0x8                // =8
+    77c0:      	blr	x9
+    77c4:      	ldr	x8, [sp, #0x60]
+    77c8:      	cmp	x8, x27
+    77cc:      	b.eq	0x7584 <generic_kprobe_process_filter+0x584>
+    77d0:      	ldr	x28, [sp, #0x38]
+    77d4:      	ldr	w9, [x28, #0x550]
+    77d8:      	sub	w8, w9, #0xa
+    77dc:      	cmp	w9, #0x9
+    77e0:      	str	w8, [x28, #0x550]
+    77e4:      	b.gt	0x7d30 <generic_kprobe_process_filter+0xd30>
+    77e8:      	mov	w9, #-0x24              // =-36
+    77ec:      	mov	x24, x22
+    77f0:      	str	w9, [x28, #0x554]
+    77f4:      	b	0x7894 <generic_kprobe_process_filter+0x894>
+    77f8:      	mov	x3, xzr
+    77fc:      	adrp	x1, 0x7000 <generic_kprobe_process_filter>
+		00000000000077fc:  R_AARCH64_ADR_PREL_PG_HI21	.text+0x370
+    7800:      	add	x1, x1, #0x0
+		0000000000007800:  R_AARCH64_ADD_ABS_LO12_NC	.text+0x370
+    7804:      	mov	w8, #0x800              // =2048
+    7808:      	mov	w9, #0xb5               // =181
+    780c:      	add	x10, sp, #0x60
+    7810:      	add	x2, sp, #0x60
+    7814:      	mov	w0, #0x800              // =2048
+    7818:      	blr	x9
+    781c:      	ldr	x24, [sp, #0x90]
+    7820:      	ldr	x9, [sp, #0x20]
+    7824:      	cmp	x24, x9
+    7828:      	b.eq	0x7884 <generic_kprobe_process_filter+0x884>
+    782c:      	ldrb	w8, [sp, #0x9c]
+    7830:      	ldp	x22, x28, [sp, #0x30]
+    7834:      	cmp	w8, #0x0
+    7838:      	ldr	x23, [sp, #0x28]
+    783c:      	cset	w8, eq
+    7840:      	lsl	w9, w8, #1
+    7844:      	ldr	w8, [sp, #0x98]
+    7848:      	str	w9, [x28, #0x554]
+    784c:      	cmp	w8, #0x1
+    7850:      	str	w8, [x28, #0x550]
+    7854:      	b.lt	0x7864 <generic_kprobe_process_filter+0x864>
+    7858:      	mov	w9, #0x1000             // =4096
+    785c:      	sub	w8, w9, w8
+    7860:      	str	w8, [x28, #0x550]
+    7864:      	cbnz	x24, 0x7898 <generic_kprobe_process_filter+0x898>
+    7868:      	b	0x79a4 <generic_kprobe_process_filter+0x9a4>
+    786c:      	mov	w8, #0x1                // =1
+    7870:      	strb	w8, [sp, #0x9c]
+    7874:      	ldr	x24, [sp, #0x90]
+    7878:      	ldr	x9, [sp, #0x20]
+    787c:      	cmp	x24, x9
+    7880:      	b.ne	0x782c <generic_kprobe_process_filter+0x82c>
+    7884:      	ldr	x28, [sp, #0x38]
+    7888:      	mov	w8, wzr
+    788c:      	mov	x24, x9
+    7890:      	str	xzr, [x28, #0x550]
+    7894:      	ldp	x23, x22, [sp, #0x28]
+    7898:      	subs	w9, w8, #0x7f
+    789c:      	mov	w10, #0x7f              // =127
+    78a0:      	mov	x0, x23
+    78a4:      	mov	x2, x24
+    78a8:      	csel	w27, w8, w10, lo
+    78ac:      	csel	w19, wzr, w9, lo
+    78b0:      	cmp	w8, #0xff
+    78b4:      	mov	w9, #0xff               // =255
+    78b8:      	csel	w8, w8, w9, lo
+    78bc:      	str	w8, [x28, #0x550]
+    78c0:      	mov	w9, #0x4                // =4
+    78c4:      	ldr	w1, [x28, #0x550]
+    78c8:      	blr	x9
+    78cc:      	adrp	x25, 0x7000 <generic_kprobe_process_filter>
+		00000000000078cc:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    78d0:      	ldr	x25, [x25]
+		00000000000078d0:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    78d4:      	cbz	x0, 0x7944 <generic_kprobe_process_filter+0x944>
+    78d8:      	neg	w8, w0
+    78dc:      	mov	w9, #0x1                // =1
+    78e0:      	add	x1, sp, #0x60
+    78e4:      	strh	w8, [sp, #0x60]
+    78e8:      	mov	w8, #0x8                // =8
+    78ec:      	mov	x0, x25
+    78f0:      	mov	w21, #0x1               // =1
+    78f4:      	strh	w8, [sp, #0x62]
+    78f8:      	mov	x8, #0x2da              // =730
+    78fc:      	movk	x8, #0x4, lsl #32
+    7900:      	stur	x8, [sp, #0x64]
+    7904:      	add	x8, sp, #0x60
+    7908:      	blr	x9
+    790c:      	cbz	x0, 0x7920 <generic_kprobe_process_filter+0x920>
+    7910:      	ldr	w8, [x0]
+    7914:      	add	w8, w8, #0x1
+    7918:      	str	w8, [x0]
+    791c:      	b	0x7944 <generic_kprobe_process_filter+0x944>
+    7920:      	str	w21, [sp, #0xb0]
+    7924:      	mov	x3, xzr
+    7928:      	mov	w8, #0x2                // =2
+    792c:      	add	x9, sp, #0x60
+    7930:      	add	x10, sp, #0xb0
+    7934:      	add	x1, sp, #0x60
+    7938:      	add	x2, sp, #0xb0
+    793c:      	mov	x0, x25
+    7940:      	blr	x8
+    7944:      	mov	w8, #0x6390             // =25488
+    7948:      	add	x2, x24, x19
+    794c:      	mov	w1, w27
+    7950:      	add	x0, x20, x8
+    7954:      	mov	w8, #0x4                // =4
+    7958:      	blr	x8
+    795c:      	cbz	x0, 0x79a4 <generic_kprobe_process_filter+0x9a4>
+    7960:      	neg	w8, w0
+    7964:      	mov	w9, #0x1                // =1
+    7968:      	add	x1, sp, #0x60
+    796c:      	strh	w8, [sp, #0x60]
+    7970:      	mov	w8, #0x8                // =8
+    7974:      	mov	x0, x25
+    7978:      	mov	w19, #0x1               // =1
+    797c:      	strh	w8, [sp, #0x62]
+    7980:      	mov	x8, #0x2dc              // =732
+    7984:      	movk	x8, #0x4, lsl #32
+    7988:      	stur	x8, [sp, #0x64]
+    798c:      	add	x8, sp, #0x60
+    7990:      	blr	x9
+    7994:      	cbz	x0, 0x79c4 <generic_kprobe_process_filter+0x9c4>
+    7998:      	ldr	w8, [x0]
+    799c:      	add	w8, w8, #0x1
+    79a0:      	str	w8, [x0]
+    79a4:      	ldr	w8, [x28, #0x550]
+    79a8:      	sub	w9, w8, #0x101
+    79ac:      	cmn	w9, #0x101
+    79b0:      	b.hi	0x79f8 <generic_kprobe_process_filter+0x9f8>
+    79b4:      	ldr	x21, [sp, #0x40]
+    79b8:      	mov	w8, #-0x1               // =-1
+    79bc:      	stur	w8, [x28, #0xb8]
+    79c0:      	b	0x7b3c <generic_kprobe_process_filter+0xb3c>
+    79c4:      	str	w19, [sp, #0xb0]
+    79c8:      	mov	x3, xzr
+    79cc:      	mov	w8, #0x2                // =2
+    79d0:      	add	x9, sp, #0x60
+    79d4:      	add	x10, sp, #0xb0
+    79d8:      	add	x1, sp, #0x60
+    79dc:      	add	x2, sp, #0xb0
+    79e0:      	mov	x0, x25
+    79e4:      	blr	x8
+    79e8:      	ldr	w8, [x28, #0x550]
+    79ec:      	sub	w9, w8, #0x101
+    79f0:      	cmn	w9, #0x101
+    79f4:      	b.ls	0x79b4 <generic_kprobe_process_filter+0x9b4>
+    79f8:      	and	x24, x8, #0xff
+    79fc:      	mov	w8, #0x5f80             // =24448
+    7a00:      	mov	x2, x23
+    7a04:      	add	x0, x20, x8
+    7a08:      	mov	w8, #0x4                // =4
+    7a0c:      	mov	w1, w24
+    7a10:      	blr	x8
+    7a14:      	mov	x23, x0
+    7a18:      	cbz	x0, 0x7a90 <generic_kprobe_process_filter+0xa90>
+    7a1c:      	neg	w8, w23
+    7a20:      	adrp	x25, 0x7000 <generic_kprobe_process_filter>
+		0000000000007a20:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    7a24:      	mov	w9, #0x1                // =1
+    7a28:      	strh	w8, [sp, #0x60]
+    7a2c:      	mov	w8, #0xf                // =15
+    7a30:      	add	x1, sp, #0x60
+    7a34:      	mov	w19, #0x1               // =1
+    7a38:      	strh	w8, [sp, #0x62]
+    7a3c:      	mov	x8, #0x1af              // =431
+    7a40:      	movk	x8, #0x4, lsl #32
+    7a44:      	stur	x8, [sp, #0x64]
+    7a48:      	add	x8, sp, #0x60
+    7a4c:      	ldr	x25, [x25]
+		0000000000007a4c:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    7a50:      	mov	x0, x25
+    7a54:      	blr	x9
+    7a58:      	cbz	x0, 0x7a6c <generic_kprobe_process_filter+0xa6c>
+    7a5c:      	ldr	w8, [x0]
+    7a60:      	add	w8, w8, #0x1
+    7a64:      	str	w8, [x0]
+    7a68:      	b	0x7a90 <generic_kprobe_process_filter+0xa90>
+    7a6c:      	str	w19, [sp, #0xb0]
+    7a70:      	mov	x3, xzr
+    7a74:      	mov	w8, #0x2                // =2
+    7a78:      	add	x9, sp, #0x60
+    7a7c:      	add	x10, sp, #0xb0
+    7a80:      	add	x1, sp, #0x60
+    7a84:      	add	x2, sp, #0xb0
+    7a88:      	mov	x0, x25
+    7a8c:      	blr	x8
+    7a90:      	cmp	w23, #0x0
+    7a94:      	csel	w8, w24, w23, eq
+    7a98:      	cmp	w24, #0x7f
+    7a9c:      	stur	w8, [x28, #0xb8]
+    7aa0:      	mov	w8, #0x7f               // =127
+    7aa4:      	csel	w1, w24, w8, lo
+    7aa8:      	mov	w8, #0x6080             // =24704
+    7aac:      	add	x0, x20, x8
+    7ab0:      	mov	w8, #0x6390             // =25488
+    7ab4:      	add	x2, x20, x8
+    7ab8:      	mov	w8, #0x4                // =4
+    7abc:      	blr	x8
+    7ac0:      	ldr	x21, [sp, #0x40]
+    7ac4:      	cbz	x0, 0x7b3c <generic_kprobe_process_filter+0xb3c>
+    7ac8:      	neg	w8, w0
+    7acc:      	adrp	x23, 0x7000 <generic_kprobe_process_filter>
+		0000000000007acc:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    7ad0:      	mov	w9, #0x1                // =1
+    7ad4:      	strh	w8, [sp, #0x60]
+    7ad8:      	mov	w8, #0xf                // =15
+    7adc:      	add	x1, sp, #0x60
+    7ae0:      	mov	w19, #0x1               // =1
+    7ae4:      	strh	w8, [sp, #0x62]
+    7ae8:      	mov	x8, #0x1b5              // =437
+    7aec:      	movk	x8, #0x4, lsl #32
+    7af0:      	stur	x8, [sp, #0x64]
+    7af4:      	add	x8, sp, #0x60
+    7af8:      	ldr	x23, [x23]
+		0000000000007af8:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    7afc:      	mov	x0, x23
+    7b00:      	blr	x9
+    7b04:      	cbz	x0, 0x7b18 <generic_kprobe_process_filter+0xb18>
+    7b08:      	ldr	w8, [x0]
+    7b0c:      	add	w8, w8, #0x1
+    7b10:      	str	w8, [x0]
+    7b14:      	b	0x7b3c <generic_kprobe_process_filter+0xb3c>
+    7b18:      	str	w19, [sp, #0xb0]
+    7b1c:      	mov	x3, xzr
+    7b20:      	mov	w8, #0x2                // =2
+    7b24:      	add	x9, sp, #0x60
+    7b28:      	add	x10, sp, #0xb0
+    7b2c:      	add	x1, sp, #0x60
+    7b30:      	add	x2, sp, #0xb0
+    7b34:      	mov	x0, x23
+    7b38:      	blr	x8
+    7b3c:      	ldrb	w8, [x20, #0x1]
+    7b40:      	orr	w8, w8, #0x10
+    7b44:      	strb	w8, [x20, #0x1]
+    7b48:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007b48:  R_AARCH64_ADR_GOT_PAGE	filter_map
+    7b4c:      	mov	w8, #0x5ef8             // =24312
+    7b50:      	ldr	x0, [x0]
+		0000000000007b50:  R_AARCH64_LD64_GOT_LO12_NC	filter_map
+    7b54:      	add	x1, x20, x8
+    7b58:      	mov	w8, #0x1                // =1
+    7b5c:      	blr	x8
+    7b60:      	cbz	x0, 0x8f8c <generic_kprobe_process_filter+0x1f8c>
+    7b64:      	ldr	x29, [x20, #0x5eb8]
+    7b68:      	cmp	x29, #0x6
+    7b6c:      	b.hs	0x7cf8 <generic_kprobe_process_filter+0xcf8>
+    7b70:      	ldrsw	x8, [x0]
+    7b74:      	mov	x23, x0
+    7b78:      	cbz	w8, 0x7d14 <generic_kprobe_process_filter+0xd14>
+    7b7c:      	cmp	x29, x8
+    7b80:      	b.hs	0x7cf8 <generic_kprobe_process_filter+0xcf8>
+    7b84:      	stp	x8, x22, [sp, #0x28]
+    7b88:      	adrp	x24, 0x7000 <generic_kprobe_process_filter>
+		0000000000007b88:  R_AARCH64_ADR_GOT_PAGE	tg_mb_sel_opts
+    7b8c:      	mov	w8, #0x1                // =1
+    7b90:      	add	x9, sp, #0xc8
+    7b94:      	add	x1, sp, #0xc8
+    7b98:      	stp	x28, x21, [sp, #0x38]
+    7b9c:      	str	w29, [sp, #0xc8]
+    7ba0:      	str	wzr, [sp, #0xa8]
+    7ba4:      	ldr	x24, [x24]
+		0000000000007ba4:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_sel_opts
+    7ba8:      	mov	x0, x24
+    7bac:      	blr	x8
+    7bb0:      	cbz	x0, 0x7fbc <generic_kprobe_process_filter+0xfbc>
+    7bb4:      	ldr	w8, [x0]
+    7bb8:      	mov	x25, x0
+    7bbc:      	cbz	w8, 0x7fbc <generic_kprobe_process_filter+0xfbc>
+    7bc0:      	ldr	x9, [sp, #0x40]
+    7bc4:      	ldr	w9, [x9, #0x68]
+    7bc8:      	tbnz	w9, #0x1f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7bcc:      	cmp	w8, #0x1b
+    7bd0:      	b.hi	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7bd4:      	mov	w9, #0x1                // =1
+    7bd8:      	lsl	w9, w9, w8
+    7bdc:      	tst	w9, #0x60
+    7be0:      	b.ne	0x7dd4 <generic_kprobe_process_filter+0xdd4>
+    7be4:      	mov	w10, #0x100             // =256
+    7be8:      	movk	w10, #0x400, lsl #16
+    7bec:      	tst	w9, w10
+    7bf0:      	b.ne	0x7d50 <generic_kprobe_process_filter+0xd50>
+    7bf4:      	mov	w9, #0x1                // =1
+    7bf8:      	lsl	w8, w9, w8
+    7bfc:      	mov	w9, #0x200              // =512
+    7c00:      	movk	w9, #0x800, lsl #16
+    7c04:      	tst	w8, w9
+    7c08:      	b.eq	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7c0c:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007c0c:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+    7c10:      	add	x1, x25, #0x4
+    7c14:      	mov	w8, #0x1                // =1
+    7c18:      	ldr	x0, [x0]
+		0000000000007c18:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+    7c1c:      	blr	x8
+    7c20:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7c24:      	ldr	x8, [sp, #0x40]
+    7c28:      	mov	x27, x0
+    7c2c:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007c2c:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+    7c30:      	mov	w9, #0x7f               // =127
+    7c34:      	ldr	w8, [x8, #0x68]
+    7c38:      	ldr	x0, [x0]
+		0000000000007c38:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+    7c3c:      	add	x1, sp, #0xa8
+    7c40:      	cmp	w8, #0x7f
+    7c44:      	csel	w19, w8, w9, lt
+    7c48:      	mov	w8, #0x1                // =1
+    7c4c:      	add	x9, sp, #0xa8
+    7c50:      	blr	x8
+    7c54:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7c58:      	sxtw	x1, w19
+    7c5c:      	mov	x28, x0
+    7c60:      	lsl	w8, w1, #3
+    7c64:      	str	w8, [x0]
+    7c68:      	ldr	x8, [sp, #0x40]
+    7c6c:      	ldr	w8, [x8, #0x6c]
+    7c70:      	cbnz	w8, 0x7cd0 <generic_kprobe_process_filter+0xcd0>
+    7c74:      	ldr	x11, [sp, #0x40]
+    7c78:      	and	w13, w1, #0x7f
+    7c7c:      	mov	x8, xzr
+    7c80:      	ldr	w12, [x11, #0x68]
+    7c84:      	add	x9, x11, #0x1f0
+    7c88:      	add	x10, x11, #0x170
+    7c8c:      	sub	w11, w12, w1
+    7c90:      	add	w12, w12, w13
+    7c94:      	add	w11, w11, w13
+    7c98:      	mvn	w13, w1
+    7c9c:      	add	w12, w13, w12
+    7ca0:      	cmp	x8, #0x7f
+    7ca4:      	b.eq	0x7cc4 <generic_kprobe_process_filter+0xcc4>
+    7ca8:      	and	x13, x12, #0x7f
+    7cac:      	sub	w12, w12, #0x1
+    7cb0:      	ldrb	w13, [x10, x13]
+    7cb4:      	strb	w13, [x9, x8]
+    7cb8:      	add	x8, x8, #0x1
+    7cbc:      	cmp	x11, x8
+    7cc0:      	b.ne	0x7ca0 <generic_kprobe_process_filter+0xca0>
+    7cc4:      	ldr	x9, [sp, #0x40]
+    7cc8:      	mov	w8, #0x1                // =1
+    7ccc:      	str	w8, [x9, #0x6c]
+    7cd0:      	cmp	w1, #0x7f
+    7cd4:      	b.hi	0x7cf0 <generic_kprobe_process_filter+0xcf0>
+    7cd8:      	ldr	x8, [sp, #0x40]
+    7cdc:      	add	x0, x28, #0x4
+    7ce0:      	add	x2, x8, #0x1f0
+    7ce4:      	mov	w8, #0x4                // =4
+    7ce8:      	blr	x8
+    7cec:      	tbnz	x0, #0x3f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7cf0:      	mov	w8, #0x1                // =1
+    7cf4:      	b	0x7dc8 <generic_kprobe_process_filter+0xdc8>
+    7cf8:      	ldr	w8, [x21]
+    7cfc:      	str	w8, [x20, #0x10]
+    7d00:      	ldr	x8, [x21, #0x8]
+    7d04:      	str	x8, [x20, #0x18]
+    7d08:      	ldrb	w8, [x28]
+    7d0c:      	cbnz	w8, 0x8f70 <generic_kprobe_process_filter+0x1f70>
+    7d10:      	b	0x8f8c <generic_kprobe_process_filter+0x1f8c>
+    7d14:      	mov	w8, #0x1                // =1
+    7d18:      	strb	w8, [x28]
+    7d1c:      	ldr	w8, [x21]
+    7d20:      	str	w8, [x20, #0x10]
+    7d24:      	ldr	x8, [x21, #0x8]
+    7d28:      	str	x8, [x20, #0x18]
+    7d2c:      	b	0x8f70 <generic_kprobe_process_filter+0x1f70>
+    7d30:      	mov	w8, #0x2964             // =10596
+    7d34:      	add	x22, x24, #0xff6
+    7d38:      	strh	w8, [x24, #0xffe]
+    7d3c:      	adrp	x8, 0x7000 <generic_kprobe_process_filter>
+		0000000000007d3c:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1
+    7d40:      	add	x8, x8, #0x0
+		0000000000007d40:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1
+    7d44:      	ldr	x8, [x8]
+    7d48:      	str	x8, [x22]
+    7d4c:      	b	0x7584 <generic_kprobe_process_filter+0x584>
+    7d50:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007d50:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps
+    7d54:      	add	x1, x25, #0x4
+    7d58:      	mov	w8, #0x1                // =1
+    7d5c:      	ldr	x0, [x0]
+		0000000000007d5c:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps
+    7d60:      	blr	x8
+    7d64:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7d68:      	mov	x27, x0
+    7d6c:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007d6c:  R_AARCH64_ADR_GOT_PAGE	string_maps_heap
+    7d70:      	mov	w8, #0x1                // =1
+    7d74:      	ldr	x0, [x0]
+		0000000000007d74:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_heap
+    7d78:      	add	x9, sp, #0xa8
+    7d7c:      	add	x1, sp, #0xa8
+    7d80:      	blr	x8
+    7d84:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7d88:      	mov	w1, wzr
+    7d8c:      	mov	w2, #0x104              // =260
+    7d90:      	mov	x28, x0
+    7d94:      	bl	0x7d94 <generic_kprobe_process_filter+0xd94>
+		0000000000007d94:  R_AARCH64_CALL26	memset
+    7d98:      	ldr	x10, [sp, #0x40]
+    7d9c:      	mov	x0, x28
+    7da0:      	ldr	w8, [x10, #0x68]
+    7da4:      	add	x2, x10, #0x70
+    7da8:      	lsl	w9, w8, #3
+    7dac:      	and	x8, x8, #0xff
+    7db0:      	str	w9, [x0], #0x4
+    7db4:      	mov	w9, #0x4                // =4
+    7db8:      	ldrb	w1, [x10, #0x68]
+    7dbc:      	blr	x9
+    7dc0:      	tbnz	x0, #0x3f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7dc4:      	mov	w8, #0x1                // =1
+    7dc8:      	mov	x0, x27
+    7dcc:      	mov	x1, x28
+    7dd0:      	b	0x7f84 <generic_kprobe_process_filter+0xf84>
+    7dd4:      	str	wzr, [sp, #0xb0]
+    7dd8:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007dd8:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_gen
+    7ddc:      	mov	w8, #0x1                // =1
+    7de0:      	add	x9, sp, #0xb0
+    7de4:      	ldr	x0, [x0]
+		0000000000007de4:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_gen
+    7de8:      	add	x1, sp, #0xb0
+    7dec:      	blr	x8
+    7df0:      	cbz	x0, 0x7f30 <generic_kprobe_process_filter+0xf30>
+    7df4:      	ldr	x9, [sp, #0x40]
+    7df8:      	ldr	x8, [x0]
+    7dfc:      	ldr	x9, [x9, #0x378]
+    7e00:      	cmp	x8, x9
+    7e04:      	b.eq	0x7f30 <generic_kprobe_process_filter+0xf30>
+    7e08:      	str	x0, [sp, #0x20]
+    7e0c:      	adrp	x8, 0x7000 <generic_kprobe_process_filter>
+		0000000000007e0c:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    7e10:      	adrp	x22, 0x7000 <generic_kprobe_process_filter>
+		0000000000007e10:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    7e14:      	mov	w19, wzr
+    7e18:      	ldr	x8, [x8]
+		0000000000007e18:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    7e1c:      	mov	x27, xzr
+    7e20:      	ldrb	w8, [x8]
+    7e24:      	ldr	x9, [sp, #0x40]
+    7e28:      	ldr	x22, [x22]
+		0000000000007e28:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    7e2c:      	add	x21, x9, #0x370
+    7e30:      	cbz	w8, 0x7ef8 <generic_kprobe_process_filter+0xef8>
+    7e34:      	ldr	x8, [sp, #0x40]
+    7e38:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007e38:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7e3c:      	add	x9, sp, #0x60
+    7e40:      	add	x1, sp, #0x60
+    7e44:      	ldr	w8, [x8, #0x10]
+    7e48:      	str	w8, [sp, #0x60]
+    7e4c:      	mov	w8, #0x1                // =1
+    7e50:      	ldr	x0, [x0]
+		0000000000007e50:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7e54:      	blr	x8
+    7e58:      	cbz	x0, 0x7f20 <generic_kprobe_process_filter+0xf20>
+    7e5c:      	add	x1, x0, #0x70
+    7e60:      	mov	w8, #0x1                // =1
+    7e64:      	mov	x28, x0
+    7e68:      	mov	x0, x22
+    7e6c:      	blr	x8
+    7e70:      	cbz	x0, 0x7e8c <generic_kprobe_process_filter+0xe8c>
+    7e74:      	ldr	x8, [x0]
+    7e78:      	cbz	x8, 0x7e8c <generic_kprobe_process_filter+0xe8c>
+    7e7c:      	ldaxr	x9, [x21]
+    7e80:      	orr	x9, x9, x8
+    7e84:      	stlxr	w10, x9, [x21]
+    7e88:      	cbnz	w10, 0x7e7c <generic_kprobe_process_filter+0xe7c>
+    7e8c:      	cmp	x28, x27
+    7e90:      	b.eq	0x7f20 <generic_kprobe_process_filter+0xf20>
+    7e94:      	mov	w8, #0x86a0             // =34464
+    7e98:      	add	w19, w19, #0x1
+    7e9c:      	mov	x27, x28
+    7ea0:      	movk	w8, #0x1, lsl #16
+    7ea4:      	cmp	w19, w8
+    7ea8:      	b.ne	0x7e34 <generic_kprobe_process_filter+0xe34>
+    7eac:      	b	0x7f20 <generic_kprobe_process_filter+0xf20>
+    7eb0:      	add	x1, x0, #0x70
+    7eb4:      	mov	w8, #0x1                // =1
+    7eb8:      	mov	x28, x0
+    7ebc:      	mov	x0, x22
+    7ec0:      	blr	x8
+    7ec4:      	cbz	x0, 0x7ee0 <generic_kprobe_process_filter+0xee0>
+    7ec8:      	ldr	x8, [x0]
+    7ecc:      	cbz	x8, 0x7ee0 <generic_kprobe_process_filter+0xee0>
+    7ed0:      	ldaxr	x9, [x21]
+    7ed4:      	orr	x9, x9, x8
+    7ed8:      	stlxr	w10, x9, [x21]
+    7edc:      	cbnz	w10, 0x7ed0 <generic_kprobe_process_filter+0xed0>
+    7ee0:      	cmp	x28, x27
+    7ee4:      	b.eq	0x7f20 <generic_kprobe_process_filter+0xf20>
+    7ee8:      	add	w19, w19, #0x1
+    7eec:      	mov	x27, x28
+    7ef0:      	cmp	w19, #0x400
+    7ef4:      	b.eq	0x7f20 <generic_kprobe_process_filter+0xf20>
+    7ef8:      	ldr	x8, [sp, #0x40]
+    7efc:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007efc:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7f00:      	add	x9, sp, #0x60
+    7f04:      	add	x1, sp, #0x60
+    7f08:      	ldr	w8, [x8, #0x10]
+    7f0c:      	str	w8, [sp, #0x60]
+    7f10:      	mov	w8, #0x1                // =1
+    7f14:      	ldr	x0, [x0]
+		0000000000007f14:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7f18:      	blr	x8
+    7f1c:      	cbnz	x0, 0x7eb0 <generic_kprobe_process_filter+0xeb0>
+    7f20:      	ldr	x8, [sp, #0x20]
+    7f24:      	ldr	x9, [sp, #0x40]
+    7f28:      	ldr	x8, [x8]
+    7f2c:      	str	x8, [x9, #0x378]
+    7f30:      	ldr	w8, [x25, #0x8]
+    7f34:      	cmn	w8, #0x1
+    7f38:      	b.eq	0x7f5c <generic_kprobe_process_filter+0xf5c>
+    7f3c:      	ldr	x9, [sp, #0x40]
+    7f40:      	ldr	x9, [x9, #0x370]
+    7f44:      	lsr	x8, x9, x8
+    7f48:      	tbz	w8, #0x0, 0x7f5c <generic_kprobe_process_filter+0xf5c>
+    7f4c:      	mov	x0, #0xffee             // =65518
+    7f50:      	movk	x0, #0xadc0, lsl #16
+    7f54:      	movk	x0, #0xb, lsl #32
+    7f58:      	b	0x7f88 <generic_kprobe_process_filter+0xf88>
+    7f5c:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007f5c:  R_AARCH64_ADR_GOT_PAGE	tg_mb_paths
+    7f60:      	mov	w8, #0x1                // =1
+    7f64:      	add	x9, sp, #0xc8
+    7f68:      	ldr	x0, [x0]
+		0000000000007f68:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_paths
+    7f6c:      	add	x1, sp, #0xc8
+    7f70:      	blr	x8
+    7f74:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7f78:      	ldr	x8, [sp, #0x40]
+    7f7c:      	add	x1, x8, #0x70
+    7f80:      	mov	w8, #0x1                // =1
+    7f84:      	blr	x8
+    7f88:      	ldr	w8, [x25]
+    7f8c:      	cmp	w8, #0x25
+    7f90:      	b.hi	0x7fb8 <generic_kprobe_process_filter+0xfb8>
+    7f94:      	mov	w9, #0x1                // =1
+    7f98:      	lsl	x8, x9, x8
+    7f9c:      	mov	x9, #0x50               // =80
+    7fa0:      	movk	x9, #0xc00, lsl #16
+    7fa4:      	movk	x9, #0x20, lsl #32
+    7fa8:      	tst	x8, x9
+    7fac:      	b.eq	0x7fb8 <generic_kprobe_process_filter+0xfb8>
+    7fb0:      	cbnz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7fb4:      	b	0x7fbc <generic_kprobe_process_filter+0xfbc>
+    7fb8:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    7fbc:      	adrp	x8, 0x7000 <generic_kprobe_process_filter>
+		0000000000007fbc:  R_AARCH64_ADR_GOT_PAGE	PARENTS_MAP_ENABLED
+    7fc0:      	ldr	x8, [x8]
+		0000000000007fc0:  R_AARCH64_LD64_GOT_LO12_NC	PARENTS_MAP_ENABLED
+    7fc4:      	ldrb	w8, [x8]
+    7fc8:      	cbz	w8, 0x838c <generic_kprobe_process_filter+0x138c>
+    7fcc:      	adrp	x0, 0x7000 <generic_kprobe_process_filter>
+		0000000000007fcc:  R_AARCH64_ADR_GOT_PAGE	tg_parents_bin
+    7fd0:      	mov	w8, #0x1                // =1
+    7fd4:      	ldr	x0, [x0]
+		0000000000007fd4:  R_AARCH64_LD64_GOT_LO12_NC	tg_parents_bin
+    7fd8:      	ldr	x1, [sp, #0x40]
+    7fdc:      	blr	x8
+    7fe0:      	cbz	x0, 0x838c <generic_kprobe_process_filter+0x138c>
+    7fe4:      	add	w8, w29, #0x5
+    7fe8:      	str	wzr, [sp, #0xa8]
+    7fec:      	add	x9, sp, #0xc8
+    7ff0:      	mov	x25, x0
+    7ff4:      	str	w8, [sp, #0xc8]
+    7ff8:      	mov	w8, #0x1                // =1
+    7ffc:      	add	x1, sp, #0xc8
+    8000:      	mov	x0, x24
+    8004:      	blr	x8
+    8008:      	cbz	x0, 0x838c <generic_kprobe_process_filter+0x138c>
+    800c:      	ldr	w8, [x0]
+    8010:      	mov	x24, x0
+    8014:      	cbz	w8, 0x838c <generic_kprobe_process_filter+0x138c>
+    8018:      	ldr	w9, [x25]
+    801c:      	tbnz	w9, #0x1f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8020:      	cmp	w8, #0x1b
+    8024:      	b.hi	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8028:      	mov	w9, #0x1                // =1
+    802c:      	lsl	w9, w9, w8
+    8030:      	tst	w9, #0x60
+    8034:      	b.ne	0x81b8 <generic_kprobe_process_filter+0x11b8>
+    8038:      	mov	w10, #0x100             // =256
+    803c:      	movk	w10, #0x400, lsl #16
+    8040:      	tst	w9, w10
+    8044:      	b.ne	0x8138 <generic_kprobe_process_filter+0x1138>
+    8048:      	mov	w9, #0x1                // =1
+    804c:      	lsl	w8, w9, w8
+    8050:      	mov	w9, #0x200              // =512
+    8054:      	movk	w9, #0x800, lsl #16
+    8058:      	tst	w8, w9
+    805c:      	b.eq	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8060:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008060:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+    8064:      	add	x1, x24, #0x4
+    8068:      	mov	w8, #0x1                // =1
+    806c:      	ldr	x0, [x0]
+		000000000000806c:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+    8070:      	blr	x8
+    8074:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8078:      	ldr	w8, [x25]
+    807c:      	mov	x27, x0
+    8080:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008080:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+    8084:      	mov	w9, #0x7f               // =127
+    8088:      	ldr	x0, [x0]
+		0000000000008088:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+    808c:      	add	x1, sp, #0xa8
+    8090:      	cmp	w8, #0x7f
+    8094:      	csel	w19, w8, w9, lt
+    8098:      	mov	w8, #0x1                // =1
+    809c:      	add	x9, sp, #0xa8
+    80a0:      	blr	x8
+    80a4:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    80a8:      	sxtw	x1, w19
+    80ac:      	mov	x28, x0
+    80b0:      	lsl	w8, w1, #3
+    80b4:      	str	w8, [x0]
+    80b8:      	ldr	w8, [x25, #0x4]
+    80bc:      	cbnz	w8, 0x8114 <generic_kprobe_process_filter+0x1114>
+    80c0:      	ldr	w12, [x25]
+    80c4:      	and	w13, w1, #0x7f
+    80c8:      	mov	x8, xzr
+    80cc:      	add	x9, x25, #0x188
+    80d0:      	add	x10, x25, #0x108
+    80d4:      	sub	w11, w12, w1
+    80d8:      	add	w12, w12, w13
+    80dc:      	add	w11, w11, w13
+    80e0:      	mvn	w13, w1
+    80e4:      	add	w12, w13, w12
+    80e8:      	cmp	x8, #0x7f
+    80ec:      	b.eq	0x810c <generic_kprobe_process_filter+0x110c>
+    80f0:      	and	x13, x12, #0x7f
+    80f4:      	sub	w12, w12, #0x1
+    80f8:      	ldrb	w13, [x10, x13]
+    80fc:      	strb	w13, [x9, x8]
+    8100:      	add	x8, x8, #0x1
+    8104:      	cmp	x11, x8
+    8108:      	b.ne	0x80e8 <generic_kprobe_process_filter+0x10e8>
+    810c:      	mov	w8, #0x1                // =1
+    8110:      	str	w8, [x25, #0x4]
+    8114:      	cmp	w1, #0x7f
+    8118:      	b.hi	0x8130 <generic_kprobe_process_filter+0x1130>
+    811c:      	add	x0, x28, #0x4
+    8120:      	add	x2, x25, #0x188
+    8124:      	mov	w8, #0x4                // =4
+    8128:      	blr	x8
+    812c:      	tbnz	x0, #0x3f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8130:      	mov	w8, #0x1                // =1
+    8134:      	b	0x81ac <generic_kprobe_process_filter+0x11ac>
+    8138:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008138:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps
+    813c:      	add	x1, x24, #0x4
+    8140:      	mov	w8, #0x1                // =1
+    8144:      	ldr	x0, [x0]
+		0000000000008144:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps
+    8148:      	blr	x8
+    814c:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8150:      	mov	x27, x0
+    8154:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008154:  R_AARCH64_ADR_GOT_PAGE	string_maps_heap
+    8158:      	mov	w8, #0x1                // =1
+    815c:      	ldr	x0, [x0]
+		000000000000815c:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_heap
+    8160:      	add	x9, sp, #0xa8
+    8164:      	add	x1, sp, #0xa8
+    8168:      	blr	x8
+    816c:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8170:      	mov	w1, wzr
+    8174:      	mov	w2, #0x104              // =260
+    8178:      	mov	x28, x0
+    817c:      	bl	0x817c <generic_kprobe_process_filter+0x117c>
+		000000000000817c:  R_AARCH64_CALL26	memset
+    8180:      	ldr	w8, [x25]
+    8184:      	mov	x0, x28
+    8188:      	add	x2, x25, #0x8
+    818c:      	lsl	w9, w8, #3
+    8190:      	and	x8, x8, #0xff
+    8194:      	str	w9, [x0], #0x4
+    8198:      	mov	w9, #0x4                // =4
+    819c:      	ldrb	w1, [x25]
+    81a0:      	blr	x9
+    81a4:      	tbnz	x0, #0x3f, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    81a8:      	mov	w8, #0x1                // =1
+    81ac:      	mov	x0, x27
+    81b0:      	mov	x1, x28
+    81b4:      	b	0x8354 <generic_kprobe_process_filter+0x1354>
+    81b8:      	str	wzr, [sp, #0xb0]
+    81bc:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000081bc:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_gen
+    81c0:      	mov	w8, #0x1                // =1
+    81c4:      	add	x9, sp, #0xb0
+    81c8:      	ldr	x0, [x0]
+		00000000000081c8:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_gen
+    81cc:      	add	x1, sp, #0xb0
+    81d0:      	blr	x8
+    81d4:      	cbz	x0, 0x8308 <generic_kprobe_process_filter+0x1308>
+    81d8:      	ldr	x8, [x0]
+    81dc:      	ldr	x9, [x25, #0x310]
+    81e0:      	cmp	x8, x9
+    81e4:      	b.eq	0x8308 <generic_kprobe_process_filter+0x1308>
+    81e8:      	str	x0, [sp, #0x20]
+    81ec:      	adrp	x8, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000081ec:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    81f0:      	adrp	x22, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000081f0:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    81f4:      	add	x21, x25, #0x308
+    81f8:      	ldr	x8, [x8]
+		00000000000081f8:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    81fc:      	mov	w19, wzr
+    8200:      	mov	x27, xzr
+    8204:      	ldrb	w8, [x8]
+    8208:      	ldr	x22, [x22]
+		0000000000008208:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    820c:      	cbz	w8, 0x82d4 <generic_kprobe_process_filter+0x12d4>
+    8210:      	ldr	x8, [sp, #0x40]
+    8214:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008214:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8218:      	add	x9, sp, #0x60
+    821c:      	add	x1, sp, #0x60
+    8220:      	ldr	w8, [x8, #0x10]
+    8224:      	str	w8, [sp, #0x60]
+    8228:      	mov	w8, #0x1                // =1
+    822c:      	ldr	x0, [x0]
+		000000000000822c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8230:      	blr	x8
+    8234:      	cbz	x0, 0x82fc <generic_kprobe_process_filter+0x12fc>
+    8238:      	add	x1, x0, #0x70
+    823c:      	mov	w8, #0x1                // =1
+    8240:      	mov	x28, x0
+    8244:      	mov	x0, x22
+    8248:      	blr	x8
+    824c:      	cbz	x0, 0x8268 <generic_kprobe_process_filter+0x1268>
+    8250:      	ldr	x8, [x0]
+    8254:      	cbz	x8, 0x8268 <generic_kprobe_process_filter+0x1268>
+    8258:      	ldaxr	x9, [x21]
+    825c:      	orr	x9, x9, x8
+    8260:      	stlxr	w10, x9, [x21]
+    8264:      	cbnz	w10, 0x8258 <generic_kprobe_process_filter+0x1258>
+    8268:      	cmp	x28, x27
+    826c:      	b.eq	0x82fc <generic_kprobe_process_filter+0x12fc>
+    8270:      	mov	w8, #0x86a0             // =34464
+    8274:      	add	w19, w19, #0x1
+    8278:      	mov	x27, x28
+    827c:      	movk	w8, #0x1, lsl #16
+    8280:      	cmp	w19, w8
+    8284:      	b.ne	0x8210 <generic_kprobe_process_filter+0x1210>
+    8288:      	b	0x82fc <generic_kprobe_process_filter+0x12fc>
+    828c:      	add	x1, x0, #0x70
+    8290:      	mov	w8, #0x1                // =1
+    8294:      	mov	x28, x0
+    8298:      	mov	x0, x22
+    829c:      	blr	x8
+    82a0:      	cbz	x0, 0x82bc <generic_kprobe_process_filter+0x12bc>
+    82a4:      	ldr	x8, [x0]
+    82a8:      	cbz	x8, 0x82bc <generic_kprobe_process_filter+0x12bc>
+    82ac:      	ldaxr	x9, [x21]
+    82b0:      	orr	x9, x9, x8
+    82b4:      	stlxr	w10, x9, [x21]
+    82b8:      	cbnz	w10, 0x82ac <generic_kprobe_process_filter+0x12ac>
+    82bc:      	cmp	x28, x27
+    82c0:      	b.eq	0x82fc <generic_kprobe_process_filter+0x12fc>
+    82c4:      	add	w19, w19, #0x1
+    82c8:      	mov	x27, x28
+    82cc:      	cmp	w19, #0x400
+    82d0:      	b.eq	0x82fc <generic_kprobe_process_filter+0x12fc>
+    82d4:      	ldr	x8, [sp, #0x40]
+    82d8:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000082d8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    82dc:      	add	x9, sp, #0x60
+    82e0:      	add	x1, sp, #0x60
+    82e4:      	ldr	w8, [x8, #0x10]
+    82e8:      	str	w8, [sp, #0x60]
+    82ec:      	mov	w8, #0x1                // =1
+    82f0:      	ldr	x0, [x0]
+		00000000000082f0:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    82f4:      	blr	x8
+    82f8:      	cbnz	x0, 0x828c <generic_kprobe_process_filter+0x128c>
+    82fc:      	ldr	x8, [sp, #0x20]
+    8300:      	ldr	x8, [x8]
+    8304:      	str	x8, [x25, #0x310]
+    8308:      	ldr	w8, [x24, #0x8]
+    830c:      	cmn	w8, #0x1
+    8310:      	b.eq	0x8330 <generic_kprobe_process_filter+0x1330>
+    8314:      	ldr	x9, [x25, #0x308]
+    8318:      	lsr	x8, x9, x8
+    831c:      	tbz	w8, #0x0, 0x8330 <generic_kprobe_process_filter+0x1330>
+    8320:      	mov	x0, #0xffee             // =65518
+    8324:      	movk	x0, #0xadc0, lsl #16
+    8328:      	movk	x0, #0xb, lsl #32
+    832c:      	b	0x8358 <generic_kprobe_process_filter+0x1358>
+    8330:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008330:  R_AARCH64_ADR_GOT_PAGE	tg_mb_paths
+    8334:      	mov	w8, #0x1                // =1
+    8338:      	add	x9, sp, #0xc8
+    833c:      	ldr	x0, [x0]
+		000000000000833c:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_paths
+    8340:      	add	x1, sp, #0xc8
+    8344:      	blr	x8
+    8348:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    834c:      	add	x1, x25, #0x8
+    8350:      	mov	w8, #0x1                // =1
+    8354:      	blr	x8
+    8358:      	ldr	w8, [x24]
+    835c:      	cmp	w8, #0x25
+    8360:      	b.hi	0x8388 <generic_kprobe_process_filter+0x1388>
+    8364:      	mov	w9, #0x1                // =1
+    8368:      	lsl	x8, x9, x8
+    836c:      	mov	x9, #0x50               // =80
+    8370:      	movk	x9, #0xc00, lsl #16
+    8374:      	movk	x9, #0x20, lsl #32
+    8378:      	tst	x8, x9
+    837c:      	b.eq	0x8388 <generic_kprobe_process_filter+0x1388>
+    8380:      	cbnz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8384:      	b	0x838c <generic_kprobe_process_filter+0x138c>
+    8388:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    838c:      	lsl	w8, w29, #2
+    8390:      	add	x9, x8, #0x4
+    8394:      	ldr	w8, [x9, x23]
+    8398:      	add	w9, w8, w9
+    839c:      	and	w22, w9, #0x3ff
+    83a0:      	add	w9, w9, #0x4
+    83a4:      	and	x9, x9, #0x3ff
+    83a8:      	add	x10, x22, #0x8
+    83ac:      	ldr	w9, [x9, x23]
+    83b0:      	cmp	w9, #0x5
+    83b4:      	b.lo	0x8444 <generic_kprobe_process_filter+0x1444>
+    83b8:      	add	x9, x10, x23
+    83bc:      	ldr	w10, [x9, #0x8]
+    83c0:      	ldp	w12, w25, [x9]
+    83c4:      	stp	x9, x22, [sp, #0x8]
+    83c8:      	mov	w9, #0x4                // =4
+    83cc:      	cmp	w10, #0x4
+    83d0:      	stp	xzr, xzr, [sp, #0x60]
+    83d4:      	csel	w9, w10, w9, lo
+    83d8:      	cmp	w12, #0x6
+    83dc:      	b.ne	0x83e8 <generic_kprobe_process_filter+0x13e8>
+    83e0:      	mov	x11, #0x100000001       // =4294967297
+    83e4:      	stp	x11, x11, [sp, #0x60]
+    83e8:      	cbz	w10, 0x884c <generic_kprobe_process_filter+0x184c>
+    83ec:      	ldr	x10, [sp, #0x40]
+    83f0:      	add	w8, w8, w29, lsl #2
+    83f4:      	tst	x25, #0x1
+    83f8:      	add	x27, sp, #0x60
+    83fc:      	mov	w19, w12
+    8400:      	add	w8, w8, #0x4
+    8404:      	and	x8, x8, #0x3ff
+    8408:      	add	x29, x8, #0x14
+    840c:      	sub	x8, x9, #0x1
+    8410:      	mov	w9, #0x3                // =3
+    8414:      	add	x11, x10, #0x24
+    8418:      	str	x11, [sp, #0x20]
+    841c:      	csel	x11, x10, x11, eq
+    8420:      	cmp	x8, #0x3
+    8424:      	add	x10, x10, #0x10
+    8428:      	csel	x8, x8, x9, lo
+    842c:      	and	x9, x29, #0x7fc
+    8430:      	mov	x22, x11
+    8434:      	str	x10, [sp, #0x18]
+    8438:      	add	x21, x23, x9
+    843c:      	add	x24, x8, #0x1
+    8440:      	b	0x847c <generic_kprobe_process_filter+0x147c>
+    8444:      	mov	w9, #0x1                // =1
+    8448:      	mov	w8, w10
+    844c:      	b	0x8894 <generic_kprobe_process_filter+0x1894>
+    8450:      	mov	w8, #0x1                // =1
+    8454:      	mov	w12, w19
+    8458:      	mov	x11, x22
+    845c:      	cmp	w12, #0x6
+    8460:      	eor	w8, w8, #0x1
+    8464:      	csinc	w9, w8, wzr, eq
+    8468:      	str	w9, [x27], #0x4
+    846c:      	add	x29, x29, #0x4
+    8470:      	add	x21, x21, #0x4
+    8474:      	subs	x24, x24, #0x1
+    8478:      	b.eq	0x884c <generic_kprobe_process_filter+0x184c>
+    847c:      	cmp	x29, #0x3e8
+    8480:      	b.ls	0x86a4 <generic_kprobe_process_filter+0x16a4>
+    8484:      	mov	x28, xzr
+    8488:      	tbz	w25, #0x1, 0x86ac <generic_kprobe_process_filter+0x16ac>
+    848c:      	tbnz	w25, #0x0, 0x86d8 <generic_kprobe_process_filter+0x16d8>
+    8490:      	ldr	x10, [sp, #0x40]
+    8494:      	mov	w8, #0x1                // =1
+    8498:      	ldr	w9, [x10]
+    849c:      	cmp	x28, x9
+    84a0:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    84a4:      	ldr	w9, [x10, #0x10]
+    84a8:      	cmp	x28, x9
+    84ac:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    84b0:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000084b0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    84b4:      	mov	w8, #0x1                // =1
+    84b8:      	ldr	x0, [x0]
+		00000000000084b8:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    84bc:      	ldr	x1, [sp, #0x18]
+    84c0:      	blr	x8
+    84c4:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    84c8:      	ldr	w9, [x0]
+    84cc:      	mov	x1, x0
+    84d0:      	mov	w8, #0x1                // =1
+    84d4:      	cmp	x28, x9
+    84d8:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    84dc:      	ldr	w9, [x1, #0x10]!
+    84e0:      	mov	w12, w19
+    84e4:      	mov	x11, x22
+    84e8:      	cmp	x28, x9
+    84ec:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    84f0:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000084f0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    84f4:      	mov	w8, #0x1                // =1
+    84f8:      	ldr	x0, [x0]
+		00000000000084f8:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    84fc:      	blr	x8
+    8500:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8504:      	ldr	w9, [x0]
+    8508:      	mov	x1, x0
+    850c:      	mov	w8, #0x1                // =1
+    8510:      	cmp	x28, x9
+    8514:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8518:      	ldr	w9, [x1, #0x10]!
+    851c:      	mov	w12, w19
+    8520:      	mov	x11, x22
+    8524:      	cmp	x28, x9
+    8528:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    852c:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		000000000000852c:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8530:      	mov	w8, #0x1                // =1
+    8534:      	ldr	x0, [x0]
+		0000000000008534:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8538:      	blr	x8
+    853c:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8540:      	ldr	w9, [x0]
+    8544:      	mov	x1, x0
+    8548:      	mov	w8, #0x1                // =1
+    854c:      	cmp	x28, x9
+    8550:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8554:      	ldr	w9, [x1, #0x10]!
+    8558:      	mov	w12, w19
+    855c:      	mov	x11, x22
+    8560:      	cmp	x28, x9
+    8564:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    8568:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008568:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    856c:      	mov	w8, #0x1                // =1
+    8570:      	ldr	x0, [x0]
+		0000000000008570:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8574:      	blr	x8
+    8578:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    857c:      	ldr	w9, [x0]
+    8580:      	mov	x1, x0
+    8584:      	mov	w8, #0x1                // =1
+    8588:      	cmp	x28, x9
+    858c:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8590:      	ldr	w9, [x1, #0x10]!
+    8594:      	mov	w12, w19
+    8598:      	mov	x11, x22
+    859c:      	cmp	x28, x9
+    85a0:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    85a4:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000085a4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    85a8:      	mov	w8, #0x1                // =1
+    85ac:      	ldr	x0, [x0]
+		00000000000085ac:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    85b0:      	blr	x8
+    85b4:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    85b8:      	ldr	w9, [x0]
+    85bc:      	mov	x1, x0
+    85c0:      	mov	w8, #0x1                // =1
+    85c4:      	cmp	x28, x9
+    85c8:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    85cc:      	ldr	w9, [x1, #0x10]!
+    85d0:      	mov	w12, w19
+    85d4:      	mov	x11, x22
+    85d8:      	cmp	x28, x9
+    85dc:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    85e0:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000085e0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    85e4:      	mov	w8, #0x1                // =1
+    85e8:      	ldr	x0, [x0]
+		00000000000085e8:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    85ec:      	blr	x8
+    85f0:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    85f4:      	ldr	w9, [x0]
+    85f8:      	mov	x1, x0
+    85fc:      	mov	w8, #0x1                // =1
+    8600:      	cmp	x28, x9
+    8604:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8608:      	ldr	w9, [x1, #0x10]!
+    860c:      	mov	w12, w19
+    8610:      	mov	x11, x22
+    8614:      	cmp	x28, x9
+    8618:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    861c:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		000000000000861c:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8620:      	mov	w8, #0x1                // =1
+    8624:      	ldr	x0, [x0]
+		0000000000008624:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8628:      	blr	x8
+    862c:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8630:      	ldr	w9, [x0]
+    8634:      	mov	x1, x0
+    8638:      	mov	w8, #0x1                // =1
+    863c:      	cmp	x28, x9
+    8640:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8644:      	ldr	w9, [x1, #0x10]!
+    8648:      	mov	w12, w19
+    864c:      	mov	x11, x22
+    8650:      	cmp	x28, x9
+    8654:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    8658:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008658:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    865c:      	mov	w8, #0x1                // =1
+    8660:      	ldr	x0, [x0]
+		0000000000008660:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8664:      	blr	x8
+    8668:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    866c:      	ldr	w9, [x0]
+    8670:      	mov	x1, x0
+    8674:      	mov	w8, #0x1                // =1
+    8678:      	cmp	x28, x9
+    867c:      	b.eq	0x8454 <generic_kprobe_process_filter+0x1454>
+    8680:      	ldr	w9, [x1, #0x10]!
+    8684:      	mov	w12, w19
+    8688:      	mov	x11, x22
+    868c:      	cmp	x28, x9
+    8690:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    8694:      	adrp	x9, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008694:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8698:      	mov	w8, #0x1                // =1
+    869c:      	ldr	x9, [x9]
+		000000000000869c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    86a0:      	b	0x8824 <generic_kprobe_process_filter+0x1824>
+    86a4:      	ldr	w28, [x21]
+    86a8:      	tbnz	w25, #0x1, 0x848c <generic_kprobe_process_filter+0x148c>
+    86ac:      	ldr	w8, [x11]
+    86b0:      	cmp	w12, #0x5
+    86b4:      	b.ne	0x86c8 <generic_kprobe_process_filter+0x16c8>
+    86b8:      	cmp	x28, x8
+    86bc:      	b.eq	0x86c8 <generic_kprobe_process_filter+0x16c8>
+    86c0:      	mov	w9, wzr
+    86c4:      	b	0x8468 <generic_kprobe_process_filter+0x1468>
+    86c8:      	cmp	w12, #0x6
+    86cc:      	ccmp	x28, x8, #0x0, eq
+    86d0:      	cset	w9, ne
+    86d4:      	b	0x8468 <generic_kprobe_process_filter+0x1468>
+    86d8:      	ldr	x8, [sp, #0x20]
+    86dc:      	ldr	w9, [x8]
+    86e0:      	cbz	w9, 0x8468 <generic_kprobe_process_filter+0x1468>
+    86e4:      	mov	w8, #0x1                // =1
+    86e8:      	cbz	x28, 0x845c <generic_kprobe_process_filter+0x145c>
+    86ec:      	cmp	x28, x9
+    86f0:      	b.eq	0x845c <generic_kprobe_process_filter+0x145c>
+    86f4:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000086f4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    86f8:      	mov	w8, #0x1                // =1
+    86fc:      	ldr	x0, [x0]
+		00000000000086fc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8700:      	ldr	x1, [sp, #0x18]
+    8704:      	blr	x8
+    8708:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    870c:      	ldr	w8, [x0, #0x24]
+    8710:      	cmp	x28, x8
+    8714:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    8718:      	add	x1, x0, #0x10
+    871c:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		000000000000871c:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8720:      	mov	w8, #0x1                // =1
+    8724:      	ldr	x0, [x0]
+		0000000000008724:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8728:      	blr	x8
+    872c:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8730:      	ldr	w8, [x0, #0x24]
+    8734:      	cmp	x28, x8
+    8738:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    873c:      	add	x1, x0, #0x10
+    8740:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008740:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8744:      	mov	w8, #0x1                // =1
+    8748:      	ldr	x0, [x0]
+		0000000000008748:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    874c:      	blr	x8
+    8750:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8754:      	ldr	w8, [x0, #0x24]
+    8758:      	cmp	x28, x8
+    875c:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    8760:      	add	x1, x0, #0x10
+    8764:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008764:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8768:      	mov	w8, #0x1                // =1
+    876c:      	ldr	x0, [x0]
+		000000000000876c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8770:      	blr	x8
+    8774:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8778:      	ldr	w8, [x0, #0x24]
+    877c:      	cmp	x28, x8
+    8780:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    8784:      	add	x1, x0, #0x10
+    8788:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008788:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    878c:      	mov	w8, #0x1                // =1
+    8790:      	ldr	x0, [x0]
+		0000000000008790:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8794:      	blr	x8
+    8798:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    879c:      	ldr	w8, [x0, #0x24]
+    87a0:      	cmp	x28, x8
+    87a4:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    87a8:      	add	x1, x0, #0x10
+    87ac:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000087ac:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    87b0:      	mov	w8, #0x1                // =1
+    87b4:      	ldr	x0, [x0]
+		00000000000087b4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    87b8:      	blr	x8
+    87bc:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    87c0:      	ldr	w8, [x0, #0x24]
+    87c4:      	cmp	x28, x8
+    87c8:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    87cc:      	add	x1, x0, #0x10
+    87d0:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000087d0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    87d4:      	mov	w8, #0x1                // =1
+    87d8:      	ldr	x0, [x0]
+		00000000000087d8:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    87dc:      	blr	x8
+    87e0:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    87e4:      	ldr	w8, [x0, #0x24]
+    87e8:      	cmp	x28, x8
+    87ec:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    87f0:      	add	x1, x0, #0x10
+    87f4:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		00000000000087f4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    87f8:      	mov	w8, #0x1                // =1
+    87fc:      	ldr	x0, [x0]
+		00000000000087fc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8800:      	blr	x8
+    8804:      	cbz	x0, 0x8830 <generic_kprobe_process_filter+0x1830>
+    8808:      	ldr	w8, [x0, #0x24]
+    880c:      	cmp	x28, x8
+    8810:      	b.eq	0x8450 <generic_kprobe_process_filter+0x1450>
+    8814:      	adrp	x9, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008814:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8818:      	add	x1, x0, #0x10
+    881c:      	mov	w8, #0x1                // =1
+    8820:      	ldr	x9, [x9]
+		0000000000008820:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8824:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008824:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8828:      	ldr	x0, [x0]
+		0000000000008828:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    882c:      	blr	x8
+    8830:      	mov	w8, wzr
+    8834:      	mov	w9, wzr
+    8838:      	mov	w12, w19
+    883c:      	cmp	w19, #0x5
+    8840:      	mov	x11, x22
+    8844:      	b.ne	0x845c <generic_kprobe_process_filter+0x145c>
+    8848:      	b	0x8468 <generic_kprobe_process_filter+0x1468>
+    884c:      	ldp	w8, w9, [sp, #0x60]
+    8850:      	ldp	w10, w11, [sp, #0x68]
+    8854:      	cmp	w12, #0x6
+    8858:      	b.ne	0x886c <generic_kprobe_process_filter+0x186c>
+    885c:      	and	w8, w9, w8
+    8860:      	and	w9, w10, w11
+    8864:      	and	w9, w8, w9
+    8868:      	b	0x8878 <generic_kprobe_process_filter+0x1878>
+    886c:      	orr	w8, w9, w8
+    8870:      	orr	w9, w10, w11
+    8874:      	orr	w9, w8, w9
+    8878:      	ldr	x22, [sp, #0x10]
+    887c:      	cbz	w9, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8880:      	ldr	x10, [sp, #0x8]
+    8884:      	add	w8, w22, #0x14
+    8888:      	ldr	w10, [x10, #0x8]
+    888c:      	ubfiz	w10, w10, #2, #3
+    8890:      	add	w8, w10, w8
+    8894:      	and	x10, x8, #0x3ff
+    8898:      	add	w8, w8, #0x4
+    889c:      	add	x22, x20, #0x20
+    88a0:      	ldr	w10, [x10, x23]
+    88a4:      	mov	w21, #0xa               // =10
+    88a8:      	mov	w19, #0x4               // =4
+    88ac:      	mov	x28, #0x100000001       // =4294967297
+    88b0:      	sub	w25, w10, #0x4
+    88b4:      	b	0x88c8 <generic_kprobe_process_filter+0x18c8>
+    88b8:      	nop
+    88bc:      	nop
+    88c0:      	subs	x21, x21, #0x1
+    88c4:      	b.eq	0x8a90 <generic_kprobe_process_filter+0x1a90>
+    88c8:      	cbz	w25, 0x88c0 <generic_kprobe_process_filter+0x18c0>
+    88cc:      	and	x9, x8, #0x3ff
+    88d0:      	add	x10, x9, x23
+    88d4:      	ldr	w29, [x10, #0x8]
+    88d8:      	ldp	w9, w27, [x10]
+    88dc:      	stp	xzr, xzr, [sp, #0x60]
+    88e0:      	cmp	w29, #0x4
+    88e4:      	csel	w10, w29, w19, lo
+    88e8:      	cmp	w27, #0x6
+    88ec:      	b.ne	0x88f4 <generic_kprobe_process_filter+0x18f4>
+    88f0:      	stp	x28, x28, [sp, #0x60]
+    88f4:      	add	w24, w8, #0xc
+    88f8:      	cbz	w29, 0x8a48 <generic_kprobe_process_filter+0x1a48>
+    88fc:      	and	x9, x9, #0xf
+    8900:      	cmp	w9, #0xa
+    8904:      	b.lo	0x8930 <generic_kprobe_process_filter+0x1930>
+    8908:      	sub	x8, x10, #0x1
+    890c:      	mov	w9, #0x3                // =3
+    8910:      	add	x0, sp, #0x60
+    8914:      	mov	w1, wzr
+    8918:      	cmp	x8, #0x3
+    891c:      	csel	x8, x8, x9, lo
+    8920:      	lsl	x8, x8, #2
+    8924:      	add	x2, x8, #0x4
+    8928:      	bl	0x8928 <generic_kprobe_process_filter+0x1928>
+		0000000000008928:  R_AARCH64_CALL26	memset
+    892c:      	b	0x8a48 <generic_kprobe_process_filter+0x1a48>
+    8930:      	cmp	w24, #0x3e8
+    8934:      	b.ls	0x8940 <generic_kprobe_process_filter+0x1940>
+    8938:      	mov	w11, wzr
+    893c:      	b	0x8948 <generic_kprobe_process_filter+0x1948>
+    8940:      	and	w11, w24, #0xfffffffc
+    8944:      	ldr	w11, [x23, w11, uxtw]
+    8948:      	ldr	w9, [x22, x9, lsl #2]
+    894c:      	cmp	w27, #0x5
+    8950:      	sub	x10, x10, #0x1
+    8954:      	cset	w12, ne
+    8958:      	cmp	w27, #0x6
+    895c:      	cset	w13, ne
+    8960:      	cmp	w11, w9
+    8964:      	csinc	w11, w12, wzr, ne
+    8968:      	csinc	w12, w13, wzr, eq
+    896c:      	and	w11, w11, w12
+    8970:      	str	w11, [sp, #0x60]
+    8974:      	cbz	x10, 0x8a48 <generic_kprobe_process_filter+0x1a48>
+    8978:      	add	w11, w8, #0x10
+    897c:      	cmp	w11, #0x3e8
+    8980:      	b.ls	0x898c <generic_kprobe_process_filter+0x198c>
+    8984:      	mov	w11, wzr
+    8988:      	b	0x8994 <generic_kprobe_process_filter+0x1994>
+    898c:      	and	w11, w11, #0xfffffffc
+    8990:      	ldr	w11, [x23, w11, uxtw]
+    8994:      	cmp	w27, #0x5
+    8998:      	cset	w12, ne
+    899c:      	cmp	w27, #0x6
+    89a0:      	cset	w13, ne
+    89a4:      	cmp	w11, w9
+    89a8:      	csinc	w11, w12, wzr, ne
+    89ac:      	csinc	w12, w13, wzr, eq
+    89b0:      	cmp	x10, #0x1
+    89b4:      	and	w11, w11, w12
+    89b8:      	str	w11, [sp, #0x64]
+    89bc:      	b.eq	0x8a48 <generic_kprobe_process_filter+0x1a48>
+    89c0:      	add	w11, w8, #0x14
+    89c4:      	cmp	w11, #0x3e8
+    89c8:      	b.ls	0x89d4 <generic_kprobe_process_filter+0x19d4>
+    89cc:      	mov	w11, wzr
+    89d0:      	b	0x89dc <generic_kprobe_process_filter+0x19dc>
+    89d4:      	and	w11, w11, #0xfffffffc
+    89d8:      	ldr	w11, [x23, w11, uxtw]
+    89dc:      	cmp	w27, #0x5
+    89e0:      	cset	w12, ne
+    89e4:      	cmp	w27, #0x6
+    89e8:      	cset	w13, ne
+    89ec:      	cmp	w11, w9
+    89f0:      	csinc	w11, w12, wzr, ne
+    89f4:      	csinc	w12, w13, wzr, eq
+    89f8:      	cmp	x10, #0x2
+    89fc:      	and	w11, w11, w12
+    8a00:      	str	w11, [sp, #0x68]
+    8a04:      	b.eq	0x8a48 <generic_kprobe_process_filter+0x1a48>
+    8a08:      	add	w8, w8, #0x18
+    8a0c:      	cmp	w8, #0x3e8
+    8a10:      	b.ls	0x8a1c <generic_kprobe_process_filter+0x1a1c>
+    8a14:      	mov	w8, wzr
+    8a18:      	b	0x8a24 <generic_kprobe_process_filter+0x1a24>
+    8a1c:      	and	w8, w8, #0xfffffffc
+    8a20:      	ldr	w8, [x23, w8, uxtw]
+    8a24:      	cmp	w27, #0x5
+    8a28:      	cset	w10, ne
+    8a2c:      	cmp	w27, #0x6
+    8a30:      	cset	w11, ne
+    8a34:      	cmp	w8, w9
+    8a38:      	csinc	w8, w10, wzr, ne
+    8a3c:      	csinc	w9, w11, wzr, eq
+    8a40:      	and	w8, w8, w9
+    8a44:      	str	w8, [sp, #0x6c]
+    8a48:      	ldp	w8, w9, [sp, #0x60]
+    8a4c:      	ldp	w10, w11, [sp, #0x68]
+    8a50:      	cmp	w27, #0x6
+    8a54:      	b.ne	0x8a68 <generic_kprobe_process_filter+0x1a68>
+    8a58:      	and	w8, w9, w8
+    8a5c:      	and	w9, w10, w11
+    8a60:      	and	w9, w8, w9
+    8a64:      	b	0x8a74 <generic_kprobe_process_filter+0x1a74>
+    8a68:      	orr	w8, w9, w8
+    8a6c:      	orr	w9, w10, w11
+    8a70:      	orr	w9, w8, w9
+    8a74:      	cbz	w9, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8a78:      	lsl	w8, w29, #2
+    8a7c:      	sub	w10, w25, w29, lsl #2
+    8a80:      	and	w8, w8, #0x1c
+    8a84:      	sub	w25, w10, #0xc
+    8a88:      	add	w8, w8, w24
+    8a8c:      	b	0x88c0 <generic_kprobe_process_filter+0x18c0>
+    8a90:      	mov	w10, w8
+    8a94:      	add	w21, w8, #0x4
+    8a98:      	and	x10, x10, #0x3ff
+    8a9c:      	ldr	w10, [x10, x23]
+    8aa0:      	cmp	w10, #0x4
+    8aa4:      	b.ne	0x8b34 <generic_kprobe_process_filter+0x1b34>
+    8aa8:      	cbz	w9, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8aac:      	mov	w8, w21
+    8ab0:      	and	x8, x8, #0x3ff
+    8ab4:      	ldr	w9, [x8, x23]
+    8ab8:      	add	w8, w21, #0x4
+    8abc:      	cmp	w9, #0x4
+    8ac0:      	mov	w9, w8
+    8ac4:      	b.eq	0x8e48 <generic_kprobe_process_filter+0x1e48>
+    8ac8:      	and	x8, x8, #0x3ff
+    8acc:      	add	x8, x8, x23
+    8ad0:      	ldp	w19, w25, [x8]
+    8ad4:      	mov	w8, #0xe                // =14
+    8ad8:      	blr	x8
+    8adc:      	lsr	x8, x0, #32
+    8ae0:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008ae0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8ae4:      	add	x9, sp, #0x60
+    8ae8:      	str	w8, [sp, #0x60]
+    8aec:      	mov	w8, #0x1                // =1
+    8af0:      	add	x1, sp, #0x60
+    8af4:      	ldr	x0, [x0]
+		0000000000008af4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8af8:      	blr	x8
+    8afc:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8b00:      	cmp	w19, #0x5
+    8b04:      	b.eq	0x8ba8 <generic_kprobe_process_filter+0x1ba8>
+    8b08:      	cmp	w19, #0x6
+    8b0c:      	b.ne	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8b10:      	mov	w8, #0x5ee8             // =24296
+    8b14:      	add	x8, x20, x8
+    8b18:      	tbnz	w25, #0x0, 0x8bd4 <generic_kprobe_process_filter+0x1bd4>
+    8b1c:      	ldr	w9, [x0, #0x28]
+    8b20:      	cbz	w9, 0x8bcc <generic_kprobe_process_filter+0x1bcc>
+    8b24:      	ldr	w10, [x22]
+    8b28:      	cmp	w9, w10
+    8b2c:      	b.eq	0x8bd4 <generic_kprobe_process_filter+0x1bd4>
+    8b30:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8b34:      	and	x9, x21, #0x3ff
+    8b38:      	add	w21, w8, #0x18
+    8b3c:      	add	x9, x9, x23
+    8b40:      	ldp	w8, w10, [x9]
+    8b44:      	ldr	w12, [x9, #0x8]
+    8b48:      	ldur	x11, [x9, #0xc]
+    8b4c:      	cbz	w12, 0x8b6c <generic_kprobe_process_filter+0x1b6c>
+    8b50:      	mov	w9, wzr
+    8b54:      	cmp	w8, #0x2
+    8b58:      	b.hi	0x8aa8 <generic_kprobe_process_filter+0x1aa8>
+    8b5c:      	ldr	w13, [x20, #0x44]
+    8b60:      	cmp	w13, w12
+    8b64:      	b.ne	0x8b7c <generic_kprobe_process_filter+0x1b7c>
+    8b68:      	b	0x8aa8 <generic_kprobe_process_filter+0x1aa8>
+    8b6c:      	cmp	w8, #0x2
+    8b70:      	b.ls	0x8b7c <generic_kprobe_process_filter+0x1b7c>
+    8b74:      	mov	w9, wzr
+    8b78:      	b	0x8aa8 <generic_kprobe_process_filter+0x1aa8>
+    8b7c:      	add	x9, x20, #0x48
+    8b80:      	cmp	w10, #0x5
+    8b84:      	ldr	x8, [x9, x8, lsl #3]
+    8b88:      	and	x8, x8, x11
+    8b8c:      	b.ne	0x8b9c <generic_kprobe_process_filter+0x1b9c>
+    8b90:      	cmp	x8, #0x0
+    8b94:      	cset	w9, ne
+    8b98:      	b	0x8aa8 <generic_kprobe_process_filter+0x1aa8>
+    8b9c:      	cmp	x8, #0x0
+    8ba0:      	cset	w9, eq
+    8ba4:      	b	0x8aa8 <generic_kprobe_process_filter+0x1aa8>
+    8ba8:      	mov	w8, #0x5ee8             // =24296
+    8bac:      	add	x8, x20, x8
+    8bb0:      	tbz	w25, #0x0, 0x8bf8 <generic_kprobe_process_filter+0x1bf8>
+    8bb4:      	ldr	w9, [x0, #0x28]
+    8bb8:      	cbz	w9, 0x8bf0 <generic_kprobe_process_filter+0x1bf0>
+    8bbc:      	ldr	w10, [x22]
+    8bc0:      	cmp	w9, w10
+    8bc4:      	b.eq	0x8bf8 <generic_kprobe_process_filter+0x1bf8>
+    8bc8:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8bcc:      	mov	w9, #0x1                // =1
+    8bd0:      	str	x9, [x8]
+    8bd4:      	tbnz	w25, #0x1, 0x8c1c <generic_kprobe_process_filter+0x1c1c>
+    8bd8:      	ldr	w9, [x0, #0x2c]
+    8bdc:      	cbz	w9, 0x8c14 <generic_kprobe_process_filter+0x1c14>
+    8be0:      	ldr	w10, [x20, #0x24]
+    8be4:      	cmp	w9, w10
+    8be8:      	b.eq	0x8c1c <generic_kprobe_process_filter+0x1c1c>
+    8bec:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8bf0:      	mov	w9, #0x1                // =1
+    8bf4:      	str	x9, [x8]
+    8bf8:      	tbz	w25, #0x1, 0x8c40 <generic_kprobe_process_filter+0x1c40>
+    8bfc:      	ldr	w9, [x0, #0x2c]
+    8c00:      	cbz	w9, 0x8c38 <generic_kprobe_process_filter+0x1c38>
+    8c04:      	ldr	w10, [x20, #0x24]
+    8c08:      	cmp	w9, w10
+    8c0c:      	b.eq	0x8c40 <generic_kprobe_process_filter+0x1c40>
+    8c10:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8c14:      	mov	w9, #0x1                // =1
+    8c18:      	str	x9, [x8]
+    8c1c:      	tbnz	w25, #0x2, 0x8c64 <generic_kprobe_process_filter+0x1c64>
+    8c20:      	ldr	w9, [x0, #0x30]
+    8c24:      	cbz	w9, 0x8c5c <generic_kprobe_process_filter+0x1c5c>
+    8c28:      	ldr	w10, [x20, #0x28]
+    8c2c:      	cmp	w9, w10
+    8c30:      	b.eq	0x8c64 <generic_kprobe_process_filter+0x1c64>
+    8c34:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8c38:      	mov	w9, #0x1                // =1
+    8c3c:      	str	x9, [x8]
+    8c40:      	tbz	w25, #0x2, 0x8c88 <generic_kprobe_process_filter+0x1c88>
+    8c44:      	ldr	w9, [x0, #0x30]
+    8c48:      	cbz	w9, 0x8c80 <generic_kprobe_process_filter+0x1c80>
+    8c4c:      	ldr	w10, [x20, #0x28]
+    8c50:      	cmp	w9, w10
+    8c54:      	b.eq	0x8c88 <generic_kprobe_process_filter+0x1c88>
+    8c58:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8c5c:      	mov	w9, #0x1                // =1
+    8c60:      	str	x9, [x8]
+    8c64:      	tbnz	w25, #0x3, 0x8cac <generic_kprobe_process_filter+0x1cac>
+    8c68:      	ldr	w9, [x0, #0x34]
+    8c6c:      	cbz	w9, 0x8ca4 <generic_kprobe_process_filter+0x1ca4>
+    8c70:      	ldr	w10, [x20, #0x2c]
+    8c74:      	cmp	w9, w10
+    8c78:      	b.eq	0x8cac <generic_kprobe_process_filter+0x1cac>
+    8c7c:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8c80:      	mov	w9, #0x1                // =1
+    8c84:      	str	x9, [x8]
+    8c88:      	tbz	w25, #0x3, 0x8cd0 <generic_kprobe_process_filter+0x1cd0>
+    8c8c:      	ldr	w9, [x0, #0x34]
+    8c90:      	cbz	w9, 0x8cc8 <generic_kprobe_process_filter+0x1cc8>
+    8c94:      	ldr	w10, [x20, #0x2c]
+    8c98:      	cmp	w9, w10
+    8c9c:      	b.eq	0x8cd0 <generic_kprobe_process_filter+0x1cd0>
+    8ca0:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8ca4:      	mov	w9, #0x1                // =1
+    8ca8:      	str	x9, [x8]
+    8cac:      	tbnz	w25, #0x4, 0x8cf4 <generic_kprobe_process_filter+0x1cf4>
+    8cb0:      	ldr	w9, [x0, #0x38]
+    8cb4:      	cbz	w9, 0x8cec <generic_kprobe_process_filter+0x1cec>
+    8cb8:      	ldr	w10, [x20, #0x30]
+    8cbc:      	cmp	w9, w10
+    8cc0:      	b.eq	0x8cf4 <generic_kprobe_process_filter+0x1cf4>
+    8cc4:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8cc8:      	mov	w9, #0x1                // =1
+    8ccc:      	str	x9, [x8]
+    8cd0:      	tbz	w25, #0x4, 0x8d18 <generic_kprobe_process_filter+0x1d18>
+    8cd4:      	ldr	w9, [x0, #0x38]
+    8cd8:      	cbz	w9, 0x8d10 <generic_kprobe_process_filter+0x1d10>
+    8cdc:      	ldr	w10, [x20, #0x30]
+    8ce0:      	cmp	w9, w10
+    8ce4:      	b.eq	0x8d18 <generic_kprobe_process_filter+0x1d18>
+    8ce8:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8cec:      	mov	w9, #0x1                // =1
+    8cf0:      	str	x9, [x8]
+    8cf4:      	tbnz	w25, #0x5, 0x8d3c <generic_kprobe_process_filter+0x1d3c>
+    8cf8:      	ldr	w9, [x0, #0x3c]
+    8cfc:      	cbz	w9, 0x8d34 <generic_kprobe_process_filter+0x1d34>
+    8d00:      	ldr	w10, [x20, #0x34]
+    8d04:      	cmp	w9, w10
+    8d08:      	b.eq	0x8d3c <generic_kprobe_process_filter+0x1d3c>
+    8d0c:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8d10:      	mov	w9, #0x1                // =1
+    8d14:      	str	x9, [x8]
+    8d18:      	tbz	w25, #0x5, 0x8d60 <generic_kprobe_process_filter+0x1d60>
+    8d1c:      	ldr	w9, [x0, #0x3c]
+    8d20:      	cbz	w9, 0x8d58 <generic_kprobe_process_filter+0x1d58>
+    8d24:      	ldr	w10, [x20, #0x34]
+    8d28:      	cmp	w9, w10
+    8d2c:      	b.eq	0x8d60 <generic_kprobe_process_filter+0x1d60>
+    8d30:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8d34:      	mov	w9, #0x1                // =1
+    8d38:      	str	x9, [x8]
+    8d3c:      	tbnz	w25, #0x6, 0x8d84 <generic_kprobe_process_filter+0x1d84>
+    8d40:      	ldr	w9, [x0, #0x40]
+    8d44:      	cbz	w9, 0x8d7c <generic_kprobe_process_filter+0x1d7c>
+    8d48:      	ldr	w10, [x20, #0x38]
+    8d4c:      	cmp	w9, w10
+    8d50:      	b.eq	0x8d84 <generic_kprobe_process_filter+0x1d84>
+    8d54:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8d58:      	mov	w9, #0x1                // =1
+    8d5c:      	str	x9, [x8]
+    8d60:      	tbz	w25, #0x6, 0x8da8 <generic_kprobe_process_filter+0x1da8>
+    8d64:      	ldr	w9, [x0, #0x40]
+    8d68:      	cbz	w9, 0x8da0 <generic_kprobe_process_filter+0x1da0>
+    8d6c:      	ldr	w10, [x20, #0x38]
+    8d70:      	cmp	w9, w10
+    8d74:      	b.eq	0x8da8 <generic_kprobe_process_filter+0x1da8>
+    8d78:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8d7c:      	mov	w9, #0x1                // =1
+    8d80:      	str	x9, [x8]
+    8d84:      	tbnz	w25, #0x7, 0x8dcc <generic_kprobe_process_filter+0x1dcc>
+    8d88:      	ldr	w9, [x0, #0x44]
+    8d8c:      	cbz	w9, 0x8dc4 <generic_kprobe_process_filter+0x1dc4>
+    8d90:      	ldr	w10, [x20, #0x3c]
+    8d94:      	cmp	w9, w10
+    8d98:      	b.eq	0x8dcc <generic_kprobe_process_filter+0x1dcc>
+    8d9c:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8da0:      	mov	w9, #0x1                // =1
+    8da4:      	str	x9, [x8]
+    8da8:      	tbz	w25, #0x7, 0x8df0 <generic_kprobe_process_filter+0x1df0>
+    8dac:      	ldr	w9, [x0, #0x44]
+    8db0:      	cbz	w9, 0x8de8 <generic_kprobe_process_filter+0x1de8>
+    8db4:      	ldr	w10, [x20, #0x3c]
+    8db8:      	cmp	w9, w10
+    8dbc:      	b.eq	0x8df0 <generic_kprobe_process_filter+0x1df0>
+    8dc0:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8dc4:      	mov	w9, #0x1                // =1
+    8dc8:      	str	x9, [x8]
+    8dcc:      	tbnz	w25, #0x8, 0x8e14 <generic_kprobe_process_filter+0x1e14>
+    8dd0:      	ldr	w9, [x0, #0x48]
+    8dd4:      	cbz	w9, 0x8e0c <generic_kprobe_process_filter+0x1e0c>
+    8dd8:      	ldr	w10, [x20, #0x40]
+    8ddc:      	cmp	w9, w10
+    8de0:      	b.eq	0x8e14 <generic_kprobe_process_filter+0x1e14>
+    8de4:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8de8:      	mov	w9, #0x1                // =1
+    8dec:      	str	x9, [x8]
+    8df0:      	tbz	w25, #0x8, 0x8e24 <generic_kprobe_process_filter+0x1e24>
+    8df4:      	ldr	w9, [x0, #0x48]
+    8df8:      	cbz	w9, 0x8e1c <generic_kprobe_process_filter+0x1e1c>
+    8dfc:      	ldr	w10, [x20, #0x40]
+    8e00:      	cmp	w9, w10
+    8e04:      	b.eq	0x8e24 <generic_kprobe_process_filter+0x1e24>
+    8e08:      	b	0x8e3c <generic_kprobe_process_filter+0x1e3c>
+    8e0c:      	mov	w9, #0x1                // =1
+    8e10:      	str	x9, [x8]
+    8e14:      	tbz	w25, #0x9, 0x8e28 <generic_kprobe_process_filter+0x1e28>
+    8e18:      	b	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8e1c:      	mov	w9, #0x1                // =1
+    8e20:      	str	x9, [x8]
+    8e24:      	tbz	w25, #0x9, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8e28:      	ldr	w9, [x0, #0x4c]
+    8e2c:      	cbz	w9, 0x8f30 <generic_kprobe_process_filter+0x1f30>
+    8e30:      	ldr	w10, [x20, #0x44]
+    8e34:      	cmp	w9, w10
+    8e38:      	b.eq	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8e3c:      	add	w9, w21, #0xc
+    8e40:      	mov	w10, #0x1               // =1
+    8e44:      	str	x10, [x8]
+    8e48:      	and	x8, x9, #0x3ff
+    8e4c:      	ldr	w8, [x8, x23]
+    8e50:      	cmp	w8, #0x4
+    8e54:      	b.ne	0x8e84 <generic_kprobe_process_filter+0x1e84>
+    8e58:      	ldr	x9, [x20, #0x5eb8]
+    8e5c:      	mov	w8, #0x5eb8             // =24248
+    8e60:      	add	x8, x20, x8
+    8e64:      	and	x9, x9, #0x1f
+    8e68:      	add	x8, x8, x9
+    8e6c:      	mov	w9, #0x1                // =1
+    8e70:      	strb	w9, [x8, #0x9]
+    8e74:      	ldr	x8, [sp, #0x38]
+    8e78:      	strb	w9, [x8, #0x20]
+    8e7c:      	strb	w9, [x8]
+    8e80:      	b	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8e84:      	add	w8, w9, #0x4
+    8e88:      	and	x8, x8, #0x3ff
+    8e8c:      	add	x8, x8, x23
+    8e90:      	ldp	w23, w19, [x8]
+    8e94:      	ldr	w24, [x8, #0x8]
+    8e98:      	ldur	x21, [x8, #0xc]
+    8e9c:      	mov	w8, #0xe                // =14
+    8ea0:      	blr	x8
+    8ea4:      	lsr	x8, x0, #32
+    8ea8:      	adrp	x0, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008ea8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8eac:      	add	x9, sp, #0x60
+    8eb0:      	str	w8, [sp, #0x60]
+    8eb4:      	mov	w8, #0x1                // =1
+    8eb8:      	add	x1, sp, #0x60
+    8ebc:      	ldr	x0, [x0]
+		0000000000008ebc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8ec0:      	blr	x8
+    8ec4:      	cbz	x0, 0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8ec8:      	cmp	w23, #0x2
+    8ecc:      	cbz	w24, 0x8ee4 <generic_kprobe_process_filter+0x1ee4>
+    8ed0:      	b.hi	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8ed4:      	ldr	w8, [x20, #0x44]
+    8ed8:      	cmp	w8, w24
+    8edc:      	b.ne	0x8ee8 <generic_kprobe_process_filter+0x1ee8>
+    8ee0:      	b	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8ee4:      	b.hi	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8ee8:      	add	x9, x20, #0x48
+    8eec:      	add	x8, x0, x23, lsl #3
+    8ef0:      	lsl	x10, x23, #3
+    8ef4:      	ldr	x8, [x8, #0x50]
+    8ef8:      	ldr	x9, [x9, x10]
+    8efc:      	eor	x10, x9, x8
+    8f00:      	tst	x10, x21
+    8f04:      	b.eq	0x8f14 <generic_kprobe_process_filter+0x1f14>
+    8f08:      	cmp	w19, #0x5
+    8f0c:      	b.eq	0x8f24 <generic_kprobe_process_filter+0x1f24>
+    8f10:      	b	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8f14:      	cmp	x8, x9
+    8f18:      	b.eq	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8f1c:      	cmp	w19, #0x6
+    8f20:      	b.ne	0x8f38 <generic_kprobe_process_filter+0x1f38>
+    8f24:      	mov	w8, #0x1                // =1
+    8f28:      	str	x8, [x20, #0x5ef0]
+    8f2c:      	b	0x8e58 <generic_kprobe_process_filter+0x1e58>
+    8f30:      	mov	w9, #0x1                // =1
+    8f34:      	str	x9, [x8]
+    8f38:      	ldr	x8, [x20, #0x5eb8]
+    8f3c:      	ldr	x9, [sp, #0x28]
+    8f40:      	add	x8, x8, #0x1
+    8f44:      	cmp	x8, x9
+    8f48:      	str	x8, [x20, #0x5eb8]
+    8f4c:      	b.ls	0x8fb0 <generic_kprobe_process_filter+0x1fb0>
+    8f50:      	ldr	x9, [sp, #0x40]
+    8f54:      	ldr	w8, [x9]
+    8f58:      	str	w8, [x20, #0x10]
+    8f5c:      	ldr	x8, [x9, #0x8]
+    8f60:      	str	x8, [x20, #0x18]
+    8f64:      	ldp	x22, x8, [sp, #0x30]
+    8f68:      	ldrb	w8, [x8]
+    8f6c:      	cbz	w8, 0x8f8c <generic_kprobe_process_filter+0x1f8c>
+    8f70:      	adrp	x1, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008f70:  R_AARCH64_ADR_GOT_PAGE	kprobe_calls
+    8f74:      	mov	x8, xzr
+    8f78:      	mov	w9, #0xc                // =12
+    8f7c:      	ldr	x1, [x1]
+		0000000000008f7c:  R_AARCH64_LD64_GOT_LO12_NC	kprobe_calls
+    8f80:      	mov	x0, x22
+    8f84:      	mov	w2, wzr
+    8f88:      	blr	x9
+    8f8c:      	ldp	x20, x19, [sp, #0x110]
+    8f90:      	mov	w0, wzr
+    8f94:      	ldr	x29, [sp, #0xc0]
+    8f98:      	ldp	x22, x21, [sp, #0x100]
+    8f9c:      	ldp	x24, x23, [sp, #0xf0]
+    8fa0:      	ldp	x27, x25, [sp, #0xe0]
+    8fa4:      	ldp	x30, x28, [sp, #0xd0]
+    8fa8:      	add	sp, sp, #0x120
+    8fac:      	ret
+    8fb0:      	adrp	x1, 0x8000 <generic_kprobe_process_filter+0x1000>
+		0000000000008fb0:  R_AARCH64_ADR_GOT_PAGE	kprobe_calls
+    8fb4:      	mov	w8, #0x2                // =2
+    8fb8:      	mov	w9, #0xc                // =12
+    8fbc:      	ldr	x1, [x1]
+		0000000000008fbc:  R_AARCH64_LD64_GOT_LO12_NC	kprobe_calls
+    8fc0:      	ldr	x0, [sp, #0x30]
+    8fc4:      	mov	w2, #0x2                // =2
+    8fc8:      	b	0x8f88 <generic_kprobe_process_filter+0x1f88>
+    8fcc:      	nop

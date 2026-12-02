@@ -1,0 +1,16 @@
+
+/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/bcc/vfsstat.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000100 <fentry_vfs_open>:
+     100:      	adrp	x8, 0x0 <kprobe_vfs_read>
+		0000000000000100:  R_AARCH64_ADR_GOT_PAGE	stats
+     104:      	mov	w9, #0x1                // =1
+     108:      	mov	w0, wzr
+     10c:      	ldr	x8, [x8]
+		000000000000010c:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     110:      	add	x8, x8, #0x18
+     114:      	ldadd	x9, x8, [x8]
+     118:      	ret
+     11c:      	udf	#0x0

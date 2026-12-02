@@ -1,0 +1,18 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/bcc/vfsstat.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000001c0 <fentry_vfs_open>:
+     1c0:      	adrp	x8, 0x0 <kprobe_vfs_read>
+		00000000000001c0:  R_AARCH64_ADR_GOT_PAGE	stats
+     1c4:      	ldr	x8, [x8]
+		00000000000001c4:  R_AARCH64_LD64_GOT_LO12_NC	stats
+     1c8:      	add	x8, x8, #0x18
+     1cc:      	ldxr	x9, [x8]
+     1d0:      	add	x9, x9, #0x1
+     1d4:      	stxr	w10, x9, [x8]
+     1d8:      	cbnz	w10, 0x1cc <fentry_vfs_open+0xc>
+     1dc:      	mov	w0, wzr
+     1e0:      	ret
+		...

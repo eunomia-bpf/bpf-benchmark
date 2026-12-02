@@ -1,0 +1,1286 @@
+
+/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000001a930 <native_tracer_entry>:
+   1a930:      	sub	sp, sp, #0xa0
+   1a934:      	str	x30, [sp, #0x60]
+   1a938:      	stp	x24, x23, [sp, #0x70]
+   1a93c:      	stp	x22, x21, [sp, #0x80]
+   1a940:      	stp	x20, x19, [sp, #0x90]
+   1a944:      	mov	x19, x0
+   1a948:      	bl	0x1a948 <native_tracer_entry+0x18>
+		000000000001a948:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+   1a94c:      	mov	x22, x0
+   1a950:      	lsr	x21, x0, #32
+   1a954:      	cbz	w21, 0x1aa40 <native_tracer_entry+0x110>
+   1a958:      	bl	0x1a958 <native_tracer_entry+0x28>
+		000000000001a958:  R_AARCH64_CALL26	bpf_ktime_get_ns
+   1a95c:      	adrp	x24, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001a95c:  R_AARCH64_ADR_GOT_PAGE	with_debug_output
+   1a960:      	mov	x23, x0
+   1a964:      	ldr	x24, [x24]
+		000000000001a964:  R_AARCH64_LD64_GOT_LO12_NC	with_debug_output
+   1a968:      	ldr	w8, [x24]
+   1a96c:      	cbnz	w8, 0x1adac <native_tracer_entry+0x47c>
+   1a970:      	str	wzr, [sp, #0x10]
+   1a974:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001a974:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1a978:      	add	x1, sp, #0x10
+   1a97c:      	ldr	x0, [x0]
+		000000000001a97c:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1a980:      	bl	0x1a980 <native_tracer_entry+0x50>
+		000000000001a980:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1a984:      	cbz	x0, 0x1af9c <native_tracer_entry+0x66c>
+   1a988:      	mov	w8, #-0x1               // =-1
+   1a98c:      	mov	w9, #0x100              // =256
+   1a990:      	mov	x20, x0
+   1a994:      	strh	wzr, [x0, #0xf20]
+   1a998:      	str	xzr, [x0, #0xed0]
+   1a99c:      	mov	w1, wzr
+   1a9a0:      	str	xzr, [x0, #0xed8]
+   1a9a4:      	str	xzr, [x0, #0xee0]
+   1a9a8:      	mov	w2, #0x29c              // =668
+   1a9ac:      	str	xzr, [x0, #0xee8]
+   1a9b0:      	str	xzr, [x0, #0xef0]
+   1a9b4:      	str	xzr, [x0, #0xef8]
+   1a9b8:      	str	x8, [x0, #0xf18]
+   1a9bc:      	str	wzr, [x0, #0x1370]
+   1a9c0:      	strh	w9, [x0, #0x1374]
+   1a9c4:      	add	x9, x0, #0x2bc
+   1a9c8:      	str	xzr, [x0, #0xf28]
+   1a9cc:      	str	xzr, [x0, #0xf30]
+   1a9d0:      	str	xzr, [x0, #0xf48]
+   1a9d4:      	str	xzr, [x0, #0xf50]
+   1a9d8:      	str	xzr, [x0, #0xf58]
+   1a9dc:      	str	xzr, [x0, #0xf60]
+   1a9e0:      	str	xzr, [x0, #0xf68]
+   1a9e4:      	add	x0, x0, #0x20
+   1a9e8:      	str	x8, [x9]
+   1a9ec:      	bl	0x1a9ec <native_tracer_entry+0xbc>
+		000000000001a9ec:  R_AARCH64_CALL26	memset
+   1a9f0:      	mov	w8, #0x1                // =1
+   1a9f4:      	add	x0, x20, #0x10
+   1a9f8:      	mov	w1, #0x10               // =16
+   1a9fc:      	stp	w21, w22, [x20]
+   1aa00:      	str	x23, [x20, #0x8]
+   1aa04:      	str	w8, [x20, #0x2c4]
+   1aa08:      	str	xzr, [x20, #0x2c8]
+   1aa0c:      	bl	0x1aa0c <native_tracer_entry+0xdc>
+		000000000001aa0c:  R_AARCH64_CALL26	bpf_get_current_comm
+   1aa10:      	tbz	x0, #0x3f, 0x1ab40 <native_tracer_entry+0x210>
+   1aa14:      	mov	w8, #0x34               // =52
+   1aa18:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aa18:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1aa1c:      	add	x1, sp, #0x50
+   1aa20:      	str	w8, [sp, #0x50]
+   1aa24:      	ldr	x0, [x0]
+		000000000001aa24:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1aa28:      	bl	0x1aa28 <native_tracer_entry+0xf8>
+		000000000001aa28:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1aa2c:      	cbz	x0, 0x1ab38 <native_tracer_entry+0x208>
+   1aa30:      	ldr	x8, [x0]
+   1aa34:      	add	x8, x8, #0x1
+   1aa38:      	str	x8, [x0]
+   1aa3c:      	b	0x1ab40 <native_tracer_entry+0x210>
+   1aa40:      	adrp	x8, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aa40:  R_AARCH64_ADR_GOT_PAGE	filter_idle_frames
+   1aa44:      	ldr	x8, [x8]
+		000000000001aa44:  R_AARCH64_LD64_GOT_LO12_NC	filter_idle_frames
+   1aa48:      	ldrb	w8, [x8]
+   1aa4c:      	cbnz	w8, 0x1ad90 <native_tracer_entry+0x460>
+   1aa50:      	bl	0x1aa50 <native_tracer_entry+0x120>
+		000000000001aa50:  R_AARCH64_CALL26	bpf_ktime_get_ns
+   1aa54:      	adrp	x23, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aa54:  R_AARCH64_ADR_GOT_PAGE	with_debug_output
+   1aa58:      	mov	x21, x0
+   1aa5c:      	ldr	x23, [x23]
+		000000000001aa5c:  R_AARCH64_LD64_GOT_LO12_NC	with_debug_output
+   1aa60:      	ldr	w8, [x23]
+   1aa64:      	cbnz	w8, 0x1b2bc <native_tracer_entry+0x98c>
+   1aa68:      	str	wzr, [sp, #0x10]
+   1aa6c:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aa6c:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1aa70:      	add	x1, sp, #0x10
+   1aa74:      	ldr	x0, [x0]
+		000000000001aa74:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1aa78:      	bl	0x1aa78 <native_tracer_entry+0x148>
+		000000000001aa78:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1aa7c:      	cbz	x0, 0x1af9c <native_tracer_entry+0x66c>
+   1aa80:      	mov	w8, #-0x1               // =-1
+   1aa84:      	mov	w9, #0x100              // =256
+   1aa88:      	mov	x20, x0
+   1aa8c:      	strh	wzr, [x0, #0xf20]
+   1aa90:      	str	xzr, [x0, #0xed0]
+   1aa94:      	mov	w1, wzr
+   1aa98:      	str	xzr, [x0, #0xed8]
+   1aa9c:      	str	xzr, [x0, #0xee0]
+   1aaa0:      	mov	w2, #0x29c              // =668
+   1aaa4:      	str	xzr, [x0, #0xee8]
+   1aaa8:      	str	xzr, [x0, #0xef0]
+   1aaac:      	str	xzr, [x0, #0xef8]
+   1aab0:      	str	x8, [x0, #0xf18]
+   1aab4:      	str	wzr, [x0, #0x1370]
+   1aab8:      	strh	w9, [x0, #0x1374]
+   1aabc:      	add	x9, x0, #0x2bc
+   1aac0:      	str	xzr, [x0, #0xf28]
+   1aac4:      	str	xzr, [x0, #0xf30]
+   1aac8:      	str	xzr, [x0, #0xf48]
+   1aacc:      	str	xzr, [x0, #0xf50]
+   1aad0:      	str	xzr, [x0, #0xf58]
+   1aad4:      	str	xzr, [x0, #0xf60]
+   1aad8:      	str	xzr, [x0, #0xf68]
+   1aadc:      	add	x0, x0, #0x20
+   1aae0:      	str	x8, [x9]
+   1aae4:      	bl	0x1aae4 <native_tracer_entry+0x1b4>
+		000000000001aae4:  R_AARCH64_CALL26	memset
+   1aae8:      	mov	w8, #0x1                // =1
+   1aaec:      	add	x0, x20, #0x10
+   1aaf0:      	mov	w1, #0x10               // =16
+   1aaf4:      	stp	wzr, w22, [x20]
+   1aaf8:      	str	x21, [x20, #0x8]
+   1aafc:      	str	w8, [x20, #0x2c4]
+   1ab00:      	str	xzr, [x20, #0x2c8]
+   1ab04:      	bl	0x1ab04 <native_tracer_entry+0x1d4>
+		000000000001ab04:  R_AARCH64_CALL26	bpf_get_current_comm
+   1ab08:      	tbz	x0, #0x3f, 0x1ace4 <native_tracer_entry+0x3b4>
+   1ab0c:      	mov	w8, #0x34               // =52
+   1ab10:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ab10:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1ab14:      	add	x1, sp, #0x50
+   1ab18:      	str	w8, [sp, #0x50]
+   1ab1c:      	ldr	x0, [x0]
+		000000000001ab1c:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1ab20:      	bl	0x1ab20 <native_tracer_entry+0x1f0>
+		000000000001ab20:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1ab24:      	cbz	x0, 0x1acdc <native_tracer_entry+0x3ac>
+   1ab28:      	ldr	x8, [x0]
+   1ab2c:      	add	x8, x8, #0x1
+   1ab30:      	str	x8, [x0]
+   1ab34:      	b	0x1ace4 <native_tracer_entry+0x3b4>
+   1ab38:      	ldr	w8, [x24]
+   1ab3c:      	cbnz	w8, 0x1b3c8 <native_tracer_entry+0xa98>
+   1ab40:      	adrp	x1, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ab40:  R_AARCH64_ADR_GOT_PAGE	kernel_stackmap
+   1ab44:      	mov	x0, x19
+   1ab48:      	mov	w2, #0x400              // =1024
+   1ab4c:      	ldr	x1, [x1]
+		000000000001ab4c:  R_AARCH64_LD64_GOT_LO12_NC	kernel_stackmap
+   1ab50:      	bl	0x1ab50 <native_tracer_entry+0x220>
+		000000000001ab50:  R_AARCH64_CALL26	bpf_get_stackid
+   1ab54:      	ldr	w8, [x24]
+   1ab58:      	str	w0, [x20, #0x2bc]
+   1ab5c:      	cbnz	w8, 0x1adf8 <native_tracer_entry+0x4c8>
+   1ab60:      	ldr	x9, [x19]
+   1ab64:      	ldr	x8, [x9, #0x108]
+   1ab68:      	tst	x8, #0xf
+   1ab6c:      	b.eq	0x1ae38 <native_tracer_entry+0x508>
+   1ab70:      	bl	0x1ab70 <native_tracer_entry+0x240>
+		000000000001ab70:  R_AARCH64_CALL26	bpf_get_current_task
+   1ab74:      	adrp	x8, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ab74:  R_AARCH64_ADR_GOT_PAGE	task_stack_offset
+   1ab78:      	ldr	x8, [x8]
+		000000000001ab78:  R_AARCH64_LD64_GOT_LO12_NC	task_stack_offset
+   1ab7c:      	ldr	w8, [x8]
+   1ab80:      	add	x8, x0, x8
+   1ab84:      	tbz	x8, #0x3f, 0x1ac60 <native_tracer_entry+0x330>
+   1ab88:      	adrp	x9, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ab88:  R_AARCH64_ADR_GOT_PAGE	stack_ptregs_offset
+   1ab8c:      	ldr	x8, [x8]
+   1ab90:      	ldr	x9, [x9]
+		000000000001ab90:  R_AARCH64_LD64_GOT_LO12_NC	stack_ptregs_offset
+   1ab94:      	ldr	w9, [x9]
+   1ab98:      	adds	x8, x8, x9
+   1ab9c:      	b.eq	0x1ac60 <native_tracer_entry+0x330>
+   1aba0:      	tbz	x8, #0x3f, 0x1ac60 <native_tracer_entry+0x330>
+   1aba4:      	ldr	x9, [x8]
+   1aba8:      	ldr	x9, [x8, #0x8]
+   1abac:      	ldr	x9, [x8, #0x10]
+   1abb0:      	ldr	x9, [x8, #0x18]
+   1abb4:      	ldr	x9, [x8, #0x20]
+   1abb8:      	ldr	x9, [x8, #0x28]
+   1abbc:      	ldr	x9, [x8, #0x30]
+   1abc0:      	ldr	x9, [x8, #0x38]
+   1abc4:      	ldr	x9, [x8, #0x40]
+   1abc8:      	ldr	x9, [x8, #0x48]
+   1abcc:      	ldr	x9, [x8, #0x50]
+   1abd0:      	ldr	x9, [x8, #0x58]
+   1abd4:      	ldr	x9, [x8, #0x60]
+   1abd8:      	ldr	x9, [x8, #0x68]
+   1abdc:      	ldr	x9, [x8, #0x70]
+   1abe0:      	ldr	x9, [x8, #0x78]
+   1abe4:      	ldr	x9, [x8, #0x80]
+   1abe8:      	ldr	x9, [x8, #0x88]
+   1abec:      	ldr	x9, [x8, #0x90]
+   1abf0:      	ldr	x9, [x8, #0x98]
+   1abf4:      	ldr	x9, [x8, #0xa0]
+   1abf8:      	ldr	x9, [x8, #0xa8]
+   1abfc:      	ldr	x9, [x8, #0xb0]
+   1ac00:      	ldr	x10, [x8, #0xb8]
+   1ac04:      	ldr	x10, [x8, #0xc0]
+   1ac08:      	ldr	x10, [x8, #0xc8]
+   1ac0c:      	ldr	x10, [x8, #0xd0]
+   1ac10:      	ldr	x10, [x8, #0xd8]
+   1ac14:      	ldr	x10, [x8, #0xe0]
+   1ac18:      	ldr	x4, [x8, #0xe8]
+   1ac1c:      	ldr	x11, [x8, #0xf0]
+   1ac20:      	ldr	x3, [x8, #0xf8]
+   1ac24:      	ldr	x12, [x8, #0x100]
+   1ac28:      	ldr	x14, [x8, #0x108]
+   1ac2c:      	tst	x14, #0xf
+   1ac30:      	ldr	x13, [x8, #0x110]
+   1ac34:      	ldr	x13, [x8, #0x118]
+   1ac38:      	ldr	x15, [x8, #0x120]
+   1ac3c:      	ldr	x15, [x8, #0x128]
+   1ac40:      	ldr	x15, [x8, #0x130]
+   1ac44:      	ldr	x15, [x8, #0x138]
+   1ac48:      	ldr	x15, [x8, #0x140]
+   1ac4c:      	ldr	x8, [x8, #0x148]
+   1ac50:      	b.eq	0x1aca0 <native_tracer_entry+0x370>
+   1ac54:      	mov	w21, wzr
+   1ac58:      	mov	w8, wzr
+   1ac5c:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1ac60:      	mov	w8, #0x52               // =82
+   1ac64:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ac64:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1ac68:      	add	x1, sp, #0x50
+   1ac6c:      	str	w8, [sp, #0x50]
+   1ac70:      	ldr	x0, [x0]
+		000000000001ac70:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1ac74:      	bl	0x1ac74 <native_tracer_entry+0x344>
+		000000000001ac74:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1ac78:      	cbz	x0, 0x1ac8c <native_tracer_entry+0x35c>
+   1ac7c:      	ldr	x8, [x0]
+   1ac80:      	add	x8, x8, #0x1
+   1ac84:      	str	x8, [x0]
+   1ac88:      	b	0x1ac94 <native_tracer_entry+0x364>
+   1ac8c:      	ldr	w8, [x24]
+   1ac90:      	cbnz	w8, 0x1b384 <native_tracer_entry+0xa54>
+   1ac94:      	mov	w21, wzr
+   1ac98:      	mov	w8, #0xfa9              // =4009
+   1ac9c:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1aca0:      	tbnz	w14, #0x4, 0x1aef0 <native_tracer_entry+0x5c0>
+   1aca4:      	adrp	x8, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aca4:  R_AARCH64_ADR_GOT_PAGE	inverse_pac_mask
+   1aca8:      	cmn	w13, #0x1
+   1acac:      	ldr	x8, [x8]
+		000000000001acac:  R_AARCH64_LD64_GOT_LO12_NC	inverse_pac_mask
+   1acb0:      	str	x3, [x20, #0xed8]
+   1acb4:      	str	x4, [x20, #0xee0]
+   1acb8:      	ldr	x8, [x8]
+   1acbc:      	str	x9, [x20, #0xef0]
+   1acc0:      	str	x10, [x20, #0xef8]
+   1acc4:      	and	x2, x8, x12
+   1acc8:      	and	x8, x11, x8
+   1accc:      	str	x2, [x20, #0xed0]
+   1acd0:      	str	x8, [x20, #0xee8]
+   1acd4:      	cset	w8, ne
+   1acd8:      	b	0x1ae84 <native_tracer_entry+0x554>
+   1acdc:      	ldr	w8, [x23]
+   1ace0:      	cbnz	w8, 0x1b6ac <native_tracer_entry+0xd7c>
+   1ace4:      	adrp	x1, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ace4:  R_AARCH64_ADR_GOT_PAGE	kernel_stackmap
+   1ace8:      	mov	x0, x19
+   1acec:      	mov	w2, #0x400              // =1024
+   1acf0:      	ldr	x1, [x1]
+		000000000001acf0:  R_AARCH64_LD64_GOT_LO12_NC	kernel_stackmap
+   1acf4:      	bl	0x1acf4 <native_tracer_entry+0x3c4>
+		000000000001acf4:  R_AARCH64_CALL26	bpf_get_stackid
+   1acf8:      	ldr	w8, [x23]
+   1acfc:      	str	w0, [x20, #0x2bc]
+   1ad00:      	cbnz	w8, 0x1b308 <native_tracer_entry+0x9d8>
+   1ad04:      	str	wzr, [sp, #0x10]
+   1ad08:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ad08:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1ad0c:      	add	x1, sp, #0x10
+   1ad10:      	ldr	x0, [x0]
+		000000000001ad10:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1ad14:      	bl	0x1ad14 <native_tracer_entry+0x3e4>
+		000000000001ad14:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1ad18:      	cbz	x0, 0x1ad7c <native_tracer_entry+0x44c>
+   1ad1c:      	mov	w20, #0x1374            // =4980
+   1ad20:      	ldrb	w8, [x0, x20]
+   1ad24:      	cmp	w8, #0x1d
+   1ad28:      	b.lo	0x1ad74 <native_tracer_entry+0x444>
+   1ad2c:      	mov	w8, #0x5                // =5
+   1ad30:      	mov	x21, x0
+   1ad34:      	add	x1, sp, #0x50
+   1ad38:      	str	w8, [x0, #0xf1c]
+   1ad3c:      	mov	w8, #0x44               // =68
+   1ad40:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ad40:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1ad44:      	str	w8, [sp, #0x50]
+   1ad48:      	ldr	x0, [x0]
+		000000000001ad48:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1ad4c:      	bl	0x1ad4c <native_tracer_entry+0x41c>
+		000000000001ad4c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1ad50:      	cbz	x0, 0x1ad64 <native_tracer_entry+0x434>
+   1ad54:      	ldr	x8, [x0]
+   1ad58:      	add	x8, x8, #0x1
+   1ad5c:      	str	x8, [x0]
+   1ad60:      	b	0x1ad6c <native_tracer_entry+0x43c>
+   1ad64:      	ldr	w8, [x23]
+   1ad68:      	cbnz	w8, 0x1b6f0 <native_tracer_entry+0xdc0>
+   1ad6c:      	ldrb	w8, [x21, x20]
+   1ad70:      	mov	x0, x21
+   1ad74:      	add	w8, w8, #0x1
+   1ad78:      	strb	w8, [x0, x20]
+   1ad7c:      	adrp	x1, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ad7c:  R_AARCH64_ADR_GOT_PAGE	perf_progs
+   1ad80:      	mov	x0, x19
+   1ad84:      	mov	w2, wzr
+   1ad88:      	ldr	x1, [x1]
+		000000000001ad88:  R_AARCH64_LD64_GOT_LO12_NC	perf_progs
+   1ad8c:      	bl	0x1ad8c <native_tracer_entry+0x45c>
+		000000000001ad8c:  R_AARCH64_CALL26	bpf_tail_call
+   1ad90:      	mov	w0, wzr
+   1ad94:      	ldp	x20, x19, [sp, #0x90]
+   1ad98:      	ldr	x30, [sp, #0x60]
+   1ad9c:      	ldp	x22, x21, [sp, #0x80]
+   1ada0:      	ldp	x24, x23, [sp, #0x70]
+   1ada4:      	add	sp, sp, #0xa0
+   1ada8:      	ret
+   1adac:      	adrp	x8, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001adac:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1381
+   1adb0:      	add	x8, x8, #0x0
+		000000000001adb0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1381
+   1adb4:      	add	x0, sp, #0x10
+   1adb8:      	ldp	x9, x10, [x8]
+   1adbc:      	ldur	x8, [x8, #0xe]
+   1adc0:      	mov	w1, #0x16               // =22
+   1adc4:      	mov	x2, xzr
+   1adc8:      	mov	x3, xzr
+   1adcc:      	stp	x9, x10, [sp, #0x10]
+   1add0:      	mov	x4, xzr
+   1add4:      	stur	x8, [sp, #0x1e]
+   1add8:      	bl	0x1add8 <native_tracer_entry+0x4a8>
+		000000000001add8:  R_AARCH64_CALL26	bpf_trace_printk
+   1addc:      	str	wzr, [sp, #0x10]
+   1ade0:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ade0:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1ade4:      	add	x1, sp, #0x10
+   1ade8:      	ldr	x0, [x0]
+		000000000001ade8:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1adec:      	bl	0x1adec <native_tracer_entry+0x4bc>
+		000000000001adec:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1adf0:      	cbnz	x0, 0x1a988 <native_tracer_entry+0x58>
+   1adf4:      	b	0x1af9c <native_tracer_entry+0x66c>
+   1adf8:      	adrp	x8, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001adf8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1397
+   1adfc:      	add	x8, x8, #0x0
+		000000000001adfc:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1397
+   1ae00:      	sxtw	x2, w0
+   1ae04:      	ldp	x9, x10, [x8]
+   1ae08:      	ldur	x8, [x8, #0xe]
+   1ae0c:      	add	x0, sp, #0x10
+   1ae10:      	mov	w1, #0x16               // =22
+   1ae14:      	mov	x3, xzr
+   1ae18:      	stp	x9, x10, [sp, #0x10]
+   1ae1c:      	mov	x4, xzr
+   1ae20:      	stur	x8, [sp, #0x1e]
+   1ae24:      	bl	0x1ae24 <native_tracer_entry+0x4f4>
+		000000000001ae24:  R_AARCH64_CALL26	bpf_trace_printk
+   1ae28:      	ldr	x9, [x19]
+   1ae2c:      	ldr	x8, [x9, #0x108]
+   1ae30:      	tst	x8, #0xf
+   1ae34:      	b.ne	0x1ab70 <native_tracer_entry+0x240>
+   1ae38:      	tbnz	w8, #0x4, 0x1aef0 <native_tracer_entry+0x5c0>
+   1ae3c:      	adrp	x11, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001ae3c:  R_AARCH64_ADR_GOT_PAGE	inverse_pac_mask
+   1ae40:      	ldr	x10, [x9, #0x100]
+   1ae44:      	mov	w8, wzr
+   1ae48:      	ldr	x11, [x11]
+		000000000001ae48:  R_AARCH64_LD64_GOT_LO12_NC	inverse_pac_mask
+   1ae4c:      	ldr	x11, [x11]
+   1ae50:      	and	x2, x11, x10
+   1ae54:      	str	x2, [x20, #0xed0]
+   1ae58:      	ldr	x3, [x9, #0xf8]
+   1ae5c:      	str	x3, [x20, #0xed8]
+   1ae60:      	ldr	x4, [x9, #0xe8]
+   1ae64:      	str	x4, [x20, #0xee0]
+   1ae68:      	ldr	x10, [x9, #0xf0]
+   1ae6c:      	and	x10, x10, x11
+   1ae70:      	str	x10, [x20, #0xee8]
+   1ae74:      	ldr	x10, [x9, #0xb0]
+   1ae78:      	str	x10, [x20, #0xef0]
+   1ae7c:      	ldr	x9, [x9, #0xe0]
+   1ae80:      	str	x9, [x20, #0xef8]
+   1ae84:      	strb	w8, [x20, #0xf20]
+   1ae88:      	ldr	w8, [x24]
+   1ae8c:      	strb	wzr, [x20, #0xf21]
+   1ae90:      	cbnz	w8, 0x1b354 <native_tracer_entry+0xa24>
+   1ae94:      	mov	w8, #0x60               // =96
+   1ae98:      	rev	w9, w21
+   1ae9c:      	str	xzr, [sp, #0x18]
+   1aea0:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001aea0:  R_AARCH64_ADR_GOT_PAGE	pid_page_to_mapping_info
+   1aea4:      	stp	w8, w9, [sp, #0x10]
+   1aea8:      	add	x1, sp, #0x10
+   1aeac:      	ldr	x0, [x0]
+		000000000001aeac:  R_AARCH64_LD64_GOT_LO12_NC	pid_page_to_mapping_info
+   1aeb0:      	bl	0x1aeb0 <native_tracer_entry+0x580>
+		000000000001aeb0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1aeb4:      	cbz	x0, 0x1afb8 <native_tracer_entry+0x688>
+   1aeb8:      	add	x8, x20, #0xed0
+   1aebc:      	ldr	x22, [x8]
+   1aec0:      	ldr	w8, [x24]
+   1aec4:      	cbz	x22, 0x1b030 <native_tracer_entry+0x700>
+   1aec8:      	cbnz	w8, 0x1b450 <native_tracer_entry+0xb20>
+   1aecc:      	lsr	x8, x22, #56
+   1aed0:      	cbz	x8, 0x1b498 <native_tracer_entry+0xb68>
+   1aed4:      	ldr	w8, [x24]
+   1aed8:      	cbnz	w8, 0x1b634 <native_tracer_entry+0xd04>
+   1aedc:      	mov	w8, #0xb                // =11
+   1aee0:      	mov	w21, wzr
+   1aee4:      	str	w8, [x20, #0xf18]
+   1aee8:      	mov	w8, #0xfab              // =4011
+   1aeec:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1aef0:      	mov	w21, wzr
+   1aef4:      	mov	w8, #0xfb0              // =4016
+   1aef8:      	str	w8, [x20, #0xf1c]
+   1aefc:      	str	wzr, [sp, #0x10]
+   1af00:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001af00:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1af04:      	add	x1, sp, #0x10
+   1af08:      	ldr	x0, [x0]
+		000000000001af08:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1af0c:      	bl	0x1af0c <native_tracer_entry+0x5dc>
+		000000000001af0c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1af10:      	cbz	x0, 0x1af60 <native_tracer_entry+0x630>
+   1af14:      	mov	w20, #0x1374            // =4980
+   1af18:      	mov	w2, w21
+   1af1c:      	ldrb	w8, [x0, x20]
+   1af20:      	cmp	w8, #0x1d
+   1af24:      	b.lo	0x1af7c <native_tracer_entry+0x64c>
+   1af28:      	mov	w8, #0x5                // =5
+   1af2c:      	mov	x22, x0
+   1af30:      	add	x1, sp, #0x50
+   1af34:      	str	w8, [x0, #0xf1c]
+   1af38:      	mov	w8, #0x44               // =68
+   1af3c:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001af3c:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1af40:      	str	w8, [sp, #0x50]
+   1af44:      	ldr	x0, [x0]
+		000000000001af44:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1af48:      	bl	0x1af48 <native_tracer_entry+0x618>
+		000000000001af48:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1af4c:      	cbz	x0, 0x1af68 <native_tracer_entry+0x638>
+   1af50:      	ldr	x8, [x0]
+   1af54:      	add	x8, x8, #0x1
+   1af58:      	str	x8, [x0]
+   1af5c:      	b	0x1af70 <native_tracer_entry+0x640>
+   1af60:      	mov	w2, wzr
+   1af64:      	b	0x1af84 <native_tracer_entry+0x654>
+   1af68:      	ldr	w8, [x24]
+   1af6c:      	cbnz	w8, 0x1b40c <native_tracer_entry+0xadc>
+   1af70:      	ldrb	w8, [x22, x20]
+   1af74:      	mov	w2, wzr
+   1af78:      	mov	x0, x22
+   1af7c:      	add	w8, w8, #0x1
+   1af80:      	strb	w8, [x0, x20]
+   1af84:      	adrp	x1, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001af84:  R_AARCH64_ADR_GOT_PAGE	perf_progs
+   1af88:      	mov	x0, x19
+   1af8c:      	ldr	x1, [x1]
+		000000000001af8c:  R_AARCH64_LD64_GOT_LO12_NC	perf_progs
+   1af90:      	bl	0x1af90 <native_tracer_entry+0x660>
+		000000000001af90:  R_AARCH64_CALL26	bpf_tail_call
+   1af94:      	ldr	w8, [x24]
+   1af98:      	cbnz	w8, 0x1b274 <native_tracer_entry+0x944>
+   1af9c:      	mov	w0, #-0x1               // =-1
+   1afa0:      	ldp	x20, x19, [sp, #0x90]
+   1afa4:      	ldr	x30, [sp, #0x60]
+   1afa8:      	ldp	x22, x21, [sp, #0x80]
+   1afac:      	ldp	x24, x23, [sp, #0x70]
+   1afb0:      	add	sp, sp, #0xa0
+   1afb4:      	ret
+   1afb8:      	str	x22, [sp, #0x8]
+   1afbc:      	str	w21, [sp, #0x68]
+   1afc0:      	adrp	x0, 0x1a000 <kprobe_unwind_stop+0x8c0>
+		000000000001afc0:  R_AARCH64_ADR_GOT_PAGE	reported_pids
+   1afc4:      	add	x1, sp, #0x68
+   1afc8:      	ldr	x0, [x0]
+		000000000001afc8:  R_AARCH64_LD64_GOT_LO12_NC	reported_pids
+   1afcc:      	bl	0x1afcc <native_tracer_entry+0x69c>
+		000000000001afcc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1afd0:      	mov	x20, x0
+   1afd4:      	bl	0x1afd4 <native_tracer_entry+0x6a4>
+		000000000001afd4:  R_AARCH64_CALL26	bpf_ktime_get_ns
+   1afd8:      	cbz	x20, 0x1b048 <native_tracer_entry+0x718>
+   1afdc:      	ldr	x8, [x20]
+   1afe0:      	mov	w11, #0xe100            // =57600
+   1afe4:      	movk	w11, #0x5f5, lsl #16
+   1afe8:      	and	x9, x8, #0xffffffffffffffe0
+   1afec:      	and	x10, x8, #0xf
+   1aff0:      	sub	x9, x0, x9
+   1aff4:      	lsl	x10, x11, x10
+   1aff8:      	cmp	x9, x10
+   1affc:      	b.hs	0x1b050 <native_tracer_entry+0x720>
+   1b000:      	ldr	w8, [x24]
+   1b004:      	cbz	w8, 0x1ad90 <native_tracer_entry+0x460>
+   1b008:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b008:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x146b
+   1b00c:      	add	x8, x8, #0x0
+		000000000001b00c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x146b
+   1b010:      	ldr	w2, [sp, #0x68]
+   1b014:      	add	x0, sp, #0x10
+   1b018:      	ldp	x9, x10, [x8]
+   1b01c:      	mov	w1, #0x20               // =32
+   1b020:      	stp	x9, x10, [sp, #0x10]
+   1b024:      	ldp	x9, x8, [x8, #0x10]
+   1b028:      	stp	x9, x8, [sp, #0x20]
+   1b02c:      	b	0x1b264 <native_tracer_entry+0x934>
+   1b030:      	cbnz	w8, 0x1b5f4 <native_tracer_entry+0xcc4>
+   1b034:      	mov	w8, #0x1                // =1
+   1b038:      	mov	w21, wzr
+   1b03c:      	str	w8, [x20, #0xf18]
+   1b040:      	mov	w8, #0xfad              // =4013
+   1b044:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1b048:      	mov	w22, wzr
+   1b04c:      	b	0x1b08c <native_tracer_entry+0x75c>
+   1b050:      	mov	x11, #0xf200            // =61952
+   1b054:      	and	w22, w8, #0x10
+   1b058:      	movk	x11, #0x2a05, lsl #16
+   1b05c:      	movk	x11, #0x1, lsl #32
+   1b060:      	add	x10, x10, x11
+   1b064:      	cmp	x9, x10
+   1b068:      	b.hs	0x1b08c <native_tracer_entry+0x75c>
+   1b06c:      	cmp	w22, #0x0
+   1b070:      	mov	w9, #0x4                // =4
+   1b074:      	mov	w10, #0x8               // =8
+   1b078:      	and	w8, w8, #0xf
+   1b07c:      	csel	w9, w10, w9, eq
+   1b080:      	cmp	w9, w8
+   1b084:      	cinc	w8, w8, hi
+   1b088:      	b	0x1b090 <native_tracer_entry+0x760>
+   1b08c:      	mov	w8, wzr
+   1b090:      	ldr	w9, [x24]
+   1b094:      	cbnz	w9, 0x1b5ac <native_tracer_entry+0xc7c>
+   1b098:      	and	x20, x8, #0xff
+   1b09c:      	mov	w9, w22
+   1b0a0:      	and	x8, x0, #0xffffffffffffffe0
+   1b0a4:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b0a4:  R_AARCH64_ADR_GOT_PAGE	reported_pids
+   1b0a8:      	add	x1, sp, #0x68
+   1b0ac:      	add	x2, sp, #0x50
+   1b0b0:      	mov	x3, xzr
+   1b0b4:      	orr	x9, x9, x20
+   1b0b8:      	orr	x8, x8, x9
+   1b0bc:      	str	x8, [sp, #0x50]
+   1b0c0:      	ldr	x0, [x0]
+		000000000001b0c0:  R_AARCH64_LD64_GOT_LO12_NC	reported_pids
+   1b0c4:      	bl	0x1b0c4 <native_tracer_entry+0x794>
+		000000000001b0c4:  R_AARCH64_CALL26	bpf_map_update_elem
+   1b0c8:      	cbz	w0, 0x1b108 <native_tracer_entry+0x7d8>
+   1b0cc:      	ldr	w8, [x24]
+   1b0d0:      	cbnz	w8, 0x1b670 <native_tracer_entry+0xd40>
+   1b0d4:      	mov	w8, #0x3d               // =61
+   1b0d8:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b0d8:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1b0dc:      	add	x1, sp, #0x6c
+   1b0e0:      	str	w8, [sp, #0x6c]
+   1b0e4:      	ldr	x0, [x0]
+		000000000001b0e4:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1b0e8:      	bl	0x1b0e8 <native_tracer_entry+0x7b8>
+		000000000001b0e8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b0ec:      	cbnz	x0, 0x1b218 <native_tracer_entry+0x8e8>
+   1b0f0:      	ldr	w8, [x24]
+   1b0f4:      	cbz	w8, 0x1ad90 <native_tracer_entry+0x460>
+   1b0f8:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b0f8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b0fc:      	add	x8, x8, #0x0
+		000000000001b0fc:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b100:      	ldr	w2, [sp, #0x6c]
+   1b104:      	b	0x1b23c <native_tracer_entry+0x90c>
+   1b108:      	mov	w20, #0x1               // =1
+   1b10c:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b10c:  R_AARCH64_ADR_GOT_PAGE	pid_events
+   1b110:      	add	x1, sp, #0x8
+   1b114:      	strb	w20, [sp, #0x4]
+   1b118:      	add	x2, sp, #0x4
+   1b11c:      	mov	x3, xzr
+   1b120:      	ldr	x0, [x0]
+		000000000001b120:  R_AARCH64_LD64_GOT_LO12_NC	pid_events
+   1b124:      	bl	0x1b124 <native_tracer_entry+0x7f4>
+		000000000001b124:  R_AARCH64_CALL26	bpf_map_update_elem
+   1b128:      	cbz	w0, 0x1b13c <native_tracer_entry+0x80c>
+   1b12c:      	ldr	w8, [x24]
+   1b130:      	cbnz	w8, 0x1b7f8 <native_tracer_entry+0xec8>
+   1b134:      	mov	w8, #0x3e               // =62
+   1b138:      	b	0x1b200 <native_tracer_entry+0x8d0>
+   1b13c:      	str	w20, [sp, #0x6c]
+   1b140:      	strb	w20, [sp, #0x68]
+   1b144:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b144:  R_AARCH64_ADR_GOT_PAGE	inhibit_events
+   1b148:      	add	x1, sp, #0x6c
+   1b14c:      	add	x2, sp, #0x68
+   1b150:      	mov	w3, #0x1                // =1
+   1b154:      	ldr	x0, [x0]
+		000000000001b154:  R_AARCH64_LD64_GOT_LO12_NC	inhibit_events
+   1b158:      	bl	0x1b158 <native_tracer_entry+0x828>
+		000000000001b158:  R_AARCH64_CALL26	bpf_map_update_elem
+   1b15c:      	tbnz	x0, #0x3f, 0x1b18c <native_tracer_entry+0x85c>
+   1b160:      	mov	w8, #0x42               // =66
+   1b164:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b164:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1b168:      	add	x1, sp, #0x50
+   1b16c:      	str	w8, [sp, #0x50]
+   1b170:      	ldr	x0, [x0]
+		000000000001b170:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1b174:      	bl	0x1b174 <native_tracer_entry+0x844>
+		000000000001b174:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b178:      	cbz	x0, 0x1b1c4 <native_tracer_entry+0x894>
+   1b17c:      	ldr	x8, [x0]
+   1b180:      	add	x8, x8, #0x1
+   1b184:      	str	x8, [x0]
+   1b188:      	b	0x1b1cc <native_tracer_entry+0x89c>
+   1b18c:      	ldr	w8, [x24]
+   1b190:      	cbz	w8, 0x1b1fc <native_tracer_entry+0x8cc>
+   1b194:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b194:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x14c7
+   1b198:      	add	x8, x8, #0x0
+		000000000001b198:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x14c7
+   1b19c:      	strb	wzr, [sp, #0x28]
+   1b1a0:      	add	x0, sp, #0x10
+   1b1a4:      	ldp	x9, x10, [x8]
+   1b1a8:      	ldr	x8, [x8, #0x10]
+   1b1ac:      	mov	w1, #0x19               // =25
+   1b1b0:      	mov	w2, #0x1                // =1
+   1b1b4:      	mov	x3, xzr
+   1b1b8:      	str	x8, [sp, #0x20]
+   1b1bc:      	stp	x9, x10, [sp, #0x10]
+   1b1c0:      	b	0x1b8bc <native_tracer_entry+0xf8c>
+   1b1c4:      	ldr	w8, [x24]
+   1b1c8:      	cbnz	w8, 0x1b8c8 <native_tracer_entry+0xf98>
+   1b1cc:      	mov	w8, #0x1                // =1
+   1b1d0:      	adrp	x1, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b1d0:  R_AARCH64_ADR_GOT_PAGE	report_events
+   1b1d4:      	add	x3, sp, #0x50
+   1b1d8:      	str	w8, [sp, #0x50]
+   1b1dc:      	mov	x0, x19
+   1b1e0:      	mov	w2, #-0x1               // =-1
+   1b1e4:      	mov	w4, #0x4                // =4
+   1b1e8:      	ldr	x1, [x1]
+		000000000001b1e8:  R_AARCH64_LD64_GOT_LO12_NC	report_events
+   1b1ec:      	bl	0x1b1ec <native_tracer_entry+0x8bc>
+		000000000001b1ec:  R_AARCH64_CALL26	bpf_perf_event_output
+   1b1f0:      	tbz	w0, #0x1f, 0x1b1fc <native_tracer_entry+0x8cc>
+   1b1f4:      	ldr	w8, [x24]
+   1b1f8:      	cbnz	w8, 0x1b884 <native_tracer_entry+0xf54>
+   1b1fc:      	mov	w8, #0x3f               // =63
+   1b200:      	str	w8, [sp, #0x50]
+   1b204:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b204:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1b208:      	add	x1, sp, #0x50
+   1b20c:      	ldr	x0, [x0]
+		000000000001b20c:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1b210:      	bl	0x1b210 <native_tracer_entry+0x8e0>
+		000000000001b210:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b214:      	cbz	x0, 0x1b228 <native_tracer_entry+0x8f8>
+   1b218:      	ldr	x8, [x0]
+   1b21c:      	add	x8, x8, #0x1
+   1b220:      	str	x8, [x0]
+   1b224:      	b	0x1ad90 <native_tracer_entry+0x460>
+   1b228:      	ldr	w8, [x24]
+   1b22c:      	cbz	w8, 0x1ad90 <native_tracer_entry+0x460>
+   1b230:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b230:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b234:      	add	x8, x8, #0x0
+		000000000001b234:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b238:      	ldr	w2, [sp, #0x50]
+   1b23c:      	ldp	x9, x10, [x8, #0x10]
+   1b240:      	ldr	x11, [x8, #0x20]
+   1b244:      	ldur	x12, [x8, #0x26]
+   1b248:      	str	x11, [sp, #0x30]
+   1b24c:      	stp	x9, x10, [sp, #0x20]
+   1b250:      	ldp	x9, x8, [x8]
+   1b254:      	stur	x12, [sp, #0x36]
+   1b258:      	stp	x9, x8, [sp, #0x10]
+   1b25c:      	add	x0, sp, #0x10
+   1b260:      	mov	w1, #0x2e               // =46
+   1b264:      	mov	x3, xzr
+   1b268:      	mov	x4, xzr
+   1b26c:      	bl	0x1b26c <native_tracer_entry+0x93c>
+		000000000001b26c:  R_AARCH64_CALL26	bpf_trace_printk
+   1b270:      	b	0x1ad90 <native_tracer_entry+0x460>
+   1b274:      	mov	w8, #0x7972             // =31090
+   1b278:      	mov	w2, w21
+   1b27c:      	add	x0, sp, #0x10
+   1b280:      	mov	w1, #0x34               // =52
+   1b284:      	mov	x3, xzr
+   1b288:      	mov	x4, xzr
+   1b28c:      	movk	w8, #0xa, lsl #16
+   1b290:      	str	w8, [sp, #0x40]
+   1b294:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b294:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13ad
+   1b298:      	add	x8, x8, #0x0
+		000000000001b298:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13ad
+   1b29c:      	ldp	x9, x10, [x8, #0x10]
+   1b2a0:      	stp	x9, x10, [sp, #0x20]
+   1b2a4:      	ldp	x9, x10, [x8, #0x20]
+   1b2a8:      	stp	x9, x10, [sp, #0x30]
+   1b2ac:      	ldp	x9, x8, [x8]
+   1b2b0:      	stp	x9, x8, [sp, #0x10]
+   1b2b4:      	bl	0x1b2b4 <native_tracer_entry+0x984>
+		000000000001b2b4:  R_AARCH64_CALL26	bpf_trace_printk
+   1b2b8:      	b	0x1af9c <native_tracer_entry+0x66c>
+   1b2bc:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b2bc:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1381
+   1b2c0:      	add	x8, x8, #0x0
+		000000000001b2c0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1381
+   1b2c4:      	add	x0, sp, #0x10
+   1b2c8:      	ldp	x9, x10, [x8]
+   1b2cc:      	ldur	x8, [x8, #0xe]
+   1b2d0:      	mov	w1, #0x16               // =22
+   1b2d4:      	mov	x2, xzr
+   1b2d8:      	mov	x3, xzr
+   1b2dc:      	stp	x9, x10, [sp, #0x10]
+   1b2e0:      	mov	x4, xzr
+   1b2e4:      	stur	x8, [sp, #0x1e]
+   1b2e8:      	bl	0x1b2e8 <native_tracer_entry+0x9b8>
+		000000000001b2e8:  R_AARCH64_CALL26	bpf_trace_printk
+   1b2ec:      	str	wzr, [sp, #0x10]
+   1b2f0:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b2f0:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1b2f4:      	add	x1, sp, #0x10
+   1b2f8:      	ldr	x0, [x0]
+		000000000001b2f8:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1b2fc:      	bl	0x1b2fc <native_tracer_entry+0x9cc>
+		000000000001b2fc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b300:      	cbnz	x0, 0x1aa80 <native_tracer_entry+0x150>
+   1b304:      	b	0x1af9c <native_tracer_entry+0x66c>
+   1b308:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b308:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1397
+   1b30c:      	add	x8, x8, #0x0
+		000000000001b30c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1397
+   1b310:      	sxtw	x2, w0
+   1b314:      	ldp	x9, x10, [x8]
+   1b318:      	ldur	x8, [x8, #0xe]
+   1b31c:      	add	x0, sp, #0x10
+   1b320:      	mov	w1, #0x16               // =22
+   1b324:      	mov	x3, xzr
+   1b328:      	stp	x9, x10, [sp, #0x10]
+   1b32c:      	mov	x4, xzr
+   1b330:      	stur	x8, [sp, #0x1e]
+   1b334:      	bl	0x1b334 <native_tracer_entry+0xa04>
+		000000000001b334:  R_AARCH64_CALL26	bpf_trace_printk
+   1b338:      	str	wzr, [sp, #0x10]
+   1b33c:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b33c:  R_AARCH64_ADR_GOT_PAGE	per_cpu_records
+   1b340:      	add	x1, sp, #0x10
+   1b344:      	ldr	x0, [x0]
+		000000000001b344:  R_AARCH64_LD64_GOT_LO12_NC	per_cpu_records
+   1b348:      	bl	0x1b348 <native_tracer_entry+0xa18>
+		000000000001b348:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b34c:      	cbnz	x0, 0x1ad1c <native_tracer_entry+0x3ec>
+   1b350:      	b	0x1ad7c <native_tracer_entry+0x44c>
+   1b354:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b354:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x140f
+   1b358:      	add	x8, x8, #0x0
+		000000000001b358:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x140f
+   1b35c:      	add	x0, sp, #0x10
+   1b360:      	ldp	x9, x10, [x8, #0x10]
+   1b364:      	ldur	x11, [x8, #0x1f]
+   1b368:      	mov	w1, #0x27               // =39
+   1b36c:      	stp	x9, x10, [sp, #0x20]
+   1b370:      	ldp	x8, x9, [x8]
+   1b374:      	stur	x11, [sp, #0x2f]
+   1b378:      	stp	x8, x9, [sp, #0x10]
+   1b37c:      	bl	0x1b37c <native_tracer_entry+0xa4c>
+		000000000001b37c:  R_AARCH64_CALL26	bpf_trace_printk
+   1b380:      	b	0x1ae94 <native_tracer_entry+0x564>
+   1b384:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b384:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b388:      	add	x8, x8, #0x0
+		000000000001b388:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b38c:      	ldr	w2, [sp, #0x50]
+   1b390:      	add	x0, sp, #0x10
+   1b394:      	ldp	x9, x10, [x8, #0x10]
+   1b398:      	ldr	x11, [x8, #0x20]
+   1b39c:      	mov	w1, #0x2e               // =46
+   1b3a0:      	mov	x3, xzr
+   1b3a4:      	mov	x4, xzr
+   1b3a8:      	ldur	x12, [x8, #0x26]
+   1b3ac:      	str	x11, [sp, #0x30]
+   1b3b0:      	stp	x9, x10, [sp, #0x20]
+   1b3b4:      	ldp	x9, x8, [x8]
+   1b3b8:      	stur	x12, [sp, #0x36]
+   1b3bc:      	stp	x9, x8, [sp, #0x10]
+   1b3c0:      	bl	0x1b3c0 <native_tracer_entry+0xa90>
+		000000000001b3c0:  R_AARCH64_CALL26	bpf_trace_printk
+   1b3c4:      	b	0x1ac94 <native_tracer_entry+0x364>
+   1b3c8:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b3c8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b3cc:      	add	x8, x8, #0x0
+		000000000001b3cc:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b3d0:      	ldr	w2, [sp, #0x50]
+   1b3d4:      	add	x0, sp, #0x10
+   1b3d8:      	ldp	x9, x10, [x8, #0x10]
+   1b3dc:      	ldr	x11, [x8, #0x20]
+   1b3e0:      	mov	w1, #0x2e               // =46
+   1b3e4:      	mov	x3, xzr
+   1b3e8:      	mov	x4, xzr
+   1b3ec:      	ldur	x12, [x8, #0x26]
+   1b3f0:      	str	x11, [sp, #0x30]
+   1b3f4:      	stp	x9, x10, [sp, #0x20]
+   1b3f8:      	ldp	x9, x8, [x8]
+   1b3fc:      	stur	x12, [sp, #0x36]
+   1b400:      	stp	x9, x8, [sp, #0x10]
+   1b404:      	bl	0x1b404 <native_tracer_entry+0xad4>
+		000000000001b404:  R_AARCH64_CALL26	bpf_trace_printk
+   1b408:      	b	0x1ab40 <native_tracer_entry+0x210>
+   1b40c:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b40c:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b410:      	add	x8, x8, #0x0
+		000000000001b410:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b414:      	ldr	w2, [sp, #0x50]
+   1b418:      	add	x0, sp, #0x10
+   1b41c:      	ldp	x9, x10, [x8, #0x10]
+   1b420:      	ldr	x11, [x8, #0x20]
+   1b424:      	mov	w1, #0x2e               // =46
+   1b428:      	mov	x3, xzr
+   1b42c:      	mov	x4, xzr
+   1b430:      	ldur	x12, [x8, #0x26]
+   1b434:      	str	x11, [sp, #0x30]
+   1b438:      	stp	x9, x10, [sp, #0x20]
+   1b43c:      	ldp	x9, x8, [x8]
+   1b440:      	stur	x12, [sp, #0x36]
+   1b444:      	stp	x9, x8, [sp, #0x10]
+   1b448:      	bl	0x1b448 <native_tracer_entry+0xb18>
+		000000000001b448:  R_AARCH64_CALL26	bpf_trace_printk
+   1b44c:      	b	0x1af70 <native_tracer_entry+0x640>
+   1b450:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b450:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1547
+   1b454:      	add	x8, x8, #0x0
+		000000000001b454:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1547
+   1b458:      	ldr	w2, [x20, #0x2c0]
+   1b45c:      	add	x0, sp, #0x10
+   1b460:      	strb	wzr, [sp, #0x40]
+   1b464:      	ldp	x9, x10, [x8, #0x10]
+   1b468:      	mov	w1, #0x31               // =49
+   1b46c:      	mov	x3, xzr
+   1b470:      	mov	x4, xzr
+   1b474:      	ldp	x11, x12, [x8, #0x20]
+   1b478:      	stp	x9, x10, [sp, #0x20]
+   1b47c:      	ldp	x9, x8, [x8]
+   1b480:      	stp	x11, x12, [sp, #0x30]
+   1b484:      	stp	x9, x8, [sp, #0x10]
+   1b488:      	bl	0x1b488 <native_tracer_entry+0xb58>
+		000000000001b488:  R_AARCH64_CALL26	bpf_trace_printk
+   1b48c:      	ldr	x22, [x20, #0xed0]
+   1b490:      	lsr	x8, x22, #56
+   1b494:      	cbnz	x8, 0x1aed4 <native_tracer_entry+0x5a4>
+   1b498:      	cmp	x22, #0xfff
+   1b49c:      	b.hi	0x1b4bc <native_tracer_entry+0xb8c>
+   1b4a0:      	ldr	w8, [x24]
+   1b4a4:      	cbnz	w8, 0x1b734 <native_tracer_entry+0xe04>
+   1b4a8:      	mov	w8, #0x31               // =49
+   1b4ac:      	mov	w21, wzr
+   1b4b0:      	str	w8, [x20, #0xf18]
+   1b4b4:      	mov	w8, #0xfae              // =4014
+   1b4b8:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1b4bc:      	ldr	w8, [x20]
+   1b4c0:      	mov	w9, #0x60               // =96
+   1b4c4:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b4c4:  R_AARCH64_ADR_GOT_PAGE	pid_page_to_mapping_info
+   1b4c8:      	add	x1, sp, #0x50
+   1b4cc:      	rev	w8, w8
+   1b4d0:      	stp	w9, w8, [sp, #0x50]
+   1b4d4:      	rev	x8, x22
+   1b4d8:      	str	x8, [sp, #0x58]
+   1b4dc:      	ldr	x0, [x0]
+		000000000001b4dc:  R_AARCH64_LD64_GOT_LO12_NC	pid_page_to_mapping_info
+   1b4e0:      	bl	0x1b4e0 <native_tracer_entry+0xbb0>
+		000000000001b4e0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b4e4:      	cbz	x0, 0x1b590 <native_tracer_entry+0xc60>
+   1b4e8:      	ldr	x8, [x0, #0x8]
+   1b4ec:      	and	x9, x8, #0xffffffffffffff
+   1b4f0:      	lsr	x21, x8, #56
+   1b4f4:      	str	x9, [x20, #0xf10]
+   1b4f8:      	sub	x8, x22, x9
+   1b4fc:      	ldr	x3, [x0]
+   1b500:      	str	x8, [x20, #0xf08]
+   1b504:      	ldr	w8, [x24]
+   1b508:      	str	x3, [x20, #0xf00]
+   1b50c:      	cbnz	w8, 0x1b770 <native_tracer_entry+0xe40>
+   1b510:      	cmp	w21, #0x1
+   1b514:      	b.ne	0x1ac58 <native_tracer_entry+0x328>
+   1b518:      	ldr	x8, [x20, #0xf00]
+   1b51c:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b51c:  R_AARCH64_ADR_GOT_PAGE	interpreter_offsets
+   1b520:      	ldr	x21, [x20, #0xf08]
+   1b524:      	add	x1, sp, #0x50
+   1b528:      	str	x8, [sp, #0x50]
+   1b52c:      	ldr	x0, [x0]
+		000000000001b52c:  R_AARCH64_LD64_GOT_LO12_NC	interpreter_offsets
+   1b530:      	bl	0x1b530 <native_tracer_entry+0xc00>
+		000000000001b530:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b534:      	cbz	x0, 0x1b588 <native_tracer_entry+0xc58>
+   1b538:      	ldr	x8, [x0]
+   1b53c:      	cmp	x8, x21
+   1b540:      	b.hi	0x1b550 <native_tracer_entry+0xc20>
+   1b544:      	ldr	x8, [x0, #0x8]
+   1b548:      	cmp	x8, x21
+   1b54c:      	b.hs	0x1b568 <native_tracer_entry+0xc38>
+   1b550:      	ldr	x8, [x0, #0x10]
+   1b554:      	cmp	x8, x21
+   1b558:      	b.hi	0x1b588 <native_tracer_entry+0xc58>
+   1b55c:      	ldr	x8, [x0, #0x18]
+   1b560:      	cmp	x8, x21
+   1b564:      	b.lo	0x1b588 <native_tracer_entry+0xc58>
+   1b568:      	ldr	w8, [x24]
+   1b56c:      	cbnz	w8, 0x1b90c <native_tracer_entry+0xfdc>
+   1b570:      	ldrh	w8, [x0, #0x20]
+   1b574:      	ldr	w9, [x20, #0x1370]
+   1b578:      	lsr	w8, w9, w8
+   1b57c:      	tbz	w8, #0x0, 0x1b95c <native_tracer_entry+0x102c>
+   1b580:      	ldr	w8, [x24]
+   1b584:      	cbnz	w8, 0x1b9a0 <native_tracer_entry+0x1070>
+   1b588:      	mov	w21, #0x1               // =1
+   1b58c:      	b	0x1ac58 <native_tracer_entry+0x328>
+   1b590:      	ldr	w8, [x24]
+   1b594:      	cbnz	w8, 0x1b83c <native_tracer_entry+0xf0c>
+   1b598:      	mov	w8, #0xc                // =12
+   1b59c:      	mov	w21, wzr
+   1b5a0:      	str	w8, [x20, #0xf18]
+   1b5a4:      	mov	w8, #0xfac              // =4012
+   1b5a8:      	b	0x1aef8 <native_tracer_entry+0x5c8>
+   1b5ac:      	adrp	x9, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b5ac:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x148b
+   1b5b0:      	add	x9, x9, #0x0
+		000000000001b5b0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x148b
+   1b5b4:      	ldr	w2, [sp, #0x68]
+   1b5b8:      	and	x20, x8, #0xff
+   1b5bc:      	ldp	x10, x11, [x9]
+   1b5c0:      	ldr	x12, [x9, #0x10]
+   1b5c4:      	mov	x23, x0
+   1b5c8:      	add	x0, sp, #0x10
+   1b5cc:      	mov	w1, #0x1f               // =31
+   1b5d0:      	mov	x3, x20
+   1b5d4:      	ldur	x9, [x9, #0x17]
+   1b5d8:      	mov	x4, xzr
+   1b5dc:      	stp	x10, x11, [sp, #0x10]
+   1b5e0:      	str	x12, [sp, #0x20]
+   1b5e4:      	stur	x9, [sp, #0x27]
+   1b5e8:      	bl	0x1b5e8 <native_tracer_entry+0xcb8>
+		000000000001b5e8:  R_AARCH64_CALL26	bpf_trace_printk
+   1b5ec:      	mov	x0, x23
+   1b5f0:      	b	0x1b09c <native_tracer_entry+0x76c>
+   1b5f4:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b5f4:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1516
+   1b5f8:      	add	x8, x8, #0x0
+		000000000001b5f8:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1516
+   1b5fc:      	add	x0, sp, #0x10
+   1b600:      	strb	wzr, [sp, #0x40]
+   1b604:      	ldp	x9, x10, [x8, #0x10]
+   1b608:      	mov	w1, #0x31               // =49
+   1b60c:      	ldp	x11, x12, [x8, #0x20]
+   1b610:      	mov	x2, xzr
+   1b614:      	mov	x3, xzr
+   1b618:      	mov	x4, xzr
+   1b61c:      	stp	x9, x10, [sp, #0x20]
+   1b620:      	ldp	x9, x8, [x8]
+   1b624:      	stp	x11, x12, [sp, #0x30]
+   1b628:      	stp	x9, x8, [sp, #0x10]
+   1b62c:      	bl	0x1b62c <native_tracer_entry+0xcfc>
+		000000000001b62c:  R_AARCH64_CALL26	bpf_trace_printk
+   1b630:      	b	0x1b034 <native_tracer_entry+0x704>
+   1b634:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b634:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1578
+   1b638:      	add	x8, x8, #0x0
+		000000000001b638:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1578
+   1b63c:      	mov	w9, #0xa                // =10
+   1b640:      	strh	w9, [sp, #0x30]
+   1b644:      	ldp	x9, x10, [x8]
+   1b648:      	add	x0, sp, #0x10
+   1b64c:      	mov	w1, #0x22               // =34
+   1b650:      	mov	x2, x22
+   1b654:      	stp	x9, x10, [sp, #0x10]
+   1b658:      	ldp	x9, x8, [x8, #0x10]
+   1b65c:      	mov	x3, xzr
+   1b660:      	mov	x4, xzr
+   1b664:      	stp	x9, x8, [sp, #0x20]
+   1b668:      	bl	0x1b668 <native_tracer_entry+0xd38>
+		000000000001b668:  R_AARCH64_CALL26	bpf_trace_printk
+   1b66c:      	b	0x1aedc <native_tracer_entry+0x5ac>
+   1b670:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b670:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x14aa
+   1b674:      	add	x8, x8, #0x0
+		000000000001b674:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x14aa
+   1b678:      	ldr	w2, [sp, #0x68]
+   1b67c:      	sxtw	x3, w0
+   1b680:      	ldp	x9, x10, [x8]
+   1b684:      	add	x0, sp, #0x10
+   1b688:      	mov	w1, #0x1d               // =29
+   1b68c:      	mov	x4, xzr
+   1b690:      	stp	x9, x10, [sp, #0x10]
+   1b694:      	ldr	x9, [x8, #0x10]
+   1b698:      	ldur	x8, [x8, #0x15]
+   1b69c:      	str	x9, [sp, #0x20]
+   1b6a0:      	stur	x8, [sp, #0x25]
+   1b6a4:      	bl	0x1b6a4 <native_tracer_entry+0xd74>
+		000000000001b6a4:  R_AARCH64_CALL26	bpf_trace_printk
+   1b6a8:      	b	0x1b0d4 <native_tracer_entry+0x7a4>
+   1b6ac:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b6ac:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b6b0:      	add	x8, x8, #0x0
+		000000000001b6b0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b6b4:      	ldr	w2, [sp, #0x50]
+   1b6b8:      	add	x0, sp, #0x10
+   1b6bc:      	ldp	x9, x10, [x8, #0x10]
+   1b6c0:      	ldr	x11, [x8, #0x20]
+   1b6c4:      	mov	w1, #0x2e               // =46
+   1b6c8:      	mov	x3, xzr
+   1b6cc:      	mov	x4, xzr
+   1b6d0:      	ldur	x12, [x8, #0x26]
+   1b6d4:      	str	x11, [sp, #0x30]
+   1b6d8:      	stp	x9, x10, [sp, #0x20]
+   1b6dc:      	ldp	x9, x8, [x8]
+   1b6e0:      	stur	x12, [sp, #0x36]
+   1b6e4:      	stp	x9, x8, [sp, #0x10]
+   1b6e8:      	bl	0x1b6e8 <native_tracer_entry+0xdb8>
+		000000000001b6e8:  R_AARCH64_CALL26	bpf_trace_printk
+   1b6ec:      	b	0x1ace4 <native_tracer_entry+0x3b4>
+   1b6f0:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b6f0:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b6f4:      	add	x8, x8, #0x0
+		000000000001b6f4:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b6f8:      	ldr	w2, [sp, #0x50]
+   1b6fc:      	add	x0, sp, #0x10
+   1b700:      	ldp	x9, x10, [x8, #0x10]
+   1b704:      	ldr	x11, [x8, #0x20]
+   1b708:      	mov	w1, #0x2e               // =46
+   1b70c:      	mov	x3, xzr
+   1b710:      	mov	x4, xzr
+   1b714:      	ldur	x12, [x8, #0x26]
+   1b718:      	str	x11, [sp, #0x30]
+   1b71c:      	stp	x9, x10, [sp, #0x20]
+   1b720:      	ldp	x9, x8, [x8]
+   1b724:      	stur	x12, [sp, #0x36]
+   1b728:      	stp	x9, x8, [sp, #0x10]
+   1b72c:      	bl	0x1b72c <native_tracer_entry+0xdfc>
+		000000000001b72c:  R_AARCH64_CALL26	bpf_trace_printk
+   1b730:      	b	0x1ad6c <native_tracer_entry+0x43c>
+   1b734:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b734:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x159a
+   1b738:      	add	x8, x8, #0x0
+		000000000001b738:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x159a
+   1b73c:      	add	x0, sp, #0x10
+   1b740:      	ldp	x9, x10, [x8]
+   1b744:      	mov	w1, #0x1e               // =30
+   1b748:      	mov	x2, x22
+   1b74c:      	mov	x3, xzr
+   1b750:      	stp	x9, x10, [sp, #0x10]
+   1b754:      	ldr	x9, [x8, #0x10]
+   1b758:      	ldur	x8, [x8, #0x16]
+   1b75c:      	mov	x4, xzr
+   1b760:      	str	x9, [sp, #0x20]
+   1b764:      	stur	x8, [sp, #0x26]
+   1b768:      	bl	0x1b768 <native_tracer_entry+0xe38>
+		000000000001b768:  R_AARCH64_CALL26	bpf_trace_printk
+   1b76c:      	b	0x1b4a8 <native_tracer_entry+0xb78>
+   1b770:      	mov	w8, #0xa                // =10
+   1b774:      	add	x0, sp, #0x10
+   1b778:      	mov	w1, #0x32               // =50
+   1b77c:      	strh	w8, [sp, #0x40]
+   1b780:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b780:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x15f1
+   1b784:      	add	x8, x8, #0x0
+		000000000001b784:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x15f1
+   1b788:      	mov	x2, x22
+   1b78c:      	ldp	x9, x10, [x8, #0x10]
+   1b790:      	ldp	x11, x12, [x8, #0x20]
+   1b794:      	mov	x4, x21
+   1b798:      	stp	x9, x10, [sp, #0x20]
+   1b79c:      	ldp	x9, x8, [x8]
+   1b7a0:      	stp	x11, x12, [sp, #0x30]
+   1b7a4:      	stp	x9, x8, [sp, #0x10]
+   1b7a8:      	bl	0x1b7a8 <native_tracer_entry+0xe78>
+		000000000001b7a8:  R_AARCH64_CALL26	bpf_trace_printk
+   1b7ac:      	ldr	w8, [x24]
+   1b7b0:      	cbz	w8, 0x1b510 <native_tracer_entry+0xbe0>
+   1b7b4:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b7b4:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1623
+   1b7b8:      	add	x8, x8, #0x0
+		000000000001b7b8:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1623
+   1b7bc:      	ldr	x2, [x20, #0xf10]
+   1b7c0:      	ldr	x3, [x20, #0xf08]
+   1b7c4:      	add	x0, sp, #0x10
+   1b7c8:      	mov	w1, #0x2f               // =47
+   1b7cc:      	ldp	x9, x10, [x8, #0x10]
+   1b7d0:      	mov	x4, xzr
+   1b7d4:      	ldr	x11, [x8, #0x20]
+   1b7d8:      	ldur	x12, [x8, #0x27]
+   1b7dc:      	str	x11, [sp, #0x30]
+   1b7e0:      	stp	x9, x10, [sp, #0x20]
+   1b7e4:      	ldp	x9, x8, [x8]
+   1b7e8:      	stur	x12, [sp, #0x37]
+   1b7ec:      	stp	x9, x8, [sp, #0x10]
+   1b7f0:      	bl	0x1b7f0 <native_tracer_entry+0xec0>
+		000000000001b7f0:  R_AARCH64_CALL26	bpf_trace_printk
+   1b7f4:      	b	0x1b510 <native_tracer_entry+0xbe0>
+   1b7f8:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b7f8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1436
+   1b7fc:      	add	x8, x8, #0x0
+		000000000001b7fc:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1436
+   1b800:      	ldr	w3, [sp, #0x8]
+   1b804:      	sxtw	x4, w0
+   1b808:      	ldp	x9, x10, [x8, #0x20]
+   1b80c:      	ldur	x11, [x8, #0x2d]
+   1b810:      	add	x0, sp, #0x10
+   1b814:      	mov	w1, #0x35               // =53
+   1b818:      	mov	x2, x21
+   1b81c:      	stp	x9, x10, [sp, #0x30]
+   1b820:      	ldp	x9, x10, [x8]
+   1b824:      	stur	x11, [sp, #0x3d]
+   1b828:      	stp	x9, x10, [sp, #0x10]
+   1b82c:      	ldp	x8, x9, [x8, #0x10]
+   1b830:      	stp	x8, x9, [sp, #0x20]
+   1b834:      	bl	0x1b834 <native_tracer_entry+0xf04>
+		000000000001b834:  R_AARCH64_CALL26	bpf_trace_printk
+   1b838:      	b	0x1b134 <native_tracer_entry+0x804>
+   1b83c:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b83c:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x15b8
+   1b840:      	add	x8, x8, #0x0
+		000000000001b840:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x15b8
+   1b844:      	add	x0, sp, #0x10
+   1b848:      	strb	wzr, [sp, #0x48]
+   1b84c:      	ldp	x9, x10, [x8, #0x20]
+   1b850:      	ldr	x11, [x8, #0x30]
+   1b854:      	mov	w1, #0x39               // =57
+   1b858:      	mov	x2, x22
+   1b85c:      	mov	x3, xzr
+   1b860:      	mov	x4, xzr
+   1b864:      	stp	x9, x10, [sp, #0x30]
+   1b868:      	ldp	x9, x10, [x8]
+   1b86c:      	str	x11, [sp, #0x40]
+   1b870:      	stp	x9, x10, [sp, #0x10]
+   1b874:      	ldp	x8, x9, [x8, #0x10]
+   1b878:      	stp	x8, x9, [sp, #0x20]
+   1b87c:      	bl	0x1b87c <native_tracer_entry+0xf4c>
+		000000000001b87c:  R_AARCH64_CALL26	bpf_trace_printk
+   1b880:      	b	0x1b598 <native_tracer_entry+0xc68>
+   1b884:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b884:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x14e0
+   1b888:      	add	x8, x8, #0x0
+		000000000001b888:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x14e0
+   1b88c:      	sxtw	x3, w0
+   1b890:      	ldp	x9, x10, [x8, #0x20]
+   1b894:      	ldur	x11, [x8, #0x2e]
+   1b898:      	add	x0, sp, #0x10
+   1b89c:      	mov	w1, #0x36               // =54
+   1b8a0:      	mov	w2, #0x1                // =1
+   1b8a4:      	stp	x9, x10, [sp, #0x30]
+   1b8a8:      	ldp	x9, x10, [x8]
+   1b8ac:      	stur	x11, [sp, #0x3e]
+   1b8b0:      	stp	x9, x10, [sp, #0x10]
+   1b8b4:      	ldp	x8, x9, [x8, #0x10]
+   1b8b8:      	stp	x8, x9, [sp, #0x20]
+   1b8bc:      	mov	x4, xzr
+   1b8c0:      	bl	0x1b8c0 <native_tracer_entry+0xf90>
+		000000000001b8c0:  R_AARCH64_CALL26	bpf_trace_printk
+   1b8c4:      	b	0x1b1fc <native_tracer_entry+0x8cc>
+   1b8c8:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b8c8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b8cc:      	add	x8, x8, #0x0
+		000000000001b8cc:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b8d0:      	ldr	w2, [sp, #0x50]
+   1b8d4:      	add	x0, sp, #0x10
+   1b8d8:      	ldp	x9, x10, [x8, #0x10]
+   1b8dc:      	ldr	x11, [x8, #0x20]
+   1b8e0:      	mov	w1, #0x2e               // =46
+   1b8e4:      	mov	x3, xzr
+   1b8e8:      	mov	x4, xzr
+   1b8ec:      	ldur	x12, [x8, #0x26]
+   1b8f0:      	str	x11, [sp, #0x30]
+   1b8f4:      	stp	x9, x10, [sp, #0x20]
+   1b8f8:      	ldp	x9, x8, [x8]
+   1b8fc:      	stur	x12, [sp, #0x36]
+   1b900:      	stp	x9, x8, [sp, #0x10]
+   1b904:      	bl	0x1b904 <native_tracer_entry+0xfd4>
+		000000000001b904:  R_AARCH64_CALL26	bpf_trace_printk
+   1b908:      	b	0x1b1cc <native_tracer_entry+0x89c>
+   1b90c:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b90c:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1652
+   1b910:      	add	x8, x8, #0x0
+		000000000001b910:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1652
+   1b914:      	ldrh	w2, [x0, #0x20]
+   1b918:      	mov	x21, x0
+   1b91c:      	ldp	x9, x10, [x8]
+   1b920:      	add	x0, sp, #0x10
+   1b924:      	mov	w1, #0x1e               // =30
+   1b928:      	mov	x3, xzr
+   1b92c:      	stp	x9, x10, [sp, #0x10]
+   1b930:      	ldr	x9, [x8, #0x10]
+   1b934:      	ldur	x8, [x8, #0x16]
+   1b938:      	mov	x4, xzr
+   1b93c:      	str	x9, [sp, #0x20]
+   1b940:      	stur	x8, [sp, #0x26]
+   1b944:      	bl	0x1b944 <native_tracer_entry+0x1014>
+		000000000001b944:  R_AARCH64_CALL26	bpf_trace_printk
+   1b948:      	mov	x0, x21
+   1b94c:      	ldrh	w8, [x21, #0x20]
+   1b950:      	ldr	w9, [x20, #0x1370]
+   1b954:      	lsr	w8, w9, w8
+   1b958:      	tbnz	w8, #0x0, 0x1b580 <native_tracer_entry+0xc50>
+   1b95c:      	mov	x21, x0
+   1b960:      	str	wzr, [sp, #0x8]
+   1b964:      	adrp	x0, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b964:  R_AARCH64_ADR_GOT_PAGE	metrics
+   1b968:      	add	x1, sp, #0x8
+   1b96c:      	ldr	x0, [x0]
+		000000000001b96c:  R_AARCH64_LD64_GOT_LO12_NC	metrics
+   1b970:      	bl	0x1b970 <native_tracer_entry+0x1040>
+		000000000001b970:  R_AARCH64_CALL26	bpf_map_lookup_elem
+   1b974:      	cbz	x0, 0x1b98c <native_tracer_entry+0x105c>
+   1b978:      	ldr	x8, [x0]
+   1b97c:      	add	x8, x8, #0x1
+   1b980:      	str	x8, [x0]
+   1b984:      	mov	x8, x21
+   1b988:      	b	0x1b998 <native_tracer_entry+0x1068>
+   1b98c:      	ldr	w9, [x24]
+   1b990:      	mov	x8, x21
+   1b994:      	cbnz	w9, 0x1b9e0 <native_tracer_entry+0x10b0>
+   1b998:      	ldrh	w21, [x8, #0x20]
+   1b99c:      	b	0x1ac58 <native_tracer_entry+0x328>
+   1b9a0:      	mov	w8, #0x656e             // =25966
+   1b9a4:      	add	x0, sp, #0x10
+   1b9a8:      	mov	w1, #0x1b               // =27
+   1b9ac:      	mov	x2, xzr
+   1b9b0:      	mov	x3, xzr
+   1b9b4:      	mov	x4, xzr
+   1b9b8:      	movk	w8, #0xa, lsl #16
+   1b9bc:      	stur	w8, [sp, #0x27]
+   1b9c0:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b9c0:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x1670
+   1b9c4:      	add	x8, x8, #0x0
+		000000000001b9c4:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x1670
+   1b9c8:      	ldp	x9, x10, [x8]
+   1b9cc:      	ldr	x8, [x8, #0x10]
+   1b9d0:      	stp	x9, x10, [sp, #0x10]
+   1b9d4:      	str	x8, [sp, #0x20]
+   1b9d8:      	bl	0x1b9d8 <native_tracer_entry+0x10a8>
+		000000000001b9d8:  R_AARCH64_CALL26	bpf_trace_printk
+   1b9dc:      	b	0x1b588 <native_tracer_entry+0xc58>
+   1b9e0:      	adrp	x8, 0x1b000 <native_tracer_entry+0x6d0>
+		000000000001b9e0:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x13e1
+   1b9e4:      	add	x8, x8, #0x0
+		000000000001b9e4:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x13e1
+   1b9e8:      	ldr	w2, [sp, #0x8]
+   1b9ec:      	add	x0, sp, #0x10
+   1b9f0:      	ldp	x9, x10, [x8, #0x10]
+   1b9f4:      	ldr	x11, [x8, #0x20]
+   1b9f8:      	mov	w1, #0x2e               // =46
+   1b9fc:      	mov	x3, xzr
+   1ba00:      	mov	x4, xzr
+   1ba04:      	ldur	x12, [x8, #0x26]
+   1ba08:      	str	x11, [sp, #0x30]
+   1ba0c:      	stp	x9, x10, [sp, #0x20]
+   1ba10:      	ldp	x9, x8, [x8]
+   1ba14:      	stur	x12, [sp, #0x36]
+   1ba18:      	stp	x9, x8, [sp, #0x10]
+   1ba1c:      	bl	0x1ba1c <native_tracer_entry+0x10ec>
+		000000000001ba1c:  R_AARCH64_CALL26	bpf_trace_printk
+   1ba20:      	b	0x1b984 <native_tracer_entry+0x1054>
+		...

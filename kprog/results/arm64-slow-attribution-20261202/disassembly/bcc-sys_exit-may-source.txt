@@ -1,0 +1,173 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/bcc/syscount.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000000a0 <sys_exit>:
+      a0:      	sub	sp, sp, #0x40
+      a4:      	str	x30, [sp, #0x10]
+      a8:      	stp	x22, x21, [sp, #0x20]
+      ac:      	stp	x20, x19, [sp, #0x30]
+      b0:      	adrp	x8, 0x0 <sys_enter>
+		00000000000000b0:  R_AARCH64_ADR_GOT_PAGE	filter_cg
+      b4:      	mov	x19, x0
+      b8:      	ldr	x8, [x8]
+		00000000000000b8:  R_AARCH64_LD64_GOT_LO12_NC	filter_cg
+      bc:      	ldrb	w8, [x8]
+      c0:      	cbz	w8, 0xd8 <sys_exit+0x38>
+      c4:      	adrp	x0, 0x0 <sys_enter>
+		00000000000000c4:  R_AARCH64_ADR_GOT_PAGE	cgroup_map
+      c8:      	mov	w1, wzr
+      cc:      	ldr	x0, [x0]
+		00000000000000cc:  R_AARCH64_LD64_GOT_LO12_NC	cgroup_map
+      d0:      	bl	0xd0 <sys_exit+0x30>
+		00000000000000d0:  R_AARCH64_CALL26	bpf_current_task_under_cgroup
+      d4:      	cbz	x0, 0x294 <sys_exit+0x1f4>
+      d8:      	bl	0xd8 <sys_exit+0x38>
+		00000000000000d8:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+      dc:      	ldr	x8, [x19, #0x8]
+      e0:      	str	w0, [sp, #0xc]
+      e4:      	cmn	x8, #0x1
+      e8:      	b.eq	0x294 <sys_exit+0x1f4>
+      ec:      	adrp	x8, 0x0 <sys_enter>
+		00000000000000ec:  R_AARCH64_ADR_GOT_PAGE	filter_pid
+      f0:      	ldr	x8, [x8]
+		00000000000000f0:  R_AARCH64_LD64_GOT_LO12_NC	filter_pid
+      f4:      	ldr	w9, [x8]
+      f8:      	cbz	w9, 0x10c <sys_exit+0x6c>
+      fc:      	ldr	w8, [x8]
+     100:      	lsr	x9, x0, #32
+     104:      	cmp	w8, w9
+     108:      	b.ne	0x294 <sys_exit+0x1f4>
+     10c:      	adrp	x8, 0x0 <sys_enter>
+		000000000000010c:  R_AARCH64_ADR_GOT_PAGE	filter_failed
+     110:      	ldr	x8, [x8]
+		0000000000000110:  R_AARCH64_LD64_GOT_LO12_NC	filter_failed
+     114:      	ldrb	w8, [x8]
+     118:      	cbz	w8, 0x124 <sys_exit+0x84>
+     11c:      	ldr	x8, [x19, #0x10]
+     120:      	tbz	x8, #0x3f, 0x294 <sys_exit+0x1f4>
+     124:      	adrp	x8, 0x0 <sys_enter>
+		0000000000000124:  R_AARCH64_ADR_GOT_PAGE	filter_errno
+     128:      	ldr	x8, [x8]
+		0000000000000128:  R_AARCH64_LD64_GOT_LO12_NC	filter_errno
+     12c:      	ldr	w9, [x8]
+     130:      	cbz	w9, 0x144 <sys_exit+0xa4>
+     134:      	ldr	x9, [x19, #0x10]
+     138:      	ldrsw	x8, [x8]
+     13c:      	cmn	x9, x8
+     140:      	b.ne	0x294 <sys_exit+0x1f4>
+     144:      	adrp	x21, 0x0 <sys_enter>
+		0000000000000144:  R_AARCH64_ADR_GOT_PAGE	measure_latency
+     148:      	ldr	x21, [x21]
+		0000000000000148:  R_AARCH64_LD64_GOT_LO12_NC	measure_latency
+     14c:      	ldrb	w8, [x21]
+     150:      	cbz	w8, 0x1a0 <sys_exit+0x100>
+     154:      	adrp	x8, 0x0 <sys_enter>
+		0000000000000154:  R_AARCH64_ADR_GOT_PAGE	start
+     158:      	add	x1, sp, #0xc
+     15c:      	mov	x22, x0
+     160:      	ldr	x8, [x8]
+		0000000000000160:  R_AARCH64_LD64_GOT_LO12_NC	start
+     164:      	mov	x0, x8
+     168:      	bl	0x168 <sys_exit+0xc8>
+		0000000000000168:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     16c:      	cbz	x0, 0x294 <sys_exit+0x1f4>
+     170:      	mov	x20, x0
+     174:      	bl	0x174 <sys_exit+0xd4>
+		0000000000000174:  R_AARCH64_CALL26	bpf_ktime_get_ns
+     178:      	ldr	x9, [x20]
+     17c:      	mov	x8, x0
+     180:      	mov	x0, x22
+     184:      	sub	x20, x8, x9
+     188:      	adrp	x22, 0x0 <sys_enter>
+		0000000000000188:  R_AARCH64_ADR_GOT_PAGE	count_by_process
+     18c:      	ldr	x22, [x22]
+		000000000000018c:  R_AARCH64_LD64_GOT_LO12_NC	count_by_process
+     190:      	ldrb	w8, [x22]
+     194:      	cbz	w8, 0x1b4 <sys_exit+0x114>
+     198:      	asr	x8, x0, #32
+     19c:      	b	0x1b8 <sys_exit+0x118>
+     1a0:      	mov	x20, xzr
+     1a4:      	adrp	x22, 0x0 <sys_enter>
+		00000000000001a4:  R_AARCH64_ADR_GOT_PAGE	count_by_process
+     1a8:      	ldr	x22, [x22]
+		00000000000001a8:  R_AARCH64_LD64_GOT_LO12_NC	count_by_process
+     1ac:      	ldrb	w8, [x22]
+     1b0:      	cbnz	w8, 0x198 <sys_exit+0xf8>
+     1b4:      	ldr	x8, [x19, #0x8]
+     1b8:      	str	w8, [sp, #0x8]
+     1bc:      	adrp	x0, 0x0 <sys_enter>
+		00000000000001bc:  R_AARCH64_ADR_GOT_PAGE	data
+     1c0:      	add	x1, sp, #0x8
+     1c4:      	ldr	x0, [x0]
+		00000000000001c4:  R_AARCH64_LD64_GOT_LO12_NC	data
+     1c8:      	bl	0x1c8 <sys_exit+0x128>
+		00000000000001c8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     1cc:      	mov	x19, x0
+     1d0:      	cbz	x0, 0x254 <sys_exit+0x1b4>
+     1d4:      	nop
+     1d8:      	nop
+     1dc:      	nop
+     1e0:      	ldaxr	x8, [x19]
+     1e4:      	add	x8, x8, #0x1
+     1e8:      	stlxr	w9, x8, [x19]
+     1ec:      	cbnz	w9, 0x1e0 <sys_exit+0x140>
+     1f0:      	ldrb	w8, [x22]
+     1f4:      	cbz	w8, 0x224 <sys_exit+0x184>
+     1f8:      	bl	0x1f8 <sys_exit+0x158>
+		00000000000001f8:  R_AARCH64_CALL26	bpf_get_current_task
+     1fc:      	mov	x8, x0
+     200:      	add	x0, sp, #0x18
+     204:      	mov	w1, #0x8                // =8
+     208:      	add	x2, x8, #0x910
+     20c:      	bl	0x20c <sys_exit+0x16c>
+		000000000000020c:  R_AARCH64_CALL26	bpf_probe_read_kernel
+     210:      	ldr	x8, [sp, #0x18]
+     214:      	add	x0, x19, #0x10
+     218:      	mov	w1, #0x10               // =16
+     21c:      	add	x2, x8, #0xaf0
+     220:      	bl	0x220 <sys_exit+0x180>
+		0000000000000220:  R_AARCH64_CALL26	bpf_probe_read_kernel_str
+     224:      	ldrb	w8, [x21]
+     228:      	cbz	w8, 0x294 <sys_exit+0x1f4>
+     22c:      	add	x8, x19, #0x8
+     230:      	nop
+     234:      	nop
+     238:      	nop
+     23c:      	nop
+     240:      	ldaxr	x9, [x8]
+     244:      	add	x9, x9, x20
+     248:      	stlxr	w10, x9, [x8]
+     24c:      	cbnz	w10, 0x240 <sys_exit+0x1a0>
+     250:      	b	0x294 <sys_exit+0x1f4>
+     254:      	adrp	x0, 0x0 <sys_enter>
+		0000000000000254:  R_AARCH64_ADR_GOT_PAGE	data
+     258:      	adrp	x2, 0x0 <sys_enter>
+		0000000000000258:  R_AARCH64_ADR_PREL_PG_HI21	.rodata+0x10
+     25c:      	add	x2, x2, #0x0
+		000000000000025c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata+0x10
+     260:      	ldr	x0, [x0]
+		0000000000000260:  R_AARCH64_LD64_GOT_LO12_NC	data
+     264:      	add	x1, sp, #0x8
+     268:      	mov	w3, #0x1                // =1
+     26c:      	bl	0x26c <sys_exit+0x1cc>
+		000000000000026c:  R_AARCH64_CALL26	bpf_map_update_elem
+     270:      	cbz	x0, 0x27c <sys_exit+0x1dc>
+     274:      	cmn	x0, #0x11
+     278:      	b.ne	0x294 <sys_exit+0x1f4>
+     27c:      	adrp	x0, 0x0 <sys_enter>
+		000000000000027c:  R_AARCH64_ADR_GOT_PAGE	data
+     280:      	add	x1, sp, #0x8
+     284:      	ldr	x0, [x0]
+		0000000000000284:  R_AARCH64_LD64_GOT_LO12_NC	data
+     288:      	bl	0x288 <sys_exit+0x1e8>
+		0000000000000288:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     28c:      	mov	x19, x0
+     290:      	cbnz	x0, 0x1e0 <sys_exit+0x140>
+     294:      	ldp	x20, x19, [sp, #0x30]
+     298:      	mov	w0, wzr
+     29c:      	ldr	x30, [sp, #0x10]
+     2a0:      	ldp	x22, x21, [sp, #0x20]
+     2a4:      	add	sp, sp, #0x40
+     2a8:      	ret

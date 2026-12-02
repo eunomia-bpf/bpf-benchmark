@@ -1,0 +1,332 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/cilium/bpf_lxc.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000107d0 <cil_from_container>:
+   107d0:      	sub	sp, sp, #0x70
+   107d4:      	stp	x30, x28, [sp, #0x20]
+   107d8:      	stp	x27, x25, [sp, #0x30]
+   107dc:      	stp	x24, x23, [sp, #0x40]
+   107e0:      	stp	x22, x21, [sp, #0x50]
+   107e4:      	stp	x20, x19, [sp, #0x60]
+   107e8:      	adrp	x22, 0x10000 <tail_policy_denied_ipv4+0x90>
+		00000000000107e8:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+   107ec:      	mov	x19, x0
+   107f0:      	ldr	x22, [x22]
+		00000000000107f0:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+   107f4:      	ldr	w21, [x22]
+   107f8:      	ldp	w8, w9, [x0, #0x70]
+   107fc:      	sub	w8, w8, w9
+   10800:      	cmp	w8, #0xe
+   10804:      	b.hs	0x10814 <cil_from_container+0x44>
+   10808:      	mov	w23, wzr
+   1080c:      	mov	w24, wzr
+   10810:      	b	0x10824 <cil_from_container+0x54>
+   10814:      	ldr	x8, [x19, #0xd0]
+   10818:      	ldrh	w23, [x8, #0xc]
+   1081c:      	cmp	w23, #0x5
+   10820:      	cset	w24, hi
+   10824:      	str	wzr, [x19, #0x28]
+   10828:      	adrp	x25, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010828:  R_AARCH64_ADR_GOT_PAGE	__config_tracing_ip_option_type
+   1082c:      	str	wzr, [x19, #0x2c]
+   10830:      	str	wzr, [x19, #0x30]
+   10834:      	str	wzr, [x19, #0x34]
+   10838:      	str	wzr, [x19, #0x38]
+   1083c:      	ldr	x25, [x25]
+		000000000001083c:  R_AARCH64_LD64_GOT_LO12_NC	__config_tracing_ip_option_type
+   10840:      	ldrb	w8, [x25]
+   10844:      	cbz	w8, 0x1087c <cil_from_container+0xac>
+   10848:      	ldrb	w27, [x25]
+   1084c:      	ldp	w8, w9, [x19, #0x70]
+   10850:      	sub	w8, w8, w9
+   10854:      	cmp	w8, #0xe
+   10858:      	b.hs	0x109bc <cil_from_container+0x1ec>
+   1085c:      	str	wzr, [sp, #0x8]
+   10860:      	mov	w8, #0x1                // =1
+   10864:      	adrp	x0, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010864:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+   10868:      	add	x1, sp, #0x8
+   1086c:      	ldr	x0, [x0]
+		000000000001086c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+   10870:      	blr	x8
+   10874:      	cbz	x0, 0x1087c <cil_from_container+0xac>
+   10878:      	str	xzr, [x0]
+   1087c:      	strh	wzr, [x19, #0x7c]
+   10880:      	adrp	x8, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010880:  R_AARCH64_ADR_GOT_PAGE	__config_endpoint_id
+   10884:      	ldr	x8, [x8]
+		0000000000010884:  R_AARCH64_LD64_GOT_LO12_NC	__config_endpoint_id
+   10888:      	ldrh	wzr, [x8]
+   1088c:      	adrp	x8, 0x10000 <tail_policy_denied_ipv4+0x90>
+		000000000001088c:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+   10890:      	ldr	x8, [x8]
+		0000000000010890:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+   10894:      	ldr	wzr, [x8]
+   10898:      	ldrb	w8, [x25]
+   1089c:      	cbz	w8, 0x108b8 <cil_from_container+0xe8>
+   108a0:      	str	wzr, [sp, #0x8]
+   108a4:      	mov	w8, #0x1                // =1
+   108a8:      	adrp	x0, 0x10000 <tail_policy_denied_ipv4+0x90>
+		00000000000108a8:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+   108ac:      	add	x1, sp, #0x8
+   108b0:      	ldr	x0, [x0]
+		00000000000108b0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+   108b4:      	blr	x8
+   108b8:      	cbz	w24, 0x108fc <cil_from_container+0x12c>
+   108bc:      	rev16	w8, w23
+   108c0:      	cmp	w8, #0x806
+   108c4:      	b.eq	0x10a0c <cil_from_container+0x23c>
+   108c8:      	cmp	w8, #0x800
+   108cc:      	b.ne	0x10a2c <cil_from_container+0x25c>
+   108d0:      	mov	w8, #0x27               // =39
+   108d4:      	mov	x0, x19
+   108d8:      	mov	w1, #0x22               // =34
+   108dc:      	blr	x8
+   108e0:      	ldp	w8, w9, [x19, #0x70]
+   108e4:      	sub	w8, w8, w9
+   108e8:      	cmp	w8, #0x22
+   108ec:      	b.hs	0x10a2c <cil_from_container+0x25c>
+   108f0:      	mov	w9, wzr
+   108f4:      	mov	w8, #0x86               // =134
+   108f8:      	b	0x10904 <cil_from_container+0x134>
+   108fc:      	mov	w9, wzr
+   10900:      	mov	w8, #0xa6               // =166
+   10904:      	orr	w9, w8, w9
+   10908:      	stp	w21, wzr, [x19, #0x28]
+   1090c:      	ldr	w20, [x19, #0x70]
+   10910:      	adrp	x0, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010910:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+   10914:      	mov	x1, sp
+   10918:      	str	w9, [x19, #0x30]
+   1091c:      	mov	x9, #0x20200000000      // =2207613190144
+   10920:      	movk	x9, #0x740, lsl #48
+   10924:      	stur	x9, [x19, #0x34]
+   10928:      	mov	x9, #0x200              // =512
+   1092c:      	movk	x9, #0x740, lsl #16
+   10930:      	movk	x9, #0x2, lsl #32
+   10934:      	str	x9, [sp]
+   10938:      	strb	w8, [sp]
+   1093c:      	mov	w9, #0x1                // =1
+   10940:      	ldr	x0, [x0]
+		0000000000010940:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+   10944:      	blr	x9
+   10948:      	cbz	x0, 0x10960 <cil_from_container+0x190>
+   1094c:      	ldp	x8, x9, [x0]
+   10950:      	add	x8, x8, #0x1
+   10954:      	add	x9, x9, x20
+   10958:      	stp	x8, x9, [x0]
+   1095c:      	b	0x10984 <cil_from_container+0x1b4>
+   10960:      	mov	w8, #0x1                // =1
+   10964:      	adrp	x0, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010964:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+   10968:      	mov	x1, sp
+   1096c:      	stp	x8, x20, [sp, #0x8]
+   10970:      	mov	w8, #0x2                // =2
+   10974:      	add	x2, sp, #0x8
+   10978:      	mov	w3, wzr
+   1097c:      	ldr	x0, [x0]
+		000000000001097c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+   10980:      	blr	x8
+   10984:      	mov	w8, #0xc                // =12
+   10988:      	adrp	x1, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010988:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+   1098c:      	mov	x0, x19
+   10990:      	ldr	x1, [x1]
+		0000000000010990:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+   10994:      	mov	w2, #0x1                // =1
+   10998:      	blr	x8
+   1099c:      	mov	w0, #0x2                // =2
+   109a0:      	ldp	x20, x19, [sp, #0x60]
+   109a4:      	ldp	x22, x21, [sp, #0x50]
+   109a8:      	ldp	x24, x23, [sp, #0x40]
+   109ac:      	ldp	x27, x25, [sp, #0x30]
+   109b0:      	ldp	x30, x28, [sp, #0x20]
+   109b4:      	add	sp, sp, #0x70
+   109b8:      	ret
+   109bc:      	cmp	w8, #0x22
+   109c0:      	b.lo	0x1085c <cil_from_container+0x8c>
+   109c4:      	ldr	x8, [x19, #0xd0]
+   109c8:      	ldrh	w9, [x8, #0xc]
+   109cc:      	cmp	w9, #0x8
+   109d0:      	b.ne	0x1085c <cil_from_container+0x8c>
+   109d4:      	ldrb	w8, [x8, #0xe]
+   109d8:      	and	w28, w8, #0xf
+   109dc:      	cmp	w28, #0x6
+   109e0:      	b.hs	0x10aa4 <cil_from_container+0x2d4>
+   109e4:      	mov	x20, xzr
+   109e8:      	str	wzr, [sp, #0x8]
+   109ec:      	mov	w8, #0x1                // =1
+   109f0:      	adrp	x0, 0x10000 <tail_policy_denied_ipv4+0x90>
+		00000000000109f0:  R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+   109f4:      	add	x1, sp, #0x8
+   109f8:      	ldr	x0, [x0]
+		00000000000109f8:  R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+   109fc:      	blr	x8
+   10a00:      	cbz	x0, 0x1087c <cil_from_container+0xac>
+   10a04:      	str	x20, [x0]
+   10a08:      	b	0x1087c <cil_from_container+0xac>
+   10a0c:      	mov	w8, #0x27               // =39
+   10a10:      	mov	x0, x19
+   10a14:      	mov	w1, #0x2a               // =42
+   10a18:      	blr	x8
+   10a1c:      	ldp	w8, w9, [x19, #0x70]
+   10a20:      	sub	w8, w8, w9
+   10a24:      	cmp	w8, #0x2a
+   10a28:      	b.lo	0x108f0 <cil_from_container+0x120>
+   10a2c:      	cmp	w23, #0x608
+   10a30:      	b.eq	0x10a64 <cil_from_container+0x294>
+   10a34:      	cmp	w23, #0x8
+   10a38:      	b.ne	0x10a98 <cil_from_container+0x2c8>
+   10a3c:      	mov	w8, #0xc                // =12
+   10a40:      	adrp	x1, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010a40:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+   10a44:      	mov	x0, x19
+   10a48:      	ldr	x1, [x1]
+		0000000000010a48:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+   10a4c:      	mov	w2, #0x7                // =7
+   10a50:      	blr	x8
+   10a54:      	ldr	w21, [x22]
+   10a58:      	mov	w8, #0x8c               // =140
+   10a5c:      	mov	w9, #0x700              // =1792
+   10a60:      	b	0x10904 <cil_from_container+0x134>
+   10a64:      	adrp	x8, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010a64:  R_AARCH64_ADR_GOT_PAGE	__config_enable_arp_responder
+   10a68:      	ldr	x8, [x8]
+		0000000000010a68:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_arp_responder
+   10a6c:      	ldrb	w8, [x8]
+   10a70:      	cbz	w8, 0x10ad8 <cil_from_container+0x308>
+   10a74:      	mov	w8, #0xc                // =12
+   10a78:      	adrp	x1, 0x10000 <tail_policy_denied_ipv4+0x90>
+		0000000000010a78:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+   10a7c:      	mov	x0, x19
+   10a80:      	ldr	x1, [x1]
+		0000000000010a80:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+   10a84:      	mov	w2, #0x6                // =6
+   10a88:      	blr	x8
+   10a8c:      	mov	w8, #0x8c               // =140
+   10a90:      	mov	w9, #0x600              // =1536
+   10a94:      	b	0x10904 <cil_from_container+0x134>
+   10a98:      	mov	w9, wzr
+   10a9c:      	mov	w8, #0x8b               // =139
+   10aa0:      	b	0x10904 <cil_from_container+0x134>
+   10aa4:      	mov	w8, #0x1a               // =26
+   10aa8:      	mov	x2, sp
+   10aac:      	mov	x0, x19
+   10ab0:      	mov	w1, #0x22               // =34
+   10ab4:      	mov	w3, #0x1                // =1
+   10ab8:      	blr	x8
+   10abc:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10ac0:      	ldrb	w8, [sp]
+   10ac4:      	cbz	w8, 0x109e4 <cil_from_container+0x214>
+   10ac8:      	cmp	w8, #0x1
+   10acc:      	b.ne	0x10ae0 <cil_from_container+0x310>
+   10ad0:      	mov	w20, #0x23              // =35
+   10ad4:      	b	0x10b58 <cil_from_container+0x388>
+   10ad8:      	mov	w0, wzr
+   10adc:      	b	0x109a0 <cil_from_container+0x1d0>
+   10ae0:      	mov	w8, #0x1a               // =26
+   10ae4:      	add	x2, sp, #0x1c
+   10ae8:      	mov	x0, x19
+   10aec:      	mov	w1, #0x23               // =35
+   10af0:      	mov	w3, #0x1                // =1
+   10af4:      	blr	x8
+   10af8:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10afc:      	ldrb	w8, [sp]
+   10b00:      	cmp	w8, w27
+   10b04:      	b.ne	0x10b50 <cil_from_container+0x380>
+   10b08:      	mov	w20, #0x22              // =34
+   10b0c:      	ldrb	w8, [sp, #0x1c]
+   10b10:      	cmp	w8, #0xa
+   10b14:      	b.eq	0x10c4c <cil_from_container+0x47c>
+   10b18:      	cmp	w8, #0x6
+   10b1c:      	b.eq	0x10c20 <cil_from_container+0x450>
+   10b20:      	cmp	w8, #0x4
+   10b24:      	b.ne	0x1085c <cil_from_container+0x8c>
+   10b28:      	mov	w8, #0x1a               // =26
+   10b2c:      	add	w1, w20, #0x2
+   10b30:      	add	x2, sp, #0x8
+   10b34:      	mov	x0, x19
+   10b38:      	mov	w3, #0x2                // =2
+   10b3c:      	blr	x8
+   10b40:      	ldrh	w8, [sp, #0x8]
+   10b44:      	rev	w8, w8
+   10b48:      	lsr	w8, w8, #16
+   10b4c:      	b	0x10c6c <cil_from_container+0x49c>
+   10b50:      	ldrb	w8, [sp, #0x1c]
+   10b54:      	add	w20, w8, #0x22
+   10b58:      	lsl	w8, w28, #2
+   10b5c:      	add	w28, w8, #0x22
+   10b60:      	cmp	w20, w28
+   10b64:      	b.hs	0x109e4 <cil_from_container+0x214>
+   10b68:      	mov	w8, #0x1a               // =26
+   10b6c:      	mov	x2, sp
+   10b70:      	mov	x0, x19
+   10b74:      	mov	w1, w20
+   10b78:      	mov	w3, #0x1                // =1
+   10b7c:      	blr	x8
+   10b80:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10b84:      	ldrb	w8, [sp]
+   10b88:      	cbz	w8, 0x109e4 <cil_from_container+0x214>
+   10b8c:      	cmp	w8, #0x1
+   10b90:      	b.eq	0x10bc0 <cil_from_container+0x3f0>
+   10b94:      	mov	w8, #0x1a               // =26
+   10b98:      	add	w1, w20, #0x1
+   10b9c:      	add	x2, sp, #0x1c
+   10ba0:      	mov	x0, x19
+   10ba4:      	mov	w3, #0x1                // =1
+   10ba8:      	blr	x8
+   10bac:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10bb0:      	ldrb	w8, [sp]
+   10bb4:      	cmp	w8, w27
+   10bb8:      	b.eq	0x10b0c <cil_from_container+0x33c>
+   10bbc:      	ldrb	w8, [sp, #0x1c]
+   10bc0:      	add	w20, w20, w8
+   10bc4:      	cmp	w20, w28
+   10bc8:      	b.hs	0x109e4 <cil_from_container+0x214>
+   10bcc:      	mov	w8, #0x1a               // =26
+   10bd0:      	mov	x2, sp
+   10bd4:      	mov	x0, x19
+   10bd8:      	mov	w1, w20
+   10bdc:      	mov	w3, #0x1                // =1
+   10be0:      	blr	x8
+   10be4:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10be8:      	ldrb	w8, [sp]
+   10bec:      	cmp	w8, #0x2
+   10bf0:      	b.lo	0x109e4 <cil_from_container+0x214>
+   10bf4:      	mov	w8, #0x1a               // =26
+   10bf8:      	add	w1, w20, #0x1
+   10bfc:      	add	x2, sp, #0x1c
+   10c00:      	mov	x0, x19
+   10c04:      	mov	w3, #0x1                // =1
+   10c08:      	blr	x8
+   10c0c:      	tbnz	w0, #0x1f, 0x1085c <cil_from_container+0x8c>
+   10c10:      	ldrb	w8, [sp]
+   10c14:      	cmp	w8, w27
+   10c18:      	b.ne	0x109e4 <cil_from_container+0x214>
+   10c1c:      	b	0x10b0c <cil_from_container+0x33c>
+   10c20:      	mov	w8, #0x1a               // =26
+   10c24:      	add	w1, w20, #0x2
+   10c28:      	add	x2, sp, #0x8
+   10c2c:      	mov	x0, x19
+   10c30:      	mov	w3, #0x4                // =4
+   10c34:      	blr	x8
+   10c38:      	ldr	w8, [sp, #0x8]
+   10c3c:      	cmp	w0, #0x0
+   10c40:      	rev	w8, w8
+   10c44:      	csel	w20, wzr, w8, lt
+   10c48:      	b	0x10c74 <cil_from_container+0x4a4>
+   10c4c:      	mov	w8, #0x1a               // =26
+   10c50:      	add	w1, w20, #0x2
+   10c54:      	add	x2, sp, #0x8
+   10c58:      	mov	x0, x19
+   10c5c:      	mov	w3, #0x8                // =8
+   10c60:      	blr	x8
+   10c64:      	ldr	x8, [sp, #0x8]
+   10c68:      	rev	x8, x8
+   10c6c:      	cmp	w0, #0x0
+   10c70:      	csel	x20, xzr, x8, lt
+   10c74:      	tbz	w0, #0x1f, 0x109e8 <cil_from_container+0x218>
+   10c78:      	b	0x1085c <cil_from_container+0x8c>
+   10c7c:      	nop

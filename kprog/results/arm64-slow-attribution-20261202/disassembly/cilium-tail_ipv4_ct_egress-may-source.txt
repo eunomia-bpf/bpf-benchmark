@@ -1,0 +1,1522 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/cilium/bpf_lxc.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000082d0 <tail_ipv4_ct_egress>:
+    82d0:      	sub	sp, sp, #0x90
+    82d4:      	str	x29, [sp, #0x30]
+    82d8:      	stp	x30, x28, [sp, #0x40]
+    82dc:      	stp	x27, x25, [sp, #0x50]
+    82e0:      	stp	x24, x23, [sp, #0x60]
+    82e4:      	stp	x22, x21, [sp, #0x70]
+    82e8:      	stp	x20, x19, [sp, #0x80]
+    82ec:      	str	wzr, [sp, #0x8]
+    82f0:      	mov	x19, x0
+    82f4:      	mov	w8, #0x1                // =1
+    82f8:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000082f8:  R_AARCH64_ADR_GOT_PAGE	cilium_tail_call_buffer4
+    82fc:      	mov	x23, #0x200             // =512
+    8300:      	movk	x23, #0x1ff, lsl #16
+    8304:      	mov	w24, #0x202             // =514
+    8308:      	ldr	x0, [x0]
+		0000000000008308:  R_AARCH64_LD64_GOT_LO12_NC	cilium_tail_call_buffer4
+    830c:      	add	x1, sp, #0x8
+    8310:      	movk	x23, #0x2, lsl #32
+    8314:      	movk	w24, #0x1ff, lsl #16
+    8318:      	blr	x8
+    831c:      	cbz	x0, 0x8380 <tail_ipv4_ct_egress+0xb0>
+    8320:      	ldp	w21, w8, [x19, #0x70]
+    8324:      	sub	w8, w21, w8
+    8328:      	cmp	w8, #0x21
+    832c:      	b.hi	0x83d4 <tail_ipv4_ct_egress+0x104>
+    8330:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008330:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    8334:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008334:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8338:      	add	x1, sp, #0x10
+    833c:      	ldr	x8, [x8]
+		000000000000833c:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    8340:      	ldr	w8, [x8]
+    8344:      	stp	wzr, w24, [x19, #0x34]
+    8348:      	str	w8, [x19, #0x28]
+    834c:      	mov	x8, #0x8600000000       // =575525617664
+    8350:      	stur	x8, [x19, #0x2c]
+    8354:      	add	x8, x23, #0x86
+    8358:      	str	x8, [sp, #0x10]
+    835c:      	mov	w8, #0x1                // =1
+    8360:      	ldr	x0, [x0]
+		0000000000008360:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    8364:      	blr	x8
+    8368:      	cbz	x0, 0x85c4 <tail_ipv4_ct_egress+0x2f4>
+    836c:      	ldp	x8, x9, [x0]
+    8370:      	add	x8, x8, #0x1
+    8374:      	add	x9, x9, x21
+    8378:      	stp	x8, x9, [x0]
+    837c:      	b	0x85e8 <tail_ipv4_ct_egress+0x318>
+    8380:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008380:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    8384:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008384:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8388:      	add	x1, sp, #0x10
+    838c:      	ldr	x8, [x8]
+		000000000000838c:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    8390:      	ldr	w8, [x8]
+    8394:      	stp	wzr, w24, [x19, #0x34]
+    8398:      	ldr	w20, [x19, #0x70]
+    839c:      	str	w8, [x19, #0x28]
+    83a0:      	mov	x8, #0xb800000000       // =790273982464
+    83a4:      	stur	x8, [x19, #0x2c]
+    83a8:      	add	x8, x23, #0xb8
+    83ac:      	str	x8, [sp, #0x10]
+    83b0:      	mov	w8, #0x1                // =1
+    83b4:      	ldr	x0, [x0]
+		00000000000083b4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    83b8:      	blr	x8
+    83bc:      	cbz	x0, 0x8598 <tail_ipv4_ct_egress+0x2c8>
+    83c0:      	ldp	x8, x9, [x0]
+    83c4:      	add	x8, x8, #0x1
+    83c8:      	add	x9, x9, x20
+    83cc:      	stp	x8, x9, [x0]
+    83d0:      	b	0x85bc <tail_ipv4_ct_egress+0x2ec>
+    83d4:      	ldr	x11, [x19, #0xd0]
+    83d8:      	adrp	x13, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000083d8:  R_AARCH64_ADR_GOT_PAGE	cilium_ct4_global
+    83dc:      	mov	w15, #0xff3f            // =65343
+    83e0:      	mov	x20, x0
+    83e4:      	ldrb	w10, [x11, #0x17]
+    83e8:      	strb	w10, [x0, #0xc]
+    83ec:      	cmp	w10, #0x6
+    83f0:      	ldur	w8, [x11, #0x1e]
+    83f4:      	str	w8, [x0]
+    83f8:      	ldur	w9, [x11, #0x1a]
+    83fc:      	str	w9, [x0, #0x4]
+    8400:      	ldrb	w12, [x11, #0xe]
+    8404:      	ubfiz	w12, w12, #2, #4
+    8408:      	add	w22, w12, #0xe
+    840c:      	adrp	x12, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		000000000000840c:  R_AARCH64_ADR_GOT_PAGE	cilium_ct_any4_global
+    8410:      	str	w22, [x0, #0x38]
+    8414:      	ldr	x12, [x12]
+		0000000000008414:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct_any4_global
+    8418:      	ldr	x13, [x13]
+		0000000000008418:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ct4_global
+    841c:      	ldr	w25, [x19, #0x38]
+    8420:      	csel	x21, x13, x12, eq
+    8424:      	ldrh	w13, [x11, #0x12]
+    8428:      	ldrh	w11, [x11, #0x14]
+    842c:      	cmp	w25, #0x10, lsl #12     // =0x10000
+    8430:      	cset	w12, lo
+    8434:      	strb	w12, [x0, #0xd]
+    8438:      	orr	x13, x13, x10, lsl #32
+    843c:      	tst	w11, w15
+    8440:      	mov	w15, #0xff1f            // =65311
+    8444:      	orr	x14, x13, #0x10000000000
+    8448:      	csel	x13, x13, x14, eq
+    844c:      	tst	w11, w15
+    8450:      	orr	x14, x13, #0x20000000000
+    8454:      	csel	x27, x13, x14, eq
+    8458:      	cmp	w10, #0x11
+    845c:      	b.eq	0x84ec <tail_ipv4_ct_egress+0x21c>
+    8460:      	cmp	w10, #0x6
+    8464:      	b.eq	0x84ec <tail_ipv4_ct_egress+0x21c>
+    8468:      	cmp	w10, #0x1
+    846c:      	b.ne	0x85f0 <tail_ipv4_ct_egress+0x320>
+    8470:      	strh	wzr, [sp, #0x38]
+    8474:      	tbnz	x27, #0x28, 0x8f94 <tail_ipv4_ct_egress+0xcc4>
+    8478:      	mov	w8, #0x1a               // =26
+    847c:      	add	x2, sp, #0xc
+    8480:      	mov	x0, x19
+    8484:      	mov	w1, w22
+    8488:      	mov	w3, #0x2                // =2
+    848c:      	blr	x8
+    8490:      	tbnz	w0, #0x1f, 0x8628 <tail_ipv4_ct_egress+0x358>
+    8494:      	ldrb	w8, [sp, #0xc]
+    8498:      	tst	w8, #0xfffffff7
+    849c:      	b.ne	0x84c0 <tail_ipv4_ct_egress+0x1f0>
+    84a0:      	mov	w8, #0x1a               // =26
+    84a4:      	add	w1, w22, #0x4
+    84a8:      	add	x2, sp, #0x38
+    84ac:      	mov	x0, x19
+    84b0:      	mov	w3, #0x2                // =2
+    84b4:      	blr	x8
+    84b8:      	tbnz	w0, #0x1f, 0x8628 <tail_ipv4_ct_egress+0x358>
+    84bc:      	ldrb	w8, [sp, #0xc]
+    84c0:      	cmp	w8, #0xa
+    84c4:      	str	wzr, [x20, #0x8]
+    84c8:      	b.gt	0x8640 <tail_ipv4_ct_egress+0x370>
+    84cc:      	cbz	w8, 0x865c <tail_ipv4_ct_egress+0x38c>
+    84d0:      	cmp	w8, #0x3
+    84d4:      	b.eq	0x8d14 <tail_ipv4_ct_egress+0xa44>
+    84d8:      	cmp	w8, #0x8
+    84dc:      	b.ne	0x8664 <tail_ipv4_ct_egress+0x394>
+    84e0:      	ldrh	w8, [sp, #0x38]
+    84e4:      	strh	w8, [x20, #0x8]
+    84e8:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    84ec:      	adrp	x10, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000084ec:  R_AARCH64_ADR_GOT_PAGE	__config_enable_ipv4_fragments
+    84f0:      	ldr	x10, [x10]
+		00000000000084f0:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_ipv4_fragments
+    84f4:      	ldrb	w10, [x10]
+    84f8:      	cbz	w10, 0x8608 <tail_ipv4_ct_egress+0x338>
+    84fc:      	stp	w8, w9, [sp, #0x10]
+    8500:      	lsr	x8, x27, #32
+    8504:      	strh	w27, [sp, #0x18]
+    8508:      	strb	wzr, [sp, #0x1b]
+    850c:      	strb	w8, [sp, #0x1a]
+    8510:      	tbnz	x27, #0x29, 0x8f70 <tail_ipv4_ct_egress+0xca0>
+    8514:      	mov	w8, #0x1a               // =26
+    8518:      	add	x2, x20, #0x8
+    851c:      	mov	x0, x19
+    8520:      	mov	w1, w22
+    8524:      	mov	w3, #0x4                // =4
+    8528:      	blr	x8
+    852c:      	tbnz	w0, #0x1f, 0x8628 <tail_ipv4_ct_egress+0x358>
+    8530:      	tbz	x27, #0x28, 0x8664 <tail_ipv4_ct_egress+0x394>
+    8534:      	mov	w8, #0x2                // =2
+    8538:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008538:  R_AARCH64_ADR_GOT_PAGE	cilium_ipv4_frag_datagrams
+    853c:      	add	x1, sp, #0x10
+    8540:      	ldr	x0, [x0]
+		0000000000008540:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ipv4_frag_datagrams
+    8544:      	add	x2, x20, #0x8
+    8548:      	mov	w3, wzr
+    854c:      	blr	x8
+    8550:      	cbz	w0, 0x8664 <tail_ipv4_ct_egress+0x394>
+    8554:      	mov	x8, #0x20a              // =522
+    8558:      	stp	xzr, xzr, [sp, #0x20]
+    855c:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		000000000000855c:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8560:      	add	x1, sp, #0x38
+    8564:      	movk	x8, #0x85, lsl #16
+    8568:      	ldr	w28, [x19, #0x70]
+    856c:      	movk	x8, #0x6b, lsl #32
+    8570:      	str	x8, [sp, #0x38]
+    8574:      	mov	w8, #0x1                // =1
+    8578:      	ldr	x0, [x0]
+		0000000000008578:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    857c:      	blr	x8
+    8580:      	cbz	x0, 0x8ff0 <tail_ipv4_ct_egress+0xd20>
+    8584:      	ldp	x8, x9, [x0]
+    8588:      	add	x8, x8, #0x1
+    858c:      	add	x9, x9, x28
+    8590:      	stp	x8, x9, [x0]
+    8594:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    8598:      	mov	w8, #0x1                // =1
+    859c:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		000000000000859c:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    85a0:      	add	x1, sp, #0x10
+    85a4:      	stp	x8, x20, [sp, #0x20]
+    85a8:      	mov	w8, #0x2                // =2
+    85ac:      	add	x2, sp, #0x20
+    85b0:      	mov	w3, wzr
+    85b4:      	ldr	x0, [x0]
+		00000000000085b4:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    85b8:      	blr	x8
+    85bc:      	mov	w8, #0xc                // =12
+    85c0:      	b	0x969c <tail_ipv4_ct_egress+0x13cc>
+    85c4:      	mov	w8, #0x1                // =1
+    85c8:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000085c8:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    85cc:      	add	x1, sp, #0x10
+    85d0:      	stp	x8, x21, [sp, #0x20]
+    85d4:      	mov	w8, #0x2                // =2
+    85d8:      	add	x2, sp, #0x20
+    85dc:      	mov	w3, wzr
+    85e0:      	ldr	x0, [x0]
+		00000000000085e0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    85e4:      	blr	x8
+    85e8:      	mov	w8, #0xc                // =12
+    85ec:      	b	0x969c <tail_ipv4_ct_egress+0x13cc>
+    85f0:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000085f0:  R_AARCH64_ADR_GOT_PAGE	__config_enable_extended_ip_protocols
+    85f4:      	ldr	x8, [x8]
+		00000000000085f4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_extended_ip_protocols
+    85f8:      	ldrb	w8, [x8]
+    85fc:      	cbz	w8, 0x8634 <tail_ipv4_ct_egress+0x364>
+    8600:      	str	wzr, [x20, #0x8]
+    8604:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    8608:      	tbnz	x27, #0x29, 0x8fa0 <tail_ipv4_ct_egress+0xcd0>
+    860c:      	mov	w8, #0x1a               // =26
+    8610:      	add	x2, x20, #0x8
+    8614:      	mov	x0, x19
+    8618:      	mov	w1, w22
+    861c:      	mov	w3, #0x4                // =4
+    8620:      	blr	x8
+    8624:      	tbz	w0, #0x1f, 0x8664 <tail_ipv4_ct_egress+0x394>
+    8628:      	mov	w8, #-0x87              // =-135
+    862c:      	str	w8, [x20, #0x34]
+    8630:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8634:      	mov	w8, #-0x89              // =-137
+    8638:      	str	w8, [x20, #0x34]
+    863c:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8640:      	sub	w8, w8, #0xb
+    8644:      	cmp	w8, #0x2
+    8648:      	b.hs	0x8664 <tail_ipv4_ct_egress+0x394>
+    864c:      	ldrb	w8, [x20, #0xd]
+    8650:      	orr	w8, w8, #0x2
+    8654:      	strb	w8, [x20, #0xd]
+    8658:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    865c:      	ldrh	w8, [sp, #0x38]
+    8660:      	strh	w8, [x20, #0xa]
+    8664:      	lsr	w8, w25, #16
+    8668:      	cbnz	w8, 0x8728 <tail_ipv4_ct_egress+0x458>
+    866c:      	str	wzr, [sp, #0x38]
+    8670:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008670:  R_AARCH64_ADR_GOT_PAGE	__config_enable_ipv4_fragments
+    8674:      	ldrb	w29, [x20, #0xc]
+    8678:      	ldr	x8, [x8]
+		0000000000008678:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_ipv4_fragments
+    867c:      	ldrb	w8, [x8]
+    8680:      	cbz	w8, 0x86c8 <tail_ipv4_ct_egress+0x3f8>
+    8684:      	tbz	x27, #0x28, 0x86c8 <tail_ipv4_ct_egress+0x3f8>
+    8688:      	mov	x8, #0x209              // =521
+    868c:      	stp	xzr, xzr, [sp, #0x20]
+    8690:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008690:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8694:      	add	x1, sp, #0x10
+    8698:      	movk	x8, #0x3a5, lsl #16
+    869c:      	ldr	w25, [x19, #0x70]
+    86a0:      	movk	x8, #0x6c, lsl #32
+    86a4:      	str	x8, [sp, #0x10]
+    86a8:      	mov	w8, #0x1                // =1
+    86ac:      	ldr	x0, [x0]
+		00000000000086ac:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    86b0:      	blr	x8
+    86b4:      	cbz	x0, 0x8808 <tail_ipv4_ct_egress+0x538>
+    86b8:      	ldp	x8, x9, [x0]
+    86bc:      	add	x8, x8, #0x1
+    86c0:      	add	x9, x9, x25
+    86c4:      	stp	x8, x9, [x0]
+    86c8:      	cmp	w29, #0x6
+    86cc:      	b.ne	0x8834 <tail_ipv4_ct_egress+0x564>
+    86d0:      	tbnz	x27, #0x29, 0x8834 <tail_ipv4_ct_egress+0x564>
+    86d4:      	mov	w8, #0x1a               // =26
+    86d8:      	add	w1, w22, #0xc
+    86dc:      	add	x2, sp, #0x38
+    86e0:      	mov	x0, x19
+    86e4:      	mov	w3, #0x2                // =2
+    86e8:      	blr	x8
+    86ec:      	tbnz	w0, #0x1f, 0x87f8 <tail_ipv4_ct_egress+0x528>
+    86f0:      	ldr	w28, [sp, #0x38]
+    86f4:      	mov	w8, #0x500              // =1280
+    86f8:      	tst	w28, w8
+    86fc:      	b.ne	0x8fb8 <tail_ipv4_ct_egress+0xce8>
+    8700:      	mov	w8, #0x1200             // =4608
+    8704:      	and	w8, w28, w8
+    8708:      	cmp	w8, #0x200
+    870c:      	cset	w27, eq
+    8710:      	mov	w8, #0x1                // =1
+    8714:      	mov	x0, x21
+    8718:      	mov	x1, x20
+    871c:      	blr	x8
+    8720:      	cbnz	x0, 0x8850 <tail_ipv4_ct_egress+0x580>
+    8724:      	b	0x91bc <tail_ipv4_ct_egress+0xeec>
+    8728:      	ldp	w9, w8, [x20]
+    872c:      	ldrb	w25, [x20, #0xc]
+    8730:      	stp	w8, w9, [x20]
+    8734:      	ldr	w8, [x20, #0x8]
+    8738:      	str	wzr, [sp, #0x38]
+    873c:      	ror	w8, w8, #0x10
+    8740:      	str	w8, [x20, #0x8]
+    8744:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008744:  R_AARCH64_ADR_GOT_PAGE	__config_enable_ipv4_fragments
+    8748:      	ldr	x8, [x8]
+		0000000000008748:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_ipv4_fragments
+    874c:      	ldrb	w8, [x8]
+    8750:      	cbz	w8, 0x8798 <tail_ipv4_ct_egress+0x4c8>
+    8754:      	tbz	x27, #0x28, 0x8798 <tail_ipv4_ct_egress+0x4c8>
+    8758:      	mov	x8, #0x209              // =521
+    875c:      	stp	xzr, xzr, [sp, #0x20]
+    8760:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008760:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8764:      	add	x1, sp, #0x10
+    8768:      	movk	x8, #0x3a5, lsl #16
+    876c:      	ldr	w28, [x19, #0x70]
+    8770:      	movk	x8, #0x6c, lsl #32
+    8774:      	str	x8, [sp, #0x10]
+    8778:      	mov	w8, #0x1                // =1
+    877c:      	ldr	x0, [x0]
+		000000000000877c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    8780:      	blr	x8
+    8784:      	cbz	x0, 0x8894 <tail_ipv4_ct_egress+0x5c4>
+    8788:      	ldp	x8, x9, [x0]
+    878c:      	add	x8, x8, #0x1
+    8790:      	add	x9, x9, x28
+    8794:      	stp	x8, x9, [x0]
+    8798:      	cmp	w25, #0x6
+    879c:      	b.ne	0x88c0 <tail_ipv4_ct_egress+0x5f0>
+    87a0:      	tbnz	x27, #0x29, 0x88c0 <tail_ipv4_ct_egress+0x5f0>
+    87a4:      	mov	w8, #0x1a               // =26
+    87a8:      	add	w1, w22, #0xc
+    87ac:      	add	x2, sp, #0x38
+    87b0:      	mov	x0, x19
+    87b4:      	mov	w3, #0x2                // =2
+    87b8:      	blr	x8
+    87bc:      	tbnz	w0, #0x1f, 0x87f8 <tail_ipv4_ct_egress+0x528>
+    87c0:      	ldr	w22, [sp, #0x38]
+    87c4:      	mov	w8, #0x500              // =1280
+    87c8:      	tst	w22, w8
+    87cc:      	b.ne	0x8fd4 <tail_ipv4_ct_egress+0xd04>
+    87d0:      	mov	w8, #0x1200             // =4608
+    87d4:      	and	w8, w22, w8
+    87d8:      	cmp	w8, #0x200
+    87dc:      	cset	w27, eq
+    87e0:      	mov	w8, #0x1                // =1
+    87e4:      	mov	x0, x21
+    87e8:      	mov	x1, x20
+    87ec:      	blr	x8
+    87f0:      	cbnz	x0, 0x88dc <tail_ipv4_ct_egress+0x60c>
+    87f4:      	b	0x9244 <tail_ipv4_ct_egress+0xf74>
+    87f8:      	mov	w8, #-0x87              // =-135
+    87fc:      	str	w8, [x20, #0x34]
+    8800:      	tbz	w8, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    8804:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8808:      	mov	w8, #0x1                // =1
+    880c:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		000000000000880c:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8810:      	add	x1, sp, #0x10
+    8814:      	stp	x8, x25, [sp, #0x20]
+    8818:      	mov	w8, #0x2                // =2
+    881c:      	add	x2, sp, #0x20
+    8820:      	mov	w3, wzr
+    8824:      	ldr	x0, [x0]
+		0000000000008824:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    8828:      	blr	x8
+    882c:      	cmp	w29, #0x6
+    8830:      	b.eq	0x86d0 <tail_ipv4_ct_egress+0x400>
+    8834:      	ldr	w28, [sp, #0x38]
+    8838:      	mov	w27, wzr
+    883c:      	mov	w8, #0x1                // =1
+    8840:      	mov	x0, x21
+    8844:      	mov	x1, x20
+    8848:      	blr	x8
+    884c:      	cbz	x0, 0x91bc <tail_ipv4_ct_egress+0xeec>
+    8850:      	ldrh	w8, [x0, #0x24]
+    8854:      	mov	w9, #0x3                // =3
+    8858:      	mov	x22, x0
+    885c:      	bics	wzr, w9, w8
+    8860:      	b.eq	0x8acc <tail_ipv4_ct_egress+0x7fc>
+    8864:      	str	w27, [sp, #0x4]
+    8868:      	adrp	x27, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008868:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    886c:      	ldr	x27, [x27]
+		000000000000886c:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    8870:      	ldrb	w9, [x27]
+    8874:      	cbz	w9, 0x891c <tail_ipv4_ct_egress+0x64c>
+    8878:      	adrp	x9, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008878:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    887c:      	ldr	x9, [x9]
+		000000000000887c:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8880:      	ldr	w9, [x9]
+    8884:      	lsl	w10, w9, #6
+    8888:      	sub	w9, w10, w9, lsl #2
+    888c:      	lsr	w25, w9, #8
+    8890:      	b	0x8920 <tail_ipv4_ct_egress+0x650>
+    8894:      	mov	w8, #0x1                // =1
+    8898:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008898:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    889c:      	add	x1, sp, #0x10
+    88a0:      	stp	x8, x28, [sp, #0x20]
+    88a4:      	mov	w8, #0x2                // =2
+    88a8:      	add	x2, sp, #0x20
+    88ac:      	mov	w3, wzr
+    88b0:      	ldr	x0, [x0]
+		00000000000088b0:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    88b4:      	blr	x8
+    88b8:      	cmp	w25, #0x6
+    88bc:      	b.eq	0x87a0 <tail_ipv4_ct_egress+0x4d0>
+    88c0:      	ldr	w22, [sp, #0x38]
+    88c4:      	mov	w27, wzr
+    88c8:      	mov	w8, #0x1                // =1
+    88cc:      	mov	x0, x21
+    88d0:      	mov	x1, x20
+    88d4:      	blr	x8
+    88d8:      	cbz	x0, 0x9244 <tail_ipv4_ct_egress+0xf74>
+    88dc:      	ldrh	w8, [x0, #0x24]
+    88e0:      	mov	w9, #0x3                // =3
+    88e4:      	mov	x21, x0
+    88e8:      	bics	wzr, w9, w8
+    88ec:      	b.eq	0x8c14 <tail_ipv4_ct_egress+0x944>
+    88f0:      	adrp	x29, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000088f0:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    88f4:      	adrp	x11, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		00000000000088f4:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    88f8:      	ldr	x29, [x29]
+		00000000000088f8:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    88fc:      	ldrb	w9, [x29]
+    8900:      	ldr	x11, [x11]
+		0000000000008900:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8904:      	cbz	w9, 0x897c <tail_ipv4_ct_egress+0x6ac>
+    8908:      	ldr	w9, [x11]
+    890c:      	lsl	w10, w9, #6
+    8910:      	sub	w9, w10, w9, lsl #2
+    8914:      	lsr	w28, w9, #8
+    8918:      	b	0x8980 <tail_ipv4_ct_egress+0x6b0>
+    891c:      	mov	w25, #0x3c              // =60
+    8920:      	cmp	w29, #0x6
+    8924:      	b.ne	0x8964 <tail_ipv4_ct_egress+0x694>
+    8928:      	mov	w9, #0x10               // =16
+    892c:      	mov	w10, #0x3c              // =60
+    8930:      	bic	w9, w9, w28, lsr #5
+    8934:      	orr	w8, w8, w9
+    8938:      	strh	w8, [x22, #0x24]
+    893c:      	tst	w8, #0x10
+    8940:      	mov	w8, #0x5460             // =21600
+    8944:      	ldrb	w9, [x27]
+    8948:      	csel	w25, w10, w8, eq
+    894c:      	cbz	w9, 0x8964 <tail_ipv4_ct_egress+0x694>
+    8950:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008950:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8954:      	ldr	x8, [x8]
+		0000000000008954:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8958:      	ldr	w8, [x8]
+    895c:      	mul	w8, w8, w25
+    8960:      	lsr	w25, w8, #8
+    8964:      	ldrb	w8, [x27]
+    8968:      	cbz	w8, 0x89d4 <tail_ipv4_ct_egress+0x704>
+    896c:      	mov	w8, #0x76               // =118
+    8970:      	blr	x8
+    8974:      	lsr	x8, x0, #8
+    8978:      	b	0x89f8 <tail_ipv4_ct_egress+0x728>
+    897c:      	mov	w28, #0x3c              // =60
+    8980:      	cmp	w25, #0x6
+    8984:      	b.ne	0x89bc <tail_ipv4_ct_egress+0x6ec>
+    8988:      	mov	w9, #0x10               // =16
+    898c:      	mov	w10, #0x3c              // =60
+    8990:      	bic	w9, w9, w22, lsr #5
+    8994:      	orr	w8, w8, w9
+    8998:      	strh	w8, [x21, #0x24]
+    899c:      	tst	w8, #0x10
+    89a0:      	mov	w8, #0x5460             // =21600
+    89a4:      	ldrb	w9, [x29]
+    89a8:      	csel	w28, w10, w8, eq
+    89ac:      	cbz	w9, 0x89bc <tail_ipv4_ct_egress+0x6ec>
+    89b0:      	ldr	w8, [x11]
+    89b4:      	mul	w8, w8, w28
+    89b8:      	lsr	w28, w8, #8
+    89bc:      	ldrb	w8, [x29]
+    89c0:      	cbz	w8, 0x8a30 <tail_ipv4_ct_egress+0x760>
+    89c4:      	mov	w8, #0x76               // =118
+    89c8:      	blr	x8
+    89cc:      	lsr	x8, x0, #8
+    89d0:      	b	0x8a54 <tail_ipv4_ct_egress+0x784>
+    89d4:      	mov	w8, #0x5                // =5
+    89d8:      	blr	x8
+    89dc:      	mov	x9, #0x5a53             // =23123
+    89e0:      	lsr	x8, x0, #9
+    89e4:      	movk	x9, #0xa09b, lsl #16
+    89e8:      	movk	x9, #0xb82f, lsl #32
+    89ec:      	movk	x9, #0x44, lsl #48
+    89f0:      	umulh	x8, x8, x9
+    89f4:      	lsr	x8, x8, #11
+    89f8:      	add	w9, w25, w8
+    89fc:      	lsr	w11, w28, #8
+    8a00:      	str	w9, [x22, #0x20]
+    8a04:      	and	w11, w11, #0x2
+    8a08:      	ldrb	w9, [x22, #0x2a]
+    8a0c:      	ldr	w10, [x22, #0x30]
+    8a10:      	ldrb	w12, [x27]
+    8a14:      	cbz	w12, 0x8a8c <tail_ipv4_ct_egress+0x7bc>
+    8a18:      	adrp	x12, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008a18:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8a1c:      	ldr	x12, [x12]
+		0000000000008a1c:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8a20:      	ldr	w12, [x12]
+    8a24:      	add	w12, w12, w12, lsl #2
+    8a28:      	lsr	w12, w12, #8
+    8a2c:      	b	0x8a90 <tail_ipv4_ct_egress+0x7c0>
+    8a30:      	mov	w8, #0x5                // =5
+    8a34:      	blr	x8
+    8a38:      	mov	x9, #0x5a53             // =23123
+    8a3c:      	lsr	x8, x0, #9
+    8a40:      	movk	x9, #0xa09b, lsl #16
+    8a44:      	movk	x9, #0xb82f, lsl #32
+    8a48:      	movk	x9, #0x44, lsl #48
+    8a4c:      	umulh	x8, x8, x9
+    8a50:      	lsr	x8, x8, #11
+    8a54:      	add	w9, w28, w8
+    8a58:      	lsr	w11, w22, #8
+    8a5c:      	str	w9, [x21, #0x20]
+    8a60:      	and	w11, w11, #0x2
+    8a64:      	ldrb	w9, [x21, #0x2a]
+    8a68:      	ldr	w10, [x21, #0x30]
+    8a6c:      	ldrb	w12, [x29]
+    8a70:      	cbz	w12, 0x8bd8 <tail_ipv4_ct_egress+0x908>
+    8a74:      	adrp	x12, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008a74:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8a78:      	ldr	x12, [x12]
+		0000000000008a78:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8a7c:      	ldr	w12, [x12]
+    8a80:      	add	w12, w12, w12, lsl #2
+    8a84:      	lsr	w12, w12, #8
+    8a88:      	b	0x8bdc <tail_ipv4_ct_egress+0x90c>
+    8a8c:      	mov	w12, #0x5               // =5
+    8a90:      	ldr	w27, [sp, #0x4]
+    8a94:      	add	w10, w12, w10
+    8a98:      	orr	w11, w9, w11
+    8a9c:      	cmp	w10, w8
+    8aa0:      	b.lo	0x8ab4 <tail_ipv4_ct_egress+0x7e4>
+    8aa4:      	cmp	w9, w11
+    8aa8:      	b.ne	0x8ab4 <tail_ipv4_ct_egress+0x7e4>
+    8aac:      	mov	w8, wzr
+    8ab0:      	b	0x8ac8 <tail_ipv4_ct_egress+0x7f8>
+    8ab4:      	strb	w11, [x22, #0x2a]
+    8ab8:      	str	w8, [x22, #0x30]
+    8abc:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008abc:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    8ac0:      	ldr	x8, [x8]
+		0000000000008ac0:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    8ac4:      	ldr	w8, [x8]
+    8ac8:      	str	w8, [x20, #0x30]
+    8acc:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008acc:  R_AARCH64_ADR_GOT_PAGE	__config_enable_conntrack_accounting
+    8ad0:      	ldr	x8, [x8]
+		0000000000008ad0:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_conntrack_accounting
+    8ad4:      	ldrb	w8, [x8]
+    8ad8:      	cbz	w8, 0x8b10 <tail_ipv4_ct_egress+0x840>
+    8adc:      	add	x8, x22, #0x10
+    8ae0:      	ldaxr	x9, [x8]
+    8ae4:      	add	x9, x9, #0x1
+    8ae8:      	stlxr	w10, x9, [x8]
+    8aec:      	cbnz	w10, 0x8ae0 <tail_ipv4_ct_egress+0x810>
+    8af0:      	ldr	w9, [x19, #0x70]
+    8af4:      	add	x8, x22, #0x18
+    8af8:      	nop
+    8afc:      	nop
+    8b00:      	ldaxr	x10, [x8]
+    8b04:      	add	x10, x10, x9
+    8b08:      	stlxr	w11, x10, [x8]
+    8b0c:      	cbnz	w11, 0x8b00 <tail_ipv4_ct_egress+0x830>
+    8b10:      	cmp	w27, #0x2
+    8b14:      	b.eq	0x8b6c <tail_ipv4_ct_egress+0x89c>
+    8b18:      	cmp	w27, #0x1
+    8b1c:      	b.ne	0x8e7c <tail_ipv4_ct_egress+0xbac>
+    8b20:      	ldrh	w8, [x22, #0x24]
+    8b24:      	tst	w8, #0x3
+    8b28:      	b.eq	0x8e7c <tail_ipv4_ct_egress+0xbac>
+    8b2c:      	mov	w9, #0xffec             // =65516
+    8b30:      	str	w27, [sp, #0x4]
+    8b34:      	strh	wzr, [x22, #0x2a]
+    8b38:      	adrp	x27, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008b38:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    8b3c:      	and	w8, w8, w9
+    8b40:      	strh	w8, [x22, #0x24]
+    8b44:      	ldr	x27, [x27]
+		0000000000008b44:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    8b48:      	ldrb	w9, [x27]
+    8b4c:      	cbz	w9, 0x9018 <tail_ipv4_ct_egress+0xd48>
+    8b50:      	adrp	x9, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008b50:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8b54:      	ldr	x9, [x9]
+		0000000000008b54:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8b58:      	ldr	w9, [x9]
+    8b5c:      	lsl	w10, w9, #6
+    8b60:      	sub	w9, w10, w9, lsl #2
+    8b64:      	lsr	w25, w9, #8
+    8b68:      	b	0x901c <tail_ipv4_ct_egress+0xd4c>
+    8b6c:      	ldrh	w8, [x22, #0x24]
+    8b70:      	tst	w28, #0x400
+    8b74:      	mov	w9, #0x2                // =2
+    8b78:      	adrp	x21, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008b78:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    8b7c:      	cinc	w9, w9, ne
+    8b80:      	orr	w8, w8, w9
+    8b84:      	mov	w9, #0x3                // =3
+    8b88:      	strh	w8, [x22, #0x24]
+    8b8c:      	ldrh	w8, [x20, #0x24]
+    8b90:      	orr	w8, w8, #0x100
+    8b94:      	strh	w8, [x20, #0x24]
+    8b98:      	ldr	x21, [x21]
+		0000000000008b98:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    8b9c:      	ldr	w8, [x21]
+    8ba0:      	str	w8, [x20, #0x30]
+    8ba4:      	ldrh	w8, [x22, #0x24]
+    8ba8:      	bics	wzr, w9, w8
+    8bac:      	b.ne	0x8e7c <tail_ipv4_ct_egress+0xbac>
+    8bb0:      	adrp	x25, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008bb0:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    8bb4:      	ldr	x25, [x25]
+		0000000000008bb4:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    8bb8:      	ldrb	w8, [x25]
+    8bbc:      	cbz	w8, 0x8d64 <tail_ipv4_ct_egress+0xa94>
+    8bc0:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008bc0:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8bc4:      	ldr	x8, [x8]
+		0000000000008bc4:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8bc8:      	ldr	w8, [x8]
+    8bcc:      	add	w8, w8, w8, lsl #2
+    8bd0:      	ubfx	w27, w8, #7, #24
+    8bd4:      	b	0x8d68 <tail_ipv4_ct_egress+0xa98>
+    8bd8:      	mov	w12, #0x5               // =5
+    8bdc:      	add	w10, w12, w10
+    8be0:      	orr	w11, w9, w11
+    8be4:      	cmp	w10, w8
+    8be8:      	b.lo	0x8bfc <tail_ipv4_ct_egress+0x92c>
+    8bec:      	cmp	w9, w11
+    8bf0:      	b.ne	0x8bfc <tail_ipv4_ct_egress+0x92c>
+    8bf4:      	mov	w8, wzr
+    8bf8:      	b	0x8c10 <tail_ipv4_ct_egress+0x940>
+    8bfc:      	strb	w11, [x21, #0x2a]
+    8c00:      	str	w8, [x21, #0x30]
+    8c04:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008c04:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    8c08:      	ldr	x8, [x8]
+		0000000000008c08:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    8c0c:      	ldr	w8, [x8]
+    8c10:      	str	w8, [x20, #0x30]
+    8c14:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008c14:  R_AARCH64_ADR_GOT_PAGE	__config_enable_conntrack_accounting
+    8c18:      	ldr	x8, [x8]
+		0000000000008c18:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_conntrack_accounting
+    8c1c:      	ldrb	w8, [x8]
+    8c20:      	cbz	w8, 0x8c50 <tail_ipv4_ct_egress+0x980>
+    8c24:      	add	x8, x21, #0x10
+    8c28:      	ldaxr	x9, [x8]
+    8c2c:      	add	x9, x9, #0x1
+    8c30:      	stlxr	w10, x9, [x8]
+    8c34:      	cbnz	w10, 0x8c28 <tail_ipv4_ct_egress+0x958>
+    8c38:      	ldr	w9, [x19, #0x70]
+    8c3c:      	add	x8, x21, #0x18
+    8c40:      	ldaxr	x10, [x8]
+    8c44:      	add	x10, x10, x9
+    8c48:      	stlxr	w11, x10, [x8]
+    8c4c:      	cbnz	w11, 0x8c40 <tail_ipv4_ct_egress+0x970>
+    8c50:      	cmp	w27, #0x2
+    8c54:      	b.eq	0x8ca8 <tail_ipv4_ct_egress+0x9d8>
+    8c58:      	cmp	w27, #0x1
+    8c5c:      	b.ne	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    8c60:      	ldrh	w8, [x21, #0x24]
+    8c64:      	tst	w8, #0x3
+    8c68:      	b.eq	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    8c6c:      	mov	w9, #0xffec             // =65516
+    8c70:      	strh	wzr, [x21, #0x2a]
+    8c74:      	adrp	x27, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008c74:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    8c78:      	and	w8, w8, w9
+    8c7c:      	strh	w8, [x21, #0x24]
+    8c80:      	ldr	x27, [x27]
+		0000000000008c80:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    8c84:      	ldrb	w9, [x27]
+    8c88:      	cbz	w9, 0x9074 <tail_ipv4_ct_egress+0xda4>
+    8c8c:      	adrp	x9, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008c8c:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8c90:      	ldr	x9, [x9]
+		0000000000008c90:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8c94:      	ldr	w9, [x9]
+    8c98:      	lsl	w10, w9, #6
+    8c9c:      	sub	w9, w10, w9, lsl #2
+    8ca0:      	lsr	w28, w9, #8
+    8ca4:      	b	0x9078 <tail_ipv4_ct_egress+0xda8>
+    8ca8:      	ldrh	w8, [x21, #0x24]
+    8cac:      	tst	w22, #0x400
+    8cb0:      	mov	w9, #0x2                // =2
+    8cb4:      	adrp	x25, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008cb4:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    8cb8:      	cinc	w9, w9, ne
+    8cbc:      	orr	w8, w8, w9
+    8cc0:      	mov	w9, #0x3                // =3
+    8cc4:      	strh	w8, [x21, #0x24]
+    8cc8:      	ldrh	w8, [x20, #0x24]
+    8ccc:      	orr	w8, w8, #0x100
+    8cd0:      	strh	w8, [x20, #0x24]
+    8cd4:      	ldr	x25, [x25]
+		0000000000008cd4:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    8cd8:      	ldr	w8, [x25]
+    8cdc:      	str	w8, [x20, #0x30]
+    8ce0:      	ldrh	w8, [x21, #0x24]
+    8ce4:      	bics	wzr, w9, w8
+    8ce8:      	b.ne	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    8cec:      	adrp	x27, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008cec:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    8cf0:      	ldr	x27, [x27]
+		0000000000008cf0:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    8cf4:      	ldrb	w8, [x27]
+    8cf8:      	cbz	w8, 0x8d80 <tail_ipv4_ct_egress+0xab0>
+    8cfc:      	adrp	x8, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008cfc:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8d00:      	ldr	x8, [x8]
+		0000000000008d00:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8d04:      	ldr	w8, [x8]
+    8d08:      	add	w8, w8, w8, lsl #2
+    8d0c:      	ubfx	w28, w8, #7, #24
+    8d10:      	b	0x8d84 <tail_ipv4_ct_egress+0xab4>
+    8d14:      	ldrb	w8, [sp, #0xd]
+    8d18:      	cmp	w8, #0x4
+    8d1c:      	b.ne	0x864c <tail_ipv4_ct_egress+0x37c>
+    8d20:      	mov	x8, #0x20f              // =527
+    8d24:      	stp	xzr, xzr, [sp, #0x20]
+    8d28:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008d28:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8d2c:      	add	x1, sp, #0x10
+    8d30:      	movk	x8, #0x36f, lsl #16
+    8d34:      	ldr	w28, [x19, #0x70]
+    8d38:      	movk	x8, #0x6c, lsl #32
+    8d3c:      	str	x8, [sp, #0x10]
+    8d40:      	mov	w8, #0x1                // =1
+    8d44:      	ldr	x0, [x0]
+		0000000000008d44:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    8d48:      	blr	x8
+    8d4c:      	cbz	x0, 0x8f48 <tail_ipv4_ct_egress+0xc78>
+    8d50:      	ldp	x8, x9, [x0]
+    8d54:      	add	x8, x8, #0x1
+    8d58:      	add	x9, x9, x28
+    8d5c:      	stp	x8, x9, [x0]
+    8d60:      	b	0x864c <tail_ipv4_ct_egress+0x37c>
+    8d64:      	mov	w27, #0xa               // =10
+    8d68:      	ldrb	w8, [x25]
+    8d6c:      	cbz	w8, 0x8d9c <tail_ipv4_ct_egress+0xacc>
+    8d70:      	mov	w8, #0x76               // =118
+    8d74:      	blr	x8
+    8d78:      	lsr	x8, x0, #8
+    8d7c:      	b	0x8dc0 <tail_ipv4_ct_egress+0xaf0>
+    8d80:      	mov	w28, #0xa               // =10
+    8d84:      	ldrb	w8, [x27]
+    8d88:      	cbz	w8, 0x8df8 <tail_ipv4_ct_egress+0xb28>
+    8d8c:      	mov	w8, #0x76               // =118
+    8d90:      	blr	x8
+    8d94:      	lsr	x8, x0, #8
+    8d98:      	b	0x8e1c <tail_ipv4_ct_egress+0xb4c>
+    8d9c:      	mov	w8, #0x5                // =5
+    8da0:      	blr	x8
+    8da4:      	mov	x9, #0x5a53             // =23123
+    8da8:      	lsr	x8, x0, #9
+    8dac:      	movk	x9, #0xa09b, lsl #16
+    8db0:      	movk	x9, #0xb82f, lsl #32
+    8db4:      	movk	x9, #0x44, lsl #48
+    8db8:      	umulh	x8, x8, x9
+    8dbc:      	lsr	x8, x8, #11
+    8dc0:      	add	w9, w27, w8
+    8dc4:      	lsr	w11, w28, #8
+    8dc8:      	str	w9, [x22, #0x20]
+    8dcc:      	and	w11, w11, #0x2
+    8dd0:      	ldrb	w9, [x22, #0x2a]
+    8dd4:      	ldr	w10, [x22, #0x30]
+    8dd8:      	ldrb	w12, [x25]
+    8ddc:      	cbz	w12, 0x8e54 <tail_ipv4_ct_egress+0xb84>
+    8de0:      	adrp	x12, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008de0:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8de4:      	ldr	x12, [x12]
+		0000000000008de4:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8de8:      	ldr	w12, [x12]
+    8dec:      	add	w12, w12, w12, lsl #2
+    8df0:      	lsr	w12, w12, #8
+    8df4:      	b	0x8e58 <tail_ipv4_ct_egress+0xb88>
+    8df8:      	mov	w8, #0x5                // =5
+    8dfc:      	blr	x8
+    8e00:      	mov	x9, #0x5a53             // =23123
+    8e04:      	lsr	x8, x0, #9
+    8e08:      	movk	x9, #0xa09b, lsl #16
+    8e0c:      	movk	x9, #0xb82f, lsl #32
+    8e10:      	movk	x9, #0x44, lsl #48
+    8e14:      	umulh	x8, x8, x9
+    8e18:      	lsr	x8, x8, #11
+    8e1c:      	add	w9, w28, w8
+    8e20:      	lsr	w11, w22, #8
+    8e24:      	str	w9, [x21, #0x20]
+    8e28:      	and	w11, w11, #0x2
+    8e2c:      	ldrb	w9, [x21, #0x2a]
+    8e30:      	ldr	w10, [x21, #0x30]
+    8e34:      	ldrb	w12, [x27]
+    8e38:      	cbz	w12, 0x8f20 <tail_ipv4_ct_egress+0xc50>
+    8e3c:      	adrp	x12, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008e3c:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    8e40:      	ldr	x12, [x12]
+		0000000000008e40:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    8e44:      	ldr	w12, [x12]
+    8e48:      	add	w12, w12, w12, lsl #2
+    8e4c:      	lsr	w12, w12, #8
+    8e50:      	b	0x8f24 <tail_ipv4_ct_egress+0xc54>
+    8e54:      	mov	w12, #0x5               // =5
+    8e58:      	add	w10, w12, w10
+    8e5c:      	orr	w11, w9, w11
+    8e60:      	cmp	w10, w8
+    8e64:      	b.lo	0x8e70 <tail_ipv4_ct_egress+0xba0>
+    8e68:      	cmp	w9, w11
+    8e6c:      	b.eq	0x8e7c <tail_ipv4_ct_egress+0xbac>
+    8e70:      	strb	w11, [x22, #0x2a]
+    8e74:      	str	w8, [x22, #0x30]
+    8e78:      	ldr	wzr, [x21]
+    8e7c:      	ldrh	w8, [x22, #0x26]
+    8e80:      	ldrh	w9, [x20, #0x24]
+    8e84:      	strh	w8, [x20, #0x22]
+    8e88:      	ldrh	w8, [x22, #0x24]
+    8e8c:      	bfxil	w9, w8, #3, #1
+    8e90:      	strh	w9, [x20, #0x24]
+    8e94:      	ldrh	w8, [x22, #0x24]
+    8e98:      	lsr	w8, w8, #5
+    8e9c:      	bfi	w9, w8, #1, #1
+    8ea0:      	strh	w9, [x20, #0x24]
+    8ea4:      	ldrh	w8, [x22, #0x24]
+    8ea8:      	lsr	w8, w8, #7
+    8eac:      	bfi	w9, w8, #2, #1
+    8eb0:      	strh	w9, [x20, #0x24]
+    8eb4:      	ldrh	w8, [x22, #0x24]
+    8eb8:      	lsr	w8, w8, #6
+    8ebc:      	bfi	w9, w8, #4, #1
+    8ec0:      	strh	w9, [x20, #0x24]
+    8ec4:      	ldrh	w8, [x22, #0x24]
+    8ec8:      	lsr	w8, w8, #8
+    8ecc:      	bfi	w9, w8, #5, #1
+    8ed0:      	strh	w9, [x20, #0x24]
+    8ed4:      	and	w9, w9, #0xffffff7f
+    8ed8:      	ldrh	w8, [x22, #0x24]
+    8edc:      	lsr	w8, w8, #3
+    8ee0:      	and	w8, w8, #0x80
+    8ee4:      	orr	w8, w9, w8
+    8ee8:      	strh	w8, [x20, #0x24]
+    8eec:      	ldr	x8, [x22, #0x8]
+    8ef0:      	str	x8, [x20, #0x18]
+    8ef4:      	ldr	x8, [x22]
+    8ef8:      	str	x8, [x20, #0x10]
+    8efc:      	ldrh	w8, [x22, #0x28]
+    8f00:      	strh	w8, [x20, #0x20]
+    8f04:      	ldrb	w8, [x20, #0xd]
+    8f08:      	tst	w8, #0x2
+    8f0c:      	mov	w8, #0x2                // =2
+    8f10:      	cinc	w8, w8, ne
+    8f14:      	str	w8, [x20, #0x34]
+    8f18:      	tbz	w8, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    8f1c:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8f20:      	mov	w12, #0x5               // =5
+    8f24:      	add	w10, w12, w10
+    8f28:      	orr	w11, w9, w11
+    8f2c:      	cmp	w10, w8
+    8f30:      	b.lo	0x8f3c <tail_ipv4_ct_egress+0xc6c>
+    8f34:      	cmp	w9, w11
+    8f38:      	b.eq	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    8f3c:      	strb	w11, [x21, #0x2a]
+    8f40:      	str	w8, [x21, #0x30]
+    8f44:      	b	0x9570 <tail_ipv4_ct_egress+0x12a0>
+    8f48:      	mov	w8, #0x1                // =1
+    8f4c:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008f4c:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8f50:      	add	x1, sp, #0x10
+    8f54:      	stp	x8, x28, [sp, #0x20]
+    8f58:      	mov	w8, #0x2                // =2
+    8f5c:      	add	x2, sp, #0x20
+    8f60:      	mov	w3, wzr
+    8f64:      	ldr	x0, [x0]
+		0000000000008f64:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    8f68:      	blr	x8
+    8f6c:      	b	0x864c <tail_ipv4_ct_egress+0x37c>
+    8f70:      	mov	w8, #0x1                // =1
+    8f74:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008f74:  R_AARCH64_ADR_GOT_PAGE	cilium_ipv4_frag_datagrams
+    8f78:      	add	x1, sp, #0x10
+    8f7c:      	ldr	x0, [x0]
+		0000000000008f7c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_ipv4_frag_datagrams
+    8f80:      	blr	x8
+    8f84:      	cbz	x0, 0x8fac <tail_ipv4_ct_egress+0xcdc>
+    8f88:      	ldr	w8, [x0]
+    8f8c:      	stur	w8, [x20, #0x8]
+    8f90:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    8f94:      	mov	w8, #-0x86              // =-134
+    8f98:      	str	w8, [x20, #0x34]
+    8f9c:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8fa0:      	mov	w8, #-0x9d              // =-157
+    8fa4:      	str	w8, [x20, #0x34]
+    8fa8:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8fac:      	mov	w8, #-0xaf              // =-175
+    8fb0:      	str	w8, [x20, #0x34]
+    8fb4:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    8fb8:      	mov	w27, #0x2               // =2
+    8fbc:      	mov	w8, #0x1                // =1
+    8fc0:      	mov	x0, x21
+    8fc4:      	mov	x1, x20
+    8fc8:      	blr	x8
+    8fcc:      	cbnz	x0, 0x8850 <tail_ipv4_ct_egress+0x580>
+    8fd0:      	b	0x91bc <tail_ipv4_ct_egress+0xeec>
+    8fd4:      	mov	w27, #0x2               // =2
+    8fd8:      	mov	w8, #0x1                // =1
+    8fdc:      	mov	x0, x21
+    8fe0:      	mov	x1, x20
+    8fe4:      	blr	x8
+    8fe8:      	cbnz	x0, 0x88dc <tail_ipv4_ct_egress+0x60c>
+    8fec:      	b	0x9244 <tail_ipv4_ct_egress+0xf74>
+    8ff0:      	mov	w8, #0x1                // =1
+    8ff4:      	adrp	x0, 0x8000 <tail_handle_ipv4_cont+0x25d0>
+		0000000000008ff4:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    8ff8:      	add	x1, sp, #0x38
+    8ffc:      	stp	x8, x28, [sp, #0x20]
+    9000:      	mov	w8, #0x2                // =2
+    9004:      	add	x2, sp, #0x20
+    9008:      	mov	w3, wzr
+    900c:      	ldr	x0, [x0]
+		000000000000900c:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    9010:      	blr	x8
+    9014:      	b	0x8664 <tail_ipv4_ct_egress+0x394>
+    9018:      	mov	w25, #0x3c              // =60
+    901c:      	cmp	w29, #0x6
+    9020:      	b.ne	0x905c <tail_ipv4_ct_egress+0xd8c>
+    9024:      	mov	w9, #0x10               // =16
+    9028:      	mov	w10, #0x3c              // =60
+    902c:      	bics	w9, w9, w28, lsr #5
+    9030:      	orr	w8, w8, w9
+    9034:      	mov	w9, #0x5460             // =21600
+    9038:      	strh	w8, [x22, #0x24]
+    903c:      	csel	w25, w10, w9, eq
+    9040:      	ldrb	w8, [x27]
+    9044:      	cbz	w8, 0x905c <tail_ipv4_ct_egress+0xd8c>
+    9048:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009048:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    904c:      	ldr	x8, [x8]
+		000000000000904c:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9050:      	ldr	w8, [x8]
+    9054:      	mul	w8, w8, w25
+    9058:      	lsr	w25, w8, #8
+    905c:      	ldrb	w8, [x27]
+    9060:      	cbz	w8, 0x90d0 <tail_ipv4_ct_egress+0xe00>
+    9064:      	mov	w8, #0x76               // =118
+    9068:      	blr	x8
+    906c:      	lsr	x8, x0, #8
+    9070:      	b	0x90f4 <tail_ipv4_ct_egress+0xe24>
+    9074:      	mov	w28, #0x3c              // =60
+    9078:      	cmp	w25, #0x6
+    907c:      	b.ne	0x90b8 <tail_ipv4_ct_egress+0xde8>
+    9080:      	mov	w9, #0x10               // =16
+    9084:      	mov	w10, #0x3c              // =60
+    9088:      	bics	w9, w9, w22, lsr #5
+    908c:      	orr	w8, w8, w9
+    9090:      	mov	w9, #0x5460             // =21600
+    9094:      	strh	w8, [x21, #0x24]
+    9098:      	csel	w28, w10, w9, eq
+    909c:      	ldrb	w8, [x27]
+    90a0:      	cbz	w8, 0x90b8 <tail_ipv4_ct_egress+0xde8>
+    90a4:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000090a4:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    90a8:      	ldr	x8, [x8]
+		00000000000090a8:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    90ac:      	ldr	w8, [x8]
+    90b0:      	mul	w8, w8, w28
+    90b4:      	lsr	w28, w8, #8
+    90b8:      	ldrb	w8, [x27]
+    90bc:      	cbz	w8, 0x912c <tail_ipv4_ct_egress+0xe5c>
+    90c0:      	mov	w8, #0x76               // =118
+    90c4:      	blr	x8
+    90c8:      	lsr	x8, x0, #8
+    90cc:      	b	0x9150 <tail_ipv4_ct_egress+0xe80>
+    90d0:      	mov	w8, #0x5                // =5
+    90d4:      	blr	x8
+    90d8:      	mov	x9, #0x5a53             // =23123
+    90dc:      	lsr	x8, x0, #9
+    90e0:      	movk	x9, #0xa09b, lsl #16
+    90e4:      	movk	x9, #0xb82f, lsl #32
+    90e8:      	movk	x9, #0x44, lsl #48
+    90ec:      	umulh	x8, x8, x9
+    90f0:      	lsr	x8, x8, #11
+    90f4:      	add	w9, w25, w8
+    90f8:      	lsr	w11, w28, #8
+    90fc:      	str	w9, [x22, #0x20]
+    9100:      	and	w11, w11, #0x2
+    9104:      	ldrb	w9, [x22, #0x2a]
+    9108:      	ldr	w10, [x22, #0x30]
+    910c:      	ldrb	w12, [x27]
+    9110:      	cbz	w12, 0x9188 <tail_ipv4_ct_egress+0xeb8>
+    9114:      	adrp	x12, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009114:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9118:      	ldr	x12, [x12]
+		0000000000009118:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    911c:      	ldr	w12, [x12]
+    9120:      	add	w12, w12, w12, lsl #2
+    9124:      	lsr	w12, w12, #8
+    9128:      	b	0x918c <tail_ipv4_ct_egress+0xebc>
+    912c:      	mov	w8, #0x5                // =5
+    9130:      	blr	x8
+    9134:      	mov	x9, #0x5a53             // =23123
+    9138:      	lsr	x8, x0, #9
+    913c:      	movk	x9, #0xa09b, lsl #16
+    9140:      	movk	x9, #0xb82f, lsl #32
+    9144:      	movk	x9, #0x44, lsl #48
+    9148:      	umulh	x8, x8, x9
+    914c:      	lsr	x8, x8, #11
+    9150:      	add	w9, w28, w8
+    9154:      	lsr	w11, w22, #8
+    9158:      	str	w9, [x21, #0x20]
+    915c:      	and	w11, w11, #0x2
+    9160:      	ldrb	w9, [x21, #0x2a]
+    9164:      	ldr	w10, [x21, #0x30]
+    9168:      	ldrb	w12, [x27]
+    916c:      	cbz	w12, 0x96d4 <tail_ipv4_ct_egress+0x1404>
+    9170:      	adrp	x12, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009170:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9174:      	ldr	x12, [x12]
+		0000000000009174:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9178:      	ldr	w12, [x12]
+    917c:      	add	w12, w12, w12, lsl #2
+    9180:      	lsr	w12, w12, #8
+    9184:      	b	0x96d8 <tail_ipv4_ct_egress+0x1408>
+    9188:      	mov	w12, #0x5               // =5
+    918c:      	add	w10, w12, w10
+    9190:      	orr	w11, w9, w11
+    9194:      	cmp	w10, w8
+    9198:      	b.lo	0x91b0 <tail_ipv4_ct_egress+0xee0>
+    919c:      	cmp	w9, w11
+    91a0:      	b.ne	0x91b0 <tail_ipv4_ct_egress+0xee0>
+    91a4:      	ldr	w27, [sp, #0x4]
+    91a8:      	mov	w8, wzr
+    91ac:      	b	0x91c8 <tail_ipv4_ct_egress+0xef8>
+    91b0:      	strb	w11, [x22, #0x2a]
+    91b4:      	str	w8, [x22, #0x30]
+    91b8:      	ldr	w27, [sp, #0x4]
+    91bc:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000091bc:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    91c0:      	ldr	x8, [x8]
+		00000000000091c0:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    91c4:      	ldr	w8, [x8]
+    91c8:      	str	w8, [x20, #0x30]
+    91cc:      	ldp	w9, w8, [x20]
+    91d0:      	mov	x0, x21
+    91d4:      	mov	x1, x20
+    91d8:      	stp	w8, w9, [x20]
+    91dc:      	ldr	w8, [x20, #0x8]
+    91e0:      	ldr	w22, [sp, #0x38]
+    91e4:      	ror	w8, w8, #0x10
+    91e8:      	str	w8, [x20, #0x8]
+    91ec:      	ldrb	w8, [x20, #0xd]
+    91f0:      	eor	w8, w8, #0x1
+    91f4:      	strb	w8, [x20, #0xd]
+    91f8:      	mov	w8, #0x1                // =1
+    91fc:      	blr	x8
+    9200:      	cbz	x0, 0x9244 <tail_ipv4_ct_egress+0xf74>
+    9204:      	ldrh	w8, [x0, #0x24]
+    9208:      	mov	w9, #0x3                // =3
+    920c:      	mov	x21, x0
+    9210:      	bics	wzr, w9, w8
+    9214:      	b.eq	0x93d4 <tail_ipv4_ct_egress+0x1104>
+    9218:      	adrp	x28, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009218:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    921c:      	ldr	x28, [x28]
+		000000000000921c:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    9220:      	ldrb	w9, [x28]
+    9224:      	cbz	w9, 0x92dc <tail_ipv4_ct_egress+0x100c>
+    9228:      	adrp	x9, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009228:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    922c:      	ldr	x9, [x9]
+		000000000000922c:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9230:      	ldr	w9, [x9]
+    9234:      	lsl	w10, w9, #6
+    9238:      	sub	w9, w10, w9, lsl #2
+    923c:      	lsr	w25, w9, #8
+    9240:      	b	0x92e0 <tail_ipv4_ct_egress+0x1010>
+    9244:      	adrp	x9, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009244:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    9248:      	mov	w8, wzr
+    924c:      	ldr	x9, [x9]
+		000000000000924c:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    9250:      	ldr	w9, [x9]
+    9254:      	stp	w9, wzr, [x20, #0x30]
+    9258:      	tbz	wzr, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    925c:      	adrp	x9, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		000000000000925c:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    9260:      	neg	w8, w8
+    9264:      	adrp	x0, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009264:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    9268:      	ldr	x9, [x9]
+		0000000000009268:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    926c:      	add	x1, sp, #0x10
+    9270:      	ldr	w9, [x9]
+    9274:      	stp	w8, wzr, [x19, #0x30]
+    9278:      	str	w24, [x19, #0x38]
+    927c:      	str	x23, [sp, #0x10]
+    9280:      	strb	w8, [sp, #0x10]
+    9284:      	ldr	w20, [x19, #0x70]
+    9288:      	mov	w8, #0x1                // =1
+    928c:      	stp	w9, wzr, [x19, #0x28]
+    9290:      	ldr	x0, [x0]
+		0000000000009290:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    9294:      	blr	x8
+    9298:      	cbz	x0, 0x92b0 <tail_ipv4_ct_egress+0xfe0>
+    929c:      	ldp	x8, x9, [x0]
+    92a0:      	add	x8, x8, #0x1
+    92a4:      	add	x9, x9, x20
+    92a8:      	stp	x8, x9, [x0]
+    92ac:      	b	0x92d4 <tail_ipv4_ct_egress+0x1004>
+    92b0:      	mov	w8, #0x1                // =1
+    92b4:      	adrp	x0, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000092b4:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    92b8:      	add	x1, sp, #0x10
+    92bc:      	stp	x8, x20, [sp, #0x20]
+    92c0:      	mov	w8, #0x2                // =2
+    92c4:      	add	x2, sp, #0x20
+    92c8:      	mov	w3, wzr
+    92cc:      	ldr	x0, [x0]
+		00000000000092cc:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    92d0:      	blr	x8
+    92d4:      	mov	w8, #0xc                // =12
+    92d8:      	b	0x969c <tail_ipv4_ct_egress+0x13cc>
+    92dc:      	mov	w25, #0x3c              // =60
+    92e0:      	cmp	w29, #0x6
+    92e4:      	b.ne	0x9324 <tail_ipv4_ct_egress+0x1054>
+    92e8:      	mov	w9, #0x10               // =16
+    92ec:      	mov	w10, #0x3c              // =60
+    92f0:      	bic	w9, w9, w22, lsr #5
+    92f4:      	orr	w8, w8, w9
+    92f8:      	strh	w8, [x21, #0x24]
+    92fc:      	tst	w8, #0x10
+    9300:      	mov	w8, #0x5460             // =21600
+    9304:      	ldrb	w9, [x28]
+    9308:      	csel	w25, w10, w8, eq
+    930c:      	cbz	w9, 0x9324 <tail_ipv4_ct_egress+0x1054>
+    9310:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009310:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9314:      	ldr	x8, [x8]
+		0000000000009314:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9318:      	ldr	w8, [x8]
+    931c:      	mul	w8, w8, w25
+    9320:      	lsr	w25, w8, #8
+    9324:      	ldrb	w8, [x28]
+    9328:      	cbz	w8, 0x933c <tail_ipv4_ct_egress+0x106c>
+    932c:      	mov	w8, #0x76               // =118
+    9330:      	blr	x8
+    9334:      	lsr	x8, x0, #8
+    9338:      	b	0x9360 <tail_ipv4_ct_egress+0x1090>
+    933c:      	mov	w8, #0x5                // =5
+    9340:      	blr	x8
+    9344:      	mov	x9, #0x5a53             // =23123
+    9348:      	lsr	x8, x0, #9
+    934c:      	movk	x9, #0xa09b, lsl #16
+    9350:      	movk	x9, #0xb82f, lsl #32
+    9354:      	movk	x9, #0x44, lsl #48
+    9358:      	umulh	x8, x8, x9
+    935c:      	lsr	x8, x8, #11
+    9360:      	add	w9, w25, w8
+    9364:      	lsr	w11, w22, #8
+    9368:      	str	w9, [x21, #0x20]
+    936c:      	and	w11, w11, #0x2
+    9370:      	ldrb	w9, [x21, #0x2a]
+    9374:      	ldr	w10, [x21, #0x30]
+    9378:      	ldrb	w12, [x28]
+    937c:      	cbz	w12, 0x9398 <tail_ipv4_ct_egress+0x10c8>
+    9380:      	adrp	x12, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009380:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9384:      	ldr	x12, [x12]
+		0000000000009384:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9388:      	ldr	w12, [x12]
+    938c:      	add	w12, w12, w12, lsl #2
+    9390:      	lsr	w12, w12, #8
+    9394:      	b	0x939c <tail_ipv4_ct_egress+0x10cc>
+    9398:      	mov	w12, #0x5               // =5
+    939c:      	add	w10, w12, w10
+    93a0:      	orr	w11, w9, w11
+    93a4:      	cmp	w10, w8
+    93a8:      	b.lo	0x93bc <tail_ipv4_ct_egress+0x10ec>
+    93ac:      	cmp	w9, w11
+    93b0:      	b.ne	0x93bc <tail_ipv4_ct_egress+0x10ec>
+    93b4:      	mov	w8, wzr
+    93b8:      	b	0x93d0 <tail_ipv4_ct_egress+0x1100>
+    93bc:      	strb	w11, [x21, #0x2a]
+    93c0:      	str	w8, [x21, #0x30]
+    93c4:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000093c4:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    93c8:      	ldr	x8, [x8]
+		00000000000093c8:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    93cc:      	ldr	w8, [x8]
+    93d0:      	str	w8, [x20, #0x30]
+    93d4:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000093d4:  R_AARCH64_ADR_GOT_PAGE	__config_enable_conntrack_accounting
+    93d8:      	ldr	x8, [x8]
+		00000000000093d8:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_conntrack_accounting
+    93dc:      	ldrb	w8, [x8]
+    93e0:      	cbz	w8, 0x9410 <tail_ipv4_ct_egress+0x1140>
+    93e4:      	add	x8, x21, #0x10
+    93e8:      	ldaxr	x9, [x8]
+    93ec:      	add	x9, x9, #0x1
+    93f0:      	stlxr	w10, x9, [x8]
+    93f4:      	cbnz	w10, 0x93e8 <tail_ipv4_ct_egress+0x1118>
+    93f8:      	ldr	w9, [x19, #0x70]
+    93fc:      	add	x8, x21, #0x18
+    9400:      	ldaxr	x10, [x8]
+    9404:      	add	x10, x10, x9
+    9408:      	stlxr	w11, x10, [x8]
+    940c:      	cbnz	w11, 0x9400 <tail_ipv4_ct_egress+0x1130>
+    9410:      	cmp	w27, #0x2
+    9414:      	b.eq	0x9468 <tail_ipv4_ct_egress+0x1198>
+    9418:      	cmp	w27, #0x1
+    941c:      	b.ne	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    9420:      	ldrh	w8, [x21, #0x24]
+    9424:      	tst	w8, #0x3
+    9428:      	b.eq	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    942c:      	mov	w9, #0xffec             // =65516
+    9430:      	strh	wzr, [x21, #0x2a]
+    9434:      	adrp	x27, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009434:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    9438:      	and	w8, w8, w9
+    943c:      	strh	w8, [x21, #0x24]
+    9440:      	ldr	x27, [x27]
+		0000000000009440:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    9444:      	ldrb	w9, [x27]
+    9448:      	cbz	w9, 0x9714 <tail_ipv4_ct_egress+0x1444>
+    944c:      	adrp	x9, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		000000000000944c:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9450:      	ldr	x9, [x9]
+		0000000000009450:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    9454:      	ldr	w9, [x9]
+    9458:      	lsl	w10, w9, #6
+    945c:      	sub	w9, w10, w9, lsl #2
+    9460:      	lsr	w25, w9, #8
+    9464:      	b	0x9718 <tail_ipv4_ct_egress+0x1448>
+    9468:      	ldrh	w8, [x21, #0x24]
+    946c:      	tst	w22, #0x400
+    9470:      	mov	w9, #0x2                // =2
+    9474:      	adrp	x25, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009474:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    9478:      	cinc	w9, w9, ne
+    947c:      	orr	w8, w8, w9
+    9480:      	mov	w9, #0x3                // =3
+    9484:      	strh	w8, [x21, #0x24]
+    9488:      	ldrh	w8, [x20, #0x24]
+    948c:      	orr	w8, w8, #0x100
+    9490:      	strh	w8, [x20, #0x24]
+    9494:      	ldr	x25, [x25]
+		0000000000009494:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    9498:      	ldr	w8, [x25]
+    949c:      	str	w8, [x20, #0x30]
+    94a0:      	ldrh	w8, [x21, #0x24]
+    94a4:      	bics	wzr, w9, w8
+    94a8:      	b.ne	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    94ac:      	adrp	x27, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000094ac:  R_AARCH64_ADR_GOT_PAGE	__config_enable_jiffies
+    94b0:      	ldr	x27, [x27]
+		00000000000094b0:  R_AARCH64_LD64_GOT_LO12_NC	__config_enable_jiffies
+    94b4:      	ldrb	w8, [x27]
+    94b8:      	cbz	w8, 0x94d4 <tail_ipv4_ct_egress+0x1204>
+    94bc:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000094bc:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    94c0:      	ldr	x8, [x8]
+		00000000000094c0:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    94c4:      	ldr	w8, [x8]
+    94c8:      	add	w8, w8, w8, lsl #2
+    94cc:      	ubfx	w28, w8, #7, #24
+    94d0:      	b	0x94d8 <tail_ipv4_ct_egress+0x1208>
+    94d4:      	mov	w28, #0xa               // =10
+    94d8:      	ldrb	w8, [x27]
+    94dc:      	cbz	w8, 0x94f0 <tail_ipv4_ct_egress+0x1220>
+    94e0:      	mov	w8, #0x76               // =118
+    94e4:      	blr	x8
+    94e8:      	lsr	x8, x0, #8
+    94ec:      	b	0x9514 <tail_ipv4_ct_egress+0x1244>
+    94f0:      	mov	w8, #0x5                // =5
+    94f4:      	blr	x8
+    94f8:      	mov	x9, #0x5a53             // =23123
+    94fc:      	lsr	x8, x0, #9
+    9500:      	movk	x9, #0xa09b, lsl #16
+    9504:      	movk	x9, #0xb82f, lsl #32
+    9508:      	movk	x9, #0x44, lsl #48
+    950c:      	umulh	x8, x8, x9
+    9510:      	lsr	x8, x8, #11
+    9514:      	add	w9, w28, w8
+    9518:      	lsr	w11, w22, #8
+    951c:      	str	w9, [x21, #0x20]
+    9520:      	and	w11, w11, #0x2
+    9524:      	ldrb	w9, [x21, #0x2a]
+    9528:      	ldr	w10, [x21, #0x30]
+    952c:      	ldrb	w12, [x27]
+    9530:      	cbz	w12, 0x954c <tail_ipv4_ct_egress+0x127c>
+    9534:      	adrp	x12, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009534:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9538:      	ldr	x12, [x12]
+		0000000000009538:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    953c:      	ldr	w12, [x12]
+    9540:      	add	w12, w12, w12, lsl #2
+    9544:      	lsr	w12, w12, #8
+    9548:      	b	0x9550 <tail_ipv4_ct_egress+0x1280>
+    954c:      	mov	w12, #0x5               // =5
+    9550:      	add	w10, w12, w10
+    9554:      	orr	w11, w9, w11
+    9558:      	cmp	w10, w8
+    955c:      	b.lo	0x9568 <tail_ipv4_ct_egress+0x1298>
+    9560:      	cmp	w9, w11
+    9564:      	b.eq	0x9574 <tail_ipv4_ct_egress+0x12a4>
+    9568:      	strb	w11, [x21, #0x2a]
+    956c:      	str	w8, [x21, #0x30]
+    9570:      	ldr	wzr, [x25]
+    9574:      	ldrh	w8, [x21, #0x26]
+    9578:      	ldrh	w9, [x20, #0x24]
+    957c:      	strh	w8, [x20, #0x22]
+    9580:      	ldrh	w8, [x21, #0x24]
+    9584:      	bfxil	w9, w8, #3, #1
+    9588:      	strh	w9, [x20, #0x24]
+    958c:      	ldrh	w8, [x21, #0x24]
+    9590:      	lsr	w8, w8, #5
+    9594:      	bfi	w9, w8, #1, #1
+    9598:      	strh	w9, [x20, #0x24]
+    959c:      	ldrh	w8, [x21, #0x24]
+    95a0:      	lsr	w8, w8, #7
+    95a4:      	bfi	w9, w8, #2, #1
+    95a8:      	strh	w9, [x20, #0x24]
+    95ac:      	ldrh	w8, [x21, #0x24]
+    95b0:      	lsr	w8, w8, #6
+    95b4:      	bfi	w9, w8, #4, #1
+    95b8:      	strh	w9, [x20, #0x24]
+    95bc:      	ldrh	w8, [x21, #0x24]
+    95c0:      	lsr	w8, w8, #8
+    95c4:      	bfi	w9, w8, #5, #1
+    95c8:      	strh	w9, [x20, #0x24]
+    95cc:      	and	w9, w9, #0xffffff7f
+    95d0:      	ldrh	w8, [x21, #0x24]
+    95d4:      	lsr	w8, w8, #3
+    95d8:      	and	w8, w8, #0x80
+    95dc:      	orr	w8, w9, w8
+    95e0:      	strh	w8, [x20, #0x24]
+    95e4:      	ldr	x8, [x21, #0x8]
+    95e8:      	str	x8, [x20, #0x18]
+    95ec:      	ldr	x8, [x21]
+    95f0:      	str	x8, [x20, #0x10]
+    95f4:      	ldrh	w8, [x21, #0x28]
+    95f8:      	strh	w8, [x20, #0x20]
+    95fc:      	mov	w8, #0x1                // =1
+    9600:      	str	w8, [x20, #0x34]
+    9604:      	tbnz	w8, #0x1f, 0x925c <tail_ipv4_ct_egress+0xf8c>
+    9608:      	mov	w8, #0xc                // =12
+    960c:      	adrp	x1, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		000000000000960c:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    9610:      	mov	x0, x19
+    9614:      	ldr	x1, [x1]
+		0000000000009614:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    9618:      	mov	w2, #0x1a               // =26
+    961c:      	blr	x8
+    9620:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009620:  R_AARCH64_ADR_GOT_PAGE	__config_security_label
+    9624:      	adrp	x0, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009624:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    9628:      	add	x1, sp, #0x10
+    962c:      	ldr	x8, [x8]
+		000000000000962c:  R_AARCH64_LD64_GOT_LO12_NC	__config_security_label
+    9630:      	ldr	w8, [x8]
+    9634:      	stp	wzr, w24, [x19, #0x34]
+    9638:      	ldr	w20, [x19, #0x70]
+    963c:      	str	w8, [x19, #0x28]
+    9640:      	mov	x8, #0x1a8c00000000     // =29188597743616
+    9644:      	stur	x8, [x19, #0x2c]
+    9648:      	add	x8, x23, #0x8c
+    964c:      	str	x8, [sp, #0x10]
+    9650:      	mov	w8, #0x1                // =1
+    9654:      	ldr	x0, [x0]
+		0000000000009654:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    9658:      	blr	x8
+    965c:      	cbz	x0, 0x9674 <tail_ipv4_ct_egress+0x13a4>
+    9660:      	ldp	x8, x9, [x0]
+    9664:      	add	x8, x8, #0x1
+    9668:      	add	x9, x9, x20
+    966c:      	stp	x8, x9, [x0]
+    9670:      	b	0x9698 <tail_ipv4_ct_egress+0x13c8>
+    9674:      	mov	w8, #0x1                // =1
+    9678:      	adrp	x0, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009678:  R_AARCH64_ADR_GOT_PAGE	cilium_metrics
+    967c:      	add	x1, sp, #0x10
+    9680:      	stp	x8, x20, [sp, #0x20]
+    9684:      	mov	w8, #0x2                // =2
+    9688:      	add	x2, sp, #0x20
+    968c:      	mov	w3, wzr
+    9690:      	ldr	x0, [x0]
+		0000000000009690:  R_AARCH64_LD64_GOT_LO12_NC	cilium_metrics
+    9694:      	blr	x8
+    9698:      	mov	w8, #0xc                // =12
+    969c:      	adrp	x1, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		000000000000969c:  R_AARCH64_ADR_GOT_PAGE	cilium_calls
+    96a0:      	mov	x0, x19
+    96a4:      	mov	w2, #0x1                // =1
+    96a8:      	ldr	x1, [x1]
+		00000000000096a8:  R_AARCH64_LD64_GOT_LO12_NC	cilium_calls
+    96ac:      	blr	x8
+    96b0:      	ldp	x20, x19, [sp, #0x80]
+    96b4:      	mov	w0, #0x2                // =2
+    96b8:      	ldr	x29, [sp, #0x30]
+    96bc:      	ldp	x22, x21, [sp, #0x70]
+    96c0:      	ldp	x24, x23, [sp, #0x60]
+    96c4:      	ldp	x27, x25, [sp, #0x50]
+    96c8:      	ldp	x30, x28, [sp, #0x40]
+    96cc:      	add	sp, sp, #0x90
+    96d0:      	ret
+    96d4:      	mov	w12, #0x5               // =5
+    96d8:      	add	w10, w12, w10
+    96dc:      	orr	w11, w9, w11
+    96e0:      	cmp	w10, w8
+    96e4:      	b.lo	0x96f0 <tail_ipv4_ct_egress+0x1420>
+    96e8:      	cmp	w9, w11
+    96ec:      	b.eq	0x97e8 <tail_ipv4_ct_egress+0x1518>
+    96f0:      	strb	w11, [x21, #0x2a]
+    96f4:      	str	w8, [x21, #0x30]
+    96f8:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000096f8:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    96fc:      	ldr	x8, [x8]
+		00000000000096fc:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    9700:      	ldr	w9, [x8]
+    9704:      	mov	w8, wzr
+    9708:      	stp	w9, wzr, [x20, #0x30]
+    970c:      	tbz	wzr, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    9710:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    9714:      	mov	w25, #0x3c              // =60
+    9718:      	cmp	w29, #0x6
+    971c:      	b.ne	0x9758 <tail_ipv4_ct_egress+0x1488>
+    9720:      	mov	w9, #0x10               // =16
+    9724:      	mov	w10, #0x3c              // =60
+    9728:      	bics	w9, w9, w22, lsr #5
+    972c:      	orr	w8, w8, w9
+    9730:      	mov	w9, #0x5460             // =21600
+    9734:      	strh	w8, [x21, #0x24]
+    9738:      	csel	w25, w10, w9, eq
+    973c:      	ldrb	w8, [x27]
+    9740:      	cbz	w8, 0x9758 <tail_ipv4_ct_egress+0x1488>
+    9744:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009744:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    9748:      	ldr	x8, [x8]
+		0000000000009748:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    974c:      	ldr	w8, [x8]
+    9750:      	mul	w8, w8, w25
+    9754:      	lsr	w25, w8, #8
+    9758:      	ldrb	w8, [x27]
+    975c:      	cbz	w8, 0x9770 <tail_ipv4_ct_egress+0x14a0>
+    9760:      	mov	w8, #0x76               // =118
+    9764:      	blr	x8
+    9768:      	lsr	x8, x0, #8
+    976c:      	b	0x9794 <tail_ipv4_ct_egress+0x14c4>
+    9770:      	mov	w8, #0x5                // =5
+    9774:      	blr	x8
+    9778:      	mov	x9, #0x5a53             // =23123
+    977c:      	lsr	x8, x0, #9
+    9780:      	movk	x9, #0xa09b, lsl #16
+    9784:      	movk	x9, #0xb82f, lsl #32
+    9788:      	movk	x9, #0x44, lsl #48
+    978c:      	umulh	x8, x8, x9
+    9790:      	lsr	x8, x8, #11
+    9794:      	add	w9, w25, w8
+    9798:      	lsr	w11, w22, #8
+    979c:      	str	w9, [x21, #0x20]
+    97a0:      	and	w11, w11, #0x2
+    97a4:      	ldrb	w9, [x21, #0x2a]
+    97a8:      	ldr	w10, [x21, #0x30]
+    97ac:      	ldrb	w12, [x27]
+    97b0:      	cbz	w12, 0x97cc <tail_ipv4_ct_egress+0x14fc>
+    97b4:      	adrp	x12, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		00000000000097b4:  R_AARCH64_ADR_GOT_PAGE	__config_kernel_hz
+    97b8:      	ldr	x12, [x12]
+		00000000000097b8:  R_AARCH64_LD64_GOT_LO12_NC	__config_kernel_hz
+    97bc:      	ldr	w12, [x12]
+    97c0:      	add	w12, w12, w12, lsl #2
+    97c4:      	lsr	w12, w12, #8
+    97c8:      	b	0x97d0 <tail_ipv4_ct_egress+0x1500>
+    97cc:      	mov	w12, #0x5               // =5
+    97d0:      	add	w10, w12, w10
+    97d4:      	orr	w11, w9, w11
+    97d8:      	cmp	w10, w8
+    97dc:      	b.lo	0x97fc <tail_ipv4_ct_egress+0x152c>
+    97e0:      	cmp	w9, w11
+    97e4:      	b.ne	0x97fc <tail_ipv4_ct_egress+0x152c>
+    97e8:      	mov	w9, wzr
+    97ec:      	mov	w8, wzr
+    97f0:      	stp	wzr, wzr, [x20, #0x30]
+    97f4:      	tbz	wzr, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    97f8:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>
+    97fc:      	strb	w11, [x21, #0x2a]
+    9800:      	str	w8, [x21, #0x30]
+    9804:      	adrp	x8, 0x9000 <tail_ipv4_ct_egress+0xd30>
+		0000000000009804:  R_AARCH64_ADR_GOT_PAGE	__config_trace_payload_len
+    9808:      	ldr	x8, [x8]
+		0000000000009808:  R_AARCH64_LD64_GOT_LO12_NC	__config_trace_payload_len
+    980c:      	ldr	w9, [x8]
+    9810:      	mov	w8, wzr
+    9814:      	stp	w9, wzr, [x20, #0x30]
+    9818:      	tbz	wzr, #0x1f, 0x9608 <tail_ipv4_ct_egress+0x1338>
+    981c:      	b	0x925c <tail_ipv4_ct_egress+0xf8c>

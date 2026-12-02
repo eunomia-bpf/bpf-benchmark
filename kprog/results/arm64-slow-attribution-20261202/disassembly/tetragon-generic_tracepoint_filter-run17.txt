@@ -1,0 +1,2509 @@
+
+/workspaces/repository/.cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/tetragon/bpf_generic_tracepoint_v61.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000007b80 <generic_tracepoint_filter>:
+    7b80:      	sub	sp, sp, #0x120
+    7b84:      	str	x29, [sp, #0xc0]
+    7b88:      	stp	x30, x28, [sp, #0xd0]
+    7b8c:      	stp	x27, x25, [sp, #0xe0]
+    7b90:      	stp	x24, x23, [sp, #0xf0]
+    7b94:      	stp	x22, x21, [sp, #0x100]
+    7b98:      	stp	x20, x19, [sp, #0x110]
+    7b9c:      	mov	x23, x0
+    7ba0:      	str	wzr, [sp, #0x48]
+    7ba4:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007ba4:  R_AARCH64_ADR_GOT_PAGE	process_call_heap
+    7ba8:      	add	x1, sp, #0x48
+    7bac:      	ldr	x0, [x0]
+		0000000000007bac:  R_AARCH64_LD64_GOT_LO12_NC	process_call_heap
+    7bb0:      	bl	0x7bb0 <generic_tracepoint_filter+0x30>
+		0000000000007bb0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7bb4:      	cbz	x0, 0x9e64 <generic_tracepoint_filter+0x22e4>
+    7bb8:      	mov	w8, #0x5ec0             // =24256
+    7bbc:      	mov	x20, x0
+    7bc0:      	add	x29, x0, x8
+    7bc4:      	bl	0x7bc4 <generic_tracepoint_filter+0x44>
+		0000000000007bc4:  R_AARCH64_CALL26	bpf_get_current_task
+    7bc8:      	mov	x22, x0
+    7bcc:      	add	x8, x0, #0x8d4
+    7bd0:      	tbz	x8, #0x3f, 0x7bf4 <generic_tracepoint_filter+0x74>
+    7bd4:      	ldr	w8, [x8]
+    7bd8:      	str	w8, [sp, #0x60]
+    7bdc:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007bdc:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7be0:      	add	x1, sp, #0x60
+    7be4:      	ldr	x0, [x0]
+		0000000000007be4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7be8:      	bl	0x7be8 <generic_tracepoint_filter+0x68>
+		0000000000007be8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7bec:      	cbnz	x0, 0x7c0c <generic_tracepoint_filter+0x8c>
+    7bf0:      	b	0x7c18 <generic_tracepoint_filter+0x98>
+    7bf4:      	str	wzr, [sp, #0x60]
+    7bf8:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007bf8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7bfc:      	add	x1, sp, #0x60
+    7c00:      	ldr	x0, [x0]
+		0000000000007c00:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7c04:      	bl	0x7c04 <generic_tracepoint_filter+0x84>
+		0000000000007c04:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7c08:      	cbz	x0, 0x7c18 <generic_tracepoint_filter+0x98>
+    7c0c:      	ldr	x8, [x0, #0x8]
+    7c10:      	mov	x21, x0
+    7c14:      	cbnz	x8, 0x89e4 <generic_tracepoint_filter+0xe64>
+    7c18:      	add	x8, x22, #0x8e0
+    7c1c:      	tbz	x8, #0x3f, 0x7d10 <generic_tracepoint_filter+0x190>
+    7c20:      	ldr	x19, [x8]
+    7c24:      	cbz	x19, 0x7d10 <generic_tracepoint_filter+0x190>
+    7c28:      	add	x8, x19, #0x8d4
+    7c2c:      	tbz	x8, #0x3f, 0x7c50 <generic_tracepoint_filter+0xd0>
+    7c30:      	ldr	w8, [x8]
+    7c34:      	str	w8, [sp, #0x60]
+    7c38:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007c38:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7c3c:      	add	x1, sp, #0x60
+    7c40:      	ldr	x0, [x0]
+		0000000000007c40:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7c44:      	bl	0x7c44 <generic_tracepoint_filter+0xc4>
+		0000000000007c44:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7c48:      	cbnz	x0, 0x7c68 <generic_tracepoint_filter+0xe8>
+    7c4c:      	b	0x7c74 <generic_tracepoint_filter+0xf4>
+    7c50:      	str	wzr, [sp, #0x60]
+    7c54:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007c54:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7c58:      	add	x1, sp, #0x60
+    7c5c:      	ldr	x0, [x0]
+		0000000000007c5c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7c60:      	bl	0x7c60 <generic_tracepoint_filter+0xe0>
+		0000000000007c60:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7c64:      	cbz	x0, 0x7c74 <generic_tracepoint_filter+0xf4>
+    7c68:      	ldr	x8, [x0, #0x8]
+    7c6c:      	mov	x21, x0
+    7c70:      	cbnz	x8, 0x89e4 <generic_tracepoint_filter+0xe64>
+    7c74:      	add	x8, x19, #0x8e0
+    7c78:      	tbz	x8, #0x3f, 0x7d10 <generic_tracepoint_filter+0x190>
+    7c7c:      	ldr	x19, [x8]
+    7c80:      	cbz	x19, 0x7d10 <generic_tracepoint_filter+0x190>
+    7c84:      	add	x8, x19, #0x8d4
+    7c88:      	tbz	x8, #0x3f, 0x7c94 <generic_tracepoint_filter+0x114>
+    7c8c:      	ldr	w8, [x8]
+    7c90:      	b	0x7c98 <generic_tracepoint_filter+0x118>
+    7c94:      	mov	w8, wzr
+    7c98:      	str	w8, [sp, #0x60]
+    7c9c:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007c9c:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7ca0:      	add	x1, sp, #0x60
+    7ca4:      	ldr	x0, [x0]
+		0000000000007ca4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7ca8:      	bl	0x7ca8 <generic_tracepoint_filter+0x128>
+		0000000000007ca8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7cac:      	cbz	x0, 0x7cbc <generic_tracepoint_filter+0x13c>
+    7cb0:      	ldr	x8, [x0, #0x8]
+    7cb4:      	mov	x21, x0
+    7cb8:      	cbnz	x8, 0x89e4 <generic_tracepoint_filter+0xe64>
+    7cbc:      	add	x8, x19, #0x8e0
+    7cc0:      	tbz	x8, #0x3f, 0x7d10 <generic_tracepoint_filter+0x190>
+    7cc4:      	ldr	x19, [x8]
+    7cc8:      	cbz	x19, 0x7d10 <generic_tracepoint_filter+0x190>
+    7ccc:      	add	x8, x19, #0x8d4
+    7cd0:      	tbz	x8, #0x3f, 0x7cdc <generic_tracepoint_filter+0x15c>
+    7cd4:      	ldr	w8, [x8]
+    7cd8:      	b	0x7ce0 <generic_tracepoint_filter+0x160>
+    7cdc:      	mov	w8, wzr
+    7ce0:      	str	w8, [sp, #0x60]
+    7ce4:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007ce4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    7ce8:      	add	x1, sp, #0x60
+    7cec:      	ldr	x0, [x0]
+		0000000000007cec:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    7cf0:      	bl	0x7cf0 <generic_tracepoint_filter+0x170>
+		0000000000007cf0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7cf4:      	cbz	x0, 0x7d04 <generic_tracepoint_filter+0x184>
+    7cf8:      	ldr	x8, [x0, #0x8]
+    7cfc:      	mov	x21, x0
+    7d00:      	cbnz	x8, 0x89e4 <generic_tracepoint_filter+0xe64>
+    7d04:      	add	x8, x19, #0x8e0
+    7d08:      	tbz	x8, #0x3f, 0x7d10 <generic_tracepoint_filter+0x190>
+    7d0c:      	ldr	x8, [x8]
+    7d10:      	bl	0x7d10 <generic_tracepoint_filter+0x190>
+		0000000000007d10:  R_AARCH64_CALL26	bpf_get_current_task
+    7d14:      	mov	x21, x0
+    7d18:      	add	x8, x0, #0x8d4
+    7d1c:      	tbz	x8, #0x3f, 0x7d28 <generic_tracepoint_filter+0x1a8>
+    7d20:      	ldr	w8, [x8]
+    7d24:      	b	0x7d2c <generic_tracepoint_filter+0x1ac>
+    7d28:      	mov	w8, wzr
+    7d2c:      	str	w8, [x29, #0x50]
+    7d30:      	bl	0x7d30 <generic_tracepoint_filter+0x1b0>
+		0000000000007d30:  R_AARCH64_CALL26	bpf_ktime_get_boot_ns
+    7d34:      	mov	w8, wzr
+    7d38:      	str	x0, [x20, #0x5f18]
+    7d3c:      	str	wzr, [x29, #0x60]
+    7d40:      	add	x9, x21, #0x938
+    7d44:      	str	xzr, [x20, #0x5f28]
+    7d48:      	str	wzr, [x29, #0x70]
+    7d4c:      	tbz	x9, #0x3f, 0x7d88 <generic_tracepoint_filter+0x208>
+    7d50:      	ldr	x8, [x9]
+    7d54:      	cbz	x8, 0x7d88 <generic_tracepoint_filter+0x208>
+    7d58:      	add	x9, x8, #0x4
+    7d5c:      	tbz	x9, #0x3f, 0x7d84 <generic_tracepoint_filter+0x204>
+    7d60:      	ldr	w9, [x9]
+    7d64:      	cbz	w9, 0x7d84 <generic_tracepoint_filter+0x204>
+    7d68:      	lsl	w9, w9, #4
+    7d6c:      	add	x8, x8, x9
+    7d70:      	add	x9, x8, #0x80
+    7d74:      	tbz	x9, #0x3f, 0x7d84 <generic_tracepoint_filter+0x204>
+    7d78:      	ldr	x8, [x9]
+    7d7c:      	ldr	x9, [x9, #0x8]
+    7d80:      	b	0x7d88 <generic_tracepoint_filter+0x208>
+    7d84:      	mov	w8, wzr
+    7d88:      	mov	w9, #0x5f60             // =24416
+    7d8c:      	str	w8, [x29, #0x74]
+    7d90:      	add	x12, x20, x9
+    7d94:      	cbz	x21, 0x7dcc <generic_tracepoint_filter+0x24c>
+    7d98:      	ldr	x9, [x21, #0xae0]
+    7d9c:      	cbz	x9, 0x7de4 <generic_tracepoint_filter+0x264>
+    7da0:      	ldr	x10, [x9, #0x40]
+    7da4:      	str	x10, [x20, #0x5f68]
+    7da8:      	ldr	x10, [x9, #0x30]
+    7dac:      	str	x10, [x20, #0x5f70]
+    7db0:      	ldr	x9, [x9, #0x38]
+    7db4:      	str	x9, [x12]
+    7db8:      	ldr	x9, [x21, #0xb50]
+    7dbc:      	ldr	x11, [x21, #0x938]
+    7dc0:      	ldr	x10, [x21, #0x858]
+    7dc4:      	cbnz	x10, 0x7e00 <generic_tracepoint_filter+0x280>
+    7dc8:      	b	0x7e04 <generic_tracepoint_filter+0x284>
+    7dcc:      	mov	x9, xzr
+    7dd0:      	mov	x11, xzr
+    7dd4:      	mov	x10, xzr
+    7dd8:      	stp	xzr, xzr, [x12, #0x8]
+    7ddc:      	str	xzr, [x12]
+    7de0:      	b	0x7e04 <generic_tracepoint_filter+0x284>
+    7de4:      	str	xzr, [x20, #0x5f70]
+    7de8:      	str	xzr, [x20, #0x5f68]
+    7dec:      	str	x9, [x12]
+    7df0:      	ldr	x9, [x21, #0xb50]
+    7df4:      	ldr	x11, [x21, #0x938]
+    7df8:      	ldr	x10, [x21, #0x858]
+    7dfc:      	cbz	x10, 0x7e04 <generic_tracepoint_filter+0x284>
+    7e00:      	ldr	x10, [x10, #0x520]
+    7e04:      	mov	x12, x29
+    7e08:      	str	xzr, [x12, #0x78]!
+    7e0c:      	stp	xzr, xzr, [x12, #0x18]
+    7e10:      	stp	xzr, xzr, [x12, #0x8]
+    7e14:      	cbz	x9, 0x7ec4 <generic_tracepoint_filter+0x344>
+    7e18:      	ldr	x13, [x9, #0x8]
+    7e1c:      	cbz	x13, 0x7e28 <generic_tracepoint_filter+0x2a8>
+    7e20:      	ldr	w13, [x13, #0x218]
+    7e24:      	str	w13, [x12]
+    7e28:      	ldr	x12, [x9, #0x10]
+    7e2c:      	cbz	x12, 0x7e38 <generic_tracepoint_filter+0x2b8>
+    7e30:      	ldr	w12, [x12, #0x4d8]
+    7e34:      	str	w12, [x29, #0x7c]
+    7e38:      	ldr	x12, [x9, #0x18]
+    7e3c:      	cbz	x12, 0x7e48 <generic_tracepoint_filter+0x2c8>
+    7e40:      	ldr	w12, [x12, #0x58]
+    7e44:      	str	w12, [x29, #0x80]
+    7e48:      	cbz	x11, 0x7e68 <generic_tracepoint_filter+0x2e8>
+    7e4c:      	ldr	w12, [x11, #0x4]
+    7e50:      	tbnz	w12, #0x1f, 0x7e68 <generic_tracepoint_filter+0x2e8>
+    7e54:      	add	x11, x11, x12, lsl #4
+    7e58:      	ldr	x11, [x11, #0x88]
+    7e5c:      	cbz	x11, 0x7e68 <generic_tracepoint_filter+0x2e8>
+    7e60:      	ldr	w11, [x11, #0x158]
+    7e64:      	str	w11, [x29, #0x84]
+    7e68:      	ldr	x11, [x9, #0x20]
+    7e6c:      	cbz	x11, 0x7e78 <generic_tracepoint_filter+0x2f8>
+    7e70:      	ldr	w11, [x11, #0x158]
+    7e74:      	str	w11, [x29, #0x88]
+    7e78:      	ldr	x11, [x9, #0x28]
+    7e7c:      	cbz	x11, 0x7e88 <generic_tracepoint_filter+0x308>
+    7e80:      	ldr	w11, [x11, #0x118]
+    7e84:      	str	w11, [x29, #0x8c]
+    7e88:      	ldr	x11, [x9, #0x30]
+    7e8c:      	cbz	x11, 0x7e98 <generic_tracepoint_filter+0x318>
+    7e90:      	ldr	w11, [x11, #0x98]
+    7e94:      	str	w11, [x29, #0x90]
+    7e98:      	ldr	x11, [x9, #0x38]
+    7e9c:      	cbz	x11, 0x7ea8 <generic_tracepoint_filter+0x328>
+    7ea0:      	ldr	w11, [x11, #0x98]
+    7ea4:      	str	w11, [x29, #0x94]
+    7ea8:      	ldr	x9, [x9, #0x40]
+    7eac:      	cbz	x9, 0x7eb8 <generic_tracepoint_filter+0x338>
+    7eb0:      	ldr	w9, [x9, #0x58]
+    7eb4:      	str	w9, [x29, #0x98]
+    7eb8:      	cbz	x10, 0x7ec4 <generic_tracepoint_filter+0x344>
+    7ebc:      	ldr	w9, [x10, #0x158]
+    7ec0:      	str	w9, [x29, #0x9c]
+    7ec4:      	cmp	w8, #0x1
+    7ec8:      	b.ne	0x7ed8 <generic_tracepoint_filter+0x358>
+    7ecc:      	ldr	w8, [x29, #0x70]
+    7ed0:      	orr	w8, w8, #0x2000000
+    7ed4:      	str	w8, [x29, #0x70]
+    7ed8:      	add	x0, x29, #0xb8
+    7edc:      	mov	w1, wzr
+    7ee0:      	mov	w2, #0x308              // =776
+    7ee4:      	bl	0x7ee4 <generic_tracepoint_filter+0x364>
+		0000000000007ee4:  R_AARCH64_CALL26	memset
+    7ee8:      	mov	w8, #0x6290             // =25232
+    7eec:      	add	x9, x21, #0x858
+    7ef0:      	tbz	x9, #0x3f, 0x7f28 <generic_tracepoint_filter+0x3a8>
+    7ef4:      	ldr	x9, [x9]
+    7ef8:      	add	x22, x20, x8
+    7efc:      	add	x8, x9, #0x528
+    7f00:      	str	x23, [sp, #0x40]
+    7f04:      	tbnz	x8, #0x3f, 0x7f3c <generic_tracepoint_filter+0x3bc>
+    7f08:      	mov	x19, xzr
+    7f0c:      	str	wzr, [sp, #0x4c]
+    7f10:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007f10:  R_AARCH64_ADR_GOT_PAGE	buffer_heap_map
+    7f14:      	add	x1, sp, #0x4c
+    7f18:      	ldr	x0, [x0]
+		0000000000007f18:  R_AARCH64_LD64_GOT_LO12_NC	buffer_heap_map
+    7f1c:      	bl	0x7f1c <generic_tracepoint_filter+0x39c>
+		0000000000007f1c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7f20:      	cbnz	x0, 0x7f58 <generic_tracepoint_filter+0x3d8>
+    7f24:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    7f28:      	mov	x9, xzr
+    7f2c:      	add	x22, x20, x8
+    7f30:      	add	x8, x9, #0x528
+    7f34:      	str	x23, [sp, #0x40]
+    7f38:      	tbz	x8, #0x3f, 0x7f08 <generic_tracepoint_filter+0x388>
+    7f3c:      	ldr	x19, [x8]
+    7f40:      	str	wzr, [sp, #0x4c]
+    7f44:      	adrp	x0, 0x7000 <generic_tracepoint_process_event+0x3280>
+		0000000000007f44:  R_AARCH64_ADR_GOT_PAGE	buffer_heap_map
+    7f48:      	add	x1, sp, #0x4c
+    7f4c:      	ldr	x0, [x0]
+		0000000000007f4c:  R_AARCH64_LD64_GOT_LO12_NC	buffer_heap_map
+    7f50:      	bl	0x7f50 <generic_tracepoint_filter+0x3d0>
+		0000000000007f50:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    7f54:      	cbz	x0, 0x8770 <generic_tracepoint_filter+0xbf0>
+    7f58:      	mov	w8, #0x1000             // =4096
+    7f5c:      	mov	x23, x0
+    7f60:      	str	w8, [x29, #0x550]
+    7f64:      	bl	0x7f64 <generic_tracepoint_filter+0x3e4>
+		0000000000007f64:  R_AARCH64_CALL26	bpf_get_current_task
+    7f68:      	adds	x2, x0, #0xb30
+    7f6c:      	b.pl	0x7f8c <generic_tracepoint_filter+0x40c>
+    7f70:      	tbz	x2, #0x3f, 0x7fc4 <generic_tracepoint_filter+0x444>
+    7f74:      	ldr	x27, [x2]
+    7f78:      	str	x27, [sp, #0x50]
+    7f7c:      	add	x25, x23, #0x1, lsl #12 // =0x1000
+    7f80:      	adds	x21, x19, #0x48
+    7f84:      	b.mi	0x7fa8 <generic_tracepoint_filter+0x428>
+    7f88:      	b	0x7fd8 <generic_tracepoint_filter+0x458>
+    7f8c:      	add	x0, sp, #0x50
+    7f90:      	mov	w1, #0x8                // =8
+    7f94:      	bl	0x7f94 <generic_tracepoint_filter+0x414>
+		0000000000007f94:  R_AARCH64_CALL26	bpf_probe_read_user
+    7f98:      	ldr	x27, [sp, #0x50]
+    7f9c:      	add	x25, x23, #0x1, lsl #12 // =0x1000
+    7fa0:      	adds	x21, x19, #0x48
+    7fa4:      	b.pl	0x7fd8 <generic_tracepoint_filter+0x458>
+    7fa8:      	mov	x8, x21
+    7fac:      	tbz	x8, #0x3f, 0x8004 <generic_tracepoint_filter+0x484>
+    7fb0:      	ldr	x24, [x8]
+    7fb4:      	str	x24, [sp, #0x58]
+    7fb8:      	adds	x2, x24, #0x10
+    7fbc:      	b.mi	0x7ff4 <generic_tracepoint_filter+0x474>
+    7fc0:      	b	0x8014 <generic_tracepoint_filter+0x494>
+    7fc4:      	mov	x27, xzr
+    7fc8:      	str	xzr, [sp, #0x50]
+    7fcc:      	add	x25, x23, #0x1, lsl #12 // =0x1000
+    7fd0:      	adds	x21, x19, #0x48
+    7fd4:      	b.mi	0x7fa8 <generic_tracepoint_filter+0x428>
+    7fd8:      	add	x0, sp, #0x58
+    7fdc:      	mov	w1, #0x8                // =8
+    7fe0:      	mov	x2, x21
+    7fe4:      	bl	0x7fe4 <generic_tracepoint_filter+0x464>
+		0000000000007fe4:  R_AARCH64_CALL26	bpf_probe_read_user
+    7fe8:      	ldr	x24, [sp, #0x58]
+    7fec:      	adds	x2, x24, #0x10
+    7ff0:      	b.pl	0x8014 <generic_tracepoint_filter+0x494>
+    7ff4:      	tbz	x2, #0x3f, 0x8028 <generic_tracepoint_filter+0x4a8>
+    7ff8:      	ldr	x8, [x2]
+    7ffc:      	cbnz	x8, 0x80ac <generic_tracepoint_filter+0x52c>
+    8000:      	b	0x8028 <generic_tracepoint_filter+0x4a8>
+    8004:      	mov	x24, xzr
+    8008:      	str	xzr, [sp, #0x58]
+    800c:      	adds	x2, x24, #0x10
+    8010:      	b.mi	0x7ff4 <generic_tracepoint_filter+0x474>
+    8014:      	add	x0, sp, #0x60
+    8018:      	mov	w1, #0x8                // =8
+    801c:      	bl	0x801c <generic_tracepoint_filter+0x49c>
+		000000000000801c:  R_AARCH64_CALL26	bpf_probe_read_user
+    8020:      	ldr	x8, [sp, #0x60]
+    8024:      	cbnz	x8, 0x80ac <generic_tracepoint_filter+0x52c>
+    8028:      	adds	x2, x24, #0x18
+    802c:      	b.pl	0x8044 <generic_tracepoint_filter+0x4c4>
+    8030:      	tbz	x2, #0x3f, 0x8060 <generic_tracepoint_filter+0x4e0>
+    8034:      	ldr	x8, [x2]
+    8038:      	cmp	x8, x24
+    803c:      	b.ne	0x806c <generic_tracepoint_filter+0x4ec>
+    8040:      	b	0x80ac <generic_tracepoint_filter+0x52c>
+    8044:      	add	x0, sp, #0x60
+    8048:      	mov	w1, #0x8                // =8
+    804c:      	bl	0x804c <generic_tracepoint_filter+0x4cc>
+		000000000000804c:  R_AARCH64_CALL26	bpf_probe_read_user
+    8050:      	ldr	x8, [sp, #0x60]
+    8054:      	cmp	x8, x24
+    8058:      	b.ne	0x806c <generic_tracepoint_filter+0x4ec>
+    805c:      	b	0x80ac <generic_tracepoint_filter+0x52c>
+    8060:      	mov	x8, xzr
+    8064:      	cmp	xzr, x24
+    8068:      	b.eq	0x80ac <generic_tracepoint_filter+0x52c>
+    806c:      	ldr	w8, [x29, #0x550]
+    8070:      	sub	w24, w8, #0xa
+    8074:      	cmp	w8, #0x9
+    8078:      	str	w24, [x29, #0x550]
+    807c:      	b.gt	0x8090 <generic_tracepoint_filter+0x510>
+    8080:      	mov	w8, #-0x24              // =-36
+    8084:      	mov	x23, x25
+    8088:      	str	w8, [x29, #0x554]
+    808c:      	b	0x8578 <generic_tracepoint_filter+0x9f8>
+    8090:      	mov	w8, #0x2964             // =10596
+    8094:      	add	x25, x23, #0xff6
+    8098:      	strh	w8, [x23, #0xffe]
+    809c:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		000000000000809c:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1
+    80a0:      	add	x8, x8, #0x0
+		00000000000080a0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1
+    80a4:      	ldr	x8, [x8]
+    80a8:      	str	x8, [x25]
+    80ac:      	stp	xzr, xzr, [sp, #0x60]
+    80b0:      	add	x24, x27, #0x18
+    80b4:      	adds	x2, x27, #0x20
+    80b8:      	str	x25, [sp, #0x90]
+    80bc:      	stp	x23, xzr, [sp, #0x70]
+    80c0:      	stp	xzr, xzr, [sp, #0x80]
+    80c4:      	ldr	w8, [x29, #0x550]
+    80c8:      	strb	wzr, [sp, #0x9c]
+    80cc:      	str	w8, [sp, #0x98]
+    80d0:      	b.pl	0x80f0 <generic_tracepoint_filter+0x570>
+    80d4:      	tbz	x2, #0x3f, 0x811c <generic_tracepoint_filter+0x59c>
+    80d8:      	ldr	x8, [x2]
+    80dc:      	str	x8, [sp, #0x60]
+    80e0:      	add	x23, x19, #0x40
+    80e4:      	add	x19, sp, #0x60
+    80e8:      	tbnz	x24, #0x3f, 0x8108 <generic_tracepoint_filter+0x588>
+    80ec:      	b	0x812c <generic_tracepoint_filter+0x5ac>
+    80f0:      	add	x0, sp, #0x60
+    80f4:      	mov	w1, #0x8                // =8
+    80f8:      	bl	0x80f8 <generic_tracepoint_filter+0x578>
+		00000000000080f8:  R_AARCH64_CALL26	bpf_probe_read_user
+    80fc:      	add	x23, x19, #0x40
+    8100:      	add	x19, sp, #0x60
+    8104:      	tbz	x24, #0x3f, 0x812c <generic_tracepoint_filter+0x5ac>
+    8108:      	tbz	x24, #0x3f, 0x8154 <generic_tracepoint_filter+0x5d4>
+    810c:      	ldr	x8, [x24]
+    8110:      	str	x8, [sp, #0x68]
+    8114:      	tbnz	x21, #0x3f, 0x8140 <generic_tracepoint_filter+0x5c0>
+    8118:      	b	0x815c <generic_tracepoint_filter+0x5dc>
+    811c:      	str	xzr, [sp, #0x60]
+    8120:      	add	x23, x19, #0x40
+    8124:      	add	x19, sp, #0x60
+    8128:      	tbnz	x24, #0x3f, 0x8108 <generic_tracepoint_filter+0x588>
+    812c:      	add	x0, x19, #0x8
+    8130:      	mov	w1, #0x8                // =8
+    8134:      	mov	x2, x24
+    8138:      	bl	0x8138 <generic_tracepoint_filter+0x5b8>
+		0000000000008138:  R_AARCH64_CALL26	bpf_probe_read_user
+    813c:      	tbz	x21, #0x3f, 0x815c <generic_tracepoint_filter+0x5dc>
+    8140:      	tbz	x21, #0x3f, 0x8198 <generic_tracepoint_filter+0x618>
+    8144:      	ldr	x8, [x21]
+    8148:      	str	x8, [sp, #0x78]
+    814c:      	tbnz	x23, #0x3f, 0x8170 <generic_tracepoint_filter+0x5f0>
+    8150:      	b	0x81a0 <generic_tracepoint_filter+0x620>
+    8154:      	str	xzr, [sp, #0x68]
+    8158:      	tbnz	x21, #0x3f, 0x8140 <generic_tracepoint_filter+0x5c0>
+    815c:      	add	x0, x19, #0x18
+    8160:      	mov	w1, #0x8                // =8
+    8164:      	mov	x2, x21
+    8168:      	bl	0x8168 <generic_tracepoint_filter+0x5e8>
+		0000000000008168:  R_AARCH64_CALL26	bpf_probe_read_user
+    816c:      	tbz	x23, #0x3f, 0x81a0 <generic_tracepoint_filter+0x620>
+    8170:      	tbz	x23, #0x3f, 0x852c <generic_tracepoint_filter+0x9ac>
+    8174:      	ldr	x8, [x23]
+    8178:      	str	x8, [sp, #0x80]
+    817c:      	sub	x8, x8, #0x20
+    8180:      	str	x8, [sp, #0x88]
+    8184:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008184:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    8188:      	ldr	x8, [x8]
+		0000000000008188:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    818c:      	ldrb	w8, [x8]
+    8190:      	cbnz	w8, 0x81cc <generic_tracepoint_filter+0x64c>
+    8194:      	b	0x8548 <generic_tracepoint_filter+0x9c8>
+    8198:      	str	xzr, [sp, #0x78]
+    819c:      	tbnz	x23, #0x3f, 0x8170 <generic_tracepoint_filter+0x5f0>
+    81a0:      	add	x0, x19, #0x20
+    81a4:      	mov	w1, #0x8                // =8
+    81a8:      	mov	x2, x23
+    81ac:      	bl	0x81ac <generic_tracepoint_filter+0x62c>
+		00000000000081ac:  R_AARCH64_CALL26	bpf_probe_read_user
+    81b0:      	ldr	x8, [sp, #0x80]
+    81b4:      	sub	x8, x8, #0x20
+    81b8:      	str	x8, [sp, #0x88]
+    81bc:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000081bc:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    81c0:      	ldr	x8, [x8]
+		00000000000081c0:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    81c4:      	ldrb	w8, [x8]
+    81c8:      	cbz	w8, 0x8548 <generic_tracepoint_filter+0x9c8>
+    81cc:      	mov	w23, wzr
+    81d0:      	mov	w24, #0x2f              // =47
+    81d4:      	b	0x8204 <generic_tracepoint_filter+0x684>
+    81d8:      	nop
+    81dc:      	nop
+    81e0:      	add	x0, x19, #0x18
+    81e4:      	mov	w1, #0x8                // =8
+    81e8:      	bl	0x81e8 <generic_tracepoint_filter+0x668>
+		00000000000081e8:  R_AARCH64_CALL26	bpf_probe_read_user
+    81ec:      	ldr	x8, [sp, #0xc8]
+    81f0:      	add	x9, x8, #0x20
+    81f4:      	stp	x9, x8, [sp, #0x80]
+    81f8:      	add	w23, w23, #0x1
+    81fc:      	cmp	w23, #0x800
+    8200:      	b.eq	0x84e8 <generic_tracepoint_filter+0x968>
+    8204:      	ldp	x28, x2, [sp, #0x78]
+    8208:      	ldp	x8, x9, [sp, #0x60]
+    820c:      	cmp	x28, x8
+    8210:      	ccmp	x2, x9, #0x0, eq
+    8214:      	b.eq	0x84e0 <generic_tracepoint_filter+0x960>
+    8218:      	ldr	x27, [sp, #0x88]
+    821c:      	tbz	x2, #0x3f, 0x8240 <generic_tracepoint_filter+0x6c0>
+    8220:      	tbz	x2, #0x3f, 0x8260 <generic_tracepoint_filter+0x6e0>
+    8224:      	ldr	x8, [x2]
+    8228:      	str	x8, [sp, #0xa0]
+    822c:      	cmp	x28, x8
+    8230:      	b.ne	0x8270 <generic_tracepoint_filter+0x6f0>
+    8234:      	b	0x8308 <generic_tracepoint_filter+0x788>
+    8238:      	nop
+    823c:      	nop
+    8240:      	add	x0, sp, #0xa0
+    8244:      	mov	w1, #0x8                // =8
+    8248:      	bl	0x8248 <generic_tracepoint_filter+0x6c8>
+		0000000000008248:  R_AARCH64_CALL26	bpf_probe_read_user
+    824c:      	ldr	x8, [sp, #0xa0]
+    8250:      	cmp	x28, x8
+    8254:      	b.ne	0x8270 <generic_tracepoint_filter+0x6f0>
+    8258:      	b	0x8308 <generic_tracepoint_filter+0x788>
+    825c:      	nop
+    8260:      	mov	x8, xzr
+    8264:      	str	xzr, [sp, #0xa0]
+    8268:      	cmp	x28, xzr
+    826c:      	b.eq	0x8308 <generic_tracepoint_filter+0x788>
+    8270:      	adds	x21, x28, #0x18
+    8274:      	b.pl	0x82a0 <generic_tracepoint_filter+0x720>
+    8278:      	mov	x8, x21
+    827c:      	tbz	x8, #0x3f, 0x82ec <generic_tracepoint_filter+0x76c>
+    8280:      	ldr	x8, [x8]
+    8284:      	cmp	x28, x8
+    8288:      	b.ne	0x82f0 <generic_tracepoint_filter+0x770>
+    828c:      	b	0x8308 <generic_tracepoint_filter+0x788>
+    8290:      	nop
+    8294:      	nop
+    8298:      	nop
+    829c:      	nop
+    82a0:      	add	x0, sp, #0xc8
+    82a4:      	mov	w1, #0x8                // =8
+    82a8:      	mov	x2, x21
+    82ac:      	bl	0x82ac <generic_tracepoint_filter+0x72c>
+		00000000000082ac:  R_AARCH64_CALL26	bpf_probe_read_user
+    82b0:      	ldr	x8, [sp, #0xc8]
+    82b4:      	cmp	x8, x28
+    82b8:      	b.eq	0x8308 <generic_tracepoint_filter+0x788>
+    82bc:      	add	x0, sp, #0xa8
+    82c0:      	mov	w1, #0x8                // =8
+    82c4:      	mov	x2, x21
+    82c8:      	bl	0x82c8 <generic_tracepoint_filter+0x748>
+		00000000000082c8:  R_AARCH64_CALL26	bpf_probe_read_user
+    82cc:      	adds	x2, x28, #0x20
+    82d0:      	b.pl	0x8398 <generic_tracepoint_filter+0x818>
+    82d4:      	tbz	x2, #0x3f, 0x8380 <generic_tracepoint_filter+0x800>
+    82d8:      	ldr	x8, [x2]
+    82dc:      	str	x8, [sp, #0xb0]
+    82e0:      	ldr	x8, [x2, #0x8]
+    82e4:      	str	x8, [sp, #0xb8]
+    82e8:      	b	0x83a8 <generic_tracepoint_filter+0x828>
+    82ec:      	cbz	x28, 0x8308 <generic_tracepoint_filter+0x788>
+    82f0:      	tbz	x21, #0x3f, 0x838c <generic_tracepoint_filter+0x80c>
+    82f4:      	ldr	x8, [x21]
+    82f8:      	str	x8, [sp, #0xa8]
+    82fc:      	adds	x2, x28, #0x20
+    8300:      	b.mi	0x82d4 <generic_tracepoint_filter+0x754>
+    8304:      	b	0x8398 <generic_tracepoint_filter+0x818>
+    8308:      	adds	x2, x27, #0x10
+    830c:      	b.pl	0x832c <generic_tracepoint_filter+0x7ac>
+    8310:      	tbz	x2, #0x3f, 0x834c <generic_tracepoint_filter+0x7cc>
+    8314:      	ldr	x8, [x2]
+    8318:      	str	x8, [sp, #0xc8]
+    831c:      	ldr	x9, [sp, #0x88]
+    8320:      	cmp	x9, x8
+    8324:      	b.ne	0x8360 <generic_tracepoint_filter+0x7e0>
+    8328:      	b	0x84e0 <generic_tracepoint_filter+0x960>
+    832c:      	add	x0, sp, #0xc8
+    8330:      	mov	w1, #0x8                // =8
+    8334:      	bl	0x8334 <generic_tracepoint_filter+0x7b4>
+		0000000000008334:  R_AARCH64_CALL26	bpf_probe_read_user
+    8338:      	ldr	x8, [sp, #0xc8]
+    833c:      	ldr	x9, [sp, #0x88]
+    8340:      	cmp	x9, x8
+    8344:      	b.ne	0x8360 <generic_tracepoint_filter+0x7e0>
+    8348:      	b	0x84e0 <generic_tracepoint_filter+0x960>
+    834c:      	mov	x8, xzr
+    8350:      	str	xzr, [sp, #0xc8]
+    8354:      	ldr	x9, [sp, #0x88]
+    8358:      	cmp	x9, xzr
+    835c:      	b.eq	0x84e0 <generic_tracepoint_filter+0x960>
+    8360:      	adds	x2, x27, #0x18
+    8364:      	b.pl	0x81e0 <generic_tracepoint_filter+0x660>
+    8368:      	tbz	x2, #0x3f, 0x8378 <generic_tracepoint_filter+0x7f8>
+    836c:      	ldr	x8, [x2]
+    8370:      	str	x8, [sp, #0x78]
+    8374:      	b	0x81ec <generic_tracepoint_filter+0x66c>
+    8378:      	str	xzr, [sp, #0x78]
+    837c:      	b	0x81ec <generic_tracepoint_filter+0x66c>
+    8380:      	mov	x8, xzr
+    8384:      	stp	xzr, xzr, [sp, #0xb0]
+    8388:      	b	0x83a8 <generic_tracepoint_filter+0x828>
+    838c:      	str	xzr, [sp, #0xa8]
+    8390:      	adds	x2, x28, #0x20
+    8394:      	b.mi	0x82d4 <generic_tracepoint_filter+0x754>
+    8398:      	add	x0, sp, #0xb0
+    839c:      	mov	w1, #0x10               // =16
+    83a0:      	bl	0x83a0 <generic_tracepoint_filter+0x820>
+		00000000000083a0:  R_AARCH64_CALL26	bpf_probe_read_user
+    83a4:      	ldr	x8, [sp, #0xb8]
+    83a8:      	ldr	w21, [sp, #0xb4]
+    83ac:      	ldr	x10, [sp, #0x70]
+    83b0:      	ldr	x9, [sp, #0x90]
+    83b4:      	sub	x12, x9, x10
+    83b8:      	ldr	w27, [sp, #0x98]
+    83bc:      	subs	w9, w21, w27
+    83c0:      	csel	w11, wzr, w9, lo
+    83c4:      	cmp	w27, w21
+    83c8:      	csel	w9, w27, w21, lo
+    83cc:      	cinc	w13, w9, hi
+    83d0:      	sub	w14, w27, w13
+    83d4:      	subs	x12, x12, x13
+    83d8:      	str	w14, [sp, #0x98]
+    83dc:      	b.lo	0x84e8 <generic_tracepoint_filter+0x968>
+    83e0:      	cmp	x12, #0xfff
+    83e4:      	b.hi	0x84e8 <generic_tracepoint_filter+0x968>
+    83e8:      	cmp	w27, w21
+    83ec:      	b.ls	0x83f4 <generic_tracepoint_filter+0x874>
+    83f0:      	strb	w24, [x10, x12]
+    83f4:      	cmp	w27, w21
+    83f8:      	add	x28, x10, x12
+    83fc:      	add	x2, x8, x11
+    8400:      	and	w8, w9, #0xff
+    8404:      	cinc	x0, x28, hi
+    8408:      	tbz	x2, #0x3f, 0x8420 <generic_tracepoint_filter+0x8a0>
+    840c:      	tbz	x2, #0x3f, 0x8438 <generic_tracepoint_filter+0x8b8>
+    8410:      	cmp	w8, #0x8
+    8414:      	b.hs	0x8454 <generic_tracepoint_filter+0x8d4>
+    8418:      	mov	w10, wzr
+    841c:      	b	0x8478 <generic_tracepoint_filter+0x8f8>
+    8420:      	mov	w1, w8
+    8424:      	bl	0x8424 <generic_tracepoint_filter+0x8a4>
+		0000000000008424:  R_AARCH64_CALL26	bpf_probe_read_user
+    8428:      	cmp	w27, w21
+    842c:      	str	x28, [sp, #0x90]
+    8430:      	b.hi	0x8490 <generic_tracepoint_filter+0x910>
+    8434:      	b	0x84e8 <generic_tracepoint_filter+0x968>
+    8438:      	mov	w1, wzr
+    843c:      	mov	x2, x8
+    8440:      	bl	0x8440 <generic_tracepoint_filter+0x8c0>
+		0000000000008440:  R_AARCH64_CALL26	memset
+    8444:      	cmp	w27, w21
+    8448:      	str	x28, [sp, #0x90]
+    844c:      	b.hi	0x8490 <generic_tracepoint_filter+0x910>
+    8450:      	b	0x84e8 <generic_tracepoint_filter+0x968>
+    8454:      	mov	x11, xzr
+    8458:      	and	w10, w9, #0xf8
+    845c:      	nop
+    8460:      	ldr	x12, [x2, x11]
+    8464:      	str	x12, [x0, x11]
+    8468:      	add	x12, x11, #0x10
+    846c:      	add	x11, x11, #0x8
+    8470:      	cmp	x12, x8
+    8474:      	b.ls	0x8460 <generic_tracepoint_filter+0x8e0>
+    8478:      	tbnz	w9, #0x2, 0x84a8 <generic_tracepoint_filter+0x928>
+    847c:      	tbnz	w9, #0x1, 0x84b8 <generic_tracepoint_filter+0x938>
+    8480:      	tbnz	w9, #0x0, 0x84c8 <generic_tracepoint_filter+0x948>
+    8484:      	cmp	w27, w21
+    8488:      	str	x28, [sp, #0x90]
+    848c:      	b.ls	0x84e8 <generic_tracepoint_filter+0x968>
+    8490:      	ldr	x8, [sp, #0xa8]
+    8494:      	str	x8, [sp, #0x78]
+    8498:      	add	w23, w23, #0x1
+    849c:      	cmp	w23, #0x800
+    84a0:      	b.ne	0x8204 <generic_tracepoint_filter+0x684>
+    84a4:      	b	0x84e8 <generic_tracepoint_filter+0x968>
+    84a8:      	ldr	w8, [x2, w10, uxtw]
+    84ac:      	str	w8, [x0, w10, uxtw]
+    84b0:      	orr	w10, w10, #0x4
+    84b4:      	tbz	w9, #0x1, 0x8480 <generic_tracepoint_filter+0x900>
+    84b8:      	ldrh	w8, [x2, w10, uxtw]
+    84bc:      	strh	w8, [x0, w10, uxtw]
+    84c0:      	add	w10, w10, #0x2
+    84c4:      	tbz	w9, #0x0, 0x8484 <generic_tracepoint_filter+0x904>
+    84c8:      	ldrb	w8, [x2, w10, uxtw]
+    84cc:      	strb	w8, [x0, w10, uxtw]
+    84d0:      	cmp	w27, w21
+    84d4:      	str	x28, [sp, #0x90]
+    84d8:      	b.hi	0x8490 <generic_tracepoint_filter+0x910>
+    84dc:      	b	0x84e8 <generic_tracepoint_filter+0x968>
+    84e0:      	mov	w8, #0x1                // =1
+    84e4:      	strb	w8, [sp, #0x9c]
+    84e8:      	ldr	x23, [sp, #0x90]
+    84ec:      	cmp	x23, x25
+    84f0:      	b.eq	0x856c <generic_tracepoint_filter+0x9ec>
+    84f4:      	ldrb	w8, [sp, #0x9c]
+    84f8:      	ldr	w24, [sp, #0x98]
+    84fc:      	cmp	w8, #0x0
+    8500:      	str	w24, [x29, #0x550]
+    8504:      	cset	w8, eq
+    8508:      	cmp	w24, #0x1
+    850c:      	lsl	w8, w8, #1
+    8510:      	str	w8, [x29, #0x554]
+    8514:      	b.lt	0x8524 <generic_tracepoint_filter+0x9a4>
+    8518:      	mov	w8, #0x1000             // =4096
+    851c:      	sub	w24, w8, w24
+    8520:      	str	w24, [x29, #0x550]
+    8524:      	cbnz	x23, 0x8578 <generic_tracepoint_filter+0x9f8>
+    8528:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    852c:      	mov	x8, xzr
+    8530:      	sub	x8, x8, #0x20
+    8534:      	stp	xzr, x8, [sp, #0x80]
+    8538:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008538:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    853c:      	ldr	x8, [x8]
+		000000000000853c:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    8540:      	ldrb	w8, [x8]
+    8544:      	cbnz	w8, 0x81cc <generic_tracepoint_filter+0x64c>
+    8548:      	adrp	x1, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008548:  R_AARCH64_ADR_PREL_PG_HI21	.text+0xf0
+    854c:      	add	x1, x1, #0x0
+		000000000000854c:  R_AARCH64_ADD_ABS_LO12_NC	.text+0xf0
+    8550:      	add	x2, sp, #0x60
+    8554:      	mov	w0, #0x800              // =2048
+    8558:      	mov	x3, xzr
+    855c:      	bl	0x855c <generic_tracepoint_filter+0x9dc>
+		000000000000855c:  R_AARCH64_CALL26	bpf_loop
+    8560:      	ldr	x23, [sp, #0x90]
+    8564:      	cmp	x23, x25
+    8568:      	b.ne	0x84f4 <generic_tracepoint_filter+0x974>
+    856c:      	mov	w24, wzr
+    8570:      	str	xzr, [x29, #0x550]
+    8574:      	mov	x23, x25
+    8578:      	subs	w8, w24, #0x7f
+    857c:      	mov	w9, #0x7f               // =127
+    8580:      	csel	w21, w24, w9, lo
+    8584:      	csel	w19, wzr, w8, lo
+    8588:      	cmp	w24, #0xff
+    858c:      	mov	w8, #0xff               // =255
+    8590:      	csel	w2, w24, w8, lo
+    8594:      	str	w2, [x29, #0x550]
+    8598:      	tbz	x23, #0x3f, 0x85b4 <generic_tracepoint_filter+0xa34>
+    859c:      	mov	x8, x23
+    85a0:      	tbz	x8, #0x3f, 0x85cc <generic_tracepoint_filter+0xa4c>
+    85a4:      	cmp	w24, #0x8
+    85a8:      	b.hs	0x8640 <generic_tracepoint_filter+0xac0>
+    85ac:      	mov	w9, wzr
+    85b0:      	b	0x8660 <generic_tracepoint_filter+0xae0>
+    85b4:      	mov	x0, x22
+    85b8:      	mov	w1, w2
+    85bc:      	mov	x2, x23
+    85c0:      	bl	0x85c0 <generic_tracepoint_filter+0xa40>
+		00000000000085c0:  R_AARCH64_CALL26	bpf_probe_read_user
+    85c4:      	cbnz	x0, 0x85dc <generic_tracepoint_filter+0xa5c>
+    85c8:      	b	0x8674 <generic_tracepoint_filter+0xaf4>
+    85cc:      	mov	x0, x22
+    85d0:      	mov	w1, wzr
+    85d4:      	bl	0x85d4 <generic_tracepoint_filter+0xa54>
+		00000000000085d4:  R_AARCH64_CALL26	memset
+    85d8:      	mov	x0, #-0x22              // =-34
+    85dc:      	neg	w8, w0
+    85e0:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000085e0:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    85e4:      	add	x1, sp, #0x60
+    85e8:      	strh	w8, [sp, #0x60]
+    85ec:      	mov	w8, #0x8                // =8
+    85f0:      	strh	w8, [sp, #0x62]
+    85f4:      	mov	x8, #0x2da              // =730
+    85f8:      	movk	x8, #0x4, lsl #32
+    85fc:      	stur	x8, [sp, #0x64]
+    8600:      	ldr	x0, [x0]
+		0000000000008600:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8604:      	bl	0x8604 <generic_tracepoint_filter+0xa84>
+		0000000000008604:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8608:      	cbz	x0, 0x861c <generic_tracepoint_filter+0xa9c>
+    860c:      	ldr	w8, [x0]
+    8610:      	add	w8, w8, #0x1
+    8614:      	str	w8, [x0]
+    8618:      	b	0x8674 <generic_tracepoint_filter+0xaf4>
+    861c:      	mov	w8, #0x1                // =1
+    8620:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008620:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    8624:      	add	x1, sp, #0x60
+    8628:      	str	w8, [sp, #0xb0]
+    862c:      	add	x2, sp, #0xb0
+    8630:      	mov	x3, xzr
+    8634:      	ldr	x0, [x0]
+		0000000000008634:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8638:      	bl	0x8638 <generic_tracepoint_filter+0xab8>
+		0000000000008638:  R_AARCH64_CALL26	bpf_map_update_elem
+    863c:      	b	0x8674 <generic_tracepoint_filter+0xaf4>
+    8640:      	mov	x10, xzr
+    8644:      	and	w9, w2, #0xf8
+    8648:      	ldr	x11, [x8, x10]
+    864c:      	str	x11, [x22, x10]
+    8650:      	add	x11, x10, #0x10
+    8654:      	add	x10, x10, #0x8
+    8658:      	cmp	x11, x2
+    865c:      	b.ls	0x8648 <generic_tracepoint_filter+0xac8>
+    8660:      	tbnz	w2, #0x2, 0x871c <generic_tracepoint_filter+0xb9c>
+    8664:      	tbnz	w2, #0x1, 0x872c <generic_tracepoint_filter+0xbac>
+    8668:      	tbz	w2, #0x0, 0x8674 <generic_tracepoint_filter+0xaf4>
+    866c:      	ldrb	w8, [x8, w9, uxtw]
+    8670:      	strb	w8, [x22, w9, uxtw]
+    8674:      	mov	w8, #0x6390             // =25488
+    8678:      	adds	x2, x23, x19
+    867c:      	add	x0, x20, x8
+    8680:      	b.pl	0x8698 <generic_tracepoint_filter+0xb18>
+    8684:      	tbz	x2, #0x3f, 0x86a8 <generic_tracepoint_filter+0xb28>
+    8688:      	cmp	w24, #0x8
+    868c:      	b.hs	0x8740 <generic_tracepoint_filter+0xbc0>
+    8690:      	mov	w8, wzr
+    8694:      	b	0x875c <generic_tracepoint_filter+0xbdc>
+    8698:      	mov	w1, w21
+    869c:      	bl	0x869c <generic_tracepoint_filter+0xb1c>
+		000000000000869c:  R_AARCH64_CALL26	bpf_probe_read_user
+    86a0:      	cbnz	x0, 0x86b8 <generic_tracepoint_filter+0xb38>
+    86a4:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    86a8:      	mov	w1, wzr
+    86ac:      	mov	x2, x21
+    86b0:      	bl	0x86b0 <generic_tracepoint_filter+0xb30>
+		00000000000086b0:  R_AARCH64_CALL26	memset
+    86b4:      	mov	x0, #-0x22              // =-34
+    86b8:      	neg	w8, w0
+    86bc:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000086bc:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    86c0:      	add	x1, sp, #0x60
+    86c4:      	strh	w8, [sp, #0x60]
+    86c8:      	mov	w8, #0x8                // =8
+    86cc:      	strh	w8, [sp, #0x62]
+    86d0:      	mov	x8, #0x2dc              // =732
+    86d4:      	movk	x8, #0x4, lsl #32
+    86d8:      	stur	x8, [sp, #0x64]
+    86dc:      	ldr	x0, [x0]
+		00000000000086dc:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    86e0:      	bl	0x86e0 <generic_tracepoint_filter+0xb60>
+		00000000000086e0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    86e4:      	cbz	x0, 0x86f8 <generic_tracepoint_filter+0xb78>
+    86e8:      	ldr	w8, [x0]
+    86ec:      	add	w8, w8, #0x1
+    86f0:      	str	w8, [x0]
+    86f4:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    86f8:      	mov	w8, #0x1                // =1
+    86fc:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000086fc:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    8700:      	add	x1, sp, #0x60
+    8704:      	str	w8, [sp, #0xb0]
+    8708:      	add	x2, sp, #0xb0
+    870c:      	mov	x3, xzr
+    8710:      	ldr	x0, [x0]
+		0000000000008710:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8714:      	bl	0x8714 <generic_tracepoint_filter+0xb94>
+		0000000000008714:  R_AARCH64_CALL26	bpf_map_update_elem
+    8718:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    871c:      	ldr	w10, [x8, w9, uxtw]
+    8720:      	str	w10, [x22, w9, uxtw]
+    8724:      	orr	w9, w9, #0x4
+    8728:      	tbz	w2, #0x1, 0x8668 <generic_tracepoint_filter+0xae8>
+    872c:      	ldrh	w10, [x8, w9, uxtw]
+    8730:      	strh	w10, [x22, w9, uxtw]
+    8734:      	add	w9, w9, #0x2
+    8738:      	tbnz	w2, #0x0, 0x866c <generic_tracepoint_filter+0xaec>
+    873c:      	b	0x8674 <generic_tracepoint_filter+0xaf4>
+    8740:      	mov	x8, xzr
+    8744:      	ldr	x9, [x2, x8]
+    8748:      	str	x9, [x0, x8]
+    874c:      	add	x9, x8, #0x10
+    8750:      	add	x8, x8, #0x8
+    8754:      	cmp	x9, x21
+    8758:      	b.ls	0x8744 <generic_tracepoint_filter+0xbc4>
+    875c:      	tbnz	w21, #0x2, 0x8844 <generic_tracepoint_filter+0xcc4>
+    8760:      	tbnz	w21, #0x1, 0x8854 <generic_tracepoint_filter+0xcd4>
+    8764:      	tbz	w21, #0x0, 0x8770 <generic_tracepoint_filter+0xbf0>
+    8768:      	ldrb	w9, [x2, w8, uxtw]
+    876c:      	strb	w9, [x0, w8, uxtw]
+    8770:      	ldr	w8, [x29, #0x550]
+    8774:      	add	x21, x29, #0x50
+    8778:      	sub	w9, w8, #0x101
+    877c:      	cmn	w9, #0x101
+    8780:      	b.hi	0x8794 <generic_tracepoint_filter+0xc14>
+    8784:      	ldr	x23, [sp, #0x40]
+    8788:      	mov	w8, #-0x1               // =-1
+    878c:      	stur	w8, [x29, #0xb8]
+    8790:      	b	0x89d8 <generic_tracepoint_filter+0xe58>
+    8794:      	mov	w9, #0x5f80             // =24448
+    8798:      	and	x23, x8, #0xff
+    879c:      	add	x0, x20, x9
+    87a0:      	tbz	x22, #0x3f, 0x87b8 <generic_tracepoint_filter+0xc38>
+    87a4:      	tbz	x22, #0x3f, 0x87d0 <generic_tracepoint_filter+0xc50>
+    87a8:      	cmp	w23, #0x8
+    87ac:      	b.hs	0x8868 <generic_tracepoint_filter+0xce8>
+    87b0:      	mov	w9, wzr
+    87b4:      	b	0x8898 <generic_tracepoint_filter+0xd18>
+    87b8:      	mov	w1, w23
+    87bc:      	mov	x2, x22
+    87c0:      	bl	0x87c0 <generic_tracepoint_filter+0xc40>
+		00000000000087c0:  R_AARCH64_CALL26	bpf_probe_read_user
+    87c4:      	mov	x24, x0
+    87c8:      	cbnz	x0, 0x87e0 <generic_tracepoint_filter+0xc60>
+    87cc:      	b	0x88b0 <generic_tracepoint_filter+0xd30>
+    87d0:      	mov	w2, w23
+    87d4:      	mov	w1, wzr
+    87d8:      	bl	0x87d8 <generic_tracepoint_filter+0xc58>
+		00000000000087d8:  R_AARCH64_CALL26	memset
+    87dc:      	mov	x24, #-0x22             // =-34
+    87e0:      	neg	w8, w24
+    87e4:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000087e4:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    87e8:      	add	x1, sp, #0x60
+    87ec:      	strh	w8, [sp, #0x60]
+    87f0:      	mov	w8, #0xf                // =15
+    87f4:      	strh	w8, [sp, #0x62]
+    87f8:      	mov	x8, #0x1af              // =431
+    87fc:      	movk	x8, #0x4, lsl #32
+    8800:      	stur	x8, [sp, #0x64]
+    8804:      	ldr	x0, [x0]
+		0000000000008804:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8808:      	bl	0x8808 <generic_tracepoint_filter+0xc88>
+		0000000000008808:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    880c:      	cbz	x0, 0x8820 <generic_tracepoint_filter+0xca0>
+    8810:      	ldr	w8, [x0]
+    8814:      	add	w8, w8, #0x1
+    8818:      	str	w8, [x0]
+    881c:      	b	0x88b0 <generic_tracepoint_filter+0xd30>
+    8820:      	mov	w8, #0x1                // =1
+    8824:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008824:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    8828:      	add	x1, sp, #0x60
+    882c:      	str	w8, [sp, #0xb0]
+    8830:      	add	x2, sp, #0xb0
+    8834:      	mov	x3, xzr
+    8838:      	ldr	x0, [x0]
+		0000000000008838:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    883c:      	bl	0x883c <generic_tracepoint_filter+0xcbc>
+		000000000000883c:  R_AARCH64_CALL26	bpf_map_update_elem
+    8840:      	b	0x88b0 <generic_tracepoint_filter+0xd30>
+    8844:      	ldr	w9, [x2, w8, uxtw]
+    8848:      	str	w9, [x0, w8, uxtw]
+    884c:      	orr	w8, w8, #0x4
+    8850:      	tbz	w21, #0x1, 0x8764 <generic_tracepoint_filter+0xbe4>
+    8854:      	ldrh	w9, [x2, w8, uxtw]
+    8858:      	strh	w9, [x0, w8, uxtw]
+    885c:      	add	w8, w8, #0x2
+    8860:      	tbnz	w21, #0x0, 0x8768 <generic_tracepoint_filter+0xbe8>
+    8864:      	b	0x8770 <generic_tracepoint_filter+0xbf0>
+    8868:      	mov	x10, xzr
+    886c:      	and	w9, w8, #0xf8
+    8870:      	nop
+    8874:      	nop
+    8878:      	nop
+    887c:      	nop
+    8880:      	ldr	x11, [x22, x10]
+    8884:      	str	x11, [x0, x10]
+    8888:      	add	x11, x10, #0x10
+    888c:      	add	x10, x10, #0x8
+    8890:      	cmp	x11, x23
+    8894:      	b.ls	0x8880 <generic_tracepoint_filter+0xd00>
+    8898:      	tbnz	w8, #0x2, 0x897c <generic_tracepoint_filter+0xdfc>
+    889c:      	tbnz	w8, #0x1, 0x898c <generic_tracepoint_filter+0xe0c>
+    88a0:      	mov	x24, xzr
+    88a4:      	tbz	w8, #0x0, 0x88b0 <generic_tracepoint_filter+0xd30>
+    88a8:      	ldrb	w8, [x22, w9, uxtw]
+    88ac:      	strb	w8, [x0, w9, uxtw]
+    88b0:      	cmp	w24, #0x0
+    88b4:      	mov	w9, #0x6080             // =24704
+    88b8:      	csel	w8, w23, w24, eq
+    88bc:      	cmp	w23, #0x7f
+    88c0:      	add	x0, x20, x9
+    88c4:      	mov	w9, #0x6390             // =25488
+    88c8:      	stur	w8, [x29, #0xb8]
+    88cc:      	mov	w8, #0x7f               // =127
+    88d0:      	csel	w8, w23, w8, lo
+    88d4:      	adds	x2, x20, x9
+    88d8:      	b.pl	0x88f0 <generic_tracepoint_filter+0xd70>
+    88dc:      	tbz	x2, #0x3f, 0x8904 <generic_tracepoint_filter+0xd84>
+    88e0:      	cmp	w23, #0x8
+    88e4:      	b.hs	0x89a4 <generic_tracepoint_filter+0xe24>
+    88e8:      	mov	w9, wzr
+    88ec:      	b	0x89c0 <generic_tracepoint_filter+0xe40>
+    88f0:      	mov	w1, w8
+    88f4:      	bl	0x88f4 <generic_tracepoint_filter+0xd74>
+		00000000000088f4:  R_AARCH64_CALL26	bpf_probe_read_user
+    88f8:      	ldr	x23, [sp, #0x40]
+    88fc:      	cbnz	x0, 0x8918 <generic_tracepoint_filter+0xd98>
+    8900:      	b	0x89d8 <generic_tracepoint_filter+0xe58>
+    8904:      	mov	w1, wzr
+    8908:      	mov	x2, x8
+    890c:      	bl	0x890c <generic_tracepoint_filter+0xd8c>
+		000000000000890c:  R_AARCH64_CALL26	memset
+    8910:      	ldr	x23, [sp, #0x40]
+    8914:      	mov	x0, #-0x22              // =-34
+    8918:      	neg	w8, w0
+    891c:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		000000000000891c:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    8920:      	add	x1, sp, #0x60
+    8924:      	strh	w8, [sp, #0x60]
+    8928:      	mov	w8, #0xf                // =15
+    892c:      	strh	w8, [sp, #0x62]
+    8930:      	mov	x8, #0x1b5              // =437
+    8934:      	movk	x8, #0x4, lsl #32
+    8938:      	stur	x8, [sp, #0x64]
+    893c:      	ldr	x0, [x0]
+		000000000000893c:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8940:      	bl	0x8940 <generic_tracepoint_filter+0xdc0>
+		0000000000008940:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8944:      	cbz	x0, 0x8958 <generic_tracepoint_filter+0xdd8>
+    8948:      	ldr	w8, [x0]
+    894c:      	add	w8, w8, #0x1
+    8950:      	str	w8, [x0]
+    8954:      	b	0x89d8 <generic_tracepoint_filter+0xe58>
+    8958:      	mov	w8, #0x1                // =1
+    895c:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		000000000000895c:  R_AARCH64_ADR_GOT_PAGE	tg_errmetrics_map
+    8960:      	add	x1, sp, #0x60
+    8964:      	str	w8, [sp, #0xb0]
+    8968:      	add	x2, sp, #0xb0
+    896c:      	mov	x3, xzr
+    8970:      	ldr	x0, [x0]
+		0000000000008970:  R_AARCH64_LD64_GOT_LO12_NC	tg_errmetrics_map
+    8974:      	bl	0x8974 <generic_tracepoint_filter+0xdf4>
+		0000000000008974:  R_AARCH64_CALL26	bpf_map_update_elem
+    8978:      	b	0x89d8 <generic_tracepoint_filter+0xe58>
+    897c:      	ldr	w10, [x22, w9, uxtw]
+    8980:      	str	w10, [x0, w9, uxtw]
+    8984:      	orr	w9, w9, #0x4
+    8988:      	tbz	w8, #0x1, 0x88a0 <generic_tracepoint_filter+0xd20>
+    898c:      	ldrh	w10, [x22, w9, uxtw]
+    8990:      	strh	w10, [x0, w9, uxtw]
+    8994:      	add	w9, w9, #0x2
+    8998:      	mov	x24, xzr
+    899c:      	tbnz	w8, #0x0, 0x88a8 <generic_tracepoint_filter+0xd28>
+    89a0:      	b	0x88b0 <generic_tracepoint_filter+0xd30>
+    89a4:      	mov	x9, xzr
+    89a8:      	ldr	x10, [x2, x9]
+    89ac:      	str	x10, [x0, x9]
+    89b0:      	add	x10, x9, #0x10
+    89b4:      	add	x9, x9, #0x8
+    89b8:      	cmp	x10, x8
+    89bc:      	b.ls	0x89a8 <generic_tracepoint_filter+0xe28>
+    89c0:      	ldr	x23, [sp, #0x40]
+    89c4:      	tbnz	w8, #0x2, 0x8b98 <generic_tracepoint_filter+0x1018>
+    89c8:      	tbnz	w8, #0x1, 0x8ba8 <generic_tracepoint_filter+0x1028>
+    89cc:      	tbz	w8, #0x0, 0x89d8 <generic_tracepoint_filter+0xe58>
+    89d0:      	ldrb	w8, [x2, w9, uxtw]
+    89d4:      	strb	w8, [x0, w9, uxtw]
+    89d8:      	ldrb	w8, [x20, #0x1]
+    89dc:      	orr	w8, w8, #0x10
+    89e0:      	strb	w8, [x20, #0x1]
+    89e4:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		00000000000089e4:  R_AARCH64_ADR_GOT_PAGE	filter_map
+    89e8:      	mov	w8, #0x5ef8             // =24312
+    89ec:      	ldr	x0, [x0]
+		00000000000089ec:  R_AARCH64_LD64_GOT_LO12_NC	filter_map
+    89f0:      	add	x1, x20, x8
+    89f4:      	bl	0x89f4 <generic_tracepoint_filter+0xe74>
+		00000000000089f4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    89f8:      	cbz	x0, 0x9e64 <generic_tracepoint_filter+0x22e4>
+    89fc:      	ldr	x24, [x20, #0x5eb8]
+    8a00:      	cmp	x24, #0x6
+    8a04:      	b.hs	0x8b60 <generic_tracepoint_filter+0xfe0>
+    8a08:      	ldrsw	x8, [x0]
+    8a0c:      	mov	x22, x0
+    8a10:      	cbz	w8, 0x8b7c <generic_tracepoint_filter+0xffc>
+    8a14:      	cmp	x24, x8
+    8a18:      	b.hs	0x8b60 <generic_tracepoint_filter+0xfe0>
+    8a1c:      	str	x8, [sp, #0x30]
+    8a20:      	str	x23, [sp, #0x40]
+    8a24:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008a24:  R_AARCH64_ADR_GOT_PAGE	tg_mb_sel_opts
+    8a28:      	add	x1, sp, #0xc8
+    8a2c:      	str	w24, [sp, #0xc8]
+    8a30:      	str	wzr, [sp, #0xa8]
+    8a34:      	ldr	x0, [x0]
+		0000000000008a34:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_sel_opts
+    8a38:      	bl	0x8a38 <generic_tracepoint_filter+0xeb8>
+		0000000000008a38:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8a3c:      	cbz	x0, 0x8e84 <generic_tracepoint_filter+0x1304>
+    8a40:      	ldr	w8, [x0]
+    8a44:      	mov	x23, x0
+    8a48:      	cbz	w8, 0x8e84 <generic_tracepoint_filter+0x1304>
+    8a4c:      	ldr	w9, [x21, #0x68]
+    8a50:      	tbnz	w9, #0x1f, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8a54:      	cmp	w8, #0x1b
+    8a58:      	b.hi	0x9e1c <generic_tracepoint_filter+0x229c>
+    8a5c:      	mov	w9, #0x1                // =1
+    8a60:      	lsl	w9, w9, w8
+    8a64:      	tst	w9, #0x60
+    8a68:      	b.ne	0x8c28 <generic_tracepoint_filter+0x10a8>
+    8a6c:      	mov	w10, #0x100             // =256
+    8a70:      	movk	w10, #0x400, lsl #16
+    8a74:      	tst	w9, w10
+    8a78:      	b.ne	0x8bbc <generic_tracepoint_filter+0x103c>
+    8a7c:      	mov	w9, #0x1                // =1
+    8a80:      	lsl	w8, w9, w8
+    8a84:      	mov	w9, #0x200              // =512
+    8a88:      	movk	w9, #0x800, lsl #16
+    8a8c:      	tst	w8, w9
+    8a90:      	b.eq	0x9e1c <generic_tracepoint_filter+0x229c>
+    8a94:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008a94:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+    8a98:      	add	x1, x23, #0x4
+    8a9c:      	ldr	x0, [x0]
+		0000000000008a9c:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+    8aa0:      	bl	0x8aa0 <generic_tracepoint_filter+0xf20>
+		0000000000008aa0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8aa4:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8aa8:      	mov	x25, x0
+    8aac:      	ldr	w19, [x21, #0x68]
+    8ab0:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008ab0:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+    8ab4:      	mov	w8, #0x7f               // =127
+    8ab8:      	ldr	x0, [x0]
+		0000000000008ab8:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+    8abc:      	add	x1, sp, #0xa8
+    8ac0:      	cmp	w19, #0x7f
+    8ac4:      	csel	w28, w19, w8, lt
+    8ac8:      	bl	0x8ac8 <generic_tracepoint_filter+0xf48>
+		0000000000008ac8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8acc:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8ad0:      	lsl	w8, w28, #3
+    8ad4:      	mov	x27, x0
+    8ad8:      	str	w8, [x0]
+    8adc:      	ldr	w8, [x21, #0x6c]
+    8ae0:      	cbnz	w8, 0x8b38 <generic_tracepoint_filter+0xfb8>
+    8ae4:      	ldr	w12, [x21, #0x68]
+    8ae8:      	and	w13, w28, #0x7f
+    8aec:      	mov	x8, xzr
+    8af0:      	add	x9, x21, #0x1f0
+    8af4:      	add	x10, x21, #0x170
+    8af8:      	sub	w11, w12, w28
+    8afc:      	add	w12, w12, w13
+    8b00:      	add	w11, w11, w13
+    8b04:      	mvn	w13, w28
+    8b08:      	add	w12, w13, w12
+    8b0c:      	cmp	x8, #0x7f
+    8b10:      	b.eq	0x8b30 <generic_tracepoint_filter+0xfb0>
+    8b14:      	and	x13, x12, #0x7f
+    8b18:      	sub	w12, w12, #0x1
+    8b1c:      	ldrb	w13, [x10, x13]
+    8b20:      	strb	w13, [x9, x8]
+    8b24:      	add	x8, x8, #0x1
+    8b28:      	cmp	x11, x8
+    8b2c:      	b.ne	0x8b0c <generic_tracepoint_filter+0xf8c>
+    8b30:      	mov	w8, #0x1                // =1
+    8b34:      	str	w8, [x21, #0x6c]
+    8b38:      	cmp	w28, #0x7f
+    8b3c:      	b.hi	0x8e44 <generic_tracepoint_filter+0x12c4>
+    8b40:      	add	x0, x27, #0x4
+    8b44:      	adds	x2, x21, #0x1f0
+    8b48:      	b.pl	0x8d9c <generic_tracepoint_filter+0x121c>
+    8b4c:      	tbz	x2, #0x3f, 0x9100 <generic_tracepoint_filter+0x1580>
+    8b50:      	cmp	w19, #0x8
+    8b54:      	b.ge	0x8e10 <generic_tracepoint_filter+0x1290>
+    8b58:      	mov	w8, wzr
+    8b5c:      	b	0x8e30 <generic_tracepoint_filter+0x12b0>
+    8b60:      	ldr	w8, [x21]
+    8b64:      	str	w8, [x20, #0x10]
+    8b68:      	ldr	x8, [x21, #0x8]
+    8b6c:      	str	x8, [x20, #0x18]
+    8b70:      	ldrb	w8, [x29]
+    8b74:      	cbnz	w8, 0x9e50 <generic_tracepoint_filter+0x22d0>
+    8b78:      	b	0x9e64 <generic_tracepoint_filter+0x22e4>
+    8b7c:      	mov	w8, #0x1                // =1
+    8b80:      	strb	w8, [x29]
+    8b84:      	ldr	w8, [x21]
+    8b88:      	str	w8, [x20, #0x10]
+    8b8c:      	ldr	x8, [x21, #0x8]
+    8b90:      	str	x8, [x20, #0x18]
+    8b94:      	b	0x9e50 <generic_tracepoint_filter+0x22d0>
+    8b98:      	ldr	w10, [x2, w9, uxtw]
+    8b9c:      	str	w10, [x0, w9, uxtw]
+    8ba0:      	orr	w9, w9, #0x4
+    8ba4:      	tbz	w8, #0x1, 0x89cc <generic_tracepoint_filter+0xe4c>
+    8ba8:      	ldrh	w10, [x2, w9, uxtw]
+    8bac:      	strh	w10, [x0, w9, uxtw]
+    8bb0:      	add	w9, w9, #0x2
+    8bb4:      	tbnz	w8, #0x0, 0x89d0 <generic_tracepoint_filter+0xe50>
+    8bb8:      	b	0x89d8 <generic_tracepoint_filter+0xe58>
+    8bbc:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008bbc:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps
+    8bc0:      	add	x1, x23, #0x4
+    8bc4:      	ldr	x0, [x0]
+		0000000000008bc4:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps
+    8bc8:      	bl	0x8bc8 <generic_tracepoint_filter+0x1048>
+		0000000000008bc8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8bcc:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8bd0:      	mov	x19, x0
+    8bd4:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008bd4:  R_AARCH64_ADR_GOT_PAGE	string_maps_heap
+    8bd8:      	add	x1, sp, #0xa8
+    8bdc:      	ldr	x0, [x0]
+		0000000000008bdc:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_heap
+    8be0:      	bl	0x8be0 <generic_tracepoint_filter+0x1060>
+		0000000000008be0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8be4:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8be8:      	mov	w1, wzr
+    8bec:      	mov	w2, #0x104              // =260
+    8bf0:      	mov	x27, x0
+    8bf4:      	bl	0x8bf4 <generic_tracepoint_filter+0x1074>
+		0000000000008bf4:  R_AARCH64_CALL26	memset
+    8bf8:      	ldr	w8, [x21, #0x68]
+    8bfc:      	mov	x0, x27
+    8c00:      	adds	x2, x21, #0x70
+    8c04:      	lsl	w9, w8, #3
+    8c08:      	and	x28, x8, #0xff
+    8c0c:      	str	w9, [x0], #0x4
+    8c10:      	b.pl	0x8cd4 <generic_tracepoint_filter+0x1154>
+    8c14:      	tbz	x2, #0x3f, 0x9100 <generic_tracepoint_filter+0x1580>
+    8c18:      	cmp	w28, #0x8
+    8c1c:      	b.hs	0x8dac <generic_tracepoint_filter+0x122c>
+    8c20:      	mov	w9, wzr
+    8c24:      	b	0x8dcc <generic_tracepoint_filter+0x124c>
+    8c28:      	str	wzr, [sp, #0xb0]
+    8c2c:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008c2c:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_gen
+    8c30:      	add	x1, sp, #0xb0
+    8c34:      	ldr	x0, [x0]
+		0000000000008c34:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_gen
+    8c38:      	bl	0x8c38 <generic_tracepoint_filter+0x10b8>
+		0000000000008c38:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8c3c:      	cbz	x0, 0x8d58 <generic_tracepoint_filter+0x11d8>
+    8c40:      	ldr	x8, [x0]
+    8c44:      	ldr	x9, [x21, #0x378]
+    8c48:      	cmp	x8, x9
+    8c4c:      	b.eq	0x8d58 <generic_tracepoint_filter+0x11d8>
+    8c50:      	str	x0, [sp, #0x38]
+    8c54:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008c54:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    8c58:      	ldr	x8, [x8]
+		0000000000008c58:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    8c5c:      	ldrb	w8, [x8]
+    8c60:      	cbz	w8, 0x8ce4 <generic_tracepoint_filter+0x1164>
+    8c64:      	adrp	x28, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008c64:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8c68:      	mov	w8, #0x869f             // =34463
+    8c6c:      	mov	x25, xzr
+    8c70:      	ldr	x28, [x28]
+		0000000000008c70:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8c74:      	movk	w8, #0x1, lsl #16
+    8c78:      	mov	w19, w8
+    8c7c:      	ldr	w8, [x21, #0x10]
+    8c80:      	add	x1, sp, #0x60
+    8c84:      	mov	x0, x28
+    8c88:      	str	w8, [sp, #0x60]
+    8c8c:      	bl	0x8c8c <generic_tracepoint_filter+0x110c>
+		0000000000008c8c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8c90:      	cbz	x0, 0x8d4c <generic_tracepoint_filter+0x11cc>
+    8c94:      	mov	x27, x0
+    8c98:      	add	x1, x0, #0x70
+    8c9c:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008c9c:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    8ca0:      	ldr	x0, [x0]
+		0000000000008ca0:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    8ca4:      	bl	0x8ca4 <generic_tracepoint_filter+0x1124>
+		0000000000008ca4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8ca8:      	cbz	x0, 0x8cbc <generic_tracepoint_filter+0x113c>
+    8cac:      	ldr	x8, [x0]
+    8cb0:      	cbz	x8, 0x8cbc <generic_tracepoint_filter+0x113c>
+    8cb4:      	add	x9, x21, #0x370
+    8cb8:      	ldsetal	x8, x8, [x9]
+    8cbc:      	cmp	x27, x25
+    8cc0:      	b.eq	0x8d4c <generic_tracepoint_filter+0x11cc>
+    8cc4:      	sub	w8, w19, #0x1
+    8cc8:      	mov	x25, x27
+    8ccc:      	cbnz	w19, 0x8c78 <generic_tracepoint_filter+0x10f8>
+    8cd0:      	b	0x8d4c <generic_tracepoint_filter+0x11cc>
+    8cd4:      	mov	w1, w28
+    8cd8:      	bl	0x8cd8 <generic_tracepoint_filter+0x1158>
+		0000000000008cd8:  R_AARCH64_CALL26	bpf_probe_read_user
+    8cdc:      	tbz	x0, #0x3f, 0x8dd8 <generic_tracepoint_filter+0x1258>
+    8ce0:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    8ce4:      	adrp	x28, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008ce4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    8ce8:      	mov	x25, xzr
+    8cec:      	mov	w8, #0x3ff              // =1023
+    8cf0:      	ldr	x28, [x28]
+		0000000000008cf0:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    8cf4:      	mov	w19, w8
+    8cf8:      	ldr	w8, [x21, #0x10]
+    8cfc:      	add	x1, sp, #0x60
+    8d00:      	mov	x0, x28
+    8d04:      	str	w8, [sp, #0x60]
+    8d08:      	bl	0x8d08 <generic_tracepoint_filter+0x1188>
+		0000000000008d08:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8d0c:      	cbz	x0, 0x8d4c <generic_tracepoint_filter+0x11cc>
+    8d10:      	mov	x27, x0
+    8d14:      	add	x1, x0, #0x70
+    8d18:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008d18:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    8d1c:      	ldr	x0, [x0]
+		0000000000008d1c:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    8d20:      	bl	0x8d20 <generic_tracepoint_filter+0x11a0>
+		0000000000008d20:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8d24:      	cbz	x0, 0x8d38 <generic_tracepoint_filter+0x11b8>
+    8d28:      	ldr	x8, [x0]
+    8d2c:      	cbz	x8, 0x8d38 <generic_tracepoint_filter+0x11b8>
+    8d30:      	add	x9, x21, #0x370
+    8d34:      	ldsetal	x8, x8, [x9]
+    8d38:      	cmp	x27, x25
+    8d3c:      	b.eq	0x8d4c <generic_tracepoint_filter+0x11cc>
+    8d40:      	sub	w8, w19, #0x1
+    8d44:      	mov	x25, x27
+    8d48:      	cbnz	w19, 0x8cf4 <generic_tracepoint_filter+0x1174>
+    8d4c:      	ldr	x8, [sp, #0x38]
+    8d50:      	ldr	x8, [x8]
+    8d54:      	str	x8, [x21, #0x378]
+    8d58:      	ldr	w8, [x23, #0x8]
+    8d5c:      	cmn	w8, #0x1
+    8d60:      	b.eq	0x8d80 <generic_tracepoint_filter+0x1200>
+    8d64:      	ldr	x9, [x21, #0x370]
+    8d68:      	lsr	x8, x9, x8
+    8d6c:      	tbz	w8, #0x0, 0x8d80 <generic_tracepoint_filter+0x1200>
+    8d70:      	mov	x0, #0xffee             // =65518
+    8d74:      	movk	x0, #0xadc0, lsl #16
+    8d78:      	movk	x0, #0xb, lsl #32
+    8d7c:      	b	0x8e50 <generic_tracepoint_filter+0x12d0>
+    8d80:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008d80:  R_AARCH64_ADR_GOT_PAGE	tg_mb_paths
+    8d84:      	add	x1, sp, #0xc8
+    8d88:      	ldr	x0, [x0]
+		0000000000008d88:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_paths
+    8d8c:      	bl	0x8d8c <generic_tracepoint_filter+0x120c>
+		0000000000008d8c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8d90:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8d94:      	add	x1, x21, #0x70
+    8d98:      	b	0x8e4c <generic_tracepoint_filter+0x12cc>
+    8d9c:      	mov	w1, w28
+    8da0:      	bl	0x8da0 <generic_tracepoint_filter+0x1220>
+		0000000000008da0:  R_AARCH64_CALL26	bpf_probe_read_user
+    8da4:      	tbz	x0, #0x3f, 0x8e44 <generic_tracepoint_filter+0x12c4>
+    8da8:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    8dac:      	mov	x10, xzr
+    8db0:      	and	w9, w8, #0xf8
+    8db4:      	ldr	x11, [x2, x10]
+    8db8:      	str	x11, [x0, x10]
+    8dbc:      	add	x11, x10, #0x10
+    8dc0:      	add	x10, x10, #0x8
+    8dc4:      	cmp	x11, x28
+    8dc8:      	b.ls	0x8db4 <generic_tracepoint_filter+0x1234>
+    8dcc:      	tbnz	w8, #0x2, 0x8de0 <generic_tracepoint_filter+0x1260>
+    8dd0:      	tbnz	w8, #0x1, 0x8df0 <generic_tracepoint_filter+0x1270>
+    8dd4:      	tbnz	w8, #0x0, 0x8e00 <generic_tracepoint_filter+0x1280>
+    8dd8:      	mov	x0, x19
+    8ddc:      	b	0x8e48 <generic_tracepoint_filter+0x12c8>
+    8de0:      	ldr	w10, [x2, w9, uxtw]
+    8de4:      	str	w10, [x0, w9, uxtw]
+    8de8:      	orr	w9, w9, #0x4
+    8dec:      	tbz	w8, #0x1, 0x8dd4 <generic_tracepoint_filter+0x1254>
+    8df0:      	ldrh	w10, [x2, w9, uxtw]
+    8df4:      	strh	w10, [x0, w9, uxtw]
+    8df8:      	add	w9, w9, #0x2
+    8dfc:      	tbz	w8, #0x0, 0x8dd8 <generic_tracepoint_filter+0x1258>
+    8e00:      	ldrb	w8, [x2, w9, uxtw]
+    8e04:      	strb	w8, [x0, w9, uxtw]
+    8e08:      	mov	x0, x19
+    8e0c:      	b	0x8e48 <generic_tracepoint_filter+0x12c8>
+    8e10:      	mov	w9, wzr
+    8e14:      	ldr	x8, [x2, w9, uxtw]
+    8e18:      	str	x8, [x0, w9, uxtw]
+    8e1c:      	add	w8, w9, #0x8
+    8e20:      	add	w9, w9, #0x10
+    8e24:      	cmp	w9, w28
+    8e28:      	mov	w9, w8
+    8e2c:      	b.ls	0x8e14 <generic_tracepoint_filter+0x1294>
+    8e30:      	tbnz	w28, #0x2, 0x91ec <generic_tracepoint_filter+0x166c>
+    8e34:      	tbnz	w28, #0x1, 0x91fc <generic_tracepoint_filter+0x167c>
+    8e38:      	tbz	w28, #0x0, 0x8e44 <generic_tracepoint_filter+0x12c4>
+    8e3c:      	ldrb	w9, [x2, w8, uxtw]
+    8e40:      	strb	w9, [x0, w8, uxtw]
+    8e44:      	mov	x0, x25
+    8e48:      	mov	x1, x27
+    8e4c:      	bl	0x8e4c <generic_tracepoint_filter+0x12cc>
+		0000000000008e4c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8e50:      	ldr	w8, [x23]
+    8e54:      	cmp	w8, #0x25
+    8e58:      	b.hi	0x8e80 <generic_tracepoint_filter+0x1300>
+    8e5c:      	mov	w9, #0x1                // =1
+    8e60:      	lsl	x8, x9, x8
+    8e64:      	mov	x9, #0x50               // =80
+    8e68:      	movk	x9, #0xc00, lsl #16
+    8e6c:      	movk	x9, #0x20, lsl #32
+    8e70:      	tst	x8, x9
+    8e74:      	b.eq	0x8e80 <generic_tracepoint_filter+0x1300>
+    8e78:      	cbnz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8e7c:      	b	0x8e84 <generic_tracepoint_filter+0x1304>
+    8e80:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8e84:      	adrp	x8, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008e84:  R_AARCH64_ADR_GOT_PAGE	PARENTS_MAP_ENABLED
+    8e88:      	ldr	x8, [x8]
+		0000000000008e88:  R_AARCH64_LD64_GOT_LO12_NC	PARENTS_MAP_ENABLED
+    8e8c:      	ldrb	w8, [x8]
+    8e90:      	cbz	w8, 0x92e8 <generic_tracepoint_filter+0x1768>
+    8e94:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008e94:  R_AARCH64_ADR_GOT_PAGE	tg_parents_bin
+    8e98:      	mov	x1, x21
+    8e9c:      	ldr	x0, [x0]
+		0000000000008e9c:  R_AARCH64_LD64_GOT_LO12_NC	tg_parents_bin
+    8ea0:      	bl	0x8ea0 <generic_tracepoint_filter+0x1320>
+		0000000000008ea0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8ea4:      	cbz	x0, 0x92e8 <generic_tracepoint_filter+0x1768>
+    8ea8:      	add	w8, w24, #0x5
+    8eac:      	mov	x27, x0
+    8eb0:      	str	wzr, [sp, #0xa8]
+    8eb4:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008eb4:  R_AARCH64_ADR_GOT_PAGE	tg_mb_sel_opts
+    8eb8:      	str	w8, [sp, #0xc8]
+    8ebc:      	add	x1, sp, #0xc8
+    8ec0:      	ldr	x0, [x0]
+		0000000000008ec0:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_sel_opts
+    8ec4:      	bl	0x8ec4 <generic_tracepoint_filter+0x1344>
+		0000000000008ec4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8ec8:      	cbz	x0, 0x92e8 <generic_tracepoint_filter+0x1768>
+    8ecc:      	ldr	w8, [x0]
+    8ed0:      	mov	x23, x0
+    8ed4:      	cbz	w8, 0x92e8 <generic_tracepoint_filter+0x1768>
+    8ed8:      	ldr	w9, [x27]
+    8edc:      	tbnz	w9, #0x1f, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8ee0:      	cmp	w8, #0x1b
+    8ee4:      	b.hi	0x9e1c <generic_tracepoint_filter+0x229c>
+    8ee8:      	mov	w9, #0x1                // =1
+    8eec:      	lsl	w9, w9, w8
+    8ef0:      	tst	w9, #0x60
+    8ef4:      	b.ne	0x9058 <generic_tracepoint_filter+0x14d8>
+    8ef8:      	mov	w10, #0x100             // =256
+    8efc:      	movk	w10, #0x400, lsl #16
+    8f00:      	tst	w9, w10
+    8f04:      	b.ne	0x8ff0 <generic_tracepoint_filter+0x1470>
+    8f08:      	mov	w9, #0x1                // =1
+    8f0c:      	lsl	w8, w9, w8
+    8f10:      	mov	w9, #0x200              // =512
+    8f14:      	movk	w9, #0x800, lsl #16
+    8f18:      	tst	w8, w9
+    8f1c:      	b.eq	0x9e1c <generic_tracepoint_filter+0x229c>
+    8f20:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008f20:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+    8f24:      	add	x1, x23, #0x4
+    8f28:      	ldr	x0, [x0]
+		0000000000008f28:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+    8f2c:      	bl	0x8f2c <generic_tracepoint_filter+0x13ac>
+		0000000000008f2c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8f30:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8f34:      	mov	x25, x0
+    8f38:      	ldr	w19, [x27]
+    8f3c:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008f3c:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+    8f40:      	mov	w8, #0x7f               // =127
+    8f44:      	ldr	x0, [x0]
+		0000000000008f44:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+    8f48:      	add	x1, sp, #0xa8
+    8f4c:      	cmp	w19, #0x7f
+    8f50:      	csel	w28, w19, w8, lt
+    8f54:      	bl	0x8f54 <generic_tracepoint_filter+0x13d4>
+		0000000000008f54:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    8f58:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    8f5c:      	lsl	w8, w28, #3
+    8f60:      	mov	x1, x0
+    8f64:      	str	w8, [x0]
+    8f68:      	ldr	w8, [x27, #0x4]
+    8f6c:      	cbnz	w8, 0x8fc4 <generic_tracepoint_filter+0x1444>
+    8f70:      	ldr	w12, [x27]
+    8f74:      	and	w13, w28, #0x7f
+    8f78:      	mov	x8, xzr
+    8f7c:      	add	x9, x27, #0x188
+    8f80:      	add	x10, x27, #0x108
+    8f84:      	sub	w11, w12, w28
+    8f88:      	add	w12, w12, w13
+    8f8c:      	add	w11, w11, w13
+    8f90:      	mvn	w13, w28
+    8f94:      	add	w12, w13, w12
+    8f98:      	cmp	x8, #0x7f
+    8f9c:      	b.eq	0x8fbc <generic_tracepoint_filter+0x143c>
+    8fa0:      	and	x13, x12, #0x7f
+    8fa4:      	sub	w12, w12, #0x1
+    8fa8:      	ldrb	w13, [x10, x13]
+    8fac:      	strb	w13, [x9, x8]
+    8fb0:      	add	x8, x8, #0x1
+    8fb4:      	cmp	x11, x8
+    8fb8:      	b.ne	0x8f98 <generic_tracepoint_filter+0x1418>
+    8fbc:      	mov	w8, #0x1                // =1
+    8fc0:      	str	w8, [x27, #0x4]
+    8fc4:      	cmp	w28, #0x7f
+    8fc8:      	b.hi	0x92ac <generic_tracepoint_filter+0x172c>
+    8fcc:      	add	x0, x1, #0x4
+    8fd0:      	adds	x2, x27, #0x188
+    8fd4:      	str	x1, [sp, #0x38]
+    8fd8:      	b.pl	0x91d8 <generic_tracepoint_filter+0x1658>
+    8fdc:      	tbz	x2, #0x3f, 0x9100 <generic_tracepoint_filter+0x1580>
+    8fe0:      	cmp	w19, #0x8
+    8fe4:      	b.ge	0x9274 <generic_tracepoint_filter+0x16f4>
+    8fe8:      	mov	w8, wzr
+    8fec:      	b	0x9294 <generic_tracepoint_filter+0x1714>
+    8ff0:      	adrp	x0, 0x8000 <generic_tracepoint_filter+0x480>
+		0000000000008ff0:  R_AARCH64_ADR_GOT_PAGE	string_prefix_maps
+    8ff4:      	add	x1, x23, #0x4
+    8ff8:      	ldr	x0, [x0]
+		0000000000008ff8:  R_AARCH64_LD64_GOT_LO12_NC	string_prefix_maps
+    8ffc:      	bl	0x8ffc <generic_tracepoint_filter+0x147c>
+		0000000000008ffc:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9000:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    9004:      	mov	x19, x0
+    9008:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009008:  R_AARCH64_ADR_GOT_PAGE	string_maps_heap
+    900c:      	add	x1, sp, #0xa8
+    9010:      	ldr	x0, [x0]
+		0000000000009010:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_heap
+    9014:      	bl	0x9014 <generic_tracepoint_filter+0x1494>
+		0000000000009014:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9018:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    901c:      	mov	w1, wzr
+    9020:      	mov	w2, #0x104              // =260
+    9024:      	mov	x25, x0
+    9028:      	bl	0x9028 <generic_tracepoint_filter+0x14a8>
+		0000000000009028:  R_AARCH64_CALL26	memset
+    902c:      	ldr	w8, [x27], #0x8
+    9030:      	mov	x0, x25
+    9034:      	lsl	w9, w8, #3
+    9038:      	and	x28, x8, #0xff
+    903c:      	str	w9, [x0], #0x4
+    9040:      	tbz	x27, #0x3f, 0x9110 <generic_tracepoint_filter+0x1590>
+    9044:      	tbz	x27, #0x3f, 0x9100 <generic_tracepoint_filter+0x1580>
+    9048:      	cmp	w28, #0x8
+    904c:      	b.hs	0x9210 <generic_tracepoint_filter+0x1690>
+    9050:      	mov	w9, wzr
+    9054:      	b	0x9230 <generic_tracepoint_filter+0x16b0>
+    9058:      	str	wzr, [sp, #0xb0]
+    905c:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		000000000000905c:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_gen
+    9060:      	add	x1, sp, #0xb0
+    9064:      	ldr	x0, [x0]
+		0000000000009064:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_gen
+    9068:      	bl	0x9068 <generic_tracepoint_filter+0x14e8>
+		0000000000009068:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    906c:      	cbz	x0, 0x9194 <generic_tracepoint_filter+0x1614>
+    9070:      	ldr	x8, [x0]
+    9074:      	ldr	x9, [x27, #0x310]
+    9078:      	cmp	x8, x9
+    907c:      	b.eq	0x9194 <generic_tracepoint_filter+0x1614>
+    9080:      	str	x0, [sp, #0x38]
+    9084:      	adrp	x8, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009084:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    9088:      	ldr	x8, [x8]
+		0000000000009088:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    908c:      	ldrb	w8, [x8]
+    9090:      	cbz	w8, 0x9124 <generic_tracepoint_filter+0x15a4>
+    9094:      	mov	w8, #0x869f             // =34463
+    9098:      	mov	x25, xzr
+    909c:      	movk	w8, #0x1, lsl #16
+    90a0:      	mov	w19, w8
+    90a4:      	ldr	w8, [x21, #0x10]
+    90a8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000090a8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    90ac:      	add	x1, sp, #0x60
+    90b0:      	str	w8, [sp, #0x60]
+    90b4:      	ldr	x0, [x0]
+		00000000000090b4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    90b8:      	bl	0x90b8 <generic_tracepoint_filter+0x1538>
+		00000000000090b8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    90bc:      	cbz	x0, 0x9188 <generic_tracepoint_filter+0x1608>
+    90c0:      	mov	x28, x0
+    90c4:      	add	x1, x0, #0x70
+    90c8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000090c8:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    90cc:      	ldr	x0, [x0]
+		00000000000090cc:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    90d0:      	bl	0x90d0 <generic_tracepoint_filter+0x1550>
+		00000000000090d0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    90d4:      	cbz	x0, 0x90e8 <generic_tracepoint_filter+0x1568>
+    90d8:      	ldr	x8, [x0]
+    90dc:      	cbz	x8, 0x90e8 <generic_tracepoint_filter+0x1568>
+    90e0:      	add	x9, x27, #0x308
+    90e4:      	ldsetal	x8, x8, [x9]
+    90e8:      	cmp	x28, x25
+    90ec:      	b.eq	0x9188 <generic_tracepoint_filter+0x1608>
+    90f0:      	sub	w8, w19, #0x1
+    90f4:      	mov	x25, x28
+    90f8:      	cbnz	w19, 0x90a0 <generic_tracepoint_filter+0x1520>
+    90fc:      	b	0x9188 <generic_tracepoint_filter+0x1608>
+    9100:      	mov	w2, w28
+    9104:      	mov	w1, wzr
+    9108:      	bl	0x9108 <generic_tracepoint_filter+0x1588>
+		0000000000009108:  R_AARCH64_CALL26	memset
+    910c:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9110:      	mov	w1, w28
+    9114:      	mov	x2, x27
+    9118:      	bl	0x9118 <generic_tracepoint_filter+0x1598>
+		0000000000009118:  R_AARCH64_CALL26	bpf_probe_read_user
+    911c:      	tbz	x0, #0x3f, 0x9244 <generic_tracepoint_filter+0x16c4>
+    9120:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9124:      	mov	x25, xzr
+    9128:      	mov	w8, #0x3ff              // =1023
+    912c:      	mov	w19, w8
+    9130:      	ldr	w8, [x21, #0x10]
+    9134:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009134:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9138:      	add	x1, sp, #0x60
+    913c:      	str	w8, [sp, #0x60]
+    9140:      	ldr	x0, [x0]
+		0000000000009140:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9144:      	bl	0x9144 <generic_tracepoint_filter+0x15c4>
+		0000000000009144:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9148:      	cbz	x0, 0x9188 <generic_tracepoint_filter+0x1608>
+    914c:      	mov	x28, x0
+    9150:      	add	x1, x0, #0x70
+    9154:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009154:  R_AARCH64_ADR_GOT_PAGE	tg_mbset_map
+    9158:      	ldr	x0, [x0]
+		0000000000009158:  R_AARCH64_LD64_GOT_LO12_NC	tg_mbset_map
+    915c:      	bl	0x915c <generic_tracepoint_filter+0x15dc>
+		000000000000915c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9160:      	cbz	x0, 0x9174 <generic_tracepoint_filter+0x15f4>
+    9164:      	ldr	x8, [x0]
+    9168:      	cbz	x8, 0x9174 <generic_tracepoint_filter+0x15f4>
+    916c:      	add	x9, x27, #0x308
+    9170:      	ldsetal	x8, x8, [x9]
+    9174:      	cmp	x28, x25
+    9178:      	b.eq	0x9188 <generic_tracepoint_filter+0x1608>
+    917c:      	sub	w8, w19, #0x1
+    9180:      	mov	x25, x28
+    9184:      	cbnz	w19, 0x912c <generic_tracepoint_filter+0x15ac>
+    9188:      	ldr	x8, [sp, #0x38]
+    918c:      	ldr	x8, [x8]
+    9190:      	str	x8, [x27, #0x310]
+    9194:      	ldr	w8, [x23, #0x8]
+    9198:      	cmn	w8, #0x1
+    919c:      	b.eq	0x91bc <generic_tracepoint_filter+0x163c>
+    91a0:      	ldr	x9, [x27, #0x308]
+    91a4:      	lsr	x8, x9, x8
+    91a8:      	tbz	w8, #0x0, 0x91bc <generic_tracepoint_filter+0x163c>
+    91ac:      	mov	x0, #0xffee             // =65518
+    91b0:      	movk	x0, #0xadc0, lsl #16
+    91b4:      	movk	x0, #0xb, lsl #32
+    91b8:      	b	0x92b4 <generic_tracepoint_filter+0x1734>
+    91bc:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000091bc:  R_AARCH64_ADR_GOT_PAGE	tg_mb_paths
+    91c0:      	add	x1, sp, #0xc8
+    91c4:      	ldr	x0, [x0]
+		00000000000091c4:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_paths
+    91c8:      	bl	0x91c8 <generic_tracepoint_filter+0x1648>
+		00000000000091c8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    91cc:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    91d0:      	add	x1, x27, #0x8
+    91d4:      	b	0x92b0 <generic_tracepoint_filter+0x1730>
+    91d8:      	mov	w1, w28
+    91dc:      	bl	0x91dc <generic_tracepoint_filter+0x165c>
+		00000000000091dc:  R_AARCH64_CALL26	bpf_probe_read_user
+    91e0:      	ldr	x1, [sp, #0x38]
+    91e4:      	tbz	x0, #0x3f, 0x92ac <generic_tracepoint_filter+0x172c>
+    91e8:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    91ec:      	ldr	w9, [x2, w8, uxtw]
+    91f0:      	str	w9, [x0, w8, uxtw]
+    91f4:      	orr	w8, w8, #0x4
+    91f8:      	tbz	w28, #0x1, 0x8e38 <generic_tracepoint_filter+0x12b8>
+    91fc:      	ldrh	w9, [x2, w8, uxtw]
+    9200:      	strh	w9, [x0, w8, uxtw]
+    9204:      	add	w8, w8, #0x2
+    9208:      	tbnz	w28, #0x0, 0x8e3c <generic_tracepoint_filter+0x12bc>
+    920c:      	b	0x8e44 <generic_tracepoint_filter+0x12c4>
+    9210:      	mov	x10, xzr
+    9214:      	and	w9, w8, #0xf8
+    9218:      	ldr	x11, [x27, x10]
+    921c:      	str	x11, [x0, x10]
+    9220:      	add	x11, x10, #0x10
+    9224:      	add	x10, x10, #0x8
+    9228:      	cmp	x11, x28
+    922c:      	b.ls	0x9218 <generic_tracepoint_filter+0x1698>
+    9230:      	tbnz	w8, #0x2, 0x9250 <generic_tracepoint_filter+0x16d0>
+    9234:      	tbnz	w8, #0x1, 0x9260 <generic_tracepoint_filter+0x16e0>
+    9238:      	tbz	w8, #0x0, 0x9244 <generic_tracepoint_filter+0x16c4>
+    923c:      	ldrb	w8, [x27, w9, uxtw]
+    9240:      	strb	w8, [x0, w9, uxtw]
+    9244:      	mov	x0, x19
+    9248:      	mov	x1, x25
+    924c:      	b	0x92b0 <generic_tracepoint_filter+0x1730>
+    9250:      	ldr	w10, [x27, w9, uxtw]
+    9254:      	str	w10, [x0, w9, uxtw]
+    9258:      	orr	w9, w9, #0x4
+    925c:      	tbz	w8, #0x1, 0x9238 <generic_tracepoint_filter+0x16b8>
+    9260:      	ldrh	w10, [x27, w9, uxtw]
+    9264:      	strh	w10, [x0, w9, uxtw]
+    9268:      	add	w9, w9, #0x2
+    926c:      	tbnz	w8, #0x0, 0x923c <generic_tracepoint_filter+0x16bc>
+    9270:      	b	0x9244 <generic_tracepoint_filter+0x16c4>
+    9274:      	mov	w9, wzr
+    9278:      	ldr	x8, [x2, w9, uxtw]
+    927c:      	str	x8, [x0, w9, uxtw]
+    9280:      	add	w8, w9, #0x8
+    9284:      	add	w9, w9, #0x10
+    9288:      	cmp	w9, w28
+    928c:      	mov	w9, w8
+    9290:      	b.ls	0x9278 <generic_tracepoint_filter+0x16f8>
+    9294:      	tbnz	w28, #0x2, 0x9e9c <generic_tracepoint_filter+0x231c>
+    9298:      	tbnz	w28, #0x1, 0x9eac <generic_tracepoint_filter+0x232c>
+    929c:      	ldr	x1, [sp, #0x38]
+    92a0:      	tbz	w28, #0x0, 0x92ac <generic_tracepoint_filter+0x172c>
+    92a4:      	ldrb	w9, [x2, w8, uxtw]
+    92a8:      	strb	w9, [x0, w8, uxtw]
+    92ac:      	mov	x0, x25
+    92b0:      	bl	0x92b0 <generic_tracepoint_filter+0x1730>
+		00000000000092b0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    92b4:      	ldr	w8, [x23]
+    92b8:      	cmp	w8, #0x25
+    92bc:      	b.hi	0x92e4 <generic_tracepoint_filter+0x1764>
+    92c0:      	mov	w9, #0x1                // =1
+    92c4:      	lsl	x8, x9, x8
+    92c8:      	mov	x9, #0x50               // =80
+    92cc:      	movk	x9, #0xc00, lsl #16
+    92d0:      	movk	x9, #0x20, lsl #32
+    92d4:      	tst	x8, x9
+    92d8:      	b.eq	0x92e4 <generic_tracepoint_filter+0x1764>
+    92dc:      	cbnz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    92e0:      	b	0x92e8 <generic_tracepoint_filter+0x1768>
+    92e4:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    92e8:      	lsl	w8, w24, #2
+    92ec:      	add	x9, x8, #0x4
+    92f0:      	ldr	w8, [x9, x22]
+    92f4:      	add	w9, w8, w9
+    92f8:      	and	w11, w9, #0x3ff
+    92fc:      	add	w9, w9, #0x4
+    9300:      	and	x9, x9, #0x3ff
+    9304:      	add	x10, x11, #0x8
+    9308:      	ldr	w9, [x9, x22]
+    930c:      	cmp	w9, #0x5
+    9310:      	b.lo	0x9394 <generic_tracepoint_filter+0x1814>
+    9314:      	add	x9, x10, x22
+    9318:      	ldr	w10, [x9, #0x8]
+    931c:      	ldp	w12, w27, [x9]
+    9320:      	stp	x9, x11, [sp, #0x10]
+    9324:      	mov	w9, #0x4                // =4
+    9328:      	cmp	w10, #0x4
+    932c:      	stp	xzr, xzr, [sp, #0x60]
+    9330:      	csel	w9, w10, w9, lo
+    9334:      	cmp	w12, #0x6
+    9338:      	b.ne	0x9344 <generic_tracepoint_filter+0x17c4>
+    933c:      	mov	x11, #0x100000001       // =4294967297
+    9340:      	stp	x11, x11, [sp, #0x60]
+    9344:      	cbz	w10, 0x9740 <generic_tracepoint_filter+0x1bc0>
+    9348:      	add	w8, w8, w24, lsl #2
+    934c:      	add	x10, x21, #0x24
+    9350:      	tst	x27, #0x1
+    9354:      	str	w12, [sp, #0x38]
+    9358:      	str	x10, [sp, #0x20]
+    935c:      	add	w8, w8, #0x4
+    9360:      	csel	x10, x21, x10, eq
+    9364:      	add	x28, sp, #0x60
+    9368:      	str	x10, [sp, #0x28]
+    936c:      	and	x8, x8, #0x3ff
+    9370:      	add	x24, x8, #0x14
+    9374:      	sub	x8, x9, #0x1
+    9378:      	mov	w9, #0x3                // =3
+    937c:      	cmp	x8, #0x3
+    9380:      	csel	x8, x8, x9, lo
+    9384:      	and	x9, x24, #0x7fc
+    9388:      	add	x25, x22, x9
+    938c:      	add	x19, x8, #0x1
+    9390:      	b	0x93cc <generic_tracepoint_filter+0x184c>
+    9394:      	mov	w9, #0x1                // =1
+    9398:      	mov	w8, w10
+    939c:      	b	0x9788 <generic_tracepoint_filter+0x1c08>
+    93a0:      	mov	w8, #0x1                // =1
+    93a4:      	ldr	w12, [sp, #0x38]
+    93a8:      	ldr	x10, [sp, #0x28]
+    93ac:      	cmp	w12, #0x6
+    93b0:      	eor	w8, w8, #0x1
+    93b4:      	csinc	w9, w8, wzr, eq
+    93b8:      	str	w9, [x28], #0x4
+    93bc:      	add	x24, x24, #0x4
+    93c0:      	add	x25, x25, #0x4
+    93c4:      	subs	x19, x19, #0x1
+    93c8:      	b.eq	0x9740 <generic_tracepoint_filter+0x1bc0>
+    93cc:      	cmp	x24, #0x3e8
+    93d0:      	b.ls	0x95c4 <generic_tracepoint_filter+0x1a44>
+    93d4:      	mov	x23, xzr
+    93d8:      	tbz	w27, #0x1, 0x95cc <generic_tracepoint_filter+0x1a4c>
+    93dc:      	tbnz	w27, #0x0, 0x95f8 <generic_tracepoint_filter+0x1a78>
+    93e0:      	ldr	w9, [x21]
+    93e4:      	mov	w8, #0x1                // =1
+    93e8:      	cmp	x23, x9
+    93ec:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    93f0:      	ldr	w9, [x21, #0x10]
+    93f4:      	cmp	x23, x9
+    93f8:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    93fc:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000093fc:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9400:      	add	x1, x21, #0x10
+    9404:      	ldr	x0, [x0]
+		0000000000009404:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9408:      	bl	0x9408 <generic_tracepoint_filter+0x1888>
+		0000000000009408:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    940c:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9410:      	ldr	w9, [x0]
+    9414:      	mov	x1, x0
+    9418:      	mov	w8, #0x1                // =1
+    941c:      	cmp	x23, x9
+    9420:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    9424:      	ldr	w9, [x1, #0x10]!
+    9428:      	ldr	w12, [sp, #0x38]
+    942c:      	cmp	x23, x9
+    9430:      	ldr	x10, [sp, #0x28]
+    9434:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9438:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009438:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    943c:      	ldr	x0, [x0]
+		000000000000943c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9440:      	bl	0x9440 <generic_tracepoint_filter+0x18c0>
+		0000000000009440:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9444:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9448:      	ldr	w9, [x0]
+    944c:      	mov	x1, x0
+    9450:      	mov	w8, #0x1                // =1
+    9454:      	cmp	x23, x9
+    9458:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    945c:      	ldr	w9, [x1, #0x10]!
+    9460:      	ldr	w12, [sp, #0x38]
+    9464:      	cmp	x23, x9
+    9468:      	ldr	x10, [sp, #0x28]
+    946c:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9470:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009470:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9474:      	ldr	x0, [x0]
+		0000000000009474:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9478:      	bl	0x9478 <generic_tracepoint_filter+0x18f8>
+		0000000000009478:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    947c:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9480:      	ldr	w9, [x0]
+    9484:      	mov	x1, x0
+    9488:      	mov	w8, #0x1                // =1
+    948c:      	cmp	x23, x9
+    9490:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    9494:      	ldr	w9, [x1, #0x10]!
+    9498:      	ldr	w12, [sp, #0x38]
+    949c:      	cmp	x23, x9
+    94a0:      	ldr	x10, [sp, #0x28]
+    94a4:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    94a8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000094a8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    94ac:      	ldr	x0, [x0]
+		00000000000094ac:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    94b0:      	bl	0x94b0 <generic_tracepoint_filter+0x1930>
+		00000000000094b0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    94b4:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    94b8:      	ldr	w9, [x0]
+    94bc:      	mov	x1, x0
+    94c0:      	mov	w8, #0x1                // =1
+    94c4:      	cmp	x23, x9
+    94c8:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    94cc:      	ldr	w9, [x1, #0x10]!
+    94d0:      	ldr	w12, [sp, #0x38]
+    94d4:      	cmp	x23, x9
+    94d8:      	ldr	x10, [sp, #0x28]
+    94dc:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    94e0:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000094e0:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    94e4:      	ldr	x0, [x0]
+		00000000000094e4:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    94e8:      	bl	0x94e8 <generic_tracepoint_filter+0x1968>
+		00000000000094e8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    94ec:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    94f0:      	ldr	w9, [x0]
+    94f4:      	mov	x1, x0
+    94f8:      	mov	w8, #0x1                // =1
+    94fc:      	cmp	x23, x9
+    9500:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    9504:      	ldr	w9, [x1, #0x10]!
+    9508:      	ldr	w12, [sp, #0x38]
+    950c:      	cmp	x23, x9
+    9510:      	ldr	x10, [sp, #0x28]
+    9514:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9518:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009518:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    951c:      	ldr	x0, [x0]
+		000000000000951c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9520:      	bl	0x9520 <generic_tracepoint_filter+0x19a0>
+		0000000000009520:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9524:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9528:      	ldr	w9, [x0]
+    952c:      	mov	x1, x0
+    9530:      	mov	w8, #0x1                // =1
+    9534:      	cmp	x23, x9
+    9538:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    953c:      	ldr	w9, [x1, #0x10]!
+    9540:      	ldr	w12, [sp, #0x38]
+    9544:      	cmp	x23, x9
+    9548:      	ldr	x10, [sp, #0x28]
+    954c:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9550:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009550:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9554:      	ldr	x0, [x0]
+		0000000000009554:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9558:      	bl	0x9558 <generic_tracepoint_filter+0x19d8>
+		0000000000009558:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    955c:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9560:      	ldr	w9, [x0]
+    9564:      	mov	x1, x0
+    9568:      	mov	w8, #0x1                // =1
+    956c:      	cmp	x23, x9
+    9570:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    9574:      	ldr	w9, [x1, #0x10]!
+    9578:      	ldr	w12, [sp, #0x38]
+    957c:      	cmp	x23, x9
+    9580:      	ldr	x10, [sp, #0x28]
+    9584:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9588:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009588:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    958c:      	ldr	x0, [x0]
+		000000000000958c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9590:      	bl	0x9590 <generic_tracepoint_filter+0x1a10>
+		0000000000009590:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9594:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9598:      	ldr	w9, [x0]
+    959c:      	mov	x1, x0
+    95a0:      	mov	w8, #0x1                // =1
+    95a4:      	cmp	x23, x9
+    95a8:      	b.eq	0x93a4 <generic_tracepoint_filter+0x1824>
+    95ac:      	ldr	w9, [x1, #0x10]!
+    95b0:      	ldr	w12, [sp, #0x38]
+    95b4:      	cmp	x23, x9
+    95b8:      	ldr	x10, [sp, #0x28]
+    95bc:      	b.ne	0x9718 <generic_tracepoint_filter+0x1b98>
+    95c0:      	b	0x93ac <generic_tracepoint_filter+0x182c>
+    95c4:      	ldr	w23, [x25]
+    95c8:      	tbnz	w27, #0x1, 0x93dc <generic_tracepoint_filter+0x185c>
+    95cc:      	ldr	w8, [x10]
+    95d0:      	cmp	w12, #0x5
+    95d4:      	b.ne	0x95e8 <generic_tracepoint_filter+0x1a68>
+    95d8:      	cmp	x23, x8
+    95dc:      	b.eq	0x95e8 <generic_tracepoint_filter+0x1a68>
+    95e0:      	mov	w9, wzr
+    95e4:      	b	0x93b8 <generic_tracepoint_filter+0x1838>
+    95e8:      	cmp	w12, #0x6
+    95ec:      	ccmp	x23, x8, #0x0, eq
+    95f0:      	cset	w9, ne
+    95f4:      	b	0x93b8 <generic_tracepoint_filter+0x1838>
+    95f8:      	ldr	x8, [sp, #0x20]
+    95fc:      	ldr	w9, [x8]
+    9600:      	cbz	w9, 0x93b8 <generic_tracepoint_filter+0x1838>
+    9604:      	mov	w8, #0x1                // =1
+    9608:      	cbz	x23, 0x93ac <generic_tracepoint_filter+0x182c>
+    960c:      	cmp	x23, x9
+    9610:      	b.eq	0x93ac <generic_tracepoint_filter+0x182c>
+    9614:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009614:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9618:      	add	x1, x21, #0x10
+    961c:      	ldr	x0, [x0]
+		000000000000961c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9620:      	bl	0x9620 <generic_tracepoint_filter+0x1aa0>
+		0000000000009620:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9624:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9628:      	ldr	w8, [x0, #0x24]
+    962c:      	cmp	x23, x8
+    9630:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    9634:      	add	x1, x0, #0x10
+    9638:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009638:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    963c:      	ldr	x0, [x0]
+		000000000000963c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9640:      	bl	0x9640 <generic_tracepoint_filter+0x1ac0>
+		0000000000009640:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9644:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9648:      	ldr	w8, [x0, #0x24]
+    964c:      	cmp	x23, x8
+    9650:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    9654:      	add	x1, x0, #0x10
+    9658:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009658:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    965c:      	ldr	x0, [x0]
+		000000000000965c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9660:      	bl	0x9660 <generic_tracepoint_filter+0x1ae0>
+		0000000000009660:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9664:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9668:      	ldr	w8, [x0, #0x24]
+    966c:      	cmp	x23, x8
+    9670:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    9674:      	add	x1, x0, #0x10
+    9678:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009678:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    967c:      	ldr	x0, [x0]
+		000000000000967c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9680:      	bl	0x9680 <generic_tracepoint_filter+0x1b00>
+		0000000000009680:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9684:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9688:      	ldr	w8, [x0, #0x24]
+    968c:      	cmp	x23, x8
+    9690:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    9694:      	add	x1, x0, #0x10
+    9698:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009698:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    969c:      	ldr	x0, [x0]
+		000000000000969c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    96a0:      	bl	0x96a0 <generic_tracepoint_filter+0x1b20>
+		00000000000096a0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    96a4:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    96a8:      	ldr	w8, [x0, #0x24]
+    96ac:      	cmp	x23, x8
+    96b0:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    96b4:      	add	x1, x0, #0x10
+    96b8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000096b8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    96bc:      	ldr	x0, [x0]
+		00000000000096bc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    96c0:      	bl	0x96c0 <generic_tracepoint_filter+0x1b40>
+		00000000000096c0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    96c4:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    96c8:      	ldr	w8, [x0, #0x24]
+    96cc:      	cmp	x23, x8
+    96d0:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    96d4:      	add	x1, x0, #0x10
+    96d8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000096d8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    96dc:      	ldr	x0, [x0]
+		00000000000096dc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    96e0:      	bl	0x96e0 <generic_tracepoint_filter+0x1b60>
+		00000000000096e0:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    96e4:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    96e8:      	ldr	w8, [x0, #0x24]
+    96ec:      	cmp	x23, x8
+    96f0:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    96f4:      	add	x1, x0, #0x10
+    96f8:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000096f8:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    96fc:      	ldr	x0, [x0]
+		00000000000096fc:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9700:      	bl	0x9700 <generic_tracepoint_filter+0x1b80>
+		0000000000009700:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9704:      	cbz	x0, 0x9724 <generic_tracepoint_filter+0x1ba4>
+    9708:      	ldr	w8, [x0, #0x24]
+    970c:      	cmp	x23, x8
+    9710:      	b.eq	0x93a0 <generic_tracepoint_filter+0x1820>
+    9714:      	add	x1, x0, #0x10
+    9718:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009718:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    971c:      	ldr	x0, [x0]
+		000000000000971c:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9720:      	bl	0x9720 <generic_tracepoint_filter+0x1ba0>
+		0000000000009720:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9724:      	ldr	w12, [sp, #0x38]
+    9728:      	ldr	x10, [sp, #0x28]
+    972c:      	mov	w8, wzr
+    9730:      	mov	w9, wzr
+    9734:      	cmp	w12, #0x5
+    9738:      	b.ne	0x93ac <generic_tracepoint_filter+0x182c>
+    973c:      	b	0x93b8 <generic_tracepoint_filter+0x1838>
+    9740:      	ldp	w8, w9, [sp, #0x60]
+    9744:      	ldp	w10, w11, [sp, #0x68]
+    9748:      	cmp	w12, #0x6
+    974c:      	b.ne	0x9760 <generic_tracepoint_filter+0x1be0>
+    9750:      	and	w8, w9, w8
+    9754:      	and	w9, w10, w11
+    9758:      	and	w9, w8, w9
+    975c:      	b	0x976c <generic_tracepoint_filter+0x1bec>
+    9760:      	orr	w8, w9, w8
+    9764:      	orr	w9, w10, w11
+    9768:      	orr	w9, w8, w9
+    976c:      	ldr	x8, [sp, #0x18]
+    9770:      	cbz	w9, 0x9e1c <generic_tracepoint_filter+0x229c>
+    9774:      	ldr	x10, [sp, #0x10]
+    9778:      	add	w8, w8, #0x14
+    977c:      	ldr	w10, [x10, #0x8]
+    9780:      	ubfiz	w10, w10, #2, #3
+    9784:      	add	w8, w10, w8
+    9788:      	and	x10, x8, #0x3ff
+    978c:      	add	w8, w8, #0x4
+    9790:      	mov	w19, #0xa               // =10
+    9794:      	ldr	w10, [x10, x22]
+    9798:      	mov	w14, #0x4               // =4
+    979c:      	mov	x27, #0x100000001       // =4294967297
+    97a0:      	sub	w24, w10, #0x4
+    97a4:      	add	x10, x20, #0x20
+    97a8:      	str	x10, [sp, #0x38]
+    97ac:      	b	0x97dc <generic_tracepoint_filter+0x1c5c>
+    97b0:      	and	w8, w9, w8
+    97b4:      	and	w9, w10, w11
+    97b8:      	and	w9, w8, w9
+    97bc:      	cbz	w9, 0x9e1c <generic_tracepoint_filter+0x229c>
+    97c0:      	lsl	w8, w28, #2
+    97c4:      	sub	w10, w24, w28, lsl #2
+    97c8:      	and	w8, w8, #0x1c
+    97cc:      	sub	w24, w10, #0xc
+    97d0:      	add	w8, w8, w23
+    97d4:      	subs	x19, x19, #0x1
+    97d8:      	b.eq	0x9988 <generic_tracepoint_filter+0x1e08>
+    97dc:      	cbz	w24, 0x97d4 <generic_tracepoint_filter+0x1c54>
+    97e0:      	and	x9, x8, #0x3ff
+    97e4:      	add	x10, x9, x22
+    97e8:      	ldr	w28, [x10, #0x8]
+    97ec:      	ldp	w9, w25, [x10]
+    97f0:      	stp	xzr, xzr, [sp, #0x60]
+    97f4:      	cmp	w28, #0x4
+    97f8:      	csel	w10, w28, w14, lo
+    97fc:      	cmp	w25, #0x6
+    9800:      	b.ne	0x9808 <generic_tracepoint_filter+0x1c88>
+    9804:      	stp	x27, x27, [sp, #0x60]
+    9808:      	add	w23, w8, #0xc
+    980c:      	cbz	w28, 0x9964 <generic_tracepoint_filter+0x1de4>
+    9810:      	and	x9, x9, #0xf
+    9814:      	cmp	w9, #0xa
+    9818:      	b.lo	0x9848 <generic_tracepoint_filter+0x1cc8>
+    981c:      	sub	x8, x10, #0x1
+    9820:      	mov	w9, #0x3                // =3
+    9824:      	add	x0, sp, #0x60
+    9828:      	mov	w1, wzr
+    982c:      	cmp	x8, #0x3
+    9830:      	csel	x8, x8, x9, lo
+    9834:      	lsl	x8, x8, #2
+    9838:      	add	x2, x8, #0x4
+    983c:      	bl	0x983c <generic_tracepoint_filter+0x1cbc>
+		000000000000983c:  R_AARCH64_CALL26	memset
+    9840:      	mov	w14, #0x4               // =4
+    9844:      	b	0x9964 <generic_tracepoint_filter+0x1de4>
+    9848:      	cmp	w23, #0x3e8
+    984c:      	b.ls	0x9858 <generic_tracepoint_filter+0x1cd8>
+    9850:      	mov	w11, wzr
+    9854:      	b	0x9860 <generic_tracepoint_filter+0x1ce0>
+    9858:      	and	w11, w23, #0xfffffffc
+    985c:      	ldr	w11, [x22, w11, uxtw]
+    9860:      	ldr	x12, [sp, #0x38]
+    9864:      	cmp	w25, #0x5
+    9868:      	sub	x10, x10, #0x1
+    986c:      	ldr	w9, [x12, x9, lsl #2]
+    9870:      	cset	w12, ne
+    9874:      	cmp	w25, #0x6
+    9878:      	cset	w13, ne
+    987c:      	cmp	w11, w9
+    9880:      	csinc	w11, w12, wzr, ne
+    9884:      	csinc	w12, w13, wzr, eq
+    9888:      	and	w11, w11, w12
+    988c:      	str	w11, [sp, #0x60]
+    9890:      	cbz	x10, 0x9964 <generic_tracepoint_filter+0x1de4>
+    9894:      	add	w11, w8, #0x10
+    9898:      	cmp	w11, #0x3e8
+    989c:      	b.ls	0x98a8 <generic_tracepoint_filter+0x1d28>
+    98a0:      	mov	w11, wzr
+    98a4:      	b	0x98b0 <generic_tracepoint_filter+0x1d30>
+    98a8:      	and	w11, w11, #0xfffffffc
+    98ac:      	ldr	w11, [x22, w11, uxtw]
+    98b0:      	cmp	w25, #0x5
+    98b4:      	cset	w12, ne
+    98b8:      	cmp	w25, #0x6
+    98bc:      	cset	w13, ne
+    98c0:      	cmp	w11, w9
+    98c4:      	csinc	w11, w12, wzr, ne
+    98c8:      	csinc	w12, w13, wzr, eq
+    98cc:      	cmp	x10, #0x1
+    98d0:      	and	w11, w11, w12
+    98d4:      	str	w11, [sp, #0x64]
+    98d8:      	b.eq	0x9964 <generic_tracepoint_filter+0x1de4>
+    98dc:      	add	w11, w8, #0x14
+    98e0:      	cmp	w11, #0x3e8
+    98e4:      	b.ls	0x98f0 <generic_tracepoint_filter+0x1d70>
+    98e8:      	mov	w11, wzr
+    98ec:      	b	0x98f8 <generic_tracepoint_filter+0x1d78>
+    98f0:      	and	w11, w11, #0xfffffffc
+    98f4:      	ldr	w11, [x22, w11, uxtw]
+    98f8:      	cmp	w25, #0x5
+    98fc:      	cset	w12, ne
+    9900:      	cmp	w25, #0x6
+    9904:      	cset	w13, ne
+    9908:      	cmp	w11, w9
+    990c:      	csinc	w11, w12, wzr, ne
+    9910:      	csinc	w12, w13, wzr, eq
+    9914:      	cmp	x10, #0x2
+    9918:      	and	w11, w11, w12
+    991c:      	str	w11, [sp, #0x68]
+    9920:      	b.eq	0x9964 <generic_tracepoint_filter+0x1de4>
+    9924:      	add	w8, w8, #0x18
+    9928:      	cmp	w8, #0x3e8
+    992c:      	b.ls	0x9938 <generic_tracepoint_filter+0x1db8>
+    9930:      	mov	w8, wzr
+    9934:      	b	0x9940 <generic_tracepoint_filter+0x1dc0>
+    9938:      	and	w8, w8, #0xfffffffc
+    993c:      	ldr	w8, [x22, w8, uxtw]
+    9940:      	cmp	w25, #0x5
+    9944:      	cset	w10, ne
+    9948:      	cmp	w25, #0x6
+    994c:      	cset	w11, ne
+    9950:      	cmp	w8, w9
+    9954:      	csinc	w8, w10, wzr, ne
+    9958:      	csinc	w9, w11, wzr, eq
+    995c:      	and	w8, w8, w9
+    9960:      	str	w8, [sp, #0x6c]
+    9964:      	ldp	w8, w9, [sp, #0x60]
+    9968:      	ldp	w10, w11, [sp, #0x68]
+    996c:      	cmp	w25, #0x6
+    9970:      	b.eq	0x97b0 <generic_tracepoint_filter+0x1c30>
+    9974:      	orr	w8, w9, w8
+    9978:      	orr	w9, w10, w11
+    997c:      	orr	w9, w8, w9
+    9980:      	cbnz	w9, 0x97c0 <generic_tracepoint_filter+0x1c40>
+    9984:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9988:      	mov	w10, w8
+    998c:      	add	w19, w8, #0x4
+    9990:      	and	x10, x10, #0x3ff
+    9994:      	ldr	w10, [x10, x22]
+    9998:      	cmp	w10, #0x4
+    999c:      	b.ne	0x9a24 <generic_tracepoint_filter+0x1ea4>
+    99a0:      	cbz	w9, 0x9e1c <generic_tracepoint_filter+0x229c>
+    99a4:      	mov	w8, w19
+    99a8:      	and	x8, x8, #0x3ff
+    99ac:      	ldr	w9, [x8, x22]
+    99b0:      	add	w8, w19, #0x4
+    99b4:      	cmp	w9, #0x4
+    99b8:      	mov	w9, w8
+    99bc:      	b.eq	0x9d3c <generic_tracepoint_filter+0x21bc>
+    99c0:      	and	x8, x8, #0x3ff
+    99c4:      	add	x8, x8, x22
+    99c8:      	ldp	w23, w24, [x8]
+    99cc:      	bl	0x99cc <generic_tracepoint_filter+0x1e4c>
+		00000000000099cc:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+    99d0:      	lsr	x8, x0, #32
+    99d4:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		00000000000099d4:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    99d8:      	add	x1, sp, #0x60
+    99dc:      	str	w8, [sp, #0x60]
+    99e0:      	ldr	x0, [x0]
+		00000000000099e0:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    99e4:      	bl	0x99e4 <generic_tracepoint_filter+0x1e64>
+		00000000000099e4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    99e8:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    99ec:      	cmp	w23, #0x5
+    99f0:      	b.eq	0x9a98 <generic_tracepoint_filter+0x1f18>
+    99f4:      	cmp	w23, #0x6
+    99f8:      	b.ne	0x9e1c <generic_tracepoint_filter+0x229c>
+    99fc:      	mov	w8, #0x5ee8             // =24296
+    9a00:      	add	x8, x20, x8
+    9a04:      	tbnz	w24, #0x0, 0x9ac8 <generic_tracepoint_filter+0x1f48>
+    9a08:      	ldr	w9, [x0, #0x28]
+    9a0c:      	cbz	w9, 0x9ac0 <generic_tracepoint_filter+0x1f40>
+    9a10:      	ldr	x10, [sp, #0x38]
+    9a14:      	ldr	w10, [x10]
+    9a18:      	cmp	w9, w10
+    9a1c:      	b.eq	0x9ac8 <generic_tracepoint_filter+0x1f48>
+    9a20:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9a24:      	and	x9, x19, #0x3ff
+    9a28:      	add	w19, w8, #0x18
+    9a2c:      	add	x9, x9, x22
+    9a30:      	ldp	w8, w10, [x9]
+    9a34:      	ldr	w12, [x9, #0x8]
+    9a38:      	ldur	x11, [x9, #0xc]
+    9a3c:      	cbz	w12, 0x9a5c <generic_tracepoint_filter+0x1edc>
+    9a40:      	mov	w9, wzr
+    9a44:      	cmp	w8, #0x2
+    9a48:      	b.hi	0x99a0 <generic_tracepoint_filter+0x1e20>
+    9a4c:      	ldr	w13, [x20, #0x44]
+    9a50:      	cmp	w13, w12
+    9a54:      	b.ne	0x9a6c <generic_tracepoint_filter+0x1eec>
+    9a58:      	b	0x99a0 <generic_tracepoint_filter+0x1e20>
+    9a5c:      	cmp	w8, #0x2
+    9a60:      	b.ls	0x9a6c <generic_tracepoint_filter+0x1eec>
+    9a64:      	mov	w9, wzr
+    9a68:      	b	0x99a0 <generic_tracepoint_filter+0x1e20>
+    9a6c:      	add	x9, x20, #0x48
+    9a70:      	cmp	w10, #0x5
+    9a74:      	ldr	x8, [x9, x8, lsl #3]
+    9a78:      	and	x8, x8, x11
+    9a7c:      	b.ne	0x9a8c <generic_tracepoint_filter+0x1f0c>
+    9a80:      	cmp	x8, #0x0
+    9a84:      	cset	w9, ne
+    9a88:      	b	0x99a0 <generic_tracepoint_filter+0x1e20>
+    9a8c:      	cmp	x8, #0x0
+    9a90:      	cset	w9, eq
+    9a94:      	b	0x99a0 <generic_tracepoint_filter+0x1e20>
+    9a98:      	mov	w8, #0x5ee8             // =24296
+    9a9c:      	add	x8, x20, x8
+    9aa0:      	tbz	w24, #0x0, 0x9aec <generic_tracepoint_filter+0x1f6c>
+    9aa4:      	ldr	w9, [x0, #0x28]
+    9aa8:      	cbz	w9, 0x9ae4 <generic_tracepoint_filter+0x1f64>
+    9aac:      	ldr	x10, [sp, #0x38]
+    9ab0:      	ldr	w10, [x10]
+    9ab4:      	cmp	w9, w10
+    9ab8:      	b.eq	0x9aec <generic_tracepoint_filter+0x1f6c>
+    9abc:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9ac0:      	mov	w9, #0x1                // =1
+    9ac4:      	str	x9, [x8]
+    9ac8:      	tbnz	w24, #0x1, 0x9b10 <generic_tracepoint_filter+0x1f90>
+    9acc:      	ldr	w9, [x0, #0x2c]
+    9ad0:      	cbz	w9, 0x9b08 <generic_tracepoint_filter+0x1f88>
+    9ad4:      	ldr	w10, [x20, #0x24]
+    9ad8:      	cmp	w9, w10
+    9adc:      	b.eq	0x9b10 <generic_tracepoint_filter+0x1f90>
+    9ae0:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9ae4:      	mov	w9, #0x1                // =1
+    9ae8:      	str	x9, [x8]
+    9aec:      	tbz	w24, #0x1, 0x9b34 <generic_tracepoint_filter+0x1fb4>
+    9af0:      	ldr	w9, [x0, #0x2c]
+    9af4:      	cbz	w9, 0x9b2c <generic_tracepoint_filter+0x1fac>
+    9af8:      	ldr	w10, [x20, #0x24]
+    9afc:      	cmp	w9, w10
+    9b00:      	b.eq	0x9b34 <generic_tracepoint_filter+0x1fb4>
+    9b04:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9b08:      	mov	w9, #0x1                // =1
+    9b0c:      	str	x9, [x8]
+    9b10:      	tbnz	w24, #0x2, 0x9b58 <generic_tracepoint_filter+0x1fd8>
+    9b14:      	ldr	w9, [x0, #0x30]
+    9b18:      	cbz	w9, 0x9b50 <generic_tracepoint_filter+0x1fd0>
+    9b1c:      	ldr	w10, [x20, #0x28]
+    9b20:      	cmp	w9, w10
+    9b24:      	b.eq	0x9b58 <generic_tracepoint_filter+0x1fd8>
+    9b28:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9b2c:      	mov	w9, #0x1                // =1
+    9b30:      	str	x9, [x8]
+    9b34:      	tbz	w24, #0x2, 0x9b7c <generic_tracepoint_filter+0x1ffc>
+    9b38:      	ldr	w9, [x0, #0x30]
+    9b3c:      	cbz	w9, 0x9b74 <generic_tracepoint_filter+0x1ff4>
+    9b40:      	ldr	w10, [x20, #0x28]
+    9b44:      	cmp	w9, w10
+    9b48:      	b.eq	0x9b7c <generic_tracepoint_filter+0x1ffc>
+    9b4c:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9b50:      	mov	w9, #0x1                // =1
+    9b54:      	str	x9, [x8]
+    9b58:      	tbnz	w24, #0x3, 0x9ba0 <generic_tracepoint_filter+0x2020>
+    9b5c:      	ldr	w9, [x0, #0x34]
+    9b60:      	cbz	w9, 0x9b98 <generic_tracepoint_filter+0x2018>
+    9b64:      	ldr	w10, [x20, #0x2c]
+    9b68:      	cmp	w9, w10
+    9b6c:      	b.eq	0x9ba0 <generic_tracepoint_filter+0x2020>
+    9b70:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9b74:      	mov	w9, #0x1                // =1
+    9b78:      	str	x9, [x8]
+    9b7c:      	tbz	w24, #0x3, 0x9bc4 <generic_tracepoint_filter+0x2044>
+    9b80:      	ldr	w9, [x0, #0x34]
+    9b84:      	cbz	w9, 0x9bbc <generic_tracepoint_filter+0x203c>
+    9b88:      	ldr	w10, [x20, #0x2c]
+    9b8c:      	cmp	w9, w10
+    9b90:      	b.eq	0x9bc4 <generic_tracepoint_filter+0x2044>
+    9b94:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9b98:      	mov	w9, #0x1                // =1
+    9b9c:      	str	x9, [x8]
+    9ba0:      	tbnz	w24, #0x4, 0x9be8 <generic_tracepoint_filter+0x2068>
+    9ba4:      	ldr	w9, [x0, #0x38]
+    9ba8:      	cbz	w9, 0x9be0 <generic_tracepoint_filter+0x2060>
+    9bac:      	ldr	w10, [x20, #0x30]
+    9bb0:      	cmp	w9, w10
+    9bb4:      	b.eq	0x9be8 <generic_tracepoint_filter+0x2068>
+    9bb8:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9bbc:      	mov	w9, #0x1                // =1
+    9bc0:      	str	x9, [x8]
+    9bc4:      	tbz	w24, #0x4, 0x9c0c <generic_tracepoint_filter+0x208c>
+    9bc8:      	ldr	w9, [x0, #0x38]
+    9bcc:      	cbz	w9, 0x9c04 <generic_tracepoint_filter+0x2084>
+    9bd0:      	ldr	w10, [x20, #0x30]
+    9bd4:      	cmp	w9, w10
+    9bd8:      	b.eq	0x9c0c <generic_tracepoint_filter+0x208c>
+    9bdc:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9be0:      	mov	w9, #0x1                // =1
+    9be4:      	str	x9, [x8]
+    9be8:      	tbnz	w24, #0x5, 0x9c30 <generic_tracepoint_filter+0x20b0>
+    9bec:      	ldr	w9, [x0, #0x3c]
+    9bf0:      	cbz	w9, 0x9c28 <generic_tracepoint_filter+0x20a8>
+    9bf4:      	ldr	w10, [x20, #0x34]
+    9bf8:      	cmp	w9, w10
+    9bfc:      	b.eq	0x9c30 <generic_tracepoint_filter+0x20b0>
+    9c00:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9c04:      	mov	w9, #0x1                // =1
+    9c08:      	str	x9, [x8]
+    9c0c:      	tbz	w24, #0x5, 0x9c54 <generic_tracepoint_filter+0x20d4>
+    9c10:      	ldr	w9, [x0, #0x3c]
+    9c14:      	cbz	w9, 0x9c4c <generic_tracepoint_filter+0x20cc>
+    9c18:      	ldr	w10, [x20, #0x34]
+    9c1c:      	cmp	w9, w10
+    9c20:      	b.eq	0x9c54 <generic_tracepoint_filter+0x20d4>
+    9c24:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9c28:      	mov	w9, #0x1                // =1
+    9c2c:      	str	x9, [x8]
+    9c30:      	tbnz	w24, #0x6, 0x9c78 <generic_tracepoint_filter+0x20f8>
+    9c34:      	ldr	w9, [x0, #0x40]
+    9c38:      	cbz	w9, 0x9c70 <generic_tracepoint_filter+0x20f0>
+    9c3c:      	ldr	w10, [x20, #0x38]
+    9c40:      	cmp	w9, w10
+    9c44:      	b.eq	0x9c78 <generic_tracepoint_filter+0x20f8>
+    9c48:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9c4c:      	mov	w9, #0x1                // =1
+    9c50:      	str	x9, [x8]
+    9c54:      	tbz	w24, #0x6, 0x9c9c <generic_tracepoint_filter+0x211c>
+    9c58:      	ldr	w9, [x0, #0x40]
+    9c5c:      	cbz	w9, 0x9c94 <generic_tracepoint_filter+0x2114>
+    9c60:      	ldr	w10, [x20, #0x38]
+    9c64:      	cmp	w9, w10
+    9c68:      	b.eq	0x9c9c <generic_tracepoint_filter+0x211c>
+    9c6c:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9c70:      	mov	w9, #0x1                // =1
+    9c74:      	str	x9, [x8]
+    9c78:      	tbnz	w24, #0x7, 0x9cc0 <generic_tracepoint_filter+0x2140>
+    9c7c:      	ldr	w9, [x0, #0x44]
+    9c80:      	cbz	w9, 0x9cb8 <generic_tracepoint_filter+0x2138>
+    9c84:      	ldr	w10, [x20, #0x3c]
+    9c88:      	cmp	w9, w10
+    9c8c:      	b.eq	0x9cc0 <generic_tracepoint_filter+0x2140>
+    9c90:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9c94:      	mov	w9, #0x1                // =1
+    9c98:      	str	x9, [x8]
+    9c9c:      	tbz	w24, #0x7, 0x9ce4 <generic_tracepoint_filter+0x2164>
+    9ca0:      	ldr	w9, [x0, #0x44]
+    9ca4:      	cbz	w9, 0x9cdc <generic_tracepoint_filter+0x215c>
+    9ca8:      	ldr	w10, [x20, #0x3c]
+    9cac:      	cmp	w9, w10
+    9cb0:      	b.eq	0x9ce4 <generic_tracepoint_filter+0x2164>
+    9cb4:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9cb8:      	mov	w9, #0x1                // =1
+    9cbc:      	str	x9, [x8]
+    9cc0:      	tbnz	w24, #0x8, 0x9d08 <generic_tracepoint_filter+0x2188>
+    9cc4:      	ldr	w9, [x0, #0x48]
+    9cc8:      	cbz	w9, 0x9d00 <generic_tracepoint_filter+0x2180>
+    9ccc:      	ldr	w10, [x20, #0x40]
+    9cd0:      	cmp	w9, w10
+    9cd4:      	b.eq	0x9d08 <generic_tracepoint_filter+0x2188>
+    9cd8:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9cdc:      	mov	w9, #0x1                // =1
+    9ce0:      	str	x9, [x8]
+    9ce4:      	tbz	w24, #0x8, 0x9d18 <generic_tracepoint_filter+0x2198>
+    9ce8:      	ldr	w9, [x0, #0x48]
+    9cec:      	cbz	w9, 0x9d10 <generic_tracepoint_filter+0x2190>
+    9cf0:      	ldr	w10, [x20, #0x40]
+    9cf4:      	cmp	w9, w10
+    9cf8:      	b.eq	0x9d18 <generic_tracepoint_filter+0x2198>
+    9cfc:      	b	0x9d30 <generic_tracepoint_filter+0x21b0>
+    9d00:      	mov	w9, #0x1                // =1
+    9d04:      	str	x9, [x8]
+    9d08:      	tbz	w24, #0x9, 0x9d1c <generic_tracepoint_filter+0x219c>
+    9d0c:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9d10:      	mov	w9, #0x1                // =1
+    9d14:      	str	x9, [x8]
+    9d18:      	tbz	w24, #0x9, 0x9e1c <generic_tracepoint_filter+0x229c>
+    9d1c:      	ldr	w9, [x0, #0x4c]
+    9d20:      	cbz	w9, 0x9e14 <generic_tracepoint_filter+0x2294>
+    9d24:      	ldr	w10, [x20, #0x44]
+    9d28:      	cmp	w9, w10
+    9d2c:      	b.eq	0x9e1c <generic_tracepoint_filter+0x229c>
+    9d30:      	add	w9, w19, #0xc
+    9d34:      	mov	w10, #0x1               // =1
+    9d38:      	str	x10, [x8]
+    9d3c:      	and	x8, x9, #0x3ff
+    9d40:      	ldr	w8, [x8, x22]
+    9d44:      	cmp	w8, #0x4
+    9d48:      	b.ne	0x9d74 <generic_tracepoint_filter+0x21f4>
+    9d4c:      	ldr	x9, [x20, #0x5eb8]
+    9d50:      	mov	w8, #0x5eb8             // =24248
+    9d54:      	add	x8, x20, x8
+    9d58:      	and	x9, x9, #0x1f
+    9d5c:      	add	x8, x8, x9
+    9d60:      	mov	w9, #0x1                // =1
+    9d64:      	strb	w9, [x8, #0x9]
+    9d68:      	strb	w9, [x29, #0x20]
+    9d6c:      	strb	w9, [x29]
+    9d70:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9d74:      	add	w8, w9, #0x4
+    9d78:      	and	x8, x8, #0x3ff
+    9d7c:      	add	x8, x8, x22
+    9d80:      	ldp	w23, w19, [x8]
+    9d84:      	ldr	w24, [x8, #0x8]
+    9d88:      	ldur	x22, [x8, #0xc]
+    9d8c:      	bl	0x9d8c <generic_tracepoint_filter+0x220c>
+		0000000000009d8c:  R_AARCH64_CALL26	bpf_get_current_pid_tgid
+    9d90:      	lsr	x8, x0, #32
+    9d94:      	adrp	x0, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009d94:  R_AARCH64_ADR_GOT_PAGE	execve_map
+    9d98:      	add	x1, sp, #0x60
+    9d9c:      	str	w8, [sp, #0x60]
+    9da0:      	ldr	x0, [x0]
+		0000000000009da0:  R_AARCH64_LD64_GOT_LO12_NC	execve_map
+    9da4:      	bl	0x9da4 <generic_tracepoint_filter+0x2224>
+		0000000000009da4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    9da8:      	cbz	x0, 0x9e1c <generic_tracepoint_filter+0x229c>
+    9dac:      	cmp	w23, #0x2
+    9db0:      	cbz	w24, 0x9dc8 <generic_tracepoint_filter+0x2248>
+    9db4:      	b.hi	0x9e1c <generic_tracepoint_filter+0x229c>
+    9db8:      	ldr	w8, [x20, #0x44]
+    9dbc:      	cmp	w8, w24
+    9dc0:      	b.ne	0x9dcc <generic_tracepoint_filter+0x224c>
+    9dc4:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9dc8:      	b.hi	0x9e1c <generic_tracepoint_filter+0x229c>
+    9dcc:      	add	x9, x20, #0x48
+    9dd0:      	add	x8, x0, x23, lsl #3
+    9dd4:      	lsl	x10, x23, #3
+    9dd8:      	ldr	x8, [x8, #0x50]
+    9ddc:      	ldr	x9, [x9, x10]
+    9de0:      	eor	x10, x9, x8
+    9de4:      	tst	x10, x22
+    9de8:      	b.eq	0x9df8 <generic_tracepoint_filter+0x2278>
+    9dec:      	cmp	w19, #0x5
+    9df0:      	b.eq	0x9e08 <generic_tracepoint_filter+0x2288>
+    9df4:      	b	0x9e1c <generic_tracepoint_filter+0x229c>
+    9df8:      	cmp	x8, x9
+    9dfc:      	b.eq	0x9e1c <generic_tracepoint_filter+0x229c>
+    9e00:      	cmp	w19, #0x6
+    9e04:      	b.ne	0x9e1c <generic_tracepoint_filter+0x229c>
+    9e08:      	mov	w8, #0x1                // =1
+    9e0c:      	str	x8, [x20, #0x5ef0]
+    9e10:      	b	0x9d4c <generic_tracepoint_filter+0x21cc>
+    9e14:      	mov	w9, #0x1                // =1
+    9e18:      	str	x9, [x8]
+    9e1c:      	ldr	x8, [x20, #0x5eb8]
+    9e20:      	ldr	x9, [sp, #0x30]
+    9e24:      	add	x8, x8, #0x1
+    9e28:      	cmp	x8, x9
+    9e2c:      	str	x8, [x20, #0x5eb8]
+    9e30:      	b.ls	0x9e88 <generic_tracepoint_filter+0x2308>
+    9e34:      	ldr	w8, [x21]
+    9e38:      	ldr	x23, [sp, #0x40]
+    9e3c:      	str	w8, [x20, #0x10]
+    9e40:      	ldr	x8, [x21, #0x8]
+    9e44:      	str	x8, [x20, #0x18]
+    9e48:      	ldrb	w8, [x29]
+    9e4c:      	cbz	w8, 0x9e64 <generic_tracepoint_filter+0x22e4>
+    9e50:      	adrp	x1, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009e50:  R_AARCH64_ADR_GOT_PAGE	tp_calls
+    9e54:      	mov	x0, x23
+    9e58:      	mov	w2, #0x1                // =1
+    9e5c:      	ldr	x1, [x1]
+		0000000000009e5c:  R_AARCH64_LD64_GOT_LO12_NC	tp_calls
+    9e60:      	bl	0x9e60 <generic_tracepoint_filter+0x22e0>
+		0000000000009e60:  R_AARCH64_CALL26	bpf_tail_call
+    9e64:      	ldp	x20, x19, [sp, #0x110]
+    9e68:      	mov	w0, wzr
+    9e6c:      	ldr	x29, [sp, #0xc0]
+    9e70:      	ldp	x22, x21, [sp, #0x100]
+    9e74:      	ldp	x24, x23, [sp, #0xf0]
+    9e78:      	ldp	x27, x25, [sp, #0xe0]
+    9e7c:      	ldp	x30, x28, [sp, #0xd0]
+    9e80:      	add	sp, sp, #0x120
+    9e84:      	ret
+    9e88:      	adrp	x1, 0x9000 <generic_tracepoint_filter+0x1480>
+		0000000000009e88:  R_AARCH64_ADR_GOT_PAGE	tp_calls
+    9e8c:      	mov	w2, #0x2                // =2
+    9e90:      	ldr	x1, [x1]
+		0000000000009e90:  R_AARCH64_LD64_GOT_LO12_NC	tp_calls
+    9e94:      	ldr	x0, [sp, #0x40]
+    9e98:      	b	0x9e60 <generic_tracepoint_filter+0x22e0>
+    9e9c:      	ldr	w9, [x2, w8, uxtw]
+    9ea0:      	str	w9, [x0, w8, uxtw]
+    9ea4:      	orr	w8, w8, #0x4
+    9ea8:      	tbz	w28, #0x1, 0x929c <generic_tracepoint_filter+0x171c>
+    9eac:      	ldrh	w9, [x2, w8, uxtw]
+    9eb0:      	strh	w9, [x0, w8, uxtw]
+    9eb4:      	add	w8, w8, #0x2
+    9eb8:      	ldr	x1, [sp, #0x38]
+    9ebc:      	tbnz	w28, #0x0, 0x92a4 <generic_tracepoint_filter+0x1724>
+    9ec0:      	b	0x92ac <generic_tracepoint_filter+0x172c>
+    9ec4:      	nop
+    9ec8:      	nop
+    9ecc:      	nop

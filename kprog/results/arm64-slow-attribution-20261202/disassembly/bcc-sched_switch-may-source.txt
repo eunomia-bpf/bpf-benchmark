@@ -1,0 +1,15 @@
+
+/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/bcc/runqlat.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000460 <sched_switch>:
+     460:      	str	x30, [sp, #-0x10]!
+     464:      	ldp	x8, x1, [x0, #0x8]
+     468:      	mov	x0, x8
+     46c:      	bl	0x46c <sched_switch+0xc>
+		000000000000046c:  R_AARCH64_CALL26	.text
+     470:      	mov	w0, wzr
+     474:      	ldr	x30, [sp], #0x10
+     478:      	ret
+     47c:      	udf	#0x0
