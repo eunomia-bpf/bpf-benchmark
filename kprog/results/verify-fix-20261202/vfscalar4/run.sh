@@ -20,4 +20,17 @@ verify)
     REQ="$2" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS="$5" VCPUS=4 MEM=4G \
         sh kprog/verify/run_guest.sh 3 "$R/$3" "$R/$4" < /dev/null
     ;;
+all)
+    python3 kprog/results/verify-fix-20261202/vfscalar4/prepare.py < /dev/null
+    bash "$0" generate "$R/missing.tsv" gen-all
+    bash "$0" verify "$R/part0.tsv" gen-all v-all0 8-11 > "$R/v-all0.log" 2>&1 &
+    p0=$!
+    bash "$0" verify "$R/part1.tsv" gen-all v-all1 12-15 > "$R/v-all1.log" 2>&1 &
+    p1=$!
+    rc=0
+    wait "$p0" || rc=$?
+    wait "$p1" || rc=$?
+    echo "$rc" > "$R/all.rc"
+    exit "$rc"
+    ;;
 esac
