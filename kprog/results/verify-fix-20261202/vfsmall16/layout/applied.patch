@@ -1,0 +1,63 @@
+--- a/kprog/x86/whole_word_spills.py
++++ b/kprog/x86/whole_word_spills.py
+@@ -283,12 +283,60 @@
+     return head+'body:             |'+body, narrowed
+ 
+ 
++def prefer_loop_exit_fallthrough(document):
++    """Invert exit tests so the exiting path is visited before a continuation."""
++    head, body = document.split('body:             |', 1)
++    blocks = machine_blocks(body)
++    def reachable(start):
++        seen, pending = set(), [start]
++        while pending:
++            number = pending.pop()
++            if number in seen:
++                continue
++            seen.add(number)
++            pending.extend(blocks[number]['successors'])
++        return seen
++    reach = {number: reachable(number) for number in blocks}
++    changes = []
++    inverse = {'JEQ': 'JNE', 'JNE': 'JEQ', 'JGT': 'JLE', 'JLE': 'JGT',
++               'JGE': 'JLT', 'JLT': 'JGE', 'JSGT': 'JSLE', 'JSLE': 'JSGT',
++               'JSGE': 'JSLT', 'JSLT': 'JSGE'}
++    for number, block in blocks.items():
++        component = {n for n in reach[number] if number in reach[n]}
++        if len(component) < 2:
++            continue
++        lines = block['lines']
++        instructions = [i for i, line in enumerate(lines) if line.strip() and
++                        not line.lstrip().startswith(('DBG_', 'successors:', 'liveins:'))]
++        if len(instructions) < 2:
++            continue
++        conditional, jump = instructions[-2:]
++        match = re.fullmatch(r'(\s*)(J[A-Z]+)(_r[ir](?:_32)?)( .*?, )%bb\.(\d+)(.*)', lines[conditional])
++        other = re.fullmatch(r'\s*JMP %bb\.(\d+)(.*)', lines[jump])
++        if not match or not other or match[2] not in inverse:
++            continue
++        exiting, continuing = int(match[5]), int(other[1])
++        if exiting in component or continuing not in component:
++            continue
++        lines[conditional] = (match[1]+inverse[match[2]]+match[3]+match[4]+
++                              '%bb.'+str(continuing)+match[6])
++        lines[jump] = '    JMP %bb.'+str(exiting)+other[2]
++        changes.append(dict(block=number, exiting=exiting, continuing=continuing))
++    if not changes:
++        return document, changes
++    return head+'body:             |\n'+'\n'.join(
++        b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
++
++
+ def automatic(path, normalizations=None):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+         if 'body:             |' not in document:
+             continue
++        document, layout = prefer_loop_exit_fallthrough(document)
++        if normalizations is not None and layout:
++            normalizations.append(dict(document=index, loop_exit_layout=layout))
+         document, dead_addresses = remove_dead_frame_addresses(document)
+         if normalizations is not None and dead_addresses:
+             normalizations.append(dict(document=index, dead_frame_addresses=dead_addresses))

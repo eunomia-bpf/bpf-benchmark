@@ -1,0 +1,65 @@
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1,6 +1,7 @@
+ // Express the simulator's existing packet length predicates as pointer bounds
+ // for the stock BPF backend/verifier. This changes no application predicate.
+ #include "llvm/Analysis/ValueTracking.h"
++#include "llvm/Analysis/LoopInfo.h"
+ #include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+ #include "llvm/ADT/SetVector.h"
+@@ -1162,6 +1163,40 @@
+   }
+   return predicate;
+ }
++// Preserve a loop exit's equality test while placing its exiting edge on
++// fallthrough. An asm-goto comparison keeps ordinary block placement from
++// reversing that choice; both original successors and operand bits remain.
++static unsigned lower_loop_exit_fallthrough(Module &module) {
++  unsigned count=0;
++  for (auto &function:module) {
++    if (function.isDeclaration()) continue;
++    DominatorTree dominators(function);
++    LoopInfo loops(dominators);
++    for (auto &block:function) {
++      auto *loop=loops.getLoopFor(&block);
++      auto *branch=dyn_cast<BranchInst>(block.getTerminator());
++      if (!loop || !branch || !branch->isConditional()) continue;
++      bool first=loop->contains(branch->getSuccessor(0));
++      bool second=loop->contains(branch->getSuccessor(1));
++      auto *compare=dyn_cast<ICmpInst>(branch->getCondition());
++      if (first==second || !compare || !compare->isEquality()) continue;
++      auto *type=compare->getOperand(0)->getType();
++      if (!type->isIntegerTy(32) && !type->isIntegerTy(64) && !type->isPointerTy()) continue;
++      auto predicate=first?compare->getPredicate():compare->getInversePredicate();
++      std::string text=std::string("if $0 ")+(predicate==ICmpInst::ICMP_EQ?"==":"!=")+" $1 goto ${2:l}";
++      auto *signature=FunctionType::get(Type::getVoidTy(module.getContext()),{type,type},false);
++      auto *assembly=InlineAsm::get(signature,text,type->isIntegerTy(32)?"w,w,!i":"r,r,!i",true);
++      IRBuilder<> builder(branch);builder.SetCurrentDebugLocation(branch->getDebugLoc());
++      builder.CreateCallBr(assembly,branch->getSuccessor(first?1:0),
++          {branch->getSuccessor(first?0:1)}, {compare->getOperand(0),compare->getOperand(1)});
++      branch->eraseFromParent();
++      if (compare->use_empty()) compare->eraseFromParent();
++      ++count;
++    }
++  }
++  return count;
++}
++
+ int main(int argc,char **argv) {
+   cl::ParseCommandLineOptions(argc,argv);
+   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(Input,error,context);
+@@ -1278,11 +1313,13 @@
+   unsigned pointer_differences=anchor_pointer_differences(*module);
+   unsigned high_masks=widen_high_mask_compares(*module);
+   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
++  unsigned loop_exits=lower_loop_exit_fallthrough(*module);
+   if (verifyModule(*module,&errs())) return 1;
+   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
+   if (ec) { errs()<<ec.message()<<'\n';return 1; }
+   WriteBitcodeToFile(*module,output.os());output.keep();output.os().flush();
+   if (output.os().has_error()) { errs()<<"write packet bounds IR failed\n";return 1; }
++  errs()<<"loop exit fallthroughs lowered="<<loop_exits<<'\n';
+   errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
+   errs()<<"packet length predicates lowered="<<count<<'\n';
+   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';

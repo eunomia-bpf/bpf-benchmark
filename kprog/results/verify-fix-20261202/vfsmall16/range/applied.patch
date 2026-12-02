@@ -1,0 +1,90 @@
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1,6 +1,7 @@
+ // Express the simulator's existing packet length predicates as pointer bounds
+ // for the stock BPF backend/verifier. This changes no application predicate.
+ #include "llvm/Analysis/ValueTracking.h"
++#include "llvm/Analysis/LoopInfo.h"
+ #include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+ #include "llvm/ADT/SetVector.h"
+@@ -1162,6 +1163,65 @@
+   }
+   return predicate;
+ }
++// A unit induction starting below its constant exit reaches the bound before
++// wrapping. Preserve its equality exit using the equivalent interval test.
++static unsigned expose_unit_loop_ranges(Module &module) {
++  unsigned changed=0;
++  for (auto &function:module) {
++    if (function.isDeclaration()) continue;
++    DominatorTree tree(function);
++    LoopInfo loops(tree);
++    for (auto &block:function) {
++      auto *loop=loops.getLoopFor(&block);
++      auto *branch=dyn_cast<BranchInst>(block.getTerminator());
++      if (!loop || !branch || !branch->isConditional()) continue;
++      auto *test=dyn_cast<ICmpInst>(branch->getCondition());
++      if (!test || !test->isEquality()) continue;
++      bool first=loop->contains(branch->getSuccessor(0));
++      bool second=loop->contains(branch->getSuccessor(1));
++      if (first==second) continue;
++      auto *value=test->getOperand(0);
++      auto *limit=dyn_cast<Constant>(test->getOperand(1));
++      if (!limit) continue;
++      if (auto *conversion=dyn_cast<IntToPtrInst>(value)) {
++        value=conversion->getOperand(0);
++        auto *expression=dyn_cast<ConstantExpr>(limit);
++        if (!expression || expression->getOpcode()!=Instruction::IntToPtr) continue;
++        limit=cast<Constant>(expression->getOperand(0));
++      }
++      auto *bound=dyn_cast<ConstantInt>(limit);
++      auto *step=dyn_cast<BinaryOperator>(value);
++      if (!bound || !step || step->getOpcode()!=Instruction::Add ||
++          !step->getType()->isIntegerTy() || bound->getType()!=step->getType()) continue;
++      auto *phi=dyn_cast<PHINode>(step->getOperand(0));
++      auto *one=dyn_cast<ConstantInt>(step->getOperand(1));
++      if (!phi || !one || !one->isOne() || phi->getParent()!=loop->getHeader() ||
++          phi->getNumIncomingValues()!=2 || bound->getValue().isNegative() ||
++          bound->isZero()) continue;
++      ConstantInt *start=nullptr;
++      BasicBlock *latch=nullptr;
++      bool valid=true;
++      for (unsigned i=0;i<2;++i) {
++        auto *predecessor=phi->getIncomingBlock(i);
++        if (loop->contains(predecessor)) {
++          if (phi->getIncomingValue(i)!=step || latch) {valid=false;break;}
++          latch=predecessor;
++        } else start=dyn_cast<ConstantInt>(phi->getIncomingValue(i));
++      }
++      if (!valid || !start || !latch || start->getValue().uge(bound->getValue()) ||
++          !tree.dominates(BasicBlockEdge(&block,branch->getSuccessor(first?0:1)),latch)) continue;
++      bool exits_on_equal=(test->getPredicate()==ICmpInst::ICMP_EQ)==!first;
++      if (!exits_on_equal) continue;
++      IRBuilder<> builder(test);
++      auto predicate=test->getPredicate()==ICmpInst::ICMP_EQ?ICmpInst::ICMP_UGE:ICmpInst::ICMP_ULT;
++      test->replaceAllUsesWith(builder.CreateICmp(predicate,step,bound));
++      test->eraseFromParent();
++      ++changed;
++    }
++  }
++  return changed;
++}
++
+ int main(int argc,char **argv) {
+   cl::ParseCommandLineOptions(argc,argv);
+   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(Input,error,context);
+@@ -1278,11 +1338,13 @@
+   unsigned pointer_differences=anchor_pointer_differences(*module);
+   unsigned high_masks=widen_high_mask_compares(*module);
+   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
++  unsigned unit_loops=expose_unit_loop_ranges(*module);
+   if (verifyModule(*module,&errs())) return 1;
+   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
+   if (ec) { errs()<<ec.message()<<'\n';return 1; }
+   WriteBitcodeToFile(*module,output.os());output.keep();output.os().flush();
+   if (output.os().has_error()) { errs()<<"write packet bounds IR failed\n";return 1; }
++  errs()<<"unit loop ranges exposed="<<unit_loops<<'\n';
+   errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
+   errs()<<"packet length predicates lowered="<<count<<'\n';
+   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';
