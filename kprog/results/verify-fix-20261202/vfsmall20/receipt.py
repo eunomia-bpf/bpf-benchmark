@@ -10,8 +10,21 @@ if phase=='baseline':
     assert len(rows)==388
     for r in rows:
         r['status']=r['after_status'] if r['after_status']!='pending' else r['before_status']
+    if os.environ.get('READSET_CASE')=='indexed':
+        completed={r['key']:r for r in json.loads((D.parent/'programs.json').read_text())}
+        first=V.parent/'readset'
+        commit=(first/'production-commit.txt').read_text().strip()
+        for r in rows:
+            key=r['run']+'-'+r['post']
+            if key in completed:
+                r.update(status=completed[key]['status'],after_status=completed[key]['status'],
+                    generator_commit=commit,generator_matches=commit,
+                    generation=str(first/'gen'/key/'gen.json'),verdict=str(first/'verdicts'/(key+'.json')))
     (V/'baseline.json').write_text(json.dumps(rows,indent=2)+'\n')
     shutil.copyfile(source,V/'baseline-programs.tsv')
+    if os.environ.get('READSET_CASE')=='indexed':
+        with (V/'baseline-programs.tsv').open('w') as f:
+            writer=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='	');writer.writeheader();writer.writerows(rows)
     requests=Path('/workspaces/kprog-raw/verify-separate-20261201/requests.tsv').read_text().splitlines(True)
     requests=[r for r in requests if r.split('\t')[3]]
     names={'kernel_write_magic_return','vfs_write_magic_return','vfs_writev_magic_return'} if os.environ.get('READSET_CASE')=='indexed' else {'trace_security_socket_accept','cgroup_bpf_run_filter_skb'}
