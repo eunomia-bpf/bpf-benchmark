@@ -1,0 +1,37 @@
+[
+  {
+    "run": "x86_kvm_corpus_20261201_164031_677736",
+    "app": "tetragon",
+    "post": "post-FxkVRC",
+    "entry": "execve_map_update",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "ab9ab7d19b65947651698b15e08a43c21dd0b69a9ef2fa62b777e41240ff9318",
+    "B_sha256": "59e7415b26b94104a52768032d6e8f8fd538d5470693fffbd910195172e9fcf0",
+    "provenance": {
+      "source_parent": "eccb91f6318a808f7ff5b54af03be944a5e7d9aa",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "1940739590038e46e242456552997d2bfa9ab6fd2ba00512e39fd56d8b506c89",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/rotate.patch"
+    },
+    "last_checker_lines": [
+      "--- stdout",
+      "--- stderr",
+      "refused: service simulator verification failed before native compilation: No space left on device",
+      "verification time 2649495 usec",
+      "stack depth 16",
+      "processed 2162871 insns (limit 16777216) max_states_per_insn 11 total_states 75571 peak_states 10096 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-FxkVRC",
+      "entry": "execve_map_update",
+      "status": "generated",
+      "seconds": 1.1,
+      "error": "",
+      "error_head": ""
+    }
+  }
+]

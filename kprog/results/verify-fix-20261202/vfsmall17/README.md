@@ -25,3 +25,10 @@ per-program verdicts and complete checker logs. Raw outputs remain at
 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.
 counts.tsv retains vfsmall13's complete 388-program census: 95 accepted.
 Both columns retain that census after this restored trial.
+
+The inherited branch-free rotate and loop-layout B returned ENOSPC with the
+16 MiB loader log. Its retained summary reports 2,162,871 processed instructions,
+16 bytes of stack, 75,571 total states and 10,096 peak states. Its host oracle
+passed 20,320 cases. rotate-enospc/ preserves this attempt and its restored patch.
+The verification utility's separate log-capacity change and 388-control comparison
+are recorded in log-capacity/, including the committed tool version.
