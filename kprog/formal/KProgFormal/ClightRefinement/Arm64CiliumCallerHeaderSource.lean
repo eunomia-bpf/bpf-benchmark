@@ -116,15 +116,19 @@ theorem source_values {m : CC.Mem} (sources : Sources m) (le : CC.TempEnv) (befo
     ∀ i : Fin 12,CC.doEvalExpr ge (allocation m).1 le before (rhs i) =
       some (.Vptr (sources.block i) 0) := by
   intro i
-  unfold rhs
-  cases address : (declaration i).address with
-  | true =>
-    simp only [address,ite_true,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,sources.binding i,ite_true]
-    rfl
-  | false =>
-    have mode := source_modes i address
-    simp only [address,Bool.false_eq_true,ite_false,CC.doEvalExpr,CC.lvalOfVar,sources.binding i,ite_true,CC.doDerefLoc,mode]
-    rfl
+  have evaluate (env : CC.Env)
+      (binding : env.get (declaration i).sourceName = some (sources.block i,(declaration i).sourceType)) :
+      CC.doEvalExpr ge env le before (rhs i) = some (.Vptr (sources.block i) 0) := by
+    unfold rhs
+    cases address : (declaration i).address with
+    | true =>
+      simp only [address,ite_true,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,ite_true]
+      rfl
+    | false =>
+      have mode := source_modes i address
+      simp only [address,Bool.false_eq_true,ite_false,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,CC.doDerefLoc,mode]
+      rfl
+  exact evaluate (allocation m).1 (sources.binding i)
 
 def pointerOffset (i : Fin 12) : CC.Integers.Ptrofs :=
   CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (8*(i.val : Int)))
@@ -136,10 +140,12 @@ theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (bef
     ∀ i : Fin 12,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
       some (header.block,pointerOffset i,.Full) := by
   intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
-  simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
-    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i,pointerOffset]
+  have evaluate (env : CC.Env)
+      (bound : env.get ___a64_entry = some (header.block,.Tstruct _kprog_arm64_entry CC.noattr)) :
+      CC.doEvalLvalue ge env le before (lhs i) = some (header.block,pointerOffset i,.Full) := by
+    simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
+      CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i,pointerOffset]
+  exact evaluate (allocation m).1 header.binding
 
 theorem modes (block : CC.Block) (before : CC.Mem) : ∀ i : Fin 12,
     CC.accessMode (declaration i).ty = .By_value .Mint64 ∧
