@@ -1,0 +1,14 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 594b40fec8..80658121cf 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -283,7 +283,8 @@ static volatile union {
+ #ifdef ARM64_SIM_STACK_POINTER_WORDS
+ #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
+ #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
+-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
++/* A pointer tag is installed only after its representative is stored. */
++#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I);
+ #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
+ #define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) \
+     if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(I) = __a64_sv_value;
