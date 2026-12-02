@@ -1,4 +1,4 @@
-import KProgFormal.Clight.Arm64CiliumCaller
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkSource
 import KProgFormal.ClightRefinement.Arm64Producer
 
 set_option Elab.async false
@@ -6,11 +6,6 @@ set_option Elab.async false
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerLink
 open Arm64CiliumCallerUnit
 
-
-noncomputable def procedure : CC.Function := f_trusted_arm64_arm64_sim_xdp
-noncomputable def ge : CC.CGenv := prog.globalenv
-noncomputable def label : CC.Ident := _arm64_l_54
-noncomputable def token : BitVec 64 := 88#64
 
 theorem label_present :
     (CC.findLabel label procedure.fn_body .Kstop).isSome = true := by decide +kernel
