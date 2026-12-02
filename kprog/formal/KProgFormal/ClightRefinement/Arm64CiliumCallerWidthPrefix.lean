@@ -66,16 +66,32 @@ theorem call_ready_in (world : CC.CGenv)
       (.State procedure Arm64CiliumCallerVectorPointerLoopSource.after k (allocation m).1 le memory)
       (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (callContinuation (m := m) le k) memory) := by
   obtain ⟨block,symbol,function⟩ := lookup
-  apply internalRun_of_steps
-  all_goals
-    simp [source,loop,body,call_source,steps,InternalPath,InternalState,CC.doStep,
-      CC.doEvalExpr,CC.doEvalExprlist,CC.typeof,CC.Cop.classifyFun,CC.lvalOfVar,
-      unshadowed m,symbol,function,CC.doDerefLoc,CC.accessMode,CC.Genv.findFunct,
-      callContinuation,continuation,CC.typeOfFundef,CC.typeOfFunction,CC.typeOfParams,
-      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
-      f_arm64_width_effective,CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,
-      CC.Integers.MI.eq,CC.Integers.MI.zero,
-      CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
+  have fn : CC.EvalExpr world (allocation m).1 le memory
+      (.Evar _arm64_width_effective (.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+      (.Vptr block 0) :=
+    .Elvalue _ block 0 .Full (.Vptr block 0)
+      (.Evar_global _arm64_width_effective block _ (unshadowed m) symbol) (.reference rfl)
+  have args : CC.EvalExprlist world (allocation m).1 le memory
+      [.Econst_int (8#32) CC.tuint] [CC.tuchar] [.Vint (8#32)] :=
+    .cons _ _ _ _ _ _ _ (.Econst_int (8#32) CC.tuint) rfl .nil
+  have callStep : CC.Step2 world
+      (.State procedure widthCall (continuation k) (allocation m).1 le memory) CC.E0
+      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)]
+        (callContinuation (m := m) le k) memory) := by
+    rw [call_source]
+    exact CC.Step.call procedure (some _t'133) _ _ (continuation k) (allocation m).1 le memory
+      [CC.tuchar] CC.tuchar CC.cc_default (.Vptr block 0) [.Vint (8#32)]
+      (.Internal f_arm64_width_effective) rfl fn args function rfl
+  rw [source]
+  exact .step trivial (CC.Step.seq procedure _ rest k (allocation m).1 le memory)
+    (.step trivial (CC.Step.label procedure _arm64_l_0 loop (.Kseq rest k) (allocation m).1 le memory)
+      (.step trivial (CC.Step.loop procedure body .Sbreak (.Kseq rest k) (allocation m).1 le memory)
+        (.step trivial (CC.Step.seq procedure (.Ssequence widthCall setWidth) next
+          (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 le memory)
+          (.step trivial (CC.Step.seq procedure widthCall setWidth
+            (.Kseq next (.Kloop1 body .Sbreak (.Kseq rest k))) (allocation m).1 le memory)
+            (.step trivial callStep (.refl _))))))
+
 
 /-- Keep the original exported-world call interface as an instance. -/
 theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
@@ -117,12 +133,24 @@ private theorem leave_in (world : CC.CGenv) {m memory : CC.Mem} (le : CC.TempEnv
     InternalRun world 4
       (.Returnstate (.Vint (8#32)) (callContinuation (m := m) le k) memory)
       (.State procedure next (.Kloop1 body .Sbreak (.Kseq rest k)) (allocation m).1 (resultEnv le) memory) := by
-  apply internalRun_of_steps
-  all_goals
-    simp [steps,InternalPath,InternalState,CC.doStep,callContinuation,continuation,CC.callCont,
-      CC.setOpttemp,setWidth,resultEnv,CC.doEvalExpr,CC.typeof,CC.PTree.gss,
-      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
-      CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
+  let updated := le.set _t'133 (.Vint (8#32))
+  have evaluated : CC.EvalExpr world (allocation m).1 updated memory
+      (.Ecast (.Etempvar _t'133 CC.tuchar) CC.tuchar) (.Vint (8#32)) :=
+    .Ecast _ _ _ _ (.Etempvar _t'133 CC.tuchar (.Vint (8#32)) (CC.PTree.gss _ _ _)) rfl
+  have setStep : CC.Step2 world
+      (.State procedure setWidth (.Kseq next (.Kloop1 body .Sbreak (.Kseq rest k)))
+        (allocation m).1 updated memory) CC.E0
+      (.State procedure .Sskip (.Kseq next (.Kloop1 body .Sbreak (.Kseq rest k)))
+        (allocation m).1 (resultEnv le) memory) :=
+    CC.Step.set procedure ___a64_l_width _ _ (allocation m).1 updated memory (.Vint (8#32)) evaluated
+  exact .step trivial
+    (CC.Step.returnstate (.Vint (8#32)) (some _t'133) procedure (allocation m).1 le (continuation k) memory)
+    (.step trivial (CC.Step.skip_seq procedure setWidth
+      (.Kseq next (.Kloop1 body .Sbreak (.Kseq rest k))) (allocation m).1 updated memory)
+      (.step trivial setStep
+        (.step trivial (CC.Step.skip_seq procedure next (.Kloop1 body .Sbreak (.Kseq rest k))
+          (allocation m).1 (resultEnv le) memory) (.refl _))))
+
 
 /-- Six prefix steps, six actual helper steps and four return/set steps preserve the whole heap. -/
 theorem execute_in (world : CC.CGenv)
