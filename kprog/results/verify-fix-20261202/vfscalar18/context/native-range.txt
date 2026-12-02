@@ -1,0 +1,62 @@
+    7bfb: 48 89 c6                     	mov	rsi, rax
+    7bfe: e8 00 00 00 00               	call	0x7c03 <generic_kprobe_actions+0x53>
+		0000000000007bff:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    7c03: 48 85 c0                     	test	rax, rax
+    7c06: 0f 84 c5 00 00 00            	je	0x7cd1 <generic_kprobe_actions+0x121>
+    7c0c: 44 89 f1                     	mov	ecx, r14d
+    7c0f: 81 e1 ff 07 00 00            	and	ecx, 0x7ff
+    7c15: 44 03 34 08                  	add	r14d, dword ptr [rax + rcx]
+    7c19: 41 81 e6 ff 07 00 00         	and	r14d, 0x7ff
+    7c20: 49 01 c6                     	add	r14, rax
+    7c23: c6 44 24 07 01               	mov	byte ptr [rsp + 0x7], 0x1
+    7c28: c7 44 24 0c 00 00 00 00      	mov	dword ptr [rsp + 0xc], 0x0
+    7c30: 48 8b 3d 00 00 00 00         	mov	rdi, qword ptr [rip]    # 0x7c37 <generic_kprobe_actions+0x87>
+		0000000000007c33:  R_X86_64_REX_GOTPCRELX	policy_conf-0x4
+    7c37: 48 8d 74 24 0c               	lea	rsi, [rsp + 0xc]
+    7c3c: e8 00 00 00 00               	call	0x7c41 <generic_kprobe_actions+0x91>
+		0000000000007c3d:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    7c41: 48 85 c0                     	test	rax, rax
+    7c44: 74 0e                        	je	0x7c54 <generic_kprobe_actions+0xa4>
+    7c46: 80 38 00                     	cmp	byte ptr [rax], 0x0
+    7c49: 0f 94 c0                     	sete	al
+    7c4c: 41 83 3e 05                  	cmp	dword ptr [r14], 0x5
+    7c50: 73 0a                        	jae	0x7c5c <generic_kprobe_actions+0xac>
+    7c52: eb 62                        	jmp	0x7cb6 <generic_kprobe_actions+0x106>
+    7c54: b0 01                        	mov	al, 0x1
+    7c56: 41 83 3e 05                  	cmp	dword ptr [r14], 0x5
+    7c5a: 72 5a                        	jb	0x7cb6 <generic_kprobe_actions+0x106>
+    7c5c: 0f b6 e8                     	movzx	ebp, al
+    7c5f: 48 8d 4c 24 07               	lea	rcx, [rsp + 0x7]
+    7c64: 48 89 df                     	mov	rdi, rbx
+    7c67: 31 f6                        	xor	esi, esi
+    7c69: 4c 89 f2                     	mov	rdx, r14
+    7c6c: 41 89 e8                     	mov	r8d, ebp
+    7c6f: e8 00 00 00 00               	call	0x7c74 <generic_kprobe_actions+0xc4>
+		0000000000007c70:  R_X86_64_PLT32	.text+0x2cbc
+		0000000000002e65:  R_X86_64_PLT32	bpf_map_update_elem-0x4
+    2e69: e9 78 0b 00 00               	jmp	0x39e6 <do_action+0xd26>
+    2e6e: 41 83 fc 0c                  	cmp	r12d, 0xc
+    2e72: 0f 84 e4 03 00 00            	je	0x325c <do_action+0x59c>
+    2e78: 41 83 fc 0d                  	cmp	r12d, 0xd
+    2e7c: 0f 84 c7 02 00 00            	je	0x3149 <do_action+0x489>
+    2e82: 41 83 fc 0e                  	cmp	r12d, 0xe
+    2e86: 0f 85 5a 0b 00 00            	jne	0x39e6 <do_action+0xd26>
+    2e8c: 41 83 c6 02                  	add	r14d, 0x2
+    2e90: 44 0f b6 ed                  	movzx	r13d, bpl
+    2e94: 49 83 f5 09                  	xor	r13, 0x9
+    2e98: e9 a7 02 00 00               	jmp	0x3144 <do_action+0x484>
+    2e9d: bf 09 00 00 00               	mov	edi, 0x9
+		0000000000003444:  R_X86_64_PLT32	bpf_map_update_elem-0x4
+    3448: 41 89 2f                     	mov	dword ptr [r15], ebp
+    344b: 41 bd 04 00 00 00            	mov	r13d, 0x4
+    3451: c7 04 24 00 00 00 00         	mov	dword ptr [rsp], 0x0
+    3458: 48 8b 3d 00 00 00 00         	mov	rdi, qword ptr [rip]    # 0x345f <do_action+0x79f>
+		000000000000345b:  R_X86_64_REX_GOTPCRELX	policy_stats-0x4
+    345f: 48 89 e6                     	mov	rsi, rsp
+    3462: e8 00 00 00 00               	call	0x3467 <do_action+0x7a7>
+		0000000000003463:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    3467: 48 85 c0                     	test	rax, rax
+    346a: 74 05                        	je	0x3471 <do_action+0x7b1>
+    346c: f0                           	lock
+    346d: 4a ff 04 e8                  	inc	qword ptr [rax + 8*r13]
+    3471: e9 70 05 00 00               	jmp	0x39e6 <do_action+0xd26>

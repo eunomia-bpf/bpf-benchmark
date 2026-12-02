@@ -1,0 +1,10 @@
+Native object e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d.
+P 0x7c49 SETE writes AL=0 or 1. The null lookup branch at 0x7c54 writes AL=1.
+P 0x7c5c zero-extends AL into EBP and 0x7c6c passes it as R8D to do_action.
+do_action saves R8D in EBP at 0x2cce. On its action-14 branch, 0x2e90
+zero-extends BPL into R13D, and 0x2e94 XORs R13 with 9. This index is 8 or 9.
+P 0x346d increments policy_stats[index], a value of ten 64-bit counters.
+The retained new-B log instead has R7=0..255 at B2664, computes XOR 9 at
+B2666, shifts that value by 3 at B7381 and refuses maximum offset 2040 at B7384.
+This boolean-range loss is a B representation issue. The record does not
+establish acceptance of the later context-helper path or classify it as fixed.

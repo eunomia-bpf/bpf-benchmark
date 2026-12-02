@@ -1,0 +1,273 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index da24addfa0..5ff6c74e71 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -18,7 +18,7 @@ import yaml
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
+ 
+-from x86_abi import check_definedness
++from x86_abi import check_definedness, TAG_SCALAR, TAG_ALL
+ import kfunc_codegen
+ from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
+                                  readonly_relocations, lower_relative_tables)
+@@ -1876,10 +1876,11 @@ def render_program(name: str, insns: list[NativeInsn],
+     native_return_sites = set()
+     return_sites_by_pc = {}
+     stack_value_offsets = set()
++    stack_value_tags = {}
+     stack_bytes = check_definedness(all_insns, targets, exit_addr,
+         sys.modules[__name__], return_sites=native_return_sites,
+         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
+-        packet_abi=kind != "raw")
++        packet_abi=kind != "raw", stack_value_tags=stack_value_tags)
+     if kind == "raw":
+         if not program_section:
+             raise ValueError("raw context requires its real BPF program section")
+@@ -1947,6 +1948,12 @@ def render_program(name: str, insns: list[NativeInsn],
+         if -stack_storage <= offset <= -8 and offset % 8 == 0)
+     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
+                  ' '.join(f'M({i})' for i in stack_value_words))
++    lines.extend(['#define X86_SIM_STACK_VALUE_QUAL_(I) X86_SIM_STACK_VALUE_QUAL_##I',
++                  '#define X86_SIM_STACK_VALUE_QUAL(I) X86_SIM_STACK_VALUE_QUAL_(I)'])
++    for i in stack_value_words:
++        tags = stack_value_tags.get(i * 8 - stack_storage, TAG_ALL)
++        qualifier = 'volatile' if tags & ~TAG_SCALAR else ''
++        lines.append(f'#define X86_SIM_STACK_VALUE_QUAL_{i} {qualifier}')
+     if original_source is not None:
+         lines.extend(['#define LICENSE __x86_original_license',
+                       f'#include {json.dumps(str(original_source.resolve()))}',
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 105836ae55..5799d74054 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -80,7 +80,8 @@ class CellTags:
+         return self.everything()
+ 
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
+-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True):
++                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True,
++                      stack_value_tags=None):
+     # The tags a stack cell may hold are a property of the whole program; rerun
+     # the dataflow until the tags stored anywhere stop growing.
+     stored = CellTags()
+@@ -89,6 +90,9 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
+         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+                                     stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi)
+         if grown.key() == stored.key():
++            if stack_value_tags is not None:
++                stack_value_tags.update({offset: stored.read(offset)
++                    for offset in range(-((extent + 7) // 8 * 8), 0, 8)})
+             return extent
+         stored = grown
+ 
+@@ -417,6 +421,9 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 else:
+                     opaque.pop(at + j, None)
+             pointers[at] = pointer
++            push_tags = loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0])
++            if stack_value_offsets is not None and size == 8 and push_tags & ~TAG_SCALAR:
++                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
+             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
+         elif op == 'pop':
+             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
+@@ -787,7 +794,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                                 elif origins:
+                                     for n in range(max(0, length - 7)):
+                                         saved[start + n] = None
+-                    if not copy_precise and (name == 'memcpy' or name in HELPER_COPY_SOURCES and
++                    # Copies into a known external destination create no private-stack facts.
++                    if not copy_precise and incoming.aliases[ri('rdi')[0]] is not False and (name == 'memcpy' or name in HELPER_COPY_SOURCES and
+                             incoming.tags[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] & TAG_STACK and
+                             incoming.aliases[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] is not False):
+                         # Cells copied out of the stack land at offsets no store named.
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 3ba23319d3..2050a40704 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1,6 +1,7 @@
+ // Express the simulator's existing packet length predicates as pointer bounds
+ // for the stock BPF backend/verifier. This changes no application predicate.
+ #include "llvm/Analysis/ValueTracking.h"
++#include "llvm/ADT/BitVector.h"
+ #include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+ #include "llvm/ADT/SetVector.h"
+@@ -1162,10 +1163,93 @@ static ICmpInst::Predicate ordered_boundary(ICmpInst *compare,DominatorTree &tre
+   }
+   return predicate;
+ }
++// Auxiliary pointer cells have no address visible to P or to a helper. Keep
++// every read and its reaching writes, and end a cell's storage lifetime when
++// no later read can observe it before the next complete write. The volatile
++// qualifier preserves verifier types; these private cells are not P memory.
++static unsigned shorten_auxiliary_cell_lifetimes(Module &module) {
++  unsigned removed=0;
++  for (auto &function:module) {
++    SmallPtrSet<AllocaInst *,32> named;
++    for (auto &instruction:instructions(function)) {
++      auto *debug=dyn_cast<DbgAssignIntrinsic>(&instruction);
++      if (!debug || !debug->getVariable()->getName().starts_with("__x86_stack_value_ptr_")) continue;
++      if (auto *slot=dyn_cast<AllocaInst>(debug->getAddress())) named.insert(slot);
++    }
++    DenseMap<AllocaInst *,unsigned> slots;
++    SmallVector<IntrinsicInst *,32> old_lifetimes;
++    for (auto *slot:named) {
++      if (!slot->getAllocatedType()->isPointerTy() || !slot->isStaticAlloca()) continue;
++      bool direct=true;
++      for (auto *user:slot->users()) {
++        if (auto *load=dyn_cast<LoadInst>(user)) {
++          if (load->getPointerOperand()==slot && load->getType()->isPointerTy() && !load->isAtomic()) continue;
++        } else if (auto *store=dyn_cast<StoreInst>(user)) {
++          if (store->getPointerOperand()==slot && store->getValueOperand()->getType()->isPointerTy() && !store->isAtomic()) continue;
++        } else if (auto *intrinsic=dyn_cast<IntrinsicInst>(user)) {
++          if (intrinsic->isLifetimeStartOrEnd() || isa<DbgVariableIntrinsic>(intrinsic)) continue;
++        }
++        direct=false;break;
++      }
++      if (direct) slots[slot]=slots.size();
++    }
++    if (slots.empty()) continue;
++    for (auto &[slot,index]:slots) for (auto *user:slot->users())
++      if (auto *intrinsic=dyn_cast<IntrinsicInst>(user); intrinsic && intrinsic->isLifetimeStartOrEnd()) old_lifetimes.push_back(intrinsic);
++    for (auto *intrinsic:old_lifetimes) intrinsic->eraseFromParent();
++    struct Live { BitVector use,defs,in,out; Live(unsigned size):use(size),defs(size),in(size),out(size) {} };
++    DenseMap<BasicBlock *,unsigned> numbers;
++    SmallVector<BasicBlock *,32> blocks;
++    std::vector<Live> facts;
++    for (auto &block:function) { numbers[&block]=blocks.size();blocks.push_back(&block);facts.emplace_back(slots.size()); }
++    auto cell=[&](Instruction &instruction) {
++      Value *pointer=nullptr;
++      if (auto *load=dyn_cast<LoadInst>(&instruction)) pointer=load->getPointerOperand();
++      else if (auto *store=dyn_cast<StoreInst>(&instruction)) pointer=store->getPointerOperand();
++      auto *allocation=dyn_cast_or_null<AllocaInst>(pointer);
++      auto found=slots.find(allocation);
++      return found==slots.end() ? -1 : int(found->second);
++    };
++    for (unsigned i=0;i<blocks.size();++i) for (auto &instruction:*blocks[i]) {
++      int slot=cell(instruction);if (slot<0) continue;
++      if (isa<StoreInst>(instruction)) facts[i].defs.set(slot);
++      else if (!facts[i].defs.test(slot)) facts[i].use.set(slot);
++    }
++    bool changed;
++    do {
++      changed=false;
++      for (unsigned i=blocks.size();i--;) {
++        BitVector out(slots.size());
++        for (auto *successor:successors(blocks[i])) out|=facts[numbers[successor]].in;
++        BitVector in=out;in.reset(facts[i].defs);in|=facts[i].use;
++        changed|=in!=facts[i].in || out!=facts[i].out;
++        facts[i].in=std::move(in);facts[i].out=std::move(out);
++      }
++    } while (changed);
++    for (unsigned i=0;i<blocks.size();++i) {
++      BitVector live=facts[i].out;
++      for (auto it=blocks[i]->rbegin();it!=blocks[i]->rend();) {
++        auto &instruction=*it++;int slot=cell(instruction);if (slot<0) continue;
++        if (auto *store=dyn_cast<StoreInst>(&instruction)) {
++          if (!live.test(slot)) { store->eraseFromParent();++removed; }
++          else { IRBuilder<> builder(store);builder.CreateLifetimeStart(store->getPointerOperand(),builder.getInt64(8)); }
++          live.reset(slot);
++        } else {
++          auto *load=cast<LoadInst>(&instruction);
++          if (!live.test(slot)) { IRBuilder<> builder(load->getNextNode());builder.CreateLifetimeEnd(load->getPointerOperand(),builder.getInt64(8)); }
++          live.set(slot);
++        }
++      }
++    }
++  }
++  return removed;
++}
++
+ int main(int argc,char **argv) {
+   cl::ParseCommandLineOptions(argc,argv);
+   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(Input,error,context);
+   if (!module) { error.print(argv[0],errs());return 1; }
++  unsigned auxiliary=shorten_auxiliary_cell_lifetimes(*module);
+   unsigned externs=restore_map_extern_debug_info(*module);
+   unsigned constants=fold_constant_identities(*module);
+   unsigned live_identities=normalize_live_integer_identities(*module);
+@@ -1283,6 +1367,7 @@ int main(int argc,char **argv) {
+   if (ec) { errs()<<ec.message()<<'\n';return 1; }
+   WriteBitcodeToFile(*module,output.os());output.keep();output.os().flush();
+   if (output.os().has_error()) { errs()<<"write packet bounds IR failed\n";return 1; }
++  errs()<<"dead auxiliary writes removed="<<auxiliary<<'\n';
+   errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
+   errs()<<"packet length predicates lowered="<<count<<'\n';
+   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 0fb33c178c..70a3809255 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -12,7 +12,7 @@
+ #endif
+ 
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+-struct x86_sim_inline_value { void *volatile *pointer; };
++struct x86_sim_inline_value { void *pointer; };
+ #else
+ struct x86_sim_inline_value { __u8 *tag; void **pointer; };
+ #endif
+@@ -42,7 +42,7 @@ struct x86_sim_inline_bindings {
+ 
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+ #define X86_SIM_INLINE_VALUE(I) \
+-    [(I)] = { &X86_SIM_L_SV_PTR(I) },
++    [(I)] = { (void *)&X86_SIM_L_SV_PTR(I) },
+ #define X86_SIM_INLINE_VALUES_INIT \
+     .values = { X86_SIM_STACK_VALUE_WORDS(X86_SIM_INLINE_VALUE) }, \
+     .tagw = __x86_stack_value_tagw,
+@@ -236,7 +236,11 @@ struct x86_sim_inline_bindings {
+ #endif
+ #pragma push_macro("X86_SIM_L_SV_PTR")
+ #undef X86_SIM_L_SV_PTR
++#ifdef X86_SIM_STACK_VALUE_WORDS
++#define X86_SIM_L_SV_PTR(I) (*(void *X86_SIM_STACK_VALUE_QUAL(I) *)__x86_bind->values[(I)].pointer)
++#else
+ #define X86_SIM_L_SV_PTR(I) (*__x86_bind->values[(I)].pointer)
++#endif
+ 
+ #if defined(__COMPCERT__)
+ #ifdef X86_SIM_L_NATIVE_DATA_LOAD_INTO
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 1e4249280f..c65eb8e889 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -349,7 +349,11 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++/* Scalar-only representatives keep their ranges as ordinary SSA values. */
++#ifndef X86_SIM_STACK_VALUE_QUAL
++#define X86_SIM_STACK_VALUE_QUAL(I) volatile
++#endif
++#define X86_SIM_L_SV_DECLARE(I) void *X86_SIM_STACK_VALUE_QUAL(I) X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+@@ -3037,15 +3041,24 @@ do { \
+ 			X86_SIM_L_STACK_WRITE(                            \
+ 				(__s64)(long)__x86_rsp.ptr,               \
+ 				__x86_l_pp_width, __x86_l_pp_value);      \
++            X86_SIM_L_STACK_VALUES_SAVE( \
++                X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width, \
++                (SRC)==X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(__x86_l_pp_value-__x86_native_stack_base)) : X86_SIM_L_READ_REG_PTR(SRC), \
++                (SRC)==X86_RSP ? X86_SIM_TAG_STACK : X86_SIM_L_REG_TAG(SRC)); \
+ 		} else {                                                  \
+ 			__u64 __x86_l_pp_value = X86_SIM_L_STACK_READ(    \
+ 				(__s64)(long)__x86_rsp.ptr,               \
+ 				__x86_l_pp_width);                        \
++            struct x86_sim_stack_value __x86_pp_saved=X86_SIM_L_STACK_VALUES_READ( \
++                X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width); \
+ 			__x86_rsp.ptr =                                   \
+ 				KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, __x86_l_pp_step); \
+             X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - __x86_l_pp_step);  \
+ 			X86_SIM_L_WRITE_REG_WIDTH((DST),                  \
+ 				__x86_l_pp_value, __x86_l_pp_width);      \
++            if (__x86_l_pp_width==X86_WIDTH_64 && (DST)!=X86_RSP && __x86_pp_saved.tag!=X86_SIM_TAG_SCALAR) \
++                X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_pp_saved.pointer, \
++                    __x86_pp_saved.tag==X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_pp_saved.tag); \
+ 		}                                                         \
+ 	} while (0)
+ 
