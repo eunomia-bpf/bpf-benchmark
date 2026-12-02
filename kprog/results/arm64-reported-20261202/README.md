@@ -15,3 +15,5 @@ Operator 2026-12-01 18:4xZ: "现在开始只允许数字增加, 不允许减少"
 The Sparks hold root i (run 17's guest root) again; DeepSeek stays paused (operator 2026-12-01: "DeepSeek 先不恢复. 要确保性能足够好").
 
 2026-12-02 09:4xZ (coordinator, from the first Codex review, Part A item 6): the first version of this table used Spark run 17 (1.577) for Tracee, below the run 8 number (1.645) the coordinator had kept for Tracee on 2026-12-01 22:46Z; the table now uses 1.645, and both runs keep their numbers.
+
+2026-12-02 11:5xZ (coordinator): Spark run 19 on root i-prev2 (the May/June application sources of OTel, Cilium, Tetragon and Katran built with root i's recipe; numbers in ../arm64-spark-run19-20261202/numbers.md, 4d89550b55): OTel 1.021, Cilium 1.059, Tetragon 1.405, Katran 0.982 per call. Against run 17 (OTel 1.059, Cilium 1.039, Tetragon 1.419, Katran 0.981) three are inside the 3% band and OTel is 3.6% lower, so the Sparks keep root i (run 17) as operator 2026-12-01 18:4xZ says ("快的不用回退", "如果在正常波动范围内不管"); the table above is unchanged. Each run keeps its own numbers.
