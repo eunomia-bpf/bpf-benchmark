@@ -43,3 +43,12 @@ Command on each Spark, with the ORDER above:
     sudo docker run -d --name kprog-arm64-timing-run19 --cpuset-cpus 15-19 --device /dev/kvm -v $W:$W -e ORDER="..." kprog-qemu-arm64:24.04 bash $W/spark-rotate.sh
 
 This staging and start record is committed before starting the containers.
+
+Containers started after staging commit e86d3cab5338ebde65561e4366b87e105b0d77da was pushed:
+
+| Spark | container start UTC | first phase |
+|---|---|---|
+| spark-9773 | 2026-12-02T10:06:50.187362672Z | otelcol-ebpf-profiler/profiling stats=0 |
+| spark-d5fe | 2026-12-02T10:06:52.325457618Z | tetragon/observer stats=0 |
+
+Docker inspect reported running and cpuset 15-19 for both containers.
