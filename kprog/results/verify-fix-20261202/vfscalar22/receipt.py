@@ -42,7 +42,7 @@ if phase in ('affected','application','remaining'):
 else:
     stages=['affected','application']+(['remaining'] if phase=='package-all' else [])
     out=sum((records(s) for s in stages),[])
-    target=D/'helper-length';target.mkdir(exist_ok=True)
+    target=D/os.environ.get('CASE','helper-length');target.mkdir(exist_ok=True)
     (target/'programs.json').write_text(json.dumps(out,indent=2)+'\n')
     with (target/'counts.tsv').open('w') as f:
         f.write('app\tbefore_accepted\tafter_accepted\tprograms\trefused\tgeneration_error\n')
