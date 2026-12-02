@@ -4,6 +4,7 @@ from pathlib import Path
 R=Path('/workspaces/kprog-raw/verify-fix-scalar5-20261202')
 source=Path('/workspaces/kprog-raw/verify-fix-scalar4-20261202/requests.tsv')
 rows=source.read_text().splitlines()
+if len(sys.argv)>2:rows=[l for l in rows if l.split('	')[1]==sys.argv[2]]
 identity={}; aliases={}; unique=[]
 for line in rows:
     f=line.split('\t'); key=f[0]+'-'+f[2]
