@@ -1,0 +1,22 @@
+Retained stock-verifier log: /workspaces/kprog-raw/verify-fix-scalar4-20261202/v-smoke/x86_kvm_corpus_20261201_172035_497709-post-1nhecH.log.gz
+2004: (74) w9 >>= 8                   ; R9=23
+2005: (bc) w9 = w9                    ; R9=23
+2006: (18) r1 = 0xffffd379002a5006    ; R1=map_value(map=__config_enable,ks=4,vs=249,off=6)
+2008: (71) r1 = *(u8 *)(r1 +0)        ; R1=1
+2009: (57) r1 &= 255                  ; R1=1
+2010: (7b) *(u64 *)(r10 -208) = r6    ; R6=scalar(id=287,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-208=scalar(id=287,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2011: (15) if r1 == 0x0 goto pc+15    ; R1=1
+2012: (b7) r1 = 0                     ; R1=0
+2013: (18) r4 = 0xffffffffad009a00    ; R4=0xffffffffad009a00
+2015: (a5) if r4 < 0x1000 goto pc+8   ; R4=0xffffffffad009a00
+2016: (18) r4 = 0xffff8c41c4fc6930    ; R4=map_value(map=kprog_unspec,ks=4,vs=8)
+2018: (79) r4 = *(u64 *)(r4 +0)       ; R4=scalar()
+2019: (57) r4 &= 1                    ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+2020: (55) if r4 != 0x0 goto pc+3     ; R4=0
+2021: (18) r1 = 0xffffffffad009a00    ; R1=0xffffffffad009a00
+2023: (79) r1 = *(u64 *)(r1 +0)
+R1 invalid mem access 'scalar'
+verification time 8020 usec
+stack depth 312
+processed 5801 insns (limit 16777216) max_states_per_insn 4 total_states 174 peak_states 174 mark_read 0
+

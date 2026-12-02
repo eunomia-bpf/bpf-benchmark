@@ -1,0 +1,50 @@
+llvm-objdump-18 -dr --disassemble-symbols=trace_security_bpf --start-address=360 --stop-address=381 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-039emL/generated/trusted_x86.proof.o
+sha256 404715b9b94f896c7867396250ad37426348e2134be606adafca83d90ce8f3aa
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-039emL/generated/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_bpf>:
+     168: e8 00 00 00 00               	callq	0x16d <trace_security_bpf+0x16d>
+		0000000000000169:  R_X86_64_PLT32	bpf_get_current_task-0x4
+     16d: 49 89 c4                     	movq	%rax, %r12
+     170: 48 83 c0 2c                  	addq	$0x2c, %rax
+     174: 48 85 c0                     	testq	%rax, %rax
+     177: 79 0f                        	jns	0x188 <trace_security_bpf+0x188>
+     179: 8b 08                        	movl	(%rax), %ecx
+     17b: b8 ff ff ff ff               	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+
+llvm-objdump-18 -dr --disassemble-symbols=read_task_struct --start-address=83 --stop-address=112 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-PEKabK/generated/trusted_x86.proof.o
+sha256 90ed85d46ea4bcfa6c7924de3e85e95536ea25a364d3f38b51e7f8158cf5f5da
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-PEKabK/generated/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <read_task_struct>:
+      53: e8 00 00 00 00               	callq	0x58 <read_task_struct+0x58>
+		0000000000000054:  R_X86_64_PLT32	bpf_get_current_task-0x4
+      58: 49 03 06                     	addq	(%r14), %rax
+      5b: 4d 89 3e                     	movq	%r15, (%r14)
+      5e: 48 89 c1                     	movq	%rax, %rcx
+      61: 48 85 c9                     	testq	%rcx, %rcx
+      64: 0f 89 87 00 00 00            	jns	0xf1 <read_task_struct+0xf1>
+      6a: 48 8b 01                     	movq	(%rcx), %rax
+      6d: 49 89 46 0c                  	movq	%rax, 0xc(%r14)
+
+llvm-objdump-18 -dr --disassemble-symbols=tail_ipv4_policy --start-address=2357 --stop-address=2380 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-1nhecH/generated/trusted_x86.proof.o
+sha256 3028ec7acbd281500b8fcc7b0a0ecc755faefae3eca7825b56a24754e67adeab
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-1nhecH/generated/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <tail_ipv4_policy>:
+     935: 41 80 7d 00 00               	cmpb	$0x0, (%r13)
+     93a: 74 10                        	je	0x94c <tail_ipv4_policy+0x94c>
+     93c: 48 8b 05 ec 9f 00 00         	movq	0x9fec(%rip), %rax      # 0xa92f <tail_ipv4_policy+0xa92f>
+		000000000000093f:  R_X86_64_REX_GOTPCRELX	jiffies_64-0x4
+     943: 48 8b 00                     	movq	(%rax), %rax
+     946: 48 c1 e8 08                  	shrq	$0x8, %rax
+     94a: eb 1f                        	jmp	0x96b <tail_ipv4_policy+0x96b>

@@ -1,0 +1,16 @@
+2026-12-02T10:20:09.035428+00:00
+    PID    PPID STAT     ELAPSED COMMAND
+  84715   82934 Ss         13:52 bash /workspaces/kprog-raw/verify-fix-min-20261202/run-parallel-vfmin4.sh
+  84740   84715 Tl         13:52 python3 /workspaces/kprog-raw/verify-fix-min-20261202/gen-rest-vfmin4.py /workspaces/kprog-raw/verify-fix-min-20261202/requests-parallel-vfmin4.tsv /workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4 /var/tmp/kprog-tmp/vfmin4-parallel 2
+  88267       1 Ss         08:20 bash kprog/results/verify-fix-20261202/vfscalar7/push.sh
+  88271   88267 S          08:20 flock -x 9
+  89701   89699 Ss         05:33 bash /workspaces/kprog-raw/verify-fix-min-20261202/run-final-vfmin4.sh
+  89728   89701 Sl         05:33 python3 /workspaces/kprog-raw/verify-fix-min-20261202/gen-rest-vfmin4.py /workspaces/kprog-raw/verify-fix-min-20261202/requests3-vfmin4.tsv /workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4 /var/tmp/kprog-tmp/vfmin4-final 2
+
+84715 fd9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+84740 fd9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+89701 fd9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+89728 fd9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+88267 fd9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+PUSH output before cleanup: ''
+PUSH reached source-commit/build: False
