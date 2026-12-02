@@ -1,0 +1,36 @@
+{
+  "entries": [
+    "cgroup_skb_ingress",
+    "cgroup_skb_egress"
+  ],
+  "native_identity_record": "native-identities.json",
+  "native_entry_reads": [
+    {
+      "pc": "0x11",
+      "offset": 88,
+      "width": 4,
+      "public_member": "__sk_buff.family",
+      "physical_member": "sk_buff._skb_refdst (low 32 bits)"
+    },
+    {
+      "pc": "0x28",
+      "offset": 168,
+      "width": 8,
+      "public_member": "__sk_buff.sk",
+      "physical_member": "sk_buff.mark/reserved_tailroom union (4 bytes)"
+    }
+  ],
+  "B_entry": "X86_SIM_ENTRY_SKB: bpf_cast_to_kern_ctx(ctx) supplies the kernel sk_buff pointer",
+  "B_refusal": "42: (79) r1 = *(u64 *)(r1 +0); access beyond struct (anon) at off 0 size 8",
+  "B_native_offset": 168,
+  "physical_sk_member": {
+    "offset": 24,
+    "width": 8
+  },
+  "source_contracts": [
+    "kprog/x86/x86_sim_local_bpf.h:X86_SIM_ENTRY_SKB",
+    "kprog/x86/README.md: entry ABI representation",
+    "vendor/linux-framework/net/core/filter.c:bpf_convert_ctx_access"
+  ],
+  "classification": "The recorded native entry uses public __sk_buff member offsets under the generator kernel-sk_buff entry contract. B retains its native offset-168 width-8 access. An entry-layout correction belongs before freezing this P, or requires an explicit different native entry ABI; changing B to read public sk at the same byte offset would model a different physical access."
+}

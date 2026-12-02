@@ -1,0 +1,20 @@
+{
+  "entry": "inet_sock_set_state",
+  "native_object_record": "native-identities.json",
+  "retained_trial": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/context-trial2",
+  "retained_trial_verdict": "refused",
+  "retained_trial_instruction": "571: (79) r1 = *(u64 *)(r0 +0)",
+  "B_debug_source_line": 743,
+  "native_pc": "0x42e",
+  "native_instruction": "mov rsi,QWORD PTR [rsi]",
+  "native_dataflow": [
+    "0x2d4: lea rax,[rdi+8]",
+    "0x2dd: mov rax,QWORD PTR [rax]",
+    "0x2e4: mov QWORD PTR [rsp],rax",
+    "0x41e: mov rdx,QWORD PTR [rsp]",
+    "0x422: lea rsi,[rdx+0x710]",
+    "0x42c: jns 0x433",
+    "0x42e: mov rsi,QWORD PTR [rsi]"
+  ],
+  "classification": "The later raw read is present in P through a value read from the tracing context. The context-displacement trial preserves that read and remains refused."
+}
