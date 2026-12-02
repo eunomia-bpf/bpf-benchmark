@@ -239,4 +239,76 @@ theorem execute (world : CC.CGenv) (layout : Layout world)
       Lean.Elab.Tactic.evalTactic (← `(tactic|
         exact InternalRun.step trivial (.skip_call _ _ _ _ _ _ hk rfl) (InternalRun.refl _)))
 
+noncomputable def arguments64 (entry : CC.Block) (i : Fin 31) (value : BitVec 64) : List CC.Val :=
+  [.Vptr entry 0,.Vlong (BitVec.ofNat 64 i.val),.Vlong value,.Vint 8]
+
+set_option hygiene false in
+/-- The same complete exported scalar writer at width eight stores the full
+word and tag0, retaining the actual eager SP read and current-heap accesses. -/
+theorem execute_word (world : CC.CGenv) (layout : Layout world)
+    (k : CC.Cont) (hk : CC.isCallCont k = true)
+    (before middle after : CC.Mem) (entry sp wordTable wordCell tagTable tagCell : CC.Block)
+    (oldSP : CC.Val) (i : Fin 31) (value : BitVec 64)
+    (spPointer : CC.Mem.load CC.Mptr before entry 40 = some (.Vptr sp 0))
+    (spRead : CC.Mem.load .Mint64 before sp 0 = some oldSP)
+    (wordRoot : CC.Mem.load CC.Mptr before entry 0 = some (.Vptr wordTable 0))
+    (wordSlot : CC.Mem.load CC.Mptr before wordTable (8 * (i.val : Int)) = some (.Vptr wordCell 0))
+    (tagRoot : CC.Mem.load CC.Mptr middle entry 8 = some (.Vptr tagTable 0))
+    (tagSlot : CC.Mem.load CC.Mptr middle tagTable (8 * (i.val : Int)) = some (.Vptr tagCell 0))
+    (wordStore : CC.Mem.store .Mint64 before wordCell 0 (.Vlong value) = some middle)
+    (tagStore : CC.Mem.store .Mint8unsigned middle tagCell 0 (.Vint 0) = some after) :
+    ∃ count, InternalRun world count
+      (.Callstate (.Internal procedure) (arguments64 entry i value) k before)
+      (.Returnstate .Vundef k after) := by
+  have allWord : BitVec.ofInt 64 (-1) = BitVec.allOnes 64 := rfl
+  have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
+  have checksBefore := guards world.genv_cenv before i
+  have checksAfter := guards world.genv_cenv after i
+  simp only [CC.tulong,CC.tuint,CC.Integers.Int.repr,CC.Integers.MI.repr] at checksBefore checksAfter
+  have addWord := add_slot world.genv_cenv before false wordTable i
+  have addTag := add_slot world.genv_cenv middle true tagTable i
+  simp only [CC.tptr,CC.tuchar,tableCellType,eq_self,Bool.false_eq_true,ite_true,ite_false] at addWord addTag
+  run_tac do
+      let reduce ← `(tactic|
+          simp +decide only [body_eq, body, eager, regSet, masked, spTest, ordinary, releaseTest, arguments64,
+      CC.doStep, hk, CC.doFunctionEntry2, names, vars, params, result_type,
+      CC.doAllocVariables, CC.bindParameterTemps, CC.emptyEnv, CC.PTree.gss, CC.PTree.gso,
+      CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.doAssignLoc, CC.lvalOfField, CC.Mem.loadv, CC.Mem.storev,
+      CC.accessMode, CC.typeof, layout.entry, sp_offset world, cells_offset world, tags_offset world, layout.cell, payload_offset world,
+      pointer_size world,
+      wordRoot,wordSlot,spPointer,spRead,tagRoot,tagSlot,
+      checksBefore.1, checksBefore.2.1, checksBefore.2.2.1, checksBefore.2.2.2,
+      checksAfter.1,
+      eq_byte_uint, and_words, addWord, addTag,
+      CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+      CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool, CC.typeconv, CC.removeAttributes, CC.tattr,
+      CC.tuchar, CC.tuint, CC.tint, CC.tulong, CC.tlong, CC.tptr, ptr_add_zero, ptr_literals.1, ptr_literals.2.1, ptr_literals.2.2.1, ptr_literals.2.2.2.1, ptr_literals.2.2.2.2,
+      CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
+      CC.Integers.Int.eq, CC.Integers.Int64.eq, CC.Integers.MI.eq,
+      CC.Integers.Int.cmpu, CC.Integers.Int64.cmpu, CC.Integers.MI.cmpu,
+      CC.Integers.Int.repr, CC.Integers.Int64.repr, CC.Integers.MI.repr,
+      CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.Integers.Int.signed, CC.Integers.MI.signed,
+      CC.Integers.Int64.unsigned, CC.Integers.Int.unsigned, CC.Integers.MI.unsigned,
+      CC.Integers.Int.zero, CC.Integers.MI.zero, CC.Integers.Int64.and, CC.Integers.MI.and,
+      CC.E0, CC.Eapp, CC.blocksOfEnv, CC.Mem.freeList, CC.callCont, empty,
+      wordStore, tagStore, slot_unsigned i, List.nil_append, List.append_nil, ite_false, ite_true, eq_self, Bool.false_eq_true, Bool.true_eq_false, Bool.not_true, Bool.not_false, BitVec.zero_add, allWord, BitVec.and_allOnes, BitVec.ofInt_natCast, BitVec.ofNat_toNat, cast_index_bits i, tag_zero] <;> try rfl)
+      Lean.Elab.Tactic.evalTactic (← `(tactic| repeat apply Exists.intro))
+      let mut done := false
+      for _ in [:100] do
+        if !done then
+          try
+            Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+            done := true
+          catch _ =>
+            try
+              Lean.Elab.Tactic.evalTactic (← `(tactic|
+                exact InternalRun.step trivial (.skip_call _ _ _ _ _ _ hk rfl) (InternalRun.refl _)))
+              done := true
+            catch _ =>
+              Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
+              Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
+              Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
+              Lean.Elab.Tactic.evalTactic reduce
+      unless done do throwError "actual width-eight writer did not reach its return"
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore
