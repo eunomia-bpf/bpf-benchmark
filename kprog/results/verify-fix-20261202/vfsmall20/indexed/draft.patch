@@ -1,0 +1,146 @@
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -79,21 +79,97 @@
+             return result
+         return self.everything()
+ 
++def _native_index_bounds(insns, edges, decode):
++    """Unsigned index bounds implied by native zero extension and copy loops."""
++    entry=insns[0].addr
++    ordered=sorted(insns,key=lambda i:i.addr)
++    positions={i.addr:n for n,i in enumerate(ordered)}
++    incoming={}
++    for a,b in edges:incoming.setdefault(b,set()).add(a)
++    result={}
++    def reg(arg):return decode.reg_info(arg)
++    def integer(arg):return decode.parse_int(arg) if decode.is_int(arg) else None
++    def memory(insn):
++        return next((a for a in insn.operands if decode.is_mem(a)),None)
++    for n,load in enumerate(ordered):
++        operand=memory(load)
++        if not operand or not n or load.addr==entry:continue
++        base,index,scale,disp=decode.parse_mem_terms(operand)
++        before=ordered[n-1]
++        # The sole predecessor writes the index's low 32 bits and clears its high bits.
++        if before.mnemonic=='mov' and reg(before.operands[0])==(index,32,0) and incoming.get(load.addr)=={before.addr}:
++            result[load.addr]=(index,(1<<32)-1)
++        if scale or index=='X86_REG_NONE' or load.mnemonic!='mov' or len(load.operands)!=2 or not reg(load.operands[0]) or decode.operand_width(operand)!=64:continue
++        seq=ordered[n:n+6]
++        if len(seq)!=6:continue
++        _,store,add,lea,compare,branch=seq
++        temporary=reg(load.operands[0])[0]
++        if before.mnemonic!='xor' or len(before.operands)!=2 or reg(before.operands[0])!=(index,32,0) or before.operands[0]!=before.operands[1]:continue
++        if store.mnemonic!='mov' or not decode.is_mem(store.operands[0]) or reg(store.operands[1])!=(temporary,64,0):continue
++        if add.mnemonic!='add' or reg(add.operands[0])!=(index,64,0) or integer(add.operands[1])!=8:continue
++        if lea.mnemonic!='lea' or not reg(lea.operands[0]) or reg(lea.operands[0])[1]!=32 or not decode.is_mem(lea.operands[1]):continue
++        if decode.parse_mem_terms(lea.operands[1])!=(index,'X86_REG_NONE',0,8):continue
++        counter=reg(lea.operands[0])
++        if compare.mnemonic!='cmp' or reg(compare.operands[0])!=counter or not reg(compare.operands[1]) or reg(compare.operands[1])[1]!=32:continue
++        length=reg(compare.operands[1])
++        if len({base,index,temporary,length[0]})!=4:continue
++        if counter[0] in {base,index,length[0]}:continue
++        if branch.mnemonic!='jbe' or decode.branch_target(branch.operands[0])!=load.addr:continue
++        if incoming.get(load.addr)!={before.addr,branch.addr}:continue
++        if any(incoming.get(b.addr)!={a.addr} for a,b in zip(seq,seq[1:])):continue
++        # The other entry clears the counter; this backedge alone increments it by eight.
++        for cap_n in range(n-1,-1,-1):
++            cap=ordered[cap_n]
++            if cap.mnemonic!='cmp' or reg(cap.operands[0])!=length or integer(cap.operands[1]) is None:continue
++            limit=integer(cap.operands[1])
++            # index <= limit-1 makes the following ADD/32-bit LEA nonwrapping.
++            if not 0<limit<(1<<32)-16:continue
++            cap_branch=ordered[cap_n+1]
++            if cap_branch.mnemonic!='jb':continue
++            join=positions.get(decode.branch_target(cap_branch.operands[0]))
++            if join is None or not cap_n+2<join<n:continue
++            assignments=ordered[cap_n+2:join]
++            if any(i.mnemonic!='mov' or not (decode.is_mem(i.operands[0]) or reg(i.operands[0])==length) for i in assignments):continue
++            last=assignments[-1]
++            if reg(last.operands[0])!=length or integer(last.operands[1])!=limit-1:continue
++            chain=[cap,cap_branch,*assignments]
++            if any(incoming.get(b.addr)!={a.addr} for a,b in zip(chain,chain[1:])):continue
++            if incoming.get(ordered[join].addr)!={cap_branch.addr,last.addr}:continue
++            # Every entry below the comparison comes through this native cap.
++            region=ordered[cap_n+1:n+6]
++            allowed={i.addr for i in region}|{cap.addr}
++            if entry in allowed and entry!=cap.addr:continue
++            if any(not incoming.get(i.addr,set())<=allowed for i in region):continue
++            body=ordered[join:n+6]
++            if any(i.mnemonic=='call' or i.operands and reg(i.operands[0]) and reg(i.operands[0])[0]==length[0] and i.mnemonic not in {'cmp','test'} for i in body):continue
++            result[load.addr]=(index,limit-1)
++            break
++    return result
++
++
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
+                       return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None):
+     # The tags a stack cell may hold are a property of the whole program; rerun
+     # the dataflow until the tags stored anywhere stop growing.
+     stored = CellTags()
++    if stack_value_reads is not None and cfg_edges is None:
++        cfg_edges = set()
+     while True:
+         grown = CellTags(stored.by_offset, stored.unknown)
+         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
++                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, None)
+         if grown.key() == stored.key():
+-            return extent
++            if stack_value_reads is None:
++                return extent
++            stack_value_reads.clear()
++            bounds = _native_index_bounds(insns, cfg_edges, decode)
++            return _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
++                stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi,
++                stack_value_reads, bounds)
+         stored = grown
+ 
+ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
+-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads):
++                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads, stack_index_bounds=None):
+     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+     index = {reg: i for i, reg in enumerate(regs)}
+ 
+@@ -303,7 +379,6 @@
+             return offset_pointer(origin, disp)
+ 
+         def read_alias(location, width):
+-            remember_stack_read(location)
+             if type(location) is int:
+                 value = sum((opaque.get(location + j, 255) << 8 * j for j in range(width // 8)))
+                 return (value, pointers.get(location, False) if width == 64 else False)
+@@ -323,7 +398,20 @@
+             return ((1 << width) - 1, False)
+ 
+         def read_memory(operand, width):
+-            return read_alias(address(operand), width)
++            location = address(operand)
++            read_location = location
++            if location is None and stack_index_bounds and current_pc in stack_index_bounds:
++                base, ix, scale, disp = decode.parse_mem_terms(operand)
++                bounded_index, upper = stack_index_bounds[current_pc]
++                origin = incoming.aliases[index[base]] if base != 'X86_REG_NONE' else False
++                if type(origin) is int and ix == bounded_index:
++                    if disp >= 1 << 63:
++                        disp -= 1 << 64
++                    lo, hi = origin + disp, origin + disp + (upper << scale)
++                    if -(1 << 63) <= lo <= hi < 1 << 63:
++                        read_location = range(lo, hi + 1)
++            remember_stack_read(read_location)
++            return read_alias(location, width)
+ 
+         def store(operand, width, value=FULL, pointer=False, src_tags=None):
+             location = address(operand)
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -1949,7 +1949,9 @@
+     # Auxiliary cells represent values read by the native instruction stream.
+     # An unknown read keeps the complete set of possible written cells.
+     if None not in stack_value_reads:
+-        stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage in stack_value_reads]
++        stack_value_words = [i for i in stack_value_words if any(
++            i * 8 - stack_storage in read if isinstance(read, range) else i * 8 - stack_storage == read
++            for read in stack_value_reads)]
+     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
+                  ' '.join(f'M({i})' for i in stack_value_words))
+     if original_source is not None:
