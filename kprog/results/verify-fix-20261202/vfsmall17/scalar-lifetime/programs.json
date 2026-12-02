@@ -1,0 +1,218 @@
+[
+  {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-MtIuQx",
+    "entry": "kernel_write_magic_return",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "B_sha256": "e80a23e38dc34a8146c249374292181a057a3ac6b2280bac57738128cdcbafec",
+    "provenance": {
+      "source_parent": "fa1df22e702abb81d490541acc32bfc81538546d",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "696: (54) w9 &= 1                     ; R9=0",
+      "697: (7b) *(u64 *)(r10 -200) = r0     ; R0=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-200=map_value(map=task_info_map,ks=4,vs=200)",
+      "698: (63) *(u32 *)(r10 -544) = r5",
+      "invalid write to stack R10 off=-544 size=4",
+      "verification time 58013 usec",
+      "stack depth 480",
+      "processed 395 insns (limit 16777216) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-MtIuQx",
+      "entry": "kernel_write_magic_return",
+      "status": "generated",
+      "seconds": 150.1,
+      "error": "",
+      "error_head": ""
+    }
+  },
+  {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-NJvQpp",
+    "entry": "vfs_write_magic_return",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "B_sha256": "a05823f7f4f8d7455005800c97bc7b3284e740eadf2772c652dfd45e4e8b4949",
+    "provenance": {
+      "source_parent": "fa1df22e702abb81d490541acc32bfc81538546d",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "696: (54) w9 &= 1                     ; R9=0",
+      "697: (7b) *(u64 *)(r10 -200) = r0     ; R0=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-200=map_value(map=task_info_map,ks=4,vs=200)",
+      "698: (63) *(u32 *)(r10 -544) = r5",
+      "invalid write to stack R10 off=-544 size=4",
+      "verification time 57265 usec",
+      "stack depth 480",
+      "processed 395 insns (limit 16777216) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-NJvQpp",
+      "entry": "vfs_write_magic_return",
+      "status": "generated",
+      "seconds": 149.7,
+      "error": "",
+      "error_head": ""
+    }
+  },
+  {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-cFmuAG",
+    "entry": "vfs_writev_magic_return",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "B_sha256": "e2e9ce7f65a330cb4c74fb5ab935572acbc72db774dcf581f3a5ca696afbec48",
+    "provenance": {
+      "source_parent": "fde293acf20cb4f4237208a1dc7b675495031005",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "1309: (b7) r3 = 0                     ; R3=0",
+      "1310: (7b) *(u64 *)(r10 -152) = r3    ; R3=0 R10=fp0 fp-152=0",
+      "1311: (7b) *(u64 *)(r10 -536) = r3",
+      "invalid write to stack R10 off=-536 size=8",
+      "verification time 61875 usec",
+      "stack depth 504",
+      "processed 437 insns (limit 16777216) max_states_per_insn 0 total_states 20 peak_states 20 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-cFmuAG",
+      "entry": "vfs_writev_magic_return",
+      "status": "generated",
+      "seconds": 174.6,
+      "error": "",
+      "error_head": ""
+    }
+  },
+  {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-fsr1yA",
+    "entry": "trace_security_socket_accept",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "B_sha256": "9a985533d2a5f6f5f8eae6e6270c30dce886d5752508d42d9ba9dd2c417d867a",
+    "provenance": {
+      "source_parent": "fde293acf20cb4f4237208a1dc7b675495031005",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "78: (bf) r1 = r7                      ; R1=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)",
+      "79: (07) r1 += 136                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136)",
+      "80: (7b) *(u64 *)(r10 -528) = r1",
+      "invalid write to stack R10 off=-528 size=8",
+      "verification time 20932 usec",
+      "stack depth 472",
+      "processed 73 insns (limit 16777216) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-fsr1yA",
+      "entry": "trace_security_socket_accept",
+      "status": "generated",
+      "seconds": 51.4,
+      "error": "",
+      "error_head": ""
+    }
+  },
+  {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-l8qdMM",
+    "entry": "cgroup_bpf_run_filter_skb",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "B_sha256": "7ed70b8eaa4b6b1b9c5c80a4970212818db17511cbe20dd061fea019a4590cd0",
+    "provenance": {
+      "source_parent": "fde293acf20cb4f4237208a1dc7b675495031005",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "82: (15) if r5 == 0x0 goto pc+1 84: R0=1 R1=map_ptr(map=cgrpctxmap_in,ks=48,vs=198) R2=scalar() R3=16 R4=scalar(id=3+16,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R5=0 R6=0xffffffff0fffffff R7=scalar() R8=scalar(umin=1) R9=0 R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-56=????1 fp-64=scalar() fp-80=scalar(id=3,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+      "84: (55) if r5 != 0x0 goto pc+3       ; R5=0",
+      "85: (69) r2 = *(u16 *)(r4 +0)",
+      "R4 invalid mem access 'scalar'",
+      "verification time 3950 usec",
+      "stack depth 80",
+      "processed 1428 insns (limit 16777216) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-l8qdMM",
+      "entry": "cgroup_bpf_run_filter_skb",
+      "status": "generated",
+      "seconds": 14.5,
+      "error": "",
+      "error_head": ""
+    }
+  },
+  {
+    "run": "x86_kvm_corpus_20261201_164031_677736",
+    "app": "tetragon",
+    "post": "post-JnVyYp",
+    "entry": "event_execve",
+    "generation": "generated",
+    "verdict": "refused",
+    "native_sha256": "6902525f41a2adf1015bf879fa997c327e4b09159d33615cb43a0efc133e9288",
+    "B_sha256": "ad510571f5aa3ff59d74592ef461ee081437a155abfa221eb758f22f67695818",
+    "provenance": {
+      "source_parent": "fde293acf20cb4f4237208a1dc7b675495031005",
+      "packet_bounds": "/workspaces/repository/runner/build-llvmbpf/native_loader/packet-bounds",
+      "packet_bounds_sha256": "531f9aa8c526377862b1ac981ba3dd267db08f2688eacc97f58f0f472bdbf6b3",
+      "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime.patch"
+    },
+    "last_checker_lines": [
+      "4: (7b) *(u64 *)(r10 -504) = r0       ; R0=0 R10=fp0 fp-504=0",
+      "5: (7b) *(u64 *)(r10 -512) = r0       ; R0=0 R10=fp0 fp-512=0",
+      "6: (7b) *(u64 *)(r10 -520) = r0",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 111845 usec",
+      "stack depth 512",
+      "processed 7 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+      ""
+    ],
+    "generation_record": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-JnVyYp",
+      "entry": "event_execve",
+      "status": "generated",
+      "seconds": 1300.9,
+      "error": "",
+      "error_head": ""
+    }
+  }
+]

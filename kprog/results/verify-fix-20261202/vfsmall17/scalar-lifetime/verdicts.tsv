@@ -1,0 +1,7 @@
+run	app	post	entry	prog_type	run_verdict	status	error	insn
+x86_kvm_corpus_20261201_143829_608812	tracee	post-MtIuQx	kernel_write_magic_return	2	0	refused	invalid write to stack R10 off=-544 size=4	698: (63) *(u32 *)(r10 -544) = r5
+x86_kvm_corpus_20261201_143829_608812	tracee	post-NJvQpp	vfs_write_magic_return	2	0	refused	invalid write to stack R10 off=-544 size=4	698: (63) *(u32 *)(r10 -544) = r5
+x86_kvm_corpus_20261201_143829_608812	tracee	post-cFmuAG	vfs_writev_magic_return	2	0	refused	invalid write to stack R10 off=-536 size=8	1311: (7b) *(u64 *)(r10 -536) = r3
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fsr1yA	trace_security_socket_accept	2	0	refused	invalid write to stack R10 off=-528 size=8	80: (7b) *(u64 *)(r10 -528) = r1
+x86_kvm_corpus_20261201_143829_608812	tracee	post-l8qdMM	cgroup_bpf_run_filter_skb	2	0	refused	R4 invalid mem access 'scalar'	85: (69) r2 = *(u16 *)(r4 +0)
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JnVyYp	event_execve	5	0	refused	invalid write to stack R10 off=-520 size=8	6: (7b) *(u64 *)(r10 -520) = r0
