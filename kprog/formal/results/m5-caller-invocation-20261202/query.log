@@ -1,0 +1,248 @@
+KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation.entry (m : CC.Mem)
+  (abi : KProgFormal.ClightRefinement.Arm64CiliumCallerContext.ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.Ptrofs)
+  (results : Bool → CC.Block) (resultOffsets : Bool → CC.Integers.Ptrofs)
+  (contextInputs :
+    KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedContextPrefix.Inputs abi ctx ctxOfs results resultOffsets)
+  (inputs : Fin 30 → BitVec 64)
+  (outcomes : KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedGPRSequence.Outcomes m inputs)
+  (flagInputs : Fin 4 → BitVec 64)
+  (flagOutcomes : KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedFlagSequence.Outcomes m flagInputs)
+  (vectors : KProgFormal.ClightRefinement.Arm64CiliumCallerVectorSource.Storage m) (vectorInputs : Fin 64 → BitVec 64)
+  (vectorOutcomes : KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedVectorSequence.Outcomes vectors vectorInputs)
+  (k : CC.Cont) (labels : KProgFormal.ClightRefinement.Arm64CodeRegisters.Labels)
+  (addresses : KProgFormal.ClightRefinement.Arm64Registers.PointerOrigins)
+  (origins : KProgFormal.Reference.Provenance.AArch64.Origins) (contextAddress : BitVec 64)
+  (binding : addresses ctx = some contextAddress) (native : KProgFormal.Reference.AArch64.State)
+  (gprMatch :
+    ∀ (i : KProgFormal.Reference.AArch64.Gpr),
+      KProgFormal.Reference.AArch64.gpr native i =
+        KProgFormal.Reference.Provenance.AArch64.materialize origins
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.rawWord contextAddress ctxOfs inputs i)
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerNativeRegisters.tag i))
+  (spMatch : KProgFormal.Reference.AArch64.sp native = origins.stack)
+  (vectorMatch :
+    ∀ (high : Bool) (i : Fin 32),
+      vectorInputs (KProgFormal.ClightRefinement.Arm64CiliumCallerVectorView.inputIndex high i) =
+        KProgFormal.ClightRefinement.Arm64ProducerVectorView.vectorHalf native high i)
+  (flagMatch :
+    ∀ (i : Fin 4),
+      CC.Val.Vint (KProgFormal.ClightRefinement.Arm64Producer.flagWord (flagInputs i)) =
+        KProgFormal.ClightRefinement.Arm64ProducerEntryView.flagValues native i) :
+  ∃ entryBlock finalMem finalLe trace,
+    CC.Star (CC.Step2 KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedProgram.ge)
+        (CC.State.Callstate (CC.FunDef.Internal KProgFormal.ClightRefinement.Arm64CiliumCallerLink.procedure)
+          [CC.Val.Vptr ctx ctxOfs] k m)
+        trace
+        (CC.State.State KProgFormal.ClightRefinement.Arm64CiliumCallerLink.procedure
+          KProgFormal.ClightRefinement.Arm64CiliumCallerVectorPointerLoopSource.after k
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).fst finalLe finalMem) ∧
+      KProgFormal.ClightRefinement.Arm64CiliumCallerReaderEntry.Reads finalMem entryBlock ctx ctxOfs inputs flagInputs
+          vectorInputs ∧
+        KProgFormal.ClightRefinement.Arm64CodeRegisters.Represents labels addresses origins (fun i => ↑i)
+            finalMem.nextblock finalMem (CC.Val.Vptr entryBlock 0) native ∧
+          KProgFormal.ClightRefinement.FrameBelow m.nextblock m finalMem ∧
+            finalMem.access = (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd.access ∧
+              finalMem.nextblock = (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd.nextblock
+KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.begin_allocated (m : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) :
+  ∃ lr after block value,
+    KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.Arm64CiliumCallerLink.ge 8
+        (CC.State.State KProgFormal.ClightRefinement.Arm64CiliumCallerLink.procedure
+          KProgFormal.ClightRefinement.Arm64CiliumCallerLink.site k
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).fst le
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd)
+        (CC.State.State KProgFormal.ClightRefinement.Arm64CiliumCallerLink.procedure
+          KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.rest
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.continuation
+            (KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.outerContinuation k))
+          (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).fst
+          (CC.PTree.set Arm64CiliumCallerUnit.___a64_write_old_sp value le) after) ∧
+      CC.Mem.store CC.Chunk.Mint64 (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd lr.block 0
+            (CC.Val.Vlong KProgFormal.ClightRefinement.Arm64CiliumCallerLink.token) =
+          some after ∧
+        CC.Mem.load CC.Chunk.Mint64 after lr.block 0 =
+            some (CC.Val.Vlong KProgFormal.ClightRefinement.Arm64CiliumCallerLink.token) ∧
+          CC.Mem.load CC.Chunk.Mint64 after block 0 = some value ∧
+            KProgFormal.ClightRefinement.FrameBelow m.nextblock
+                (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd after ∧
+              after.access = (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd.access ∧
+                after.nextblock = (KProgFormal.ClightRefinement.Arm64CiliumCallerLink.allocation m).snd.nextblock
+KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.write {initial before : CC.Mem}
+  {entry : KProgFormal.ClightRefinement.Arm64Producer.HeaderLocal initial}
+  (storage : KProgFormal.ClightRefinement.Arm64ProducerRegisterStorage.Storage initial before entry) (i : Fin 31)
+  (value : BitVec 64) (tag : BitVec 8) (addresses : KProgFormal.ClightRefinement.Arm64Registers.PointerOrigins)
+  (origins : KProgFormal.Reference.Provenance.AArch64.Origins) (native : KProgFormal.Reference.AArch64.State)
+  (represented :
+    KProgFormal.ClightRefinement.Arm64Registers.Represents addresses origins (fun r => ↑r) before.nextblock before
+      (CC.Val.Vptr entry.block 0) native)
+  (k : CC.Cont) (valid : CC.isCallCont k = true) :
+  ∃ after,
+    KProgFormal.ClightRefinement.Arm64PointerWrite.Result storage i value tag after ∧
+      KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge 53
+          (CC.State.Callstate (CC.FunDef.Internal KProgFormal.ClightRefinement.Arm64PointerWrite.procedure)
+            (KProgFormal.ClightRefinement.Arm64PointerWrite.arguments entry.block i value tag) k before)
+          (CC.State.Returnstate CC.Val.Vundef k after) ∧
+        KProgFormal.ClightRefinement.Arm64Registers.Represents addresses origins (fun r => ↑r) before.nextblock after
+            (CC.Val.Vptr entry.block 0)
+            (KProgFormal.ClightRefinement.Arm64PointerWrite.nativeUpdate origins native i value tag) ∧
+          KProgFormal.ClightRefinement.Arm64CacheLocalFrame.Kept initial before after i
+KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.all_behaviors {m before : CC.Mem}
+  {entry : KProgFormal.ClightRefinement.Arm64Producer.HeaderLocal m}
+  (storage : KProgFormal.ClightRefinement.Arm64ProducerRegisterStorage.Storage m before entry) (i : Fin 31)
+  (value : BitVec 64) (tag : BitVec 8) (addresses : KProgFormal.ClightRefinement.Arm64Registers.PointerOrigins)
+  (origins : KProgFormal.Reference.Provenance.AArch64.Origins) (s : KProgFormal.Reference.AArch64.State)
+  (represented :
+    KProgFormal.ClightRefinement.Arm64Registers.Represents addresses origins (fun r => ↑r) before.nextblock before
+      (CC.Val.Vptr entry.block 0) s) :
+  ∃ after,
+    KProgFormal.ClightRefinement.Arm64PointerWrite.Result storage i value tag after ∧
+      KProgFormal.ClightRefinement.Arm64Registers.Represents addresses origins (fun r => ↑r) before.nextblock after
+          (CC.Val.Vptr entry.block 0)
+          (KProgFormal.ClightRefinement.Arm64PointerWrite.nativeUpdate origins s i value tag) ∧
+        (∀ (t : CC.Trace) (other : CC.State),
+            CC.Star (CC.Step2 KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge)
+                (CC.State.Callstate (CC.FunDef.Internal KProgFormal.ClightRefinement.Arm64PointerWrite.procedure)
+                  (KProgFormal.ClightRefinement.Arm64PointerWrite.arguments entry.block i value tag) CC.Cont.Kstop
+                  before)
+                t other →
+              t = CC.E0 ∧
+                ∃ remaining,
+                  KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge
+                    remaining other (CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop after)) ∧
+          (∀ (t : CC.Trace) (other : CC.State),
+              CC.Star (CC.Step2 KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge)
+                  (CC.State.Callstate (CC.FunDef.Internal KProgFormal.ClightRefinement.Arm64PointerWrite.procedure)
+                    (KProgFormal.ClightRefinement.Arm64PointerWrite.arguments entry.block i value tag) CC.Cont.Kstop
+                    before)
+                  t other →
+                (∀ (u : CC.Trace) (next : CC.State),
+                    ¬CC.Step2 KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge other u next) →
+                  t = CC.E0 ∧ other = CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop after) ∧
+            ¬∃ states,
+                states 0 =
+                    CC.State.Callstate (CC.FunDef.Internal KProgFormal.ClightRefinement.Arm64PointerWrite.procedure)
+                      (KProgFormal.ClightRefinement.Arm64PointerWrite.arguments entry.block i value tag) CC.Cont.Kstop
+                      before ∧
+                  ∀ (j : Nat),
+                    ∃ t, CC.Step2 KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.ge (states j) t (states (j + 1))
+'KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation.entry' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.writer_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.sp_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.sp_after_lr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.read_sp_in' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.begin_allocated' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.layout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.write' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.all_behaviors' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.pointer_to_unsigned_long' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.unsigned_long_pointer_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.cast_pointer_add34_has_no_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.pointer_cast_is_not_numeric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriterPrefix.execute_stored_in' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWriterPrefix.begin_allocated' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerContext.call_ready' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerContext.writeback' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerCB.store_row' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerCB.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerABIBase.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerContextGPR.store_row' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerContextGPR.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderSource.source_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderSource.target_locations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderVectorNullSource.array_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderVectorNullSource.target_locations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderTailSource.target_locations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix.call_ready_in' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix.execute_in' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
