@@ -7,7 +7,7 @@ the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the ta
 Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, generation.log, cache.json and gen.json
 (status, seconds, error line, source_commit and the uncommitted generator diff at the request). Compiler intermediates live in SCRATCH_DIR and are removed per request.
 """
-import fcntl, json, os, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
 from pathlib import Path
 ROOT = Path('/workspaces/repository')
@@ -18,32 +18,32 @@ ARM_ENV = dict(QEMU_LD_PREFIX=str(QROOT), QEMU_SET_ENV='LD_LIBRARY_PATH=/usr/lib
                KPROG_ARM64_SYSROOT=str(QROOT), KPROG_KERNEL_BTF=os.environ.get('KERNEL_BTF', ''),
                KPROG_REAL_CLANG='/usr/lib/llvm-18/bin/clang') if ARM else {}
 TIMEOUT = 7200
-LOCKS = Path('/workspaces/.agent-state/kprog-lanes/locks')
 
 def one(row, out, scratch):
-    # Generator lock: a shared lock per request, so an exclusive window can open between requests.
-    # First come, first served: a request waits for the writers that created locks/generator.want.<task> before it
-    # began waiting; a writer that announces itself later waits for this request. A writer inside its own window sets GEN_LOCK_HELD=1.
+    # No lock and no queue: generator changes are committed as soon as they are written (csub/COMMON.md, commit first),
+    # and B is generated from the committed tree. A request whose generator source changed while it ran is generated
+    # once more; gen.json names the source at its start and end. GEN_LOCK_HELD=1 marks a job that applied its own hunk.
     if os.environ.get('GEN_LOCK_HELD') == '1': return one_unlocked(row, out, scratch)
-    start = time.time()
-    while earlier_writer(start): time.sleep(5)
-    with open(LOCKS / 'generator', 'a') as f:
-        fcntl.flock(f, fcntl.LOCK_SH)
-        try: return one_unlocked(row, out, scratch)
-        finally: fcntl.flock(f, fcntl.LOCK_UN)
-
-def earlier_writer(start):
-    for w in LOCKS.glob('generator.want*'):
-        try:
-            if w.stat().st_mtime < start: return True
-        except FileNotFoundError: pass
-    return False
+    for _ in range(120):
+        if not source_identity()[1]: break
+        time.sleep(5)
+    for attempt in (1, 2):
+        before = source_identity()
+        key, status = one_unlocked(row, out, scratch)
+        after = source_identity()
+        gj = Path(out) / key / 'gen.json'
+        if gj.exists():
+            g = json.loads(gj.read_text()); g.update(source_commit_end=after[0], source_diff_end=after[1], attempt=attempt)
+            gj.write_text(json.dumps(g))
+        if after == before or attempt == 2: return key, status
+        gj.unlink(missing_ok=True)
 
 def source_identity():
     head = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    diff = subprocess.run(['git', '-C', str(ROOT), 'diff', '--stat', 'HEAD', '--', 'kprog/x86', 'kprog/arm64', 'kprog/verify', 'kprog/trusted_service.py', 'runner'],
+    diff = subprocess.run(['git', '-C', str(ROOT), 'diff', '--stat', 'HEAD', '--', 'kprog/x86', 'kprog/arm64', 'kprog/stock-path', 'kprog/verify', 'kprog/trusted_service.py', 'runner'],
                           capture_output=True, text=True).stdout.strip().splitlines()
-    return head, (diff[-1] if diff else '')
+    bins = tuple(os.stat(b).st_mtime_ns if os.path.exists(b) else 0 for b in (LINK, ROOT / 'runner/build-llvmbpf/native_loader/packet-bounds'))
+    return head, (diff[-1] if diff else ''), bins
 
 def one_unlocked(row, out, scratch):
     run, app, post, entry, native, meta = row[:6]
@@ -53,7 +53,7 @@ def one_unlocked(row, out, scratch):
     work = Path(scratch) / key
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
     dst.mkdir(parents=True, exist_ok=True)
-    head, diff = source_identity()
+    head, diff, _ = source_identity()
     t0 = time.monotonic()
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', **ARM_ENV)
     try:
