@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftLeftCarry
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86RegisterLayout
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do

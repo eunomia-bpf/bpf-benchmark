@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntryLinkedBindings
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProgramEntryAllocation
 
 /-- The production binding names its borrowed view differently. Swapping the
