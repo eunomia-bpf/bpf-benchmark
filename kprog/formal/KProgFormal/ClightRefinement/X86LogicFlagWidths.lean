@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.X86LogicFlagClassify
 import KProgFormal.ClightRefinement.X86Width
 import KProgFormal.ClightRefinement.X86ApplyWidth
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86LogicFlagWidths
 
 private structure Pieces where
