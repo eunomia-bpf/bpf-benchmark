@@ -1,0 +1,25 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerSPPreindex
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedNames
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextSequence
+
+open KProgFormal.ClightRefinement
+
+#check @Arm64CiliumCallerSPAlignment.sp_value_in
+#check @Arm64CiliumCallerSPAlignment.alignment_execute_in
+#check @Arm64CiliumCallerSPAlignment.execute_in
+#check @Arm64CiliumCallerSPPreindex.execute_in
+#check @Arm64CiliumCallerLinkedProgram.renaming_source
+#check @Arm64CiliumCallerConfigNextSequence.prepare_alu
+#check @Arm64CiliumCallerConfigNextSequence.execute
+
+#print axioms Arm64CiliumCallerSPAlignment.sp_value_in
+#print axioms Arm64CiliumCallerSPAlignment.sp_value
+#print axioms Arm64CiliumCallerSPAlignment.alignment_execute_in
+#print axioms Arm64CiliumCallerSPAlignment.alignment_execute
+#print axioms Arm64CiliumCallerSPAlignment.execute_in
+#print axioms Arm64CiliumCallerSPAlignment.execute
+#print axioms Arm64CiliumCallerSPPreindex.execute_in
+#print axioms Arm64CiliumCallerSPPreindex.execute
+#print axioms Arm64CiliumCallerLinkedProgram.renaming_source
+#print axioms Arm64CiliumCallerConfigNextSequence.prepare_alu
+#print axioms Arm64CiliumCallerConfigNextSequence.execute

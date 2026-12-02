@@ -1,0 +1,59 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerSPPreindex
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedNames
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextSequence
+
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedProgram
+import KProgFormal.ClightRefinement.Arm64NumericProgram
+import KProgFormal.ClightRefinement.Arm64CiliumCallerSPWriterCall
+import KProgFormal.ClightRefinement.Arm64ProgramEntryAllocation
+import KProgFormal.ClightRefinement.X86ShiftLeftClassify
+import KProgFormal.ClightRefinement.X86RegisterLayout
+
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedSPCall
+
+import KProgFormal.ClightRefinement.Arm64CiliumCallerR30Word
+
+open KProgFormal.ClightRefinement
+
+#check @Arm64CiliumCallerSPAlignment.sp_value_in
+#check @Arm64CiliumCallerSPAlignment.alignment_execute_in
+#check @Arm64CiliumCallerSPAlignment.execute_in
+#check @Arm64CiliumCallerSPPreindex.execute_in
+#check @Arm64CiliumCallerLinkedProgram.renaming_source
+#check @Arm64CiliumCallerConfigNextSequence.prepare_alu
+#check @Arm64CiliumCallerConfigNextSequence.execute
+
+#print axioms Arm64CiliumCallerSPAlignment.sp_value_in
+#print axioms Arm64CiliumCallerSPAlignment.sp_value
+#print axioms Arm64CiliumCallerSPAlignment.alignment_execute_in
+#print axioms Arm64CiliumCallerSPAlignment.alignment_execute
+#print axioms Arm64CiliumCallerSPAlignment.execute_in
+#print axioms Arm64CiliumCallerSPAlignment.execute
+#print axioms Arm64CiliumCallerSPPreindex.execute_in
+#print axioms Arm64CiliumCallerSPPreindex.execute
+#print axioms Arm64CiliumCallerLinkedProgram.renaming_source
+#print axioms Arm64CiliumCallerConfigNextSequence.prepare_alu
+#print axioms Arm64CiliumCallerConfigNextSequence.execute
+
+#print axioms Arm64CiliumCallerLinkedProgram.linked_source
+#print axioms Arm64CiliumCallerLinkedProgram.linked_wellformed
+#print axioms Arm64CiliumCallerLinkedProgram.caller_lookup
+#print axioms Arm64CiliumCallerLinkedProgram.writer_lookup
+#print axioms Arm64CiliumCallerLinkedProgram.local_layouts
+#print axioms Arm64CiliumCallerLinkedProgram.linked_allocation
+#print axioms Arm64NumericProgram.linked_source
+#print axioms Arm64NumericProgram.composites_same
+#print axioms Arm64NumericProgram.old_names
+#print axioms Arm64NumericProgram.definition_count
+#print axioms Arm64CiliumCallerSPWriterCall.header_value
+#print axioms Arm64CiliumCallerSPWriterCall.payload_value
+#print axioms Arm64CiliumCallerSPWriterCall.arguments_value
+#print axioms Arm64CiliumCallerSPWriterCall.call_ready
+
+#print axioms Arm64CiliumCallerSPWriterCall.header_value_at
+#print axioms Arm64CiliumCallerSPWriterCall.callee_value_at
+#print axioms Arm64CiliumCallerLinkedSPCall.call_ready
+#print axioms X86ShiftLeftClassify.route_to_shift
+
+#print axioms Arm64CiliumCallerR30Word.execute
+#print axioms Arm64CiliumCallerR30Word.advance
