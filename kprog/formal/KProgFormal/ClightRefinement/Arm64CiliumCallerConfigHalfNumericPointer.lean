@@ -46,4 +46,37 @@ theorem numeric_add34 (cenv : CC.CompositeEnv) (x : BitVec 64) (memory : CC.Mem)
     CC.tulong,CC.typeconv,CC.removeAttributes,CC.tattr]
   rfl
 
+
+/-- On the imported 64-bit target, the C pointer-to-unsigned-long cast
+preserves block identity and the complete offset. It supplies no numeric address. -/
+theorem pointer_to_unsigned_long (memory : CC.Mem) (block : CC.Block)
+    (offset : CC.Integers.Ptrofs) :
+    CC.Cop.semCast (.Vptr block offset) (CC.tptr CC.tvoid) CC.tulong memory =
+      some (.Vptr block offset) := rfl
+
+/-- A subsequent unsigned-long cast preserves the same abstract pointer. -/
+theorem unsigned_long_pointer_cast (memory : CC.Mem) (block : CC.Block)
+    (offset : CC.Integers.Ptrofs) :
+    CC.Cop.semCast (.Vptr block offset) CC.tulong CC.tulong memory =
+      some (.Vptr block offset) := rfl
+
+/-- The C integer-cast path therefore reaches the same missing arithmetic
+case: the imported Clight Ebinop rule cannot supply a value for the ADD. -/
+theorem cast_pointer_add34_has_no_sum (cenv : CC.CompositeEnv) (memory : CC.Mem)
+    (block : CC.Block) (offset : CC.Integers.Ptrofs) :
+    (CC.Cop.semCast (.Vptr block offset) (CC.tptr CC.tvoid) CC.tulong memory).bind
+      (fun lhs => CC.Cop.semBinaryOperation cenv .Oadd lhs CC.tulong
+        (.Vlong 34) CC.tulong memory) = none := by
+  rw [pointer_to_unsigned_long]
+  exact pointer_add34_has_no_sum cenv block offset memory
+
+/-- An integer cast cannot discharge an invocation's numeric-address premise. -/
+theorem pointer_cast_is_not_numeric (memory : CC.Mem) (block : CC.Block)
+    (offset : CC.Integers.Ptrofs) (address : BitVec 64) :
+    CC.Cop.semCast (.Vptr block offset) (CC.tptr CC.tvoid) CC.tulong memory ≠
+      some (.Vlong address) := by
+  rw [pointer_to_unsigned_long]
+  intro impossible
+  cases impossible
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer
