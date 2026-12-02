@@ -1,14 +1,14 @@
 import KProgFormal.ClightRefinement.Arm64OriginCache
 import KProgFormal.Clight.Arm64Entry
 import KProgFormal.Clight.Arm64Program
-import CCLib.Linking
+import KProgFormal.ClightRefinement.Arm64LinkedProgramSource
 
 set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64Producer.Binding
 
 private def types : List CC.CompositeDef :=
-  (CC.Link.mergeComposites Arm64Program.composites Arm64Entry.composites).get (by decide +kernel)
+  Arm64LinkedProgramSource.types
 
 /-- The cached, source-preserving result of linking both complete exports.
 Its defining equation is checked against the imported linker below. -/
@@ -19,17 +19,16 @@ def program : CC.Program := CC.mkprogram types
 
 def ge : CC.CGenv := program.globalenv
 
-/-- Closed reflexivity is checked by the kernel itself.  This avoids repeatedly
-expanding the indexed merge in meta-level definitional-equality search. -/
-theorem linked_source : CC.Link.linkProgram Arm64Program.prog Arm64Entry.prog = some program := by
-  run_tac do
-    let goal ← Lean.Elab.Tactic.getMainGoal
-    let target ← Lean.Meta.whnfR (← Lean.instantiateMVars (← goal.getType))
-    unless target.isAppOfArity ``Eq 3 do throwError "expected complete program equality"
-    goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
-    Lean.Elab.Tactic.replaceMainGoal []
-
 theorem linked_wellformed : CC.compositesWellFormed program = true := by decide +kernel
+
+/-- Assemble the independently checked complete composite and definition merges.
+The original linker still rebuilds and checks the composite environment. -/
+theorem linked_source : CC.Link.linkProgram Arm64Program.prog Arm64Entry.prog = some program := by
+  unfold CC.Link.linkProgram
+  rw [Arm64LinkedProgramSource.composites, Arm64LinkedProgramSource.definitions]
+  change (if CC.compositesWellFormed program then some program else none) = some program
+  rw [linked_wellformed]
+  rfl
 
 /-- Every existing handler/global stays in order; the five actual entry-unit
 function definitions are appended.  No body or declaration is fabricated. -/
