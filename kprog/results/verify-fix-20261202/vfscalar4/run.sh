@@ -2,7 +2,7 @@
 set -euo pipefail
 cd /workspaces/repository
 R=/workspaces/kprog-raw/verify-fix-scalar4-20261202
-S=/workspaces/kprog-raw/verify-fix-scalar3-20261202/src
+S=${SOURCE_COPY:-/workspaces/kprog-raw/verify-fix-scalar3-20261202/src}
 case "$1" in
 build)
     git diff --quiet HEAD -- kprog/x86/packet_bounds_ir.cpp
