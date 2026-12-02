@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.X86ShiftLeftClassify
 import KProgFormal.ClightRefinement.X86Width
 import KProgFormal.ClightRefinement.X86WidthShape
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftFlagWidths
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -387,7 +389,7 @@ theorem route_to_operands (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32)))
     (effectiveBlock bitsBlock maskBlock : CC.Block)
