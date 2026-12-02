@@ -79,17 +79,16 @@ private theorem writable {m before : CC.Mem} (resource : Storage m) (i : Fin 3)
   · rcases cases3 i with rfl | rfl | rfl <;> decide
 
 private theorem lhs_eval {m : CC.Mem} (resource : Storage m) (le : CC.TempEnv) (before : CC.Mem) (i : Fin 3) :
-    CC.doEvalLvalue ge (allocation m).1 le before (lhs i) = some (resource.block i,0,.Full)  := by
-  have b0 : (allocation m).1.get ___a64_x0 =
-      some (resource.block 0,.Tunion _arm64_sim_gpr CC.noattr) := resource.binding 0
-  have b1 : (allocation m).1.get ___a64_x30_tag = some (resource.block 1,CC.tuchar) := resource.binding 1
-  have b2 : (allocation m).1.get ___a64_x0_tag = some (resource.block 2,CC.tuchar) := resource.binding 2
+    CC.EvalLvalue ge (allocation m).1 le before (lhs i) (resource.block i) 0 .Full := by
   rcases cases3 i with rfl | rfl | rfl
-  all_goals simp [lhs,name,allocType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,
-    b0,b1,b2,CC.lvalOfField,CC.doDerefLoc,CC.accessMode,CC.typeof,
-    pointer_layout.1,pointer_layout.2,CC.Integers.Ptrofs.zero,CC.Integers.Ptrofs.add,
-    CC.Integers.Ptrofs.repr,CC.Integers.MI.zero,CC.Integers.MI.add,CC.Integers.MI.repr]
-  all_goals rfl
+  · have header : CC.EvalExpr ge (allocation m).1 le before
+        (.Evar (name 0) (allocType 0)) (.Vptr (resource.block 0) 0) :=
+      .Elvalue _ (resource.block 0) 0 .Full (.Vptr (resource.block 0) 0)
+        (.Evar_local _ _ _ (resource.binding 0)) (.copy rfl)
+    exact .Efield_union _ _ptr (CC.tptr CC.tvoid) (resource.block 0) 0
+      _arm64_sim_gpr composite CC.noattr 0 .Full header rfl pointer_layout.1 pointer_layout.2
+  · exact .Evar_local _ _ _ (resource.binding 1)
+  · exact .Evar_local _ _ _ (resource.binding 2)
 
 private theorem lhs_type : ∀ i : Fin 3,CC.typeof (lhs i) = assignType i := by decide +kernel
 
@@ -115,19 +114,21 @@ theorem store_row {m before : CC.Mem} (resource : Storage m) (i : Fin 3)
   obtain ⟨afterMem,stored⟩ : ∃ afterMem,CC.Mem.store (chunk i) before (resource.block i) 0
       (value ctx ofs i) = some afterMem := by
     simp only [CC.Mem.store,valid,ite_true];exact ⟨_,rfl⟩
-  have assigned : CC.doAssignLoc ge.genv_cenv (assignType i) before (resource.block i) 0 .Full
-      (value ctx ofs i) = some afterMem := by
-    simp only [CC.doAssignLoc,(modes i).1];exact stored
-  have evalRhs : CC.doEvalExpr ge (allocation m).1 le before (rhs i) = some (value ctx ofs i) := by
+  have assigned : CC.AssignLoc ge.genv_cenv (assignType i) before (resource.block i) 0 .Full
+      (value ctx ofs i) afterMem :=
+    .value (value ctx ofs i) (chunk i) afterMem (modes i).1 stored
+  have evalRhs : CC.EvalExpr ge (allocation m).1 le before (rhs i) (value ctx ofs i) := by
     rcases cases3 i with rfl | rfl | rfl
-    all_goals simp [rhs,value,CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
+    · exact .Ecast _ _ _ _ (.Etempvar _ctx _ (.Vptr ctx ofs) input) rfl
+    · exact .Econst_int (10#32) CC.tuint
+    · exact .Econst_int (1#32) CC.tuint
   have step : CC.Step2 ge (.State procedure (row i) k (allocation m).1 le before) CC.E0
       (.State procedure .Sskip k (allocation m).1 le afterMem) := by
     apply CC.Step.assign
-    · exact CC.doEvalLvalue_sound _ _ _ _ _ _ _ _ (lhs_eval resource le before i)
-    · exact CC.doEvalExpr_sound _ _ _ _ _ _ evalRhs
+    · exact lhs_eval resource le before i
+    · exact evalRhs
     · rw [lhs_type];exact (casts ctx ofs before i).1
-    · rw [lhs_type];exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ assigned
+    · rw [lhs_type];exact assigned
   have read := CC.Mem.load_store_same stored
   rw [(casts ctx ofs before i).2] at read
   have internal : InternalState (.State procedure (row i) k (allocation m).1 le before) := by
@@ -150,8 +151,9 @@ private theorem visit {m before : CC.Mem} (resource : Storage m) (i : Fin 3)
   obtain ⟨afterMem,assigned,read,other,frame,rights,frontier⟩ :=
     store_row resource i access ctx ofs le (.Kseq rest k) input
   refine ⟨afterMem,?_,read,other,frame,rights,frontier⟩
-  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-    (assigned.trans (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))
+  exact .step trivial (CC.Step.seq procedure (row i) rest k (allocation m).1 le before)
+    (assigned.trans (.step trivial
+      (CC.Step.skip_seq procedure rest k (allocation m).1 le afterMem) (.refl _)))
 
 /-- Actual R0 pointer, R30 tag10, R0 tag1 stores; all other blocks retain their loads. -/
 theorem execute {m before : CC.Mem} (resource : Storage m)
