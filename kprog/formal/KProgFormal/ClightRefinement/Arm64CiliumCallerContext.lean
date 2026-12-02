@@ -110,17 +110,25 @@ theorem call_ready {m before : CC.Mem} (endPointer : Bool) (ctx : CC.Block)
         .Vint (CC.Integers.Int.repr (inputOffset endPointer))]
         (callContinuation (m := m) endPointer le k) before) := by
   obtain ⟨b,symbol,found⟩ := callee_lookup
-  have fn : CC.doEvalExpr ge (allocation m).1 le before
-      (.Evar _kprog_c_context_pointer functionType) = some (.Vptr b 0) := by
-    simp only [CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-    rfl
-  have args : CC.doEvalExprlist ge (allocation m).1 le before
+  have fn : CC.EvalExpr ge (allocation m).1 le before
+      (.Evar _kprog_c_context_pointer functionType) (.Vptr b 0) :=
+    .Elvalue _ b 0 .Full (.Vptr b 0)
+      (.Evar_global _kprog_c_context_pointer b functionType (unshadowed m) symbol)
+      (.reference rfl)
+  have castOffset : CC.Cop.semCast
+      (.Vlong (CC.Integers.Int64.repr (inputOffset endPointer))) CC.tulong CC.tuint before =
+      some (.Vint (CC.Integers.Int.repr (inputOffset endPointer))) := by
+    cases endPointer <;> rfl
+  have args : CC.EvalExprlist ge (allocation m).1 le before
       [.Etempvar _ctx contextType,.Econst_int (CC.Integers.Int.repr 0) CC.tuint,
         .Econst_long (CC.Integers.Int64.repr (inputOffset endPointer)) CC.tulong]
-      argTypes = some [.Vptr ctx ctxOfs,.Vint (0#32),
-        .Vint (CC.Integers.Int.repr (inputOffset endPointer))] := by
-    simp only [CC.doEvalExprlist,CC.doEvalExpr,input,argTypes]
-    cases endPointer <;> rfl
+      argTypes [.Vptr ctx ctxOfs,.Vint (0#32),
+        .Vint (CC.Integers.Int.repr (inputOffset endPointer))] :=
+    .cons _ _ _ _ _ _ _ (.Etempvar _ctx contextType (.Vptr ctx ctxOfs) input) rfl
+      (.cons _ _ _ _ _ _ _ (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) rfl
+        (.cons _ _ _ _ _ _ _
+          (.Econst_long (CC.Integers.Int64.repr (inputOffset endPointer)) CC.tulong)
+          castOffset .nil))
   have step : CC.Step2 ge
       (.State procedure (call endPointer) (continuation endPointer k) (allocation m).1 le before) CC.E0
       (.Callstate callee [.Vptr ctx ctxOfs,.Vint (0#32),
@@ -128,13 +136,17 @@ theorem call_ready {m before : CC.Mem} (endPointer : Bool) (ctx : CC.Block)
         (callContinuation (m := m) endPointer le k) before) := by
     apply CC.Step.call
     · rfl
-    · exact CC.doEvalExpr_sound _ _ _ _ _ _ fn
-    · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ args
+    · exact fn
+    · exact args
     · exact found
     · rfl
   rw [source]
-  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-    (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial step (.refl _)))
+  exact .step trivial
+    (CC.Step.seq procedure (pair endPointer) (next endPointer) k (allocation m).1 le before)
+    (.step trivial
+      (CC.Step.seq procedure (call endPointer) (assign endPointer) (.Kseq (next endPointer) k)
+        (allocation m).1 le before)
+      (.step trivial step (.refl _)))
 
 
 theorem pointer_writable {m supplied : CC.Mem} (abi : ABI m) (endPointer : Bool)
@@ -177,32 +189,51 @@ theorem writeback {m supplied : CC.Mem} (abi : ABI m) (endPointer : Bool)
     simp only [CC.Mem.store,valid,ite_true]
     exact ⟨_,rfl⟩
   let updated := le.set (temp endPointer) (.Vptr result resultOfs)
-  have target : CC.doEvalLvalue ge (allocation m).1 updated supplied
-      (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType) =
-      some (abi.block,CC.Integers.Ptrofs.repr (offset endPointer),.Full) := by
-    simp only [CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,abi.binding,
-      CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
-      layout.1,layout.2.2.1 endPointer]
-    cases endPointer <;> rfl
-  have value : CC.doEvalExpr ge (allocation m).1 updated supplied
-      (.Etempvar (temp endPointer) pointerType) = some (.Vptr result resultOfs) :=
-    CC.PTree.gss _ _ _
+  have header : CC.EvalExpr ge (allocation m).1 updated supplied
+      (.Evar ___a64_sim_abi abiType) (.Vptr abi.block 0) :=
+    .Elvalue _ abi.block 0 .Full (.Vptr abi.block 0)
+      (.Evar_local ___a64_sim_abi abi.block abiType abi.binding) (.copy rfl)
+  have target : CC.EvalLvalue ge (allocation m).1 updated supplied
+      (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType)
+      abi.block (CC.Integers.Ptrofs.repr (offset endPointer)) .Full := by
+    have located : CC.EvalLvalue ge (allocation m).1 updated supplied
+        (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType)
+        abi.block (CC.Integers.Ptrofs.add 0
+          (CC.Integers.Ptrofs.repr (offset endPointer))) .Full :=
+      .Efield_struct _ (field endPointer) pointerType abi.block 0 _arm64_sim_xdp_abi
+        abiComposite CC.noattr (offset endPointer) .Full header rfl layout.1
+        (layout.2.2.1 endPointer)
+    cases endPointer <;> exact located
+  have value : CC.EvalExpr ge (allocation m).1 updated supplied
+      (.Etempvar (temp endPointer) pointerType) (.Vptr result resultOfs) :=
+    .Etempvar _ _ _ (CC.PTree.gss _ _ _)
   have cast : CC.Cop.semCast (.Vptr result resultOfs) pointerType pointerType supplied =
       some (.Vptr result resultOfs) := rfl
-  have assigned : CC.doAssignLoc ge.genv_cenv pointerType supplied abi.block
-      (CC.Integers.Ptrofs.repr (offset endPointer)) .Full (.Vptr result resultOfs) = some after := by
+  have assigned : CC.AssignLoc ge.genv_cenv pointerType supplied abi.block
+      (CC.Integers.Ptrofs.repr (offset endPointer)) .Full (.Vptr result resultOfs) after := by
+    apply CC.AssignLoc.value (.Vptr result resultOfs) .Mint64 after rfl
     cases endPointer <;> exact stored
   have step : CC.Step2 ge
       (.State procedure (assign endPointer) (.Kseq (next endPointer) k) (allocation m).1 updated supplied) CC.E0
-      (.State procedure .Sskip (.Kseq (next endPointer) k) (allocation m).1 updated after) := by
-    apply CC.doStep_sound
-    simp only [assign,CC.doStep,target,value,CC.typeof,cast,assigned]
+      (.State procedure .Sskip (.Kseq (next endPointer) k) (allocation m).1 updated after) :=
+    CC.Step.assign procedure
+      (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType)
+      (.Etempvar (temp endPointer) pointerType) (.Kseq (next endPointer) k)
+      (allocation m).1 updated supplied abi.block (CC.Integers.Ptrofs.repr (offset endPointer))
+      .Full (.Vptr result resultOfs) (.Vptr result resultOfs) after target value cast assigned
   have run : InternalRun ge 4
       (.Returnstate (.Vptr result resultOfs) (callContinuation (m := m) endPointer le k) supplied)
-      (.State procedure (next endPointer) k (allocation m).1 updated after) := by
-    exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-      (.step trivial (CC.doStep_sound _ _ _ _ rfl)
-        (.step trivial step (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))))
+      (.State procedure (next endPointer) k (allocation m).1 updated after) :=
+    .step trivial
+      (CC.Step.returnstate (.Vptr result resultOfs) (some (temp endPointer)) procedure
+        (allocation m).1 le (continuation endPointer k) supplied)
+      (.step trivial
+        (CC.Step.skip_seq procedure (assign endPointer) (.Kseq (next endPointer) k)
+          (allocation m).1 updated supplied)
+        (.step trivial step
+          (.step trivial
+            (CC.Step.skip_seq procedure (next endPointer) k (allocation m).1 updated after)
+            (.refl _))))
   exact ⟨after,run,stored,CC.Mem.load_store_same stored,
     (fun b different c o => CC.Mem.load_store_other stored c b o (.inl different)),
     FrameBelow.store abi.fresh stored,CC.Mem.store_access stored,CC.Mem.store_nextblock stored⟩
