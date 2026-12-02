@@ -7,9 +7,6 @@ if phase=='prepare':
  source=Path('kprog/results/verify-fix-20261202/vfscalar22/helper-length/programs.json')
  rows=json.loads(source.read_text());assert len(rows)==388
  base={x['key']:x for x in rows}
- p=Path('kprog/results/verify-fix-20261202/vfsmall20/programs.json')
- if p.exists():
-  for row in json.loads(p.read_text()):base[row['key']]=row
  (R/'baseline.json').write_text(json.dumps(list(base.values()),indent=2)+'\n')
  requests=[r for r in Path('/workspaces/kprog-raw/verify-separate-20261201/requests.tsv').read_text().splitlines(True) if r.split('\t')[3]]
  for name,rows in [('application',[r for r in requests if r.split('\t')[1]=='tetragon']),('remaining',[r for r in requests if r.split('\t')[1]!='tetragon'])]:
