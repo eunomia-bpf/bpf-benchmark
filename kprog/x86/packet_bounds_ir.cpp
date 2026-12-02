@@ -237,13 +237,14 @@ static bool pointer_bits(Value *value) {
 // A pointer difference may only be verifier-legal on its original CFG path.
 // Keep the arithmetic there: pure SUB can otherwise be speculated before a
 // tag test, exposing scalar-minus-pointer on an infeasible stack-pointer path.
+// A scalar minuend with a pointer subtrahend is the same speculation hazard:
+// hoisted above the tag test it reaches the verifier as "scalar - arena".
 static unsigned anchor_pointer_differences(Module &module) {
   SmallVector<BinaryOperator *,16> differences;
   for (auto &function:module) for (auto &instruction:instructions(function)) {
     auto *difference=dyn_cast<BinaryOperator>(&instruction);
     if (difference && difference->getOpcode()==Instruction::Sub &&
         difference->getType()->isIntegerTy(64) &&
-        pointer_bits(difference->getOperand(0)) &&
         pointer_bits(difference->getOperand(1)))
       differences.push_back(difference);
   }

@@ -185,6 +185,8 @@ static union x86_sim_stack_mem __x86_sim_stack_arena SEC(".bss.kprog_stack");
 #define X86_SIM_TAG_MAP_VALUE 6U
 #define X86_SIM_TAG_HELPER_ID 7U
 #define X86_SIM_TAG_CODE 8U
+/* A saved cell whose register held a scalar: its verifier range outlives the store. */
+#define X86_SIM_TAG_SPILLED_SCALAR 9U
 
 /* Address arithmetic preserves the backing memory region's provenance. */
 #define X86_SIM_L_MEMORY_TAG(TAG) \
@@ -394,7 +396,8 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
         X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } } while(0);
 #define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
-         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64 && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
+         if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
+         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
              void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
 #define X86_SIM_L_SV_READ_ONE(I) \
     do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR) { \
@@ -626,7 +629,9 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
  * (native_base - arena_top) + pointer is verifier-illegal scalar-minus-fp. */
 #define X86_SIM_L_STACK_NUMERIC_BITS_INTO(OUTPUT, VALUE)                                 \
 	do {                                                                 \
-		__u64 __x86_stack_delta = (__u64)(long)(VALUE) -             \
+		__u64 __x86_stack_from = (__u64)(long)(VALUE);               \
+		X86_SIM_L_BARRIER_VAR(__x86_stack_from);                    \
+		__u64 __x86_stack_delta = __x86_stack_from -                 \
 			(__u64)(long)X86_SIM_L_STACK_PTR(0);                 \
 		X86_SIM_L_BARRIER_VAR(__x86_stack_delta);                   \
 		(OUTPUT) = __x86_stack_delta + __x86_native_stack_base;               \
@@ -1736,7 +1741,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 		/* Resolve all addresses and saved facts before a possibly \
 		 * overlapping destination (or RSP release) is changed. */ \
 		if (__x86_mv_write_pointer)                             \
-			X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_mv_write.pointer, __x86_mv_write.tag); \
+			X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_mv_write.pointer, \
+				__x86_mv_write.tag==X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_mv_write.tag); \
 		else                                                     \
 			X86_SIM_L_WRITE_REG_WIDTH((DST), __x86_l_value, __x86_l_write_width); \
 	} while (0)

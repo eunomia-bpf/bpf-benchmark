@@ -324,11 +324,12 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 for arg in args:
                     src_tags |= tag_of(arg) if ri(arg) else TAG_SCALAR
             # Only full-width stores can create ghost-cache facts. Track
-            # destinations regardless of the source's coarse alias class.
+            # destinations regardless of the source's coarse alias class. A
+            # scalar store keeps its verifier range in the cell as well.
             immediate_store = op in {'mov', 'movabs'} and decode.is_int(args[1])
             if width == 64 and not immediate_store:
                 stored_out.add(location, src_tags)
-            if stack_value_offsets is not None and width == 64 and not immediate_store and src_tags & ~TAG_SCALAR:
+            if stack_value_offsets is not None and width == 64 and not immediate_store:
                 if type(location) is int:
                     stack_value_offsets.add(location)
                 elif isinstance(location, PointerAlternatives):
