@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tally verify-guest verdicts and group refusals by the verifier's first (= last logged) error line.
+"""Tally verify-guest verdicts and group refusals by verifier diagnostic, with instruction and state fields.
 
 usage: groups.py RUN_DIR VERDICTS_DIR OUT_DIR [GEN_DIR]
 Reads RUN_DIR/requests.tsv, GEN_DIR/*/gen.json (default RUN_DIR/gen) and VERDICTS_DIR/*.json|*.log.gz; writes OUT_DIR/verdicts.tsv
@@ -10,16 +10,28 @@ from pathlib import Path
 run_dir, vdir, out = map(Path, sys.argv[1:4])
 gen_dir = Path(sys.argv[4]) if len(sys.argv) > 4 else run_dir / 'gen'
 out.mkdir(parents=True, exist_ok=True)
-STAT = re.compile(r'^(verification time |stack depth |processed \d+ insns|Looks like)')
+STAT = re.compile(r'^(verification time |stack depth |processed \d+ insns|Looks like|verifier log capacity=)')
+INSN = re.compile(r'^\d+: \([0-9a-f]+\) ')
+STATE = re.compile(r'^(?:\d+: )?(?:R\d+(?:_[a-z]+)?=|frame\d+:|from \d+ to \d+:|caller:|callee:|to caller at |returning from callee:|cur state:|old state:|last_idx |regs=|parent |\s*;)')
+
 
 def parse(log):
-    text = log.split('--- stderr\n', 1)[-1]
-    lines = [l for l in text.splitlines() if l.strip()]
-    errno_line = lines[0] if lines else ''
-    tail = [l for l in lines[1:] if not STAT.match(l) and not l.startswith(('cur state:', 'old state:'))]
-    err = tail[-1] if tail else errno_line
-    insn = next((l for l in reversed(tail[:-1]) if re.match(r'^\d+: \(', l)), '')
-    return err, re.sub(r'\s{2,};.*$|\s{2,}[A-Z]\d=.*$', '', insn), errno_line
+    lines = [line.strip() for line in log.split('--- stderr\n', 1)[-1].splitlines() if line.strip()]
+    load_error = next((line for line in lines if line.startswith('refused:')), '')
+    diagnostic, instruction, state = '', '', ''
+    for line in lines:
+        if STAT.match(line) or line == load_error or line.startswith('libbpf:'):
+            continue
+        if INSN.match(line):
+            fields = re.split(r'\s+;\s*|\s+(?=\d+: R\d+=)', line, maxsplit=1)
+            instruction = fields[0].rstrip()
+            if len(fields) == 2:
+                state = fields[1]
+        elif STATE.match(line):
+            state = line
+        else:
+            diagnostic = line
+    return diagnostic or 'no verifier diagnostic', instruction, state, load_error
 
 rows, apps = [], collections.OrderedDict()
 for line in (run_dir / 'requests.tsv').read_text().splitlines():
@@ -27,7 +39,7 @@ for line in (run_dir / 'requests.tsv').read_text().splitlines():
     run, app, post, entry, native, meta, run_verdict = f[:7]
     key = f'{run}-{post}'
     ptype = json.loads(Path(meta).read_text())['prog_type']
-    r = dict(run=run, app=app, post=post, entry=entry, prog_type=ptype, run_verdict=run_verdict, status='', error='', insn='', key=key)
+    r = dict(run=run, app=app, post=post, entry=entry, prog_type=ptype, run_verdict=run_verdict, status='', error='', insn='', register_state='', load_error='', key=key)
     if not entry:
         r.update(status='no-P', error='request directory has no request.native.o')
     else:
@@ -39,9 +51,9 @@ for line in (run_dir / 'requests.tsv').read_text().splitlines():
             r['status'] = v['status']
             if v['status'] != 'accepted':
                 log = gzip.open(vdir / f'{key}.log.gz', 'rt').read() if (vdir / f'{key}.log.gz').exists() else v.get('error', '')
-                r['error'], r['insn'], _ = parse(log)
+                r['error'], r['insn'], r['register_state'], r['load_error'] = parse(log)
     rows.append(r)
-cols = ['run', 'app', 'post', 'entry', 'prog_type', 'run_verdict', 'status', 'error', 'insn']
+cols = ['run', 'app', 'post', 'entry', 'prog_type', 'run_verdict', 'status', 'error', 'insn', 'register_state', 'load_error']
 (out / 'verdicts.tsv').write_text('\t'.join(cols) + '\n' + ''.join('\t'.join(str(r[c]).replace('\t', ' ').replace('\n', ' ') for c in cols) + '\n' for r in rows))
 
 def norm(e): return re.sub(r'\d+', 'N', e)[:160]
@@ -63,11 +75,13 @@ groups = collections.defaultdict(list)
 for r in rows:
     if r['status'] in ('accepted', 'no-P'): continue
     groups[(r['status'] == 'B-generation-failed', norm(r['error']))].append(r)
-L += ['## Refusal groups by verifier error line', '']
+L += ['## Refusal groups by verifier diagnostic', '']
 for (gen, k), rs in sorted(groups.items(), key=lambda x: -len(x[1])):
     per = collections.Counter(r['app'] for r in rs)
     ex = rs[0]
     L += [f'- {len(rs)} x `{k}` ({", ".join(f"{a} {n}" for a, n in per.most_common())})',
           f'  - example {ex["app"]} `{ex["entry"]}` ({ex["key"]}): B instruction `{ex["insn"]}`' + (' (B generation)' if gen else '')]
+    if ex['register_state']: L.append(f'  - register state: `{ex["register_state"]}`')
+    if ex['load_error']: L.append(f'  - load error: `{ex["load_error"]}`')
 (out / 'groups.md').write_text('\n'.join(L) + '\n')
 print('\n'.join(L[:14]))

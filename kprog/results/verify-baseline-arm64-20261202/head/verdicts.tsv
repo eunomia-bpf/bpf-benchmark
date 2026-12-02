@@ -1,350 +1,350 @@
-run	app	post	entry	prog_type	run_verdict	status	error	insn
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-1mwUXy	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3JT6pR	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3f8LXD	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3h5dTk	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3zovZd	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-5YIx4P	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-5sOQk2	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7Jk1zZ	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7T1ydk	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7d0EC6	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7vfqEf	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-9Mdncn	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-A4pidB	event_wake_up_new_task	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BZEDvA	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Bf5yku	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BfHoIa	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BvRFVA	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-DUFRyj	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-DY1BAY	generic_retkprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Dm04J3	generic_retkprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	3990: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-EeZd6b	execve_map_update	1	0	refused	The sequence of 65537 jumps is too complex.	82: (55) if r2 != 0x0 goto pc+3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-FXQqpt	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HCnxIk	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HE6rjy	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HOzspb	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HijY2g	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HyrYRM	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-JJoagQ	generic_retkprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-720 size=8	1052: (7b) *(u64 *)(r10 -720) = r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-JROV3Z	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Jf7kvh	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Jh04m2	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-L0IGP2	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LCSbmO	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LULx8B	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LglBlC	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LuC5RJ	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-N14zLt	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-N5wXKA	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-PsCMSM	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RDV39C	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RVM6s0	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RfB57S	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RxC9f0	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RzbJXI	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-TQL3Oj	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-TofgWw	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VZZoQm	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VnsJ8I	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VtbHX0	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-X2sfqM	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-XEITvY	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Z9ztjU	execve_send	5	0	refused	The sequence of 65537 jumps is too complex.	2735: (15) if r1 == 0x90 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZLRCvz	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZNotq8	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZVU5gx	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZXbK1D	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Zdq1Uy	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Zt2wdi	event_exit_disassociate_ctty	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bCNyuX	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bKtm7L	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bcIOMj	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dB6QVx	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dhC02l	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dpu6QK	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fSeJSO	generic_retkprobe_event	2	0	refused	invalid write to stack R10 off=-768 size=8	236: (7b) *(u64 *)(r10 -768) = r9
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fYJ9Ta	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-faIN0u	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fayuJ6	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-feY8zb	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fobPJF	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-hlXQwP	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-j2sAMn	tg_kp_bprm_committing_creds	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-j41zMw	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jOBI7f	generic_retkprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-720 size=8	1052: (7b) *(u64 *)(r10 -720) = r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jY0w1V	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jiR089	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-k8SWMr	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-kVC4l0	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-l3ObNt	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-lLjUcR	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-lTvuuK	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-n6JYr4	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-n8mKcS	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nQJ8qY	generic_retkprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nWmNXs	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-naCrOO	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-namdQ3	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-noFjMX	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nozo2A	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pBnPUz	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pRn7mK	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pZNANR	execve_rate	5	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pjaR8g	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ppdFVL	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pzCbRM	generic_retkprobe_event	2	0	refused	invalid write to stack R10 off=-768 size=8	236: (7b) *(u64 *)(r10 -768) = r9
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rEmkHs	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rQWpZm	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rYGdAt	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rYI2b9	generic_kprobe_setup_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ranU2v	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ryXelx	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tLHZKn	event_exit_acct_process	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tPnquf	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tbNvKR	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-u2GB6Z	generic_kprobe_event	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vA39Fl	generic_retkprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	3990: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vApDss	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vMzTvN	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vQ5kS4	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vSeBHs	event_execve	5	0	refused	invalid write to stack R10 off=-848 size=8	96: (7b) *(u64 *)(r10 -848) = r0
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-xDQ20b	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-xz4GBL	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-z2sCGR	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-zI4Shd		2		no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_665543	tetragon	post-zg2y6Q	generic_kprobe_output	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-1DUesK	empty_kprobe	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-1P8iCQ	tracepoint__cgroup__cgroup_rmdir	17	0	refused	R2 pointer += pointer prohibited	4194: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-1Pr8DN	uprobe_mem_dump_trigger	2	0	refused	BPF program is too large. Processed 16777217 insn	3371: (16) if w1 == 0x7 goto pc+13
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-1VzzDW	trace_sys_exit	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-1vCdX7	trace_vfs_write	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-32eXpP	uprobe_seq_ops_trigger	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5503: (0f) r3 += r9
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3EoiYE	trace_proc_create	2	0	refused	R2 pointer += pointer prohibited	4134: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3Kd32U	trace_register_kprobe	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3Uazo3	sys_enter_submit	17	0	refused	R1 pointer += pointer prohibited	1797: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3almT5	trace_ret_file_modified	2	0	refused	invalid write to stack R10 off=-560 size=8	16097: (7b) *(u64 *)(r10 -560) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3kS4ep	trace_vfs_read	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3mXO9a	trace_load_elf_phdrs	2	0	refused	R1 max value is outside of the allowed memory range	24592: (63) *(u32 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-3rjXmg	trace_security_bpf_prog	2	0	refused	R6 pointer += pointer prohibited	11084: (0f) r6 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-5BycZy	trace_ret_dup3	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-5FEYzJ	trace_ret_sock_alloc_file	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-5NSjry	trace_file_modified	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-5VMIVk		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-72bGZy	lsm_file_open_test	29	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-74s8CR	tracepoint__raw_syscalls__sys_exit	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-78SScU	sys_dup_exit_tail	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-7M3lwH	trace_ret_kallsyms_lookup_name	2	0	refused	R2 pointer += pointer prohibited	4370: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-7Qnv2s	trace_ret_dup	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-7iw23e	trace_security_socket_connect	2	0	refused	R2 pointer += pointer prohibited	13271: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-7mCeIm	sys_enter_init	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-7wxpvs	trace_security_file_permission	2	0	refused	R2 pointer += pointer prohibited	4610: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-97xG51	uprobe__features_fallback_arena_tailcall	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-99gl2T	trace_switch_task_namespaces	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-9FfEEw	vfs_writev_magic_enter	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-9J99bs		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-9Nzm7s	tracepoint__raw_syscalls__sys_enter	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-B0KoCB	trace_security_path_notify	2	0	refused	R0 max value is outside of the allowed memory range	6038: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-B8AtyB	tracepoint__sched__sched_switch	17	0	refused	R0 max value is outside of the allowed memory range	5156: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-BCcnzN	trace_tracepoint_probe_register_prio_may_exist	2	0	refused	invalid write to stack R10 off=-536 size=8	13169: (7b) *(u64 *)(r10 -536) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-BGQq50	trace_ret_kernel_write	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-BYpc61	trace_ret_vfs_write_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	101875: (b4) w1 = 0
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-BaOvv0	trace_security_kernel_read_file	2	0	refused	R0 max value is outside of the allowed memory range	16982: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-BiOXhs	tracepoint__sched__sched_process_fork	17	0	refused	R2 pointer += pointer prohibited	15509: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-DVhNxO	trace_ret_do_init_module	2	0	refused	invalid write to stack R10 off=-552 size=8	10537: (7b) *(u64 *)(r10 -552) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-DZZ8GE	uprobe__features_fallback_helper_tailcall	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-DdXTqg	trace_ret_vfs_read_tail	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	12220: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-DhFDLr		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-DtnFwf	tracepoint__module__module_load	17	0	refused	R2 pointer += pointer prohibited	3478: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-FALQqL	trace_do_truncate	2	0	refused	R1 max value is outside of the allowed memory range	5801: (63) *(u32 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-FAehEo	trace_ret_vfs_read	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Fa3tiZ	trace_ret_process_vm_writev	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-FseFKR	trace_do_mmap	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-H1lcV9	trace_fd_install	2	0	refused	R2 pointer += pointer prohibited	4363: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HH7346	trace_security_inode_unlink	2	0	refused	R1 pointer += pointer prohibited	6869: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HV0meE	tracepoint__cgroup__cgroup_attach_task	17	0	refused	R2 pointer += pointer prohibited	3871: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HXZjsk	trace_security_task_setrlimit	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HZ4h1r		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Hdw84W	trace_inotify_find_inode	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HjFXMH	trace_ret_inotify_find_inode	2	0	refused	R0 max value is outside of the allowed memory range	49050: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Hp062F	trace_ptrace	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-HtW7P2	trace_device_add	2	0	refused	R2 pointer += pointer prohibited	4158: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-J2dsoG	sys_exit_init	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-JKA8lH	trace_ret_kernel_write_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	101875: (b4) w1 = 0
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-JKe9Nc	trace_arch_prctl	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-LZV15h	sched_process_exec_event_submit_tail	17	0	refused	R0 max value is outside of the allowed memory range	8477: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-LjecIV	heartbeat_capture	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Lm0pa5		17	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Ln0D3L	trace_ret__register_chrdev	2	0	refused	R6 pointer += pointer prohibited	18766: (0f) r6 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-LxrrUp	trace_security_socket_create	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-MK9IhI	process_execute_failed_tail	2	0	refused	R0 max value is outside of the allowed memory range	1244: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-MopIOX	trace_security_socket_bind	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-N60cf8	trace_do_sigaction	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NEqhpA		17	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NKrkzP	trace_security_file_open	2	0	refused	R0 max value is outside of the allowed memory range	52791: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NONiOT	uprobe__features_fallback_minimal_tailcall	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NUsa9V	trace___register_chrdev	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NgKbN3	trace_ret_dup2	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-NseALb	trace_security_socket_listen	2	0	refused	invalid write to stack R10 off=-728 size=8	22614: (7b) *(u64 *)(r10 -728) = r9
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-OCPaCN	lkm_seeker_mod_tree_tail	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-OS7OZf	cgroup_mkdir_signal	17	0	refused	R0 max value is outside of the allowed memory range	912: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-P9zeVJ	trace_security_sk_clone	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-PdgJV5	trace_exec_binprm	2	0	refused	R2 pointer += pointer prohibited	4412: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-QxXP3m	trace_security_inode_mknod	2	0	refused	R1 pointer += pointer prohibited	22555: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-RMTm3H	trace_check_helper_call	2	0	refused	R2 pointer += pointer prohibited	3456: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-RWetOk	trace___debugfs_create_file	2	0	refused	R1 max value is outside of the allowed memory range	4901: (73) *(u8 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-ReGUEB	trace_security_socket_accept	2	0	refused	R2 pointer += pointer prohibited	5157: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Rs1pDZ	cgroup_bpf_run_filter_skb	2	0	refused	invalid write to stack R10 off=-632 size=8	7497: (7b) *(u64 *)(r10 -632) = r3
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-RuA1jG	syscall_checker	2	0	refused	R2 pointer += pointer prohibited	7965: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-T37tGF		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-T5EMM4	trace_set_fs_pwd	2	0	refused	R2 pointer += pointer prohibited	4316: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-TNNfTY	vfs_writev_magic_return	2	0	refused	invalid write to stack R10 off=-568 size=8	1865: (7b) *(u64 *)(r10 -568) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-TP6y8I	trace_do_splice	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-TbY8k0	trace_security_sb_umount	2	0	refused	R1 pointer += pointer prohibited	21419: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-TnsNgx	trace_chmod_common	2	0	refused	R0 max value is outside of the allowed memory range	6645: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-TtXbCt	trace_ret_register_kprobe	2	0	refused	R2 pointer += pointer prohibited	4294: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-V8JacY		17	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-VIIGQX	tracepoint__cgroup__cgroup_mkdir	17	0	refused	R2 pointer += pointer prohibited	4194: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-VKZ4yB	trace_security_socket_recvmsg	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-VOLYpk	trace_commit_creds	2	0	refused	R2 pointer += pointer prohibited	12176: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-VcObmR	trace_do_init_module	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Vk6oXw	trace_kallsyms_lookup_name	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-VqZr6Q	trace_sys_enter	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-X3O2c5	kernel_write_magic_return	2	0	refused	invalid write to stack R10 off=-600 size=8	14314: (7b) *(u64 *)(r10 -600) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-X3m69G	trace_vfs_utimes	2	0	refused	R0 max value is outside of the allowed memory range	8691: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-XJuVim	trace_ret_vfs_readv_tail	2	0	refused	R1 pointer += pointer prohibited	12904: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-XNsb6b	trace_ret_arch_prctl	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Xpuai5	cgroup_skb_egress	8	0	refused	access beyond struct (anon) at off 0 size 8	79: (79) r1 = *(u64 *)(r0 +168)
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Z0EyHT	trace_ret_vfs_write	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Z8kCi6	trace_bpf_check	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-ZQ5gBr	trace_do_exit	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-ZYXskv	send_bin	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-Zu6W0y	trace_mmap_alert	2	0	refused	R2 pointer += pointer prohibited	4467: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-bTxmEa	tracepoint__task__task_rename	17	0	refused	R2 pointer += pointer prohibited	12440: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-bVURI0	trace_check_map_func_compatibility	2	0	refused	R2 pointer += pointer prohibited	3453: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-bbLKpz	trace_security_socket_sendmsg	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-bdmdyi	trace_utimes_common	2	0	refused	R0 max value is outside of the allowed memory range	8691: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-dAr0f5	vfs_write_magic_return	2	0	refused	invalid write to stack R10 off=-600 size=8	14314: (7b) *(u64 *)(r10 -600) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-dIFjnG	trace_kernel_write	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-dO0ERA	trace_ret_do_splice	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	56479: (0f) r3 += r6
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-djjiwy	trace_security_inode_rename	2	0	refused	R0 max value is outside of the allowed memory range	14635: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-fFB8iu	trace_sock_alloc_file	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-fJHC6E	vfs_write_magic_enter	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-fhT1pU	syscall__init_module	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-fpZ88u	trace_file_update_time	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-fvs4GK	kernel_write_magic_enter	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-hQC2Ys	sched_process_fork_signal	17	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-hqNcjW	uprobe_lkm_seeker	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-hy9rXv	trace_ret_ptrace	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-j1Jnx6	trace_security_bpf	2	0	refused	invalid write to stack R10 off=-640 size=8	1976: (7b) *(u64 *)(r10 -640) = r7
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-jJaGUV	trace_ret_vfs_readv	2	0	refused	R1 pointer += pointer prohibited	74427: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-jJuo6l	trace_filldir64	2	0	refused	R1 max value is outside of the allowed memory range	13319: (63) *(u32 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-jz5Jiv	sched_process_exit_signal	17	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-kWXCsd		17	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-l4q9XW	cgroup_skb_ingress	8	0	refused	access beyond struct (anon) at off 0 size 8	79: (79) r1 = *(u64 *)(r0 +168)
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-l8uS7n	syscall__accept4	17	0	refused	R1 pointer += pointer prohibited	15816: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-leu8Zu	uprobe__features_fallback_arena	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-leyAZW	tracepoint__sched__sched_process_exec	17	0	refused	R2 pointer += pointer prohibited	78514: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-lqCV6u	uprobe_lkm_seeker_submitter	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-lsLPcf	tracepoint__sched__sched_process_exit	17	0	refused	R2 pointer += pointer prohibited	4602: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-lsxIbJ	trace_security_file_ioctl	2	0	refused	R2 pointer += pointer prohibited	5126: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nDQfqY	trace_security_bpf_map	2	0	refused	R2 pointer += pointer prohibited	3894: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nRztmS	trace_process_vm_writev	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTe0IC	trace_security_socket_setsockopt	2	0	refused	invalid write to stack R10 off=-728 size=8	15202: (7b) *(u64 *)(r10 -728) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTgJv0	send_bin_tp	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTo3ne		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-nlZ2UW	trace_security_sb_mount	2	0	refused	R1 max value is outside of the allowed memory range	27559: (73) *(u8 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-p4nO4I	trace_security_settime64	2	0	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-pG39bL	trace_security_kernel_post_read_file	2	0	refused	R1 pointer += pointer prohibited	70784: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-pweIsT	trace_ret_vfs_writev	2	0	refused	R1 pointer += pointer prohibited	74427: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-pwyo8w		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-qTbiH5	lsm_bpf_check	29	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-r5xHQ0	trace_dup	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-r7cson	security_bpf_kprobe	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-r9Lp3W	sched_process_exec_signal	17	0	refused	R0 max value is outside of the allowed memory range	29766: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-rBe7PB	tracepoint__module__module_free	17	0	refused	R2 pointer += pointer prohibited	4494: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-rLjXt6	trace_ret_do_mmap	2	0	refused	R2 pointer += pointer prohibited	3896: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-rnfXwK	trace_dup2	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-rr7509		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-rtcIQD		17	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-t69qvy	trace_security_bprm_creds_for_exec	2	0	refused	R2 pointer += pointer prohibited	4500: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-tEHD9B	lkm_seeker_new_mod_only_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	3069: (95) exit
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-tOqwks	trace_security_inode_symlink	2	0	refused	R1 max value is outside of the allowed memory range	5296: (73) *(u8 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-toHvcE	tracepoint__sched__sched_process_free	17	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-vDoeg1		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-vl1gjB		2	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-vvA0kT	trace_vfs_writev	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-vvulV0	trace_vfs_readv	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-xAMlrA	trace_dup3	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-xKDiTz	trace_ret_vfs_writev_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	116753: (bf) r1 = r10
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-xQk7Ho	cgroup_rmdir_signal	17	0	refused	R0 max value is outside of the allowed memory range	904: (63) *(u32 *)(r0 +0) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-xWXhAA	trace_filp_close	2	0	refused	R2 pointer += pointer prohibited	3694: (0f) r2 += r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-xgIKBC	trace_cap_capable	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-zL9Ezm	trace_ret_file_update_time	2	0	refused	invalid write to stack R10 off=-560 size=8	16097: (7b) *(u64 *)(r10 -560) = r1
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-zxoS6w	trace_debugfs_create_dir	2	0	refused	R1 max value is outside of the allowed memory range	5302: (73) *(u8 *)(r1 +0) = r2
-arm64_qemu_corpus_19700101_000002_713901	tracee	post-zxouP5	sys_exit_submit	17	0	refused	R1 pointer += pointer prohibited	11246: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000004_805924	katran	post-eXO3yL	balancer_ingress	6	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-1L7O9v	tail_handle_ipv4_cont	3	0	refused	R1 offset is outside of the packet	254: (61) r7 = *(u32 *)(r1 +30)
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-1gxeTl	tail_nodeport_rev_dnat_ipv4	3	0	refused	2305: (63) *(u32 *)(r3 +0) = r1	2304: (07) r3 += 168
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-5OzNAT	tail_handle_ipv4	3	0	refused	R1 pointer += pointer prohibited	3153: (0f) r1 += r2
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-5ePEn3	tail_handle_arp	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-BBum6c	tail_ipv4_to_endpoint	3	0	refused	R3 offset is outside of the packet	325: (61) r3 = *(u32 *)(r3 +26)
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-FfwBF0	tail_nodeport_nat_ingress_ipv4	3	0	refused	1970: (63) *(u32 *)(r3 +0) = r2	1969: (7b) *(u64 *)(r10 -112) = r3
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-JXzcX6	cil_from_container	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-Jl8bn3	cil_from_host	3	0	refused	361: (6b) *(u16 *)(r9 +0) = r8	360: (47) r8 |= 2
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-JtM20y	cil_from_netdev	3	0	refused	264: (6b) *(u16 *)(r0 +0) = r1	263: (57) r1 &= 65531
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-L40QZp	tail_handle_snat_fwd_ipv4	3	0	refused	7106: (63) *(u32 *)(r7 +0) = r3	7105: (71) r2 = *(u8 *)(r2 +43)
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-PifVKb	cil_to_container	3	0	refused	314: (6b) *(u16 *)(r9 +0) = r7	313: (47) r7 |= 2
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-PyfnUw	cil_host_policy	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-VZF03L	tail_ipv4_ct_egress	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-Z1F4cY	tail_ipv4_ct_ingress	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-hpfhLs	tail_handle_ipv4_from_host	3	0	refused	906: (63) *(u32 *)(r1 +0) = r2	905: (b7) r2 = 2048
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-jOxaKb	cil_xdp_entry	6	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-jWjzAG	cil_lxc_policy	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-jihsHD	tail_nodeport_nat_egress_ipv4	3	0	refused	3826: (63) *(u32 *)(r2 +0) = r1	3825: (07) r2 += 168
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-m1Ugyx		3		no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-nEBXFW	tail_handle_ipv4_from_netdev	3	0	refused	1069: (6b) *(u16 *)(r0 +0) = r2	1068: (57) r2 &= 65531
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-nIrrSW	tail_drop_notify	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-nYtus7	cil_to_netdev	3	0	refused	8552: (63) *(u32 *)(r2 +0) = r1	8551: (07) r2 += 168
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-p6yvsV	tail_no_service_ipv4	3	0	refused	R8 offset is outside of the packet	146: (61) r4 = *(u32 *)(r8 +26)
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-rG9eTP	cil_to_host	3	0	refused	2257: (63) *(u32 *)(r1 +0) = r8	2256: (07) r1 += 168
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-tPFH2B	tail_ipv4_policy	3	0	refused	R7 offset is outside of the packet	213: (69) r4 = *(u16 *)(r7 +20)
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-trFLgJ	cil_to_host	3	0	refused	2257: (63) *(u32 *)(r1 +0) = r8	2256: (07) r1 += 168
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-tz3lhB	cil_lxc_policy_egress	3	1	accepted		
-arm64_qemu_corpus_19700101_000003_297251	cilium	post-x1woeK	tail_drop_notify	3	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-3O0HKS	sched_wakeup	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-5FQW3X	block_rq_complete	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-80LhYn	fentry_vfs_write	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-8CdJnw	sys_exit	5	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-LyS0CZ	tcp_v6_connect_ret	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-OgtDO4	fentry_vfs_read	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-QdtbBf	inet_sock_set_state	5	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-SaF9HE	kprobe__cap_capable_entry	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-b5XQr0	block_rq_issue	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-bjjUyD	block_rq_insert	26	0	refused	invalid bpf_context access off=8 size=8	130: (79) r9 = *(u64 *)(r1 +8)
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-d1NKWY	tcp_v4_connect_ret	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-d5zFH7	fentry_vfs_create	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-dhWyxB	tcp_v4_connect	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-gbh7p8	tracepoint__syscalls__sys_enter_openat	5	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-grdZyg	tracepoint__syscalls__sys_exit_openat	5	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-kjIw62	kprobe__cap_capable_exit	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-nzvwuH	sched_switch	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-qyiA5g	fentry_vfs_open	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-rgcTns	tcp_v6_connect	2	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-uwMrHA	sys_enter	5	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-xRmL2O	fentry_vfs_fsync	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-zZb3W6	sched_wakeup_new	26	1	accepted		
-arm64_qemu_corpus_19700101_000002_938509	bcc	post-zpaRDv	blk_account_io_merge_bio	2	1	accepted		
-arm64_qemu_corpus_19700101_000003_251076	otel	post-4PVpCs	perf_unwind_stop	7	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5912: (0f) r3 += r6
-arm64_qemu_corpus_19700101_000003_251076	otel	post-7r5H6g		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-BTnqbT		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-BxGDlf	perf_go_labels	7	0	refused	math between map_value pointer and register with unbounded min value is not allowed	615: (0f) r3 += r8
-arm64_qemu_corpus_19700101_000003_251076	otel	post-J5lN5l	native_tracer_entry	7	1	accepted		
-arm64_qemu_corpus_19700101_000003_251076	otel	post-JrT0DS		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-NVpahW	read_task_struct	17	1	accepted		
-arm64_qemu_corpus_19700101_000003_251076	otel	post-Zr7Phr	custom__generic	2	0	accepted		
-arm64_qemu_corpus_19700101_000003_251076	otel	post-drFfWH	tracepoint__sched_process_free	5	1	accepted		
-arm64_qemu_corpus_19700101_000003_251076	otel	post-nai3zw		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-tVaujT		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-voX1ZF		7	0	no-P	request directory has no request.native.o	
-arm64_qemu_corpus_19700101_000003_251076	otel	post-zuNJEq		7	0	no-P	request directory has no request.native.o	
+run	app	post	entry	prog_type	run_verdict	status	error	insn	register_state	load_error
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-1mwUXy	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3JT6pR	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3f8LXD	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3h5dTk	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-3zovZd	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-5YIx4P	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-5sOQk2	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7Jk1zZ	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7T1ydk	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7d0EC6	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-7vfqEf	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-9Mdncn	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-A4pidB	event_wake_up_new_task	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BZEDvA	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Bf5yku	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BfHoIa	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-BvRFVA	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-DUFRyj	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-DY1BAY	generic_retkprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Dm04J3	generic_retkprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	3990: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R6=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-EeZd6b	execve_map_update	1	0	refused	The sequence of 65537 jumps is too complex.	82: (55) if r2 != 0x0 goto pc+3	R2=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-FXQqpt	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HCnxIk	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HE6rjy	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HOzspb	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HijY2g	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-HyrYRM	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-JJoagQ	generic_retkprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-720 size=8	1052: (7b) *(u64 *)(r10 -720) = r3	R1=fp-56	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-JROV3Z	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Jf7kvh	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Jh04m2	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-L0IGP2	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LCSbmO	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LULx8B	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LglBlC	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-LuC5RJ	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-N14zLt	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-N5wXKA	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-PsCMSM	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RDV39C	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RVM6s0	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RfB57S	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RxC9f0	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-RzbJXI	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-TQL3Oj	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-TofgWw	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VZZoQm	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VnsJ8I	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-VtbHX0	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-X2sfqM	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-XEITvY	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Z9ztjU	execve_send	5	0	refused	The sequence of 65537 jumps is too complex.	2735: (15) if r1 == 0x90 goto pc+1	R2=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZLRCvz	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZNotq8	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZVU5gx	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ZXbK1D	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Zdq1Uy	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-Zt2wdi	event_exit_disassociate_ctty	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bCNyuX	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bKtm7L	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-bcIOMj	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dB6QVx	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dhC02l	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-dpu6QK	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fSeJSO	generic_retkprobe_event	2	0	refused	invalid write to stack R10 off=-768 size=8	236: (7b) *(u64 *)(r10 -768) = r9	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fYJ9Ta	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-faIN0u	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fayuJ6	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-feY8zb	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-fobPJF	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-hlXQwP	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-j2sAMn	tg_kp_bprm_committing_creds	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-j41zMw	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jOBI7f	generic_retkprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-720 size=8	1052: (7b) *(u64 *)(r10 -720) = r3	R1=fp-56	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jY0w1V	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-jiR089	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-k8SWMr	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-kVC4l0	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-l3ObNt	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-lLjUcR	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-lTvuuK	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-n6JYr4	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-n8mKcS	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nQJ8qY	generic_retkprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nWmNXs	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-naCrOO	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-namdQ3	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-noFjMX	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-nozo2A	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pBnPUz	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pRn7mK	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pZNANR	execve_rate	5	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pjaR8g	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ppdFVL	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-pzCbRM	generic_retkprobe_event	2	0	refused	invalid write to stack R10 off=-768 size=8	236: (7b) *(u64 *)(r10 -768) = r9	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rEmkHs	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rQWpZm	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rYGdAt	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-rYI2b9	generic_kprobe_setup_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ranU2v	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-ryXelx	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tLHZKn	event_exit_acct_process	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tPnquf	generic_kprobe_process_event	2	0	refused	invalid write to stack R10 off=-592 size=8	0: (7b) *(u64 *)(r10 -592) = r1	0: R1=ctx() R10=fp0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-tbNvKR	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-u2GB6Z	generic_kprobe_event	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vA39Fl	generic_retkprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	3990: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R6=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vApDss	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vMzTvN	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vQ5kS4	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-vSeBHs	event_execve	5	0	refused	invalid write to stack R10 off=-848 size=8	96: (7b) *(u64 *)(r10 -848) = r0	R0=scalar()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-xDQ20b	generic_kprobe_process_filter	2	0	refused	The sequence of 65537 jumps is too complex.	3914: (15) if r1 == 0xd0 goto pc+1	R4=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-xz4GBL	generic_kprobe_actions	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5181: (0f) r1 += r3	R1=map_value(map=filter_map,ks=4,vs=4096) R7=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-z2sCGR	generic_kprobe_filter_arg	2	0	refused	invalid write to stack R10 off=-800 size=8	1172: (7b) *(u64 *)(r10 -800) = r4	R1=scalar(smin=umin=umin32=25,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-zI4Shd		2		no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_665543	tetragon	post-zg2y6Q	generic_kprobe_output	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-1DUesK	empty_kprobe	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-1P8iCQ	tracepoint__cgroup__cgroup_rmdir	17	0	refused	R2 pointer += pointer prohibited	4194: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-1Pr8DN	uprobe_mem_dump_trigger	2	0	refused	BPF program is too large. Processed 16777217 insn	3371: (16) if w1 == 0x7 goto pc+13	R1=0	refused: service simulator verification failed before native compilation: Argument list too long
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-1VzzDW	trace_sys_exit	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-1vCdX7	trace_vfs_write	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-32eXpP	uprobe_seq_ops_trigger	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5503: (0f) r3 += r9	R3=map_value(map=.bss.kprog_stac,ks=4,vs=256)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3EoiYE	trace_proc_create	2	0	refused	R2 pointer += pointer prohibited	4134: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3Kd32U	trace_register_kprobe	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3Uazo3	sys_enter_submit	17	0	refused	R1 pointer += pointer prohibited	1797: (0f) r1 += r2	R1=ctx() R6=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3almT5	trace_ret_file_modified	2	0	refused	invalid write to stack R10 off=-560 size=8	16097: (7b) *(u64 *)(r10 -560) = r1	R1=0 R10=fp0 fp-264=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3kS4ep	trace_vfs_read	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3mXO9a	trace_load_elf_phdrs	2	0	refused	R1 max value is outside of the allowed memory range	24592: (63) *(u32 *)(r1 +0) = r2	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-3rjXmg	trace_security_bpf_prog	2	0	refused	R6 pointer += pointer prohibited	11084: (0f) r6 += r2	R6=map_value(map=event_data_map,ks=4,vs=32536,off=40) R7=map_value(map=event_data_map,ks=4,vs=32536,off=40)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-5BycZy	trace_ret_dup3	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-5FEYzJ	trace_ret_sock_alloc_file	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-5NSjry	trace_file_modified	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-5VMIVk		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-72bGZy	lsm_file_open_test	29	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-74s8CR	tracepoint__raw_syscalls__sys_exit	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-78SScU	sys_dup_exit_tail	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-7M3lwH	trace_ret_kallsyms_lookup_name	2	0	refused	R2 pointer += pointer prohibited	4370: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-7Qnv2s	trace_ret_dup	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-7iw23e	trace_security_socket_connect	2	0	refused	R2 pointer += pointer prohibited	13271: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-7mCeIm	sys_enter_init	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-7wxpvs	trace_security_file_permission	2	0	refused	R2 pointer += pointer prohibited	4610: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R10=fp0 fp-120=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-97xG51	uprobe__features_fallback_arena_tailcall	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-99gl2T	trace_switch_task_namespaces	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-9FfEEw	vfs_writev_magic_enter	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-9J99bs		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-9Nzm7s	tracepoint__raw_syscalls__sys_enter	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-B0KoCB	trace_security_path_notify	2	0	refused	R0 max value is outside of the allowed memory range	6038: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-B8AtyB	tracepoint__sched__sched_switch	17	0	refused	R0 max value is outside of the allowed memory range	5156: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-BCcnzN	trace_tracepoint_probe_register_prio_may_exist	2	0	refused	invalid write to stack R10 off=-536 size=8	13169: (7b) *(u64 *)(r10 -536) = r2	R2=0x60606	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-BGQq50	trace_ret_kernel_write	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2	R1=ctx() R9=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-BYpc61	trace_ret_vfs_write_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	101875: (b4) w1 = 0	R1=0	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-BaOvv0	trace_security_kernel_read_file	2	0	refused	R0 max value is outside of the allowed memory range	16982: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-BiOXhs	tracepoint__sched__sched_process_fork	17	0	refused	R2 pointer += pointer prohibited	15509: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R10=fp0 fp-160=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-DVhNxO	trace_ret_do_init_module	2	0	refused	invalid write to stack R10 off=-552 size=8	10537: (7b) *(u64 *)(r10 -552) = r1	R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-DZZ8GE	uprobe__features_fallback_helper_tailcall	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-DdXTqg	trace_ret_vfs_read_tail	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	12220: (85) call bpf_probe_read_user#112	R2=scalar(id=346,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=346,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-DhFDLr		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-DtnFwf	tracepoint__module__module_load	17	0	refused	R2 pointer += pointer prohibited	3478: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-FALQqL	trace_do_truncate	2	0	refused	R1 max value is outside of the allowed memory range	5801: (63) *(u32 *)(r1 +0) = r2	R2=4096	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-FAehEo	trace_ret_vfs_read	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2	R1=ctx() R9=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Fa3tiZ	trace_ret_process_vm_writev	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-FseFKR	trace_do_mmap	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-H1lcV9	trace_fd_install	2	0	refused	R2 pointer += pointer prohibited	4363: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HH7346	trace_security_inode_unlink	2	0	refused	R1 pointer += pointer prohibited	6869: (0f) r1 += r2	R1=ctx() R3=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HV0meE	tracepoint__cgroup__cgroup_attach_task	17	0	refused	R2 pointer += pointer prohibited	3871: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HXZjsk	trace_security_task_setrlimit	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HZ4h1r		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Hdw84W	trace_inotify_find_inode	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HjFXMH	trace_ret_inotify_find_inode	2	0	refused	R0 max value is outside of the allowed memory range	49050: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Hp062F	trace_ptrace	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-HtW7P2	trace_device_add	2	0	refused	R2 pointer += pointer prohibited	4158: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-J2dsoG	sys_exit_init	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-JKA8lH	trace_ret_kernel_write_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	101875: (b4) w1 = 0	R1=0	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-JKe9Nc	trace_arch_prctl	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-LZV15h	sched_process_exec_event_submit_tail	17	0	refused	R0 max value is outside of the allowed memory range	8477: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-LjecIV	heartbeat_capture	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Lm0pa5		17	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Ln0D3L	trace_ret__register_chrdev	2	0	refused	R6 pointer += pointer prohibited	18766: (0f) r6 += r1	R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-LxrrUp	trace_security_socket_create	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-MK9IhI	process_execute_failed_tail	2	0	refused	R0 max value is outside of the allowed memory range	1244: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-MopIOX	trace_security_socket_bind	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-N60cf8	trace_do_sigaction	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NEqhpA		17	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NKrkzP	trace_security_file_open	2	0	refused	R0 max value is outside of the allowed memory range	52791: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NONiOT	uprobe__features_fallback_minimal_tailcall	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NUsa9V	trace___register_chrdev	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NgKbN3	trace_ret_dup2	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-NseALb	trace_security_socket_listen	2	0	refused	invalid write to stack R10 off=-728 size=8	22614: (7b) *(u64 *)(r10 -728) = r9	R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-OCPaCN	lkm_seeker_mod_tree_tail	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-OS7OZf	cgroup_mkdir_signal	17	0	refused	R0 max value is outside of the allowed memory range	912: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-P9zeVJ	trace_security_sk_clone	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-PdgJV5	trace_exec_binprm	2	0	refused	R2 pointer += pointer prohibited	4412: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-QxXP3m	trace_security_inode_mknod	2	0	refused	R1 pointer += pointer prohibited	22555: (0f) r1 += r2	R1=ctx() R10=fp0 fp-416=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-RMTm3H	trace_check_helper_call	2	0	refused	R2 pointer += pointer prohibited	3456: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-RWetOk	trace___debugfs_create_file	2	0	refused	R1 max value is outside of the allowed memory range	4901: (73) *(u8 *)(r1 +0) = r2	R2=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-ReGUEB	trace_security_socket_accept	2	0	refused	R2 pointer += pointer prohibited	5157: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Rs1pDZ	cgroup_bpf_run_filter_skb	2	0	refused	invalid write to stack R10 off=-632 size=8	7497: (7b) *(u64 *)(r10 -632) = r3	R2=scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=14,var_off=(0x0; 0xe))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-RuA1jG	syscall_checker	2	0	refused	R2 pointer += pointer prohibited	7965: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-T37tGF		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-T5EMM4	trace_set_fs_pwd	2	0	refused	R2 pointer += pointer prohibited	4316: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-TNNfTY	vfs_writev_magic_return	2	0	refused	invalid write to stack R10 off=-568 size=8	1865: (7b) *(u64 *)(r10 -568) = r1	R1=map_value(map=task_info_map,ks=4,vs=200,off=8)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-TP6y8I	trace_do_splice	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-TbY8k0	trace_security_sb_umount	2	0	refused	R1 pointer += pointer prohibited	21419: (0f) r1 += r2	R1=ctx() R6=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-TnsNgx	trace_chmod_common	2	0	refused	R0 max value is outside of the allowed memory range	6645: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-TtXbCt	trace_ret_register_kprobe	2	0	refused	R2 pointer += pointer prohibited	4294: (0f) r2 += r1	R2=map_value(map=proc_info_map,ks=4,vs=368) R10=fp0 fp-152=map_value(map=proc_info_map,ks=4,vs=368)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-V8JacY		17	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-VIIGQX	tracepoint__cgroup__cgroup_mkdir	17	0	refused	R2 pointer += pointer prohibited	4194: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-VKZ4yB	trace_security_socket_recvmsg	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-VOLYpk	trace_commit_creds	2	0	refused	R2 pointer += pointer prohibited	12176: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-VcObmR	trace_do_init_module	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Vk6oXw	trace_kallsyms_lookup_name	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-VqZr6Q	trace_sys_enter	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-X3O2c5	kernel_write_magic_return	2	0	refused	invalid write to stack R10 off=-600 size=8	14314: (7b) *(u64 *)(r10 -600) = r1	R1=262	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-X3m69G	trace_vfs_utimes	2	0	refused	R0 max value is outside of the allowed memory range	8691: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-XJuVim	trace_ret_vfs_readv_tail	2	0	refused	R1 pointer += pointer prohibited	12904: (0f) r1 += r2	R1=ctx() R8=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-XNsb6b	trace_ret_arch_prctl	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Xpuai5	cgroup_skb_egress	8	0	refused	access beyond struct (anon) at off 0 size 8	79: (79) r1 = *(u64 *)(r0 +168)	R3=0 R10=fp0 fp-16=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Z0EyHT	trace_ret_vfs_write	2	0	refused	R1 pointer += pointer prohibited	74299: (0f) r1 += r2	R1=ctx() R9=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Z8kCi6	trace_bpf_check	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-ZQ5gBr	trace_do_exit	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-ZYXskv	send_bin	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-Zu6W0y	trace_mmap_alert	2	0	refused	R2 pointer += pointer prohibited	4467: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-bTxmEa	tracepoint__task__task_rename	17	0	refused	R2 pointer += pointer prohibited	12440: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-bVURI0	trace_check_map_func_compatibility	2	0	refused	R2 pointer += pointer prohibited	3453: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-bbLKpz	trace_security_socket_sendmsg	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-bdmdyi	trace_utimes_common	2	0	refused	R0 max value is outside of the allowed memory range	8691: (63) *(u32 *)(r0 +0) = r1	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-dAr0f5	vfs_write_magic_return	2	0	refused	invalid write to stack R10 off=-600 size=8	14314: (7b) *(u64 *)(r10 -600) = r1	R1=262	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-dIFjnG	trace_kernel_write	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-dO0ERA	trace_ret_do_splice	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	56479: (0f) r3 += r6	R3=map_value(map=.bss.kprog_stac,ks=4,vs=304)	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-djjiwy	trace_security_inode_rename	2	0	refused	R0 max value is outside of the allowed memory range	14635: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-fFB8iu	trace_sock_alloc_file	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-fJHC6E	vfs_write_magic_enter	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-fhT1pU	syscall__init_module	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-fpZ88u	trace_file_update_time	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-fvs4GK	kernel_write_magic_enter	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-hQC2Ys	sched_process_fork_signal	17	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-hqNcjW	uprobe_lkm_seeker	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-hy9rXv	trace_ret_ptrace	2	0	refused	R2 unbounded memory access, use 'var &= const' or 'if (var < const)'	16184: (85) call bpf_probe_read_user#112	R3=0 R5=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-j1Jnx6	trace_security_bpf	2	0	refused	invalid write to stack R10 off=-640 size=8	1976: (7b) *(u64 *)(r10 -640) = r7	R1=6	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-jJaGUV	trace_ret_vfs_readv	2	0	refused	R1 pointer += pointer prohibited	74427: (0f) r1 += r2	R1=ctx() R9=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-jJuo6l	trace_filldir64	2	0	refused	R1 max value is outside of the allowed memory range	13319: (63) *(u32 *)(r1 +0) = r2	R2=4096	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-jz5Jiv	sched_process_exit_signal	17	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-kWXCsd		17	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-l4q9XW	cgroup_skb_ingress	8	0	refused	access beyond struct (anon) at off 0 size 8	79: (79) r1 = *(u64 *)(r0 +168)	R3=0 R10=fp0 fp-16=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-l8uS7n	syscall__accept4	17	0	refused	R1 pointer += pointer prohibited	15816: (0f) r1 += r2	R1=ctx() R3=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-leu8Zu	uprobe__features_fallback_arena	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-leyAZW	tracepoint__sched__sched_process_exec	17	0	refused	R2 pointer += pointer prohibited	78514: (0f) r2 += r1	R2=map_value(map=proc_info_map,ks=4,vs=368,off=20) R3=map_value(map=proc_info_map,ks=4,vs=368,off=20)	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-lqCV6u	uprobe_lkm_seeker_submitter	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-lsLPcf	tracepoint__sched__sched_process_exit	17	0	refused	R2 pointer += pointer prohibited	4602: (0f) r2 += r1	R2=map_value(map=proc_info_map,ks=4,vs=368) R10=fp0 fp-152=map_value(map=proc_info_map,ks=4,vs=368)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-lsxIbJ	trace_security_file_ioctl	2	0	refused	R2 pointer += pointer prohibited	5126: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nDQfqY	trace_security_bpf_map	2	0	refused	R2 pointer += pointer prohibited	3894: (0f) r2 += r1	R2=map_value(map=proc_info_map,ks=4,vs=368) R5=map_value(map=proc_info_map,ks=4,vs=368)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nRztmS	trace_process_vm_writev	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTe0IC	trace_security_socket_setsockopt	2	0	refused	invalid write to stack R10 off=-728 size=8	15202: (7b) *(u64 *)(r10 -728) = r1	R1=scalar(id=1236-2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTgJv0	send_bin_tp	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nTo3ne		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-nlZ2UW	trace_security_sb_mount	2	0	refused	R1 max value is outside of the allowed memory range	27559: (73) *(u8 *)(r1 +0) = r2	R2=2	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-p4nO4I	trace_security_settime64	2	0	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-pG39bL	trace_security_kernel_post_read_file	2	0	refused	R1 pointer += pointer prohibited	70784: (0f) r1 += r2	R1=ctx() R3=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-pweIsT	trace_ret_vfs_writev	2	0	refused	R1 pointer += pointer prohibited	74427: (0f) r1 += r2	R1=ctx() R9=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-pwyo8w		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-qTbiH5	lsm_bpf_check	29	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-r5xHQ0	trace_dup	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-r7cson	security_bpf_kprobe	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-r9Lp3W	sched_process_exec_signal	17	0	refused	R0 max value is outside of the allowed memory range	29766: (63) *(u32 *)(r0 +0) = r1	R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-rBe7PB	tracepoint__module__module_free	17	0	refused	R2 pointer += pointer prohibited	4494: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-rLjXt6	trace_ret_do_mmap	2	0	refused	R2 pointer += pointer prohibited	3896: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-rnfXwK	trace_dup2	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-rr7509		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-rtcIQD		17	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-t69qvy	trace_security_bprm_creds_for_exec	2	0	refused	R2 pointer += pointer prohibited	4500: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-tEHD9B	lkm_seeker_new_mod_only_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	3069: (95) exit	R0=scalar() R6=map_value(map=event_data_map,ks=4,vs=32536,off=147) R7=0xfffffff8 R8=4095 R9=4040 R10=fp0 fp-8=0 fp-16=0 fp-24=0xa00000000 fp-32=0 fp-40=mmmmmmmm fp-48=scalar(id=446616,smin=umin=smin32=umin32=72,smax=umax=smax32=umax32=79,var_off=(0x48; 0x7)) fp-56=10 fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar(smin=0x80000000000000a8,smax=167) fp-80=ctx() fp-88=scalar() fp-96=map_value(map=task_info_map,ks=4,vs=200) fp-104=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-112=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-120=map_value(map=config_map,ks=4,vs=272) fp-128=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-136=map_value(map=event_data_map,ks=4,vs=32536,off=32138)	refused: service simulator verification failed before native compilation: Argument list too long
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-tOqwks	trace_security_inode_symlink	2	0	refused	R1 max value is outside of the allowed memory range	5296: (73) *(u8 *)(r1 +0) = r2	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-toHvcE	tracepoint__sched__sched_process_free	17	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-vDoeg1		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-vl1gjB		2	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-vvA0kT	trace_vfs_writev	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-vvulV0	trace_vfs_readv	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-xAMlrA	trace_dup3	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-xKDiTz	trace_ret_vfs_writev_tail	2	0	refused	BPF program is too large. Processed 16777217 insn	116753: (bf) r1 = r10	R2=0	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-xQk7Ho	cgroup_rmdir_signal	17	0	refused	R0 max value is outside of the allowed memory range	904: (63) *(u32 *)(r0 +0) = r1	R1=4096	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-xWXhAA	trace_filp_close	2	0	refused	R2 pointer += pointer prohibited	3694: (0f) r2 += r1	R2=map_value(map=event_data_map,ks=4,vs=32536,off=36) R3=map_value(map=event_data_map,ks=4,vs=32536,off=36)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-xgIKBC	trace_cap_capable	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-zL9Ezm	trace_ret_file_update_time	2	0	refused	invalid write to stack R10 off=-560 size=8	16097: (7b) *(u64 *)(r10 -560) = r1	R1=0 R10=fp0 fp-264=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-zxoS6w	trace_debugfs_create_dir	2	0	refused	R1 max value is outside of the allowed memory range	5302: (73) *(u8 *)(r1 +0) = r2	R2=1	refused: service simulator verification failed before native compilation: No space left on device
+arm64_qemu_corpus_19700101_000002_713901	tracee	post-zxouP5	sys_exit_submit	17	0	refused	R1 pointer += pointer prohibited	11246: (0f) r1 += r2	R1=ctx() R10=fp0 fp-104=ctx()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000004_805924	katran	post-eXO3yL	balancer_ingress	6	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-1L7O9v	tail_handle_ipv4_cont	3	0	refused	R1 offset is outside of the packet	254: (61) r7 = *(u32 *)(r1 +30)	R1=pkt(r=0) R10=fp0 fp-104=pkt(r=0)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-1gxeTl	tail_nodeport_rev_dnat_ipv4	3	0	refused	no verifier diagnostic	2305: (63) *(u32 *)(r3 +0) = r1	R3=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-5OzNAT	tail_handle_ipv4	3	0	refused	R1 pointer += pointer prohibited	3153: (0f) r1 += r2	R1=map_ptr(map=cilium_ct_any4_,ks=14,vs=56) R3=map_ptr(map=cilium_ct_any4_,ks=14,vs=56)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-5ePEn3	tail_handle_arp	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-BBum6c	tail_ipv4_to_endpoint	3	0	refused	R3 offset is outside of the packet	325: (61) r3 = *(u32 *)(r3 +26)	R3=pkt(r=0) R10=fp0 fp-80=pkt(r=0)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-FfwBF0	tail_nodeport_nat_ingress_ipv4	3	0	refused	no verifier diagnostic	1970: (63) *(u32 *)(r3 +0) = r2	R3=trusted_ptr_sk_buff(off=168) R10=fp0 fp-112=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-JXzcX6	cil_from_container	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-Jl8bn3	cil_from_host	3	0	refused	no verifier diagnostic	361: (6b) *(u16 *)(r9 +0) = r8	R8=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=0xffff,var_off=(0x2; 0xfffd))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-JtM20y	cil_from_netdev	3	0	refused	no verifier diagnostic	264: (6b) *(u16 *)(r0 +0) = r1	R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfffb,var_off=(0x0; 0xfffb))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-L40QZp	tail_handle_snat_fwd_ipv4	3	0	refused	no verifier diagnostic	7106: (63) *(u32 *)(r7 +0) = r3	R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-PifVKb	cil_to_container	3	0	refused	no verifier diagnostic	314: (6b) *(u16 *)(r9 +0) = r7	R7=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=0xffff,var_off=(0x2; 0xfffd))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-PyfnUw	cil_host_policy	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-VZF03L	tail_ipv4_ct_egress	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-Z1F4cY	tail_ipv4_ct_ingress	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-hpfhLs	tail_handle_ipv4_from_host	3	0	refused	no verifier diagnostic	906: (63) *(u32 *)(r1 +0) = r2	R2=2048	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-jOxaKb	cil_xdp_entry	6	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-jWjzAG	cil_lxc_policy	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-jihsHD	tail_nodeport_nat_egress_ipv4	3	0	refused	no verifier diagnostic	3826: (63) *(u32 *)(r2 +0) = r1	R2=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-m1Ugyx		3		no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-nEBXFW	tail_handle_ipv4_from_netdev	3	0	refused	no verifier diagnostic	1069: (6b) *(u16 *)(r0 +0) = r2	R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfffb,var_off=(0x0; 0xfffb))	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-nIrrSW	tail_drop_notify	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-nYtus7	cil_to_netdev	3	0	refused	no verifier diagnostic	8552: (63) *(u32 *)(r2 +0) = r1	R2=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-p6yvsV	tail_no_service_ipv4	3	0	refused	R8 offset is outside of the packet	146: (61) r4 = *(u32 *)(r8 +26)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-rG9eTP	cil_to_host	3	0	refused	no verifier diagnostic	2257: (63) *(u32 *)(r1 +0) = r8	R1=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-tPFH2B	tail_ipv4_policy	3	0	refused	R7 offset is outside of the packet	213: (69) r4 = *(u16 *)(r7 +20)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-trFLgJ	cil_to_host	3	0	refused	no verifier diagnostic	2257: (63) *(u32 *)(r1 +0) = r8	R1=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-tz3lhB	cil_lxc_policy_egress	3	1	accepted				
+arm64_qemu_corpus_19700101_000003_297251	cilium	post-x1woeK	tail_drop_notify	3	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-3O0HKS	sched_wakeup	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-5FQW3X	block_rq_complete	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-80LhYn	fentry_vfs_write	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-8CdJnw	sys_exit	5	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-LyS0CZ	tcp_v6_connect_ret	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-OgtDO4	fentry_vfs_read	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-QdtbBf	inet_sock_set_state	5	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-SaF9HE	kprobe__cap_capable_entry	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-b5XQr0	block_rq_issue	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-bjjUyD	block_rq_insert	26	0	refused	invalid bpf_context access off=8 size=8	130: (79) r9 = *(u64 *)(r1 +8)	130: R1=ctx() R2=0 R3=0 R4=0xa00000000 R5=0xa00000000 R6=map_value(map=kprog_unspec,ks=4,vs=8) R8=scalar(id=2) R9=0 R10=fp0 fp-8=0 fp-16=0xa00000000 fp-32=scalar(id=2) fp-40=scalar()	refused: service simulator verification failed before native compilation: Permission denied
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-d1NKWY	tcp_v4_connect_ret	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-d5zFH7	fentry_vfs_create	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-dhWyxB	tcp_v4_connect	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-gbh7p8	tracepoint__syscalls__sys_enter_openat	5	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-grdZyg	tracepoint__syscalls__sys_exit_openat	5	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-kjIw62	kprobe__cap_capable_exit	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-nzvwuH	sched_switch	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-qyiA5g	fentry_vfs_open	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-rgcTns	tcp_v6_connect	2	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-uwMrHA	sys_enter	5	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-xRmL2O	fentry_vfs_fsync	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-zZb3W6	sched_wakeup_new	26	1	accepted				
+arm64_qemu_corpus_19700101_000002_938509	bcc	post-zpaRDv	blk_account_io_merge_bio	2	1	accepted				
+arm64_qemu_corpus_19700101_000003_251076	otel	post-4PVpCs	perf_unwind_stop	7	0	refused	math between map_value pointer and register with unbounded min value is not allowed	5912: (0f) r3 += r6	R3=map_value(map=.bss.kprog_stac,ks=4,vs=208)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_251076	otel	post-7r5H6g		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-BTnqbT		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-BxGDlf	perf_go_labels	7	0	refused	math between map_value pointer and register with unbounded min value is not allowed	615: (0f) r3 += r8	R3=map_value(map=.bss.kprog_stac,ks=4,vs=240)	refused: service simulator verification failed before native compilation: Invalid argument
+arm64_qemu_corpus_19700101_000003_251076	otel	post-J5lN5l	native_tracer_entry	7	1	accepted				
+arm64_qemu_corpus_19700101_000003_251076	otel	post-JrT0DS		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-NVpahW	read_task_struct	17	1	accepted				
+arm64_qemu_corpus_19700101_000003_251076	otel	post-Zr7Phr	custom__generic	2	0	accepted				
+arm64_qemu_corpus_19700101_000003_251076	otel	post-drFfWH	tracepoint__sched_process_free	5	1	accepted				
+arm64_qemu_corpus_19700101_000003_251076	otel	post-nai3zw		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-tVaujT		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-voX1ZF		7	0	no-P	request directory has no request.native.o			
+arm64_qemu_corpus_19700101_000003_251076	otel	post-zuNJEq		7	0	no-P	request directory has no request.native.o			

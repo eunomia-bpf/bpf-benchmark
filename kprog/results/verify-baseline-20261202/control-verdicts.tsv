@@ -1,392 +1,392 @@
-run	app	post	entry	prog_type	run_verdict	status	error	insn
-x86_kvm_corpus_20261201_143228_292165	otel	post-2rP3YO	tracepoint__sched_process_free	5	1	accepted		
-x86_kvm_corpus_20261201_143228_292165	otel	post-4MUfKG	perf_unwind_perl	7	0	refused	R1 invalid mem access 'scalar'	7167: (79) r4 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-JKbEHh	perf_unwind_php	7	1	accepted		
-x86_kvm_corpus_20261201_143228_292165	otel	post-OFJ1eS	perf_unwind_python	7	0	refused	R1 invalid mem access 'scalar'	4915: (79) r6 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-Odott1	perf_unwind_ruby	7	0	refused	R0 invalid mem access 'scalar'	2018: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_143228_292165	otel	post-PEKabK	read_task_struct	17	0	refused	R3 invalid mem access 'scalar'	286: (79) r1 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-PGLO7u	perf_unwind_hotspot	7	1	accepted		
-x86_kvm_corpus_20261201_143228_292165	otel	post-VDKo39	perf_go_labels	7	0	refused	infinite loop detected at insn 1406	1405: (54) w2 &= 255
-x86_kvm_corpus_20261201_143228_292165	otel	post-dvpaJS	perf_unwind_v8	7	1	accepted		
-x86_kvm_corpus_20261201_143228_292165	otel	post-kGVjUk	perf_unwind_stop	7	0	refused	R1 invalid mem access 'scalar'	1851: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-p6cqdZ	native_tracer_entry	7	0	refused	R3 invalid mem access 'scalar'	440: (79) r3 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-rt7zhn	custom__generic	2	0	refused	R1 invalid mem access 'scalar'	397: (79) r0 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143228_292165	otel	post-xJn0TD	perf_unwind_dotnet	7	1	accepted		
-x86_kvm_corpus_20261201_143228_292165	otel	post-zTl1tu	perf_unwind_native	7	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-039emL	trace_security_bpf	2	0	refused	R4 invalid mem access 'scalar'	20107: (61) r3 = *(u32 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-0LBwvI	trace___register_chrdev	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-0Zd0KG	trace_ret_kernel_write_tail	2	0	refused	R1 invalid mem access 'scalar'	431: (63) *(u32 *)(r1 +0) = r8
-x86_kvm_corpus_20261201_143829_608812	tracee	post-0s5bPG	trace_device_add	2	0	refused	R5 invalid mem access 'scalar'	6834: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-1JRXvY	trace_security_file_ioctl	2	0	refused	R8 invalid mem access 'scalar'	12596: (79) r2 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-1MhRVc	trace_chmod_common	2	0	refused	R1 invalid mem access 'scalar'	43201: (73) *(u8 *)(r1 +0) = r9
-x86_kvm_corpus_20261201_143829_608812	tracee	post-1x16of	lkm_seeker_mod_tree_tail	2	0	refused	R3 invalid mem access 'scalar'	108: (61) r2 = *(u32 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-2kO4j3	sys_dup_exit_tail	2	0	refused	R2 invalid mem access 'scalar'	3750: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-2m5FnS	syscall__execveat_enter	17	0	refused	R2 invalid mem access 'scalar'	1756: (79) r3 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-3EJcuD	sched_process_exec_signal	17	0	refused	R3 invalid mem access 'scalar'	74: (79) r6 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-3ICrqq	tracepoint__sched__sched_process_free	17	0	refused	R2 invalid mem access 'scalar'	30: (61) r3 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-3wg0D2	trace_switch_task_namespaces	2	0	refused	R0 invalid mem access 'scalar'	7184: (61) r6 = *(u32 *)(r0 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-4EYpIU	trace_do_splice	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-4ZLWnI	trace_ret_vfs_writev	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000
-x86_kvm_corpus_20261201_143829_608812	tracee	post-5SyFnl	uprobe__features_fallback_minimal_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-67SEYn	uprobe__features_fallback_helper_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-6ZvgvX	tracepoint__cgroup__cgroup_attach_task	17	0	refused	R0 invalid mem access 'scalar'	13304: (7b) *(u64 *)(r0 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-6lvjBh	trace_do_exit	2	0	refused	R8 invalid mem access 'scalar'	13326: (79) r5 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-6o79DM	uprobe_syscall_table_check	2	0	refused	R1 invalid mem access 'scalar'	174: (61) r9 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-71y6fh	uprobe_mem_dump_trigger	2	0	refused	R1 type=scalar expected=ctx	8536: (85) call bpf_get_stackid#27
-x86_kvm_corpus_20261201_143829_608812	tracee	post-7iPtmN	tracepoint__module__module_free	17	0	refused	R5 invalid mem access 'scalar'	15761: (7b) *(u64 *)(r5 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-7rwzbs	trace_security_socket_create	2	0	refused	R1 invalid mem access 'scalar'	11145: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-7t9BDI	trace_ret_register_kprobe	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	11234: (85) call bpf_get_current_comm#16
-x86_kvm_corpus_20261201_143829_608812	tracee	post-7vL5se	trace_security_file_mprotect	2	0	refused	R1 invalid mem access 'scalar'	184: (61) r9 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-8wjan3	sys_exit_submit	17	0	refused	R1 invalid mem access 'scalar'	18007: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-9DP6tK	tracepoint__cgroup__cgroup_rmdir	17	0	refused	R0 invalid mem access 'scalar'	13538: (7b) *(u64 *)(r0 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-9DzzgJ	syscall__execve_exit	17	0	refused	R2 invalid mem access 'scalar'	1728: (79) r3 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-9f2nfr	trace_ptrace	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-9lEFzI	tracepoint__raw_syscalls__sys_exit	17	0	refused	R2 invalid mem access 'scalar'	22: (79) r7 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-APpigy	trace_security_sk_clone	2	0	refused	R2 invalid mem access 'scalar'	16: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-AbkoOn	syscall__execveat_exit	17	0	refused	R2 invalid mem access 'scalar'	1610: (79) r3 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-AkiUJ2	trace_ret_vfs_write_tail	2	0	refused	R1 invalid mem access 'scalar'	431: (63) *(u32 *)(r1 +0) = r8
-x86_kvm_corpus_20261201_143829_608812	tracee	post-B3oCXn	trace_vfs_read	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-BCtbho	tracepoint__sched__sched_switch	17	0	refused	R1 invalid mem access 'scalar'	7598: (61) r2 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-BDFRMt	sched_process_fork_signal	17	0	refused	R3 invalid mem access 'scalar'	290: (61) r4 = *(u32 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-BGAWas	trace_security_socket_listen	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2572: (85) call bpf_map_lookup_elem#1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-BmIydG	trace_ret_sock_alloc_file	2	0	refused	R4 invalid mem access 'scalar'	3475: (79) r2 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ByqAD8	trace_mmap_alert	2	0	refused	R1 invalid mem access 'scalar'	174: (61) r9 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-DEtKbV	trace_security_path_notify	2	0	refused	R1 invalid mem access 'scalar'	60241: (73) *(u8 *)(r1 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-DRW6bj	trace_sys_enter	17	0	refused	R1 type=scalar expected=ctx	10775: (85) call bpf_get_stackid#27
-x86_kvm_corpus_20261201_143829_608812	tracee	post-E1L3Uy	sys_enter_submit	17	0	refused	R1 invalid mem access 'scalar'	39470: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-E4C8aQ	trace_security_kernel_post_read_file	2	0	refused	R1 invalid mem access 'scalar'	165: (61) r8 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-FQ8ons	trace_security_bpf_map	2	0	refused	R5 invalid mem access 'scalar'	10155: (7b) *(u64 *)(r5 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-FThtYp	trace_security_bprm_check	2	0	refused	R1 max value is outside of the allowed memory range	57074: (73) *(u8 *)(r1 +0) = r5
-x86_kvm_corpus_20261201_143829_608812	tracee	post-FTyIru	trace_ret_do_init_module	2	0	refused	R1 invalid mem access 'scalar'	199: (61) r6 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-FWJgSO	tracepoint__raw_syscalls__sys_enter	17	0	refused	R0 invalid mem access 'scalar'	17: (61) r2 = *(u32 *)(r0 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Fd6x8u	send_bin_tp	17	0	refused	R3 invalid mem access 'scalar'	847: (79) r0 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-GGEWu5	trace_set_fs_pwd	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	37766: (85) call bpf_get_current_comm#16
-x86_kvm_corpus_20261201_143829_608812	tracee	post-GJJQGA	trace_ret_kallsyms_lookup_name	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	12398: (85) call bpf_get_current_comm#16
-x86_kvm_corpus_20261201_143829_608812	tracee	post-GZE1UT	trace_ret_process_vm_writev	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Gks1Ln	cgroup_rmdir_signal	17	0	refused	R4 invalid mem access 'scalar'	244: (71) r2 = *(u8 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-GvKABZ	uprobe_lkm_seeker	2	0	refused	R6 invalid mem access 'scalar'	2311: (79) r7 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Gx7hFK	trace_ret_dup2	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Hj0Glo	trace_ret_vfs_read	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000
-x86_kvm_corpus_20261201_143829_608812	tracee	post-IJen2h	trace_security_socket_sendmsg	2	0	refused	R2 invalid mem access 'scalar'	38: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-IXETZy	vfs_writev_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-JV8ZuE	send_bin	2	0	refused	R3 invalid mem access 'scalar'	847: (79) r0 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-JY7oJH	trace_security_inode_symlink	2	0	refused	R7 invalid mem access 'scalar'	12211: (79) r8 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-JnbpzZ	tracepoint__sched__sched_process_exec	17	0	refused	R1 invalid mem access 'scalar'	168: (61) r6 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-KItSY6	tracepoint__module__module_load	17	0	refused	R1 invalid mem access 'scalar'	158: (61) r9 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-KQGAIV	trace_ret_vfs_readv	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Kz5ys3	cgroup_skb_ingress	8	0	refused	access beyond struct (anon) at off 0 size 8	38: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-LSEu4v	trace_security_task_prctl	2	0	refused	R1 invalid mem access 'scalar'	169: (61) r8 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-LYc4yz	trace_ret_vfs_read_tail	2	0	refused	R4 invalid mem access 'scalar'	83004: (79) r5 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-LfbSoQ	trace_security_sb_mount	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	46667: (85) call bpf_probe_read_user_str#114
-x86_kvm_corpus_20261201_143829_608812	tracee	post-MbcWYu	uprobe_seq_ops_trigger	2	0	refused	R2 invalid mem access 'scalar'	7260: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Mi6D90	tracepoint__sched__sched_process_exit	17	0	refused	R2 invalid mem access 'scalar'	7368: (61) r9 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-MpoXtp	trace_security_kernel_read_file	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Mt2aDI		17	0	no-P	request directory has no request.native.o	
-x86_kvm_corpus_20261201_143829_608812	tracee	post-MtIuQx	kernel_write_magic_return	2	0	refused	R2 invalid mem access 'scalar'	67821: (73) *(u8 *)(r2 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-MvJzrl	syscall__execve_enter	17	0	refused	R2 invalid mem access 'scalar'	1729: (79) r3 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-NJvQpp	vfs_write_magic_return	2	0	refused	R2 invalid mem access 'scalar'	67821: (73) *(u8 *)(r2 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Nl224y	trace_security_settime64	2	0	refused	R3 invalid mem access 'scalar'	6933: (61) r1 = *(u32 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Nsh81l	kernel_write_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-O6Ccyo	trace_security_inode_unlink	2	0	refused	R1 invalid mem access 'scalar'	15670: (79) r7 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-OdiaxN	trace_kernel_write	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-OiT9nK	trace_process_vm_writev	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-QdfpaU	trace_do_truncate	2	0	refused	R7 invalid mem access 'scalar'	13480: (79) r3 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-RW44Mo	empty_kprobe	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Sx01ES	lkm_seeker_proc_tail	2	0	refused	R4 invalid mem access 'scalar'	400: (79) r8 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-UL37I6	trace_security_socket_recvmsg	2	0	refused	R2 invalid mem access 'scalar'	38: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Ud1RYD	trace_load_elf_phdrs	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r8 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Un0KBy	trace_do_mmap	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-VN1nwA	trace_ret__register_chrdev	2	0	refused	R0 invalid mem access 'scalar'	13105: (7b) *(u64 *)(r0 +0) = r2
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Vbr8q6	trace_dup2	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-WUIHro	trace_ret_inotify_find_inode	2	0	refused	R9 invalid mem access 'scalar'	42413: (73) *(u8 *)(r9 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-WxFFsd	heartbeat_capture	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Wywo8J	trace_ret_file_update_time	2	0	refused	R1 invalid mem access 'scalar'	69290: (73) *(u8 *)(r1 +0) = r2
-x86_kvm_corpus_20261201_143829_608812	tracee	post-WzkiRt	trace_dup3	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-XAdB7Y	trace_sock_alloc_file	2	0	refused	R3 invalid mem access 'scalar'	15: (79) r3 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-XmfnDb	trace_security_mmap_file	2	0	refused	R1 invalid mem access 'scalar'	162: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-XqZ3YP	security_bpf_kprobe	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-XxEgoz	trace_ret_vfs_readv_tail	2	0	refused	R4 invalid mem access 'scalar'	83190: (79) r3 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-Y4KGVu	trace_filldir64	2	0	refused	R0 invalid mem access 'scalar'	12651: (7b) *(u64 *)(r0 +0) = r2
-x86_kvm_corpus_20261201_143829_608812	tracee	post-YJ8DaN	trace_ret_kernel_write	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000
-x86_kvm_corpus_20261201_143829_608812	tracee	post-YMlBT1	lsm_bpf_check	29	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ZnDwkv	syscall__accept4	17	0	refused	R8 invalid mem access 'scalar'	24765: (79) r2 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ZxiWE9	lkm_seeker_kset_tail	2	0	refused	R2 invalid mem access 'scalar'	432: (79) r1 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-aLgrdH	trace_proc_create	2	0	refused	R0 invalid mem access 'scalar'	10303: (7b) *(u64 *)(r0 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-bPXtWX	trace_security_file_permission	2	0	refused	R2 invalid mem access 'scalar'	40: (79) r9 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-cFmuAG	vfs_writev_magic_return	2	0	refused	R4 invalid mem access 'scalar'	66164: (73) *(u8 *)(r4 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-d0uhYQ	trace_check_map_func_compatibility	2	0	refused	R2 invalid mem access 'scalar'	1986: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-dQdoo5	trace_utimes_common	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-dkQISY	trace_vfs_write	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-dn41Tr	trace_security_bprm_creds_for_exec	2	0	refused	R0 invalid mem access 'scalar'	15779: (79) r2 = *(u64 *)(r0 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-dpj1Ba	sys_enter_init	17	0	refused	R8 invalid mem access 'scalar'	163: (61) r2 = *(u32 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-eSaWEt	trace_cap_capable	2	0	refused	R8 invalid mem access 'scalar'	12676: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ei9IjK	trace_ret_ptrace	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-f1QzvV	trace_vfs_utimes	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-fBBMk9	trace_ret_vfs_writev_tail	2	0	refused	R1 invalid mem access 'scalar'	222: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-fQC7PG	trace_ret_dup3	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-fYyhPk	trace_inotify_find_inode	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-faiGAS	uprobe_lkm_seeker_submitter	2	0	refused	R5 invalid mem access 'scalar'	13400: (79) r1 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-fsr1yA	trace_security_socket_accept	2	0	refused	R1 invalid mem access 'scalar'	7627: (61) r4 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-fwrGw1	trace_ret_file_modified	2	0	refused	R1 invalid mem access 'scalar'	69290: (73) *(u8 *)(r1 +0) = r2
-x86_kvm_corpus_20261201_143829_608812	tracee	post-g3rXmG	trace_exec_binprm	2	0	refused	R6 invalid mem access 'scalar'	24355: (79) r1 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-gkyVsF	trace_bpf_check	2	0	refused	R5 invalid mem access 'scalar'	2874: (79) r4 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-gqPAGx	tracepoint__cgroup__cgroup_mkdir	17	0	refused	R0 invalid mem access 'scalar'	13538: (7b) *(u64 *)(r0 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-gqaCjV	sched_process_exit_signal	17	0	refused	R2 invalid mem access 'scalar'	287: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-gsRvro	trace_ret_do_mmap	2	0	refused	R1 invalid mem access 'scalar'	206: (61) r7 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-h9UBfl	trace_file_modified	2	0	refused	R4 invalid mem access 'scalar'	14: (79) r4 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-hA2pHC	trace_do_sigaction	2	0	refused	dereference of modified ctx ptr R5 off=96 disallowed	6406: (79) r3 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-i1uoaS	trace_ret_dup	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-iHEGcn	lkm_seeker_modtree_loop	2	0	refused	R6 invalid mem access 'scalar'	401: (79) r7 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-iXPAA7	process_execute_failed_tail	2	0	refused	R9 invalid mem access 'scalar'	28302: (7b) *(u64 *)(r9 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-j2030Z		2	0	no-P	request directory has no request.native.o	
-x86_kvm_corpus_20261201_143829_608812	tracee	post-j33r6k	trace_dup	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-jFjsww	sched_process_exec_event_submit_tail	17	0	refused	R1 invalid mem access 'scalar'	162: (61) r6 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-jzdLBT	trace_security_inode_mknod	2	0	refused	R8 invalid mem access 'scalar'	13462: (79) r9 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-kGfF8w	trace_file_update_time	2	0	refused	R4 invalid mem access 'scalar'	14: (79) r4 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-kPkTL9	sys_exit_init	17	0	refused	R1 invalid mem access 'scalar'	52: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-l8qdMM	cgroup_bpf_run_filter_skb	2	0	refused	R4 invalid mem access 'scalar'	55: (69) r2 = *(u16 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-lMhRCh	trace_security_socket_connect	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2240: (85) call bpf_map_lookup_elem#1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-lWi6aF	tracepoint__exec_test	17	0	refused	R1 invalid mem access 'scalar'	44: (79) r6 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-m5nHeo	trace_kallsyms_lookup_name	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-nQ2pqw	trace_tracepoint_probe_register_prio_may_exist	2	0	refused	R1 invalid mem access 'scalar'	7564: (61) r2 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-nSmuIH	trace_call_usermodehelper	2	0	refused	R1 invalid mem access 'scalar'	26533: (73) *(u8 *)(r1 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-nsrlzF	lsm_file_open_test	29	0	refused	R1 type=scalar expected=ctx	5385: (85) call bpf_get_stackid#27
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ntXVUK	trace_vfs_readv	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-o8cHqn	trace_commit_creds	2	0	refused	R1 type=scalar expected=ctx	12897: (85) call bpf_get_stackid#27
-x86_kvm_corpus_20261201_143829_608812	tracee	post-oQtfDS	trace_security_socket_bind	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2565: (85) call bpf_map_lookup_elem#1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-p5bwh4	trace_security_bpf_prog	2	0	refused	R1 invalid mem access 'scalar'	10268: (61) r3 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-q5UtGl	trace___debugfs_create_file	2	0	refused	R6 invalid mem access 'scalar'	11556: (79) r7 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-q9evfW	lkm_seeker_new_mod_only_tail	2	0	refused	R9 invalid mem access 'scalar'	364: (79) r8 = *(u64 *)(r9 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-qshnNf	trace_register_kprobe	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-qyCXeq	trace_sys_exit	17	0	refused	R1 type=scalar expected=ctx	10954: (85) call bpf_get_stackid#27
-x86_kvm_corpus_20261201_143829_608812	tracee	post-r1qK3U	trace_security_inode_rename	2	0	refused	R4 invalid mem access 'scalar'	12192: (79) r5 = *(u64 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-rPCXXl	trace_filp_close	2	0	refused	R5 invalid mem access 'scalar'	2911: (79) r1 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-rgPk8n	trace_execute_finished	2	0	refused	R3 invalid mem access 'scalar'	23305: (71) r4 = *(u8 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-rk8fi9	trace_security_sb_umount	2	0	refused	R0 invalid mem access 'scalar'	17620: (7b) *(u64 *)(r0 +0) = r3
-x86_kvm_corpus_20261201_143829_608812	tracee	post-rtWGHl	uprobe__features_fallback_arena_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-sx7JR4	trace_security_task_setrlimit	2	0	refused	dereference of modified ctx ptr R3 off=112 disallowed	6177: (79) r1 = *(u64 *)(r3 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-t7hfL4	trace_ret_vfs_write	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000
-x86_kvm_corpus_20261201_143829_608812	tracee	post-tWMlC2	trace_check_helper_call	2	0	refused	R1 invalid mem access 'scalar'	2830: (61) r6 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-uZUyVI	trace_do_init_module	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ucpjS1	uprobe__features_fallback_arena	2	0	refused	R1 invalid mem access 'scalar'	988: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-v5OkZx	cgroup_skb_egress	8	0	refused	access beyond struct (anon) at off 0 size 8	38: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-vEQ3SG	trace_security_file_open	2	0	refused	R1 invalid mem access 'scalar'	176: (61) r8 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-vRoyVr	vfs_write_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-vsTDDo	cgroup_mkdir_signal	17	0	refused	R4 invalid mem access 'scalar'	249: (71) r2 = *(u8 *)(r4 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-wDHakK	syscall__init_module	17	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-wUO07P	trace_debugfs_create_dir	2	0	refused	R7 invalid mem access 'scalar'	8903: (79) r6 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-wupDSy	tracepoint__task__task_rename	17	0	refused	R0 invalid mem access 'scalar'	11887: (7b) *(u64 *)(r0 +0) = r1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-x5cCW4	trace_ret_do_splice	2	0	refused	R1 invalid mem access 'scalar'	15679: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-xphN8u	trace_fd_install	2	0	refused	R1 invalid mem access 'scalar'	4850: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-xzrVpl	trace_vfs_writev	2	1	accepted		
-x86_kvm_corpus_20261201_143829_608812	tracee	post-y674rb	trace_ret_arch_prctl	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_143829_608812	tracee	post-ymB6y0	trace_security_socket_setsockopt	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2328: (85) call bpf_map_lookup_elem#1
-x86_kvm_corpus_20261201_143829_608812	tracee	post-zfqTcT	trace_arch_prctl	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-0s9h2j	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-13aOPX	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-1O5BCt	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-4ZAYYD	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-5K7kE9	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-5b4fQ1	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-5eV9O9	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-6snWmv	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-6yvtCV	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-7ApPqO	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-7Gj4VU	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-8hwEv5	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-8y1jru	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-9JSbRZ	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-9QcPeN	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-A3LRBC	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-CB43LY	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-CRXsh1	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-CVkkMc	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-CXLviq	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-DHaseo	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-DNdLhD	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-DuDiAg	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-DwTGiJ	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-EFJCpH	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-EQ9nmv	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-FSFcR6	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-FxkVRC	execve_map_update	1	0	refused	The sequence of 65537 jumps is too complex.	49: (1d) if r8 == r1 goto pc+79
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-GIKKxi	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-Gx6qG2	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-HYWbzh	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-HqyBGr	event_wake_up_new_task	2	0	refused	R2 invalid mem access 'scalar'	36: (61) r7 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-HuY4Ms	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-JDlmxm	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-JDpZuD	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-JQ9EHS	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-JmMrus	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-JnVyYp	event_execve	5	0	refused	invalid write to stack R10 off=-520 size=8	13: (7b) *(u64 *)(r10 -520) = r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-KzYFSe	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-L1KxCk	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-L6J1al	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-LHaJjH	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-LcbOEZ	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-M2bWTw	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-MFDlRY	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-MYRfun	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-Mkj4Dv	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-Ms6uAy	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-Ne4c5g	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-PCxJAR	generic_retkprobe_output	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-PHtzZr	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-PWQsMX	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-R4To29	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-RIeJpg	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-S4DLHb	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-S4GUrE	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-SDoTDD	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-TKR3a4	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-TTHgJp	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-TsB3bs	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-TwlW9v	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-V3kyOI	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-V9UXHn	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-VENoHO	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-Vqo72S	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-VwNP1n	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-WduVCC	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-WjFOXp	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-X3JuFO	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-XPJ8Pg	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-YWt9mw	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-ZI3mEr	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-aPcKmW	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-bGvZb9	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-bJ20Ns	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-bVMZgO	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-bcL5ql	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-bun9db	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-cLhjpw	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-ci1Tbn	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-dKWG7V	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-dUggZd	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-dmWd7j	event_exit_acct_process	2	0	refused	R3 invalid mem access 'scalar'	81: (61) r2 = *(u32 *)(r3 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-dpffCU	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-elFFdr	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-f3Oqu3	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-fg2gAp	generic_retkprobe_event	2	0	refused	R2 invalid mem access 'scalar'	89713: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-fy1hb1	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-fyMZqt	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-gCBoVP	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-gX1al3	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-hWLTLu	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-hYUd9A	generic_retkprobe_output	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-i8rflv	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-iViDqz	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-ia2FNO	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-k7zlFg		2		no-P	request directory has no request.native.o	
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-kFExon	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-l8UXoA	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-lEW56A	generic_retkprobe_output	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-lVqhBV	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-lhWYB9	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-mpH6Gv	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-mq3flz	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-pI6l8d	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-pealie	execve_rate	5	0	refused	R0 invalid mem access 'scalar'	187: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-r0dzsF	tg_kp_bprm_committing_creds	2	0	refused	R1 invalid mem access 'scalar'	62: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-rinloz	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-tNfffb	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-tOcATf	generic_kprobe_setup_event	2	1	accepted		
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-ule59I	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-vFhRi2	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-vGBOlO	generic_retkprobe_event	2	0	refused	R2 invalid mem access 'scalar'	89713: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-vH7E0H	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-wpYulz	event_exit_disassociate_ctty	2	0	refused	R3 invalid mem access 'scalar'	85: (61) r2 = *(u32 *)(r3 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-xKAsAh	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-yh4dPf	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_164031_677736	tetragon	post-zoQSF2	execve_send	5	0	refused	R0 invalid mem access 'scalar'	51: (79) r1 = *(u64 *)(r0 +0)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-0V1JMp	tcp_v6_connect	2	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-12BpXc	tracepoint__syscalls__sys_exit_open	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-2I3gwj	kprobe__cap_capable_exit	2	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-4ZgZo5	sched_switch	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-67lzHP	tracepoint__syscalls__sys_enter_open	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-9830Es	tcp_v4_connect_ret	2	0	refused	R1 invalid mem access 'scalar'	315: (61) r3 = *(u32 *)(r1 +0)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-AgV8jz	inet_sock_set_state	5	0	refused	dereference of modified ctx ptr R2 off=30 disallowed	51: (69) r2 = *(u16 *)(r2 +0)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-DMvaLU	sched_wakeup	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-DnqRYb	sys_exit	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-I3MIQ9	fentry_vfs_fsync	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-ISfYZl	block_rq_complete	26	0	refused	R2 invalid mem access 'scalar'	210: (61) r2 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-IrntwI	tcp_v4_connect	2	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-MYuEid	block_rq_insert	26	0	refused	invalid bpf_context access off=8 size=8	115: (79) r1 = *(u64 *)(r6 +8)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-OaClox	sys_enter	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-Th9GsZ	kprobe__cap_capable_entry	2	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-U4xewU	tcp_v6_connect_ret	2	0	refused	R7 invalid mem access 'scalar'	683: (79) r1 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_171741_396360	bcc	post-VLMWCd	fentry_vfs_create	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-VtrORP	fentry_vfs_open	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-afJoni	tracepoint__syscalls__sys_enter_openat	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-bmYRAy	sched_wakeup_new	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-fStSjp	fentry_vfs_write	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-hrK7nx	tracepoint__syscalls__sys_exit_openat	5	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-j9xN5N	fentry_vfs_read	26	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-mNJUSi	blk_account_io_merge_bio	2	1	accepted		
-x86_kvm_corpus_20261201_171741_396360	bcc	post-pE4Jx8	block_rq_issue	26	0	refused	R2 invalid mem access 'scalar'	106: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-1nhecH	tail_ipv4_policy	3	0	refused	R2 invalid mem access 'scalar'	5155: (69) r4 = *(u16 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-3K6LOf	tail_handle_ipv4_cont	3	0	refused	R2 invalid mem access 'scalar'	5328: (61) r2 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-4DoyOp	tail_no_service_ipv4	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-56nKrg	cil_xdp_entry	6	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-7Hnrqp	cil_from_container	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-7bhy3x	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-8UQlcG	tail_ipv4_ct_ingress	3	0	refused	R2 invalid mem access 'scalar'	1420: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-8g8KGZ	tail_no_service_ipv4	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-97zM9Z	cil_lxc_policy_egress	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-9SR0WJ	tail_ipv4_policy	3	0	refused	R2 invalid mem access 'scalar'	5155: (69) r4 = *(u16 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-CXqhpR	cil_to_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-CevLy1	cil_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-CmUpwi	tail_handle_ipv4_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-EN3R8x	tail_ipv4_ct_egress	3	0	refused	R2 invalid mem access 'scalar'	2048: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-F00YkE	tail_drop_notify	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-GqMxlM	tail_handle_arp	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-H7ZACD	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-Hh0ydh	cil_from_netdev	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-Io7fLU	cil_host_policy	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-IwWAfa	tail_ipv4_to_endpoint	3	0	refused	R4 invalid mem access 'scalar'	3182: (69) r6 = *(u16 *)(r4 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-JQno3I	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-Jv6IVi	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-LJ0yF9	tail_handle_ipv4_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-MTQxi2	tail_ipv4_ct_egress	3	0	refused	R2 invalid mem access 'scalar'	2048: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-N9oWRv	cil_to_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-OJfILT	tail_drop_notify	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-PuYq2a	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_172035_497709	cilium	post-PyuQ7G	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-RfQgIX	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-SCI70u	cil_host_policy	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-T5fkXu	cil_from_netdev	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-TztHQI	cil_lxc_policy	3	0	refused	R1 invalid mem access 'scalar'	16725: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-UDZwHw	tail_ipv4_ct_ingress	3	0	refused	R2 invalid mem access 'scalar'	1420: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-V0x5Xb	tail_drop_notify	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-WX15WN	tail_no_service_ipv4	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-ZKqgCu	cil_lxc_policy	3	0	refused	R1 invalid mem access 'scalar'	16725: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-a8QccF	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_172035_497709	cilium	post-amsE75	cil_host_policy	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-b0Ypym	tail_handle_arp	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-cMnunJ	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-cfDQJs	cil_to_container	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-dCOhmA	tail_nodeport_rev_dnat_ipv4	3	0	refused	R7 invalid mem access 'scalar'	509: (79) r7 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-dJeNq5	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-e5xyPj	tail_handle_ipv4	3	0	refused	R0 invalid mem access 'scalar'	4810: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_172035_497709	cilium	post-ep3Uok	tail_ipv4_to_endpoint	3	0	refused	R4 invalid mem access 'scalar'	3182: (69) r6 = *(u16 *)(r4 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-ifooDe	tail_nodeport_rev_dnat_ipv4	3	0	refused	R7 invalid mem access 'scalar'	509: (79) r7 = *(u64 *)(r7 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-jh6Quu	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_172035_497709	cilium	post-lDNzGx	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-lPt6tY	tail_handle_ipv4_cont	3	0	refused	R2 invalid mem access 'scalar'	5328: (61) r2 = *(u32 *)(r2 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-m1VTfF	tail_handle_ipv4	3	0	refused	R0 invalid mem access 'scalar'	4810: (7b) *(u64 *)(r0 +0) = r0
-x86_kvm_corpus_20261201_172035_497709	cilium	post-mUHv5U	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-odVNUI	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-ox0C0A	cil_from_container	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-sLQ4SG	cil_to_container	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-tH0EJj	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)
-x86_kvm_corpus_20261201_172035_497709	cilium	post-uSis8P	cil_lxc_policy_egress	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-vzC3sD	cil_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-w3YM1V	tail_drop_notify	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-wkbKiU	tail_handle_ipv4_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-x8vAnJ	tail_drop_notify	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-xlaMpb	tail_no_service_ipv4	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-xyJ8dJ	cil_from_host	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-ynUTrg	cil_from_netdev	3	1	accepted		
-x86_kvm_corpus_20261201_172035_497709	cilium	post-zImVy1	cil_to_host	3	1	accepted		
-x86_kvm_corpus_20261201_131259_535375	katran	post-nviD7W	balancer_ingress	6	0	refused	R9 invalid mem access 'scalar'	4185: (61) r2 = *(u32 *)(r9 +0)
+run	app	post	entry	prog_type	run_verdict	status	error	insn	register_state	load_error
+x86_kvm_corpus_20261201_143228_292165	otel	post-2rP3YO	tracepoint__sched_process_free	5	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-4MUfKG	perf_unwind_perl	7	0	refused	R1 invalid mem access 'scalar'	7167: (79) r4 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-JKbEHh	perf_unwind_php	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-OFJ1eS	perf_unwind_python	7	0	refused	R1 invalid mem access 'scalar'	4915: (79) r6 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-Odott1	perf_unwind_ruby	7	0	refused	R0 invalid mem access 'scalar'	2018: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-PEKabK	read_task_struct	17	0	refused	R3 invalid mem access 'scalar'	286: (79) r1 = *(u64 *)(r3 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-PGLO7u	perf_unwind_hotspot	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-VDKo39	perf_go_labels	7	0	refused	infinite loop detected at insn 1406	1405: (54) w2 &= 255	old state: R0=P-64 R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=P6 R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=map_value(map=per_cpu_records,ks=4,vs=5000,off=3970) R5=map_value(map=.bss.kprog_stac,ks=4,vs=256) R6=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R7=map_value(map=kprog_unspec,ks=4,vs=8) R8=map_value(map=.bss.kprog_stac,ks=4,vs=256) R9=map_value(map=per_cpu_records,ks=4,vs=5000,off=3971) R10=fp0 fp-8=0 fp-16=P24576 fp-24=map_value(map=per_cpu_records,ks=4,vs=5000,off=3968) fp-32=map_value(map=per_cpu_records,ks=4,vs=5000) fp-40=scalar() fp-48=ctx() fp-56=map_value(map=per_cpu_records,ks=4,vs=5000) fp-64=6 fp-72=????P6 fp-80=map_value(map=per_cpu_records,ks=4,vs=5000,off=56) fp-88=map_value(map=per_cpu_records,ks=4,vs=5000,off=60) fp-96=map_value(map=per_cpu_records,ks=4,vs=5000,off=76)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143228_292165	otel	post-dvpaJS	perf_unwind_v8	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-kGVjUk	perf_unwind_stop	7	0	refused	R1 invalid mem access 'scalar'	1851: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-p6cqdZ	native_tracer_entry	7	0	refused	R3 invalid mem access 'scalar'	440: (79) r3 = *(u64 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-rt7zhn	custom__generic	2	0	refused	R1 invalid mem access 'scalar'	397: (79) r0 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-xJn0TD	perf_unwind_dotnet	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-zTl1tu	perf_unwind_native	7	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-039emL	trace_security_bpf	2	0	refused	R4 invalid mem access 'scalar'	20107: (61) r3 = *(u32 *)(r4 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-0LBwvI	trace___register_chrdev	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-0Zd0KG	trace_ret_kernel_write_tail	2	0	refused	R1 invalid mem access 'scalar'	431: (63) *(u32 *)(r1 +0) = r8	R10=fp0 fp-88=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-0s5bPG	trace_device_add	2	0	refused	R5 invalid mem access 'scalar'	6834: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=163+8,smin=0x8000000000000008,smax=-1,umin=0x8000000000000008,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-1JRXvY	trace_security_file_ioctl	2	0	refused	R8 invalid mem access 'scalar'	12596: (79) r2 = *(u64 *)(r8 +0)	R6=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-1MhRVc	trace_chmod_common	2	0	refused	R1 invalid mem access 'scalar'	43201: (73) *(u8 *)(r1 +0) = r9	R10=fp0 fp-64=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-1x16of	lkm_seeker_mod_tree_tail	2	0	refused	R3 invalid mem access 'scalar'	108: (61) r2 = *(u32 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-2kO4j3	sys_dup_exit_tail	2	0	refused	R2 invalid mem access 'scalar'	3750: (79) r2 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-2m5FnS	syscall__execveat_enter	17	0	refused	R2 invalid mem access 'scalar'	1756: (79) r3 = *(u64 *)(r2 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-3EJcuD	sched_process_exec_signal	17	0	refused	R3 invalid mem access 'scalar'	74: (79) r6 = *(u64 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-3ICrqq	tracepoint__sched__sched_process_free	17	0	refused	R2 invalid mem access 'scalar'	30: (61) r3 = *(u32 *)(r2 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-3wg0D2	trace_switch_task_namespaces	2	0	refused	R0 invalid mem access 'scalar'	7184: (61) r6 = *(u32 *)(r0 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-4EYpIU	trace_do_splice	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-4ZLWnI	trace_ret_vfs_writev	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000	R8=1	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143829_608812	tracee	post-5SyFnl	uprobe__features_fallback_minimal_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-67SEYn	uprobe__features_fallback_helper_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-6ZvgvX	tracepoint__cgroup__cgroup_attach_task	17	0	refused	R0 invalid mem access 'scalar'	13304: (7b) *(u64 *)(r0 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-6lvjBh	trace_do_exit	2	0	refused	R8 invalid mem access 'scalar'	13326: (79) r5 = *(u64 *)(r8 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-6o79DM	uprobe_syscall_table_check	2	0	refused	R1 invalid mem access 'scalar'	174: (61) r9 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-71y6fh	uprobe_mem_dump_trigger	2	0	refused	R1 type=scalar expected=ctx	8536: (85) call bpf_get_stackid#27	R3=256	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-7iPtmN	tracepoint__module__module_free	17	0	refused	R5 invalid mem access 'scalar'	15761: (7b) *(u64 *)(r5 +0) = r3	R10=fp0 fp-72=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-7rwzbs	trace_security_socket_create	2	0	refused	R1 invalid mem access 'scalar'	11145: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=197,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-120=scalar(id=197,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-7t9BDI	trace_ret_register_kprobe	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	11234: (85) call bpf_get_current_comm#16	R2=16	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-7vL5se	trace_security_file_mprotect	2	0	refused	R1 invalid mem access 'scalar'	184: (61) r9 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-8wjan3	sys_exit_submit	17	0	refused	R1 invalid mem access 'scalar'	18007: (79) r1 = *(u64 *)(r1 +0)	R1=scalar(id=222,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-104=scalar(id=222,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-9DP6tK	tracepoint__cgroup__cgroup_rmdir	17	0	refused	R0 invalid mem access 'scalar'	13538: (7b) *(u64 *)(r0 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-9DzzgJ	syscall__execve_exit	17	0	refused	R2 invalid mem access 'scalar'	1728: (79) r3 = *(u64 *)(r2 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-9f2nfr	trace_ptrace	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-9lEFzI	tracepoint__raw_syscalls__sys_exit	17	0	refused	R2 invalid mem access 'scalar'	22: (79) r7 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-APpigy	trace_security_sk_clone	2	0	refused	R2 invalid mem access 'scalar'	16: (79) r2 = *(u64 *)(r2 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-AbkoOn	syscall__execveat_exit	17	0	refused	R2 invalid mem access 'scalar'	1610: (79) r3 = *(u64 *)(r2 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-AkiUJ2	trace_ret_vfs_write_tail	2	0	refused	R1 invalid mem access 'scalar'	431: (63) *(u32 *)(r1 +0) = r8	R10=fp0 fp-88=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-B3oCXn	trace_vfs_read	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-BCtbho	tracepoint__sched__sched_switch	17	0	refused	R1 invalid mem access 'scalar'	7598: (61) r2 = *(u32 *)(r1 +0)	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-BDFRMt	sched_process_fork_signal	17	0	refused	R3 invalid mem access 'scalar'	290: (61) r4 = *(u32 *)(r3 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-BGAWas	trace_security_socket_listen	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2572: (85) call bpf_map_lookup_elem#1	R0=map_ptr(ks=4,vs=16) R1=map_ptr(ks=4,vs=16)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-BmIydG	trace_ret_sock_alloc_file	2	0	refused	R4 invalid mem access 'scalar'	3475: (79) r2 = *(u64 *)(r4 +0)	R4=scalar(id=135+80,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ByqAD8	trace_mmap_alert	2	0	refused	R1 invalid mem access 'scalar'	174: (61) r9 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-DEtKbV	trace_security_path_notify	2	0	refused	R1 invalid mem access 'scalar'	60241: (73) *(u8 *)(r1 +0) = r3	R10=fp0 fp-72=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-DRW6bj	trace_sys_enter	17	0	refused	R1 type=scalar expected=ctx	10775: (85) call bpf_get_stackid#27	R3=256	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-E1L3Uy	sys_enter_submit	17	0	refused	R1 invalid mem access 'scalar'	39470: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=184,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-120=scalar(id=184,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-E4C8aQ	trace_security_kernel_post_read_file	2	0	refused	R1 invalid mem access 'scalar'	165: (61) r8 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-FQ8ons	trace_security_bpf_map	2	0	refused	R5 invalid mem access 'scalar'	10155: (7b) *(u64 *)(r5 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-FThtYp	trace_security_bprm_check	2	0	refused	R1 max value is outside of the allowed memory range	57074: (73) *(u8 *)(r1 +0) = r5	R8=6	refused: service simulator verification failed before native compilation: No space left on device
+x86_kvm_corpus_20261201_143829_608812	tracee	post-FTyIru	trace_ret_do_init_module	2	0	refused	R1 invalid mem access 'scalar'	199: (61) r6 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-FWJgSO	tracepoint__raw_syscalls__sys_enter	17	0	refused	R0 invalid mem access 'scalar'	17: (61) r2 = *(u32 *)(r0 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Fd6x8u	send_bin_tp	17	0	refused	R3 invalid mem access 'scalar'	847: (79) r0 = *(u64 *)(r3 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-GGEWu5	trace_set_fs_pwd	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	37766: (85) call bpf_get_current_comm#16	R2=16	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-GJJQGA	trace_ret_kallsyms_lookup_name	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	12398: (85) call bpf_get_current_comm#16	R2=16	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-GZE1UT	trace_ret_process_vm_writev	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Gks1Ln	cgroup_rmdir_signal	17	0	refused	R4 invalid mem access 'scalar'	244: (71) r2 = *(u8 *)(r4 +0)	R5=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-GvKABZ	uprobe_lkm_seeker	2	0	refused	R6 invalid mem access 'scalar'	2311: (79) r7 = *(u64 *)(r6 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Gx7hFK	trace_ret_dup2	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Hj0Glo	trace_ret_vfs_read	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000	R8=1	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143829_608812	tracee	post-IJen2h	trace_security_socket_sendmsg	2	0	refused	R2 invalid mem access 'scalar'	38: (79) r2 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-IXETZy	vfs_writev_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-JV8ZuE	send_bin	2	0	refused	R3 invalid mem access 'scalar'	847: (79) r0 = *(u64 *)(r3 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-JY7oJH	trace_security_inode_symlink	2	0	refused	R7 invalid mem access 'scalar'	12211: (79) r8 = *(u64 *)(r7 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-JnbpzZ	tracepoint__sched__sched_process_exec	17	0	refused	R1 invalid mem access 'scalar'	168: (61) r6 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-KItSY6	tracepoint__module__module_load	17	0	refused	R1 invalid mem access 'scalar'	158: (61) r9 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-KQGAIV	trace_ret_vfs_readv	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000	R8=1	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Kz5ys3	cgroup_skb_ingress	8	0	refused	access beyond struct (anon) at off 0 size 8	38: (79) r1 = *(u64 *)(r1 +0)	R1=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-LSEu4v	trace_security_task_prctl	2	0	refused	R1 invalid mem access 'scalar'	169: (61) r8 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-LYc4yz	trace_ret_vfs_read_tail	2	0	refused	R4 invalid mem access 'scalar'	83004: (79) r5 = *(u64 *)(r4 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-LfbSoQ	trace_security_sb_mount	2	0	refused	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	46667: (85) call bpf_probe_read_user_str#114	R3=scalar(id=260,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R10=fp0 fp-88=scalar(id=260,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-MbcWYu	uprobe_seq_ops_trigger	2	0	refused	R2 invalid mem access 'scalar'	7260: (79) r2 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Mi6D90	tracepoint__sched__sched_process_exit	17	0	refused	R2 invalid mem access 'scalar'	7368: (61) r9 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-MpoXtp	trace_security_kernel_read_file	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Mt2aDI		17	0	no-P	request directory has no request.native.o			
+x86_kvm_corpus_20261201_143829_608812	tracee	post-MtIuQx	kernel_write_magic_return	2	0	refused	R2 invalid mem access 'scalar'	67821: (73) *(u8 *)(r2 +0) = r3	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-MvJzrl	syscall__execve_enter	17	0	refused	R2 invalid mem access 'scalar'	1729: (79) r3 = *(u64 *)(r2 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-NJvQpp	vfs_write_magic_return	2	0	refused	R2 invalid mem access 'scalar'	67821: (73) *(u8 *)(r2 +0) = r3	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Nl224y	trace_security_settime64	2	0	refused	R3 invalid mem access 'scalar'	6933: (61) r1 = *(u32 *)(r3 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Nsh81l	kernel_write_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-O6Ccyo	trace_security_inode_unlink	2	0	refused	R1 invalid mem access 'scalar'	15670: (79) r7 = *(u64 *)(r1 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-OdiaxN	trace_kernel_write	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-OiT9nK	trace_process_vm_writev	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-QdfpaU	trace_do_truncate	2	0	refused	R7 invalid mem access 'scalar'	13480: (79) r3 = *(u64 *)(r7 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-RW44Mo	empty_kprobe	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Sx01ES	lkm_seeker_proc_tail	2	0	refused	R4 invalid mem access 'scalar'	400: (79) r8 = *(u64 *)(r4 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-UL37I6	trace_security_socket_recvmsg	2	0	refused	R2 invalid mem access 'scalar'	38: (79) r2 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Ud1RYD	trace_load_elf_phdrs	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r8 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Un0KBy	trace_do_mmap	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-VN1nwA	trace_ret__register_chrdev	2	0	refused	R0 invalid mem access 'scalar'	13105: (7b) *(u64 *)(r0 +0) = r2	R10=fp0 fp-72=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Vbr8q6	trace_dup2	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-WUIHro	trace_ret_inotify_find_inode	2	0	refused	R9 invalid mem access 'scalar'	42413: (73) *(u8 *)(r9 +0) = r3	R10=fp0 fp-72=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-WxFFsd	heartbeat_capture	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Wywo8J	trace_ret_file_update_time	2	0	refused	R1 invalid mem access 'scalar'	69290: (73) *(u8 *)(r1 +0) = r2	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-WzkiRt	trace_dup3	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-XAdB7Y	trace_sock_alloc_file	2	0	refused	R3 invalid mem access 'scalar'	15: (79) r3 = *(u64 *)(r3 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-XmfnDb	trace_security_mmap_file	2	0	refused	R1 invalid mem access 'scalar'	162: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-XqZ3YP	security_bpf_kprobe	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-XxEgoz	trace_ret_vfs_readv_tail	2	0	refused	R4 invalid mem access 'scalar'	83190: (79) r3 = *(u64 *)(r4 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-Y4KGVu	trace_filldir64	2	0	refused	R0 invalid mem access 'scalar'	12651: (7b) *(u64 *)(r0 +0) = r2	R10=fp0 fp-64=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-YJ8DaN	trace_ret_kernel_write	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000	R8=1	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143829_608812	tracee	post-YMlBT1	lsm_bpf_check	29	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ZnDwkv	syscall__accept4	17	0	refused	R8 invalid mem access 'scalar'	24765: (79) r2 = *(u64 *)(r8 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ZxiWE9	lkm_seeker_kset_tail	2	0	refused	R2 invalid mem access 'scalar'	432: (79) r1 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-aLgrdH	trace_proc_create	2	0	refused	R0 invalid mem access 'scalar'	10303: (7b) *(u64 *)(r0 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-bPXtWX	trace_security_file_permission	2	0	refused	R2 invalid mem access 'scalar'	40: (79) r9 = *(u64 *)(r2 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-cFmuAG	vfs_writev_magic_return	2	0	refused	R4 invalid mem access 'scalar'	66164: (73) *(u8 *)(r4 +0) = r3	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-d0uhYQ	trace_check_map_func_compatibility	2	0	refused	R2 invalid mem access 'scalar'	1986: (79) r2 = *(u64 *)(r2 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-dQdoo5	trace_utimes_common	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-dkQISY	trace_vfs_write	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-dn41Tr	trace_security_bprm_creds_for_exec	2	0	refused	R0 invalid mem access 'scalar'	15779: (79) r2 = *(u64 *)(r0 +0)	R0=scalar(id=281+112,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-dpj1Ba	sys_enter_init	17	0	refused	R8 invalid mem access 'scalar'	163: (61) r2 = *(u32 *)(r8 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-eSaWEt	trace_cap_capable	2	0	refused	R8 invalid mem access 'scalar'	12676: (79) r1 = *(u64 *)(r8 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ei9IjK	trace_ret_ptrace	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-f1QzvV	trace_vfs_utimes	2	0	refused	R1 invalid mem access 'scalar'	155: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fBBMk9	trace_ret_vfs_writev_tail	2	0	refused	R1 invalid mem access 'scalar'	222: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fQC7PG	trace_ret_dup3	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fYyhPk	trace_inotify_find_inode	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-faiGAS	uprobe_lkm_seeker_submitter	2	0	refused	R5 invalid mem access 'scalar'	13400: (79) r1 = *(u64 *)(r5 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fsr1yA	trace_security_socket_accept	2	0	refused	R1 invalid mem access 'scalar'	7627: (61) r4 = *(u32 *)(r1 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-fwrGw1	trace_ret_file_modified	2	0	refused	R1 invalid mem access 'scalar'	69290: (73) *(u8 *)(r1 +0) = r2	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-g3rXmG	trace_exec_binprm	2	0	refused	R6 invalid mem access 'scalar'	24355: (79) r1 = *(u64 *)(r6 +0)	R9=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-gkyVsF	trace_bpf_check	2	0	refused	R5 invalid mem access 'scalar'	2874: (79) r4 = *(u64 *)(r5 +0)	R5=scalar(id=132+112,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-gqPAGx	tracepoint__cgroup__cgroup_mkdir	17	0	refused	R0 invalid mem access 'scalar'	13538: (7b) *(u64 *)(r0 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-gqaCjV	sched_process_exit_signal	17	0	refused	R2 invalid mem access 'scalar'	287: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-gsRvro	trace_ret_do_mmap	2	0	refused	R1 invalid mem access 'scalar'	206: (61) r7 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-h9UBfl	trace_file_modified	2	0	refused	R4 invalid mem access 'scalar'	14: (79) r4 = *(u64 *)(r4 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-hA2pHC	trace_do_sigaction	2	0	refused	dereference of modified ctx ptr R5 off=96 disallowed	6406: (79) r3 = *(u64 *)(r5 +0)	R5=ctx(off=96)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-i1uoaS	trace_ret_dup	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-iHEGcn	lkm_seeker_modtree_loop	2	0	refused	R6 invalid mem access 'scalar'	401: (79) r7 = *(u64 *)(r6 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-iXPAA7	process_execute_failed_tail	2	0	refused	R9 invalid mem access 'scalar'	28302: (7b) *(u64 *)(r9 +0) = r1	R10=fp0 fp-48=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-j2030Z		2	0	no-P	request directory has no request.native.o			
+x86_kvm_corpus_20261201_143829_608812	tracee	post-j33r6k	trace_dup	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-jFjsww	sched_process_exec_event_submit_tail	17	0	refused	R1 invalid mem access 'scalar'	162: (61) r6 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-jzdLBT	trace_security_inode_mknod	2	0	refused	R8 invalid mem access 'scalar'	13462: (79) r9 = *(u64 *)(r8 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-kGfF8w	trace_file_update_time	2	0	refused	R4 invalid mem access 'scalar'	14: (79) r4 = *(u64 *)(r4 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-kPkTL9	sys_exit_init	17	0	refused	R1 invalid mem access 'scalar'	52: (79) r3 = *(u64 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-l8qdMM	cgroup_bpf_run_filter_skb	2	0	refused	R4 invalid mem access 'scalar'	55: (69) r2 = *(u16 *)(r4 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-lMhRCh	trace_security_socket_connect	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2240: (85) call bpf_map_lookup_elem#1	R0=map_ptr(ks=4,vs=16) R1=map_ptr(ks=4,vs=16)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-lWi6aF	tracepoint__exec_test	17	0	refused	R1 invalid mem access 'scalar'	44: (79) r6 = *(u64 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-m5nHeo	trace_kallsyms_lookup_name	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-nQ2pqw	trace_tracepoint_probe_register_prio_may_exist	2	0	refused	R1 invalid mem access 'scalar'	7564: (61) r2 = *(u32 *)(r1 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-nSmuIH	trace_call_usermodehelper	2	0	refused	R1 invalid mem access 'scalar'	26533: (73) *(u8 *)(r1 +0) = r3	R3=0 R10=fp0 fp-160=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-nsrlzF	lsm_file_open_test	29	0	refused	R1 type=scalar expected=ctx	5385: (85) call bpf_get_stackid#27	R3=256	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ntXVUK	trace_vfs_readv	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-o8cHqn	trace_commit_creds	2	0	refused	R1 type=scalar expected=ctx	12897: (85) call bpf_get_stackid#27	R3=256	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-oQtfDS	trace_security_socket_bind	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2565: (85) call bpf_map_lookup_elem#1	R0=map_ptr(ks=4,vs=16) R1=map_ptr(ks=4,vs=16)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-p5bwh4	trace_security_bpf_prog	2	0	refused	R1 invalid mem access 'scalar'	10268: (61) r3 = *(u32 *)(r1 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-q5UtGl	trace___debugfs_create_file	2	0	refused	R6 invalid mem access 'scalar'	11556: (79) r7 = *(u64 *)(r6 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-q9evfW	lkm_seeker_new_mod_only_tail	2	0	refused	R9 invalid mem access 'scalar'	364: (79) r8 = *(u64 *)(r9 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-qshnNf	trace_register_kprobe	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-qyCXeq	trace_sys_exit	17	0	refused	R1 type=scalar expected=ctx	10954: (85) call bpf_get_stackid#27	R3=256	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-r1qK3U	trace_security_inode_rename	2	0	refused	R4 invalid mem access 'scalar'	12192: (79) r5 = *(u64 *)(r4 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-rPCXXl	trace_filp_close	2	0	refused	R5 invalid mem access 'scalar'	2911: (79) r1 = *(u64 *)(r5 +0)	R5=scalar(id=150+112,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-rgPk8n	trace_execute_finished	2	0	refused	R3 invalid mem access 'scalar'	23305: (71) r4 = *(u8 *)(r3 +0)	R3=scalar(id=297+4,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-rk8fi9	trace_security_sb_umount	2	0	refused	R0 invalid mem access 'scalar'	17620: (7b) *(u64 *)(r0 +0) = r3	R10=fp0 fp-64=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-rtWGHl	uprobe__features_fallback_arena_tailcall	2	0	refused	R3 invalid mem access 'scalar'	1653: (79) r0 = *(u64 *)(r3 +0)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-sx7JR4	trace_security_task_setrlimit	2	0	refused	dereference of modified ctx ptr R3 off=112 disallowed	6177: (79) r1 = *(u64 *)(r3 +0)	R3=ctx(off=112)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-t7hfL4	trace_ret_vfs_write	2	0	refused	math between map_value pointer and 1000000000 is not allowed	18324: (27) r4 *= 1000000000	R8=1	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143829_608812	tracee	post-tWMlC2	trace_check_helper_call	2	0	refused	R1 invalid mem access 'scalar'	2830: (61) r6 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-uZUyVI	trace_do_init_module	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ucpjS1	uprobe__features_fallback_arena	2	0	refused	R1 invalid mem access 'scalar'	988: (79) r1 = *(u64 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-v5OkZx	cgroup_skb_egress	8	0	refused	access beyond struct (anon) at off 0 size 8	38: (79) r1 = *(u64 *)(r1 +0)	R1=trusted_ptr_sk_buff(off=168)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-vEQ3SG	trace_security_file_open	2	0	refused	R1 invalid mem access 'scalar'	176: (61) r8 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-vRoyVr	vfs_write_magic_enter	2	0	refused	R2 invalid mem access 'scalar'	28: (79) r2 = *(u64 *)(r2 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-vsTDDo	cgroup_mkdir_signal	17	0	refused	R4 invalid mem access 'scalar'	249: (71) r2 = *(u8 *)(r4 +0)	R5=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-wDHakK	syscall__init_module	17	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-wUO07P	trace_debugfs_create_dir	2	0	refused	R7 invalid mem access 'scalar'	8903: (79) r6 = *(u64 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-wupDSy	tracepoint__task__task_rename	17	0	refused	R0 invalid mem access 'scalar'	11887: (7b) *(u64 *)(r0 +0) = r1	R10=fp0 fp-56=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-x5cCW4	trace_ret_do_splice	2	0	refused	R1 invalid mem access 'scalar'	15679: (79) r1 = *(u64 *)(r1 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-xphN8u	trace_fd_install	2	0	refused	R1 invalid mem access 'scalar'	4850: (79) r3 = *(u64 *)(r1 +0)	R0=0 R8=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-xzrVpl	trace_vfs_writev	2	1	accepted				
+x86_kvm_corpus_20261201_143829_608812	tracee	post-y674rb	trace_ret_arch_prctl	2	0	refused	R1 invalid mem access 'scalar'	15928: (79) r3 = *(u64 *)(r1 +0)	R1=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-ymB6y0	trace_security_socket_setsockopt	2	0	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	2328: (85) call bpf_map_lookup_elem#1	R0=map_ptr(ks=4,vs=16) R1=map_ptr(ks=4,vs=16)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143829_608812	tracee	post-zfqTcT	trace_arch_prctl	2	0	refused	R6 invalid mem access 'scalar'	679: (79) r3 = *(u64 *)(r6 +0)	R6=scalar(umin=4096,umax=0xffffffffffffffcf)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-0s9h2j	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12	R3=3	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-13aOPX	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-1O5BCt	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-4ZAYYD	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-5K7kE9	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-5b4fQ1	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-5eV9O9	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-6snWmv	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-6yvtCV	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-7ApPqO	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-7Gj4VU	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-8hwEv5	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-8y1jru	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-9JSbRZ	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-9QcPeN	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-A3LRBC	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-CB43LY	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-CRXsh1	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-CVkkMc	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-CXLviq	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-DHaseo	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-DNdLhD	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-DuDiAg	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-DwTGiJ	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-EFJCpH	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-EQ9nmv	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-FSFcR6	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-FxkVRC	execve_map_update	1	0	refused	The sequence of 65537 jumps is too complex.	49: (1d) if r8 == r1 goto pc+79	R6=map_value(map=execve_map_upda,ks=4,vs=131080,off=0x1555c)	refused: service simulator verification failed before native compilation: No space left on device
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-GIKKxi	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-Gx6qG2	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-HYWbzh	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-HqyBGr	event_wake_up_new_task	2	0	refused	R2 invalid mem access 'scalar'	36: (61) r7 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-HuY4Ms	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JDlmxm	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JDpZuD	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JQ9EHS	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JmMrus	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-JnVyYp	event_execve	5	0	refused	invalid write to stack R10 off=-520 size=8	13: (7b) *(u64 *)(r10 -520) = r0	R0=0 R10=fp0 fp-512=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-KzYFSe	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-L1KxCk	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-L6J1al	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-LHaJjH	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-LcbOEZ	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-M2bWTw	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-MFDlRY	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-MYRfun	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-Mkj4Dv	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-Ms6uAy	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-Ne4c5g	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-PCxJAR	generic_retkprobe_output	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-PHtzZr	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-PWQsMX	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-R4To29	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-RIeJpg	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-S4DLHb	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-S4GUrE	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-SDoTDD	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-TKR3a4	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-TTHgJp	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-TsB3bs	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-TwlW9v	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-V3kyOI	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-V9UXHn	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-VENoHO	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-Vqo72S	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-VwNP1n	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-WduVCC	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-WjFOXp	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-X3JuFO	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-XPJ8Pg	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-YWt9mw	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-ZI3mEr	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-aPcKmW	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-bGvZb9	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-bJ20Ns	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-bVMZgO	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-bcL5ql	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-bun9db	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-cLhjpw	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-ci1Tbn	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-dKWG7V	generic_kprobe_output	2	0	refused	R8 invalid mem access 'scalar'	626: (79) r1 = *(u64 *)(r8 +0)	R3=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-dUggZd	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-dmWd7j	event_exit_acct_process	2	0	refused	R3 invalid mem access 'scalar'	81: (61) r2 = *(u32 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-dpffCU	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-elFFdr	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-f3Oqu3	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-fg2gAp	generic_retkprobe_event	2	0	refused	R2 invalid mem access 'scalar'	89713: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-fy1hb1	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-fyMZqt	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-gCBoVP	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-gX1al3	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-hWLTLu	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-hYUd9A	generic_retkprobe_output	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-i8rflv	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-iViDqz	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-ia2FNO	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-k7zlFg		2		no-P	request directory has no request.native.o			
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-kFExon	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-l8UXoA	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-lEW56A	generic_retkprobe_output	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-lVqhBV	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-lhWYB9	generic_kprobe_process_event	2	0	refused	helper call might sleep in a non-sleepable prog	43653: (85) call bpf_copy_from_user#148	R2=8	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-mpH6Gv	generic_retkprobe_actions	2	0	refused	R9 invalid mem access 'scalar'	2008: (61) r5 = *(u32 *)(r9 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-mq3flz	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-pI6l8d	generic_kprobe_actions	2	0	refused	R7 invalid mem access 'scalar'	2545: (61) r5 = *(u32 *)(r7 +0)	R5=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-pealie	execve_rate	5	0	refused	R0 invalid mem access 'scalar'	187: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-r0dzsF	tg_kp_bprm_committing_creds	2	0	refused	R1 invalid mem access 'scalar'	62: (79) r1 = *(u64 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-rinloz	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-tNfffb	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-tOcATf	generic_kprobe_setup_event	2	1	accepted				
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-ule59I	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12	R3=3	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-vFhRi2	generic_kprobe_event	2	0	refused	R5 invalid mem access 'scalar'	749: (79) r5 = *(u64 *)(r5 +0)	R5=scalar(id=14+3328,umin=4744,umax=0xffffffffffffff8f)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-vGBOlO	generic_retkprobe_event	2	0	refused	R2 invalid mem access 'scalar'	89713: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-vH7E0H	generic_retkprobe_filter_arg	2	0	refused	R1 type=scalar expected=ctx	460925: (85) call bpf_tail_call#12	R3=3	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-wpYulz	event_exit_disassociate_ctty	2	0	refused	R3 invalid mem access 'scalar'	85: (61) r2 = *(u32 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-xKAsAh	generic_kprobe_filter_arg	2	0	refused	math between map_value pointer and register with unbounded min value is not allowed	398: (0f) r4 += r0	R0=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-yh4dPf	generic_kprobe_process_filter	2	0	refused	R2 invalid mem access 'scalar'	55: (61) r1 = *(u32 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_164031_677736	tetragon	post-zoQSF2	execve_send	5	0	refused	R0 invalid mem access 'scalar'	51: (79) r1 = *(u64 *)(r0 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-0V1JMp	tcp_v6_connect	2	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-12BpXc	tracepoint__syscalls__sys_exit_open	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-2I3gwj	kprobe__cap_capable_exit	2	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-4ZgZo5	sched_switch	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-67lzHP	tracepoint__syscalls__sys_enter_open	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-9830Es	tcp_v4_connect_ret	2	0	refused	R1 invalid mem access 'scalar'	315: (61) r3 = *(u32 *)(r1 +0)	R2=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-AgV8jz	inet_sock_set_state	5	0	refused	dereference of modified ctx ptr R2 off=30 disallowed	51: (69) r2 = *(u16 *)(r2 +0)	R2=ctx(off=30)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-DMvaLU	sched_wakeup	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-DnqRYb	sys_exit	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-I3MIQ9	fentry_vfs_fsync	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-ISfYZl	block_rq_complete	26	0	refused	R2 invalid mem access 'scalar'	210: (61) r2 = *(u32 *)(r2 +0)	R2=scalar(umin=4096,umax=0xffffffffffffffe7)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-IrntwI	tcp_v4_connect	2	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-MYuEid	block_rq_insert	26	0	refused	invalid bpf_context access off=8 size=8	115: (79) r1 = *(u64 *)(r6 +8)	R1=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-OaClox	sys_enter	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-Th9GsZ	kprobe__cap_capable_entry	2	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-U4xewU	tcp_v6_connect_ret	2	0	refused	R7 invalid mem access 'scalar'	683: (79) r1 = *(u64 *)(r7 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_171741_396360	bcc	post-VLMWCd	fentry_vfs_create	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-VtrORP	fentry_vfs_open	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-afJoni	tracepoint__syscalls__sys_enter_openat	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-bmYRAy	sched_wakeup_new	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-fStSjp	fentry_vfs_write	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-hrK7nx	tracepoint__syscalls__sys_exit_openat	5	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-j9xN5N	fentry_vfs_read	26	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-mNJUSi	blk_account_io_merge_bio	2	1	accepted				
+x86_kvm_corpus_20261201_171741_396360	bcc	post-pE4Jx8	block_rq_issue	26	0	refused	R2 invalid mem access 'scalar'	106: (79) r2 = *(u64 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-1nhecH	tail_ipv4_policy	3	0	refused	R2 invalid mem access 'scalar'	5155: (69) r4 = *(u16 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-3K6LOf	tail_handle_ipv4_cont	3	0	refused	R2 invalid mem access 'scalar'	5328: (61) r2 = *(u32 *)(r2 +0)	R2=scalar(id=50+4,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-4DoyOp	tail_no_service_ipv4	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-56nKrg	cil_xdp_entry	6	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-7Hnrqp	cil_from_container	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-7bhy3x	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-8UQlcG	tail_ipv4_ct_ingress	3	0	refused	R2 invalid mem access 'scalar'	1420: (79) r2 = *(u64 *)(r2 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-8g8KGZ	tail_no_service_ipv4	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-97zM9Z	cil_lxc_policy_egress	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-9SR0WJ	tail_ipv4_policy	3	0	refused	R2 invalid mem access 'scalar'	5155: (69) r4 = *(u16 *)(r2 +0)	R3=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-CXqhpR	cil_to_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-CevLy1	cil_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-CmUpwi	tail_handle_ipv4_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-EN3R8x	tail_ipv4_ct_egress	3	0	refused	R2 invalid mem access 'scalar'	2048: (79) r2 = *(u64 *)(r2 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-F00YkE	tail_drop_notify	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-GqMxlM	tail_handle_arp	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-H7ZACD	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-Hh0ydh	cil_from_netdev	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-Io7fLU	cil_host_policy	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-IwWAfa	tail_ipv4_to_endpoint	3	0	refused	R4 invalid mem access 'scalar'	3182: (69) r6 = *(u16 *)(r4 +0)	R4=scalar(umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-JQno3I	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-Jv6IVi	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-LJ0yF9	tail_handle_ipv4_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-MTQxi2	tail_ipv4_ct_egress	3	0	refused	R2 invalid mem access 'scalar'	2048: (79) r2 = *(u64 *)(r2 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-N9oWRv	cil_to_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-OJfILT	tail_drop_notify	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-PuYq2a	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-PyuQ7G	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-RfQgIX	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-SCI70u	cil_host_policy	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-T5fkXu	cil_from_netdev	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-TztHQI	cil_lxc_policy	3	0	refused	R1 invalid mem access 'scalar'	16725: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-UDZwHw	tail_ipv4_ct_ingress	3	0	refused	R2 invalid mem access 'scalar'	1420: (79) r2 = *(u64 *)(r2 +0)	R1=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-V0x5Xb	tail_drop_notify	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-WX15WN	tail_no_service_ipv4	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-ZKqgCu	cil_lxc_policy	3	0	refused	R1 invalid mem access 'scalar'	16725: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-a8QccF	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-amsE75	cil_host_policy	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-b0Ypym	tail_handle_arp	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-cMnunJ	cil_to_netdev	3	0	refused	R2 invalid mem access 'scalar'	4578: (79) r2 = *(u64 *)(r2 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-cfDQJs	cil_to_container	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-dCOhmA	tail_nodeport_rev_dnat_ipv4	3	0	refused	R7 invalid mem access 'scalar'	509: (79) r7 = *(u64 *)(r7 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-dJeNq5	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)	R1=scalar(umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-e5xyPj	tail_handle_ipv4	3	0	refused	R0 invalid mem access 'scalar'	4810: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-ep3Uok	tail_ipv4_to_endpoint	3	0	refused	R4 invalid mem access 'scalar'	3182: (69) r6 = *(u16 *)(r4 +0)	R4=scalar(umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-ifooDe	tail_nodeport_rev_dnat_ipv4	3	0	refused	R7 invalid mem access 'scalar'	509: (79) r7 = *(u64 *)(r7 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-jh6Quu	tail_handle_ipv4_from_netdev	3	0	refused	R0 invalid mem access 'scalar'	5071: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-lDNzGx	tail_handle_snat_fwd_ipv4	3	0	refused	R1 invalid mem access 'scalar'	1971: (79) r1 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-lPt6tY	tail_handle_ipv4_cont	3	0	refused	R2 invalid mem access 'scalar'	5328: (61) r2 = *(u32 *)(r2 +0)	R2=scalar(id=50+4,umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-m1VTfF	tail_handle_ipv4	3	0	refused	R0 invalid mem access 'scalar'	4810: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-mUHv5U	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)	R1=scalar(umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-odVNUI	tail_nodeport_nat_ingress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	5275: (79) r1 = *(u64 *)(r1 +0)	R4=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-ox0C0A	cil_from_container	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-sLQ4SG	cil_to_container	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-tH0EJj	tail_nodeport_nat_egress_ipv4	3	0	refused	R1 invalid mem access 'scalar'	2585: (69) r2 = *(u16 *)(r1 +0)	R1=scalar(umin=4096)	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_172035_497709	cilium	post-uSis8P	cil_lxc_policy_egress	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-vzC3sD	cil_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-w3YM1V	tail_drop_notify	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-wkbKiU	tail_handle_ipv4_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-x8vAnJ	tail_drop_notify	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-xlaMpb	tail_no_service_ipv4	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-xyJ8dJ	cil_from_host	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-ynUTrg	cil_from_netdev	3	1	accepted				
+x86_kvm_corpus_20261201_172035_497709	cilium	post-zImVy1	cil_to_host	3	1	accepted				
+x86_kvm_corpus_20261201_131259_535375	katran	post-nviD7W	balancer_ingress	6	0	refused	R9 invalid mem access 'scalar'	4185: (61) r2 = *(u32 *)(r9 +0)	R6=0	refused: service simulator verification failed before native compilation: Permission denied
