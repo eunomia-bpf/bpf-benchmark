@@ -1,0 +1,1127 @@
+Read-only offline native link, root i-prev, CPU affinity 16-19
+Source inspection HEAD: 0d53de76a21e1bdea6214d92db949e1180c47901
+native-link sha256: ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d
+
+APP otelcol-ebpf-profiler OBJECT otelcol-ebpf-profiler.native.o SYMBOL read_task_struct LOGGED_LR 0x60
+P sha256 1f7280f1245465d134eb1f645f2d8d4719aaf9ea981d302f9edd5369e5e2bf8c
+proof_rc=0 kernel_rc=0 blob_bytes=13068 blob_sha256=c365d3dbf226947ee8d3d4d217f459b3873b2c9724f295a83461d7ffd21cd4bc
+ABI:
+version	native-link-abi-v2
+callee_saved_mask	7
+load_site	12,4,21
+load_site	20,4,0
+load_site	48,4,19
+load_site	84,4,8
+load_site	124,4,8
+load_site	132,4,8
+load_site	192,4,9
+load_site	208,4,9
+load_site	220,4,8
+
+Linked blob start:
+
+/var/tmp/kprog-tmp/run18cause/otelcol-ebpf-profiler/p.blob.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+       0:	d10143ff 	sub	sp, sp, #0x50
+       4:	d503201f 	nop
+       8:	d503201f 	nop
+       c:	f9400015 	ldr	x21, [x0]
+      10:	b9002fff 	str	wzr, [sp, #44]
+      14:	58000720 	ldr	x0, 0xf8
+      18:	52800028 	mov	w8, #0x1                   	// #1
+      1c:	9100b3e9 	add	x9, sp, #0x2c
+      20:	9100b3e1 	add	x1, sp, #0x2c
+      24:	d503201f 	nop
+      28:	d63f0100 	blr	x8
+      2c:	b4000320 	cbz	x0, 0x90
+      30:	b9400813 	ldr	w19, [x0, #8]
+      34:	528001c8 	mov	w8, #0xe                   	// #14
+      38:	aa0003f4 	mov	x20, x0
+      3c:	d63f0100 	blr	x8
+      40:	eb40827f 	cmp	x19, x0, lsr #32
+      44:	540002e1 	b.ne	0xa0  // b.any
+      48:	b9000a9f 	str	wzr, [x20, #8]
+      4c:	52800468 	mov	w8, #0x23                  	// #35
+      50:	d63f0100 	blr	x8
+      54:	f9400288 	ldr	x8, [x20]
+      58:	f9000295 	str	x21, [x20]
+      5c:	52800e29 	mov	w9, #0x71                  	// #113
+      60:	52801001 	mov	w1, #0x80                  	// #128
+      64:	8b000113 	add	x19, x8, x0
+      68:	91003280 	add	x0, x20, #0xc
+      6c:	52801008 	mov	w8, #0x80                  	// #128
+      70:	aa1303e2 	mov	x2, x19
+      74:	d63f0120 	blr	x9
+      78:	b40000c0 	cbz	x0, 0x90
+      7c:	58000428 	ldr	x8, 0x100
+      80:	d503201f 	nop
+      84:	b9400108 	ldr	w8, [x8]
+      88:	35000168 	cbnz	w8, 0xb4
+      8c:	12800000 	mov	w0, #0xffffffff            	// #-1
+      90:	d503201f 	nop
+      94:	d503201f 	nop
+      98:	910143ff 	add	sp, sp, #0x50
+      9c:	14000c9b 	b	0x3308
+      a0:	2a1f03e0 	mov	w0, wzr
+      a4:	d503201f 	nop
+      a8:	d503201f 	nop
+      ac:	910143ff 	add	sp, sp, #0x50
+      b0:	14000c96 	b	0x3308
+      b4:	300153e8 	adr	x8, 0x2b31
+      b8:	d503201f 	nop
+      bc:	910003e0 	mov	x0, sp
+Proof relocations:
+
+Relocation section '.rela.text' at offset 0x3480 contains 6 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000014  0000000400000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 system_analysis + 0
+0000000000000024  0000000400000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 system_analysis + 0
+000000000000007c  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 with_debug_output + 0
+0000000000000080  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 with_debug_output + 0
+00000000000000b4  0000000300000113 R_AARCH64_ADR_PREL_PG_HI21 0000000000000000 __arm64_section_Some(SectionIndex(3)) + 2a29
+00000000000000b8  0000000300000115 R_AARCH64_ADD_ABS_LO12_NC 0000000000000000 __arm64_section_Some(SectionIndex(3)) + 2a29
+
+Native function start:
+
+/workspaces/kprog-raw/arm64-root-i-prev-20261202/artifacts/user/native-bpf/arm64/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000058480 <read_task_struct>:
+   58480:	d10143ff 	sub	sp, sp, #0x50
+   58484:	a90357fe 	stp	x30, x21, [sp, #48]
+   58488:	a9044ff4 	stp	x20, x19, [sp, #64]
+   5848c:	f9400015 	ldr	x21, [x0]
+   58490:	b9002fff 	str	wzr, [sp, #44]
+   58494:	90000000 	adrp	x0, 508 <custom__generic+0x508>
+			58494: R_AARCH64_ADR_GOT_PAGE	system_analysis
+   58498:	52800028 	mov	w8, #0x1                   	// #1
+   5849c:	9100b3e9 	add	x9, sp, #0x2c
+   584a0:	9100b3e1 	add	x1, sp, #0x2c
+   584a4:	f9400000 	ldr	x0, [x0]
+			584a4: R_AARCH64_LD64_GOT_LO12_NC	system_analysis
+   584a8:	d63f0100 	blr	x8
+   584ac:	b4000320 	cbz	x0, 58510 <read_task_struct+0x90>
+   584b0:	b9400813 	ldr	w19, [x0, #8]
+   584b4:	528001c8 	mov	w8, #0xe                   	// #14
+   584b8:	aa0003f4 	mov	x20, x0
+   584bc:	d63f0100 	blr	x8
+   584c0:	eb40827f 	cmp	x19, x0, lsr #32
+   584c4:	540002e1 	b.ne	58520 <read_task_struct+0xa0>  // b.any
+   584c8:	b9000a9f 	str	wzr, [x20, #8]
+   584cc:	52800468 	mov	w8, #0x23                  	// #35
+   584d0:	d63f0100 	blr	x8
+   584d4:	f9400288 	ldr	x8, [x20]
+   584d8:	f9000295 	str	x21, [x20]
+   584dc:	52800e29 	mov	w9, #0x71                  	// #113
+   584e0:	52801001 	mov	w1, #0x80                  	// #128
+   584e4:	8b000113 	add	x19, x8, x0
+   584e8:	91003280 	add	x0, x20, #0xc
+   584ec:	52801008 	mov	w8, #0x80                  	// #128
+   584f0:	aa1303e2 	mov	x2, x19
+   584f4:	d63f0120 	blr	x9
+   584f8:	b40000c0 	cbz	x0, 58510 <read_task_struct+0x90>
+   584fc:	90000008 	adrp	x8, 8 <custom__generic+0x8>
+			584fc: R_AARCH64_ADR_GOT_PAGE	with_debug_output
+   58500:	f9400108 	ldr	x8, [x8]
+			58500: R_AARCH64_LD64_GOT_LO12_NC	with_debug_output
+   58504:	b9400108 	ldr	w8, [x8]
+   58508:	35000168 	cbnz	w8, 58534 <read_task_struct+0xb4>
+   5850c:	12800000 	mov	w0, #0xffffffff            	// #-1
+   58510:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   58514:	a94357fe 	ldp	x30, x21, [sp, #48]
+   58518:	910143ff 	add	sp, sp, #0x50
+   5851c:	d65f03c0 	ret
+   58520:	2a1f03e0 	mov	w0, wzr
+   58524:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   58528:	a94357fe 	ldp	x30, x21, [sp, #48]
+   5852c:	910143ff 	add	sp, sp, #0x50
+   58530:	d65f03c0 	ret
+   58534:	90000008 	adrp	x8, 0 <custom__generic>
+			58534: R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.1+0x2a29
+   58538:	91000108 	add	x8, x8, #0x0
+			58538: R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.1+0x2a29
+   5853c:	910003e0 	mov	x0, sp
+   58540:	a9412909 	ldp	x9, x10, [x8, #16]
+   58544:	528004e1 	mov	w1, #0x27                  	// #39
+   58548:	aa1303e2 	mov	x2, x19
+   5854c:	a9012be9 	stp	x9, x10, [sp, #16]
+   58550:	f841f109 	ldur	x9, [x8, #31]
+   58554:	910003ea 	mov	x10, sp
+   58558:	f801f3e9 	stur	x9, [sp, #31]
+   5855c:	a9402508 	ldp	x8, x9, [x8]
+   58560:	a90027e8 	stp	x8, x9, [sp]
+   58564:	528004e8 	mov	w8, #0x27                  	// #39
+   58568:	528000c9 	mov	w9, #0x6                   	// #6
+   5856c:	d63f0120 	blr	x9
+   58570:	17ffffe7 	b	5850c <read_task_struct+0x8c>
+
+APP cilium OBJECT bpf_xdp.native.o SYMBOL cil_xdp_entry LOGGED_LR 0xcc
+P sha256 a2542ab644a77a43a3db311b78c6c4208d0e7574011932c4f07761b874cb39cd
+proof_rc=0 kernel_rc=0 blob_bytes=900 blob_sha256=0d108d61f0a137d9f3b988f0ac5056231adc3c9b7a8c096bbdb209fe2bcf5a2d
+ABI:
+version	native-link-abi-v2
+callee_saved_mask	3
+load_site	8,4,8
+load_site	20,4,9
+load_site	28,4,10
+load_site	32,4,9
+load_site	48,4,13
+load_site	76,4,0
+load_site	100,4,8
+load_site	116,4,20
+load_site	136,4,0
+load_site	168,4,0
+load_site	200,4,8
+load_site	208,4,8
+load_site	216,4,8
+load_site	232,4,8
+load_site	240,4,0
+load_site	272,4,0
+load_site	300,4,30
+load_site	316,4,0
+load_site	336,4,20
+load_site	372,4,30
+load_site	380,4,12
+load_site	408,4,0
+load_site	448,4,20
+load_site	500,4,20
+load_site	548,4,13
+load_site	584,4,13
+load_site	592,4,8
+load_site	596,4,9
+load_site	624,4,30
+load_site	644,4,13
+load_site	700,4,8
+load_site	752,4,13
+load_site	804,4,8
+load_site	832,4,8
+
+Linked blob start:
+
+/var/tmp/kprog-tmp/run18cause/cilium/p.blob.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	f81e0ffe 	str	x30, [sp, #-32]!
+   4:	d503201f 	nop
+   8:	58001a48 	ldr	x8, 0x350
+   c:	aa0003f3 	mov	x19, x0
+  10:	d503201f 	nop
+  14:	39400109 	ldrb	w9, [x8]
+  18:	34000269 	cbz	w9, 0x64
+  1c:	3940010a 	ldrb	w10, [x8]
+  20:	a9402269 	ldp	x9, x8, [x19]
+  24:	9100392c 	add	x12, x9, #0xe
+  28:	eb08019f 	cmp	x12, x8
+  2c:	540000c8 	b.hi	0x44  // b.pmore
+  30:	7940192d 	ldrh	w13, [x9, #12]
+  34:	9100892b 	add	x11, x9, #0x22
+  38:	710021bf 	cmp	w13, #0x8
+  3c:	fa480162 	ccmp	x11, x8, #0x2, eq	// eq = none
+  40:	540009e9 	b.ls	0x17c  // b.plast
+  44:	b9000bff 	str	wzr, [sp, #8]
+  48:	52800028 	mov	w8, #0x1                   	// #1
+  4c:	58001860 	ldr	x0, 0x358
+  50:	910023e1 	add	x1, sp, #0x8
+  54:	d503201f 	nop
+  58:	d63f0100 	blr	x8
+  5c:	b4000040 	cbz	x0, 0x64
+  60:	f900001f 	str	xzr, [x0]
+  64:	a9402668 	ldp	x8, x9, [x19]
+  68:	9100390a 	add	x10, x8, #0xe
+  6c:	eb09015f 	cmp	x10, x9
+  70:	540007e8 	b.hi	0x16c  // b.pmore
+  74:	79401914 	ldrh	w20, [x8, #12]
+  78:	71001a9f 	cmp	w20, #0x6
+  7c:	54000783 	b.cc	0x16c  // b.lo, b.ul, b.last
+  80:	b9000bff 	str	wzr, [sp, #8]
+  84:	52800028 	mov	w8, #0x1                   	// #1
+  88:	580016c0 	ldr	x0, 0x360
+  8c:	910023e1 	add	x1, sp, #0x8
+  90:	d503201f 	nop
+  94:	d63f0100 	blr	x8
+  98:	b4000040 	cbz	x0, 0xa0
+  9c:	b900181f 	str	wzr, [x0, #24]
+  a0:	b9000bff 	str	wzr, [sp, #8]
+  a4:	52800028 	mov	w8, #0x1                   	// #1
+  a8:	580015c0 	ldr	x0, 0x360
+  ac:	910023e1 	add	x1, sp, #0x8
+  b0:	d503201f 	nop
+  b4:	d63f0100 	blr	x8
+  b8:	b4000040 	cbz	x0, 0xc0
+  bc:	b900141f 	str	wzr, [x0, #20]
+Proof relocations:
+
+Relocation section '.rela.text' at offset 0x560 contains 18 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000008  0000000300000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 __config_tracing_ip_option_type + 0
+0000000000000010  0000000300000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 __config_tracing_ip_option_type + 0
+000000000000004c  0000000400000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_percpu_trace_id + 0
+0000000000000054  0000000400000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_percpu_trace_id + 0
+0000000000000088  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_xdp_scratch + 0
+0000000000000090  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_xdp_scratch + 0
+00000000000000a8  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_xdp_scratch + 0
+00000000000000b0  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_xdp_scratch + 0
+00000000000000c8  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 __config_enable_xdp_prefilter + 0
+00000000000000cc  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 __config_enable_xdp_prefilter + 0
+00000000000000f0  0000000700000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_cidr_v4_dyn + 0
+0000000000000100  0000000700000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_cidr_v4_dyn + 0
+0000000000000110  0000000800000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_cidr_v4_fix + 0
+0000000000000118  0000000800000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_cidr_v4_fix + 0
+000000000000013c  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_xdp_scratch + 0
+0000000000000144  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_xdp_scratch + 0
+0000000000000198  0000000400000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 cilium_percpu_trace_id + 0
+00000000000001a0  0000000400000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 cilium_percpu_trace_id + 0
+
+Native function start:
+
+/workspaces/kprog-raw/arm64-root-i-prev-20261202/artifacts/user/native-bpf/arm64/cilium/bpf_xdp.native.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000052a0 <cil_xdp_entry>:
+    52a0:	f81e0ffe 	str	x30, [sp, #-32]!
+    52a4:	a9014ff4 	stp	x20, x19, [sp, #16]
+    52a8:	90000008 	adrp	x8, 6e <tail_drop_notify+0x4e>
+			52a8: R_AARCH64_ADR_GOT_PAGE	__config_tracing_ip_option_type
+    52ac:	aa0003f3 	mov	x19, x0
+    52b0:	f9400108 	ldr	x8, [x8]
+			52b0: R_AARCH64_LD64_GOT_LO12_NC	__config_tracing_ip_option_type
+    52b4:	39400109 	ldrb	w9, [x8]
+    52b8:	34000269 	cbz	w9, 5304 <cil_xdp_entry+0x64>
+    52bc:	3940010a 	ldrb	w10, [x8]
+    52c0:	a9402269 	ldp	x9, x8, [x19]
+    52c4:	9100392c 	add	x12, x9, #0xe
+    52c8:	eb08019f 	cmp	x12, x8
+    52cc:	540000c8 	b.hi	52e4 <cil_xdp_entry+0x44>  // b.pmore
+    52d0:	7940192d 	ldrh	w13, [x9, #12]
+    52d4:	9100892b 	add	x11, x9, #0x22
+    52d8:	710021bf 	cmp	w13, #0x8
+    52dc:	fa480162 	ccmp	x11, x8, #0x2, eq	// eq = none
+    52e0:	540009e9 	b.ls	541c <cil_xdp_entry+0x17c>  // b.plast
+    52e4:	b9000bff 	str	wzr, [sp, #8]
+    52e8:	52800028 	mov	w8, #0x1                   	// #1
+    52ec:	90000000 	adrp	x0, 158 <tail_drop_notify+0x138>
+			52ec: R_AARCH64_ADR_GOT_PAGE	cilium_percpu_trace_id
+    52f0:	910023e1 	add	x1, sp, #0x8
+    52f4:	f9400000 	ldr	x0, [x0]
+			52f4: R_AARCH64_LD64_GOT_LO12_NC	cilium_percpu_trace_id
+    52f8:	d63f0100 	blr	x8
+    52fc:	b4000040 	cbz	x0, 5304 <cil_xdp_entry+0x64>
+    5300:	f900001f 	str	xzr, [x0]
+    5304:	a9402668 	ldp	x8, x9, [x19]
+    5308:	9100390a 	add	x10, x8, #0xe
+    530c:	eb09015f 	cmp	x10, x9
+    5310:	540007e8 	b.hi	540c <cil_xdp_entry+0x16c>  // b.pmore
+    5314:	79401914 	ldrh	w20, [x8, #12]
+    5318:	71001a9f 	cmp	w20, #0x6
+    531c:	54000783 	b.cc	540c <cil_xdp_entry+0x16c>  // b.lo, b.ul, b.last
+    5320:	b9000bff 	str	wzr, [sp, #8]
+    5324:	52800028 	mov	w8, #0x1                   	// #1
+    5328:	90000000 	adrp	x0, 20 <tail_drop_notify>
+			5328: R_AARCH64_ADR_GOT_PAGE	cilium_xdp_scratch
+    532c:	910023e1 	add	x1, sp, #0x8
+    5330:	f9400000 	ldr	x0, [x0]
+			5330: R_AARCH64_LD64_GOT_LO12_NC	cilium_xdp_scratch
+    5334:	d63f0100 	blr	x8
+    5338:	b4000040 	cbz	x0, 5340 <cil_xdp_entry+0xa0>
+    533c:	b900181f 	str	wzr, [x0, #24]
+    5340:	b9000bff 	str	wzr, [sp, #8]
+    5344:	52800028 	mov	w8, #0x1                   	// #1
+    5348:	90000000 	adrp	x0, 20 <tail_drop_notify>
+			5348: R_AARCH64_ADR_GOT_PAGE	cilium_xdp_scratch
+    534c:	910023e1 	add	x1, sp, #0x8
+    5350:	f9400000 	ldr	x0, [x0]
+			5350: R_AARCH64_LD64_GOT_LO12_NC	cilium_xdp_scratch
+    5354:	d63f0100 	blr	x8
+    5358:	b4000040 	cbz	x0, 5360 <cil_xdp_entry+0xc0>
+    535c:	b900141f 	str	wzr, [x0, #20]
+    5360:	7100229f 	cmp	w20, #0x8
+    5364:	54000381 	b.ne	53d4 <cil_xdp_entry+0x134>  // b.any
+    5368:	90000008 	adrp	x8, 87 <tail_drop_notify+0x67>
+			5368: R_AARCH64_ADR_GOT_PAGE	__config_enable_xdp_prefilter
+    536c:	f9400108 	ldr	x8, [x8]
+			536c: R_AARCH64_LD64_GOT_LO12_NC	__config_enable_xdp_prefilter
+    5370:	39400108 	ldrb	w8, [x8]
+    5374:	34000308 	cbz	w8, 53d4 <cil_xdp_entry+0x134>
+    5378:	a9402668 	ldp	x8, x9, [x19]
+    537c:	9100890a 	add	x10, x8, #0x22
+    5380:	eb09015f 	cmp	x10, x9
+    5384:	54000208 	b.hi	53c4 <cil_xdp_entry+0x124>  // b.pmore
+
+APP tetragon OBJECT bpf_exit_v511.native.o SYMBOL event_exit_acct_process LOGGED_LR 0x54
+P sha256 64e9b338d282a64f50aeebd052b089c31ffc1ce4a5eaf52bdfa24d02a33edb6b
+proof_rc=0 kernel_rc=0 blob_bytes=892 blob_sha256=337c989e59e50486228913069b010ed6c5d058a588fbec61a210035e5e6ca056
+ABI:
+version	native-link-abi-v2
+callee_saved_mask	15
+load_site	36,4,20
+load_site	72,4,8
+load_site	100,4,0
+load_site	172,4,8
+load_site	196,4,0
+load_site	224,4,8
+load_site	232,4,1
+load_site	284,4,0
+load_site	356,4,0
+load_site	400,4,0
+load_site	576,4,9
+load_site	640,4,9
+load_site	688,4,0
+load_site	720,4,8
+load_site	736,4,0
+load_site	764,4,8
+load_site	776,4,0
+load_site	804,4,30
+load_site	812,4,24
+
+Linked blob start:
+
+/var/tmp/kprog-tmp/run18cause/tetragon/p.blob.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	d10143ff 	sub	sp, sp, #0x50
+   4:	f9000bfe 	str	x30, [sp, #16]
+   8:	a9025ff8 	stp	x24, x23, [sp, #32]
+   c:	d503201f 	nop
+  10:	d503201f 	nop
+  14:	528001c8 	mov	w8, #0xe                   	// #14
+  18:	aa0003f5 	mov	x21, x0
+  1c:	d63f0100 	blr	x8
+  20:	d360fc18 	lsr	x24, x0, #32
+  24:	580018b4 	ldr	x20, 0x338
+  28:	52800028 	mov	w8, #0x1                   	// #1
+  2c:	b9001ff8 	str	w24, [sp, #28]
+  30:	910073e9 	add	x9, sp, #0x1c
+  34:	910073e1 	add	x1, sp, #0x1c
+  38:	d503201f 	nop
+  3c:	aa1403e0 	mov	x0, x20
+  40:	d63f0100 	blr	x8
+  44:	b40016c0 	cbz	x0, 0x31c
+  48:	f9400408 	ldr	x8, [x0, #8]
+  4c:	aa0003f3 	mov	x19, x0
+  50:	b4001208 	cbz	x8, 0x290
+  54:	52800468 	mov	w8, #0x23                  	// #35
+  58:	d63f0100 	blr	x8
+  5c:	aa0003f7 	mov	x23, x0
+  60:	b9000fff 	str	wzr, [sp, #12]
+  64:	580016e0 	ldr	x0, 0x340
+  68:	52800028 	mov	w8, #0x1                   	// #1
+  6c:	d503201f 	nop
+  70:	910033e9 	add	x9, sp, #0xc
+  74:	910033e1 	add	x1, sp, #0xc
+  78:	d63f0100 	blr	x8
+  7c:	b4001500 	cbz	x0, 0x31c
+  80:	d28000e8 	mov	x8, #0x7                   	// #7
+  84:	aa0003f6 	mov	x22, x0
+  88:	f2c00508 	movk	x8, #0x28, lsl #32
+  8c:	f9000008 	str	x8, [x0]
+  90:	52800fa8 	mov	w8, #0x7d                  	// #125
+  94:	d63f0100 	blr	x8
+  98:	f90006c0 	str	x0, [x22, #8]
+  9c:	29027ed8 	stp	w24, wzr, [x22, #16]
+  a0:	910082c0 	add	x0, x22, #0x20
+  a4:	9121b2e2 	add	x2, x23, #0x86c
+  a8:	52800081 	mov	w1, #0x4                   	// #4
+  ac:	f9400668 	ldr	x8, [x19, #8]
+  b0:	b90026d8 	str	w24, [x22, #36]
+  b4:	f9000ec8 	str	x8, [x22, #24]
+  b8:	52800088 	mov	w8, #0x4                   	// #4
+  bc:	d63f0100 	blr	x8
+Proof relocations:
+
+Relocation section '.rela.text' at offset 0x560 contains 20 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000024  0000000300000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 execve_map + 0
+0000000000000038  0000000300000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 execve_map + 0
+0000000000000064  0000000400000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 exit_heap_map + 0
+000000000000006c  0000000400000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 exit_heap_map + 0
+00000000000000c4  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tg_conf_map + 0
+00000000000000d0  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tg_conf_map + 0
+00000000000000e8  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tcpmon_map + 0
+00000000000000f4  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tcpmon_map + 0
+000000000000011c  0000000700000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tg_stats_map + 0
+0000000000000124  0000000700000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tg_stats_map + 0
+0000000000000164  0000000800000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tg_rb_events + 0
+0000000000000170  0000000800000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tg_rb_events + 0
+0000000000000190  0000000700000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tg_stats_map + 0
+0000000000000198  0000000700000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tg_stats_map + 0
+00000000000002b0  0000000900000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 execve_map_stats + 0
+00000000000002c4  0000000900000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 execve_map_stats + 0
+00000000000002e0  0000000900000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 execve_map_stats + 0
+00000000000002ec  0000000900000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 execve_map_stats + 0
+0000000000000308  0000000a00000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 tg_parents_bin + 0
+0000000000000314  0000000a00000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 tg_parents_bin + 0
+
+Native function start:
+
+/workspaces/kprog-raw/arm64-root-i-prev-20261202/artifacts/user/native-bpf/arm64/tetragon/bpf_exit_v511.native.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <event_exit_acct_process>:
+   0:	d10143ff 	sub	sp, sp, #0x50
+   4:	f9000bfe 	str	x30, [sp, #16]
+   8:	a9025ff8 	stp	x24, x23, [sp, #32]
+   c:	a90357f6 	stp	x22, x21, [sp, #48]
+  10:	a9044ff4 	stp	x20, x19, [sp, #64]
+  14:	528001c8 	mov	w8, #0xe                   	// #14
+  18:	aa0003f5 	mov	x21, x0
+  1c:	d63f0100 	blr	x8
+  20:	d360fc18 	lsr	x24, x0, #32
+  24:	90000014 	adrp	x20, 2c0 <event_exit_acct_process+0x2c0>
+			24: R_AARCH64_ADR_GOT_PAGE	execve_map
+  28:	52800028 	mov	w8, #0x1                   	// #1
+  2c:	b9001ff8 	str	w24, [sp, #28]
+  30:	910073e9 	add	x9, sp, #0x1c
+  34:	910073e1 	add	x1, sp, #0x1c
+  38:	f9400294 	ldr	x20, [x20]
+			38: R_AARCH64_LD64_GOT_LO12_NC	execve_map
+  3c:	aa1403e0 	mov	x0, x20
+  40:	d63f0100 	blr	x8
+  44:	b40016c0 	cbz	x0, 31c <event_exit_acct_process+0x31c>
+  48:	f9400408 	ldr	x8, [x0, #8]
+  4c:	aa0003f3 	mov	x19, x0
+  50:	b4001208 	cbz	x8, 290 <event_exit_acct_process+0x290>
+  54:	52800468 	mov	w8, #0x23                  	// #35
+  58:	d63f0100 	blr	x8
+  5c:	aa0003f7 	mov	x23, x0
+  60:	b9000fff 	str	wzr, [sp, #12]
+  64:	90000000 	adrp	x0, 480 <event_exit_disassociate_ctty+0x140>
+			64: R_AARCH64_ADR_GOT_PAGE	exit_heap_map
+  68:	52800028 	mov	w8, #0x1                   	// #1
+  6c:	f9400000 	ldr	x0, [x0]
+			6c: R_AARCH64_LD64_GOT_LO12_NC	exit_heap_map
+  70:	910033e9 	add	x9, sp, #0xc
+  74:	910033e1 	add	x1, sp, #0xc
+  78:	d63f0100 	blr	x8
+  7c:	b4001500 	cbz	x0, 31c <event_exit_acct_process+0x31c>
+  80:	d28000e8 	mov	x8, #0x7                   	// #7
+  84:	aa0003f6 	mov	x22, x0
+  88:	f2c00508 	movk	x8, #0x28, lsl #32
+  8c:	f9000008 	str	x8, [x0]
+  90:	52800fa8 	mov	w8, #0x7d                  	// #125
+  94:	d63f0100 	blr	x8
+  98:	f90006c0 	str	x0, [x22, #8]
+  9c:	29027ed8 	stp	w24, wzr, [x22, #16]
+  a0:	910082c0 	add	x0, x22, #0x20
+  a4:	9121b2e2 	add	x2, x23, #0x86c
+  a8:	52800081 	mov	w1, #0x4                   	// #4
+  ac:	f9400668 	ldr	x8, [x19, #8]
+  b0:	b90026d8 	str	w24, [x22, #36]
+  b4:	f9000ec8 	str	x8, [x22, #24]
+  b8:	52800088 	mov	w8, #0x4                   	// #4
+  bc:	d63f0100 	blr	x8
+  c0:	b9001bff 	str	wzr, [sp, #24]
+  c4:	90000000 	adrp	x0, 240 <event_exit_acct_process+0x240>
+			c4: R_AARCH64_ADR_GOT_PAGE	tg_conf_map
+  c8:	52800028 	mov	w8, #0x1                   	// #1
+  cc:	910063e9 	add	x9, sp, #0x18
+  d0:	f9400000 	ldr	x0, [x0]
+			d0: R_AARCH64_LD64_GOT_LO12_NC	tg_conf_map
+  d4:	910063e1 	add	x1, sp, #0x18
+  d8:	d63f0100 	blr	x8
+  dc:	b4000440 	cbz	x0, 164 <event_exit_acct_process+0x164>
+  e0:	3940a008 	ldrb	w8, [x0, #40]
+  e4:	34000408 	cbz	w8, 164 <event_exit_acct_process+0x164>
+  e8:	90000001 	adrp	x1, 0 <event_exit_acct_process>
+			e8: R_AARCH64_ADR_GOT_PAGE	tcpmon_map
+  ec:	12800008 	mov	w8, #0xffffffff            	// #-1
+  f0:	52800509 	mov	w9, #0x28                  	// #40
+
+APP katran OBJECT balancer.native.o SYMBOL balancer_ingress LOGGED_LR 0x88
+P sha256 50df5bc1428290a494404e5031022343961267ada615dda066dc075b3ae0fff1
+proof_rc=0 kernel_rc=0 blob_bytes=7836 blob_sha256=e3b829abb45b93bbc0c61b28a3cdb6904050b84f3217cfe2f18deb0f1a748ab4
+ABI:
+version	native-link-abi-v2
+callee_saved_mask	15
+load_site	28,4,21
+load_site	60,4,0
+load_site	88,4,8
+load_site	112,4,8
+load_site	132,4,22
+load_site	172,4,8
+load_site	188,4,8
+load_site	196,4,8
+load_site	204,4,9
+load_site	216,4,25
+load_site	240,4,8
+load_site	264,4,11
+load_site	268,4,10
+load_site	280,4,8
+load_site	284,4,12
+load_site	296,4,11
+load_site	308,4,12
+load_site	320,4,10
+load_site	328,4,9
+load_site	344,4,22
+load_site	384,4,8
+load_site	396,4,10
+load_site	408,4,11
+load_site	428,4,25
+load_site	452,4,8
+load_site	484,4,9
+load_site	500,4,10
+load_site	508,4,8
+load_site	520,4,10
+load_site	532,4,9
+load_site	540,4,10
+load_site	548,4,10
+load_site	560,4,8
+load_site	568,4,10
+load_site	584,4,10
+load_site	588,4,11
+load_site	600,4,10
+load_site	604,4,11
+load_site	628,4,8
+load_site	652,4,10
+load_site	656,4,11
+load_site	664,4,12
+load_site	672,4,8
+load_site	676,4,9
+load_site	680,4,11
+load_site	692,4,12
+load_site	704,4,10
+load_site	720,4,9
+load_site	728,4,10
+load_site	784,4,12
+load_site	792,4,11
+load_site	820,4,12
+load_site	828,4,8
+load_site	900,4,12
+load_site	920,4,9
+load_site	928,4,9
+load_site	936,4,9
+load_site	940,4,11
+load_site	972,4,8
+load_site	1052,4,9
+load_site	1060,4,9
+load_site	1064,4,10
+load_site	1068,4,0
+load_site	1128,4,0
+load_site	1156,4,8
+load_site	1172,4,8
+load_site	1184,4,28
+load_site	1204,4,0
+load_site	1236,4,0
+load_site	1264,4,8
+load_site	1268,4,20
+load_site	1284,4,8
+load_site	1292,4,8
+load_site	1304,4,0
+load_site	1328,4,8
+load_site	1364,4,10
+load_site	1384,4,10
+load_site	1424,4,11
+load_site	1428,4,9
+load_site	1504,4,12
+load_site	1524,4,9
+load_site	1532,4,9
+load_site	1544,4,0
+load_site	1572,4,8
+load_site	1584,4,8
+load_site	1600,4,8
+load_site	1624,4,9
+load_site	1628,4,8
+load_site	1644,4,10
+load_site	1648,4,11
+load_site	1656,4,10
+load_site	1660,4,11
+load_site	1672,4,8
+load_site	1688,4,0
+load_site	1716,4,8
+load_site	1728,4,8
+load_site	1744,4,8
+load_site	1768,4,8
+load_site	1784,4,9
+load_site	1788,4,8
+load_site	1804,4,10
+load_site	1812,4,10
+load_site	1828,4,0
+load_site	1852,4,8
+load_site	1912,4,9
+load_site	1920,4,9
+load_site	1924,4,10
+load_site	1932,4,0
+load_site	1988,4,0
+load_site	2016,4,8
+load_site	2032,4,8
+load_site	2044,4,27
+load_site	2064,4,0
+load_site	2096,4,0
+load_site	2124,4,8
+load_site	2128,4,20
+load_site	2144,4,8
+load_site	2152,4,8
+load_site	2164,4,0
+load_site	2188,4,8
+load_site	2228,4,10
+load_site	2248,4,10
+load_site	2280,4,11
+load_site	2284,4,9
+load_site	2316,4,12
+load_site	2340,4,8
+load_site	2356,4,0
+load_site	2384,4,8
+load_site	2396,4,8
+load_site	2412,4,8
+load_site	2436,4,8
+load_site	2452,4,9
+load_site	2456,4,8
+load_site	2472,4,10
+load_site	2480,4,10
+load_site	2496,4,0
+load_site	2520,4,8
+load_site	2556,4,0
+load_site	2584,4,8
+load_site	2596,4,8
+load_site	2612,4,8
+load_site	2636,4,9
+load_site	2640,4,8
+load_site	2660,4,11
+load_site	2664,4,12
+load_site	2672,4,11
+load_site	2676,4,12
+load_site	2696,4,12
+load_site	2724,4,0
+load_site	2752,4,8
+load_site	2764,4,8
+load_site	2780,4,8
+load_site	2792,4,28
+load_site	2796,4,8
+load_site	2812,4,0
+load_site	2840,4,8
+load_site	2852,4,8
+load_site	2868,4,8
+load_site	2904,4,8
+load_site	2924,4,0
+load_site	2968,4,8
+load_site	2976,4,0
+load_site	3008,4,8
+load_site	3024,4,9
+load_site	3040,4,10
+load_site	3060,4,10
+load_site	3064,4,11
+load_site	3076,4,11
+load_site	3080,4,9
+load_site	3088,4,10
+load_site	3092,4,11
+load_site	3100,4,9
+load_site	3160,4,8
+load_site	3172,4,28
+load_site	3176,4,8
+load_site	3184,4,8
+load_site	3216,4,8
+load_site	3236,4,8
+load_site	3268,4,8
+load_site	3280,4,8
+load_site	3292,4,0
+load_site	3332,4,8
+load_site	3368,4,8
+load_site	3396,4,0
+load_site	3444,4,0
+load_site	3472,4,8
+load_site	3492,4,8
+load_site	3496,4,0
+load_site	3528,4,8
+load_site	3544,4,0
+load_site	3572,4,0
+load_site	3608,4,8
+load_site	3624,4,0
+load_site	3648,4,8
+load_site	3668,4,8
+load_site	3676,4,23
+load_site	3700,4,8
+load_site	3728,4,11
+load_site	3732,4,12
+load_site	3760,4,11
+load_site	3772,4,11
+load_site	3788,4,11
+load_site	3792,4,12
+load_site	3824,4,8
+load_site	3840,4,0
+load_site	3868,4,8
+load_site	3880,4,9
+load_site	3900,4,0
+load_site	3940,4,8
+load_site	3992,4,8
+load_site	4032,4,8
+load_site	4040,4,8
+load_site	4060,4,1
+load_site	4072,4,9
+load_site	4100,4,0
+load_site	4128,4,8
+load_site	4144,4,0
+load_site	4168,4,8
+load_site	4188,4,8
+load_site	4196,4,8
+load_site	4212,4,8
+load_site	4248,4,0
+load_site	4272,4,8
+load_site	4276,4,9
+load_site	4288,4,8
+load_site	4292,4,9
+load_site	4304,4,8
+load_site	4308,4,9
+load_site	4320,4,8
+load_site	4324,4,9
+load_site	4360,4,8
+load_site	4388,4,9
+load_site	4392,4,10
+load_site	4400,4,9
+load_site	4412,4,9
+load_site	4428,4,11
+load_site	4432,4,9
+load_site	4436,4,10
+load_site	4500,4,10
+load_site	4504,4,11
+load_site	4508,4,9
+load_site	4532,4,8
+load_site	4536,4,0
+load_site	4564,4,8
+load_site	4576,4,8
+load_site	4612,4,9
+load_site	4620,4,0
+load_site	4652,4,8
+load_site	4668,4,0
+load_site	4716,4,9
+load_site	4720,4,8
+load_site	4732,4,9
+load_site	4752,4,8
+load_site	4764,4,8
+load_site	4776,4,28
+load_site	4780,4,8
+load_site	4792,4,9
+load_site	4808,4,10
+load_site	4824,4,10
+load_site	4828,4,11
+load_site	4840,4,11
+load_site	4844,4,9
+load_site	4852,4,10
+load_site	4856,4,11
+load_site	4864,4,9
+load_site	4924,4,0
+load_site	4964,4,8
+load_site	5008,4,0
+load_site	5020,4,9
+load_site	5044,4,8
+load_site	5080,4,9
+load_site	5088,4,0
+load_site	5120,4,8
+load_site	5136,4,0
+load_site	5184,4,9
+load_site	5188,4,8
+load_site	5200,4,8
+load_site	5216,4,8
+load_site	5232,4,8
+load_site	5244,4,8
+load_site	5256,4,28
+load_site	5260,4,8
+load_site	5268,4,8
+load_site	5300,4,8
+load_site	5320,4,8
+load_site	5352,4,8
+load_site	5364,4,8
+load_site	5376,4,0
+load_site	5416,4,8
+load_site	5452,4,8
+load_site	5480,4,0
+load_site	5528,4,0
+load_site	5556,4,8
+load_site	5576,4,8
+load_site	5580,4,0
+load_site	5612,4,8
+load_site	5628,4,0
+load_site	5656,4,0
+load_site	5680,4,8
+load_site	5704,4,0
+load_site	5728,4,8
+load_site	5748,4,8
+load_site	5756,4,23
+load_site	5784,4,0
+load_site	5808,4,8
+load_site	5824,4,0
+load_site	5852,4,8
+load_site	5864,4,9
+load_site	5884,4,0
+load_site	5924,4,8
+load_site	5980,4,8
+load_site	6020,4,8
+load_site	6028,4,0
+load_site	6036,4,8
+load_site	6052,4,1
+load_site	6064,4,9
+load_site	6092,4,0
+load_site	6120,4,8
+load_site	6136,4,0
+load_site	6160,4,8
+load_site	6180,4,8
+load_site	6188,4,8
+load_site	6204,4,8
+load_site	6240,4,0
+load_site	6264,4,11
+load_site	6268,4,12
+load_site	6276,4,9
+load_site	6280,4,10
+load_site	6284,4,8
+load_site	6308,4,8
+load_site	6312,4,0
+load_site	6340,4,8
+load_site	6352,4,8
+load_site	6356,4,9
+load_site	6376,4,0
+load_site	6396,4,0
+load_site	6424,4,8
+load_site	6464,4,0
+load_site	6492,4,8
+load_site	6560,4,0
+load_site	6584,4,8
+load_site	6616,4,29
+load_site	6624,4,24
+load_site	6628,4,27
+load_site	6632,4,30
+load_site	6644,4,8
+load_site	6672,4,11
+load_site	6676,4,12
+load_site	6704,4,11
+load_site	6716,4,11
+load_site	6732,4,11
+load_site	6736,4,12
+load_site	6788,4,10
+load_site	6800,4,13
+load_site	6816,4,10
+load_site	6904,4,8
+load_site	6932,4,9
+load_site	6936,4,10
+load_site	6944,4,9
+load_site	6956,4,9
+load_site	6972,4,10
+load_site	6976,4,9
+load_site	7012,4,11
+load_site	7044,4,9
+load_site	7060,4,8
+load_site	7088,4,8
+load_site	7124,4,9
+load_site	7140,4,8
+load_site	7152,4,28
+load_site	7164,4,0
+load_site	7204,4,8
+load_site	7248,4,0
+load_site	7256,4,8
+load_site	7284,4,8
+load_site	7300,4,8
+load_site	7328,4,8
+load_site	7364,4,8
+load_site	7376,4,8
+load_site	7388,4,28
+load_site	7396,4,10
+load_site	7400,4,11
+load_site	7492,4,11
+load_site	7504,4,11
+load_site	7512,4,11
+load_site	7520,4,11
+
+Linked blob start:
+
+/var/tmp/kprog-tmp/run18cause/katran/p.blob.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+       0:	d10403ff 	sub	sp, sp, #0x100
+       4:	f90053fd 	str	x29, [sp, #160]
+       8:	a90b73fe 	stp	x30, x28, [sp, #176]
+       c:	a90c67fb 	stp	x27, x25, [sp, #192]
+      10:	a90d5ff8 	stp	x24, x23, [sp, #208]
+      14:	d503201f 	nop
+      18:	d503201f 	nop
+      1c:	a9405815 	ldp	x21, x22, [x0]
+      20:	91003aa8 	add	x8, x21, #0xe
+      24:	eb16011f 	cmp	x8, x22
+      28:	54000069 	b.ls	0x34  // b.plast
+      2c:	52800034 	mov	w20, #0x1                   	// #1
+      30:	14000668 	b	0x19d0
+      34:	52804208 	mov	w8, #0x210                 	// #528
+      38:	aa0003f3 	mov	x19, x0
+      3c:	5800ef60 	ldr	x0, 0x1e28
+      40:	b90017e8 	str	w8, [sp, #20]
+      44:	52800034 	mov	w20, #0x1                   	// #1
+      48:	910053e1 	add	x1, sp, #0x14
+      4c:	d503201f 	nop
+      50:	d63f0280 	blr	x20
+      54:	b400cbe0 	cbz	x0, 0x19d0
+      58:	a9402408 	ldp	x8, x9, [x0]
+      5c:	cb1502d8 	sub	x24, x22, x21
+      60:	91000508 	add	x8, x8, #0x1
+      64:	8b180129 	add	x9, x9, x24
+      68:	a9002408 	stp	x8, x9, [x0]
+      6c:	529bb0c9 	mov	w9, #0xdd86                	// #56710
+      70:	79401aa8 	ldrh	w8, [x21, #12]
+      74:	6b09011f 	cmp	w8, w9
+      78:	54000700 	b.eq	0x158  // b.none
+      7c:	7100211f 	cmp	w8, #0x8
+      80:	5400c841 	b.ne	0x1988  // b.any
+      84:	a9407276 	ldp	x22, x28, [x19]
+      88:	91008aca 	add	x10, x22, #0x22
+      8c:	a9067fff 	stp	xzr, xzr, [sp, #96]
+      90:	b9003bff 	str	wzr, [sp, #56]
+      94:	a9057fff 	stp	xzr, xzr, [sp, #80]
+      98:	a9047fff 	stp	xzr, xzr, [sp, #64]
+      9c:	b90023ff 	str	wzr, [sp, #32]
+      a0:	eb1c015f 	cmp	x10, x28
+      a4:	a902ffff 	stp	xzr, xzr, [sp, #40]
+      a8:	5400c608 	b.hi	0x1968  // b.pmore
+      ac:	39403ac8 	ldrb	w8, [x22, #14]
+      b0:	12000d08 	and	w8, w8, #0xf
+      b4:	7100151f 	cmp	w8, #0x5
+      b8:	5400c581 	b.ne	0x1968  // b.any
+      bc:	39403ec8 	ldrb	w8, [x22, #15]
+Proof relocations:
+
+Relocation section '.rela.text' at offset 0x2160 contains 122 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000003c  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+000000000000004c  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+000000000000042c  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 vip_map + 0
+0000000000000448  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 vip_map + 0
+0000000000000468  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000478  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+00000000000004b4  0000000700000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 lru_mapping + 0
+00000000000004c0  0000000700000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 lru_mapping + 0
+00000000000004d4  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+00000000000004e4  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+00000000000004f4  0000000800000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 fallback_cache + 0
+0000000000000500  0000000800000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 fallback_cache + 0
+0000000000000518  0000000900000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 quic_stats_map + 0
+0000000000000524  0000000900000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 quic_stats_map + 0
+0000000000000608  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000618  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000698  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+00000000000006a8  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000724  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 vip_map + 0
+0000000000000730  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 vip_map + 0
+000000000000078c  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 vip_map + 0
+00000000000007a4  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 vip_map + 0
+00000000000007c4  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+00000000000007d4  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000810  0000000700000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 lru_mapping + 0
+000000000000081c  0000000700000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 lru_mapping + 0
+0000000000000830  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000840  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000850  0000000800000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 fallback_cache + 0
+000000000000085c  0000000800000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 fallback_cache + 0
+0000000000000874  0000000900000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 quic_stats_map + 0
+0000000000000880  0000000900000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 quic_stats_map + 0
+0000000000000934  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000944  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+00000000000009c0  0000000600000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 vip_map + 0
+00000000000009cc  0000000600000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 vip_map + 0
+00000000000009fc  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000a0c  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000aa4  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000ab4  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000afc  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000b0c  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+0000000000000b6c  0000000a00000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 server_id_stats + 0
+0000000000000b74  0000000a00000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 server_id_stats + 0
+0000000000000ba0  0000000a00000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 server_id_stats + 0
+0000000000000bb4  0000000a00000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 server_id_stats + 0
+0000000000000cdc  0000000500000137 R_AARCH64_ADR_GOT_PAGE 0000000000000000 stats + 0
+0000000000000cec  0000000500000138 R_AARCH64_LD64_GOT_LO12_NC 0000000000000000 stats + 0
+00
+Native function start:
+
+/workspaces/kprog-raw/arm64-root-i-prev-20261202/artifacts/user/native-bpf/arm64/katran/balancer.native.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000150 <balancer_ingress>:
+     150:	d10403ff 	sub	sp, sp, #0x100
+     154:	f90053fd 	str	x29, [sp, #160]
+     158:	a90b73fe 	stp	x30, x28, [sp, #176]
+     15c:	a90c67fb 	stp	x27, x25, [sp, #192]
+     160:	a90d5ff8 	stp	x24, x23, [sp, #208]
+     164:	a90e57f6 	stp	x22, x21, [sp, #224]
+     168:	a90f4ff4 	stp	x20, x19, [sp, #240]
+     16c:	a9405815 	ldp	x21, x22, [x0]
+     170:	91003aa8 	add	x8, x21, #0xe
+     174:	eb16011f 	cmp	x8, x22
+     178:	54000069 	b.ls	184 <balancer_ingress+0x34>  // b.plast
+     17c:	52800034 	mov	w20, #0x1                   	// #1
+     180:	14000668 	b	1b20 <balancer_ingress+0x19d0>
+     184:	52804208 	mov	w8, #0x210                 	// #528
+     188:	aa0003f3 	mov	x19, x0
+     18c:	90000000 	adrp	x0, 0 <jhash_2words>
+			18c: R_AARCH64_ADR_GOT_PAGE	stats
+     190:	b90017e8 	str	w8, [sp, #20]
+     194:	52800034 	mov	w20, #0x1                   	// #1
+     198:	910053e1 	add	x1, sp, #0x14
+     19c:	f9400000 	ldr	x0, [x0]
+			19c: R_AARCH64_LD64_GOT_LO12_NC	stats
+     1a0:	d63f0280 	blr	x20
+     1a4:	b400cbe0 	cbz	x0, 1b20 <balancer_ingress+0x19d0>
+     1a8:	a9402408 	ldp	x8, x9, [x0]
+     1ac:	cb1502d8 	sub	x24, x22, x21
+     1b0:	91000508 	add	x8, x8, #0x1
+     1b4:	8b180129 	add	x9, x9, x24
+     1b8:	a9002408 	stp	x8, x9, [x0]
+     1bc:	529bb0c9 	mov	w9, #0xdd86                	// #56710
+     1c0:	79401aa8 	ldrh	w8, [x21, #12]
+     1c4:	6b09011f 	cmp	w8, w9
+     1c8:	54000700 	b.eq	2a8 <balancer_ingress+0x158>  // b.none
+     1cc:	7100211f 	cmp	w8, #0x8
+     1d0:	5400c841 	b.ne	1ad8 <balancer_ingress+0x1988>  // b.any
+     1d4:	a9407276 	ldp	x22, x28, [x19]
+     1d8:	91008aca 	add	x10, x22, #0x22
+     1dc:	a9067fff 	stp	xzr, xzr, [sp, #96]
+     1e0:	b9003bff 	str	wzr, [sp, #56]
+     1e4:	a9057fff 	stp	xzr, xzr, [sp, #80]
+     1e8:	a9047fff 	stp	xzr, xzr, [sp, #64]
+     1ec:	b90023ff 	str	wzr, [sp, #32]
+     1f0:	eb1c015f 	cmp	x10, x28
+     1f4:	a902ffff 	stp	xzr, xzr, [sp, #40]
+     1f8:	5400c608 	b.hi	1ab8 <balancer_ingress+0x1968>  // b.pmore
+     1fc:	39403ac8 	ldrb	w8, [x22, #14]
+     200:	12000d08 	and	w8, w8, #0xf
+     204:	7100151f 	cmp	w8, #0x5
+     208:	5400c581 	b.ne	1ab8 <balancer_ingress+0x1968>  // b.any
+     20c:	39403ec8 	ldrb	w8, [x22, #15]
+     210:	3901b7e8 	strb	w8, [sp, #109]
+     214:	39405ec8 	ldrb	w8, [x22, #23]
+     218:	390193e8 	strb	w8, [sp, #100]
+     21c:	79402ac9 	ldrh	w9, [x22, #20]
+     220:	7218753f 	tst	w9, #0xffffff3f
+     224:	5400c4a1 	b.ne	1ab8 <balancer_ingress+0x1968>  // b.any
+     228:	794022d9 	ldrh	w25, [x22, #16]
+     22c:	7100051f 	cmp	w8, #0x1
+     230:	54001641 	b.ne	4f8 <balancer_ingress+0x3a8>  // b.any
+     234:	9100aad4 	add	x20, x22, #0x2a
+     238:	eb1c029f 	cmp	x20, x28
+     23c:	5400c3e8 	b.hi	1ab8 <balancer_ingress+0x1968>  // b.pmore
+     240:	39400148 	ldrb	w8, [x10]
+     244:	71000d1f 	cmp	w8, #0x3
+     248:	54004160 	b.eq	a74 <balancer_ingress+0x924>  // b.none
+     24c:	7100211f 	cmp	w8, #0x8
+     250:	54004781 	b.ne	b40 <balancer_ingress+0x9f0>  // b.any
+     254:	52800808 	mov	w8, #0x40                  	// #64
+
+Exact offset and object identity checks:
+otelcol-ebpf-profiler: receipt P sha256 matches; MOV/BLR words match; LR = 0x34 + 0x28 + 4 = 0x60; logged program bytes = blob 13068 + 0x6c = 13176; x26 instruction lines = 0
+cilium: receipt P sha256 matches; MOV/BLR words match; LR = 0x34 + 0x94 + 4 = 0xcc; logged program bytes = blob 900 + 0x6c = 1008; x26 instruction lines = 0
+tetragon: receipt P sha256 matches; MOV/BLR words match; LR = 0x34 + 0x1c + 4 = 0x54; logged program bytes = blob 892 + 0x6c = 1000; x26 instruction lines = 0
+katran: receipt P sha256 matches; MOV/BLR words match; LR = 0x34 + 0x50 + 4 = 0x88; logged program bytes = blob 7836 + 0x6c = 7944; x26 instruction lines = 0
