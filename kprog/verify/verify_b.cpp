@@ -6,12 +6,40 @@
 // expected attach type and the attach target's BTF id the application used. Exit 0 accepted, 2 refused by the verifier, 1 other error.
 #include "libnativeloader/include/native_loader.hpp"
 #include <bpf/bpf.h>
+#include <algorithm>
+#include <cerrno>
+#include <vector>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <string>
 
 namespace native_loader::trusted { LoadedProgram load_trusted_worker(const FdLoadOptions &options); }
+
+// The verification utility links with -Wl,--wrap=bpf_prog_load. Keep the
+// loader's flags and one stock load, with room for long bounded-loop logs.
+extern "C" int __real_bpf_prog_load(enum bpf_prog_type, const char *, const char *,
+    const struct bpf_insn *, size_t, struct bpf_prog_load_opts *);
+extern "C" int __wrap_bpf_prog_load(enum bpf_prog_type type, const char *name,
+    const char *license, const struct bpf_insn *insns, size_t count,
+    struct bpf_prog_load_opts *options) {
+    if (!options || !options->log_buf || !options->log_size)
+        return __real_bpf_prog_load(type, name, license, insns, count, options);
+    std::vector<char> log(512U * 1024 * 1024, 0);
+    auto expanded = *options;
+    expanded.log_buf = log.data(); expanded.log_size = log.size();
+    const int fd = __real_bpf_prog_load(type, name, license, insns, count, &expanded);
+    const int saved_errno = errno;
+    const size_t length = strnlen(log.data(), log.size());
+    const size_t copied = std::min(length, size_t(options->log_size - 1));
+    std::memcpy(options->log_buf, log.data() + length - copied, copied);
+    options->log_buf[copied] = 0;
+    options->log_true_size = expanded.log_true_size;
+    std::cerr << "verifier log capacity=" << log.size()
+              << " required=" << expanded.log_true_size << std::endl;
+    errno = saved_errno;
+    return fd;
+}
 
 int main(int argc, char **argv) {
     try {
