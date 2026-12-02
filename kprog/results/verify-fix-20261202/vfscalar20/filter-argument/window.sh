@@ -56,7 +56,7 @@ for i in range(2):p.with_name(p.stem+"-"+str(i)+".tsv").write_text("".join(rows[
 }
 for phase in affected application remaining; do
  echo "$phase-generation" > "$R/phase"
- taskset -c 8-15 python3 kprog/verify/gen.py "$R/$phase.tsv" "$R/gen" "/var/tmp/kprog-tmp/vfscalar20-$(basename "$R")" 4 < /dev/null
+ taskset -c 8-15 python3 kprog/results/verify-fix-20261202/vfscalar20/generate.py "$R/$phase.tsv" "$R/gen" "/var/tmp/kprog-tmp/vfscalar20-$(basename "$R")" 4 < /dev/null
  echo "$phase-load" > "$R/phase"
  loadstage "$phase"
  python3 "$D/check.py" "$phase" < /dev/null
