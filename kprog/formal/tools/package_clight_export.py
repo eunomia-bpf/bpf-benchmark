@@ -46,6 +46,11 @@ for index, group in enumerate(groups):
                     "sha256": hashlib.sha256(actual.encode()).hexdigest()})
 reconstructed += suffix
 assert reconstructed.encode() == raw
+active = {"Part" + str(i).zfill(3) + ".lean" for i in range(len(groups))}
+for obsolete in directory.glob("Part[0-9][0-9][0-9].lean"):
+    if obsolete.name not in active:
+        print("removed obsolete generated part", obsolete)
+        obsolete.unlink()
 target.write_text("import " + module + "Part" + str(len(groups) - 1).zfill(3) + "\n")
 receipt.parent.mkdir(parents=True, exist_ok=True)
 receipt.write_text(json.dumps({
