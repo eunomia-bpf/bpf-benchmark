@@ -50,44 +50,60 @@ theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm
   let a := le.set ___a64_l_reg__234 (.Vlong (30#64))
   let b := a.set _t'12942 (.Vlong token)
   let c := b.set ___a64_l_next_ptr (.Vlong token)
-  have regValue : CC.doEvalExpr world (allocation m).1 le after
-      (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) = some (.Vlong (30#64)) := rfl
-  have lrValue : CC.doEvalExpr world (allocation m).1 a after
-      (.Evar ___a64_lr CC.tulong) = some (.Vlong token) := by
-    simp only [CC.doEvalExpr,CC.lvalOfVar,lr.binding]
-    change CC.Mem.load .Mint64 after lr.block 0 = some (.Vlong token)
-    exact CC.Mem.load_store_same stored
-  have ptrValue : CC.doEvalExpr world (allocation m).1 b after ptrExpr = some (.Vlong token) := by
-    simp only [ptrExpr,CC.doEvalExpr,b,CC.PTree.gss]
-    rfl
-  have tagValue : CC.doEvalExpr world (allocation m).1 c after
-      (.Ecast (.Econst_int (9#32) CC.tuint) CC.tuchar) = some (.Vint (9#32)) := rfl
+  have regValue : CC.EvalExpr world (allocation m).1 le after
+      (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) (.Vlong (30#64)) :=
+    .Ecast _ _ _ _ (.Econst_int (30#32) CC.tuint) rfl
+  have lrValue : CC.EvalExpr world (allocation m).1 a after
+      (.Evar ___a64_lr CC.tulong) (.Vlong token) :=
+    .Elvalue _ lr.block 0 .Full (.Vlong token)
+      (.Evar_local ___a64_lr lr.block CC.tulong lr.binding)
+      (.value .Mint64 (.Vlong token) rfl (CC.Mem.load_store_same stored))
+  have ptrValue : CC.EvalExpr world (allocation m).1 b after ptrExpr (.Vlong token) :=
+    .Ecast _ _ _ _ (.Ecast _ _ _ _ (.Ecast _ _ _ _
+      (.Etempvar _t'12942 CC.tulong (.Vlong token) (CC.PTree.gss _ _ _)) rfl) rfl) rfl
+  have tagValue : CC.EvalExpr world (allocation m).1 c after
+      (.Ecast (.Econst_int (9#32) CC.tuint) CC.tuchar) (.Vint (9#32)) :=
+    .Ecast _ _ _ _ (.Econst_int (9#32) CC.tuint) rfl
   have regStep : CC.Step2 world
       (.State procedure regSet (.Kseq afterReg k) (allocation m).1 le after) CC.E0
-      (.State procedure .Sskip (.Kseq afterReg k) (allocation m).1 a after) := by
-    apply CC.doStep_sound
-    simp only [regSet,CC.doStep,regValue]
-    rfl
+      (.State procedure .Sskip (.Kseq afterReg k) (allocation m).1 a after) :=
+    CC.Step.set procedure ___a64_l_reg__234
+      (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) (.Kseq afterReg k)
+      (allocation m).1 le after (.Vlong (30#64))
+      regValue
   have lrStep : CC.Step2 world
       (.State procedure lrRead (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 a after) CC.E0
-      (.State procedure .Sskip (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 b after) := by
-    apply CC.doStep_sound
-    simp only [lrRead,CC.doStep,lrValue]
-    rfl
+      (.State procedure .Sskip (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 b after) :=
+    CC.Step.set procedure _t'12942 (.Evar ___a64_lr CC.tulong)
+      (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 a after (.Vlong token)
+      lrValue
   have ptrStep : CC.Step2 world
       (.State procedure ptrSet (.Kseq toTag k) (allocation m).1 b after) CC.E0
-      (.State procedure .Sskip (.Kseq toTag k) (allocation m).1 c after) := by
-    apply CC.doStep_sound
-    simp only [ptrSet,CC.doStep,ptrValue]
-    rfl
+      (.State procedure .Sskip (.Kseq toTag k) (allocation m).1 c after) :=
+    CC.Step.set procedure ___a64_l_next_ptr ptrExpr (.Kseq toTag k)
+      (allocation m).1 b after (.Vlong token)
+      ptrValue
   have tagStep : CC.Step2 world
       (.State procedure tagSet (.Kseq guard k) (allocation m).1 c after) CC.E0
-      (.State procedure .Sskip (.Kseq guard k) (allocation m).1 (temps le) after) := by
-    apply CC.doStep_sound
-    simp only [tagSet,CC.doStep,tagValue]
-    rfl
+      (.State procedure .Sskip (.Kseq guard k) (allocation m).1 (temps le) after) :=
+    CC.Step.set procedure ___a64_l_next_tag
+      (.Ecast (.Econst_int (9#32) CC.tuint) CC.tuchar) (.Kseq guard k)
+      (allocation m).1 c after (.Vint (9#32))
+      tagValue
   rw [rest_source]
-  exact (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial regStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial lrStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial ptrStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial tagStep (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))))))))))))
+  exact .step trivial (CC.Step.seq procedure regSet afterReg k (allocation m).1 le after)
+    (.step trivial regStep
+      (.step trivial (CC.Step.skip_seq procedure afterReg k (allocation m).1 a after)
+        (.step trivial (CC.Step.seq procedure (.Ssequence lrRead ptrSet) toTag k (allocation m).1 a after)
+          (.step trivial (CC.Step.seq procedure lrRead ptrSet (.Kseq toTag k) (allocation m).1 a after)
+            (.step trivial lrStep
+              (.step trivial (CC.Step.skip_seq procedure ptrSet (.Kseq toTag k) (allocation m).1 b after)
+                (.step trivial ptrStep
+                  (.step trivial (CC.Step.skip_seq procedure toTag k (allocation m).1 c after)
+                    (.step trivial (CC.Step.seq procedure tagSet guard k (allocation m).1 c after)
+                      (.step trivial tagStep
+                        (.step trivial (CC.Step.skip_seq procedure guard k (allocation m).1 (temps le) after)
+                          (.refl _))))))))))))
 
 /-- Preserve the caller-only API through the environment-parametric proof. -/
 theorem execute_stored {m before after : CC.Mem} (lr : Arm64CiliumCallerLink.LRLocal m)
