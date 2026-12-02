@@ -7,7 +7,7 @@ the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the ta
 Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, generation.log, cache.json and gen.json
 (status, seconds, error line). Compiler intermediates live in SCRATCH_DIR and are removed per request.
 """
-import json, os, shutil, subprocess, sys, time
+import fcntl, json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
 from pathlib import Path
 ROOT = Path('/workspaces/repository')
@@ -18,8 +18,19 @@ ARM_ENV = dict(QEMU_LD_PREFIX=str(QROOT), QEMU_SET_ENV='LD_LIBRARY_PATH=/usr/lib
                KPROG_ARM64_SYSROOT=str(QROOT), KPROG_KERNEL_BTF=os.environ.get('KERNEL_BTF', ''),
                KPROG_REAL_CLANG='/usr/lib/llvm-18/bin/clang') if ARM else {}
 TIMEOUT = 7200
+LOCKS = Path('/workspaces/.agent-state/kprog-lanes/locks')
 
 def one(row, out, scratch):
+    # Generator lock: a shared lock per request, so an exclusive window can open between requests.
+    # A writer that created locks/generator.want goes first; a writer inside its own window sets GEN_LOCK_HELD=1.
+    if os.environ.get('GEN_LOCK_HELD') == '1': return one_unlocked(row, out, scratch)
+    while (LOCKS / 'generator.want').exists(): time.sleep(5)
+    with open(LOCKS / 'generator', 'a') as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        try: return one_unlocked(row, out, scratch)
+        finally: fcntl.flock(f, fcntl.LOCK_UN)
+
+def one_unlocked(row, out, scratch):
     run, app, post, entry, native, meta = row[:6]
     key = f'{run}-{post}'
     dst = Path(out) / key
