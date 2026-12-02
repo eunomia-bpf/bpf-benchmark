@@ -1,0 +1,9 @@
+# PUSH stack-value enumeration, 2026-12-02
+
+The recorded reproduction in `verify-fix-scalar5-20261202/v-before` refused Tetragon `generic_retkprobe_filter_arg` (post-0s9h2j) and `generic_kprobe_actions` (post-9QcPeN). The first program's retained trace is in `retained-push-trace.txt`. Its map-value pointer at B stack offset -152 is replaced by a scalar before a later store through that value. The pending change gives 64-bit PUSH destinations the same stack-value enumeration as other full-width stores in `kprog/x86/micro-prog/x86_abi.py`.
+
+`push.sh` is the committed procedure for that trial. Its exclusive-lock job was started and remained in `flock -x` before building or editing. Two generation jobs held the shared lock: `run-vfmin4.sh` (PID 56825) and `run-rest-vfmin4.sh` (PID 61162). `lock-evidence.txt` records their processes and progress. The waiting PUSH job and its flock child were stopped. The shared tree has no generator hunk from this task.
+
+`counts.tsv` records the existing 388-request counts from `verify-baseline-20261202/verdicts.tsv` plus the five added acceptances recorded by `verify-fix-scalar3-20261202/vA` after commit 5c35163f38. `previous-added-acceptances.txt` lists those five requests. This task generated no new B and obtained no new verifier verdict. After counts are unmeasured.
+
+Next: arrange an exclusive generator window, run `push.sh`, and inspect the two affected verdicts. The script removes its hunk on failure. If both are accepted it generates and checks all 388 requests, compares the accepted set, and commits the change and result tables in that same window. The packet-bounds binary is rebuilt in place before generation and its hash is recorded. All generated objects and logs are written under `/workspaces/kprog-raw/verify-fix-scalar6-20261202/`.

@@ -1,0 +1,34 @@
+Retained run: /workspaces/kprog-raw/verify-fix-scalar3-20261202/vT4/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz
+Object: /workspaces/kprog-raw/verify-fix-scalar3-20261202/genT4/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o
+
+181: (7b) *(u64 *)(r10 -152) = r2     ; R2=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-152=map_value(map=process_call_he,ks=4,vs=25632)
+334737: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()
+334738: (7b) *(u64 *)(r10 -152) = r1          ; R1=scalar(id=1002) R10=fp0 fp-152=scalar(id=1002)
+471099: (79) r1 = *(u64 *)(r10 -152)          ; R1=scalar(id=1006) R10=fp0 fp-152=scalar(id=1006)
+471100: (07) r1 += 24320              ; R1=scalar(id=1006+24320)
+471172: (63) *(u32 *)(r1 +0) = r3
+
+334737
+LBB0_117233
+/workspaces/kprog-raw/verify-fix-scalar3-20261202/scrT4/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5e8bf2d13ee1c8e8fba440b36cd50ff7bbb02a0c1f3a4ac0f98f8d158d72e79b-w3t8mj3b/generated/trusted_x86.bpf.c:8210
+
+471172
+kprog_x86_mem_store
+/workspaces/kprog-raw/verify-fix-scalar3-20261202/src-exp/kprog/x86/../formal/generated/x86_mem_access.h:111
+LBB0_107
+/workspaces/kprog-raw/verify-fix-scalar3-20261202/scrT4/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5e8bf2d13ee1c8e8fba440b36cd50ff7bbb02a0c1f3a4ac0f98f8d158d72e79b-w3t8mj3b/generated/trusted_x86.bpf.c:783
+
+Pointer-cell names in B debug information:
+__x86_stack_value_ptr_10
+__x86_stack_value_ptr_11
+__x86_stack_value_ptr_12
+__x86_stack_value_ptr_14
+__x86_stack_value_ptr_15
+__x86_stack_value_ptr_17
+__x86_stack_value_ptr_19
+__x86_stack_value_ptr_2
+__x86_stack_value_ptr_21
+__x86_stack_value_ptr_22
+__x86_stack_value_ptr_23
+__x86_stack_value_ptr_24
+__x86_stack_value_ptr_5

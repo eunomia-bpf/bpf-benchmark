@@ -125,6 +125,6 @@ r.joinpath('counts.tsv').write_text('\n'.join(out)+'\n')
 PY
 cp "$R/summary/"* "$R/counts.tsv" "$R/source-commit.txt" "$R/compiler-sha256.txt" "$R/push.patch" "$D/"
 printf '%s\n\n%s\n' 'x86 B: preserve the type and range of 64-bit PUSH stack values' 'Design: the faithful interpreter is specialized to P to produce B for the stock verifier. PUSH destinations enumerate the same full-width stack value cells as other stores. The per-program tool checked the affected programs and all 388 requests.' > "$R/message-production.txt"
-/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar6 "$R/message-production.txt" kprog/x86/micro-prog/x86_abi.py "$D"
+/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar6 "$R/message-production.txt" kprog/x86/micro-prog/x86_abi.py "$D/groups.md" "$D/verdicts.tsv" "$D/counts.tsv" "$D/source-commit.txt" "$D/compiler-sha256.txt" "$D/push.patch"
 changed=0
 echo committed > "$R/hunk-state.txt"
