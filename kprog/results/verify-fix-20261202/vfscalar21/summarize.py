@@ -17,7 +17,7 @@ for row in rows:
         error=g.get('error','') if not v else v.get('error',''),
         generator_commit=g.get('generator_commit','e38ac0620c') if g else '',
         generator_matches=g.get('generator_matches','e38ac0620c') if g else '',
-        generation=str(gp),verdict=str(p) if p.exists() else ''))
+        generation=str(gp),verdict=str(p) if p.exists() else '-'))
 with (d/'programs.tsv').open('w') as f:
     w=csv.DictWriter(f,fieldnames=list(out[0]),delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(out)
 counts=[]
