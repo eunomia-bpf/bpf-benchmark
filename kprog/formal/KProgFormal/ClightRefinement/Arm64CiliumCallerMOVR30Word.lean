@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerSPGPRFrame
 import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVGPR
 
 set_option Elab.async false
+set_option maxRecDepth 4096
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word
 open Arm64CiliumCallerUnit
@@ -67,12 +68,17 @@ theorem reader_source : body = .Ssequence
           selected parts.otherBranch))
       (.Sset ___a64_read_value__1 (.Etempvar _t'154 CC.tulong))) := rfl
 
-private theorem address_value {m memory : CC.Mem} (words : Table false m)
+private theorem address_value_at (world : CC.CGenv) (e : CC.Env) (memory : CC.Mem)
+    (block : CC.Block) (binding : e.get ___a64_cells = some (block,tableTy))
     (le : CC.TempEnv) (read : le.get ___a64_l_reg__4 = some (.Vlong (30#64))) :
-    CC.doEvalExpr ge (allocation m).1 le memory address = some (.Vptr words.block (CC.Integers.Ptrofs.repr 240)) := by
-  have binding : (allocation m).1.get ___a64_cells = some (words.block,tableTy) := words.binding
+    CC.doEvalExpr world e le memory address = some (.Vptr block (CC.Integers.Ptrofs.repr 240)) := by
   simp only [address,reg,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,read]
   rfl
+
+private theorem address_value {m memory : CC.Mem} (words : Table false m)
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__4 = some (.Vlong (30#64))) :
+    CC.doEvalExpr ge (allocation m).1 le memory address = some (.Vptr words.block (CC.Integers.Ptrofs.repr 240)) :=
+  address_value_at ge (allocation m).1 memory words.block words.binding le read
 
 /-- The original table expression loads the actual slot30 pointer. -/
 theorem pointer_value {m memory : CC.Mem} (words : Table false m) (wordCells : Cells false m)
@@ -146,6 +152,23 @@ noncomputable def resultEnv {m : CC.Mem} (wordCells : Cells false m) (le : CC.Te
           (CC.PTree.set _t'13923 (CC.Val.Vptr (wordCells.block ⟨30,by decide⟩) 0)
             (CC.PTree.set ___a64_l_reg__4 (CC.Val.Vlong (30#64)) le)))))
 
+private theorem execute_at {m : CC.Mem} (wordCells : Cells false m)
+    (e : CC.Env) (memory : CC.Mem)
+    (pointer : ∀ temps,temps.get ___a64_l_reg__4 = some (.Vlong (30#64)) →
+      CC.doEvalExpr ge e temps memory pointerExpr = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0))
+    (word : ∀ temps,temps.get _t'13923 = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0) →
+      CC.doEvalExpr ge e temps memory wordExpr = some (.Vlong (0#64)))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 21 (.State procedure reader k e le memory)
+      (.State procedure .Sskip k e (resultEnv wordCells le) memory) := by
+  apply internalRun_of_steps
+  all_goals
+    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
+      reg_value,eq_value,lt_value,pointer,word,
+      cast_zero,temp_value,binop_type,(bools memory).1,(bools memory).2,
+      CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
+      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+
 /-- Original reader consumes exactly the actual selected slot and cell reads. -/
 theorem execute {m memory : CC.Mem} (words : Table false m) (wordCells : Cells false m)
     (slot : CC.Mem.load .Mint64 memory words.block 240 = some (.Vptr (wordCells.block ⟨30,by decide⟩) 0))
@@ -153,13 +176,8 @@ theorem execute {m memory : CC.Mem} (words : Table false m) (wordCells : Cells f
     (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 21 (.State procedure reader k (allocation m).1 le memory)
       (.State procedure .Sskip k (allocation m).1 (resultEnv wordCells le) memory) := by
-  apply internalRun_of_steps
-  all_goals
-    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
-      reg_value,eq_value,lt_value,pointer_value words wordCells slot,word_value wordCells stored,
-      cast_zero,temp_value,binop_type,(bools memory).1,(bools memory).2,
-      CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
-      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+  exact execute_at wordCells (allocation m).1 memory
+    (pointer_value words wordCells slot) (word_value wordCells stored) le k
 
 /-- Actual current binding separation transports reached observations through only the SP store. -/
 theorem after_sp {m before : CC.Mem} {header : Header m} {sources : Sources m} {scalars : Locals m}
