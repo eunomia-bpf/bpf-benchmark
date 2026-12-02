@@ -1,0 +1,16 @@
+Wed Dec  2 11:50:56 UTC 2026
+    PID    PPID STAT     ELAPSED COMMAND
+ 137964       1 Ss         18:52 bash /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/production-otel.sh
+ 141397       1 Ss         10:57 bash kprog/results/verify-fix-20261202/vfscalar11/trial.sh
+ 141399  141397 S          10:57 flock -x 9
+ 141608  137964 Sl         10:08 python3 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/generate.py /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/unique.tsv /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen /var/tmp/kprog-tmp/vfsmall8 2
+all-generation
+30 290 x86_kvm_corpus_20261201_143829_608812-post-67SEYn generated
+31 290 x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX generated
+32 290 x86_kvm_corpus_20261201_143829_608812-post-6lvjBh generated
+Generator lock descriptors:
+l-wx------ 1 root root 64 Dec  2 11:35 /proc/137964/fd/9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+l-wx------ 1 root root 64 Dec  2 11:41 /proc/141397/fd/9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+l-wx------ 1 root root 64 Dec  2 11:41 /proc/141399/fd/9 -> /workspaces/.agent-state/kprog-lanes/locks/generator
+ kprog/x86/packet_bounds_ir.cpp | 44 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 35 insertions(+), 9 deletions(-)
