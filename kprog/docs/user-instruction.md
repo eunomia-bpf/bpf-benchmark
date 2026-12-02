@@ -505,3 +505,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-02T08:4xZ (operator, on the coordinator running the subagent tasks as cluster Claude until a Codex login resets): "先用集群 Claude： 在那之前，同一套任务由集群里的 Claude 当 subagent 跑。现在 5 个在跑，一个结束就派下一个：不允许! 通知一下所有 research session, 都不能 claude, 用 codex. 本机或者集群都行"
 
 - 2026-12-02T19:4xZ (operator): "为啥没有进展? 是 subagent 跑吗? 性能和verify 的数据?"
+
+- 2026-12-02T19:4xZ (operator): "你是怎么工作的"
