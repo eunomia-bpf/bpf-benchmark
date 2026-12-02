@@ -1,0 +1,18 @@
+Wed Dec  2 23:45:24 UTC 2026
+Own census PID: 407865
+Own continuation PID: 413889
+Own phase: generation
+Arm64 writer phase: application-generation
+    PID    PPID STAT COMMAND
+ 347313       1 Ss   bash /workspaces/.agent-state/kprog-lanes/coordinator/cx/armfix4/window.sh
+ 375825  347313 Sl   python3 kprog/verify/gen.py /workspaces/kprog-raw/verify-fix-armfix4-20261202/application.tsv /workspaces/kprog-raw/verify-fix-armfix4-20261202/gen /var/tmp/kprog-tmp/armfix4 8
+pos:	0
+flags:	0100001
+mnt_id:	11514
+ino:	263965
+lock:	1: FLOCK  ADVISORY  WRITE 0 08:10:263965 0 EOF
+16 16 arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b generated
+affected checked 16 missing 0 lost 0 gained 0
+1 98 arm64_qemu_corpus_19700101_000003_665543-post-1mwUXy generated
+[{"app": "otel", "before_accepted": 7, "accepted": 0, "programs": 14, "refused": 0, "generation_error": 0, "pending": 14}, {"app": "tracee", "before_accepted": 17, "accepted": 0, "programs": 167, "refused": 0, "generation_error": 0, "pending": 167}, {"app": "tetragon", "before_accepted": 18, "accepted": 0, "programs": 117, "refused": 0, "generation_error": 0, "pending": 117}, {"app": "bcc", "before_accepted": 21, "accepted": 0, "programs": 25, "refused": 0, "generation_error": 0, "pending": 25}, {"app": "cilium", "before_accepted": 33, "accepted": 0, "programs": 64, "refused": 0, "generation_error": 0, "pending": 64}, {"app": "katran", "before_accepted": 0, "accepted": 0, "programs": 1, "refused": 0, "generation_error": 0, "pending": 1}]
+generated 0
