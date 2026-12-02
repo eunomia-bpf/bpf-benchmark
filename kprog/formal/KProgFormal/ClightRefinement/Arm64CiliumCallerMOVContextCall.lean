@@ -64,15 +64,58 @@ theorem callee_lookup : ∃ b,
 
 private theorem unshadowed (m : CC.Mem) :
     (allocation m).1.get _kprog_c_context_pointer = none := by
-  have absent : _kprog_c_context_pointer ∉ CC.varNames procedure.fn_vars := by decide +kernel
-  simpa only [CC.emptyEnv,CC.PTree.gempty] using
-    CC.allocVariables_env_other (Arm64CiliumCallerMOVAllocation.allocated m) absent
+  have absent : _kprog_c_context_pointer ∉ CC.varNames procedure.fn_vars := by
+    rw [Arm64CiliumCallerLink.variable_names_source]
+    decide +kernel
+  exact Arm64CiliumCallerMOVAllocation.unshadowed m _kprog_c_context_pointer absent
 
 noncomputable def continuation (endPointer : Bool) (k : CC.Cont) : CC.Cont :=
   .Kseq (assign endPointer) (.Kseq (next endPointer) k)
 noncomputable def callContinuation {m : CC.Mem} (endPointer : Bool)
     (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some (temp endPointer)) procedure (allocation m).1 le (continuation endPointer k)
+
+private theorem call_ready_at (world : CC.CGenv) (e : CC.Env) (before : CC.Mem)
+    (endPointer : Bool) (ctx : CC.Block) (ctxOfs : CC.Integers.Ptrofs)
+    (le : CC.TempEnv) (k : CC.Cont) (b : CC.Block)
+    (free : e.get _kprog_c_context_pointer = none)
+    (symbol : CC.Genv.findSymbol world.genv_genv _kprog_c_context_pointer = some b)
+    (found : CC.Genv.findFunctPtr world.genv_genv b = some callee)
+    (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
+    InternalRun world 3
+      (.State procedure (stage endPointer) k e le before)
+      (.Callstate callee [.Vptr ctx ctxOfs,.Vint (0#32),
+        .Vint (CC.Integers.Int.repr (inputOffset endPointer))]
+        (.Kcall (some (temp endPointer)) procedure e le (continuation endPointer k)) before) := by
+  have fn : CC.doEvalExpr world e le before
+      (.Evar _kprog_c_context_pointer functionType) = some (.Vptr b 0) := by
+    simp only [CC.doEvalExpr,CC.lvalOfVar,free,symbol]
+    rfl
+  have args : CC.doEvalExprlist world e le before
+      [.Etempvar _ctx contextType,.Econst_int (CC.Integers.Int.repr 0) CC.tuint,
+        .Econst_long (CC.Integers.Int64.repr (inputOffset endPointer)) CC.tulong]
+      argTypes = some [.Vptr ctx ctxOfs,.Vint (0#32),
+        .Vint (CC.Integers.Int.repr (inputOffset endPointer))] := by
+    simp only [CC.doEvalExprlist,CC.doEvalExpr,input,argTypes]
+    cases endPointer <;> rfl
+  have callable : CC.Genv.findFunct world.genv_genv (.Vptr b 0) = some callee := by
+    simpa [CC.Genv.findFunct,CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,
+      CC.Integers.MI.eq,CC.Integers.MI.zero] using found
+  have step : CC.Step2 world
+      (.State procedure (call endPointer) (continuation endPointer k) e le before) CC.E0
+      (.Callstate callee [.Vptr ctx ctxOfs,.Vint (0#32),
+        .Vint (CC.Integers.Int.repr (inputOffset endPointer))]
+        (.Kcall (some (temp endPointer)) procedure e le (continuation endPointer k)) before) := by
+    apply CC.Step.call
+    · rfl
+    · exact CC.doEvalExpr_sound _ _ _ _ _ _ fn
+    · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ args
+    · exact callable
+    · rfl
+  rw [source]
+  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
+    (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial step (.refl _)))
+
 
 /-- Exact original context-argument casts,including long0/4 to declared uint. -/
 theorem call_ready {m before : CC.Mem} (endPointer : Bool) (ctx : CC.Block)
@@ -84,35 +127,8 @@ theorem call_ready {m before : CC.Mem} (endPointer : Bool) (ctx : CC.Block)
         .Vint (CC.Integers.Int.repr (inputOffset endPointer))]
         (callContinuation (m := m) endPointer le k) before) := by
   obtain ⟨b,symbol,found⟩ := callee_lookup
-  have fn : CC.doEvalExpr ge (allocation m).1 le before
-      (.Evar _kprog_c_context_pointer functionType) = some (.Vptr b 0) := by
-    simp only [CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-    rfl
-  have args : CC.doEvalExprlist ge (allocation m).1 le before
-      [.Etempvar _ctx contextType,.Econst_int (CC.Integers.Int.repr 0) CC.tuint,
-        .Econst_long (CC.Integers.Int64.repr (inputOffset endPointer)) CC.tulong]
-      argTypes = some [.Vptr ctx ctxOfs,.Vint (0#32),
-        .Vint (CC.Integers.Int.repr (inputOffset endPointer))] := by
-    simp only [CC.doEvalExprlist,CC.doEvalExpr,input,argTypes]
-    cases endPointer <;> rfl
-  have callable : CC.Genv.findFunct ge.genv_genv (.Vptr b 0) = some callee := by
-    simpa [CC.Genv.findFunct,CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,
-      CC.Integers.MI.eq,CC.Integers.MI.zero] using found
-  have step : CC.Step2 ge
-      (.State procedure (call endPointer) (continuation endPointer k) (allocation m).1 le before) CC.E0
-      (.Callstate callee [.Vptr ctx ctxOfs,.Vint (0#32),
-        .Vint (CC.Integers.Int.repr (inputOffset endPointer))]
-        (callContinuation (m := m) endPointer le k) before) := by
-    apply CC.Step.call
-    · rfl
-    · exact CC.doEvalExpr_sound _ _ _ _ _ _ fn
-    · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ args
-    · exact callable
-    · rfl
-  rw [source]
-  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-    (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial step (.refl _)))
-
+  exact call_ready_at ge (allocation m).1 before endPointer ctx ctxOfs le k b
+    (unshadowed m) symbol found input
 
 /-- Reach the actual first external context adapter from the real current
 three-unit caller entry. No provider outcome or old-world execution is assumed. -/
