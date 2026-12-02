@@ -1,0 +1,178 @@
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfFaultRun.run (world : CC.CGenv) (callee : CC.Block)
+  (symbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._native_lab_entry_input = some callee)
+  (found : world.genv_genv.findFunctPtr callee = some Arm64OriginCache.inputFunction) {args : List CC.Val}
+  {initial heap : CC.Mem} {temps : CC.TempEnv} {e : CC.Env}
+  (entered : CC.FunctionEntry2 world Arm64CiliumCallerConfigHalfCopy.procedure args initial e temps heap)
+  (le : CC.TempEnv) (memory : CC.Mem) (tagTable tagCell xdp : CC.Block) (k : CC.Cont)
+  (tagBinding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_tag_cells e = some (tagTable, CC.tarray (CC.tptr CC.tuchar) 31))
+  (tagSlot : CC.Mem.load CC.Chunk.Mint64 memory tagTable 72 = some (CC.Val.Vptr tagCell 0))
+  (tag : CC.Mem.load CC.Chunk.Mint8unsigned memory tagCell 0 = some (CC.Val.Vint 2))
+  (xdpBinding : CC.PTree.get Arm64CiliumCallerUnit.___a64_sim_is_xdp e = some (xdp, CC.tuchar))
+  (xdpRead : CC.Mem.load CC.Chunk.Mint8unsigned memory xdp 0 = some (CC.Val.Vint 1)) :
+  ∃ n,
+    InternalRun world n
+      (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigHalfFaultRun.faultLoop k e le
+        memory)
+      (CC.State.Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6]
+        (Arm64CiliumCallerConfigHalfFaultRun.continuation e tagCell le k) memory)
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfFaultInput.execute (world : CC.CGenv) (e : CC.Env)
+  (tagCell : CC.Block) (le : CC.TempEnv) (k : CC.Cont) (before supplied : CC.Mem) (trace : CC.Trace)
+  (answer : BitVec 64)
+  (call :
+    CC.externalCall Arm64OriginCache.inputEF world.genv_genv.toSenv [CC.Val.Vint 6] before trace (CC.Val.Vlong answer)
+      supplied) :
+  CC.Star (CC.Step2 world)
+    (CC.State.Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6]
+      (Arm64CiliumCallerConfigHalfFaultRun.continuation e tagCell le k) before)
+    trace
+    (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure CC.Stmt.Sskip k e
+      (Arm64CiliumCallerConfigHalfFaultInput.afterEnv tagCell le answer) supplied)
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadSequence.execute (world : CC.CGenv)
+  (cell_lookup :
+    CC.PTree.get Arm64CiliumCallerUnit._arm64_sim_gpr world.genv_cenv =
+      some Arm64CiliumCallerConfigHalfDataPointer.cellComposite)
+  (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+  (xdpBlock abiBlock tagTable tagCell words cell src dst : CC.Block) (xdp abi lo hi : CC.Byte)
+  (clear : CC.PTree.get Arm64CiliumCallerUnit.___a64_load_fault__2 le = some (CC.Val.Vint 0))
+  (width : CC.PTree.get Arm64CiliumCallerUnit.___a64_l_width__9 le = some (CC.Val.Vint 2))
+  (tagBinding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_tag_cells e = some (tagTable, CC.tarray (CC.tptr CC.tuchar) 31))
+  (tagSlot : CC.Mem.load CC.Chunk.Mint64 memory tagTable 72 = some (CC.Val.Vptr tagCell 0))
+  (tag : CC.Mem.load CC.Chunk.Mint8unsigned memory tagCell 0 = some (CC.Val.Vint 2))
+  (xdpBinding : CC.PTree.get Arm64CiliumCallerUnit.___a64_sim_is_xdp e = some (xdpBlock, CC.tuchar))
+  (xdpRead : CC.Mem.load CC.Chunk.Mint8unsigned memory xdpBlock 0 = some (CC.Val.Vint (BitVec.setWidth 32 xdp)))
+  (abiBinding : CC.PTree.get Arm64CiliumCallerUnit.___a64_sim_abi_kind e = some (abiBlock, CC.tuchar))
+  (abiRead : CC.Mem.load CC.Chunk.Mint8unsigned memory abiBlock 0 = some (CC.Val.Vint (BitVec.setWidth 32 abi)))
+  (binding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_cells e =
+      some (words, CC.tarray (CC.tptr (CC.Ty.Tunion Arm64CiliumCallerUnit._arm64_sim_gpr CC.noattr)) 31))
+  (slot : CC.Mem.load CC.Chunk.Mint64 memory words 72 = some (CC.Val.Vptr cell 0))
+  (stored : CC.Mem.load CC.Chunk.Mint64 memory cell 0 = some (CC.Val.Vptr src 0))
+  (read : memory.loadbytes src 12 2 = some [CC.MemVal.Byte lo, CC.MemVal.Byte hi])
+  (right : memory.validAccess CC.Chunk.Mint16unsigned dst 0 CC.Permission.Writable = true)
+  (localBinding : CC.PTree.get Arm64CiliumCallerUnit.___kprog_c_load_value__89 e = some (dst, CC.tushort)) :
+  ∃ effect,
+    effect.lo = CC.MemVal.Byte lo ∧
+      effect.hi = CC.MemVal.Byte hi ∧
+        CC.Star (CC.Step2 world)
+          (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure
+            Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_1505 k e le memory)
+          CC.E0
+          (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigHalfReadHead.rest k e
+            (Arm64CiliumCallerConfigHalfReadSequence.resultEnv le tagCell cell src xdp abi lo hi) effect.after)
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfResultTag.execute (world : CC.CGenv) (e : CC.Env)
+  (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (table cell : CC.Block)
+  (binding : CC.PTree.get Arm64CiliumCallerUnit.___a64_tag_cells e = some (table, CC.tarray (CC.tptr CC.tuchar) 31))
+  (slot : CC.Mem.load CC.Chunk.Mint64 memory table 72 = some (CC.Val.Vptr cell 0))
+  (tag : CC.Mem.load CC.Chunk.Mint8unsigned memory cell 0 = some (CC.Val.Vint 2)) :
+  ∃ count reached,
+    InternalRun world count
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigHalfWrite.tagLoop k e le
+          memory)
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure CC.Stmt.Sskip k e reached memory) ∧
+      CC.PTree.get Arm64CiliumCallerUnit.___a64_load_tag__2 reached = some (CC.Val.Vint 0) ∧
+        CC.PTree.get Arm64CiliumCallerUnit.___a64_l_width__9 reached =
+            CC.PTree.get Arm64CiliumCallerUnit.___a64_l_width__9 le ∧
+          CC.PTree.get Arm64CiliumCallerUnit.___a64_load_value__2 reached =
+            CC.PTree.get Arm64CiliumCallerUnit.___a64_load_value__2 le
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite.call (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+  (memory : CC.Mem) (k : CC.Cont) (entry callee : CC.Block) (value : CC.Integers.Int64)
+  (binding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_entry e =
+      some (entry, CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr))
+  (free : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_write e = none)
+  (symbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_write = some callee)
+  (found : world.genv_genv.findFunctPtr callee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_write))
+  (loaded : CC.PTree.get Arm64CiliumCallerUnit.___a64_load_value__2 le = some (CC.Val.Vlong value))
+  (width : CC.PTree.get Arm64CiliumCallerUnit.___a64_l_width__9 le = some (CC.Val.Vint 2)) :
+  CC.Step2 world
+    (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigHalfWrite.scalar k e le memory)
+    CC.E0
+    (CC.State.Callstate (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_write)
+      [CC.Val.Vptr entry 0, CC.Val.Vlong 13, CC.Val.Vlong value, CC.Val.Vint 2]
+      (CC.Cont.Kcall none Arm64CiliumCallerConfigHalfCopy.procedure e le k) memory)
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.numeric_packet_address' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.numeric_memcpy_impossible' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.pointer_add34_has_no_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.numeric_add34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfFaultRun.run' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfFaultInput.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfPre.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.mbo_run' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataSelect.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataPointer.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopy.builtin' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopyRead.packet_read' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataRead.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadSequence.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfResultTag.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite.prepare' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite.call' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite.post_run' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
