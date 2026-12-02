@@ -394,8 +394,16 @@ build/%.bpf.c: c/%.bpf.c | build
 external/clean/clightgen:
 	$(error Existing clightgen is required; toolchain builds are disabled)
 
-$(filter-out KProgFormal/Clight/Arm64CiliumCaller.lean,$(CLIGHT_OUTPUTS)): Makefile external/clean/clightgen | build KProgFormal/Clight
+CLIGHT_PACKAGED := X86TetragonWake X86StackProfile200 X86StackProfile376 X86ReadonlyProfile X86ContextXdp X86ContextSkb X86ProgramProfile X86Inline
+CLIGHT_PACKAGED_OUTPUTS := $(addprefix KProgFormal/Clight/,$(addsuffix .lean,$(CLIGHT_PACKAGED)))
+
+$(filter-out KProgFormal/Clight/Arm64CiliumCaller.lean $(CLIGHT_PACKAGED_OUTPUTS),$(CLIGHT_OUTPUTS)): Makefile external/clean/clightgen | build KProgFormal/Clight
 	external/clean/clightgen -lean -normalize $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -MD -MP -MF build/clight-$(@F:.lean=.d) -MT $@ -o $@ $(firstword $(filter %.c,$^))
+
+# Complete large exports use the same logical AST packaging as the caller.
+$(CLIGHT_PACKAGED_OUTPUTS): Makefile tools/package_clight_export.py external/clean/clightgen | build KProgFormal/Clight
+	external/clean/clightgen -lean -normalize $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -MD -MP -MF build/clight-$(@F:.lean=.d) -MT $@ -o build/$(@F) $(firstword $(filter %.c,$^))
+	python3 tools/package_clight_export.py build/$(@F) $@ build/clight-package-$(@F:.lean=.json)
 
 # One complete retained caller; only module packaging changes after export.
 KProgFormal/Clight/Arm64CiliumCaller.lean: Makefile c/Arm64CiliumCallerUnit.c c/Arm64CiliumCaller.c c/Arm64OriginalLinkBinding.h results/m5-cilium-caller-export/package_export.py external/clean/clightgen | build KProgFormal/Clight
