@@ -1,0 +1,11 @@
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -351,7 +351,7 @@
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+-    volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
++    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else

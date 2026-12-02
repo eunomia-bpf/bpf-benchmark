@@ -2,7 +2,7 @@
 set -euo pipefail
 cd /workspaces/repository
 D=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10
-V="$D/tagword-trial"
+V="$D/pointer-trial"
 B=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8
 cp "$V/requests.tsv" "$V/affected.tsv"
 cp "$B/requests.tsv" "$V/requests.tsv"

@@ -29,3 +29,10 @@ of 14; Tracee 17 of 167; Tetragon 17 of 117; BCC 20 of 25; Cilium 33 of 64;
 Katran 0 of 1. All 93 earlier accepted programs remain accepted, for 94 total.
 The actual wide continuation used up to eight generation workers on CPUs 8-15
 and two 2-vCPU, 4 GB guests with two concurrent loads each.
+
+The auxiliary-tag-word trial completed on newly generated B from parent
+8a5d801bda. kernel_write_magic_return remained refused at stack offset -520;
+the maximum direct stack offset was 584. The candidate was removed inside its
+window. tagword-result/ retains the source, patch, frame count, verdict and full
+checker log. The next candidate uses ordinary named pointer representatives
+and retains volatile tag words. It starts with the same small-frame program.

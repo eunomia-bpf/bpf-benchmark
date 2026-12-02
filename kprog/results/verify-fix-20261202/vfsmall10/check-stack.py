@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,sys,csv,collections
-p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/tagword-trial')
+p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/pointer-trial')
 b=p.parent.parent/'vfsmall8'
 mode=sys.argv[1]
 rows=[l.split('\t') for l in (p/('requests.tsv' if mode=='all' else mode+'.tsv')).read_text().splitlines() if l.split('\t')[3]]

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd /workspaces/repository
 D=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10
-V="$D/tagword-trial"
+V="$D/pointer-trial"
 B=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8
 L=/workspaces/.agent-state/kprog-lanes/locks
 mkdir -p "$V"
@@ -29,7 +29,7 @@ export GEN_SOURCE_PATCH="$V/applied.patch"
 git diff --quiet HEAD -- kprog/x86 kprog/stock-path kprog/trusted_service.py kprog/trusted_generation.py
 git rev-parse HEAD > "$V/source.txt"
 sha256sum runner/build-llvmbpf/native_loader/packet-bounds /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage >> "$V/source.txt"
-cp "$D/tagword.patch" "$V/applied.patch"
+cp "$D/pointer.patch" "$V/applied.patch"
 patch -p1 < "$V/applied.patch"
 changed=1
 echo patched > "$V/hunk-state.txt"
