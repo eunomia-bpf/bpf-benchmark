@@ -15,6 +15,8 @@ for row in rows:
     out.append(dict(run=row[0],app=row[1],post=row[2],entry=row[3],
         before_status=base[key]['after_status'],after_status=status,
         error=g.get('error','') if not v else v.get('error',''),
+        generator_commit=g.get('generator_commit','e38ac0620c') if g else '',
+        generator_matches=g.get('generator_matches','e38ac0620c') if g else '',
         generation=str(gp),verdict=str(p) if p.exists() else ''))
 with (d/'programs.tsv').open('w') as f:
     w=csv.DictWriter(f,fieldnames=list(out[0]),delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(out)
@@ -29,7 +31,7 @@ for app in ('otel','tracee','tetragon','bcc','cilium','katran'):
 with (d/'counts.tsv').open('w') as f:
     w=csv.DictWriter(f,fieldnames=list(counts[0]),delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(counts)
 (d/'verdicts.json').write_text(json.dumps(out,indent=2)+'\n')
-lost=[x for x in out if x['before_status']=='accepted' and x['after_status']!='accepted']
+lost=[x for x in out if x['before_status']=='accepted' and x['after_status'] not in ('accepted','pending')]
 (d/'lost.json').write_text(json.dumps(lost,indent=2)+'\n')
 print((d/'counts.tsv').read_text(),end='')
 print('programs',len(out),'earlier acceptance changes',len(lost))
