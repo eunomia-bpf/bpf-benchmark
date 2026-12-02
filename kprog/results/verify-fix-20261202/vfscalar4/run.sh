@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+cd /workspaces/repository
+R=/workspaces/kprog-raw/verify-fix-scalar4-20261202
+S=/workspaces/kprog-raw/verify-fix-scalar3-20261202/src
+case "$1" in
+build)
+    git diff --quiet HEAD -- kprog/x86/packet_bounds_ir.cpp
+    git rev-parse HEAD > "$R/source-commit.txt"
+    taskset -c 8-15 cmake --build runner/build-llvmbpf --target native_loader_packet_bounds -j2
+    cp runner/build-llvmbpf/native_loader/packet-bounds "$S/packet-bounds"
+    sha256sum runner/build-llvmbpf/native_loader/packet-bounds "$S/packet-bounds" > "$R/compiler-sha256.txt"
+    sha256sum kprog/x86/x86_sim_local_bpf.h "$S/kprog/x86/x86_sim_local_bpf.h" > "$R/header-sha256.txt"
+    ;;
+generate)
+    taskset -c 8-15 python3 "$S/kprog/verify/gen.py" "$2" "$R/$3" "/var/tmp/kprog-tmp/vfscalar4/$3" 1 < /dev/null
+    ;;
+verify)
+    mkdir -p "$R/$4"
+    REQ="$2" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS="$5" VCPUS=4 MEM=4G \
+        sh kprog/verify/run_guest.sh 3 "$R/$3" "$R/$4" < /dev/null
+    ;;
+esac
