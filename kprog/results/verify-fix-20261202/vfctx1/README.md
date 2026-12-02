@@ -39,3 +39,21 @@ e38ac0620c. Those B stop first at a stack write at -696. The current read-set
 render retains 57 auxiliary cells, including selection-byte cell 39. This
 source-render diagnostic generates no B and performs no verifier load. The
 retained per-program verdicts keep their e38ac0620c source identity.
+
+At 2026-12-02T23:30:41Z, inherited window.sh PID 374510 is waiting for the
+shared generator lock. armfix4 is in application-generation. The context
+continuation adds no B generation or verifier load before that window opens.
+Its prepared job owns the affected-program, BCC application, production
+commit and outside-window all-program check. Consume its terminal receipt next.
+
+The comparison combines vfsmall17/rotate/programs.tsv, completed entries of
+vfscalar21/programs.tsv and vfsmall20/programs.json. Accepted counts remain:
+
+| Application | Before | Continuation | Programs |
+|---|---:|---:|---:|
+| otel | 5 | 5 | 14 |
+| tracee | 17 | 17 | 167 |
+| tetragon | 35 | 35 | 117 |
+| bcc | 21 | 21 | 25 |
+| cilium | 33 | 33 | 64 |
+| katran | 0 | 0 | 1 |
