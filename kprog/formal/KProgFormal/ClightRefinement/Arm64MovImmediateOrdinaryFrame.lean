@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64CacheLocalFrame
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate.OrdinaryCall
 
 open Arm64ProgramEntryAllocation (world)
