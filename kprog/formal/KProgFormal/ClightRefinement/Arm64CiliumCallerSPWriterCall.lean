@@ -53,7 +53,7 @@ theorem unshadowed (m : CC.Mem) :
   simpa only [CC.emptyEnv,CC.PTree.gempty] using
     CC.allocVariables_env_other (Arm64CiliumCallerLink.allocated m) absent
 
-private theorem header_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+theorem header_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
     (memory : CC.Mem) (block : CC.Block)
     (binding : e.get ___a64_entry = some (block,headerType)) :
     CC.doEvalExpr world e le memory headerExpr = some (.Vptr block 0) := by
@@ -105,7 +105,7 @@ theorem arguments_value {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memo
     argument_types.1,argument_types.2.1,argument_types.2.2.1,argument_types.2.2.2,
     cast_header,cast_payload,cast_reg,cast_tag,arguments]
 
-private theorem callee_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+theorem callee_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
     (memory : CC.Mem) (b : CC.Block)
     (free : e.get _kprog_arm64_program_write_pointer = none)
     (symbol : CC.Genv.findSymbol world.genv_genv _kprog_arm64_program_write_pointer = some b) :

@@ -16,9 +16,8 @@ The allocation remains the actual795-local caller allocation, whose equality
 with the linked-world allocation was checked in LinkedProgram.linked_allocation. -/
 
 theorem header_value (world : CC.CGenv) {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr world (allocation m).1 le memory headerExpr = some (.Vptr header.block 0) := by
-  simp only [headerExpr,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,header.binding,ite_true]
-  rfl
+    CC.doEvalExpr world (allocation m).1 le memory headerExpr = some (.Vptr header.block 0) :=
+  Arm64CiliumCallerSPWriterCall.header_value_at world (allocation m).1 le memory header.block header.binding
 
 theorem payload_value (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e (Arm64CiliumCallerSPPreindex.resultEnv le) memory payloadExpr =
@@ -63,9 +62,9 @@ theorem arguments_value (world : CC.CGenv) {m : CC.Mem} (header : Header m) (le 
 
 private theorem callee_value {m : CC.Mem} (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
     (symbol : CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write_pointer = some b) :
-    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) := by
-  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-  rfl
+    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) :=
+  Arm64CiliumCallerSPWriterCall.callee_value_at ge (allocation m).1 le memory b (unshadowed m) symbol
+
 private theorem function_class :
     CC.Cop.classifyFun (CC.typeof calleeExpr) = .f types CC.tvoid CC.cc_default := rfl
 private theorem callee_type : CC.typeOfFundef (.Internal Arm64Program.f_kprog_arm64_program_write_pointer) = .Tfunction types CC.tvoid CC.cc_default := rfl
@@ -84,9 +83,17 @@ theorem call_ready {m : CC.Mem} (header : Header m) (le : CC.TempEnv)
       CC.Integers.MI.eq,CC.Integers.MI.zero] using function
   have target := callee_value (m := m) (Arm64CiliumCallerSPPreindex.resultEnv le) memory block symbol
   have actuals := arguments_value ge header le memory
-  apply internalRun_of_steps
-  all_goals
-    simp only [steps,InternalPath,InternalState,CC.doStep,call_source,function_class,target,
-      actuals,callable,callee_type,ite_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
+  refine .step trivial ?_ (.refl _)
+  rw [call_source]
+  apply CC.Step.call (tyargs := types) (tyres := CC.tvoid) (cconv := CC.cc_default)
+    (vf := .Vptr block 0) (vargs := arguments header.block)
+    (fd := .Internal Arm64Program.f_kprog_arm64_program_write_pointer)
+  · rfl
+  · apply CC.doEvalExpr_sound
+    exact target
+  · apply CC.doEvalExprlist_sound
+    exact actuals
+  · exact callable
+  · rfl
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedSPCall
