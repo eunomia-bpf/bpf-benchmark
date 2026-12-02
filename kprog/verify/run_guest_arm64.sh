@@ -8,8 +8,8 @@ Q=/workspaces/repository/.cache/qemu-arm64-root
 V=/workspaces/kprog-raw/verify-arm64-20261202
 REQ=${REQ:-$V/requests.tsv}; INNER=${INNER:-$V/inner}; VERIFY_B=${VERIFY_B:-$V/bin/verify-b}
 GEN=$2; OUT=$3
-JOB=$OUT.job.sh
-install -m 755 "$(dirname "$0")/verify-init-arm64" $Q/verify-init
+JOB=$OUT.$(basename $REQ .tsv).job.sh
+cmp -s "$(dirname "$0")/verify-init-arm64" $Q/verify-init || install -m 755 "$(dirname "$0")/verify-init-arm64" $Q/verify-init
 install -d "$OUT"
 cat > "$JOB" <<JOBEOF
 export ARCH=arm64 VERIFY_B=$VERIFY_B
