@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftLeftRoute
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftLeftCarry
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -45,11 +47,11 @@ private def members : CC.CompositeDef → List CC.Member
 
 def valueRecord : CC.Composite :=
   { co_su := .Struct, co_members := members valueDefinition, co_attr := CC.noattr,
-    co_sizeof := 16, co_alignof := 8, co_rank := 0 }
+    co_sizeof := 8, co_alignof := 8, co_rank := 0 }
 
 def bindingsRecord : CC.Composite :=
   { co_su := .Struct, co_members := members bindingsDefinition, co_attr := CC.noattr,
-    co_sizeof := 224, co_alignof := 8, co_rank := 2 }
+    co_sizeof := 184, co_alignof := 8, co_rank := 2 }
 
 /-- Source positions, names, members and attributes all come from the real export. -/
 theorem definitions_source :
@@ -74,13 +76,13 @@ theorem records_source :
     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
     Lean.Elab.Tactic.replaceMainGoal []
 
-private theorem value_size : valueRecord.co_sizeof = 16 ∧ valueRecord.co_alignof = 8 := ⟨rfl, rfl⟩
+private theorem value_size : valueRecord.co_sizeof = 8 ∧ valueRecord.co_alignof = 8 := ⟨rfl, rfl⟩
 
-/-- The actual CF field follows the two pointers, six two-pointer values, and
+/-- The actual CF field follows the two pointers, six pointer values, tag-word pointer, and
 native stack-base pointer; unrelated composite declarations stay arbitrary. -/
 theorem cf_offset (ce : CC.CompositeEnv)
     (valueLayout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some valueRecord) :
-    CC.fieldOffset ce X86_program_profile_bpf._cf bindingsRecord.co_members = .OK (120, .Full) := by
+    CC.fieldOffset ce X86_program_profile_bpf._cf bindingsRecord.co_members = .OK (80, .Full) := by
   simp +decide [bindingsRecord, members, bindingsDefinition, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField,
       CC.nextField, CC.bitalignof, CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr,
       CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout, value_size.1, value_size.2]
@@ -138,20 +140,20 @@ private theorem read_carry (ge : CC.CGenv)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32))) :
     InternalRun ge 7 (.State function read k e le m)
       (.State function .Sskip k e (afterTemps le cfBlock offset old) m) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._cf (.Vptr bindingBlock 0) = some (bindingBlock, 120, .Full) := by
+      X86_program_profile_bpf._cf (.Vptr bindingBlock 0) = some (bindingBlock, 80, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, cf_offset ge.genv_cenv valueLayout]
     rfl
   have width_arg : old.setWidth 32 &&& (255#32) = old.setWidth 32 := by
     change old.setWidth 32 &&& (BitVec.allOnes 8).setWidth 32 = old.setWidth 32
     rw [← BitVec.setWidth_and, BitVec.and_allOnes]
-  have unsigned120 : CC.Integers.Ptrofs.unsigned (120 : CC.Integers.Ptrofs) = 120 := rfl
+  have unsigned80 : CC.Integers.Ptrofs.unsigned (80 : CC.Integers.Ptrofs) = 80 := rfl
   have byteCast : CC.Cop.semCast (.Vint (old.setWidth 32)) CC.tuchar CC.tuchar m =
       some (.Vint (old.setWidth 32)) := by
     simpa [CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
@@ -164,7 +166,7 @@ private theorem read_carry (ge : CC.CGenv)
   apply internalRun_of_steps
   all_goals simp only [InternalPath, InternalState, steps, read, afterTemps, CC.doStep, CC.doEvalExpr, CC.doDerefLoc,
       CC.typeof, CC.tptr, structAccess, ptrAccess, charAccess, CC.Mem.loadv, CC.PTree.gss, binding,
-      address, unsigned120, pointer, byte, byteCast, CC.Eapp, CC.E0, List.nil_append, true_and]
+      address, unsigned80, pointer, byte, byteCast, CC.Eapp, CC.E0, List.nil_append, true_and]
 
 /-- Eleven actual source steps load the old CF byte and reach the untouched
 classifier, retaining caller locals, memory and the original writer continuation. -/
@@ -174,7 +176,7 @@ theorem enter_classifier (ge : CC.CGenv)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32))) :
     InternalRun ge 11 (.State function X86ShiftLeftRoute.flags k e le m)
