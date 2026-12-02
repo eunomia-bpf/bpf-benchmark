@@ -23,7 +23,7 @@ rep('X86_SIM_L_STACK_NUMERIC_BITS_INTO(__x86_rd_value, __x86_rd_ptr);','__x86_rd
 rep('X86_SIM_L_STACK_NUMERIC_BITS_INTO(__x86_wr_stack_bits, __x86_wr_cell.ptr);','__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base;',2)
 # Saved full-width values share the register representation, including RSP.
 rep('(SRC)==X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(long)X86_SIM_L_READ_REG_PTR(SRC)) : X86_SIM_L_READ_REG_PTR(SRC)','X86_SIM_L_REG_VALUE(SRC)',2)
-rep('(SRC) == X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(long)X86_SIM_L_READ_REG_PTR(SRC)) : X86_SIM_L_READ_REG_PTR(SRC)','X86_SIM_L_REG_VALUE(SRC)',1)
+region('#define X86_SIM_L_EXEC_CMOV_STEP(', '#define X86_SIM_L_EXEC_CMOV(', lambda x:x.replace('(SRC) == X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(long)X86_SIM_L_READ_REG_PTR(SRC)) : X86_SIM_L_READ_REG_PTR(SRC)','X86_SIM_L_REG_VALUE(SRC)'))
 region('#define X86_SIM_L_WRITE_MOV_REG_PTR(', '#define X86_SIM_L_EXEC_MOV_REG(', lambda x:x.replace('X86_SIM_L_STACK_ALIAS_OFFSET_INTO(__x86_mov_stack_offset, VALUE);','__x86_mov_stack_offset=(__s64)(long)(VALUE);').replace('X86_SIM_L_STACK_PTR(                       '+chr(92)+'\n\t\t\t\t\t(__s64)(long)X86_SIM_L_READ_REG_PTR(SRC))','X86_SIM_L_REG_VALUE(SRC)').replace('X86_SIM_L_READ_REG_PTR(SRC), __x86_mov_source_tag','X86_SIM_L_REG_VALUE(SRC), __x86_mov_source_tag'))
 # Address arithmetic on an offset remains scalar arithmetic. Pointer cells
 # with the other tags keep their existing pointer arithmetic.

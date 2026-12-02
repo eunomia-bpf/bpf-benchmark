@@ -2,7 +2,8 @@
 set -euo pipefail
 cd /workspaces/repository
 D=kprog/results/verify-fix-20261202/vfscalar14
-R=/workspaces/kprog-raw/verify-fix-scalar14-20261202
+R=${R:-/workspaces/kprog-raw/verify-fix-scalar14-offset-20261202}
+mkdir -p "$R"
 touch /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar14
 exec 9>/workspaces/.agent-state/kprog-lanes/locks/generator
 flock -x 9
