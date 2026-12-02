@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntryVectors
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProgramEntryTail
 
 open Arm64ProgramEntryAllocation (world localName localType)
