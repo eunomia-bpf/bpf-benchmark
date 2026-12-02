@@ -122,6 +122,46 @@ static unsigned describe_helper_memory(Module &module) {
   }
   return count;
 }
+// An unchanged Linux map lookup is null or a negative kernel address.
+// LLVM may retain its sign comparison as an integer or fold ptrtoint into
+// a pointer comparison. Both spellings express the same null predicate.
+static unsigned canonical_map_lookup_sign_tests(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *compare=dyn_cast<ICmpInst>(&instruction);
+    if (!compare) continue;
+    bool pointer=compare->getOperand(0)->getType()->isPointerTy();
+    if (!pointer && !compare->getOperand(0)->getType()->isIntegerTy(64)) continue;
+    Value *value=compare->getOperand(0);
+    auto *boundary=dyn_cast<Constant>(compare->getOperand(1));
+    auto predicate=compare->getPredicate();
+    if (!boundary) {
+      boundary=dyn_cast<Constant>(value);
+      value=compare->getOperand(1);predicate=compare->getSwappedPredicate();
+    }
+    if (!boundary) continue;
+    auto *integer=dyn_cast<ConstantInt>(pointer ?
+        ConstantExpr::getPtrToInt(boundary,Type::getInt64Ty(module.getContext())) : boundary);
+    if (!integer) continue;
+    bool negative=(predicate==ICmpInst::ICMP_SLT && integer->isZero()) ||
+                  (predicate==ICmpInst::ICMP_SLE && integer->isMinusOne());
+    bool nonnegative=(predicate==ICmpInst::ICMP_SGE && integer->isZero()) ||
+                     (predicate==ICmpInst::ICMP_SGT && integer->isMinusOne());
+    if (!negative && !nonnegative) continue;
+    auto *bits=dyn_cast<PtrToIntInst>(value);
+    auto *lookup=dyn_cast_or_null<CallInst>(pointer?value:bits?bits->getPointerOperand():nullptr);
+    if (!lookup || lookup->arg_size()!=2) continue;
+    auto *target=dyn_cast<ConstantExpr>(lookup->getCalledOperand());
+    if (!target || target->getOpcode()!=Instruction::IntToPtr) continue;
+    auto *number=dyn_cast<ConstantInt>(target->getOperand(0));
+    if (!number || number->getValue()!=BPF_FUNC_map_lookup_elem) continue;
+    compare->setPredicate(negative?ICmpInst::ICMP_NE:ICmpInst::ICMP_EQ);
+    compare->setOperand(0,lookup);
+    compare->setOperand(1,ConstantPointerNull::get(cast<PointerType>(lookup->getType())));
+    ++count;
+  }
+  return count;
+}
 // The interpreter's private arena is a local memory block. Clight volatile
 // accesses to this block have ordinary Mem load/store semantics and trace E0;
 // volatile global/context accesses remain externally observable. Expose only
@@ -1171,6 +1211,7 @@ int main(int argc,char **argv) {
   unsigned live_identities=normalize_live_integer_identities(*module);
   unsigned memory_barriers=remove_empty_memory_barriers(*module);
   unsigned helper_memory=describe_helper_memory(*module);
+  unsigned map_signs=canonical_map_lookup_sign_tests(*module);
   unsigned private_stack=normalize_private_stack_accesses(*module);
   unsigned unused=remove_unused_private_inputs(*module);
   unsigned contexts=canonical_context_loads(*module);
@@ -1283,6 +1324,7 @@ int main(int argc,char **argv) {
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
   WriteBitcodeToFile(*module,output.os());output.keep();output.os().flush();
   if (output.os().has_error()) { errs()<<"write packet bounds IR failed\n";return 1; }
+  errs()<<"map lookup sign predicates canonicalized="<<map_signs<<"\n";
   errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
   errs()<<"packet length predicates lowered="<<count<<'\n';
   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';

@@ -329,6 +329,12 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             immediate_store = op in {'mov', 'movabs'} and decode.is_int(args[1])
             if width == 64 and not immediate_store:
                 stored_out.add(location, src_tags)
+            if stack_value_offsets is not None and immediate_store and width < 64:
+                # An immediate store of 1, 2 or 4 bytes keeps its constant in the cell.
+                if type(location) is int:
+                    stack_value_offsets.add(location)
+                elif isinstance(location, PointerAlternatives):
+                    stack_value_offsets.update(location.offsets)
             if stack_value_offsets is not None and width == 64 and not immediate_store:
                 if type(location) is int:
                     stack_value_offsets.add(location)
@@ -417,6 +423,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 else:
                     opaque.pop(at + j, None)
             pointers[at] = pointer
+            if stack_value_offsets is not None and size == 8:
+                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
         elif op == 'pop':
             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
