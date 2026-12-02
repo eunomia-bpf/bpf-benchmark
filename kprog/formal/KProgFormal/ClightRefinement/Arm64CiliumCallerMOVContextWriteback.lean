@@ -12,14 +12,48 @@ open Arm64CiliumCallerMOVContextCall (layout continuation callContinuation call_
 
 /-- Construct the original ABI resource from the CURRENT actual allocation
 and checked layout, independently of any earlier world's execution. -/
-theorem abi_storage (m : CC.Mem) : Nonempty (ABI m) := by
-  have names : CC.listNorepet (CC.varNames procedure.fn_vars) := by
-    cases Arm64CiliumCallerMOVAllocation.entry_valid m .Vundef with
-    | intro hn _ _ _ _ => exact hn
-  have member : (___a64_sim_abi,abiType) ∈ procedure.fn_vars := by decide +kernel
-  obtain ⟨block,binding⟩ := allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) names member
-  have live := (Arm64CiliumCallerMOVAllocation.storage m).1 _ _ binding
-  exact ⟨⟨block,binding,live.1,by simpa only [layout.2.1] using live.2.2⟩⟩
+theorem abi_storage (m : CC.Mem) : Nonempty (ABI m) :=
+  Arm64CiliumCallerContext.abi_storage m
+
+private theorem writeback_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_sim_abi = some (block,abiType))
+    (endPointer : Bool) (result : CC.Block) (resultOfs : CC.Integers.Ptrofs)
+    (supplied after : CC.Mem)
+    (stored : CC.Mem.store .Mint64 supplied block (offset endPointer)
+      (.Vptr result resultOfs) = some after) (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 4
+      (.Returnstate (.Vptr result resultOfs)
+        (.Kcall (some (temp endPointer)) procedure e le (continuation endPointer k)) supplied)
+      (.State procedure (next endPointer) k e
+        (le.set (temp endPointer) (.Vptr result resultOfs)) after) := by
+  let updated := le.set (temp endPointer) (.Vptr result resultOfs)
+  have target : CC.doEvalLvalue ge e updated supplied
+      (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType) =
+      some (block,CC.Integers.Ptrofs.repr (offset endPointer),.Full) := by
+    simp only [CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,binding,
+      CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
+      layout.1,layout.2.2.1 endPointer]
+    cases endPointer <;> rfl
+  have value : CC.doEvalExpr ge e updated supplied
+      (.Etempvar (temp endPointer) pointerType) = some (.Vptr result resultOfs) :=
+    CC.PTree.gss _ _ _
+  have cast : CC.Cop.semCast (.Vptr result resultOfs) pointerType pointerType supplied =
+      some (.Vptr result resultOfs) := rfl
+  have assigned : CC.doAssignLoc ge.genv_cenv pointerType supplied block
+      (CC.Integers.Ptrofs.repr (offset endPointer)) .Full (.Vptr result resultOfs) = some after := by
+    cases endPointer <;> exact stored
+  have step : CC.Step2 ge
+      (.State procedure (assign endPointer) (.Kseq (next endPointer) k) e updated supplied) CC.E0
+      (.State procedure .Sskip (.Kseq (next endPointer) k) e updated after) := by
+    apply CC.doStep_sound
+    simp only [assign,CC.doStep,target,value,CC.typeof,cast,assigned]
+  have run : InternalRun ge 4
+      (.Returnstate (.Vptr result resultOfs) (.Kcall (some (temp endPointer)) procedure e le (continuation endPointer k)) supplied)
+      (.State procedure (next endPointer) k e updated after) := by
+    exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
+      (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+        (.step trivial step (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))))
+  exact run
 
 /-- The real callback RETURN and original ABI assignment execute4internal
 steps. The actual supplied heap's local Mint64 write permission derives the store/readback. -/
@@ -45,33 +79,8 @@ theorem writeback {m supplied : CC.Mem} (abi : ABI m) (endPointer : Bool)
         (.Vptr result resultOfs) = some after := by
     simp only [CC.Mem.store,valid,ite_true]
     exact ⟨_,rfl⟩
-  let updated := le.set (temp endPointer) (.Vptr result resultOfs)
-  have target : CC.doEvalLvalue ge (allocation m).1 updated supplied
-      (.Efield (.Evar ___a64_sim_abi abiType) (field endPointer) pointerType) =
-      some (abi.block,CC.Integers.Ptrofs.repr (offset endPointer),.Full) := by
-    simp only [CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,abi.binding,
-      CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
-      layout.1,layout.2.2.1 endPointer]
-    cases endPointer <;> rfl
-  have value : CC.doEvalExpr ge (allocation m).1 updated supplied
-      (.Etempvar (temp endPointer) pointerType) = some (.Vptr result resultOfs) :=
-    CC.PTree.gss _ _ _
-  have cast : CC.Cop.semCast (.Vptr result resultOfs) pointerType pointerType supplied =
-      some (.Vptr result resultOfs) := rfl
-  have assigned : CC.doAssignLoc ge.genv_cenv pointerType supplied abi.block
-      (CC.Integers.Ptrofs.repr (offset endPointer)) .Full (.Vptr result resultOfs) = some after := by
-    cases endPointer <;> exact stored
-  have step : CC.Step2 ge
-      (.State procedure (assign endPointer) (.Kseq (next endPointer) k) (allocation m).1 updated supplied) CC.E0
-      (.State procedure .Sskip (.Kseq (next endPointer) k) (allocation m).1 updated after) := by
-    apply CC.doStep_sound
-    simp only [assign,CC.doStep,target,value,CC.typeof,cast,assigned]
-  have run : InternalRun ge 4
-      (.Returnstate (.Vptr result resultOfs) (callContinuation (m := m) endPointer le k) supplied)
-      (.State procedure (next endPointer) k (allocation m).1 updated after) := by
-    exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-      (.step trivial (CC.doStep_sound _ _ _ _ rfl)
-        (.step trivial step (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))))
+  have run := writeback_at (allocation m).1 abi.block abi.binding endPointer result resultOfs
+    supplied after stored le k
   exact ⟨after,run,stored,CC.Mem.load_store_same stored,
     (fun b different c o => CC.Mem.load_store_other stored c b o (.inl different)),
     FrameBelow.store abi.fresh stored,CC.Mem.store_access stored,CC.Mem.store_nextblock stored⟩
