@@ -87,4 +87,40 @@ theorem pointer_stuck (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.C
     Arm64CiliumCallerConfigHalfNumericPointer.pointer_add34_has_no_sum]
   rfl
 
+/-- The original pointer-valued unsigned-long ADD also has no relational
+Clight successor, for every trace and reached state. -/
+theorem pointer_no_step (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (block : CC.Block) (offset : CC.Integers.Ptrofs)
+    (lhs : le.get ___a64_alu_lhs__1 = some (.Vptr block offset))
+    (rhs : le.get ___a64_alu_rhs__1 = some (.Vlong 34))
+    (trace : CC.Trace) (next : CC.State) :
+    ¬ CC.Step2 world (.State procedure addition k e le memory) trace next := by
+  intro step
+  change CC.Step world (CC.FunctionEntry2 world) _ _ _ at step
+  rw [add_source] at step
+  cases step with
+  | set _ _ _ _ _ _ _ _ evaluated =>
+    cases evaluated with
+    | Ebinop _ _ _ _ _ _ _ left right operation =>
+      cases left with
+      | Etempvar _ _ _ observed =>
+        rw [lhs] at observed
+        cases observed
+        cases right with
+        | Etempvar _ _ _ observed =>
+          rw [rhs] at observed
+          cases observed
+          simp only [CC.typeof,
+            Arm64CiliumCallerConfigHalfNumericPointer.pointer_add34_has_no_sum] at operation
+          cases operation
+        | Elvalue _ _ _ _ _ location _ => cases location
+      | Elvalue _ _ _ _ _ location _ => cases location
+    | Elvalue _ _ _ _ _ location _ => cases location
+  | skip_or_continue_loop1 =>
+    rename_i impossible
+    rcases impossible with h | h <;> cases h
+  | skip_break_switch =>
+    rename_i impossible
+    rcases impossible with h | h <;> cases h
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextALU
