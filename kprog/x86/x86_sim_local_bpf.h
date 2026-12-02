@@ -679,6 +679,15 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
 	   X86_SIM_L_STACK_NUMERIC_BITS_INTO(__x86_stack_numeric_result, VALUE); \
 	   __x86_stack_numeric_result; })
 
+/* Only STACK values add the native entry base. Keep that addition inside
+ * its type arm; distributing it across the join adds zero to packet_end. */
+#if defined(__bpf__) || defined(__BPF__)
+#define X86_SIM_L_STACK_ADD_NATIVE_BASE(VALUE) \
+    asm volatile("%0 += %1" : "+r"(VALUE) : "r"(__x86_native_stack_base))
+#else
+#define X86_SIM_L_STACK_ADD_NATIVE_BASE(VALUE) ((VALUE) += __x86_native_stack_base)
+#endif
+
 #define X86_SIM_L_READ_REG_WIDTH_SHIFT_INTO(OUTPUT, REG, WIDTH, SRC_SHIFT) \
 do { \
     const __u8 __x86_rd_reg = (REG); \
@@ -688,12 +697,12 @@ do { \
     void *__x86_rd_ptr = X86_SIM_L_REG_VALUE(__x86_rd_reg); \
     __u64 __x86_rd_value = (__u64)(long)__x86_rd_ptr; \
     if (__x86_rd_reg == X86_RSP) \
-        __x86_rd_value += __x86_native_stack_base; \
+        X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_rd_value); \
     else { \
         __u8 __x86_rd_tag; \
         X86_SIM_L_REG_TAG_INTO(__x86_rd_tag, __x86_rd_reg); \
         if (__x86_rd_tag == X86_SIM_TAG_STACK) \
-            __x86_rd_value += __x86_native_stack_base; \
+            X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_rd_value); \
     } \
     (OUTPUT) = KPROG_X86_READ_REG_AT(__x86_rd_value, __x86_rd_width, __x86_rd_shift); \
 } while (0)
