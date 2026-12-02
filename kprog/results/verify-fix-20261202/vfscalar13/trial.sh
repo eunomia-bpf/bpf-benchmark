@@ -52,6 +52,7 @@ x86 B: preserve pushed pointer cells and optimize packed tag storage
 Design: a faithful ISA interpreter specialized to P produces B for the stock verifier (kprog/docs/design.md).
 PUSH and POP retain the existing pointer representative alongside the unchanged native bytes. Packed tags use ordinary local storage.
 MSG
-/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar13 "$R/production-message.txt" "${paths[@]}" "$D"
+mapfile -d "" receipt_paths < <(git ls-files -z --cached --others --exclude-standard -- "$D")
+/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar13 "$R/production-message.txt" "${paths[@]}" "${receipt_paths[@]}"
 changed=0
 echo committed > "$R/hunk-state.txt"

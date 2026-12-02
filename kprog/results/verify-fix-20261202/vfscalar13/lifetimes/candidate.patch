@@ -1,0 +1,52 @@
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 105836ae55..4e7e50f1b7 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -417,6 +417,9 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 else:
+                     opaque.pop(at + j, None)
+             pointers[at] = pointer
++            push_tags = loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0])
++            if stack_value_offsets is not None and size == 8 and push_tags & ~TAG_SCALAR:
++                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
+             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
+         elif op == 'pop':
+             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 1e4249280f..edf4330611 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -349,7 +349,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++#define X86_SIM_L_SV_DECLARE(I) void *X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+@@ -3037,15 +3037,24 @@ do { \
+ 			X86_SIM_L_STACK_WRITE(                            \
+ 				(__s64)(long)__x86_rsp.ptr,               \
+ 				__x86_l_pp_width, __x86_l_pp_value);      \
++            X86_SIM_L_STACK_VALUES_SAVE( \
++                X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width, \
++                (SRC)==X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(__x86_l_pp_value-__x86_native_stack_base)) : X86_SIM_L_READ_REG_PTR(SRC), \
++                (SRC)==X86_RSP ? X86_SIM_TAG_STACK : X86_SIM_L_REG_TAG(SRC)); \
+ 		} else {                                                  \
+ 			__u64 __x86_l_pp_value = X86_SIM_L_STACK_READ(    \
+ 				(__s64)(long)__x86_rsp.ptr,               \
+ 				__x86_l_pp_width);                        \
++            struct x86_sim_stack_value __x86_pp_saved=X86_SIM_L_STACK_VALUES_READ( \
++                X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width); \
+ 			__x86_rsp.ptr =                                   \
+ 				KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, __x86_l_pp_step); \
+             X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - __x86_l_pp_step);  \
+ 			X86_SIM_L_WRITE_REG_WIDTH((DST),                  \
+ 				__x86_l_pp_value, __x86_l_pp_width);      \
++            if (__x86_l_pp_width==X86_WIDTH_64 && (DST)!=X86_RSP && __x86_pp_saved.tag!=X86_SIM_TAG_SCALAR) \
++                X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_pp_saved.pointer, \
++                    __x86_pp_saved.tag==X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_pp_saved.tag); \
+ 		}                                                         \
+ 	} while (0)
+ 

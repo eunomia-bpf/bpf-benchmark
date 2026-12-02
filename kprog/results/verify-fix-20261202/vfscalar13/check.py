@@ -4,6 +4,10 @@ r=Path(os.environ.get('TRIAL_ROOT','/workspaces/kprog-raw/verify-fix-scalar13-20
 d=Path('kprog/results/verify-fix-20261202/vfscalar13')
 phase=sys.argv[1]
 before={x['run']+'-'+x['post']:x for x in csv.DictReader(open('kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv'),delimiter='\t') if x['entry']}
+prior=Path('kprog/results/verify-fix-20261202/vfsmall13/programs.tsv')
+if prior.is_file():
+    for row in csv.DictReader(prior.open(),delimiter='\t'):
+        if row['entry']:before[row['run']+'-'+row['post']]['status']=row['after_status']
 if phase=='counts':
     out=['app\tbefore_accepted\tafter_accepted\tprograms']
     for app in dict.fromkeys(v['app'] for v in before.values()):
