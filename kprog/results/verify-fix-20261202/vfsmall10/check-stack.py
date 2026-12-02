@@ -8,6 +8,12 @@ before=json.loads((b/'before.json').read_text())
 for f in (b/'verdicts').glob('*.json'):
  r=json.loads(f.read_text())
  if r['status']=='accepted' and r['key'] in before:before[r['key']]['status']='accepted'
+# A completed prior writer's receipt defines the parent's additional accepted set.
+prior=Path('kprog/results/verify-fix-20261202/vfscalar11/verdicts.tsv')
+if prior.is_file():
+ for r in csv.DictReader(prior.open(),delimiter='\t'):
+  k=r['run']+'-'+r['post']
+  if k in before and r['status']=='accepted':before[k]['status']='accepted'
 results={r[0]+'-'+r[2]:json.loads((p/'verdicts'/(r[0]+'-'+r[2]+'.json')).read_text()) for r in rows}
 lost=[k for k,r in results.items() if before[k]['status']=='accepted' and r['status']!='accepted']
 (p/(mode+'-lost.json')).write_text(json.dumps(lost,indent=2)+'\n')

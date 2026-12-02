@@ -12,7 +12,9 @@ physical sk field is at offset 24. skb-entry-abi.json records this correspondenc
 native-identities.json identifies both frozen native objects. Their refusal
 remains recorded. Correcting their native entry layout requires a P-side change.
 
-The event_execve B stack representation remains open. stack-liveness.json
+The six B stack-frame refusals include five Tracee programs and event_execve.
+The first affected program is kernel_write_magic_return, whose B is refused
+at offset -520. The event_execve B has a maximum direct stack offset of 3504. stack-liveness.json
 records the predecessor's compiler-product analysis. tagword.patch removes
 volatile storage from the auxiliary tag words and retains it for pointer
 representatives. The trial script generates the affected B and submits it to
@@ -20,3 +22,10 @@ the unchanged stock checker. A refusal restores the candidate before releasing
 the generator lock. Acceptance continues through its application and all
 recorded programs before a production commit. Raw outputs are written under
 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/.
+
+The inherited scalar-loop change completed all 388 per-program checks and was
+committed as 66570b3f89; its receipt is 178c9dc880. Its counts are OTel 6 to 7
+of 14; Tracee 17 of 167; Tetragon 17 of 117; BCC 20 of 25; Cilium 33 of 64;
+Katran 0 of 1. All 93 earlier accepted programs remain accepted, for 94 total.
+The actual wide continuation used up to eight generation workers on CPUs 8-15
+and two 2-vCPU, 4 GB guests with two concurrent loads each.

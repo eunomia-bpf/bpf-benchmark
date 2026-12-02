@@ -33,14 +33,14 @@ cp "$D/tagword.patch" "$V/applied.patch"
 patch -p1 < "$V/applied.patch"
 changed=1
 echo patched > "$V/hunk-state.txt"
-grep 'post-JnVyYp' "$B/requests.tsv" > "$V/requests.tsv"
+grep 'post-MtIuQx' "$B/requests.tsv" > "$V/requests.tsv"
 echo generation > "$V/phase"
-taskset -c 14,15 python3 "$B/generate.py" "$V/requests.tsv" "$V/gen" /var/tmp/kprog-tmp/vfsmall10-tagword 1 < /dev/null
+taskset -c 8-15 python3 "$B/generate.py" "$V/requests.tsv" "$V/gen" /var/tmp/kprog-tmp/vfsmall10-tagword 4 < /dev/null
 mkdir -p "$V/verdicts"
 echo check > "$V/phase"
 REQ="$V/requests.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=14,15 VCPUS=2 MEM=4G bash kprog/verify/run_guest.sh 1 "$V/gen" "$V/verdicts" > "$V/guest.log" 2>&1 < /dev/null
 python3 kprog/verify/groups.py "$V" "$V/verdicts" "$V/summary" "$V/gen" < /dev/null
-python3 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall9/frame.py "$V/gen/x86_kvm_corpus_20261201_164031_677736-post-JnVyYp/trusted_x86.bpf.o" > "$V/frame.json" < /dev/null
+python3 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall9/frame.py "$V/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o" > "$V/frame.json" < /dev/null
 if python3 - "$V" <<'PY'
 from pathlib import Path
 import json,sys

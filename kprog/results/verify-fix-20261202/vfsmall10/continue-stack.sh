@@ -6,11 +6,11 @@ V="$D/tagword-trial"
 B=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8
 cp "$V/requests.tsv" "$V/affected.tsv"
 cp "$B/requests.tsv" "$V/requests.tsv"
-grep "$(printf '\t')tetragon$(printf '\t')" "$V/requests.tsv" > "$V/tetragon.tsv"
-echo tetragon-generation > "$V/phase"
-taskset -c 8-15 python3 "$B/generate.py" "$V/tetragon.tsv" "$V/gen" /var/tmp/kprog-tmp/vfsmall10-tagword 4 < /dev/null
-REQ="$V/tetragon.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=14,15 VCPUS=2 MEM=4G bash kprog/verify/run_guest.sh 2 "$V/gen" "$V/verdicts" > "$V/tetragon-guest.log" 2>&1 < /dev/null
-python3 "$D/check-stack.py" tetragon < /dev/null
+grep "$(printf '\t')tracee$(printf '\t')" "$V/requests.tsv" > "$V/tracee.tsv"
+echo tracee-generation > "$V/phase"
+taskset -c 8-15 python3 "$B/generate.py" "$V/tracee.tsv" "$V/gen" /var/tmp/kprog-tmp/vfsmall10-tagword 4 < /dev/null
+REQ="$V/tracee.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=14,15 VCPUS=2 MEM=4G bash kprog/verify/run_guest.sh 2 "$V/gen" "$V/verdicts" > "$V/tracee-guest.log" 2>&1 < /dev/null
+python3 "$D/check-stack.py" tracee < /dev/null
 echo all-generation > "$V/phase"
 taskset -c 8-15 python3 "$B/generate.py" "$B/unique.tsv" "$V/gen" /var/tmp/kprog-tmp/vfsmall10-tagword 4 < /dev/null
 python3 "$D/alias-stack.py" < /dev/null

@@ -22,7 +22,7 @@ subprocess.run(['tar','-cf',str(out/'verifier-logs.tar'),'-C',str(p/'verdicts'),
 The auxiliary stack tag words use ordinary local values. Pointer representatives
 retain volatile storage. This changes the representation of metadata without
 changing architectural bytes, pointer tags, native P, or the stock checker.
-The affected event_execve program, its application, and all recorded programs
+The affected kernel_write_magic_return program, its application, and all recorded programs
 were checked in that order on newly generated B. counts.tsv records the retained
 before and after counts. The full checker logs are in verifier-logs.tar.
 source.txt and objects.tsv identify the source parent and generation binary.
@@ -30,7 +30,7 @@ The complete raw records and scripts are under
 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/.
 ''')
 message=p/'message.txt'
-message.write_text('x86 B: scalarize auxiliary stack tag words\n\nDesign: compilation pipeline step 2 in kprog/docs/design.md specializes the faithful interpreter to P and compiles B for the stock verifier. Auxiliary tag words retain their values without volatile storage. Per-program checks cover event_execve, its complete application, and all 388 recorded programs.\n')
+message.write_text('x86 B: scalarize auxiliary stack tag words\n\nDesign: compilation pipeline step 2 in kprog/docs/design.md specializes the faithful interpreter to P and compiles B for the stock verifier. Auxiliary tag words retain their values without volatile storage. Per-program checks cover kernel_write_magic_return, its complete application, and all 388 recorded programs.\n')
 subprocess.run(['git','status','--short','--branch','-uno'],check=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL)
 files=['kprog/x86/x86_sim_local_bpf.h']+[str(f) for f in sorted(out.iterdir()) if f.is_file()]
 subprocess.run(['/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','vfsmall10-stack',str(message),*files],check=True,stdin=subprocess.DEVNULL)
