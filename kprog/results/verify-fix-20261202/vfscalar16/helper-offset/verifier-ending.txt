@@ -1,0 +1,16 @@
+64937: (4f) r2 |= r7                  ; R2=0x9909999660000000 R7=0x900000000000000
+64938: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x9909999660000000 R10=fp0 fp-24=0x9909999660000000
+64939: (07) r0 += 3408                ; R0=scalar()
+64940: (65) if r0 s> 0xffffffff goto pc+23    ; R0=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+64941: (b7) r7 = 0                    ; R7=0
+64942: (a5) if r0 < 0x1000 goto pc+6          ; R0=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+64943: (18) r1 = 0xffff8ecb8a671f30   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+64945: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+64946: (57) r1 &= 1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+64947: (55) if r1 != 0x0 goto pc+1    ; R1=0
+64948: (79) r7 = *(u64 *)(r0 +0)
+R0 invalid mem access 'scalar'
+verification time 86486 usec
+stack depth 440
+processed 1796 insns (limit 16777216) max_states_per_insn 0 total_states 93 peak_states 93 mark_read 0
+

@@ -1,0 +1,9 @@
+patching file kprog/x86/x86_sim_local_bpf.h
+patching file kprog/x86/micro-prog/x86_abi.py
+1 1 x86_kvm_corpus_20261201_164031_677736-post-6yvtCV generated
+generic_kprobe_process_event refused refused
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/results/verify-fix-20261202/vfscalar16/check.py", line 15, in <module>
+    if phase=='affected':assert all(x['status']=='accepted' for x in out),'Affected programs retain a refusal'
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Affected programs retain a refusal
