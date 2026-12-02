@@ -66,13 +66,13 @@ int main(void)
     c = READ(17);
     CHECK(c.tag == X86_SIM_TAG_SCALAR);
 
-    /* A scalar tag is never saved; a narrow width is not saved. */
+    /* A scalar save retains its value; a narrow save leaves that full word. */
     SAVE(1, &target[0], X86_SIM_TAG_SCALAR);
     a = READ(1);
-    CHECK(a.tag == X86_SIM_TAG_SCALAR);
+    CHECK(a.tag == X86_SIM_TAG_SPILLED_SCALAR && a.pointer == &target[0]);
     X86_SIM_L_STACK_VALUES_SAVE(1U * 8U, X86_WIDTH_32, &target[0], X86_SIM_TAG_MAP_VALUE);
     a = READ(1);
-    CHECK(a.tag == X86_SIM_TAG_SCALAR);
+    CHECK(a.tag == X86_SIM_TAG_SPILLED_SCALAR && a.pointer == &target[0]);
 
     /* Every tag value up to the largest round-trips through its nibble. */
     for (unsigned tag = 1; tag <= X86_SIM_TAG_CODE; ++tag) {
