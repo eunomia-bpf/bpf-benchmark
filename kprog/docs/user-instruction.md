@@ -521,3 +521,6 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-02T23:3xZ (operator): "干嘛不是用 subagent? 现在干嘛?"
 
 - 2026-12-02T23:4xZ (operator): "改派 vfscalar24 接手 x86??? 发现问题能不能不要排队, 也不要lane, 一个负责处理一个任务"
+
+- 2026-12-03T23:4xZ (operator): "做好了就派去做下一个"
+- 2026-12-03T23:4xZ (operator, after quoting the coordinator's 23:3xZ lines on the one exclusive generator window, armfix4 holding it 26 minutes, five windows waiting and the e38ac0620c check at 165/268): "不是说可以不同的工作树, 但是每隔工作树的 ttl 不能超过 3h? 可以并行去做 verify 的测试吧?"
