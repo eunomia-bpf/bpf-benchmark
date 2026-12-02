@@ -45,13 +45,13 @@ def one(row, out, scratch):
     except Exception:
         pass
     g = work / 'generated'
-    for name in ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o', 'trusted_x86.proof.o', 'artifacts.json'):
+    for name in ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o', 'trusted_arm64.proof.o' if ARM else 'trusted_x86.proof.o', 'artifacts.json'):
         if status == 'generated' and (g / name).is_file(): shutil.copyfile(g / name, dst / name)
     for name in ('generation.log', 'cache.json'):
         if (work / name).is_file(): shutil.copyfile(work / name, dst / name)
     if status == 'generated':
         art = json.loads((dst / 'artifacts.json').read_text())
-        art['native_proof_object'] = str(dst / 'trusted_x86.proof.o')
+        art['native_proof_object'] = str(dst / ('trusted_arm64.proof.o' if ARM else 'trusted_x86.proof.o'))
         art['simulator_object'] = str(dst / ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o'))
         (dst / 'artifacts.json').write_text(json.dumps(art))
     err = error.strip().splitlines()
