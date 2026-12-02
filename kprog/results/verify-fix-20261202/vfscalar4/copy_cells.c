@@ -2,7 +2,7 @@
 #define X86_SIM_USE_STATE_STRUCT
 #define X86_SIM_ENABLE_STACK 1
 #include "x86_sim_local_bpf.h"
-#include "../../../../../kprog/formal/oracles/x86_no_helpers_host.h"
+#include "../formal/oracles/x86_no_helpers_host.h"
 #include <stdio.h>
 #include <string.h>
 
