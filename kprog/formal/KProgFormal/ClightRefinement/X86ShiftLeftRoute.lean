@@ -17,7 +17,7 @@ private structure Pieces where
   innerExit : CC.Stmt
   outerExit : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG.fn_body with
   | (.Sloop (.Ssequence initialWidth (.Sloop (.Ssequence p0 (.Ssequence p1 (.Ssequence p2 (.Ssequence p3 (.Ssequence p4 (.Ssequence p5 (.Ssequence p6 (.Ssequence p7 selected)))))))) innerExit)) outerExit) => ⟨initialWidth, p0, p1, p2, p3, p4, p5, p6, p7, selected, innerExit, outerExit⟩
   | _ => ⟨.Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Sskip⟩
@@ -28,7 +28,7 @@ private structure Gates where
   adcTest : CC.Expr
   adcBody : CC.Stmt
 
-private def gates : Gates :=
+private noncomputable def gates : Gates :=
   match pieces.dispatch with
   | .Sifthenelse a b (.Sifthenelse c d _) => ⟨a, b, c, d⟩
   | _ => ⟨.Econst_int (0#32) CC.tint, .Sskip, .Econst_int (0#32) CC.tint, .Sskip⟩
@@ -38,20 +38,20 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_alu_reg_route_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def sbbTest : CC.Expr := by run_tac cachePart (← `(gates.sbbTest))
-private def sbbBody : CC.Stmt := by run_tac cachePart (← `(gates.sbbBody))
-private def adcTest : CC.Expr := by run_tac cachePart (← `(gates.adcTest))
-private def adcBody : CC.Stmt := by run_tac cachePart (← `(gates.adcBody))
+private noncomputable def sbbTest : CC.Expr := by run_tac cachePart (← `(gates.sbbTest))
+private noncomputable def sbbBody : CC.Stmt := by run_tac cachePart (← `(gates.sbbBody))
+private noncomputable def adcTest : CC.Expr := by run_tac cachePart (← `(gates.adcTest))
+private noncomputable def adcBody : CC.Stmt := by run_tac cachePart (← `(gates.adcBody))
 
-def flags : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
+noncomputable def flags : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116
 
-private def adcGate : CC.Stmt :=
+private noncomputable def adcGate : CC.Stmt :=
   .Sifthenelse adcTest adcBody
     (.Ssequence X86ShiftLeftSite.statement flags)
 
-def dispatch : CC.Stmt := .Sifthenelse sbbTest sbbBody adcGate
+noncomputable def dispatch : CC.Stmt := .Sifthenelse sbbTest sbbBody adcGate
 
-def body : CC.Stmt :=
+noncomputable def body : CC.Stmt :=
   .Sloop (.Ssequence pieces.initialWidth
     (.Sloop ([pieces.p0, pieces.p1, pieces.p2, pieces.p3, pieces.p4, pieces.p5, pieces.p6, pieces.p7].foldr .Ssequence dispatch)
       pieces.innerExit)) pieces.outerExit
