@@ -11,7 +11,7 @@ open Arm64ProducerGprInputs (inputRegister ProviderAt)
 open Arm64Producer (tableCellName tableCellType)
 
 /-- The continuation carries the actual function, local environment and temps. -/
-def continuation (i : Fin 31) (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (i : Fin 31) (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   let d := declaration i
   .Kcall (some d.inputTemp) Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1 le
     (.Kseq d.setValue (.Kseq d.storeValue (.Kseq (.Ssequence d.storeTag d.rest) k)))
