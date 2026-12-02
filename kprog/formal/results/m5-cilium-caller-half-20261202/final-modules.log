@@ -1,0 +1,1453 @@
+ℹ [1/2] Ran KProgFormal/clightSources
+info: stdout:
+make KProgFormal/Clight/Arm64CiliumCaller.lean KProgFormal/Clight/Arm64Access.lean KProgFormal/Clight/Arm64Address.lean KProgFormal/Clight/Arm64Addressing.lean KProgFormal/Clight/Arm64Entry.lean KProgFormal/Clight/Arm64Numeric.lean KProgFormal/Clight/Arm64PayloadProfile.lean KProgFormal/Clight/Arm64Program.lean KProgFormal/Clight/Arm64ProgramContext.lean KProgFormal/Clight/Arm64ProgramFixture.lean KProgFormal/Clight/Arm64Stack.lean KProgFormal/Clight/X86Context.lean KProgFormal/Clight/X86ContextSkb.lean KProgFormal/Clight/X86ContextXdp.lean KProgFormal/Clight/X86Helpers.lean KProgFormal/Clight/X86Inline.lean KProgFormal/Clight/X86Memory.lean KProgFormal/Clight/X86Numeric.lean KProgFormal/Clight/X86Pointer.lean KProgFormal/Clight/X86ProgramProfile.lean KProgFormal/Clight/X86ReadonlyProfile.lean KProgFormal/Clight/X86StackProfile200.lean KProgFormal/Clight/X86StackProfile376.lean KProgFormal/Clight/X86TetragonWake.lean
+make[1]: Entering directory '/workspaces/repository/kprog/formal'
+make[1]: 'KProgFormal/Clight/Arm64CiliumCaller.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Access.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Address.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Addressing.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Entry.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Numeric.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64PayloadProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Program.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramContext.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramFixture.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Stack.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Context.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextSkb.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextXdp.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Helpers.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Inline.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Memory.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Numeric.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Pointer.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ProgramProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ReadonlyProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86StackProfile200.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86StackProfile376.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86TetragonWake.lean' is up to date.
+make[1]: Leaving directory '/workspaces/repository/kprog/formal'
+⚠ [11/17] Replayed CCLib.Memory
+warning: CCLib/Memory.lean:242:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [15/17] Replayed CCLib.Events
+warning: CCLib/Events.lean:294:39: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [17/83] Replayed CCLib.ClightExec
+warning: CCLib/ClightExec.lean:383:11: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CCLib/ClightExec.lean:383:33: Variable name `le` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _le
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18/83] Replayed CCLib.ClightExecSound
+warning: CCLib/ClightExecSound.lean:337:43: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CCLib/ClightExecSound.lean:341:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [20/83] Replayed CCLib.MemdataLemmas
+warning: CCLib/MemdataLemmas.lean:164:24: This simp argument is unused:
+  projBytes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/MemdataLemmas.lean:169:21: This simp argument is unused:
+  projBytes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [injValueRec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [21/83] Replayed CCLib.MemoryLemmas
+warning: CCLib/MemoryLemmas.lean:196:13: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CCLib/MemoryLemmas.lean:249:15: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [23/83] Replayed CCLib.SepLogic
+warning: CCLib/SepLogic.lean:39:33: entails does not have a doc string
+warning: CCLib/SepLogic.lean:292:13: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [25/83] Replayed CCLib.HoareArray
+warning: CCLib/HoareArray.lean:114:77: This simp argument is unused:
+  Integers.Int.ltu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/HoareArray.lean:118:78: This simp argument is unused:
+  Integers.Int.ltu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/HoareArray.lean:122:61: This simp argument is unused:
+  Integers.Int.lt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.ltu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [26/83] Replayed CCLib.SepHoare
+warning: CCLib/SepHoare.lean:480:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [27/83] Replayed CCLib.Funspec
+warning: CCLib/Funspec.lean:257:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:280:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:399:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:409:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:516:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:527:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:549:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:559:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:817:14: This simp argument is unused:
+  List.getElem?_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [29/83] Replayed CCLib.HoareLong
+warning: CCLib/HoareLong.lean:345:44: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [32/83] Replayed CCLib.Aggregate
+warning: CCLib/Aggregate.lean:295:45: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [34/83] Replayed CCLib.Locals
+warning: CCLib/Locals.lean:355:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Locals.lean:358:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Locals.lean:361:65: This simp argument is unused:
+  PTree.get
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMap.get, ZMap.init, PMap.get, PMap.init, PTree.empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [80/83] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopy
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:46: This simp argument is unused:
+  CC.tulong
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:75: This simp argument is unused:
+  CC.alignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.Archi.ptr64, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:86: This simp argument is unused:
+  CC.Archi.ptr64
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:153:4: This simp argument is unused:
+  CC.Integers.Int64.unsigned
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:4: This simp argument is unused:
+  BitVec.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:20: This simp argument is unused:
+  BitVec.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:44: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [139/193] Replayed Arm.Insts.DPSFP.Advanced_simd_three_same
+warning: Arm/Insts/DPSFP/Advanced_simd_three_same.lean:124:3: Variable name `h_no_err` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_no_err
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [162/193] Replayed X86.Value
+warning: X86/Value.lean:240:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: X86/Value.lean:242:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: X86/Value.lean:250:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: X86/Value.lean:252:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: X86/Value.lean:266:10: This simp argument is unused:
+  writeView_getLsbD_b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [writeView_getLsbD_w, writeView_q, hi, hj, hk, writeView, Nat.not_lt.mpr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Value.lean:266:31: This simp argument is unused:
+  writeView_getLsbD_w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [writeView_getLsbD_b, writeView_q, hi, hj, hk, writeView, Nat.not_lt.mpr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Value.lean:266:52: This simp argument is unused:
+  writeView_q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [writeView_getLsbD_b, writeView_getLsbD_w, hi, hj, hk, writeView, Nat.not_lt.mpr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [167/193] Replayed X86.Syntax
+warning: X86/Syntax.lean:1408:12: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1409:13: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1410:15: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1411:16: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1521:12: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1521:28: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1521:46: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1521:65: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1930:10: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:1931:11: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:3015:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3019:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3023:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3027:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3031:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3035:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3039:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3043:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3047:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3051:43: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3055:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3059:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3064:42: This simp argument is unused:
+  opOperands
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Operand.locked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: X86/Syntax.lean:3074:10: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Syntax.lean:3074:24: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+⚠ [170/193] Replayed X86.Semantics
+warning: X86/Semantics.lean:468:15: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1403:12: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1404:13: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1405:15: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1407:16: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1514:10: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+warning: X86/Semantics.lean:1515:11: Local variable 'w' resembles constructor 'X86.VAbsW.w' - write '.w' (with a dot) or 'X86.VAbsW.w' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+⚠ [172/193] Replayed KProgFormal.Reference.X86
+warning: KProgFormal/Reference/X86.lean:1022:18: This simp argument is unused:
+  scalarDestination
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, Except.bind, Except.pure, Bind.bind, Pure.pure, Except.instMonad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1023:26: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, scalarDestination, Except.bind, Except.pure, Bind.bind, Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1031:18: This simp argument is unused:
+  scalarDestination
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, Except.bind, Except.pure, Bind.bind, Pure.pure, Except.instMonad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1032:26: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, scalarDestination, Except.bind, Except.pure, Bind.bind, Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1041:48: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, signedDisplacement, fallthrough, Except.bind, Except.pure, Bind.bind,
+    Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1049:48: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, Except.bind,
+    Except.pure, Bind.bind, Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1055:47: This simp argument is unused:
+  addressParts
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, signedDisplacement, registerCode, scalarWidth, scalarSlice,
+    scalarDestination, integerBinary, Except.bind, Except.pure, Bind.bind, Pure.pure, Except.instMonad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1057:48: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarDestination, integerBinary, Except.bind, Except.pure, Bind.bind, Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1076:30: This simp argument is unused:
+  scalarSource
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarDestination, ScalarWidth.bytes, ScalarWidth.bits, fallthrough, List.range'_succ, Except.bind,
+    Except.pure, Bind.bind, Pure.pure, Except.instMonad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1076:79: This simp argument is unused:
+  ScalarWidth.bits
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, scalarDestination, ScalarWidth.bytes, fallthrough, List.range'_succ, Except.bind,
+    Except.pure, Bind.bind, Pure.pure, Except.instMonad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/Reference/X86.lean:1078:50: This simp argument is unused:
+  Except.instMonad
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [decode, prefixes, byteAt, operand, addressParts, signedDisplacement, registerCode, scalarWidth,
+    scalarSlice, scalarSource, scalarDestination, ScalarWidth.bytes, ScalarWidth.bits, fallthrough, List.range'_succ,
+    Except.bind, Except.pure, Bind.bind, Pure.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KProgFormal/Reference/X86.lean:1105:0: 'KProgFormal.Reference.X86.ud2_decodes' depends on axioms: [propext, Quot.sound]
+⚠ [181/193] Replayed KProgFormal.ClightRefinement.Arm64OriginCache
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:105:42: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.lvalOfField,
+    CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.1,
+    offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation, CC.Cop.semNotbool,
+    CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool,
+    CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr, ct1, ct2, rt2,
+    ids.symm, cr.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:109:43: This simp argument is unused:
+  CC.Cop.castIntInt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Val.ofBool,
+    CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr, ct1, ct2, rt2,
+    ids.symm, cr.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:113:49: This simp argument is unused:
+  ids
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, cr, ct1,
+    ct2, rt2, ids.symm, cr.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:113:68: This simp argument is unused:
+  rt2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr,
+    ct1, ct2, ids.symm, cr.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:114:6: This simp argument is unused:
+  ids.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr,
+    ct1, ct2, rt2, cr.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:114:16: This simp argument is unused:
+  cr.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr,
+    ct1, ct2, rt2, ids.symm, ct1.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:114:25: This simp argument is unused:
+  ct1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr,
+    ct1, ct2, rt2, ids.symm, cr.symm, ct2.symm, rt2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:114:45: This simp argument is unused:
+  rt2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
+    coordinates_binding, offsets.1, offsets.2.1, offsets.2.2.1, offsets.2.2.2, hvalid, hbase, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar,
+    CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, CC.PTree.gso, ids, cr,
+    ct1, ct2, rt2, ids.symm, cr.symm, ct1.symm, ct2.symm, hz, empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:254:27: This simp argument is unused:
+  CC.PTree.gso
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, cr, ct1, ct2, ct2.symm,
+    CC.doEvalExpr, CC.doEvalLvalue, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar, CC.doDerefLoc, CC.typeof,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.2.2.1, offsets.2.2.2, cold,
+    input_binding.1, input_binding.2, CC.Genv.findFunct, CC.typeOfFundef, inputFunction, inputEF, CC.Integers.Ptrofs.eq,
+    CC.Integers.Ptrofs.zero, CC.Cop.classifyFun, CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal,
+    CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.emptyEnv, CC.E0, CC.Eapp, inputContinuation, coldTemps, coldParts, coldStackParts, coldReturnParts,
+    inputKind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:254:55: This simp argument is unused:
+  ct2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.PTree.gso, cr, ct1, ct2,
+    CC.doEvalExpr, CC.doEvalLvalue, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar, CC.doDerefLoc, CC.typeof,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.2.2.1, offsets.2.2.2, cold,
+    input_binding.1, input_binding.2, CC.Genv.findFunct, CC.typeOfFundef, inputFunction, inputEF, CC.Integers.Ptrofs.eq,
+    CC.Integers.Ptrofs.zero, CC.Cop.classifyFun, CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal,
+    CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.emptyEnv, CC.E0, CC.Eapp, inputContinuation, coldTemps, coldParts, coldStackParts, coldReturnParts,
+    inputKind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:255:21: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reader, steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    Arm64Address.f_kprog_arm64_stack_base, Arm64Address.f_kprog_arm64_return_base, CC.listNorepet, CC.varNames,
+    CC.listDisjoint, CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.PTree.gso, cr, ct1, ct2,
+    ct2.symm, CC.doEvalExpr, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar, CC.doDerefLoc, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.2.2.1, offsets.2.2.2, cold,
+    input_binding.1, input_binding.2, CC.Genv.findFunct, CC.typeOfFundef, inputFunction, inputEF, CC.Integers.Ptrofs.eq,
+    CC.Integers.Ptrofs.zero, CC.Cop.classifyFun, CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal,
+    CC.Cop.classifyBool, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.emptyEnv, CC.E0, CC.Eapp, inputContinuation, coldTemps, coldParts, coldStackParts, coldReturnParts,
+    inputKind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:403:47: This simp argument is unused:
+  CC.Integers.Int.eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.MI.eq, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.zero, CC.Integers.MI.zero, hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:404:19: This simp argument is unused:
+  CC.Val.Vtrue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Val.ofBool, CC.Val.Vfalse, CC.Integers.Int.zero, CC.Integers.MI.zero, hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:446:20: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop, step_skip_seq,
+    step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts, return_type,
+    tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:36: This simp argument is unused:
+  mat_value_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates,
+    stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:62: This simp argument is unused:
+  mat_tag_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, tag_ne_coordinates, value_ne_coordinates,
+    stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:86: This simp argument is unused:
+  tag_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, value_ne_coordinates,
+    stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:106: This simp argument is unused:
+  value_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:128: This simp argument is unused:
+  stack_valid_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:156: This simp argument is unused:
+  return_valid_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:185: This simp argument is unused:
+  stack_valid_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, return_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:211: This simp argument is unused:
+  return_valid_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:238: This simp argument is unused:
+  stack_base_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:263: This simp argument is unused:
+  return_base_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:450:404: This simp argument is unused:
+  tagCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:455:4: This simp argument is unused:
+  CC.Val.ofBool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:455:19: This simp argument is unused:
+  CC.Val.Vtrue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:455:33: This simp argument is unused:
+  CC.Val.Vfalse
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Integers.Int.eq, CC.Integers.MI.eq,
+    CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:456:43: This simp argument is unused:
+  CC.Integers.Int.cmpu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:456:65: This simp argument is unused:
+  CC.Integers.MI.cmpu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:457:26: This simp argument is unused:
+  CC.Integers.Int.one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.MI.zero,
+    CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:457:68: This simp argument is unused:
+  CC.Integers.MI.one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:460:20: This simp argument is unused:
+  notStack
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notReturn, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:460:30: This simp argument is unused:
+  notReturn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.Cop.boolVal, CC.Cop.classifyBool, cmpStack, cmpReturn, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.tuchar, CC.tint, CC.tuint,
+    CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, notStack, empty, valueCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:486:22: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, materializeSteps, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField,
+    CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.1,
+    offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
+    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool,
+    CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:490:158: This simp argument is unused:
+  return_valid_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:490:213: This simp argument is unused:
+  return_valid_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:490:265: This simp argument is unused:
+  return_base_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:490:313: This simp argument is unused:
+  narrow_mask
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso,
+    CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:490:406: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
+    CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:492:61: This simp argument is unused:
+  tagCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
+    CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.1, offsets.2.2.1, hv, hb,
+    CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:508:24: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, materializeSteps, steps, InternalPath, InternalState, step_materialize, step_seq, step_loop,
+    step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts,
+    return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates,
+    value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value,
+    return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField,
+    CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding,
+    offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal,
+    CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd,
+    CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq,
+    CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu, CC.Integers.Int.zero, CC.Integers.Int.one,
+    CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr, CC.Integers.MI.repr, CC.Integers.Int64.add,
+    CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0,
+    CC.Eapp, nonzero, empty, Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:512:132: This simp argument is unused:
+  stack_valid_ne_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, return_valid_ne_coordinates,
+    stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:512:189: This simp argument is unused:
+  stack_valid_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:512:242: This simp argument is unused:
+  stack_base_ne_mat_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, return_base_ne_mat_value,
+    mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:512:315: This simp argument is unused:
+  narrow_mask
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso,
+    CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:512:408: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
+    CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast, CC.Cop.semUnaryOperation,
+    CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64OriginCache.lean:514:65: This simp argument is unused:
+  tagCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [↓reduceIte, ↓reduceDIte, materializeSteps, steps, InternalPath, InternalState, step_materialize,
+    step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if, step_return,
+    materializeTemps, bodyParts, return_type, tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates,
+    mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates,
+    return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value,
+    return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
+    CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.accessMode, coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb,
+    CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.semBinaryOperation,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
+    CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one, CC.Integers.Int.repr,
+    CC.Integers.MI.repr, CC.Integers.Int64.add, CC.Integers.MI.add, CC.tuchar, CC.tint, CC.tuint, CC.tulong,
+    CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, nonzero, empty,
+    Reference.Provenance.AArch64.materialize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [187/193] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataPointer
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean:74:13: This simp argument is unused:
+  tableExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CC.doEvalExpr, CC.lvalOfVar, binding, ite_true, reg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean:82:13: This simp argument is unused:
+  valueExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CC.doEvalExpr, read, CC.doDerefLoc, CC.accessMode, CC.typeof, CC.lvalOfField, cell_lookup,
+    pointer_layout]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [188/193] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopyRead
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean:72:16: This simp argument is unused:
+  CC.PTree.gss
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [source.1, source.2.1, source.2.2, steps, InternalPath, InternalState, CC.doStep,
+    read_value world effect lo hi low high e binding,
+    extend_value world e (le.set _t'13036 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _), resultEnv,
+    CC.E0, CC.Eapp, List.nil_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [192/193] Built KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer (4.1s)
+✔ [193/193] Built KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfResultTag (18s)
+Build completed successfully (193 jobs).

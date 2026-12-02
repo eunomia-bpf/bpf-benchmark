@@ -27,4 +27,23 @@ theorem numeric_memcpy_impossible (ge : CC.Senv) (dst : CC.Block) (address : Bit
   intro call
   cases call
 
+
+/-- The following label34 ADD uses unsigned-long arithmetic. A pointer-valued
+left operand has no result in that imported arithmetic relation. -/
+theorem pointer_add34_has_no_sum (cenv : CC.CompositeEnv) (b : CC.Block)
+    (ofs : CC.Integers.Ptrofs) (memory : CC.Mem) :
+    CC.Cop.semBinaryOperation cenv .Oadd (.Vptr b ofs) CC.tulong (.Vlong 34) CC.tulong memory = none := by
+  simp [CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+    CC.tulong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64]
+
+/-- Numeric X9 values execute the following unsigned-long ADD by 34. -/
+theorem numeric_add34 (cenv : CC.CompositeEnv) (x : BitVec 64) (memory : CC.Mem) :
+    CC.Cop.semBinaryOperation cenv .Oadd (.Vlong x) CC.tulong (.Vlong 34) CC.tulong memory =
+      some (.Vlong (x + 34)) := by
+  simp [CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+    CC.tulong,CC.typeconv,CC.removeAttributes,CC.tattr]
+  rfl
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer
