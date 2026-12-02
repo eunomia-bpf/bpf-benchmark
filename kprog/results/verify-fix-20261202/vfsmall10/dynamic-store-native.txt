@@ -1,0 +1,34 @@
+
+/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <kernel_write_magic_return>:
+    2c6c: 48 8b 8c 24 20 01 00 00      	mov	rcx, qword ptr [rsp + 0x120]
+    2c74: 89 ce                        	mov	esi, ecx
+    2c76: 83 f9 20                     	cmp	ecx, 0x20
+    2c79: 72 05                        	jb	0x2c80 <kernel_write_magic_return+0x2c80>
+    2c7b: be 20 00 00 00               	mov	esi, 0x20
+    2c80: 4d 85 e4                     	test	r12, r12
+    2c83: 78 1e                        	js	0x2ca3 <kernel_write_magic_return+0x2ca3>
+    2c85: 48 8d bc 24 00 01 00 00      	lea	rdi, [rsp + 0x100]
+    2c8d: 4c 89 e2                     	mov	rdx, r12
+    2c90: e8 2d 37 00 00               	call	0x63c2 <kernel_write_magic_return+0x63c2>
+    2c95: 85 ed                        	test	ebp, ebp
+    2c97: 4c 8b 74 24 18               	mov	r14, qword ptr [rsp + 0x18]
+    2c9c: 75 60                        	jne	0x2cfe <kernel_write_magic_return+0x2cfe>
+    2c9e: e9 2d 02 00 00               	jmp	0x2ed0 <kernel_write_magic_return+0x2ed0>
+    2ca3: 4d 85 e4                     	test	r12, r12
+    2ca6: 0f 89 9e 00 00 00            	jns	0x2d4a <kernel_write_magic_return+0x2d4a>
+    2cac: 31 c0                        	xor	eax, eax
+    2cae: 83 f9 08                     	cmp	ecx, 0x8
+    2cb1: 72 20                        	jb	0x2cd3 <kernel_write_magic_return+0x2cd3>
+    2cb3: 89 f1                        	mov	ecx, esi
+    2cb5: 31 c0                        	xor	eax, eax
+    2cb7: 48 89 c2                     	mov	rdx, rax
+    2cba: 49 8b 04 04                  	mov	rax, qword ptr [r12 + rax]
+    2cbe: 48 89 84 14 00 01 00 00      	mov	qword ptr [rsp + rdx + 0x100], rax
+    2cc6: 48 8d 42 08                  	lea	rax, [rdx + 0x8]
+    2cca: 48 83 c2 10                  	add	rdx, 0x10
+    2cce: 48 39 ca                     	cmp	rdx, rcx
+    2cd1: 76 e4                        	jbe	0x2cb7 <kernel_write_magic_return+0x2cb7>

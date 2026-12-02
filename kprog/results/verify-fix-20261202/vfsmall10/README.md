@@ -49,3 +49,9 @@ The pointer-declaration-and-binding trial remained refused at stack offset
 pointer-consistent-result/ retains its new-B result and complete checker log.
 The read-only offset-origin diagnostic uses the retained native proof object
 to trace why the existing specialization enumerates every auxiliary stack cell.
+
+The offset-origin trace identifies one unknown destination: native PC 0x2cbe,
+mov [rsp + rdx + 0x100], rax. The retained native window shows its copy loop
+and the existing clamp to 32 bytes. offset-origin.json retains all enumeration
+causes. The next candidate uses ordinary pointer cells and tag words through
+matching instruction bindings so their complete auxiliary state can scalarize.

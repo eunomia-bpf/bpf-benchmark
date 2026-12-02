@@ -2,7 +2,7 @@
 set -euo pipefail
 cd /workspaces/repository
 D=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10
-V="$D/pointer-consistent"
+V="$D/ordinary-stack"
 B=/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8
 L=/workspaces/.agent-state/kprog-lanes/locks
 mkdir -p "$V"
