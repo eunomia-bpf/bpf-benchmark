@@ -23,3 +23,16 @@ Their P calls bpf_get_current_task, adds 0xd50 and directly reads the result;
 the stock helper prototype returns RET_INTEGER. The native read remains a
 recorded refusal. The filter_arg requests retain the auxiliary-frame
 refusals recorded by vfscalar13.
+
+## Dependency state
+
+queue-state.txt records the inherited context job (PID 99184) waiting for
+its exclusive generator window at 2026-12-02T18:01Z. vfsmall16's stack job
+(PID 97597) is in affected-generation; its whole_word_spills child is PID
+103217. The context job's log and phase are under
+/workspaces/kprog-raw/verify-fix-scalar16-context-20261202. Its committed
+context-window.sh owns its generate, check and commit-or-remove sequence.
+This task leaves those processes running. There is no new stock-verifier
+verdict or production hunk from this task. filter_arg's retry depends on
+the frame work being committed. Next: consume the context job's terminal
+records, then retry filter_arg after that dependency is committed.

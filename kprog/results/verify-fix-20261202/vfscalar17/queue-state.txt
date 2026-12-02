@@ -1,0 +1,12 @@
+observed_utc=2026-12-02T18:01:43Z
+context_phase=waiting
+frame_phase=affected-generation
+committed_head=c76f004a5896512d21d756782a91faad61df7e3b
+verification_tool_commit=8991e944c9c63730bac0b60e84d43ad8ffc7a415
+    PID    PPID     ELAPSED     TIME STAT   RSS COMMAND
+  97597       1       22:49 00:00:00 Ss    3656 bash /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/stack-window.sh
+  98463   97597       22:21 00:00:00 Sl   18848 python3 /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/../vfsmall8/generate.py /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime/requests.tsv /workspaces/kprog-raw/verify-fix-small-20261202/vfsmall16/scalar-lifetime/gen /var/tmp/kprog-tmp/vfsmall16-stack 2
+  99184       1       21:44 00:00:00 Ss    3632 bash kprog/results/verify-fix-20261202/vfscalar16/context-window.sh
+ 103217  101300       16:56 00:16:55 R    1136372 /usr/bin/python3 /workspaces/repository/kprog/x86/whole_word_spills.py /var/tmp/kprog-tmp/vfsmall16-stack/x86_kvm_corpus_20261201_164031_677736-post-JnVyYp/cache/.build-2305ad0401b22f64afa61bc111aecb5f7b81e1b2bf78b4ae02d6c2ee7c364198-1j23scbt/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/vfsmall16-stack/x86_kvm_corpus_20261201_164031_677736-post-JnVyYp/cache/.build-2305ad0401b22f64afa61bc111aecb5f7b81e1b2bf78b4ae02d6c2ee7c364198-1j23scbt/generated/trusted_x86.bpf.packed.mir
+/workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar16
+/workspaces/.agent-state/kprog-lanes/locks/generator.want.vfsmall16
