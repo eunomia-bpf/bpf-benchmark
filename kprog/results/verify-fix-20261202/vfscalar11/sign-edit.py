@@ -50,5 +50,5 @@ assert s.count(anchor)==1
 s=s.replace(anchor,anchor+'\n  unsigned map_signs=canonical_map_lookup_sign_tests(*module);')
 anchor='  errs()<<"native SKB packet endpoints canonicalized="<<packet_ends'
 assert s.count(anchor)==1
-s=s.replace(anchor,'  errs()<<"map lookup sign predicates canonicalized="<<map_signs<<"\n";\n'+anchor)
+s=s.replace(anchor,'  errs()<<"map lookup sign predicates canonicalized="<<map_signs<<"'+chr(92)+'n";'+chr(10)+anchor)
 p.write_text(s)
