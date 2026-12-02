@@ -1,0 +1,46 @@
+{
+  "before": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "prog_type": "6",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "6011: (79) r1 = *(u64 *)(r10 -208)"
+  },
+  "after": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "prog_type": "6",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "math between map_value pointer and register with unbounded min value is not allowed",
+    "insn": "29099: (0f) r3 += r2",
+    "register_state": "R2=map_value(map=vip_map,ks=20,vs=8) R10=fp0 fp-288=map_value(map=vip_map,ks=20,vs=8)",
+    "load_error": "refused: service simulator verification failed before native compilation: Invalid argument"
+  },
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "status": "generated",
+    "seconds": 20.3,
+    "source_commit": "afcf5a63171e508fc0c4d001bb5fe969e821d492",
+    "source_diff": " 2 files changed, 33 insertions(+), 6 deletions(-)",
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "afcf5a63171e508fc0c4d001bb5fe969e821d492",
+    "source_diff_end": " 2 files changed, 33 insertions(+), 6 deletions(-)",
+    "attempt": 1
+  },
+  "objects": {
+    "trusted_x86.proof.o": "0b22964597b5243534fa7c32bc731eca43ae578b8f32e090bafcc2c9ec171282",
+    "trusted_x86.bpf.o": "15ae5b9b7475dfded299c37489bdf33bfc8e243e7495ec39d353ab5951ae29fe"
+  },
+  "verification_tool": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f"
+}
