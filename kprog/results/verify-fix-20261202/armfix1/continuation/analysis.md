@@ -1,0 +1,11 @@
+# Retained arm64 lowering evidence
+
+The baseline in `../before.tsv` has Tetragon 49/114, Cilium 10/27, OTel 4/6, BCC 22/23, Katran 1/1, and Tracee 61 accepted, 89 refused, four pending out of 154 requests with P. These are retained per-program results, not a new load.
+
+Tetragon `arm64_qemu_corpus_19700101_000003_665543-post-3zovZd`, `generic_kprobe_actions`: the retained checker log executes B1436 (`r3 &= 2047`), giving `smin=0, umax=2047`. B1443 spills the bounded scalar locally; B1786 reloads it with the same bounds. B1787 copies it into architectural stack map byte 144. B4244 reloads that map word as `scalar()`; B4245 spills the now unconstrained value. B4993 reloads it into r5, B5136 copies r5 to r3, and B5181 adds r3 to `filter_map`, producing the unbounded-min refusal. The native instructions at 0xafec and 0xb008 respectively mask w22 with 0x7ff and use x22 to index the map. The range is lost at the architectural stack-map reload, after the original mask, rather than at the initial map lookup.
+
+OTel `arm64_qemu_corpus_19700101_000003_251076-post-4PVpCs`, `perf_unwind_stop`: B5904 computes an unconstrained user address. B5906 copies it into r6; B5907 adds the simulator stack bias 208; B5912 then adds it to `.bss.kprog_stack` before testing the stack provenance tag. The retained tag is scalar zero. The source helper adapter forms an arena address only in its stack-tag branch. The B address calculation must retain that existing control dependency.
+
+Full aligned scalar stores can retain the same local representative as pointer stores, using a stack-only validity tag which reads back as ordinary scalar register provenance. Partial writes, stack release, and helper output clear that validity through the existing shadow-tag paths. Aligned private copies propagate the local representative through the existing tag-transfer path. Architectural bytes remain in the existing map for byte/partial/helper observations. This is a candidate representation, with no new verifier result yet.
+
+The inherited frame candidate is queued in `/workspaces/.agent-state/kprog-lanes/coordinator/cx/armfix1/window.sh`. Its process remains active waiting for the shared generator writer window; it has not changed arm64 source. The scalar and helper-address candidates depend on the inherited job ending before their own generation and per-program checks.
