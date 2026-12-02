@@ -15,6 +15,10 @@
 #define X86_SIM_USE_STATE_STRUCT 1
 #include "../c/X86Context.h"
 #include "../c/X86Memory.h"
+#undef __x86_stack_mem
+#define __x86_stack_mem (*arena)
+#undef X86_SIM_STACK_BYTES
+#define X86_SIM_STACK_BYTES capacity
 
 static unsigned long cases;
 static unsigned fields, bits, copies;
@@ -70,6 +74,7 @@ static __u64 pointer(unsigned index)
 #endif
 }
 static __u64 native(unsigned xdp, struct x86_sim_register_state *state,
+                     struct kprog_x86_arena *arena, __u32 capacity,
                      __u64 base, const void *address, __s64 off, __u64 width)
 {
     struct x86_sim_register_state *__x86_state=state;
@@ -153,9 +158,9 @@ int main(void)
             for (unsigned mode=0;mode<3;mode++) {
                 reset();
                 __u64 value=mode==2 ? kprog_x86_read_mem_value(&state,NULL,0,7,X86_MEM_AUX(X86_REG_NONE,0),(__u64)((__s64)off-deltas[d]),width,0) :
-                    mode ? native(xp,&state,7,state.gpr_cells[7].value.ptr,(__s64)off-deltas[d],width) :
+                    mode ? native(xp,&state,NULL,0,7,state.gpr_cells[7].value.ptr,(__s64)off-deltas[d],width) :
                     xp?kprog_x86_xdp_read(&state,state.gpr_cells[7].value.ptr,(__s64)off-deltas[d],width):
-                       kprog_x86_skb_read(&state,7,(__s64)off-deltas[d],width);
+                       kprog_x86_skb_read(&state,NULL,0,7,(__s64)off-deltas[d],width);
                 check(value==expected,"context/partial/scalar/cb/fallback value");
 #if defined(__COMPCERT__)
                 check(fields==field_calls && bits==bit_calls && copies==copy_calls,"exact selected platform observations");
@@ -167,6 +172,30 @@ int main(void)
             }
             cases++;
         }
+    }
+    /* Detect dropped stack bias and accidental rematerialization of RSP. */
+    struct kprog_x86_arena arena={.b=memory,.q=(__u64 *)memory,
+                                  .w=(__u16 *)memory,.d=(__u32 *)memory};
+    for (unsigned rsp=0;rsp<2;rsp++) for (unsigned wi=0;wi<4;wi++) {
+        unsigned reg=rsp?X86_RSP:7, width=1U<<wi;
+        memset(&state,0,sizeof(state));
+        state.helper_ctx=&skb; state.helper_abi_base=memory+128;
+        state.gpr_cells[reg].value.ptr=rsp?(void *)(memory+56):(void *)(intptr_t)-8;
+        state.gpr_cells[reg].tag=X86_SIM_TAG_STACK;
+        memcpy(&before,&state,sizeof(state));
+        expected_source=memory+56; expected_size=width;
+        reset();
+        __u64 actual=kprog_x86_skb_read(&state,&arena,64,reg,0,width);
+        check(actual==little(expected_source,width),"stack materialization/RSP physical identity");
+#if defined(__COMPCERT__)
+        check(copies==1 && !fields && !bits,"stack fallback physical address");
+#endif
+        reset();
+        check(native(0,&state,&arena,64,reg,state.gpr_cells[reg].value.ptr,0,width)==actual,
+              "original register-pointer expression");
+        check(!memcmp(&state,&before,sizeof(state)) && !memcmp(memory,original,sizeof(memory)),
+              "stack materialization state/arena frame");
+        cases++;
     }
     const __u64 widths[]={0,1,2,3,4,7,8,9,255,256,0x100000001ULL,~0ULL};
     for (unsigned w=0;w<12;w++) for (int off=-7;off<25;off++) {
