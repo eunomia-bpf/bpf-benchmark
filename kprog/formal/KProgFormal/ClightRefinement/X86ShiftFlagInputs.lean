@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.X86ShiftFlagWidths
 import KProgFormal.ClightRefinement.X86ShiftCount
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftFlagInputs
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -291,7 +293,7 @@ theorem route_to_flags (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32)))
     (effectiveBlock bitsBlock maskBlock : CC.Block)
@@ -386,13 +388,13 @@ private def countTest : CC.Expr :=
     (.Econst_int (0#32) CC.tint) CC.tint
 
 private def activeFlags : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_87 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 with
     | .Sifthenelse _ active _ => active | _ => .Sskip))
 
 /-- The original flag stage retains its active-count arm and parity continuation. -/
 theorem flags_source : flags =
     .Ssequence (.Sloop (.Sifthenelse countTest activeFlags .Sskip) .Sbreak)
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 := rfl
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 := rfl
 
 /-- Zero effective count traverses the original flag loop and parity short circuit,
 preserving every byte of the caller heap and recording the real short-circuit write. -/
@@ -406,7 +408,7 @@ theorem zero_count_internal (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep,
        CC.typeof,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90,
       CC.doEvalExpr, countTest, zero, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
       CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.boolVal, CC.Cop.classifyBool,
@@ -463,7 +465,7 @@ theorem route_zero_flags (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32)))
     (effectiveBlock bitsBlock maskBlock : CC.Block)
