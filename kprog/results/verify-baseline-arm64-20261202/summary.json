@@ -1,0 +1,123 @@
+{
+  "utc": "2026-12-02T22:09:27.105192+00:00",
+  "source_identity_reference_commit": "d046ba65a7b1635b662806e5da7563f742a91f26",
+  "generation_receipt_commit": "d1bc7ed2d6de556bfcc18290b39d026fece58e32",
+  "requests_sha256": "9341613b1ed6e5b1ab910f1763cf66870bc9080644d5c87d856bc2a8b34bf182",
+  "apps": {
+    "bcc": {
+      "requests": 23,
+      "with_P": 23,
+      "check6_accepted": 22,
+      "control_accepted": 22,
+      "head_accepted": 22,
+      "head_refused": 1,
+      "control_matches": 23,
+      "entry_head_loaded": 0,
+      "entry_head_accepted": 0
+    },
+    "cilium": {
+      "requests": 28,
+      "with_P": 27,
+      "check6_accepted": 10,
+      "control_accepted": 10,
+      "head_accepted": 10,
+      "head_refused": 17,
+      "control_matches": 27,
+      "no_P": 1,
+      "entry_head_loaded": 0,
+      "entry_head_accepted": 0
+    },
+    "katran": {
+      "requests": 1,
+      "with_P": 1,
+      "check6_accepted": 1,
+      "control_accepted": 1,
+      "head_accepted": 1,
+      "head_refused": 0,
+      "control_matches": 1,
+      "entry_head_loaded": 0,
+      "entry_head_accepted": 0
+    },
+    "otel": {
+      "requests": 13,
+      "with_P": 6,
+      "check6_accepted": 3,
+      "control_accepted": 4,
+      "head_accepted": 4,
+      "head_refused": 2,
+      "control_matches": 5,
+      "no_P": 7,
+      "entry_head_loaded": 0,
+      "entry_head_accepted": 0
+    },
+    "tetragon": {
+      "requests": 115,
+      "with_P": 114,
+      "check6_accepted": 49,
+      "control_accepted": 49,
+      "head_accepted": 49,
+      "head_refused": 65,
+      "control_matches": 114,
+      "no_P": 1,
+      "entry_head_loaded": 114,
+      "entry_head_accepted": 49
+    },
+    "tracee": {
+      "requests": 169,
+      "with_P": 154,
+      "check6_accepted": 53,
+      "control_accepted": 53,
+      "head_accepted": 62,
+      "head_refused": 92,
+      "control_matches": 154,
+      "no_P": 15,
+      "entry_head_loaded": 51,
+      "entry_head_accepted": 22
+    }
+  },
+  "total": {
+    "requests": 349,
+    "with_P": 325,
+    "no_P": 24,
+    "check6_accepted": 138,
+    "control_accepted": 139,
+    "control_matches": 324,
+    "entry_head_loaded": 165,
+    "entry_head_accepted": 71,
+    "head_accepted": 148,
+    "head_refused": 177
+  },
+  "control_mismatches": [
+    {
+      "key": "arm64_qemu_corpus_19700101_000003_251076-post-Zr7Phr",
+      "app": "otel",
+      "entry": "custom__generic",
+      "check6_accepted": false,
+      "control_status": "accepted"
+    }
+  ],
+  "verification_kernel_md5": "065adde5e59bd2c7e5849a33265ac514",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "head_inherited_loads": 165,
+  "head_completion_loads": 160,
+  "runs": {
+    "bcc": [
+      "arm64_qemu_corpus_19700101_000002_938509"
+    ],
+    "cilium": [
+      "arm64_qemu_corpus_19700101_000003_297251"
+    ],
+    "katran": [
+      "arm64_qemu_corpus_19700101_000004_805924"
+    ],
+    "otel": [
+      "arm64_qemu_corpus_19700101_000003_251076"
+    ],
+    "tetragon": [
+      "arm64_qemu_corpus_19700101_000003_665543"
+    ],
+    "tracee": [
+      "arm64_qemu_corpus_19700101_000002_713901"
+    ]
+  }
+}
