@@ -16,7 +16,7 @@ def parse(log):
     text = log.split('--- stderr\n', 1)[-1]
     lines = [l for l in text.splitlines() if l.strip()]
     errno_line = lines[0] if lines else ''
-    tail = [l for l in lines[1:] if not STAT.match(l)]
+    tail = [l for l in lines[1:] if not STAT.match(l) and not l.startswith(('cur state:', 'old state:'))]
     err = tail[-1] if tail else errno_line
     insn = next((l for l in reversed(tail[:-1]) if re.match(r'^\d+: \(', l)), '')
     return err, re.sub(r'\s{2,};.*$|\s{2,}[A-Z]\d=.*$', '', insn), errno_line
