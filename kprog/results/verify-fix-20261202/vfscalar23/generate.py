@@ -11,8 +11,10 @@ def checked(row,out,scratch):
  if p.exists():return original(row,out,scratch)
  source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
  delta=subprocess.check_output(['git','diff','HEAD','--',*paths])
+ compiler=Path('runner/build-llvmbpf/native_loader/packet-bounds')
+ compiler_hash=hashlib.sha256(compiler.read_bytes()).hexdigest()
  result=original(row,out,scratch)
- rec=json.loads(p.read_text());rec.update(generator_commit=source,generator_patch_sha256=hashlib.sha256(delta).hexdigest())
+ rec=json.loads(p.read_text());rec.update(generator_commit=source,generator_patch_sha256=hashlib.sha256(delta).hexdigest(),compiler_sha256=compiler_hash)
  p.write_text(json.dumps(rec)+'\n')
  return result
 g.one_unlocked=checked

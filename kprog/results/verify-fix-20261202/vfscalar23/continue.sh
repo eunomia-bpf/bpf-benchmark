@@ -18,7 +18,7 @@ done
 cp kprog/results/verify-fix-20261202/vfscalar22/baseline/counts.tsv "$R/scalar-push-counts.tsv"
 cp kprog/results/verify-fix-20261202/vfscalar22/helper-length/counts.tsv "$R/helper-length-counts.tsv"
 echo waiting-for-readset-window > "$R/phase"
-while [ ! -f "$S/production-commit.txt" ] && [ ! -f "$S/exit-code.txt" ]; do sleep 30; done
+while [ ! -f "$S/production-commit.txt" ] && [ ! -f "$S/rc" ]; do sleep 30; done
 if [ -f "$S/production-commit.txt" ]; then
  cp "$S/production-commit.txt" "$R/readset-commit.txt"
  printf 'The frame candidate is committed in the auxiliary read-set change. Existing new-B verdicts are reused.\n' > "$R/frame-case.txt"
