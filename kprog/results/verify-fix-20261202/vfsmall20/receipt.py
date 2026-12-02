@@ -1,8 +1,8 @@
 """Record each new-B load and its preceding program verdict."""
 from pathlib import Path
 import csv,gzip,json,os,shutil,subprocess,sys,tarfile
-D=Path(__file__).parent
-V=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall20/readset')
+D=Path(__file__).parent / os.environ.get('READSET_CASE','')
+V=Path(os.environ.get('READSET_RAW','/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall20/readset'))
 phase=sys.argv[1]
 if phase=='baseline':
     source=Path('kprog/results/verify-fix-20261202/vfscalar21/programs.tsv')
@@ -14,7 +14,7 @@ if phase=='baseline':
     shutil.copyfile(source,V/'baseline-programs.tsv')
     requests=Path('/workspaces/kprog-raw/verify-separate-20261201/requests.tsv').read_text().splitlines(True)
     requests=[r for r in requests if r.split('\t')[3]]
-    names={'trace_security_socket_accept','cgroup_bpf_run_filter_skb'}
+    names={'kernel_write_magic_return','vfs_write_magic_return','vfs_writev_magic_return'} if os.environ.get('READSET_CASE')=='indexed' else {'trace_security_socket_accept','cgroup_bpf_run_filter_skb'}
     for name,chosen in [('all',requests),('affected',[r for r in requests if r.split('\t')[3] in names]),('application',[r for r in requests if r.split('\t')[1]=='tracee' and r.split('\t')[3] not in names]),('remaining',[r for r in requests if r.split('\t')[1]!='tracee'])]:
         (V/(name+'.tsv')).write_text(''.join(chosen))
     sys.exit()

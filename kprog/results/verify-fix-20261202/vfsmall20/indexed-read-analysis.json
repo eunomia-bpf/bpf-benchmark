@@ -1,0 +1,295 @@
+{
+  "index_bounds": {
+    "0x2dd1": [
+      "X86_RCX",
+      4095
+    ],
+    "0x2e83": [
+      "X86_RDX",
+      4294967295
+    ],
+    "0x2e9a": [
+      "X86_RDX",
+      4294967295
+    ],
+    "0x2eaf": [
+      "X86_RCX",
+      4294967295
+    ]
+  },
+  "proof_sha256": "7601ed1aafba139122ab3df13d8e912a1389f1f92ca7cc68d1603026371b27dd",
+  "unknown_reads": [
+    {
+      "pc": "0x2dd1",
+      "native": "mov    rdx,QWORD PTR [rax+rcx*1]",
+      "predecessor": "xor    ecx,ecx",
+      "incoming_edges": [
+        "0x2dcf",
+        "0x2de2"
+      ],
+      "states": [
+        {
+          "context": [],
+          "base": "X86_RAX",
+          "index": "X86_RCX",
+          "scale": 0,
+          "disp": 0,
+          "base_alias": "-104",
+          "index_alias": "False"
+        }
+      ]
+    },
+    {
+      "pc": "0x2e83",
+      "native": "mov    r8d,DWORD PTR [rax+rdx*1]",
+      "predecessor": "mov    edx,ecx",
+      "incoming_edges": [
+        "0x2e81"
+      ],
+      "states": [
+        {
+          "context": [],
+          "base": "X86_RAX",
+          "index": "X86_RDX",
+          "scale": 0,
+          "disp": 0,
+          "base_alias": "-104",
+          "index_alias": "False"
+        }
+      ]
+    },
+    {
+      "pc": "0x2e9a",
+      "native": "movzx  r8d,WORD PTR [rax+rdx*1]",
+      "predecessor": "mov    edx,ecx",
+      "incoming_edges": [
+        "0x2e98"
+      ],
+      "states": [
+        {
+          "context": [],
+          "base": "X86_RAX",
+          "index": "X86_RDX",
+          "scale": 0,
+          "disp": 0,
+          "base_alias": "-104",
+          "index_alias": "False"
+        }
+      ]
+    },
+    {
+      "pc": "0x2eaf",
+      "native": "movzx  eax,BYTE PTR [rax+rcx*1]",
+      "predecessor": "mov    ecx,ecx",
+      "incoming_edges": [
+        "0x2ead"
+      ],
+      "states": [
+        {
+          "context": [],
+          "base": "X86_RAX",
+          "index": "X86_RCX",
+          "scale": 0,
+          "disp": 0,
+          "base_alias": "-104",
+          "index_alias": "False"
+        }
+      ]
+    }
+  ],
+  "native_copy_region": [
+    {
+      "pc": "0x2d71",
+      "native": "mov    esi,0x4",
+      "incoming_edges": [
+        "0x2d69"
+      ]
+    },
+    {
+      "pc": "0x2d76",
+      "native": "call   64b4 <kernel_write_magic_return+0x64b4>",
+      "incoming_edges": [
+        "0x2d71"
+      ]
+    },
+    {
+      "pc": "0x2d7b",
+      "native": "test   rax,rax",
+      "incoming_edges": [
+        "0x2d76"
+      ]
+    },
+    {
+      "pc": "0x2d7e",
+      "native": "jne    2ed0 <kernel_write_magic_return+0x2ed0>",
+      "incoming_edges": [
+        "0x2d7b"
+      ]
+    },
+    {
+      "pc": "0x2d84",
+      "native": "mov    esi,DWORD PTR [rsp+0xb0]",
+      "incoming_edges": [
+        "0x2d48",
+        "0x2d7e"
+      ]
+    },
+    {
+      "pc": "0x2d8b",
+      "native": "cmp    esi,0x1000",
+      "incoming_edges": [
+        "0x2d84"
+      ]
+    },
+    {
+      "pc": "0x2d91",
+      "native": "jb     2da3 <kernel_write_magic_return+0x2da3>",
+      "incoming_edges": [
+        "0x2d8b"
+      ]
+    },
+    {
+      "pc": "0x2d93",
+      "native": "mov    DWORD PTR [rsp+0xb0],0xfff",
+      "incoming_edges": [
+        "0x2d91"
+      ]
+    },
+    {
+      "pc": "0x2d9e",
+      "native": "mov    esi,0xfff",
+      "incoming_edges": [
+        "0x2d93"
+      ]
+    },
+    {
+      "pc": "0x2da3",
+      "native": "lea    rdi,[rbx+r13*1]",
+      "incoming_edges": [
+        "0x2d91",
+        "0x2d9e"
+      ]
+    },
+    {
+      "pc": "0x2da7",
+      "native": "add    rdi,0x8e",
+      "incoming_edges": [
+        "0x2da3"
+      ]
+    },
+    {
+      "pc": "0x2dae",
+      "native": "lea    rax,[rsp+0x100]",
+      "incoming_edges": [
+        "0x2da7"
+      ]
+    },
+    {
+      "pc": "0x2db6",
+      "native": "test   rax,rax",
+      "incoming_edges": [
+        "0x2dae"
+      ]
+    },
+    {
+      "pc": "0x2db9",
+      "native": "jns    2e62 <kernel_write_magic_return+0x2e62>",
+      "incoming_edges": [
+        "0x2db6"
+      ]
+    },
+    {
+      "pc": "0x2dbf",
+      "native": "test   rax,rax",
+      "incoming_edges": [
+        "0x2db9"
+      ]
+    },
+    {
+      "pc": "0x2dc2",
+      "native": "jns    2e76 <kernel_write_magic_return+0x2e76>",
+      "incoming_edges": [
+        "0x2dbf"
+      ]
+    },
+    {
+      "pc": "0x2dc8",
+      "native": "xor    ecx,ecx",
+      "incoming_edges": [
+        "0x2dc2"
+      ]
+    },
+    {
+      "pc": "0x2dca",
+      "native": "cmp    esi,0x8",
+      "incoming_edges": [
+        "0x2dc8"
+      ]
+    },
+    {
+      "pc": "0x2dcd",
+      "native": "jb     2de4 <kernel_write_magic_return+0x2de4>",
+      "incoming_edges": [
+        "0x2dca"
+      ]
+    },
+    {
+      "pc": "0x2dcf",
+      "native": "xor    ecx,ecx",
+      "incoming_edges": [
+        "0x2dcd"
+      ]
+    },
+    {
+      "pc": "0x2dd1",
+      "native": "mov    rdx,QWORD PTR [rax+rcx*1]",
+      "incoming_edges": [
+        "0x2dcf",
+        "0x2de2"
+      ]
+    },
+    {
+      "pc": "0x2dd5",
+      "native": "mov    QWORD PTR [rdi+rcx*1],rdx",
+      "incoming_edges": [
+        "0x2dd1"
+      ]
+    },
+    {
+      "pc": "0x2dd9",
+      "native": "add    rcx,0x8",
+      "incoming_edges": [
+        "0x2dd5"
+      ]
+    },
+    {
+      "pc": "0x2ddd",
+      "native": "lea    edx,[rcx+0x8]",
+      "incoming_edges": [
+        "0x2dd9"
+      ]
+    },
+    {
+      "pc": "0x2de0",
+      "native": "cmp    edx,esi",
+      "incoming_edges": [
+        "0x2ddd"
+      ]
+    },
+    {
+      "pc": "0x2de2",
+      "native": "jbe    2dd1 <kernel_write_magic_return+0x2dd1>",
+      "incoming_edges": [
+        "0x2de0"
+      ]
+    },
+    {
+      "pc": "0x2de4",
+      "native": "test   sil,0x4",
+      "incoming_edges": [
+        "0x2dcd",
+        "0x2de2"
+      ]
+    }
+  ]
+}
