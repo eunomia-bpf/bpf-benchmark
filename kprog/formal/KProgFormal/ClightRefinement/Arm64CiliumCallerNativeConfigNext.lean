@@ -1,4 +1,5 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerNativeCode
+import KProgFormal.ClightRefinement.Arm64Registers
 
 set_option Elab.async false
 
@@ -67,5 +68,32 @@ theorem frame (s : Reference.AArch64.State) (field : StateField)
 
 theorem pc (s : Reference.AArch64.State) : read_pc (after s).machine = read_pc s.machine + 4#64 := by
   simp [after,write_pc,read_pc,r_of_w_same]
+
+/-- The actual native ADD preserves an explicitly bound pointer origin and
+adds 34 to its full offset, including modular wraparound. -/
+theorem pointer_result (s : Reference.AArch64.State) (addresses : Arm64Registers.PointerOrigins)
+    (block : CC.Block) (offset : CC.Integers.Ptrofs)
+    (represented : Arm64Registers.ValueRep addresses (.Vptr block offset) (Reference.AArch64.gpr s 9)) :
+    Arm64Registers.ValueRep addresses (.Vptr block (offset+34))
+      (Reference.AArch64.gpr (after s) 11) := by
+  obtain ⟨base,binding,bits⟩ := represented
+  refine ⟨base,binding,?_⟩
+  rw [result,bits]
+  have resize (value : CC.Integers.Ptrofs) : value.setWidth 64 = value :=
+    BitVec.setWidth_eq value
+  rw [resize,resize]
+  exact BitVec.add_assoc base offset (34#64)
+
+/-- The fetched instruction carries that same pointer observation through the
+checked native step at the original code offset. -/
+theorem pointer_step (origin : BitVec 64) (s : Reference.AArch64.State)
+    (addresses : Arm64Registers.PointerOrigins) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+    (represented : Arm64Registers.ValueRep addresses (.Vptr block offset) (Reference.AArch64.gpr s 9))
+    (pc : Reference.AArch64.pc s = origin+BitVec.ofNat 64 (4*index.val))
+    (code : Arm64CiliumCallerNativeCode.UnaffectedCode origin s.machine)
+    (noError : read_err s.machine = .None) :
+    Reference.AArch64.step s = ⟨after s,[],none⟩ ∧
+      Arm64Registers.ValueRep addresses (.Vptr block (offset+34)) (Reference.AArch64.gpr (after s) 11) :=
+  ⟨at_site origin s pc code noError,pointer_result s addresses block offset represented⟩
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext
