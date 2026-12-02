@@ -27,6 +27,11 @@ prior=Path('kprog/results/verify-fix-20261202/vfscalar9/typed/verdicts.tsv')
 if prior.exists():
     for v in csv.DictReader(open(prior),delimiter='\t'):
         before[v['run']+'-'+v['post']]=v
+# Include the preceding writer's completed corpus receipt.
+prior=Path('kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv')
+if prior.is_file():
+    for v in csv.DictReader(open(prior),delimiter=chr(9)):
+        before[v['run']+'-'+v['post']]=v
 r.joinpath('before.json').write_text(json.dumps(before,indent=2)+'\n')
 PY
 changed=0
