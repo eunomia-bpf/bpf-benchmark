@@ -1,0 +1,33 @@
+@@ -1026,7 +1026,7 @@
+ #define X86_SIM_L_LOAD_ADDR_TAGGED_INTO(OUTPUT, ADDR, WIDTH, TAG) \
+     do { __u64 __x86_alias_observed; \
+          if (X86_SIM_L_TAG_KERNEL_MEMORY(TAG)) \
+-             __x86_alias_observed=KPROG_X86_MEM_LOAD_FIXED((ADDR),0,(WIDTH)); \
++             __x86_alias_observed=diag_kmem((ADDR),0,(WIDTH)); \
+          else __x86_alias_observed=X86_SIM_L_LOAD_ADDR((ADDR),(WIDTH)); \
+          X86_SIM_L_OBSERVE_STACK_LOAD(__x86_alias_observed,ADDR,WIDTH,TAG); \
+          (OUTPUT)=__x86_alias_observed; } while(0)
+@@ -1037,7 +1037,7 @@
+ #define X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
+     do { __u64 __x86_data_observed; \
+          if (X86_SIM_L_TAG_KERNEL_MEMORY(TAG)) \
+-             __x86_data_observed=KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)); \
++             __x86_data_observed=diag_kmem((BASE),(OFF),(WIDTH)); \
+          else __x86_data_observed=X86_SIM_L_NATIVE_DATA_LOAD((BASE),(OFF),(WIDTH)); \
+          X86_SIM_L_OBSERVE_STACK_LOAD(__x86_data_observed,KPROG_PTR_ADD64_BITS((BASE),(OFF)),WIDTH,TAG); \
+          (OUTPUT)=__x86_data_observed; } while(0)
+@@ -1051,10 +1051,13 @@
+      (WIDTH)==X86_WIDTH_16 ? (__u64)*(volatile const __u16 *)((const __u8 *)(BASE)+(OFF)) : \
+      (WIDTH)==X86_WIDTH_32 ? (__u64)*(volatile const __u32 *)((const __u8 *)(BASE)+(OFF)) : \
+      (__u64)*(volatile const __u64 *)((const __u8 *)(BASE)+(OFF)))
++static __always_inline __u64 diag_kmem(const void *base, long long off, __u8 width) {
++    __u64 v = 0; __u8 n = width==X86_WIDTH_8?1:width==X86_WIDTH_16?2:width==X86_WIDTH_32?4:8;
++    bpf_probe_read_kernel(&v, n, (const void *)((unsigned long)base + (unsigned long)off)); return v; }
+ #define X86_SIM_L_FIXED_LOAD_RAW(BASE, OFF, WIDTH, TAG) \
+     ((TAG)==X86_SIM_TAG_ABI && ((WIDTH)==X86_WIDTH_8 || (WIDTH)==X86_WIDTH_16 || \
+         (WIDTH)==X86_WIDTH_32 || (WIDTH)==X86_WIDTH_64) ? \
+-     X86_SIM_L_CTX_FIXED_LOAD((BASE),(OFF),(WIDTH)) : KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)))
++     X86_SIM_L_CTX_FIXED_LOAD((BASE),(OFF),(WIDTH)) : X86_SIM_L_TAG_KERNEL_MEMORY(TAG) ? diag_kmem((BASE),(OFF),(WIDTH)) : KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)))
+ #else
+ #define X86_SIM_L_FIXED_LOAD_RAW(BASE, OFF, WIDTH, TAG) KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH))
+ #endif
