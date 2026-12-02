@@ -36,6 +36,6 @@ use an 8-byte output; the output does not overlap the selection byte.
 sleep-current-correspondence.json records the linked native instruction PCs,
 operand aliases, object hashes and all 14 retained process-event verdicts at
 e38ac0620c. Those B stop first at a stack write at -696. The current read-set
-render retains 57 auxiliary cells, including selection-byte cell 39. The
-separate frame repair precedes a new-B load that can reach this helper path.
-This trace consumes retained verdicts and performs no verifier load.
+render retains 57 auxiliary cells, including selection-byte cell 39. This
+source-render diagnostic generates no B and performs no verifier load. The
+retained per-program verdicts keep their e38ac0620c source identity.
