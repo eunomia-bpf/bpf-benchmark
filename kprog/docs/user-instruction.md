@@ -497,3 +497,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 收到于 2026-12-02T00:4xZ 前后（记录时间 2026-12-02T00:4xZ），紧接“也要尽可能并行加载?”：“我们之前不是有脚本来做这个事情吗”
 
 - 2026-12-02T08:3xZ (operator, during the lab outage and the coordinator's second ATX reset): "说说完整的情况." / "你在干嘛?" / "verify 进展"
+
+- 2026-12-02T08:3xZ (operator): "你是不是可以派 5-8 个 codex 作为 subagent 迭代? 不是 lane 而是 subagent.你来操作他们. 也要定时任务 让 codex review你有没有把好的结果说成不稳定, 不去看坏的结果去纠结好的, 挑好的数据调成坏的, 或者对任何数据标记不可信之类的问题. 数据好的可以不用review, 专门看你是不是偏离目标,而不是忠实记录,或者一直在重复测量"
