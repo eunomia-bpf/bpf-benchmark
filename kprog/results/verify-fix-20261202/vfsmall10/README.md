@@ -36,3 +36,10 @@ the maximum direct stack offset was 584. The candidate was removed inside its
 window. tagword-result/ retains the source, patch, frame count, verdict and full
 checker log. The next candidate uses ordinary named pointer representatives
 and retains volatile tag words. It starts with the same small-frame program.
+
+The local-pointer-only trial also remained refused at offset -520 with maximum
+direct stack offset 584. pointer-result/ keeps its full records. The inlined
+instruction binding still accesses these locals through void *volatile * and
+the tag words through volatile __u64 *. Those aliases retain the qualified
+accesses even when the local declarations are ordinary values. The next
+candidate makes both the pointer declaration and its binding ordinary values.

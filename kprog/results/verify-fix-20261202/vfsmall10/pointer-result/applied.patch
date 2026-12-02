@@ -1,0 +1,24 @@
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -335,10 +335,8 @@
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+ #define X86_SIM_L_SV_PTR_NAME_(I) __x86_stack_value_ptr_##I
+ #define X86_SIM_L_SV_PTR(I) X86_SIM_L_SV_PTR_NAME_(I)
+-/* The B frame is 512 bytes. A cell keeps its pointer in one frame slot (a
+- * volatile local is one spill/fill pair, which keeps the verifier type) and
+- * its tag as one byte of a shared tag word, not two compiler-managed values
+- * with copies at every join. Tag words are written whole. */
++/* Named pointer cells allow scalar replacement. Shared tag words keep the
++ * auxiliary tags together and are written whole. */
+ /* Tags are below 16: a word holds sixteen of them. A tag word is updated
+  * whole, so a tag known on a path stays a known verifier value. */
+ #define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+@@ -349,7 +348,7 @@
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++#define X86_SIM_L_SV_DECLARE(I) void *X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)

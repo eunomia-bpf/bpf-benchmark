@@ -1,6 +1,6 @@
 from pathlib import Path
 import csv,json,shutil,subprocess,hashlib
-p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/pointer-trial')
+p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/pointer-consistent')
 out=Path('kprog/results/verify-fix-20261202/vfsmall10-stack');out.mkdir(parents=True,exist_ok=True)
 before=json.loads((p/'before.json').read_text())
 after={r['run']+'-'+r['post']:r for r in csv.DictReader((p/'summary/verdicts.tsv').open(),delimiter='\t') if r['entry']}
@@ -32,6 +32,6 @@ The complete raw records and scripts are under
 message=p/'message.txt'
 message.write_text('x86 B: scalarize typed stack representatives\n\nDesign: compilation pipeline step 2 in kprog/docs/design.md specializes the faithful interpreter to P and compiles B for the stock verifier. Named pointer cells retain their values without volatile storage. Per-program checks cover kernel_write_magic_return, its complete application, and all 388 recorded programs.\n')
 subprocess.run(['git','status','--short','--branch','-uno'],check=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL)
-files=['kprog/x86/x86_sim_local_bpf.h']+[str(f) for f in sorted(out.iterdir()) if f.is_file()]
+files=['kprog/x86/x86_sim_local_bpf.h','kprog/x86/x86_sim_inline.h']+[str(f) for f in sorted(out.iterdir()) if f.is_file()]
 subprocess.run(['/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','vfsmall10-stack',str(message),*files],check=True,stdin=subprocess.DEVNULL)
 print('\n'.join(counts),flush=True)

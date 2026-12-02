@@ -22,3 +22,12 @@
  #define X86_SIM_L_DECLARE_STACK_VALUES() \
      volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
      X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -13,5 +13,5 @@
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+-struct x86_sim_inline_value { void *volatile *pointer; };
++struct x86_sim_inline_value { void **pointer; };
+ #else
+ struct x86_sim_inline_value { __u8 *tag; void **pointer; };
+ #endif
