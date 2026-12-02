@@ -1,0 +1,41 @@
+{"app": "otelcol-ebpf-profiler/profiling", "event": "app_start", "runner": "otelcol-ebpf-profiler", "workload": "otel_mixed_workload"}
+{"app": "otelcol-ebpf-profiler/profiling", "event": "measurement_start", "phase": "baseline", "runner": "otelcol-ebpf-profiler", "samples": 3, "workload": "otel_mixed_workload"}
+{"app": "otelcol-ebpf-profiler/profiling", "event": "measurement_done", "phase": "baseline", "runner": "otelcol-ebpf-profiler", "status": "ok"}
+{"app": "otelcol-ebpf-profiler/profiling", "event": "rejit_skipped", "runner": "otelcol-ebpf-profiler"}
+[  736.152966] Internal error: SP/PC alignment exception: 000000008a000000 [#1]  SMP
+[  736.153485] Modules linked in: bpf_arm64_native_lab(OE) bpf_preload
+[  736.153901] CPU: 0 UID: 0 PID: 512 Comm: python3 Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[  736.154531] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  736.154880] Hardware name: linux,dummy-virt (DT)
+[  736.155181] pstate: 63400805 (nZCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=-c)
+[  736.155639] pc : 0x1
+[  736.155789] lr : bpf_prog_59f4a931744dcdc6_read_task_struc+0x60/0x3378
+[  736.156216] sp : ffff800083d43cc0
+[  736.156437] x29: ffff800083d43d70 x28: ffff0000c2c4c680 x27: 0000000000000000
+[  736.156903] x26: ffff800083d43d60 x25: ffff800083d43d10 x24: 0000000000000000
+[  736.157366] x23: 0000000080001000 x22: 0000000000000001 x21: ffff800083d43ec0
+[  736.157830] x20: ffff8000834a5000 x19: 0000000000000000 x18: 0000000000000000
+[  736.158293] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[  736.158756] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[  736.159220] x11: 0000000000000000 x10: 0000000000000000 x9 : ffff800083d43cec
+[  736.159685] x8 : 0000000000000001 x7 : 0000000000000000 x6 : 0000000000000000
+[  736.160151] x5 : 0000000000000005 x4 : fffffdffbf779668 x3 : ffff0000c2c4c680
+[  736.160613] x2 : ffff8000835d6588 x1 : ffff800083d43cec x0 : ffff0000c0909c00
+[  736.161077] Call trace:
+[  736.161243]  0x1 (P)
+[  736.161391]  bpf_trace_run2+0x1cc/0x260
+[  736.161650]  __bpf_trace_sys_enter+0x24/0x50
+[  736.161985]  syscall_trace_enter+0x19c/0x270
+[  736.162356]  el0_svc_common.constprop.0+0xac/0xf0
+[  736.162762]  do_el0_svc+0x24/0x38
+[  736.163049]  el0_svc+0x3c/0x188
+[  736.163327]  el0t_64_sync_handler+0xa0/0xe8
+[  736.163684]  el0t_64_sync+0x1b0/0x1b8
+[  736.164002] ---[ end trace 0000000000000000 ]---
+[  736.164400] Kernel panic - not syncing: SP/PC alignment exception: Fatal exception
+[  736.165045] SMP: stopping secondary CPUs
+[  737.272142] SMP: failed to stop secondary CPUs 1-2
+[  737.272549] Kernel Offset: disabled
+[  737.272844] CPU features: 0x2000000,001e0005,93630581,357e7667
+[  737.273330] Memory Limit: none
+[  737.273590] Rebooting in 30 seconds..

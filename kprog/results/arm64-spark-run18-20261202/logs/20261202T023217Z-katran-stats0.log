@@ -1,0 +1,61 @@
+{"app": "katran", "event": "app_start", "runner": "katran", "workload": "xdp_pktgen"}
+{"app": "katran", "event": "measurement_start", "phase": "baseline", "runner": "katran", "samples": 3, "workload": "xdp_pktgen"}
+{"app": "katran", "event": "measurement_done", "phase": "baseline", "runner": "katran", "status": "ok"}
+{"app": "katran", "event": "rejit_skipped", "runner": "katran"}
+[  757.524876] Internal error: SP/PC alignment exception: 000000008a000000 [#1]  SMP
+[  757.525409] Modules linked in: pktgen ip6_tunnel tunnel6 ipip ip_tunnel tunnel4 veth bpf_arm64_native_lab(OE) bpf_preload
+[  757.526123] CPU: 2 UID: 0 PID: 1140 Comm: kworker/u16:1 Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[  757.526782] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  757.527127] Hardware name: linux,dummy-virt (DT)
+[  757.527431] Workqueue: ipv6_addrconf addrconf_dad_work
+[  757.527770] pstate: 83400805 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=-c)
+[  757.528223] pc : 0x1
+[  757.528372] lr : bpf_prog_59f4a931744dcdc6_balancer_ingres+0x88/0x1f08
+[  757.528795] sp : ffff80008343b9a0
+[  757.529012] x29: ffff80008343bb00 x28: 0000000000000004 x27: ffff0000c57c0008
+[  757.529476] x26: ffff80008343baf0 x25: ffff80008343baa0 x24: ffff80008343bd20
+[  757.529936] x23: ffff80008359d000 x22: ffff0000c1a4115a x21: ffff0000c1a41100
+[  757.530398] x20: 0000000000000001 x19: ffff80008343bb38 x18: 0000000000000000
+[  757.530858] x17: 008f000100000205 x16: 003a160000000000 x15: 0000000000000000
+[  757.531318] x14: 02ff0b0000feff00 x13: 0b0000ff01000000 x12: 00000000000002ff
+[  757.531781] x11: 0000000401000000 x10: f371008f00010000 x9 : ffff800080c7c1a0
+[  757.532242] x8 : 0000000000000210 x7 : 0000000000000180 x6 : ffff0000c57c0340
+[  757.532705] x5 : 00000000000002c0 x4 : 0000000000000000 x3 : 0000000000000000
+[  757.533165] x2 : ffff8000835dabd4 x1 : ffff80008343b9b4 x0 : ffff0000c56a8000
+[  757.533628] Call trace:
+[  757.533793]  0x1 (P)
+[  757.533941]  bpf_dispatcher_xdp_func+0x18/0x30
+[  757.534236]  veth_xdp_rcv_skb+0x148/0x5f8 [veth]
+[  757.534541]  veth_xdp_rcv.constprop.0+0x114/0x2e0 [veth]
+[  757.534937]  veth_poll+0xa4/0x2c8 [veth]
+[  757.535277]  __napi_poll+0x40/0x2a0
+[  757.535583]  net_rx_action+0x130/0x2f8
+[  757.535905]  handle_softirqs+0x114/0x498
+[  757.536246]  __do_softirq+0x1c/0x28
+[  757.536551]  ____do_softirq+0x18/0x30
+[  757.536867]  call_on_irq_stack+0x30/0x48
+[  757.537207]  do_softirq_own_stack+0x24/0x38
+[  757.537568]  do_softirq+0x98/0xa8
+[  757.537858]  __local_bh_enable_ip+0x94/0xa8
+[  757.538220]  __dev_queue_xmit+0x490/0x8b0
+[  757.538568]  neigh_hh_output+0x94/0x100
+[  757.538903]  ip6_finish_output2+0x338/0x858
+[  757.539264]  ip6_finish_output+0x24c/0x3a8
+[  757.539621]  ip6_output+0x90/0x258
+[  757.539915]  NF_HOOK.constprop.0+0x54/0x118
+[  757.540278]  mld_sendpack+0x1cc/0x3d0
+[  757.540595]  mld_send_initial_cr.part.0.isra.0+0x64/0x80
+[  757.541047]  ipv6_mc_dad_complete+0x68/0x120
+[  757.541416]  addrconf_dad_completed+0x320/0x3b8
+[  757.541809]  addrconf_dad_work+0x1d8/0x3b8
+[  757.542164]  process_one_work+0x178/0x4f8
+[  757.542512]  worker_thread+0x194/0x330
+[  757.542838]  kthread+0x110/0x130
+[  757.543121]  ret_from_fork+0x10/0x20
+[  757.543432] ---[ end trace 0000000000000000 ]---
+[  757.543834] Kernel panic - not syncing: SP/PC alignment exception: Fatal exception in interrupt
+[  757.544578] SMP: stopping secondary CPUs
+[  757.545044] Kernel Offset: disabled
+[  757.545347] CPU features: 0x2000000,001e0005,93630581,357e7667
+[  757.545849] Memory Limit: none
+[  757.546118] Rebooting in 30 seconds..

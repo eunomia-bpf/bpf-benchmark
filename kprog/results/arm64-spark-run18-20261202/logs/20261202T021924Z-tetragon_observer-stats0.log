@@ -1,0 +1,49 @@
+{"app": "tetragon/observer", "event": "app_start", "runner": "tetragon", "workload": "stress_ng_tetragon_policy_hot"}
+{"app": "tetragon/observer", "event": "measurement_start", "phase": "baseline", "runner": "tetragon", "samples": 3, "workload": "stress_ng_tetragon_policy_hot"}
+{"app": "tetragon/observer", "event": "measurement_done", "phase": "baseline", "runner": "tetragon", "status": "ok"}
+{"app": "tetragon/observer", "event": "rejit_skipped", "runner": "tetragon"}
+[  742.566115] Internal error: SP/PC alignment exception: 000000008a000000 [#1]  SMP
+[  742.566652] Modules linked in: bpf_arm64_native_lab(OE) bpf_preload
+[  742.567069] CPU: 2 UID: 0 PID: 651 Comm: native-link Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[  742.567712] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  742.568062] Hardware name: linux,dummy-virt (DT)
+[  742.568366] pstate: 63400bc5 (nZCv DAIF +PAN -UAO +TCO +DIT -SSBS BTYPE=-c)
+[  742.568821] pc : 0xe
+[  742.568974] lr : bpf_prog_59f4a931744dcdc6_event_exit_acct+0x54/0x3e8
+[  742.569393] sp : ffff800083b939c0
+[  742.569613] x29: ffff800083b93a70 x28: ffff0000c1f0a000 x27: ffff0000c1f0a0c8
+[  742.570079] x26: ffff800083b93a60 x25: ffff800083b93a10 x24: 0000000000000001
+[  742.570541] x23: ffff800083b93c70 x22: ffff800081b88b60 x21: ffff800083b93c70
+[  742.571010] x20: ffff800083b93c70 x19: ffff80008757a000 x18: ffffffffffffffff
+[  742.571473] x17: 0000000000000000 x16: ffff800081055be0 x15: ffff800083b93c20
+[  742.571940] x14: 0000000000000000 x13: ffff0000f9f50600 x12: ffff0000e8bb2000
+[  742.572402] x11: ffff800083b93c20 x10: ffff0000f560871e x9 : ffff80008029c2ac
+[  742.572869] x8 : 000000000000000e x7 : ffffffffffffffff x6 : 0000000000002600
+[  742.573333] x5 : 0000000000000000 x4 : ffff80017d421000 x3 : ffff800081b88b60
+[  742.573797] x2 : ffff8000835d6ad0 x1 : ffff80008757a060 x0 : ffff800083b93c70
+[  742.574263] Call trace:
+[  742.574427]  0xe (P)
+[  742.574576]  trace_call_bpf+0xcc/0x358
+[  742.574844]  kprobe_perf_func+0x54/0x258
+[  742.575198]  kprobe_dispatcher+0x74/0x88
+[  742.575537]  kprobe_brk_handler+0xbc/0x180
+[  742.575900]  do_el1_brk64+0xb0/0xe0
+[  742.576206]  el1_brk64+0x40/0x68
+[  742.576488]  el1h_64_sync_handler+0x68/0xb0
+[  742.576854]  el1h_64_sync+0x84/0x88
+[  742.577158]  acct_process+0x0/0xa0 (P)
+[  742.577480]  do_group_exit+0x3c/0xa0
+[  742.577793]  __arm64_sys_exit_group+0x20/0x28
+[  742.578173]  invoke_syscall+0x50/0x120
+[  742.578498]  el0_svc_common.constprop.0+0x48/0xf0
+[  742.578905]  do_el0_svc+0x24/0x38
+[  742.579194]  el0_svc+0x3c/0x188
+[  742.579468]  el0t_64_sync_handler+0xa0/0xe8
+[  742.579832]  el0t_64_sync+0x1b0/0x1b8
+[  742.580152] ---[ end trace 0000000000000000 ]---
+[  742.580550] Kernel panic - not syncing: SP/PC alignment exception: Fatal exception
+[  742.581200] SMP: stopping secondary CPUs
+[  742.581694] Kernel Offset: disabled
+[  742.582007] CPU features: 0x2000000,001e0005,93630581,357e7667
+[  742.582510] Memory Limit: none
+[  742.582781] Rebooting in 30 seconds..

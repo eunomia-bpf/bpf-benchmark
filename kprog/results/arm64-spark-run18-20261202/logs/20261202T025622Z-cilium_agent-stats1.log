@@ -1,0 +1,54 @@
+{"app": "cilium/agent", "event": "app_start", "runner": "cilium", "workload": "cilium_endpoint_pktgen"}
+{"app": "cilium/agent", "event": "measurement_start", "phase": "baseline", "runner": "cilium", "samples": 3, "workload": "cilium_endpoint_pktgen"}
+{"app": "cilium/agent", "event": "measurement_done", "phase": "baseline", "runner": "cilium", "status": "ok"}
+{"app": "cilium/agent", "event": "rejit_skipped", "runner": "cilium"}
+[  744.325289] Internal error: SP/PC alignment exception: 000000008a000000 [#1]  SMP
+[  744.325793] Modules linked in: pktgen nft_chain_nat nf_nat xt_CT nf_conntrack xt_comment xt_mark cls_bpf sch_ingress xt_socket nf_socket_ipv4 nf_socket_ipv6 nf_defrag_ipv6 nf_defrag_ipv4 nft_compat nf_tables ip_set geneve ip6_udp_tunnel udp_tunnel nfnetlink xfrm_user xfrm_algo veth bpf_arm64_native_lab(OE) bpf_preload
+[  744.327909] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[  744.328514] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  744.328847] Hardware name: linux,dummy-virt (DT)
+[  744.329141] pstate: 23400805 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=-c)
+[  744.329596] pc : 0x1
+[  744.329910] lr : bpf_prog_59f4a931744dcdc6_cil_xdp_entry+0xcc/0x3f0
+[  744.330739] sp : ffff800083433a80
+[  744.330970] x29: ffff800083433b00 x28: 0000000000000004 x27: 000000ad4d3e8ac0
+[  744.331455] x26: ffff800083433af0 x25: ffff800083433aa0 x24: ffff800083433d20
+[  744.333017] x23: ffff8000cb4dd000 x22: ffff800083433cd8 x21: ffff000127bda000
+[  744.333633] x20: 000000000000dd86 x19: ffff800083433b38 x18: 0000000000000000
+[  744.334235] x17: 0101000000004165 x16: 0085020000000000 x15: 0000000000000000
+[  744.334831] x14: 02ff4d9b6afeffc7 x13: 4d9b6ac73e2a0101 x12: 0000000041650085
+[  744.335433] x11: 0200000000000000 x10: ffff00011767910e x9 : ffff000117679146
+[  744.336029] x8 : 0000000000000001 x7 : 0000000000000180 x6 : ffff000127bda340
+[  744.336625] x5 : 00000000000002c0 x4 : 0000000000000000 x3 : 0000000000000000
+[  744.337219] x2 : ffff8000835d75b0 x1 : ffff800083433a88 x0 : ffff000115f2e800
+[  744.337816] Call trace:
+[  744.338032]  0x1 (P)
+[  744.338225]  bpf_dispatcher_xdp_func+0x18/0x30
+[  744.338609]  veth_xdp_rcv_skb+0x218/0x5f8 [veth]
+[  744.339002]  veth_xdp_rcv.constprop.0+0x114/0x2e0 [veth]
+[  744.339451]  veth_poll+0xa4/0x2c8 [veth]
+[  744.339784]  __napi_poll+0x40/0x2a0
+[  744.340085]  net_rx_action+0x130/0x2f8
+[  744.340407]  handle_softirqs+0x114/0x498
+[  744.340746]  __do_softirq+0x1c/0x28
+[  744.341049]  ____do_softirq+0x18/0x30
+[  744.341365]  call_on_irq_stack+0x30/0x48
+[  744.341699]  do_softirq_own_stack+0x24/0x38
+[  744.342064]  __irq_exit_rcu+0x124/0x150
+[  744.342391]  irq_exit_rcu+0x18/0x30
+[  744.342690]  el1_interrupt+0x50/0xb0
+[  744.342996]  el1h_64_irq_handler+0x18/0x28
+[  744.343345]  el1h_64_irq+0x84/0x88
+[  744.343636]  default_idle_call+0x48/0x330 (P)
+[  744.344005]  cpuidle_idle_call+0x164/0x190
+[  744.344354]  do_idle+0xf4/0x110
+[  744.344627]  cpu_startup_entry+0x40/0x50
+[  744.344962]  secondary_start_kernel+0xe4/0x128
+[  744.345349]  __secondary_switched+0xc0/0xc8
+[  744.345707] ---[ end trace 0000000000000000 ]---
+[  744.346108] Kernel panic - not syncing: SP/PC alignment exception: Fatal exception in interrupt
+[  744.346852] SMP: stopping secondary CPUs
+[  744.347326] Kernel Offset: disabled
+[  744.347631] CPU features: 0x2000000,001e0005,93630581,357e7667
+[  744.348132] Memory Limit: none
+[  744.348401] Rebooting in 30 seconds..
