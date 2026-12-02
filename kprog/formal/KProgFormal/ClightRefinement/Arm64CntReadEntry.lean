@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64CntInputs
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cnt.ReadEntry
 
 private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2846 else Arm64Program._t'2844
