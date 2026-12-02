@@ -10,7 +10,7 @@ Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, gener
 import json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
 from pathlib import Path
-ROOT = Path('/workspaces/repository')
+ROOT = Path(__file__).resolve().parents[2]  # /workspaces/repository or a task worktree
 ARM = os.environ.get('ARCH') == 'arm64'
 QROOT = ROOT / '.cache/qemu-arm64-root'
 LINK = QROOT / 'usr/local/bin/native-link' if ARM else ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'
@@ -20,13 +20,10 @@ ARM_ENV = dict(QEMU_LD_PREFIX=str(QROOT), QEMU_SET_ENV='LD_LIBRARY_PATH=/usr/lib
 TIMEOUT = 7200
 
 def one(row, out, scratch):
-    # No lock and no queue: generator changes are committed as soon as they are written (csub/COMMON.md, commit first),
-    # and B is generated from the committed tree. A request whose generator source changed while it ran is generated
-    # once more; gen.json names the source at its start and end. GEN_LOCK_HELD=1 marks a job that applied its own hunk.
+    # No lock and no queue: each task changes the generator in its own worktree and generates there; the shared tree
+    # changes only when a task lands its commit. A request whose generator source changed while it ran is generated
+    # once more; gen.json names the source at its start and end.
     if os.environ.get('GEN_LOCK_HELD') == '1': return one_unlocked(row, out, scratch)
-    for _ in range(120):
-        if not source_identity()[1]: break
-        time.sleep(5)
     for attempt in (1, 2):
         before = source_identity()
         key, status = one_unlocked(row, out, scratch)
