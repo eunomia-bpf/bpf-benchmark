@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftLeftClassify
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86LogicFlagClassify
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -40,7 +42,7 @@ private theorem route_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   all_goals apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep,
-      X86ShiftLeftClassify.dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_67,
+      X86ShiftLeftClassify.dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
       choice, CC.doEvalExpr, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
       CC.tuchar, CC.tuint, CC.tint, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
       CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
@@ -57,7 +59,7 @@ private theorem write_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, choice,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_66,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_67,
       temps, List.replicate, List.foldl, CC.doStep, CC.doEvalExpr, CC.typeof,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.tuint,
       CC.Integers.Int.repr, CC.Integers.MI.repr, CC.Eapp, CC.E0]
@@ -113,7 +115,7 @@ theorem from_flags (ge : CC.CGenv)
     (operation : le.get X86_program_profile_bpf.___x86_l_alu = some (.Vint (code.setWidth 32)))
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32))) :
     InternalRun ge 64 (.State function X86ShiftLeftRoute.flags k e le m)
