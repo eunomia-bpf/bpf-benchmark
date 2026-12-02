@@ -16,8 +16,12 @@ def macro(lines):return ''.join(x+' '+chr(92)+'\n' for x in lines)
 # materializes its address only for an actual memory or helper consumer.
 rep('#define X86_SIM_L_READ_REG_PTR(REG)                                         '+chr(92)+'\n\tX86_SIM_L_REG_VALUE(REG)',macro([
 '#define X86_SIM_L_READ_REG_PTR(REG)',
-'    ((REG)!=X86_RSP && X86_SIM_L_REG_TAG(REG)==X86_SIM_TAG_STACK ?',
-'        X86_SIM_L_STACK_PTR((__s64)(long)X86_SIM_L_REG_VALUE(REG)) : X86_SIM_L_REG_VALUE(REG))']).rstrip(' '+chr(92)+'\n'))
+'    ({ void *__x86_materialized=X86_SIM_L_REG_VALUE(REG);',
+'       if ((REG)!=X86_RSP && X86_SIM_L_REG_TAG(REG)==X86_SIM_TAG_STACK) {',
+'           __s64 __x86_offset=(__s64)(long)__x86_materialized;',
+'           X86_SIM_L_BARRIER_VAR(__x86_offset);',
+'           __x86_materialized=X86_SIM_L_STACK_PTR(__x86_offset);',
+'       } __x86_materialized; })']).rstrip(' '+chr(92)+'\n'))
 rep('void *__x86_rd_ptr = X86_SIM_L_READ_REG_PTR(__x86_rd_reg);','void *__x86_rd_ptr = X86_SIM_L_REG_VALUE(__x86_rd_reg);')
 rep('X86_SIM_L_STACK_NUMERIC_BITS_INTO(__x86_rd_value, __x86_rd_ptr);','__x86_rd_value += __x86_native_stack_base;')
 rep('X86_SIM_L_STACK_NUMERIC_BITS_INTO(__x86_wr_stack_bits, __x86_wr_cell.ptr);','__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base;',2)

@@ -24,9 +24,9 @@ cleanup() {
  exit "$rc"
 }
 trap cleanup EXIT
-python3 "$D/offset-edit.py" < /dev/null
+python3 "${EDIT:-$D/offset-edit.py}" < /dev/null
 git diff --check -- "${paths[@]}"
-cp kprog/results/verify-fix-20261202/vfsleep/requests-sleep-probe.tsv "$R/affected.tsv"
+cp "${REQUESTS:-kprog/results/verify-fix-20261202/vfsleep/requests-sleep-probe.tsv}" "$R/affected.tsv"
 echo affected-generation > "$R/phase"
 taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar14 1 < /dev/null
 mkdir -p "$R/verdicts"
