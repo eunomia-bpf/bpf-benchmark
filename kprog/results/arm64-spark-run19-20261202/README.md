@@ -70,3 +70,16 @@ Transfer archive SHA256 matched on the source Spark and in the Workspace:
 - spark2: b6d937e2e060978ef32d544cb4e14a7457e227766ac877bb8055fc85b361472b
 
 The raw phase logs and source run directories remain on both Sparks.
+
+## Root i restored
+
+After result commit 4d89550b55dfead84c353481aecaa40200c80630 was pushed,
+root i was restored on spark-9773 at 2026-12-02T11:52:43Z and on spark-d5fe at 11:52:47Z.
+On each host, the four i-prev2 directories moved to W/replaced-run19-native-bpf-20261202
+and the four root i directories moved back from W/replaced-run17-native-bpf-20261202.
+The now-empty replaced-run17-native-bpf-20261202 directory was removed.
+
+diff -r -q of the complete W/root/artifacts/user/native-bpf/arm64 tree against
+W/root.run17-20261201/artifacts/user/native-bpf/arm64 was equal on both Sparks.
+Both containers remained exited 0; no kprog container or QEMU was active before restoration.
+The restoration logs are retained as spark1/restore.log and spark2/restore.log.
