@@ -9,18 +9,34 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 open Arm64CiliumCallerStackTags (StackTagLocal stackTagType stackTagAssignment stackTagOffset stack_tag_offsets afterStackTags)
 
 /-- Derive the actual8B stack-tag resource from the current795-local allocator. -/
-theorem resources (m : CC.Mem) : Nonempty (StackTagLocal m) := by
-  have names : CC.listNorepet (CC.varNames procedure.fn_vars) := by
-    cases Arm64CiliumCallerMOVAllocation.entry_valid m .Vundef with
-    | intro hn _ _ _ _ => exact hn
-  have declared : (Arm64CiliumCallerUnit.___a64_stack_tag,stackTagType) ∈ procedure.fn_vars := by decide +kernel
-  obtain ⟨block,binding⟩ := allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) names declared
-  have owned := (Arm64CiliumCallerMOVAllocation.storage m).1 _ _ binding
-  have size : CC.sizeof ge.genv_cenv stackTagType = 8 := rfl
-  have range : CC.Mem.rangePerm (allocation m).2 block 0 8 .Cur .Freeable = true := by
-    simpa only [size] using owned.2.2
-  exact ⟨⟨block,binding,owned.1,CC.Mem.rangePerm_implies range
-    (by decide : CC.permOrder .Freeable .Writable = true)⟩⟩
+theorem resources (m : CC.Mem) : Nonempty (StackTagLocal m) :=
+  Arm64CiliumCallerStackTags.stack_tag_local m
+
+private theorem store_run_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get Arm64CiliumCallerUnit.___a64_stack_tag = some (block,stackTagType))
+    (before after : CC.Mem) (i : Fin 8)
+    (stored : CC.Mem.store .Mint8unsigned before block (i.val : Int) (.Vint (0#32)) = some after)
+    (le : CC.TempEnv) (k : CC.Cont) (rest : CC.Stmt) :
+    InternalRun ge 3 (.State procedure (.Ssequence (stackTagAssignment i) rest) k e le before)
+      (.State procedure rest k e le after) := by
+  have storev : CC.Mem.storev .Mint8unsigned before (.Vptr block (stackTagOffset i))
+      (.Vint (0#32)) = some after := by
+    simpa only [CC.Mem.storev,stack_tag_offsets] using stored
+  have exec : steps ge 3
+      (.State procedure (.Ssequence (stackTagAssignment i) rest) k e le before) =
+      some (CC.E0,.State procedure rest k e le after) ∧
+      InternalPath ge 3
+        (.State procedure (.Ssequence (stackTagAssignment i) rest) k e le before) := by
+    simp +decide [steps,InternalPath,InternalState,stackTagAssignment,stackTagType,
+      CC.doStep,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,CC.doDerefLoc,
+      CC.doAssignLoc,CC.accessMode,CC.typeof,CC.Cop.semBinaryOperation,
+      CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
+      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeconv,
+      CC.removeAttributes,CC.tattr,CC.sizeof,CC.tarray,CC.tptr,CC.tint,CC.tuchar,
+      CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.zero_ext,
+      CC.Integers.MI.zero_ext,stackTagOffset,binding,CC.E0,CC.Eapp] at storev ⊢
+    simp [storev,CC.doStep,CC.E0,CC.Eapp,InternalState,InternalPath,steps]
+  exact internalRun_of_steps exec.2 exec.1
 
 /-- Only the actual selected-byte right derives this original zero assignment. -/
 theorem store_row {m before : CC.Mem} (tags : StackTagLocal m) (i : Fin 8)
@@ -39,24 +55,7 @@ theorem store_row {m before : CC.Mem} (tags : StackTagLocal m) (i : Fin 8)
       (.Vint (0#32)) = some after := by
     simp only [CC.Mem.store,writable,ite_true]
     exact ⟨_,rfl⟩
-  have storev : CC.Mem.storev .Mint8unsigned before (.Vptr tags.block (stackTagOffset i))
-      (.Vint (0#32)) = some after := by
-    simpa only [CC.Mem.storev,stack_tag_offsets] using stored
-  have exec : steps ge 3
-      (.State procedure (.Ssequence (stackTagAssignment i) rest) k (allocation m).1 le before) =
-      some (CC.E0,.State procedure rest k (allocation m).1 le after) ∧
-      InternalPath ge 3
-        (.State procedure (.Ssequence (stackTagAssignment i) rest) k (allocation m).1 le before) := by
-    simp +decide [steps,InternalPath,InternalState,stackTagAssignment,stackTagType,
-      CC.doStep,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,CC.doDerefLoc,
-      CC.doAssignLoc,CC.accessMode,CC.typeof,CC.Cop.semBinaryOperation,
-      CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
-      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeconv,
-      CC.removeAttributes,CC.tattr,CC.sizeof,CC.tarray,CC.tptr,CC.tint,CC.tuchar,
-      CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.zero_ext,
-      CC.Integers.MI.zero_ext,stackTagOffset,tags.binding,CC.E0,CC.Eapp] at storev ⊢
-    simp [storev,CC.doStep,CC.E0,CC.Eapp,InternalState,InternalPath,steps]
-  refine ⟨after,internalRun_of_steps exec.2 exec.1,stored,?_,?_,
+  refine ⟨after,store_run_at (allocation m).1 tags.block tags.binding before after i stored le k rest,stored,?_,?_,
     (fun b different c o => CC.Mem.load_store_other stored c b o (.inl different)),
     FrameBelow.store tags.fresh stored,CC.Mem.store_access stored,CC.Mem.store_nextblock stored⟩
   · simpa [CC.Val.loadResult,CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext] using

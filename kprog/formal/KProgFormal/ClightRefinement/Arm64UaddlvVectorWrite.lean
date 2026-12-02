@@ -52,7 +52,7 @@ theorem source : lowPath = .Ssequence (.Ssequence (Arm64Cnt.ReductionSite.readPr
   · run_tac Arm64ProgramEntryLinked.sourceEquality
   run_tac Arm64ProgramEntryLinked.sourceEquality
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (Arm64ProgramEntryLinked.ge.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layouts :
     Arm64ProgramEntryLinked.ge.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

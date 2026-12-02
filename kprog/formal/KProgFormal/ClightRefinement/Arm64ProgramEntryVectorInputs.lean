@@ -83,7 +83,7 @@ theorem chain : ∀ i : Fin 64, (declaration i).rest = stage (i.val + 1) := by
 theorem last_stage : stage 64 = afterVectorInputs := by rfl
 
 /-- The actual anonymous record, its 16-byte stride and both member offsets. -/
-def layout : VectorLayout world tag :=
+noncomputable def layout : VectorLayout world tag :=
   { composite := (world.genv_cenv.get tag).get (by decide +kernel)
     binding := by decide +kernel
     size := by decide +kernel
