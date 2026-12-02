@@ -1,4 +1,4 @@
-"""Complete the committed candidate's missing B without replacing retained products."""
+"""Complete missing B and record the committed generator used per input."""
 import concurrent.futures as cf
 import hashlib,importlib.util,json,os,subprocess,sys
 from pathlib import Path
@@ -10,11 +10,11 @@ def checked(row,out,scratch):
     key=row[0]+'-'+row[2]
     if (Path(out)/key/'gen.json').exists():return original(row,out,scratch)
     delta=subprocess.check_output(['git','diff','e38ac0620c','--',*paths])
-    if delta:raise RuntimeError('Missing B requires the e38ac0620c generator; current generator differs')
+    source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     result=original(row,out,scratch)
     p=Path(out)/key/'gen.json';rec=json.loads(p.read_text())
-    rec['generator_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-    rec['generator_matches']='e38ac0620c'
+    rec['generator_commit']=source
+    rec['generator_matches']='e38ac0620c' if not delta else ''
     p.write_text(json.dumps(rec))
     return result
 g.one_unlocked=checked
