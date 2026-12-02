@@ -1,0 +1,9 @@
+# arm64 loop-exit ordering
+
+The arm64 B backend uses the shared pre-PEI MIR loop-exit ordering from e2bca3af99. Conditional predicates are inverted and their two destinations exchanged; the control-flow edges are preserved. Compilation retains arm64 B optimization level O2. The same ordering is used by direct and brokered generation.
+
+Design: kprog/docs/design.md compilation pipeline step 2 specializes the faithful interpreter to P, compiles B, and submits B to the stock checker. The new backend dependency is included in arm64 source identities.
+
+The before counts are the retained 325-program arm64 baseline. Each after verdict uses current-candidate B and one per-program load. Identical native bytes, entry and complete metadata reuse completed generation; aliases.jsonl records each reuse. Active compilations are retained. counts.tsv reports completed loads by application; objects.tsv records B digests and the number of reordered exits. source.txt and verification-tool.txt identify generator, checker tooling, kernel and loader. Raw logs are retained in verifier-logs.tar.gz. The affected 16 requests precede the rest of Tetragon; remaining applications follow the production commit.
+
+The affected phase has 16 refused requests. Fourteen generic_kprobe_process_filter requests reach pointer-arithmetic refusals; execve_map_update and execve_send reach the jump-complexity limit. Application generation is active. The retained LLVM stack samples place the large MIR jobs in constant parsing and metadata SlotMapping copies. Parser-only memory-annotation probes were sampled and ended; their transformations are absent from the production candidate.
