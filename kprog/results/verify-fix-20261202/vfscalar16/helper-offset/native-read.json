@@ -1,0 +1,26 @@
+{
+  "entry": "generic_kprobe_process_event",
+  "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/generated/request.native.o",
+  "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+  "native_excerpt": [
+    "     a3a:\te8 00 00 00 00       \tcall   a3f <generic_kprobe_process_event+0x83f>",
+    "\t\t\ta3b: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+    "     a3f:\t48 05 50 0d 00 00    \tadd    $0xd50,%rax",
+    "     a45:\t4c 89 64 24 40       \tmov    %r12,0x40(%rsp)",
+    "     a4a:\t79 22                \tjns    a6e <generic_kprobe_process_event+0x86e>",
+    "     a4c:\t48 85 c0             \ttest   %rax,%rax",
+    "     a4f:\t79 3c                \tjns    a8d <generic_kprobe_process_event+0x88d>",
+    "     a51:\t4c 8b 20             \tmov    (%rax),%r12",
+    "     a54:\t4c 89 a4 24 d8 00 00 \tmov    %r12,0xd8(%rsp)",
+    "     a5b:\t00 ",
+    "     a5c:\teb 3e                \tjmp    a9c <generic_kprobe_process_event+0x89c>"
+  ],
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "helper_source": "vendor/linux-framework/kernel/trace/bpf_trace.c",
+  "helper_source_sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+  "helper_definition": "const struct bpf_func_proto bpf_get_current_task_proto = {\n\t.func\t\t= bpf_get_current_task,\n\t.gpl_only\t= true,\n\t.ret_type\t= RET_INTEGER,\n};",
+  "B_instruction": 64948,
+  "B_error": "R0 invalid mem access 'scalar'",
+  "B_stack_depth": 440,
+  "stock_verifier_result": "refused"
+}
