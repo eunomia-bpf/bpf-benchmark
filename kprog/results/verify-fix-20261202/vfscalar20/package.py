@@ -34,12 +34,12 @@ if (raw/'affected.tsv').exists():
         if obj.exists():
             rec['bpf_sha256'] = hashlib.sha256(obj.read_bytes()).hexdigest()
             asm = subprocess.check_output(['llvm-objdump-18','-d',str(obj)], text=True)
-            offsets = [abs(int(x)) for x in re.findall(r'r10\s*([+-]\s*\d+)', asm.replace(' ',''))]
+            offsets = [abs(int(x, 0)) for x in re.findall(r'r10([+-](?:0x[0-9a-fA-F]+|[0-9]+))', asm.replace(' ',''))]
             rec['max_direct_stack_offset'] = max(offsets, default=0)
             (dst/(key+'.disassembly.txt.gz')).write_bytes(gzip.compress(asm.encode(), mtime=0))
-        log = raw/'verdicts'/(key+'.log')
+        log = raw/'verdicts'/(key+'.log.gz')
         if log.exists():
-            content = log.read_bytes()
+            content = gzip.decompress(log.read_bytes())
             (dst/(key+'.log.gz')).write_bytes(gzip.compress(content, mtime=0))
             lines = content.decode(errors='replace').splitlines()
             errors = [line for line in lines if re.search(r'invalid|unbounded|expected=|stack depth|processed .* insns|too large', line)]
