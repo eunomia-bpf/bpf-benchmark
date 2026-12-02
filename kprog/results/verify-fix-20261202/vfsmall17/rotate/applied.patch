@@ -1,0 +1,102 @@
+--- a/kprog/formal/generated/x86_shift_result.h
++++ b/kprog/formal/generated/x86_shift_result.h
+@@ -44,9 +44,8 @@
+ 	__u64 count = KPROG_X86_SHIFT_COUNT(rhs, width) & (bits - 1);
+ 	__u64 narrowed = value & mask;
+ 
+-	if (count == 0)
+-		return narrowed;
+-	return ((narrowed << count) | (narrowed >> (bits - count))) & mask;
++	return ((narrowed << count) |
++		(narrowed >> ((bits - count) & (bits - 1)))) & mask;
+ }
+ 
+ static __always_inline __u64 kprog_x86_ror_result(__u64 value, __u64 rhs,
+@@ -57,8 +56,7 @@
+ 	__u64 count = KPROG_X86_SHIFT_COUNT(rhs, width) & (bits - 1);
+ 	__u64 narrowed = value & mask;
+ 
+-	if (count == 0)
+-		return narrowed;
+-	return ((narrowed >> count) | (narrowed << (bits - count))) & mask;
++	return ((narrowed >> count) |
++		(narrowed << ((bits - count) & (bits - 1)))) & mask;
+ }
+ #endif
+--- a/kprog/x86/whole_word_spills.py
++++ b/kprog/x86/whole_word_spills.py
+@@ -283,12 +283,74 @@
+     return head+'body:             |'+body, narrowed
+ 
+ 
++def prefer_loop_exit_fallthrough(document):
++    """Invert exit tests so the exiting path is visited before a continuation."""
++    head, body = document.split('body:             |', 1)
++    blocks = machine_blocks(body)
++    # Iterative Kosaraju keeps large generated control-flow graphs linear.
++    reverse = {n: [] for n in blocks}
++    for number, block in blocks.items():
++        for successor in block['successors']:
++            reverse[successor].append(number)
++    seen, order = set(), []
++    for number in blocks:
++        pending = [(number, False)]
++        while pending:
++            node, finished = pending.pop()
++            if finished:
++                order.append(node)
++            elif node not in seen:
++                seen.add(node)
++                pending.append((node, True))
++                pending.extend((n, False) for n in blocks[node]['successors'] if n not in seen)
++    components = {}
++    for number in reversed(order):
++        if number in components:
++            continue
++        pending = [number]
++        while pending:
++            node = pending.pop()
++            if node in components:
++                continue
++            components[node] = number
++            pending.extend(reverse[node])
++    changes = []
++    inverse = {'JEQ': 'JNE', 'JNE': 'JEQ', 'JGT': 'JLE', 'JLE': 'JGT',
++               'JGE': 'JLT', 'JLT': 'JGE', 'JSGT': 'JSLE', 'JSLE': 'JSGT',
++               'JSGE': 'JSLT', 'JSLT': 'JSGE'}
++    for number, block in blocks.items():
++        lines = block['lines']
++        instructions = [i for i, line in enumerate(lines) if line.strip() and
++                        not line.lstrip().startswith(('DBG_', 'successors:', 'liveins:'))]
++        if len(instructions) < 2:
++            continue
++        conditional, jump = instructions[-2:]
++        match = re.fullmatch(r'(\s*)(J[A-Z]+)(_r[ir](?:_32)?)( .*?, )%bb\.(\d+)(.*)', lines[conditional])
++        other = re.fullmatch(r'\s*JMP %bb\.(\d+)(.*)', lines[jump])
++        if not match or not other or match[2] not in inverse:
++            continue
++        exiting, continuing = int(match[5]), int(other[1])
++        if components[exiting] == components[number] or components[continuing] != components[number]:
++            continue
++        lines[conditional] = (match[1]+inverse[match[2]]+match[3]+match[4]+
++                              '%bb.'+str(continuing)+match[6])
++        lines[jump] = '    JMP %bb.'+str(exiting)+other[2]
++        changes.append(dict(block=number, exiting=exiting, continuing=continuing))
++    if not changes:
++        return document, changes
++    return head+'body:             |\n'+'\n'.join(
++        b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
++
++
+ def automatic(path, normalizations=None):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+         if 'body:             |' not in document:
+             continue
++        document, layout = prefer_loop_exit_fallthrough(document)
++        if normalizations is not None and layout:
++            normalizations.append(dict(document=index, loop_exit_layout=layout))
+         document, dead_addresses = remove_dead_frame_addresses(document)
+         if normalizations is not None and dead_addresses:
+             normalizations.append(dict(document=index, dead_frame_addresses=dead_addresses))

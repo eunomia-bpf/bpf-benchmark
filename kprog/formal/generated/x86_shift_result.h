@@ -44,9 +44,8 @@ static __always_inline __u64 kprog_x86_rol_result(__u64 value, __u64 rhs,
 	__u64 count = KPROG_X86_SHIFT_COUNT(rhs, width) & (bits - 1);
 	__u64 narrowed = value & mask;
 
-	if (count == 0)
-		return narrowed;
-	return ((narrowed << count) | (narrowed >> (bits - count))) & mask;
+	return ((narrowed << count) |
+		(narrowed >> ((bits - count) & (bits - 1)))) & mask;
 }
 
 static __always_inline __u64 kprog_x86_ror_result(__u64 value, __u64 rhs,
@@ -57,8 +56,7 @@ static __always_inline __u64 kprog_x86_ror_result(__u64 value, __u64 rhs,
 	__u64 count = KPROG_X86_SHIFT_COUNT(rhs, width) & (bits - 1);
 	__u64 narrowed = value & mask;
 
-	if (count == 0)
-		return narrowed;
-	return ((narrowed >> count) | (narrowed << (bits - count))) & mask;
+	return ((narrowed >> count) |
+		(narrowed << ((bits - count) & (bits - 1)))) & mask;
 }
 #endif
