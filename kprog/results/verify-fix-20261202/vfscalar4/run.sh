@@ -7,7 +7,7 @@ case "$1" in
 build)
     git diff --quiet HEAD -- kprog/x86/packet_bounds_ir.cpp
     git rev-parse HEAD > "$R/source-commit.txt"
-    taskset -c 8-15 cmake --build runner/build-llvmbpf --target native_loader_packet_bounds -j2
+    taskset -c 8-15 make -C runner/build-llvmbpf -f native_loader/CMakeFiles/native_loader_packet_bounds.dir/build.make native_loader/packet-bounds -j2
     cp runner/build-llvmbpf/native_loader/packet-bounds "$S/packet-bounds"
     sha256sum runner/build-llvmbpf/native_loader/packet-bounds "$S/packet-bounds" > "$R/compiler-sha256.txt"
     sha256sum kprog/x86/x86_sim_local_bpf.h "$S/kprog/x86/x86_sim_local_bpf.h" > "$R/header-sha256.txt"
