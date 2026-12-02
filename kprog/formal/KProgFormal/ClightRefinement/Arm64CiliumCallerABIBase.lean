@@ -63,10 +63,9 @@ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
   obtain ⟨afterMem,stored⟩ : ∃ afterMem,CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem := by
     simp only [CC.Mem.store,valid,ite_true]
     exact ⟨_,rfl⟩
-  have eval : CC.doEvalExpr ge (allocation m).1 le before
-      (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)) = some (.Vptr abi.block 0) := by
-    simp [CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,abi.binding,CC.Integers.Ptrofs.zero]
-    rfl
+  have eval : CC.EvalExpr ge (allocation m).1 le before
+      (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)) (.Vptr abi.block 0) :=
+    .Eaddrof _ _ abi.block 0 (.Evar_local ___a64_sim_abi abi.block abiType abi.binding)
   have step : CC.Step2 ge
       (.State procedure (.Sassign (.Evar ___a64_sim_helper_abi_base (CC.tptr CC.tvoid))
         (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)))
@@ -74,15 +73,17 @@ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
       (.State procedure .Sskip (.Kseq after k) (allocation m).1 le afterMem) := by
     apply CC.Step.assign
     · exact .Evar_local _ _ _ resource.binding
-    · exact CC.doEvalExpr_sound _ _ _ _ _ _ eval
+    · exact eval
     · rfl
-    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ stored
+    · exact .value (.Vptr abi.block 0) .Mint64 afterMem rfl stored
   refine ⟨afterMem,?_,stored,CC.Mem.load_store_same stored,
     (fun b different c o => CC.Mem.load_store_other stored c b o (.inl different)),
     FrameBelow.store resource.fresh stored,CC.Mem.store_access stored,CC.Mem.store_nextblock stored⟩
   rw [source]
-  exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
-    (.step trivial step (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))
+  exact .step trivial
+    (CC.Step.seq procedure _ after k (allocation m).1 le before)
+    (.step trivial step
+      (.step trivial (CC.Step.skip_seq procedure after k (allocation m).1 le afterMem) (.refl _)))
 
 theorem bound_frame {m before afterMem : CC.Mem} (resource : Storage m)
     (blocks : ∀ b,b ≠ resource.block → ∀ c o,
