@@ -8,20 +8,16 @@ completed records. Its 42 cache keys match the committed-source snapshot
 The 325 requests have 232 distinct complete generation cache keys. Each request
 receives a separate kernel load, including requests that share a generated B.
 
-`verify_b.cpp` links with `--wrap=bpf_prog_load` to select `BPF_LOG_STATS` (4)
-for its verification-only loads. The stock kernel writes errors and closing
-statistics to the existing log buffer. Instruction/state traces are omitted.
-The B bytes, maps, load attributes other than log level, kernel and loader
-library remain the recorded inputs. `build-verify.sh` is the cross-build command;
-`build-verify.log` records the resulting binary digest.
+The initial logging experiment was committed as `4cf8d9539495` and cross-built
+as recorded in `build-verify.sh` and `build-verify.log`. The fidelity protocol
+uses the original `verify-b` binary and `LEVEL1 | STATS` logging. Kernel
+`bpf_vlog_finalize` returns `ENOSPC` when `len_max > len_total`; the inherited
+control logs include this errno. The trial output directory
+`verdicts-stats-trial` is retained separately from `verdicts-control`.
 
-Kernel evidence: `include/linux/bpf_verifier.h` defines
-`bpf_verifier_log_needed(log)` as `log && log->level`; `kernel/bpf/log.c`
-uses it in `bpf_verifier_log_write`; `kernel/bpf/verifier.c` gates the
-instruction/state traces on `BPF_LOG_LEVEL`. This kernel's complexity limit is
-16,777,216 instructions. Sampled running control guest PCs resolved to
-`print_insn_state`, `check_cond_jmp_op`, `vsnprintf` and copy-to-user routines.
-The raw samples and continuation logs are in
+Three inherited control log gzip files could not be decompressed; their
+matching JSON verdict records remain present. All raw files are retained.
+The raw samples, prior attempts and continuation logs are in
 `/workspaces/kprog-raw/verify-arm64-20261202/`.
 
 The verification kernel Image MD5 is `065adde5e59bd2c7e5849a33265ac514`.

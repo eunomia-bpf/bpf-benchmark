@@ -13,20 +13,6 @@
 
 namespace native_loader::trusted { LoadedProgram load_trusted_worker(const FdLoadOptions &options); }
 
-// Link with -Wl,--wrap=bpf_prog_load. Keep verifier errors and closing statistics
-// while omitting instruction/state traces from this verification-only executable.
-extern "C" int __real_bpf_prog_load(enum bpf_prog_type, const char *, const char *,
-    const struct bpf_insn *, size_t, const struct bpf_prog_load_opts *);
-extern "C" int __wrap_bpf_prog_load(enum bpf_prog_type type, const char *name,
-    const char *license, const struct bpf_insn *insns, size_t count,
-    const struct bpf_prog_load_opts *opts)
-{
-    if (!opts) return __real_bpf_prog_load(type, name, license, insns, count, opts);
-    auto logged = *opts;
-    logged.log_level = 4; // BPF_LOG_STATS; kernel errors use the same log buffer.
-    return __real_bpf_prog_load(type, name, license, insns, count, &logged);
-}
-
 int main(int argc, char **argv) {
     try {
         if (argc < 8 || (argc - 8) % 3) throw std::runtime_error("usage: verify-b NATIVE ENTRY PROOF_OBJ B_OBJ B_PROGRAM NATIVE_LINK PROG_TYPE [MAP_NAME MAP_ID VALUE_OFFSET]...");
