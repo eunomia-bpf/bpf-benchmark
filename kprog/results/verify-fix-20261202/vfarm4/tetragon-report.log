@@ -1,0 +1,33 @@
+# Verify-separate groups
+
+| App | Accepted / requests with P | B generation failed | no P | Run verdict accepted (same requests) |
+|---|---:|---:|---:|---:|
+| tetragon | 49 / 114 | 0 | 1 | 49 |
+| total | 49 / 114 | 0 | 1 | 49 |
+
+## Refusal groups by verifier error line
+
+- 33 x `invalid write to stack RN off=-N size=N` (tetragon 33)
+  - example tetragon `generic_kprobe_process_event` (arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR): B instruction `0: (7b) *(u64 *)(r10 -592) = r1`
+- 16 x `math between map_value pointer and register with unbounded min value is not allowed` (tetragon 16)
+  - example tetragon `generic_kprobe_actions` (arm64_qemu_corpus_19700101_000003_665543-post-3zovZd): B instruction `5181: (0f) r1 += r3`
+- 16 x `The sequence of N jumps is too complex.` (tetragon 16)
+{
+  "utc": "2026-12-02T12:03:48.047626+00:00",
+  "application": "tetragon",
+  "source_identity_reference_commit": "d046ba65a7b1635b662806e5da7563f742a91f26",
+  "generation_receipt_commit": "d1bc7ed2d6de556bfcc18290b39d026fece58e32",
+  "requests": 115,
+  "with_P": 114,
+  "no_P": 1,
+  "counts": {
+    "check6_accepted": 49,
+    "control_accepted": 49,
+    "head_accepted": 49,
+    "head_refused": 65
+  },
+  "control_matches": 114,
+  "control_log_readability": [],
+  "verification_kernel_md5": "065adde5e59bd2c7e5849a33265ac514",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e"
+}
