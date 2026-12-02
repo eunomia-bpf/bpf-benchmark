@@ -93,20 +93,11 @@ private theorem bool_one (memory : CC.Mem) :
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   ((le.set _t'137 (.Vlong delta)).set ___a64_l_pp (.Vlong delta)).set _t'13938 (.Vlong (0#64))
 
-/-- Reach the original pointer writer call with its actual preindex and SP temporaries. -/
-theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
-    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
-    (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun world 13 (.State procedure Arm64CiliumCallerSPAlignment.tail k (allocation m).1 le memory)
-      (.State procedure call (.Kloop1 body .Sbreak k) (allocation m).1 (resultEnv le) memory) := by
-  have currentSP (temps : CC.TempEnv) :
-      CC.doEvalExpr world (allocation m).1 temps memory (.Evar ___a64_sp CC.tlong) =
-        some (.Vlong (0#64)) := by
-    have bound : (allocation m).1.get ___a64_sp = some (scalars.block 0,CC.tlong) := scalars.binding 0
-    have read : CC.Mem.load .Mint64 memory (scalars.block 0) 0 = some (.Vlong (0#64)) := reads 0
-    simp only [CC.doEvalExpr,CC.lvalOfVar,bound,ite_true]
-    change CC.Mem.load .Mint64 memory (scalars.block 0) 0 = some (.Vlong (0#64))
-    exact read
+private theorem execute_at (world : CC.CGenv) (e : CC.Env) (memory : CC.Mem)
+    (currentSP : ∀ temps,CC.doEvalExpr world e temps memory (.Evar ___a64_sp CC.tlong) =
+      some (.Vlong (0#64))) (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 13 (.State procedure Arm64CiliumCallerSPAlignment.tail k e le memory)
+      (.State procedure call (.Kloop1 body .Sbreak k) e (resultEnv le) memory) := by
   apply internalRun_of_steps
   all_goals
     simp only [source,body,setup_source,branch_source,steps,InternalPath,InternalState,CC.doStep,
@@ -114,6 +105,15 @@ theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
       branch_type,compare_type,(bool_one memory).1,(bool_one memory).2,currentSP,
       CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
       CC.E0,CC.Eapp,List.nil_append]
+
+/-- Reach the original pointer writer call with its actual preindex and SP temporaries. -/
+theorem execute_in (world : CC.CGenv) {m memory : CC.Mem} (scalars : Locals m)
+    (reads : ∀ i : Fin 2,CC.Mem.load (chunk i) memory (scalars.block i) 0 = some (value i))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun world 13 (.State procedure Arm64CiliumCallerSPAlignment.tail k (allocation m).1 le memory)
+      (.State procedure call (.Kloop1 body .Sbreak k) (allocation m).1 (resultEnv le) memory) :=
+  execute_at world (allocation m).1 memory
+    (fun temps => Arm64CiliumCallerSPAlignment.sp_value_in world scalars reads temps) le k
 
 /-- Preserve the original exported-world API as an instance of the same proof. -/
 theorem execute {m memory : CC.Mem} (scalars : Locals m)
