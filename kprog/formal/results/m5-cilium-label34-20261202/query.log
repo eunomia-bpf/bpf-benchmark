@@ -1,0 +1,202 @@
+KProgFormal.ClightRefinement.X86ShiftLeftCarry.enter_classifier (ge : CC.CGenv)
+  (bindingsLayout :
+    CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings ge.genv_cenv = some X86ShiftLeftCarry.bindingsRecord)
+  (valueLayout :
+    CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ge.genv_cenv = some X86ShiftLeftCarry.valueRecord)
+  (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (bindingBlock cfBlock : CC.Block)
+  (offset : CC.Integers.Ptrofs) (old : BitVec 8)
+  (binding : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr bindingBlock 0))
+  (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (CC.Val.Vptr cfBlock offset))
+  (byte : CC.Mem.load CC.Chunk.Mint8unsigned m cfBlock offset.unsigned = some (CC.Val.Vint (BitVec.setWidth 32 old))) :
+  InternalRun ge 11 (CC.State.State function X86ShiftLeftRoute.flags k e le m)
+    (CC.State.State function X86ShiftLeftCarry.classify (X86ShiftLeftCarry.continuation k) e
+      (X86ShiftLeftCarry.afterTemps le cfBlock offset old) m)
+'KProgFormal.ClightRefinement.X86ShiftLeftCarry.records_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.X86ShiftLeftCarry.cf_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgFormal.ClightRefinement.X86ShiftLeftCarry.enter_classifier' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64Producer.Binding.linked_source :
+  CC.Link.linkProgram Arm64Program.prog Arm64Entry.prog = some Arm64Producer.Binding.program
+'KProgFormal.ClightRefinement.Arm64Producer.Binding.linked_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextRead.execute (world : CC.CGenv)
+  (layout : Arm64RegisterReads.GprLayout world) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+  (entry callee frontier : CC.Block) (value : CC.Val) (raw : BitVec 64) (tag : BitVec 8)
+  (addresses : Arm64Registers.PointerOrigins)
+  (binding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_entry e =
+      some (entry, CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr))
+  (free : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_read e = none)
+  (symbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_read = some callee)
+  (found : world.genv_genv.findFunctPtr callee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_read))
+  (observed :
+    Arm64EntryMemory.gpr frontier memory (CC.Val.Vptr entry 0) 9 = some (value, CC.Val.Vint (BitVec.setWidth 32 tag)))
+  (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
+  InternalRun world 78
+    (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigNextALU.lhs k e le memory)
+    (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure CC.Stmt.Sskip k e
+      (Arm64CiliumCallerConfigNextRead.resultEnv le value) memory)
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextRead.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextTag.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextImmediate.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore.execute_word' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextWrite.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextSequence.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextPair.execute (world : CC.CGenv)
+  (readLayout : Arm64RegisterReads.GprLayout world) (writeLayout : Arm64CiliumCallerConfigHalfScalarStore.Layout world)
+  (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem) (k : CC.Cont)
+  (entry frontier readCallee selectorCallee tagCallee writeCallee sourceTags sourceTag sp words wordCell tags tagCell :
+    CC.Block)
+  (oldSP : CC.Val) (x : BitVec 64)
+  (widthInput : CC.PTree.get Arm64CiliumCallerUnit.___a64_l_width__10 le = some (CC.Val.Vint 8))
+  (entryBinding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_entry e =
+      some (entry, CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr))
+  (readFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_read e = none)
+  (readSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_read = some readCallee)
+  (readFunction :
+    world.genv_genv.findFunctPtr readCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_read))
+  (selectorFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_alu_source e = none)
+  (selectorSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_alu_source = some selectorCallee)
+  (selectorFunction :
+    world.genv_genv.findFunctPtr selectorCallee = some (CC.FunDef.Internal Arm64Numeric.f_kprog_arm64_alu_source))
+  (tagFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_tag e = none)
+  (tagSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_tag = some tagCallee)
+  (tagFunction :
+    world.genv_genv.findFunctPtr tagCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_tag))
+  (writeFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_write e = none)
+  (writeSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_write = some writeCallee)
+  (writeFunction :
+    world.genv_genv.findFunctPtr writeCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_write))
+  (observed : Arm64EntryMemory.gpr frontier before (CC.Val.Vptr entry 0) 9 = some (CC.Val.Vlong x, CC.Val.Vint 0))
+  (sourceRoot : CC.Mem.load CC.Chunk.Mint64 before entry 8 = some (CC.Val.Vptr sourceTags 0))
+  (sourceSlot : CC.Mem.load CC.Chunk.Mint64 before sourceTags 72 = some (CC.Val.Vptr sourceTag 0))
+  (sourceRead : CC.Mem.load CC.Chunk.Mint8unsigned before sourceTag 0 = some (CC.Val.Vint 0))
+  (spPointer : CC.Mem.load CC.Chunk.Mint64 before entry 40 = some (CC.Val.Vptr sp 0))
+  (spRead : CC.Mem.load CC.Chunk.Mint64 before sp 0 = some oldSP)
+  (wordRoot : CC.Mem.load CC.Chunk.Mint64 before entry 0 = some (CC.Val.Vptr words 0))
+  (wordSlot : CC.Mem.load CC.Chunk.Mint64 before words 88 = some (CC.Val.Vptr wordCell 0))
+  (tagRoot : CC.Mem.load CC.Chunk.Mint64 before entry 8 = some (CC.Val.Vptr tags 0))
+  (tagSlot : CC.Mem.load CC.Chunk.Mint64 before tags 88 = some (CC.Val.Vptr tagCell 0)) (entryWord : entry ≠ wordCell)
+  (tagsWord : tags ≠ wordCell) (separate : wordCell ≠ tagCell)
+  (wordRight : before.validAccess CC.Chunk.Mint64 wordCell 0 CC.Permission.Writable = true)
+  (tagRight : before.validAccess CC.Chunk.Mint8unsigned tagCell 0 CC.Permission.Writable = true) (origin : BitVec 64)
+  (native : KProgFormal.Reference.AArch64.State) (nativeMatch : KProgFormal.Reference.AArch64.gpr native 9 = x)
+  (pc : KProgFormal.Reference.AArch64.pc native = origin + 52#64)
+  (code : Arm64CiliumCallerNativeCode.UnaffectedCode origin native.machine)
+  (noError : read_err native.machine = StateError.None) :
+  ∃ written count reached,
+    InternalRun world count
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure
+          Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_1516 k e le before)
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure CC.Stmt.Sskip k e reached written.after) ∧
+      CC.Mem.load CC.Chunk.Mint64 written.after wordCell 0 =
+          some (CC.Val.Vlong (KProgFormal.Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after native) 11)) ∧
+        CC.Mem.load CC.Chunk.Mint8unsigned written.after tagCell 0 = some (CC.Val.Vint 0) ∧
+          KProgFormal.Reference.AArch64.step native =
+              { state := Arm64CiliumCallerNativeConfigNext.after native, events := [] } ∧
+            KProgFormal.Reference.AArch64.pc (Arm64CiliumCallerNativeConfigNext.after native) =
+              KProgFormal.Reference.AArch64.pc native + 4#64
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextPair.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextLabel.execute (world : CC.CGenv)
+  (readLayout : Arm64RegisterReads.GprLayout world) (writeLayout : Arm64CiliumCallerConfigHalfScalarStore.Layout world)
+  (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem) (k : CC.Cont)
+  (entry frontier readCallee selectorCallee tagCallee writeCallee sourceTags sourceTag sp words wordCell tags tagCell :
+    CC.Block)
+  (oldSP : CC.Val) (x : BitVec 64)
+  (entryBinding :
+    CC.PTree.get Arm64CiliumCallerUnit.___a64_entry e =
+      some (entry, CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr))
+  (readFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_read e = none)
+  (readSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_read = some readCallee)
+  (readFunction :
+    world.genv_genv.findFunctPtr readCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_read))
+  (selectorFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_alu_source e = none)
+  (selectorSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_alu_source = some selectorCallee)
+  (selectorFunction :
+    world.genv_genv.findFunctPtr selectorCallee = some (CC.FunDef.Internal Arm64Numeric.f_kprog_arm64_alu_source))
+  (tagFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_tag e = none)
+  (tagSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_tag = some tagCallee)
+  (tagFunction :
+    world.genv_genv.findFunctPtr tagCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_tag))
+  (writeFree : CC.PTree.get Arm64CiliumCallerUnit._kprog_arm64_program_write e = none)
+  (writeSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._kprog_arm64_program_write = some writeCallee)
+  (writeFunction :
+    world.genv_genv.findFunctPtr writeCallee = some (CC.FunDef.Internal Arm64Program.f_kprog_arm64_program_write))
+  (observed : Arm64EntryMemory.gpr frontier before (CC.Val.Vptr entry 0) 9 = some (CC.Val.Vlong x, CC.Val.Vint 0))
+  (sourceRoot : CC.Mem.load CC.Chunk.Mint64 before entry 8 = some (CC.Val.Vptr sourceTags 0))
+  (sourceSlot : CC.Mem.load CC.Chunk.Mint64 before sourceTags 72 = some (CC.Val.Vptr sourceTag 0))
+  (sourceRead : CC.Mem.load CC.Chunk.Mint8unsigned before sourceTag 0 = some (CC.Val.Vint 0))
+  (spPointer : CC.Mem.load CC.Chunk.Mint64 before entry 40 = some (CC.Val.Vptr sp 0))
+  (spRead : CC.Mem.load CC.Chunk.Mint64 before sp 0 = some oldSP)
+  (wordRoot : CC.Mem.load CC.Chunk.Mint64 before entry 0 = some (CC.Val.Vptr words 0))
+  (wordSlot : CC.Mem.load CC.Chunk.Mint64 before words 88 = some (CC.Val.Vptr wordCell 0))
+  (tagRoot : CC.Mem.load CC.Chunk.Mint64 before entry 8 = some (CC.Val.Vptr tags 0))
+  (tagSlot : CC.Mem.load CC.Chunk.Mint64 before tags 88 = some (CC.Val.Vptr tagCell 0)) (entryWord : entry ≠ wordCell)
+  (tagsWord : tags ≠ wordCell) (separate : wordCell ≠ tagCell)
+  (wordRight : before.validAccess CC.Chunk.Mint64 wordCell 0 CC.Permission.Writable = true)
+  (tagRight : before.validAccess CC.Chunk.Mint8unsigned tagCell 0 CC.Permission.Writable = true) (origin : BitVec 64)
+  (native : KProgFormal.Reference.AArch64.State) (nativeMatch : KProgFormal.Reference.AArch64.gpr native 9 = x)
+  (pc : KProgFormal.Reference.AArch64.pc native = origin + 52#64)
+  (code : Arm64CiliumCallerNativeCode.UnaffectedCode origin native.machine)
+  (noError : read_err native.machine = StateError.None) (widthCallee : CC.Block)
+  (widthFree : CC.PTree.get Arm64CiliumCallerUnit._arm64_width_effective e = none)
+  (widthSymbol : world.genv_genv.findSymbol Arm64CiliumCallerUnit._arm64_width_effective = some widthCallee)
+  (widthFunction :
+    world.genv_genv.findFunctPtr widthCallee =
+      some (CC.FunDef.Internal Arm64CiliumCallerUnit.f_arm64_width_effective)) :
+  ∃ written count reached,
+    InternalRun world count
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure (CC.Stmt.Sgoto Arm64CiliumCallerUnit._arm64_l_34) k e
+          le before)
+        (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure CC.Stmt.Sskip
+          (Arm64CiliumCallerConfigHalfNext.landing (CC.callCont k)) e reached written.after) ∧
+      CC.Mem.load CC.Chunk.Mint64 written.after wordCell 0 =
+          some (CC.Val.Vlong (KProgFormal.Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after native) 11)) ∧
+        CC.Mem.load CC.Chunk.Mint8unsigned written.after tagCell 0 = some (CC.Val.Vint 0) ∧
+          KProgFormal.Reference.AArch64.step native =
+              { state := Arm64CiliumCallerNativeConfigNext.after native, events := [] } ∧
+            KProgFormal.Reference.AArch64.pc (Arm64CiliumCallerNativeConfigNext.after native) =
+              KProgFormal.Reference.AArch64.pc native + 4#64
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextLabel.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextALU.pointer_stuck' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

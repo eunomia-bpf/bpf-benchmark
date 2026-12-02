@@ -1,0 +1,22 @@
+import KProgFormal.ClightRefinement.X86ShiftLeftCarry
+import KProgFormal.ClightRefinement.Arm64LinkedProgram
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextLabel
+open KProgFormal.ClightRefinement
+#check X86ShiftLeftCarry.enter_classifier
+#print axioms X86ShiftLeftCarry.records_source
+#print axioms X86ShiftLeftCarry.cf_offset
+#print axioms X86ShiftLeftCarry.enter_classifier
+#check Arm64Producer.Binding.linked_source
+#print axioms Arm64Producer.Binding.linked_source
+#check Arm64CiliumCallerConfigNextRead.execute
+#print axioms Arm64CiliumCallerConfigNextRead.execute
+#print axioms Arm64CiliumCallerConfigNextTag.execute
+#print axioms Arm64CiliumCallerConfigNextImmediate.execute
+#print axioms Arm64CiliumCallerConfigHalfScalarStore.execute_word
+#print axioms Arm64CiliumCallerConfigNextWrite.execute
+#print axioms Arm64CiliumCallerConfigNextSequence.execute
+#check Arm64CiliumCallerConfigNextPair.execute
+#print axioms Arm64CiliumCallerConfigNextPair.execute
+#check Arm64CiliumCallerConfigNextLabel.execute
+#print axioms Arm64CiliumCallerConfigNextLabel.execute
+#print axioms Arm64CiliumCallerConfigNextALU.pointer_stuck
