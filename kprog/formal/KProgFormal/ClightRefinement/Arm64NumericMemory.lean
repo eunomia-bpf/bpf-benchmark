@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64GlobalMemory
 
 set_option Elab.async false
 
+set_option maxRecDepth 4096
+
 namespace KProgFormal.ClightRefinement.Arm64NumericMemory
 
 open Arm64NumericProgram
