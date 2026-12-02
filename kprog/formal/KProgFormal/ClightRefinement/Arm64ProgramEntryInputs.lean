@@ -119,7 +119,7 @@ theorem first_declaration_source : registerStage = firstDeclaration.body := by
     let rhs ← Lean.Elab.Term.elabTerm (← `(firstDeclaration.body)) none
     Lean.Elab.Tactic.closeMainGoal `production_first_declaration (← Lean.Meta.mkEqRefl rhs)
 
-def inputContinuation (initial : CC.Mem) (temps : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def inputContinuation (initial : CC.Mem) (temps : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some firstDeclaration.inputTemp) Arm64ProgramFixture.f_arm64_execute_compile
     (allocation initial).1 temps (.Kseq firstDeclaration.setValue
       (.Kseq firstDeclaration.storeValue
