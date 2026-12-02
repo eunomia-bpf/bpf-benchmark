@@ -1,27 +1,19 @@
-import KProgFormal.ClightRefinement.Arm64CiliumCallerLink
-import KProgFormal.Clight.Arm64Program
-import CCLib.Linking
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedSource
 
 set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedProgram
 
-private theorem linked_exists :
-    (CC.Link.linkProgramRenaming Arm64CiliumCallerUnit.prog Arm64Program.prog).isSome = true := by
-  decide +kernel
-
-/-- Extract only the actual imported linker result after kernel-checked existence. -/
-noncomputable def program : CC.Program :=
-  (CC.Link.linkProgramRenaming Arm64CiliumCallerUnit.prog Arm64Program.prog).get linked_exists
+noncomputable def program : CC.Program := Arm64CiliumCallerLinkedSource.program
 
 noncomputable def ge : CC.CGenv := program.globalenv
 
 /-- Both complete exports go through clean's imported private-symbol-aware linker. -/
 theorem linked_source :
     CC.Link.linkProgramRenaming Arm64CiliumCallerUnit.prog Arm64Program.prog = some program :=
-  (Option.some_get linked_exists).symm
+  Arm64CiliumCallerLinkedSource.source
 
-theorem linked_wellformed : CC.compositesWellFormed program = true := by decide +kernel
+theorem linked_wellformed : CC.compositesWellFormed program = true := Arm64CiliumCallerLinkedSource.wellformed
 
 private theorem caller_resolved :
     (CC.Genv.findSymbol ge.genv_genv Arm64CiliumCallerUnit._trusted_arm64_arm64_sim_xdp).bind
