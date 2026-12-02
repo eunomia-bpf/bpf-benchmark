@@ -6,5 +6,5 @@ V=/workspaces/kprog-raw/verify-separate-20261201
 K=/workspaces/.agent-state/kprog-ck
 REQ=${REQ:-$V/requests.tsv}
 GEN=${2:-$V/gen}; OUT=${3:-$V/verdicts}
-exec taskset -c 8-11 vng --run $K/build-x86/arch/x86/boot/bzImage --cpus 4 --memory 16G --user root --rwdir $OUT --exec \
-  "mount -t debugfs none /sys/kernel/debug; insmod $K/verified-module/bpf_x86_native_lab.ko; python3 -I /workspaces/repository/kprog/verify/verify_guest.py $REQ $GEN $OUT $1"
+exec taskset -c ${CPUS:-8-11} vng --run $K/build-x86/arch/x86/boot/bzImage --cpus ${VCPUS:-4} --memory ${MEM:-16G} --user root --rwdir $OUT --exec \
+  "mount -t debugfs none /sys/kernel/debug; insmod $K/verified-module/bpf_x86_native_lab.ko; VERIFY_INNER_SHAPES=${VERIFY_INNER_SHAPES:-} python3 -I /workspaces/repository/kprog/verify/verify_guest.py $REQ $GEN $OUT $1"

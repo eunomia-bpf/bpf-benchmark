@@ -1,0 +1,90 @@
+post	entry	status_after	error_after
+post-039emL	trace_security_bpf	refused	R4 invalid mem access 'scalar'
+post-0s5bPG	trace_device_add	refused	R2 invalid mem access 'scalar'
+post-1JRXvY	trace_security_file_ioctl	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-1MhRVc	trace_chmod_common	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-2kO4j3	sys_dup_exit_tail	refused	R2 invalid mem access 'scalar'
+post-2m5FnS	syscall__execveat_enter	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-3wg0D2	trace_switch_task_namespaces	refused	R5 invalid mem access 'scalar'
+post-4ZLWnI	trace_ret_vfs_writev	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-6ZvgvX	tracepoint__cgroup__cgroup_attach_task	refused	R7 tried to subtract pointer from scalar
+post-6lvjBh	trace_do_exit	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-71y6fh	uprobe_mem_dump_trigger	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-7iPtmN	tracepoint__module__module_free	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-7rwzbs	trace_security_socket_create	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-7t9BDI	trace_ret_register_kprobe	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-8wjan3	sys_exit_submit	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-9DP6tK	tracepoint__cgroup__cgroup_rmdir	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-9DzzgJ	syscall__execve_exit	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-AbkoOn	syscall__execveat_exit	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-BCtbho	tracepoint__sched__sched_switch	refused	R1 invalid mem access 'scalar'
+post-BGAWas	trace_security_socket_listen	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+post-BmIydG	trace_ret_sock_alloc_file	refused	R4 invalid mem access 'scalar'
+post-DEtKbV	trace_security_path_notify	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-DRW6bj	trace_sys_enter	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-E1L3Uy	sys_enter_submit	refused	R6 tried to subtract pointer from scalar
+post-FQ8ons	trace_security_bpf_map	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-FThtYp	trace_security_bprm_check	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-GGEWu5	trace_set_fs_pwd	refused	R4 tried to subtract pointer from scalar
+post-GJJQGA	trace_ret_kallsyms_lookup_name	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-GZE1UT	trace_ret_process_vm_writev	refused	R6 tried to subtract pointer from scalar
+post-GvKABZ	uprobe_lkm_seeker	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-Gx7hFK	trace_ret_dup2	refused	R6 tried to subtract pointer from scalar
+post-Hj0Glo	trace_ret_vfs_read	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-JY7oJH	trace_security_inode_symlink	refused	R7 invalid mem access 'scalar'
+post-KQGAIV	trace_ret_vfs_readv	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-LfbSoQ	trace_security_sb_mount	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-MbcWYu	uprobe_seq_ops_trigger	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-Mi6D90	tracepoint__sched__sched_process_exit	refused	R2 invalid mem access 'scalar'
+post-MtIuQx	kernel_write_magic_return	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-MvJzrl	syscall__execve_enter	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-NJvQpp	vfs_write_magic_return	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-Nl224y	trace_security_settime64	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-O6Ccyo	trace_security_inode_unlink	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-QdfpaU	trace_do_truncate	refused	R7 invalid mem access 'scalar'
+post-Sx01ES	lkm_seeker_proc_tail	refused	R5 min value is outside of the allowed memory range
+post-VN1nwA	trace_ret__register_chrdev	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-WUIHro	trace_ret_inotify_find_inode	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-Wywo8J	trace_ret_file_update_time	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-Y4KGVu	trace_filldir64	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-YJ8DaN	trace_ret_kernel_write	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-ZnDwkv	syscall__accept4	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-aLgrdH	trace_proc_create	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-cFmuAG	vfs_writev_magic_return	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-d0uhYQ	trace_check_map_func_compatibility	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-dn41Tr	trace_security_bprm_creds_for_exec	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-eSaWEt	trace_cap_capable	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-ei9IjK	trace_ret_ptrace	refused	R6 tried to subtract pointer from scalar
+post-fQC7PG	trace_ret_dup3	refused	R6 tried to subtract pointer from scalar
+post-faiGAS	uprobe_lkm_seeker_submitter	refused	R6 tried to subtract pointer from scalar
+post-fsr1yA	trace_security_socket_accept	refused	R1 invalid mem access 'scalar'
+post-fwrGw1	trace_ret_file_modified	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-g3rXmG	trace_exec_binprm	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-gkyVsF	trace_bpf_check	refused	R5 invalid mem access 'scalar'
+post-gqPAGx	tracepoint__cgroup__cgroup_mkdir	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-hA2pHC	trace_do_sigaction	refused	dereference of modified ctx ptr R5 off=96 disallowed
+post-i1uoaS	trace_ret_dup	refused	R6 tried to subtract pointer from scalar
+post-jzdLBT	trace_security_inode_mknod	refused	R5 invalid mem access 'scalar'
+post-lMhRCh	trace_security_socket_connect	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+post-nQ2pqw	trace_tracepoint_probe_register_prio_may_exist	refused	R1 invalid mem access 'scalar'
+post-nSmuIH	trace_call_usermodehelper	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-nsrlzF	lsm_file_open_test	refused	R1 type=scalar expected=ctx
+post-o8cHqn	trace_commit_creds	refused	R5 tried to subtract pointer from scalar
+post-oQtfDS	trace_security_socket_bind	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+post-p5bwh4	trace_security_bpf_prog	refused	R2 tried to subtract pointer from scalar
+post-q5UtGl	trace___debugfs_create_file	refused	R6 invalid mem access 'scalar'
+post-qyCXeq	trace_sys_exit	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-r1qK3U	trace_security_inode_rename	refused	R3 invalid mem access 'scalar'
+post-rPCXXl	trace_filp_close	refused	R3 invalid mem access 'scalar'
+post-rgPk8n	trace_execute_finished	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-rk8fi9	trace_security_sb_umount	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-sx7JR4	trace_security_task_setrlimit	refused	dereference of modified ctx ptr R3 off=112 disallowed
+post-t7hfL4	trace_ret_vfs_write	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-tWMlC2	trace_check_helper_call	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-ucpjS1	uprobe__features_fallback_arena	refused	R1 invalid mem access 'scalar'
+post-wUO07P	trace_debugfs_create_dir	refused	R7 invalid mem access 'scalar'
+post-wupDSy	tracepoint__task__task_rename	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-x5cCW4	trace_ret_do_splice	refused	math between map_value pointer and register with unbounded min value is not allowed
+post-xphN8u	trace_fd_install	refused	R1 invalid mem access 'scalar'
+post-y674rb	trace_ret_arch_prctl	refused	R6 tried to subtract pointer from scalar
+post-ymB6y0	trace_security_socket_setsockopt	refused	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_

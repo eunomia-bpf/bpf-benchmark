@@ -12,6 +12,8 @@ import concurrent.futures as cf
 from pathlib import Path
 LOADER = '/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b'
 LINK = '/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link'
+# inner-map templates of the application's map-in-map definitions (inner_shapes.py JSON of the application object, VERIFY_INNER_SHAPES)
+SHAPES = json.loads(Path(os.environ['VERIFY_INNER_SHAPES']).read_text()) if os.environ.get('VERIFY_INNER_SHAPES') else {}
 libc = c.CDLL(None, use_errno=True)
 libc.syscall.restype = c.c_long
 SYS_BPF = 321
@@ -27,7 +29,7 @@ def u32s(*v): return b''.join(x.to_bytes(4, 'little') for x in v)
 def create(m, name, globals_=None):
     inner = 0
     if m['map_type'] in (12, 13):  # the metadata records no inner shape: stub array, key 4, value 4, 1 entry
-        inner = create(m.get('inner_map') or dict(map_type=2, key_size=4, value_size=4, max_entries=1, map_flags=0), 'inner')
+        inner = create(m.get('inner_map') or SHAPES.get(name) or dict(map_type=2, key_size=4, value_size=4, max_entries=1, map_flags=0), 'inner')
     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
     fd = bpf(0, attr)
     if inner: os.close(inner)
