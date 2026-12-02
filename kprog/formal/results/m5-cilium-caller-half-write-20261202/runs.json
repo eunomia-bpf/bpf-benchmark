@@ -1,0 +1,95 @@
+{
+  "regen": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "package-regenerate": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "scalar-v3": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "write-sequence-v2": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "focused-native": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "variables-sequence": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkVariables"
+    ]
+  },
+  "pair-and-layout": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkLayout"
+    ]
+  },
+  "library-components": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkVariables",
+      "KProgFormal.ClightRefinement.Arm64LinkedProgram",
+      "KProgFormal.ClightRefinement.Arm64ProgramEntryLinked",
+      "KProgFormal.Clight.X86StackProfile200Parts.Part012"
+    ]
+  },
+  "final-focused": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkVariables"
+    ]
+  },
+  "final-library": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64ProgramEntryLinked",
+      "KProgFormal.Clight.X86TetragonWakeParts.Part056",
+      "KProgFormal.Clight.X86StackProfile376Parts.Part054",
+      "KProgFormal.ClightRefinement.X86ShiftLeftSite",
+      "KProgFormal.ClightRefinement.Arm64LinkedProgram"
+    ]
+  },
+  "shift-recovery": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "shift-route": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "final-library-recovery": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64LinkedProgram",
+      "KProgFormal.ClightRefinement.Arm64ProgramEntryLinked",
+      "KProgFormal.ClightRefinement.X86ShiftLeftRoute"
+    ]
+  },
+  "closure-library": {
+    "exit_status": "1",
+    "required_target_failures": [
+      "KProgFormal.ClightRefinement.Arm64ProgramEntryLinked",
+      "KProgFormal.ClightRefinement.X86ShiftLeftCarry",
+      "KProgFormal.ClightRefinement.Arm64LinkedProgram"
+    ]
+  },
+  "queries": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "shift-queries": {
+    "exit_status": "0",
+    "required_target_failures": []
+  },
+  "link-probe": {
+    "exit_status": "0",
+    "required_target_failures": []
+  }
+}

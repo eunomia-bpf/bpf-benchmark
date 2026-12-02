@@ -1,0 +1,9 @@
+import KProgFormal.Clight.Arm64Entry
+import KProgFormal.Clight.Arm64Program
+import CCLib.Linking
+import Lean
+
+example : (CC.Link.mergeComposites Arm64Program.composites Arm64Entry.composites).isSome = true := by decide +kernel
+#eval IO.FS.writeFile "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal10/logs/link-probe-stage.txt" "composites"
+example : (CC.Link.mergeDefs Arm64Program.global_definitions Arm64Entry.global_definitions).isSome = true := by decide +kernel
+#eval IO.FS.writeFile "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal10/logs/link-probe-stage.txt" "definitions"

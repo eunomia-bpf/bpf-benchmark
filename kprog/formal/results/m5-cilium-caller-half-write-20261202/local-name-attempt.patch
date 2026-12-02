@@ -1,0 +1,100 @@
+--- /dev/null
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariableNames.lean
+@@ -0,0 +1,52 @@
++import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkSource
++import Lean
++
++set_option Elab.async false
++set_option maxRecDepth 2048
++
++namespace KProgFormal.ClightRefinement.Arm64CiliumCallerLink
++
++/-- Original local names, cached without unfolding unrelated function fields. -/
++noncomputable def variableNames : List CC.Ident := by
++  run_tac do
++    let info <- Lean.getConstInfo ``Arm64CiliumCallerUnit.f_trusted_arm64_arm64_sim_xdp
++    let original := info.value!
++    unless original.isAppOfArity ``CC.Function.mk 6 do throwError "actual caller function changed"
++    let mut rows := original.getAppArgs[3]!
++    let mut names : Array Lean.Expr := #[]
++    rows <- Lean.Meta.withTransparency .all (Lean.Meta.whnf rows)
++    while rows.isAppOfArity ``List.cons 3 do
++      let pair := rows.getAppArgs[1]!
++      unless pair.isAppOfArity ``Prod.mk 4 do throwError "actual caller local row changed"
++      names := names.push pair.getAppArgs[2]!
++      rows <- Lean.Meta.withTransparency .all (Lean.Meta.whnf rows.getAppArgs[2]!)
++    unless rows.isAppOfArity ``List.nil 1 do throwError "actual caller locals tail changed"
++    let cached <- Lean.Meta.mkListLit (Lean.mkConst ``CC.Ident) names.toList
++    Lean.Elab.Tactic.closeMainGoal `actual_local_names cached
++
++theorem variable_names_source : CC.varNames procedure.fn_vars = variableNames := by
++  run_tac do
++    let goal <- Lean.Elab.Tactic.getMainGoal
++    let target <- Lean.Meta.whnfR (<- Lean.instantiateMVars (<- goal.getType))
++    goal.assign (<- Lean.Meta.mkEqRefl target.getAppArgs[2]!)
++    Lean.Elab.Tactic.replaceMainGoal []
++
++theorem nodup_of_numbers (xs : List CC.Ident)
++    (h : (xs.map CC.Positive.toNat).Nodup) : xs.Nodup :=
++  List.Pairwise.of_map CC.Positive.toNat
++    (fun _ _ different same => different (congrArg CC.Positive.toNat same)) h
++
++theorem disjoint_of_numbers (xs ys : List CC.Ident)
++    (h : (xs.map CC.Positive.toNat).all
++      (fun x => (ys.map CC.Positive.toNat).all (fun y => decide (x ≠ y))) = true) :
++    CC.listDisjoint xs ys := by
++  intro x hx hy
++  have a := List.mem_map_of_mem (f := CC.Positive.toNat) hx
++  have b := List.mem_map_of_mem (f := CC.Positive.toNat) hy
++  have impossible := List.all_eq_true.mp (List.all_eq_true.mp h _ a) _ b
++  exact (of_decide_eq_true impossible) rfl
++
++
++
++
++end KProgFormal.ClightRefinement.Arm64CiliumCallerLink
+--- /dev/null
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariables.lean
+@@ -0,0 +1,42 @@
++import KProgFormal.ClightRefinement.Arm64CiliumCallerLinkVariableNames
++
++set_option Elab.async false
++set_option maxRecDepth 4096
++
++namespace KProgFormal.ClightRefinement.Arm64CiliumCallerLink
++
++/-- Numeric identifiers from the same original exported local-name list. -/
++set_option maxHeartbeats 2000000 in
++noncomputable def variableNumbers : List Nat := by
++  run_tac do
++    let info <- Lean.getConstInfo ``variableNames
++    let mut rows := info.value!
++    let mut numbers : Array Lean.Expr := #[]
++    while rows.isAppOfArity ``List.cons 3 do
++      let term <- Lean.Meta.mkAppM ``CC.Positive.toNat #[rows.getAppArgs[1]!]
++      let normalized <- Lean.Meta.withFreshCache <| Lean.Meta.withTransparency .all (Lean.Meta.reduce term)
++      match normalized with
++      | .lit (.natVal _) => numbers := numbers.push normalized
++      | _ => throwError "source identifier did not normalize to a natural literal"
++      rows := rows.getAppArgs[2]!
++    unless rows.isAppOfArity ``List.nil 1 do throwError "cached source name list changed"
++    let cached <- Lean.Meta.mkListLit (Lean.mkConst ``Nat) numbers.toList
++    Lean.Elab.Tactic.closeMainGoal `actual_local_numbers cached
++
++theorem variable_numbers_source : variableNames.map CC.Positive.toNat = variableNumbers := by
++  run_tac do
++    let goal <- Lean.Elab.Tactic.getMainGoal
++    let target <- Lean.Meta.whnfR (<- Lean.instantiateMVars (<- goal.getType))
++    goal.assign (<- Lean.Meta.mkEqRefl target.getAppArgs[2]!)
++    Lean.Elab.Tactic.replaceMainGoal []
++
++set_option maxHeartbeats 2000000 in
++/-- Original source names are distinct; the kernel checks the source/numeric
++cache equation before the ordinary list-uniqueness decision. -/
++theorem variables_norepet : CC.listNorepet (CC.varNames procedure.fn_vars) := by
++  rw [variable_names_source]
++  apply nodup_of_numbers
++  rw [variable_numbers_source]
++  decide +kernel
++
++end KProgFormal.ClightRefinement.Arm64CiliumCallerLink

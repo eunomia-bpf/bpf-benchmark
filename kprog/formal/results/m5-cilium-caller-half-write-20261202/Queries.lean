@@ -1,0 +1,31 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfSequence
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextALU
+import KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext
+
+open KProgFormal.ClightRefinement
+#check Arm64CiliumCallerConfigHalfScalarStore.execute
+#check Arm64CiliumCallerConfigHalfSequence.execute
+#check Arm64CiliumCallerConfigNextWidth.execute
+#check Arm64CiliumCallerConfigNextALU.pointer_stuck
+#check Arm64CiliumCallerNativeConfigNext.at_site
+#print axioms Arm64CiliumCallerConfigHalfScalarStore.source_layout
+#print axioms Arm64CiliumCallerConfigHalfScalarStore.execute
+#print axioms Arm64CiliumCallerConfigHalfWriteSequence.execute
+#print axioms Arm64CiliumCallerConfigHalfValue.decoded
+#print axioms Arm64CiliumCallerConfigHalfValue.masked
+#print axioms Arm64CiliumCallerConfigHalfValue.native
+#print axioms Arm64CiliumCallerConfigHalfPair.stores
+#print axioms Arm64CiliumCallerConfigHalfPair.readback
+#print axioms Arm64CiliumCallerConfigHalfPair.execute
+#print axioms Arm64CiliumCallerConfigHalfReadSequence.value
+#print axioms Arm64CiliumCallerConfigHalfReadSequence.width
+#print axioms Arm64CiliumCallerConfigHalfSequence.execute
+#print axioms Arm64CiliumCallerConfigHalfNext.found
+#print axioms Arm64CiliumCallerConfigNextWidth.execute
+#print axioms Arm64CiliumCallerConfigNextALU.source
+#print axioms Arm64CiliumCallerConfigNextALU.execute
+#print axioms Arm64CiliumCallerConfigNextALU.pointer_stuck
+#print axioms Arm64CiliumCallerNativeConfigNext.decoded
+#print axioms Arm64CiliumCallerNativeConfigNext.at_site
+#print axioms Arm64CiliumCallerNativeConfigNext.result
+#print axioms Arm64CiliumCallerNativeConfigNext.frame

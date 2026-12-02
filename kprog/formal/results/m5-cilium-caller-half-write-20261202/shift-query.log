@@ -1,0 +1,32 @@
+KProgFormal.ClightRefinement.X86ShiftLeftSite.call_and_resume (ge : CC.CGenv) (aluBlock : CC.Block)
+  (binding :
+    ge.genv_genv.findSymbol X86_program_profile_bpf._x86_alu_result = some aluBlock ∧
+      ge.genv_genv.findFunctPtr aluBlock = some (CC.FunDef.Internal X86_program_profile_bpf.f_x86_alu_result))
+  (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+  (unshadowed : CC.PTree.get X86_program_profile_bpf._x86_alu_result e = none) (lhs rhs : BitVec 64) (size : X86.Size)
+  (code : BitVec 8) (left : CC.PTree.get X86_program_profile_bpf.___x86_l_lhs le = some (CC.Val.Vlong lhs))
+  (right : CC.PTree.get X86_program_profile_bpf.___x86_l_rhs le = some (CC.Val.Vlong rhs))
+  (operation : CC.PTree.get X86_program_profile_bpf.___x86_l_alu le = some (CC.Val.Vint (BitVec.setWidth 32 code)))
+  (width : CC.PTree.get X86_program_profile_bpf.___x86_l_width__1 le = some (X86ShiftLeft.argument size)) (k : CC.Cont)
+  (m : CC.Mem) :
+  ∃ callK,
+    InternalRun ge 2 (CC.State.State function X86ShiftLeftSite.statement k e le m)
+        (CC.State.Callstate (CC.FunDef.Internal X86_program_profile_bpf.f_x86_alu_result)
+          [CC.Val.Vlong lhs, CC.Val.Vlong rhs, CC.Val.Vint (BitVec.setWidth 32 code), X86ShiftLeft.argument size] callK
+          m) ∧
+      ∀ (value : CC.Val),
+        InternalRun ge 3 (CC.State.Returnstate value (CC.callCont callK) m)
+          (CC.State.State function CC.Stmt.Sskip k e (X86ShiftLeftSite.afterTemps le value) m)
+KProgFormal.ClightRefinement.X86ShiftLeftRoute.body_source :
+  X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG.fn_body = X86ShiftLeftRoute.body
+'KProgFormal.ClightRefinement.X86ShiftLeftSite.returns' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.X86ShiftLeftRoute.body_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgFormal.ClightRefinement.X86ShiftLeftRoute.returns' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
