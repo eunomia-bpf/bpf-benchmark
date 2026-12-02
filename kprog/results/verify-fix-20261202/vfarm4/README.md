@@ -25,3 +25,9 @@ Host generation and guest loads use lab CPUs 16-19.
 The recorded-B fidelity control and generated-B baseline continue in that raw
 directory; the completed tables will be stored under
 `kprog/results/verify-baseline-arm64-20261202/`.
+
+The continuation guest CPU is QEMU `max`. Earlier attempts used
+`cortex-a57`; their logs and sampled PCs remain in the raw directory.
+The sampled paths included `__uaccess_ttbr0_disable` and
+`_inline_copy_to_user`. The kernel Image, recorded B and verifier logging
+protocol remain the same across this guest CPU model change.

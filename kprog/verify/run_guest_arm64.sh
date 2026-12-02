@@ -15,7 +15,7 @@ cat > "$JOB" <<JOBEOF
 export ARCH=arm64 VERIFY_B=$VERIFY_B
 python3 -I /workspaces/repository/kprog/verify/verify_guest.py $REQ $GEN $OUT $1 $INNER
 JOBEOF
-exec taskset -c ${CPUS:-8-11} qemu-system-aarch64 -M virt -accel tcg,thread=multi -cpu cortex-a57 -smp ${VCPUS:-4} -m ${MEM:-4G} -nographic -no-reboot \
+exec taskset -c ${CPUS:-8-11} qemu-system-aarch64 -M virt -accel tcg,thread=multi -cpu max -smp ${VCPUS:-4} -m ${MEM:-4G} -nographic -no-reboot \
   -kernel $K/build-arm64/arch/arm64/boot/Image \
   -fsdev local,id=rootfs,path=$Q,security_model=none,multidevs=remap,readonly=on \
   -device virtio-9p-device,fsdev=rootfs,mount_tag=/dev/root \
