@@ -1,0 +1,17 @@
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var/tmp
+mount -t debugfs debugfs /sys/kernel/debug
+mount -t bpf bpffs /sys/fs/bpf
+mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces
+ulimit -l unlimited
+export HOME=/root PYTHONDONTWRITEBYTECODE=1 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+insmod /artifacts/kinsn/bpf_arm64_native_lab.ko || echo "insmod failed"
+for a in $(cat /proc/cmdline); do case $a in verifyjob=*) job=${a#verifyjob=};; esac; done
+sh "$job"
+echo "verify-init job status $?"
+echo 1 > /proc/sys/kernel/sysrq
+echo o > /proc/sysrq-trigger
+sleep 60

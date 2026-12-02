@@ -11,11 +11,12 @@ OUT_DIR/<run>-<post>.json (rc, errno line) and OUT_DIR/<run>-<post>.log.gz (load
 import ctypes as c, gzip, json, os, subprocess, sys
 import concurrent.futures as cf
 from pathlib import Path
-LOADER = '/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b'
-LINK = '/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link'
+ARM = os.environ.get('ARCH') == 'arm64'  # arm64 guest: its own verify-b build, the arm64 root's native-link, bpf syscall 280
+LOADER = os.environ.get('VERIFY_B') or '/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b'
+LINK = '/usr/local/bin/native-link' if ARM else '/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link'
 libc = c.CDLL(None, use_errno=True)
 libc.syscall.restype = c.c_long
-SYS_BPF = 321
+SYS_BPF = 280 if ARM else 321
 
 def bpf(cmd, attr):
     buf = c.create_string_buffer(attr, 128)

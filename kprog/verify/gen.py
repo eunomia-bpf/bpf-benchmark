@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generate B at HEAD for each request of requests.tsv with the existing generator (trusted_service.py generate-post).
 
-usage: gen.py REQUESTS.tsv OUT_DIR SCRATCH_DIR WORKERS
+usage: [ARCH=arm64 KERNEL_BTF=file] gen.py REQUESTS.tsv OUT_DIR SCRATCH_DIR WORKERS
+ARCH=arm64: the arm64 specializer with the arm64 root's native-link and sysroot (.cache/qemu-arm64-root, run by binfmt qemu-user),
+the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the target BTF.
 Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, generation.log, cache.json and gen.json
 (status, seconds, error line). Compiler intermediates live in SCRATCH_DIR and are removed per request.
 """
@@ -9,7 +11,12 @@ import json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
 from pathlib import Path
 ROOT = Path('/workspaces/repository')
-LINK = ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'
+ARM = os.environ.get('ARCH') == 'arm64'
+QROOT = ROOT / '.cache/qemu-arm64-root'
+LINK = QROOT / 'usr/local/bin/native-link' if ARM else ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'
+ARM_ENV = dict(QEMU_LD_PREFIX=str(QROOT), QEMU_SET_ENV='LD_LIBRARY_PATH=/usr/lib/llvm-18/lib:/usr/lib/aarch64-linux-gnu',
+               KPROG_ARM64_SYSROOT=str(QROOT), KPROG_KERNEL_BTF=os.environ.get('KERNEL_BTF', ''),
+               KPROG_REAL_CLANG='/usr/lib/llvm-18/bin/clang') if ARM else {}
 TIMEOUT = 7200
 
 def one(row, out, scratch):
@@ -21,9 +28,9 @@ def one(row, out, scratch):
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
     dst.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', **ARM_ENV)
     try:
-        p = subprocess.run(['python3', str(ROOT / 'kprog/trusted_service.py'), 'generate-post', '1', native, entry, meta,
+        p = subprocess.run(['python3', str(ROOT / 'kprog/trusted_service.py'), 'generate-post', '2' if ARM else '1', native, entry, meta,
                             str(work / 'generated'), str(LINK), str(work / 'cache')],
                            env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TIMEOUT)
         rc, tail = p.returncode, p.stdout.strip().splitlines()[-1:] + p.stderr.strip().splitlines()[-1:]
@@ -38,13 +45,13 @@ def one(row, out, scratch):
     except Exception:
         pass
     g = work / 'generated'
-    for name in ('trusted_x86.bpf.o', 'artifacts.json'):
+    for name in ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o', 'artifacts.json'):
         if status == 'generated' and (g / name).is_file(): shutil.copyfile(g / name, dst / name)
     for name in ('generation.log', 'cache.json'):
         if (work / name).is_file(): shutil.copyfile(work / name, dst / name)
     if status == 'generated':
         art = json.loads((dst / 'artifacts.json').read_text())
-        art['simulator_object'] = str(dst / 'trusted_x86.bpf.o')
+        art['simulator_object'] = str(dst / ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o'))
         (dst / 'artifacts.json').write_text(json.dumps(art))
     err = error.strip().splitlines()
     (dst / 'gen.json').write_text(json.dumps(dict(run=run, app=app, post=post, entry=entry, status=status, seconds=round(seconds, 1),
