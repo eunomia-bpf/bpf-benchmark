@@ -31,3 +31,8 @@ The continuation guest CPU is QEMU `max`. Earlier attempts used
 The sampled paths included `__uaccess_ttbr0_disable` and
 `_inline_copy_to_user`. The kernel Image, recorded B and verifier logging
 protocol remain the same across this guest CPU model change.
+
+Generation completed for all 325 requests with P. `generation.json` records
+the per-application totals, input-set digest and ELF checks.
+`generation.jsonl` records each native input, metadata, cache key and B digest.
+The 24 requests with no recorded P are counted separately.
