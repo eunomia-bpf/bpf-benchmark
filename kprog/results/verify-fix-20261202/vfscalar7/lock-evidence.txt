@@ -1,0 +1,30 @@
+Wed Dec  2 10:07:55 UTC 2026
+generator inode=263965
+    PID    PPID STAT     ELAPSED COMMAND
+  61162       1 Ss         36:48 bash /workspaces/kprog-raw/verify-fix-min-20261202/run-rest-vfmin4.sh
+  61190   61162 Tl         36:48 python3 /workspaces/kprog-raw/verify-fix-min-20261202/gen-rest-vfmin4.py /workspaces/kprog-raw/verify-fix-min-20261202/requests-rest-unique-vfmin4.tsv /workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4 /var/tmp/kprog-tmp/vfmin4-rest 1
+  85053       1 Ss         01:16 bash kprog/results/verify-fix-20261202/vfscalar7/push.sh
+  85058   85053 S          01:16 flock -x 9
+pos:	0
+flags:	0100001
+mnt_id:	13322
+ino:	263965
+lock:	1: FLOCK  ADVISORY  READ 0 08:00:263965 0 EOF
+pos:	0
+flags:	0100001
+mnt_id:	13322
+ino:	263965
+lock:	1: FLOCK  ADVISORY  READ 0 08:00:263965 0 EOF
+pos:	0
+flags:	0100001
+mnt_id:	13322
+ino:	263965
+#!/bin/bash
+set -e
+D=/workspaces/kprog-raw/verify-fix-min-20261202
+exec 9>/workspaces/.agent-state/kprog-lanes/locks/generator
+flock -s 9
+git rev-parse HEAD > $D/head-rest-vfmin4.txt
+git diff -- kprog/x86 kprog/stock-path kprog/trusted_service.py > $D/generator-rest-vfmin4.diff
+sha256sum runner/build-llvmbpf/native_loader/packet-bounds > $D/binary-rest-vfmin4.sha256
+taskset -c 8-14 python3 $D/gen-rest-vfmin4.py $D/requests-rest-unique-vfmin4.tsv $D/gen-vfmin4 /var/tmp/kprog-tmp/vfmin4-rest 1
