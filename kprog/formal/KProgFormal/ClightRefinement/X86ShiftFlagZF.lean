@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftFlagInputs
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftFlagZF
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -16,7 +18,7 @@ private structure Pieces where
   rest : CC.Stmt
 
 private def pieces : Pieces :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_87 with
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 with
   | .Sifthenelse c (.Sifthenelse r rol (.Ssequence zf rest)) .Sskip =>
     ⟨c, r, rol, zf, rest⟩
   | _ => ⟨.Econst_int (0#32) CC.tint, .Econst_int (0#32) CC.tint, .Sskip, .Sskip, .Sskip⟩
@@ -28,7 +30,7 @@ def zf : CC.Stmt := by run_tac cachePart (← `(pieces.zf))
 def rest : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
 
 /-- Both original selection tests, the ZF write and following flag code retain source identity. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_87 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 =
     .Sifthenelse countTest (.Sifthenelse rolTest rol (.Ssequence zf rest)) .Sskip := rfl
 
 private def fieldMembers : List CC.Member := by
@@ -39,9 +41,9 @@ theorem zf_offset (ce : CC.CompositeEnv)
     (valueLayout : ce.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord) :
     CC.fieldOffset ce X86_program_profile_bpf._zf X86ShiftLeftCarry.bindingsRecord.co_members =
-      .OK (128, .Full) := by
-  change CC.fieldOffset ce X86_program_profile_bpf._zf fieldMembers = .OK (128, .Full)
-  have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 16 := rfl
+      .OK (88, .Full) := by
+  change CC.fieldOffset ce X86_program_profile_bpf._zf fieldMembers = .OK (88, .Full)
+  have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 8 := rfl
   have align : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
   simp +decide [fieldMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField,
     CC.nextField, CC.bitalignof, CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr,
@@ -80,24 +82,24 @@ theorem internal (ge : CC.CGenv)
     (value : BitVec 64)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr zfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock offset))
     (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)
       (bit value) = some after) :
     InternalRun ge 4 (.State function zf k e le m)
       (.State function .Sskip k e (afterTemps le zfBlock offset) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._zf (.Vptr bindingBlock 0) = some (bindingBlock, 128, .Full) := by
+      X86_program_profile_bpf._zf (.Vptr bindingBlock 0) = some (bindingBlock, 88, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, zf_offset ge.genv_cenv valueLayout]
     rfl
-  have unsigned128 : CC.Integers.Ptrofs.unsigned (128 : CC.Integers.Ptrofs) = 128 := rfl
+  have unsigned88 : CC.Integers.Ptrofs.unsigned (88 : CC.Integers.Ptrofs) = 88 := rfl
   have structAccess : CC.accessMode
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) = .By_copy := rfl
   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
   have pointerRead : CC.doEvalExpr ge e le m pointerExpr = some (.Vptr zfBlock offset) := by
     simp only [pointerExpr, CC.doEvalExpr, CC.doDerefLoc, CC.typeof, CC.tptr,
-      structAccess, ptrAccess, CC.Mem.loadv, binding, address, unsigned128, pointer]
+      structAccess, ptrAccess, CC.Mem.loadv, binding, address, unsigned88, pointer]
   have targetType : CC.typeof targetExpr = CC.tuchar := rfl
   have valueType : CC.typeof valueExpr = CC.tint := rfl
   have targetLoc : CC.doEvalLvalue ge e (afterTemps le zfBlock offset) m targetExpr =
@@ -151,12 +153,12 @@ private def flagBody : CC.Stmt :=
   .Sifthenelse countTest (.Sifthenelse rolTest rol (.Ssequence zf rest)) .Sskip
 
 def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 flagBody .Sbreak (.Kseq X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 k)
+  .Kloop1 flagBody .Sbreak (.Kseq X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 k)
 
 /-- The actual source loop and parity continuation enclose the original active flag arm. -/
 theorem flags_source : X86ShiftFlagInputs.flags =
     .Ssequence (.Sloop flagBody .Sbreak)
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 := rfl
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 := rfl
 
 /-- Every nonzero effective SHL count selects the original ZF store and remaining flag suffix. -/
 theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
@@ -211,7 +213,7 @@ theorem to_remaining_flags (ge : CC.CGenv)
     (value : BitVec 64)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr zfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock offset))
     (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)
       (bit value) = some after)
     (code : BitVec 32) (nonzero : code ≠ 0)
@@ -239,7 +241,7 @@ theorem returns (ge : CC.CGenv)
     (value : BitVec 64)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr zfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock offset))
     (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)
       (bit value) = some after)
     (code : BitVec 32) (nonzero : code ≠ 0)
@@ -284,7 +286,7 @@ theorem route_to_remaining_flags (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32)))
     (effectiveBlock bitsBlock maskBlock : CC.Block)
@@ -306,7 +308,7 @@ theorem route_to_remaining_flags (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block
     (countUnshadowed : e.get X86_program_profile_bpf._x86_shift_count = none)
     (nonzero : X86.Flags.shiftCount size (rhs.setWidth 8) ≠ 0)
     (zfBlock : CC.Block) (zfOffset : CC.Integers.Ptrofs) (after : CC.Mem)
-    (zfPointer : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr zfBlock zfOffset))
+    (zfPointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock zfOffset))
     (zfStored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned zfOffset)
       (bit (X86.Value.trunc size ((X86.Value.trunc size lhs) <<<
           X86.Flags.shiftCount size (rhs.setWidth 8)))) = some after) :
