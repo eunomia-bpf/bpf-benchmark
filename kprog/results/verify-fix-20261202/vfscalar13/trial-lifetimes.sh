@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd /workspaces/repository
-R=/workspaces/kprog-raw/verify-fix-scalar13-lifetimes-20261202
+R=${TRIAL_ROOT:-/workspaces/kprog-raw/verify-fix-scalar13-lifetimes-20261202}
 D=kprog/results/verify-fix-20261202/vfscalar13
 touch /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar13
 exec 9>/workspaces/.agent-state/kprog-lanes/locks/generator
@@ -26,20 +26,20 @@ cleanup() {
   exit "$rc"
 }
 trap cleanup EXIT
-python3 "$D/edit-lifetimes.py"
+python3 "$D/${EDIT_SCRIPT:-edit-lifetimes.py}"
 git diff --check -- "${paths[@]}"
 git diff -- "${paths[@]}" > "$R/candidate.patch"
 printf '%s\n' affected-generation > "$R/phase"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar13-lifetimes 2 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" "${SCRATCH_ROOT:-/var/tmp/kprog-tmp/vfscalar13-lifetimes}" 2 < /dev/null
 mkdir -p "$R/verdicts"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/verdicts" > "$R/guest.log" 2>&1 < /dev/null
 TRIAL_ROOT="$R" python3 "$D/check.py" affected
 printf '%s\n' application-generation > "$R/phase"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/application.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar13-lifetimes 4 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/application.tsv" "$R/gen" "${SCRATCH_ROOT:-/var/tmp/kprog-tmp/vfscalar13-lifetimes}" 4 < /dev/null
 REQ="$R/application.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 4 "$R/gen" "$R/verdicts" > "$R/application-guest.log" 2>&1 < /dev/null
 TRIAL_ROOT="$R" python3 "$D/check.py" application
 printf '%s\n' corpus-generation > "$R/phase"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/requests.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar13-lifetimes 4 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/requests.tsv" "$R/gen" "${SCRATCH_ROOT:-/var/tmp/kprog-tmp/vfscalar13-lifetimes}" 4 < /dev/null
 REQ="$R/requests.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 4 "$R/gen" "$R/verdicts" > "$R/corpus-guest.log" 2>&1 < /dev/null
 TRIAL_ROOT="$R" python3 "$D/check.py" requests
 python3 kprog/verify/groups.py "$R" "$R/verdicts" "$D" "$R/gen"
