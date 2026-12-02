@@ -47,14 +47,22 @@ theorem callee_lookup : ∃ b,
 
 theorem unshadowed (m : CC.Mem) :
     (allocation m).1.get _kprog_arm64_program_write_pointer = none := by
-  have absent : _kprog_arm64_program_write_pointer ∉ CC.varNames procedure.fn_vars := by decide +kernel
+  have absent : _kprog_arm64_program_write_pointer ∉ CC.varNames procedure.fn_vars := by
+    rw [Arm64CiliumCallerLink.variable_names_source]
+    decide +kernel
   simpa only [CC.emptyEnv,CC.PTree.gempty] using
     CC.allocVariables_env_other (Arm64CiliumCallerLink.allocated m) absent
 
-theorem header_value {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge (allocation m).1 le memory headerExpr = some (.Vptr header.block 0) := by
-  simp only [headerExpr,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,header.binding,ite_true]
+private theorem header_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (block : CC.Block)
+    (binding : e.get ___a64_entry = some (block,headerType)) :
+    CC.doEvalExpr world e le memory headerExpr = some (.Vptr block 0) := by
+  simp only [headerExpr,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,ite_true]
   rfl
+
+theorem header_value {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr ge (allocation m).1 le memory headerExpr = some (.Vptr header.block 0) :=
+  header_value_at ge (allocation m).1 le memory header.block header.binding
 
 theorem payload_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e (Arm64CiliumCallerSPPreindex.resultEnv le) memory payloadExpr =
@@ -97,11 +105,19 @@ theorem arguments_value {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (memo
     argument_types.1,argument_types.2.1,argument_types.2.2.1,argument_types.2.2.2,
     cast_header,cast_payload,cast_reg,cast_tag,arguments]
 
+private theorem callee_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (b : CC.Block)
+    (free : e.get _kprog_arm64_program_write_pointer = none)
+    (symbol : CC.Genv.findSymbol world.genv_genv _kprog_arm64_program_write_pointer = some b) :
+    CC.doEvalExpr world e le memory calleeExpr = some (.Vptr b 0) := by
+  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,free,symbol]
+  rfl
+
 private theorem callee_value {m : CC.Mem} (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
     (symbol : CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write_pointer = some b) :
-    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) := by
-  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-  rfl
+    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) :=
+  callee_value_at ge (allocation m).1 le memory b (unshadowed m) symbol
+
 private theorem function_class :
     CC.Cop.classifyFun (CC.typeof calleeExpr) = .f types CC.tvoid CC.cc_default := rfl
 private theorem callee_type : CC.typeOfFundef callee = .Tfunction types CC.tvoid CC.cc_default := rfl
@@ -120,9 +136,16 @@ theorem call_ready {m : CC.Mem} (header : Header m) (le : CC.TempEnv)
       CC.Integers.MI.eq,CC.Integers.MI.zero] using function
   have target := callee_value (m := m) (Arm64CiliumCallerSPPreindex.resultEnv le) memory block symbol
   have actuals := arguments_value header le memory
-  apply internalRun_of_steps
-  all_goals
-    simp only [steps,InternalPath,InternalState,CC.doStep,call_source,function_class,target,
-      actuals,callable,callee_type,ite_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
+  refine .step trivial ?_ (.refl _)
+  rw [call_source]
+  apply CC.Step.call (tyargs := types) (tyres := CC.tvoid) (cconv := CC.cc_default)
+    (vf := .Vptr block 0) (vargs := arguments header.block) (fd := callee)
+  · rfl
+  · apply CC.doEvalExpr_sound
+    exact target
+  · apply CC.doEvalExprlist_sound
+    exact actuals
+  · exact callable
+  · rfl
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerSPWriterCall
