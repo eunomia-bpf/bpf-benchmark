@@ -1,0 +1,39 @@
+	this_cpu_dec(bpf_event_output_nest_level);
+	preempt_enable();
+	return ret;
+}
+
+BPF_CALL_0(bpf_get_current_task)
+{
+	return (long) current;
+}
+
+const struct bpf_func_proto bpf_get_current_task_proto = {
+	.func		= bpf_get_current_task,
+	.gpl_only	= true,
+	.ret_type	= RET_INTEGER,
+};
+
+BPF_CALL_0(bpf_get_current_task_btf)
+{
+	return (unsigned long) current;
+}
+
+const struct bpf_func_proto bpf_get_current_task_btf_proto = {
+	.func		= bpf_get_current_task_btf,
+	.gpl_only	= true,
+	.ret_type	= RET_PTR_TO_BTF_ID_TRUSTED,
+	.ret_btf_id	= &btf_tracing_ids[BTF_TRACING_TYPE_TASK],
+};
+
+	X86_SIM_L_HELPER_READONLY_SCALAR_RESULT(bpf_skb_change_type((struct __sk_buff *)X86_SIM_L_HELPER_CTX_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI)))
+
+#define X86_SIM_BPF_CALL_bpf_get_current_task() \
+	X86_SIM_L_HELPER_READONLY_SCALAR_RESULT(bpf_get_current_task())
+
+
+#define X86_SIM_BPF_CALL_bpf_get_current_task_btf() \
+	X86_SIM_L_HELPER_READONLY_POINTER_RESULT(bpf_get_current_task_btf())
+
+c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9  vendor/linux-framework/kernel/trace/bpf_trace.c
+b2fa7ce8658b4277c6c7f7af30d74eb86f9b624af710876487d449ddd9b29c6e  kprog/x86/x86_sim_local_bpf.h

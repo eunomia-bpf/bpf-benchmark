@@ -1,0 +1,241 @@
+x86_kvm_corpus_20261201_164031_677736-post-0s9h2j generic_retkprobe_filter_arg
+canonical P SHA-256 2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a
+P access: /* 0x3e7: mov    DWORD PTR [r14+0x5f00],r12d */
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <generic_retkprobe_filter_arg>:
+       0:	55                   	push   rbp
+       1:	41 57                	push   r15
+       3:	41 56                	push   r14
+       5:	41 55                	push   r13
+       7:	41 54                	push   r12
+       9:	53                   	push   rbx
+       a:	48 83 ec 28          	sub    rsp,0x28
+       e:	48 89 fb             	mov    rbx,rdi
+      11:	c7 44 24 04 00 00 00 	mov    DWORD PTR [rsp+0x4],0x0
+      18:	00 
+      19:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 20 <generic_retkprobe_filter_arg+0x20>
+			1c: R_X86_64_REX_GOTPCRELX	process_call_heap-0x4
+      20:	48 8d 74 24 04       	lea    rsi,[rsp+0x4]
+      25:	e8 00 00 00 00       	call   2a <generic_retkprobe_filter_arg+0x2a>
+			26: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      2a:	48 85 c0             	test   rax,rax
+      2d:	0f 84 42 03 00 00    	je     375 <generic_retkprobe_filter_arg+0x375>
+      33:	49 89 c6             	mov    r14,rax
+      36:	44 8b a0 00 5f 00 00 	mov    r12d,DWORD PTR [rax+0x5f00]
+      3d:	48 8d b0 f8 5e 00 00 	lea    rsi,[rax+0x5ef8]
+      44:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 4b <generic_retkprobe_filter_arg+0x4b>
+			47: R_X86_64_REX_GOTPCRELX	filter_map-0x4
+      4b:	e8 00 00 00 00       	call   50 <generic_retkprobe_filter_arg+0x50>
+			4c: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      50:	48 85 c0             	test   rax,rax
+      53:	0f 84 08 03 00 00    	je     361 <generic_retkprobe_filter_arg+0x361>
+      59:	41 80 be e0 5e 00 00 	cmp    BYTE PTR [r14+0x5ee0],0x0
+      60:	00 
+      61:	0f 84 fa 02 00 00    	je     361 <generic_retkprobe_filter_arg+0x361>
+      67:	49 89 c7             	mov    r15,rax
+      6a:	44 89 e0             	mov    eax,r12d
+      6d:	83 e0 07             	and    eax,0x7
+      70:	41 80 bc 06 c1 5e 00 	cmp    BYTE PTR [r14+rax*1+0x5ec1],0x0
+      77:	00 00 
+      79:	74 38                	je     b3 <generic_retkprobe_filter_arg+0xb3>
+      7b:	89 c0                	mov    eax,eax
+      7d:	41                   	rex.B
+      7e:	8b                   	.byte 0x8b
+      7f:	4c                   	rex.WR
+
+471825: (5f) r3 &= r2                 ; R2=0xffffffff0fffffff R3=0
+471826: (7b) *(u64 *)(r10 -32) = r3   ; R3=0 R10=fp0 fp-32=0
+471827: (7a) *(u64 *)(r10 -128) = 0   ; R10=fp0 fp-128=0
+471828: (18) r2 = 0xfffffff0ffffffff          ; R2=0xfffffff0ffffffff
+471830: (79) r3 = *(u64 *)(r10 -32)   ; R3=0 R10=fp0 fp-32=0
+471831: (5f) r3 &= r2                 ; R2=0xfffffff0ffffffff R3=0
+471832: (7b) *(u64 *)(r10 -32) = r3   ; R3=0 R10=fp0 fp-32=0
+471833: (7a) *(u64 *)(r10 -136) = 0   ; R10=fp0 fp-136=0
+471834: (63) *(u32 *)(r1 +0) = r0
+R1 invalid mem access 'scalar'
+verification time 534377 usec
+stack depth 472
+processed 36562 insns (limit 16777216) max_states_per_insn 9 total_states 3684 peak_states 3383 mark_read 0
+
+x86_kvm_corpus_20261201_164031_677736-post-5K7kE9 generic_kprobe_filter_arg
+canonical P SHA-256 f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602
+P access: /* 0x443: mov    DWORD PTR [r14+0x5f00],r12d */
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <generic_kprobe_filter_arg>:
+       0:	55                   	push   rbp
+       1:	41 57                	push   r15
+       3:	41 56                	push   r14
+       5:	41 55                	push   r13
+       7:	41 54                	push   r12
+       9:	53                   	push   rbx
+       a:	48 83 ec 28          	sub    rsp,0x28
+       e:	48 89 fb             	mov    rbx,rdi
+      11:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [rsp+0xc],0x0
+      18:	00 
+      19:	48 8b 3d 00 77 00 00 	mov    rdi,QWORD PTR [rip+0x7700]        # 7720 <filter_file_type+0x5146>
+			1c: R_X86_64_REX_GOTPCRELX	process_call_heap-0x4
+      20:	48 8d 74 24 0c       	lea    rsi,[rsp+0xc]
+      25:	e8 00 77 00 00       	call   772a <filter_file_type+0x5150>
+			26: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      2a:	48 85 c0             	test   rax,rax
+      2d:	0f 84 9e 03 00 00    	je     3d1 <generic_kprobe_filter_arg+0x3d1>
+      33:	49 89 c6             	mov    r14,rax
+      36:	44 8b a0 00 5f 00 00 	mov    r12d,DWORD PTR [rax+0x5f00]
+      3d:	48 8d b0 f8 5e 00 00 	lea    rsi,[rax+0x5ef8]
+      44:	48 8b 3d 00 77 00 00 	mov    rdi,QWORD PTR [rip+0x7700]        # 774b <filter_file_type+0x5171>
+			47: R_X86_64_REX_GOTPCRELX	filter_map-0x4
+      4b:	e8 00 77 00 00       	call   7750 <filter_file_type+0x5176>
+			4c: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      50:	48 85 c0             	test   rax,rax
+      53:	0f 84 64 03 00 00    	je     3bd <generic_kprobe_filter_arg+0x3bd>
+      59:	41 80 be e0 5e 00 00 	cmp    BYTE PTR [r14+0x5ee0],0x0
+      60:	00 
+      61:	0f 84 56 03 00 00    	je     3bd <generic_kprobe_filter_arg+0x3bd>
+      67:	49 89 c7             	mov    r15,rax
+      6a:	44 89 e0             	mov    eax,r12d
+      6d:	83 e0 07             	and    eax,0x7
+      70:	41 80 bc 06 c1 5e 00 	cmp    BYTE PTR [r14+rax*1+0x5ec1],0x0
+      77:	00 00 
+      79:	0f 84 89 00 00 00    	je     108 <generic_kprobe_filter_arg+0x108>
+      7f:	89                   	.byte 0x89
+
+489398: (5f) r3 &= r2                 ; R2=0xffffffff0fffffff R3=0
+489399: (7b) *(u64 *)(r10 -32) = r3   ; R3=0 R10=fp0 fp-32=0
+489400: (7a) *(u64 *)(r10 -128) = 0   ; R10=fp0 fp-128=0
+489401: (18) r2 = 0xfffffff0ffffffff          ; R2=0xfffffff0ffffffff
+489403: (79) r3 = *(u64 *)(r10 -32)   ; R3=0 R10=fp0 fp-32=0
+489404: (5f) r3 &= r2                 ; R2=0xfffffff0ffffffff R3=0
+489405: (7b) *(u64 *)(r10 -32) = r3   ; R3=0 R10=fp0 fp-32=0
+489406: (7a) *(u64 *)(r10 -136) = 0   ; R10=fp0 fp-136=0
+489407: (63) *(u32 *)(r1 +0) = r0
+R1 invalid mem access 'scalar'
+verification time 530232 usec
+stack depth 456
+processed 40045 insns (limit 16777216) max_states_per_insn 10 total_states 4028 peak_states 3722 mark_read 0
+
+x86_kvm_corpus_20261201_164031_677736-post-9QcPeN generic_kprobe_actions
+canonical P SHA-256 3388d415287dd140c575b1b0ad918431dd919d0aa61267a5fb2faae80f4963e5
+P access: /* 0xcb: cmp    ecx,DWORD PTR [r14] */
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-9QcPeN/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <generic_kprobe_actions>:
+   0:	55                   	push   rbp
+   1:	41 56                	push   r14
+   3:	53                   	push   rbx
+   4:	48 83 ec 10          	sub    rsp,0x10
+   8:	48 89 fb             	mov    rbx,rdi
+   b:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  12:	00 
+  13:	48 8b 3d b0 7b 00 00 	mov    rdi,QWORD PTR [rip+0x7bb0]        # 7bca <do_action+0x7a9a>
+			16: R_X86_64_REX_GOTPCRELX	process_call_heap-0x4
+  1a:	48 8d 74 24 08       	lea    rsi,[rsp+0x8]
+  1f:	e8 b0 7b 00 00       	call   7bd4 <do_action+0x7aa4>
+			20: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+  24:	48 85 c0             	test   rax,rax
+  27:	0f 84 f4 00 00 00    	je     121 <generic_kprobe_actions+0x121>
+  2d:	44 8b b0 04 5f 00 00 	mov    r14d,DWORD PTR [rax+0x5f04]
+  34:	41 83 fe 02          	cmp    r14d,0x2
+  38:	0f 8c e3 00 00 00    	jl     121 <generic_kprobe_actions+0x121>
+  3e:	48 05 f8 5e 00 00    	add    rax,0x5ef8
+  44:	48 8b 3d b0 7b 00 00 	mov    rdi,QWORD PTR [rip+0x7bb0]        # 7bfb <do_action+0x7acb>
+			47: R_X86_64_REX_GOTPCRELX	filter_map-0x4
+  4b:	48 89 c6             	mov    rsi,rax
+  4e:	e8 b0 7b 00 00       	call   7c03 <do_action+0x7ad3>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+  53:	48 85 c0             	test   rax,rax
+  56:	0f 84 c5 00 00 00    	je     121 <generic_kprobe_actions+0x121>
+  5c:	44 89 f1             	mov    ecx,r14d
+  5f:	81 e1 ff 07 00 00    	and    ecx,0x7ff
+  65:	44 03 34 08          	add    r14d,DWORD PTR [rax+rcx*1]
+  69:	41 81 e6 ff 07 00 00 	and    r14d,0x7ff
+  70:	49 01 c6             	add    r14,rax
+  73:	c6 44 24 07 01       	mov    BYTE PTR [rsp+0x7],0x1
+  78:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [rsp+0xc],0x0
+  7f:	00 
+
+2888: (bc) w4 = w7                    ; R4=0 R7=0
+2889: (79) r6 = *(u64 *)(r10 -128)    ; R6=scalar(id=24) R10=fp0 fp-128=scalar(id=24)
+2890: (a5) if r6 < 0x1000 goto pc+12          ; R6=scalar(id=24,umin=4096) fp-128=scalar(id=24,umin=4096)
+2891: (18) r4 = 0xffff8c79455d1d30    ; R4=map_value(map=kprog_unspec,ks=4,vs=8)
+2893: (79) r5 = *(u64 *)(r4 +0)       ; R4=map_value(map=kprog_unspec,ks=4,vs=8) R5=scalar()
+2894: (57) r5 &= 1                    ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+2895: (bc) w4 = w7                    ; R4=0 R7=0
+2896: (55) if r5 != 0x0 goto pc+6     ; R5=0
+2897: (61) r5 = *(u32 *)(r6 +0)
+R6 invalid mem access 'scalar'
+verification time 3288 usec
+stack depth 184
+processed 1485 insns (limit 16777216) max_states_per_insn 0 total_states 17 peak_states 17 mark_read 0
+
+x86_kvm_corpus_20261201_164031_677736-post-M2bWTw generic_retkprobe_actions
+canonical P SHA-256 4b2d170225f8e8f8ee31f632c8fd3ad5e94c9bb3db49c017235847135ac337a1
+P access: /* 0xcb: cmp    ecx,DWORD PTR [r14] */
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-M2bWTw/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <generic_retkprobe_actions>:
+   0:	55                   	push   rbp
+   1:	41 56                	push   r14
+   3:	53                   	push   rbx
+   4:	48 83 ec 10          	sub    rsp,0x10
+   8:	48 89 fb             	mov    rbx,rdi
+   b:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  12:	00 
+  13:	48 8b 3d 60 04 00 00 	mov    rdi,QWORD PTR [rip+0x460]        # 47a <do_action+0x34a>
+			16: R_X86_64_REX_GOTPCRELX	process_call_heap-0x4
+  1a:	48 8d 74 24 08       	lea    rsi,[rsp+0x8]
+  1f:	e8 60 04 00 00       	call   484 <do_action+0x354>
+			20: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+  24:	48 85 c0             	test   rax,rax
+  27:	0f 84 f4 00 00 00    	je     121 <generic_retkprobe_actions+0x121>
+  2d:	44 8b b0 04 5f 00 00 	mov    r14d,DWORD PTR [rax+0x5f04]
+  34:	41 83 fe 02          	cmp    r14d,0x2
+  38:	0f 8c e3 00 00 00    	jl     121 <generic_retkprobe_actions+0x121>
+  3e:	48 05 f8 5e 00 00    	add    rax,0x5ef8
+  44:	48 8b 3d 60 04 00 00 	mov    rdi,QWORD PTR [rip+0x460]        # 4ab <do_action+0x37b>
+			47: R_X86_64_REX_GOTPCRELX	filter_map-0x4
+  4b:	48 89 c6             	mov    rsi,rax
+  4e:	e8 60 04 00 00       	call   4b3 <do_action+0x383>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+  53:	48 85 c0             	test   rax,rax
+  56:	0f 84 c5 00 00 00    	je     121 <generic_retkprobe_actions+0x121>
+  5c:	44 89 f1             	mov    ecx,r14d
+  5f:	81 e1 ff 07 00 00    	and    ecx,0x7ff
+  65:	44 03 34 08          	add    r14d,DWORD PTR [rax+rcx*1]
+  69:	41 81 e6 ff 07 00 00 	and    r14d,0x7ff
+  70:	49 01 c6             	add    r14,rax
+  73:	c6 44 24 07 01       	mov    BYTE PTR [rsp+0x7],0x1
+  78:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [rsp+0xc],0x0
+  7f:	00 
+
+2425: (a5) if r6 < 0x1000 goto pc+14          ; R6=scalar(id=22,umin=4096)
+2426: (18) r4 = 0xffff8e43047a4f30    ; R4=map_value(map=kprog_unspec,ks=4,vs=8)
+2428: (79) r5 = *(u64 *)(r4 +0)       ; R4=map_value(map=kprog_unspec,ks=4,vs=8) R5=scalar()
+2429: (57) r5 &= 1                    ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+2430: (79) r4 = *(u64 *)(r10 -160)    ; R4=0x4000000000 R10=fp0 fp-160=0x4000000000
+2431: (67) r4 <<= 32                  ; R4=0
+2432: (77) r4 >>= 32                  ; R4=0
+2433: (55) if r5 != 0x0 goto pc+6     ; R5=0
+2434: (61) r5 = *(u32 *)(r6 +0)
+R6 invalid mem access 'scalar'
+verification time 2679 usec
+stack depth 168
+processed 1357 insns (limit 16777216) max_states_per_insn 0 total_states 17 peak_states 17 mark_read 0
+

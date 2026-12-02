@@ -1,0 +1,909 @@
+x86_kvm_corpus_20261201_143228_292165-post-OFJ1eS perf_unwind_python
+canonical P SHA-256 e3ad6e8bc49bcbddf105031148e11952b753aef7035bd164caa63d46e24f4537
+B: 8632: (79) r7 = *(u64 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143228_292165-post-OFJ1eS/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000004d1 <perf_unwind_python+0x4d1>:
+     4d1:	e8 00 00 00 00       	call   4d6 <perf_unwind_python+0x4d6>
+			4d2: R_X86_64_PLT32	bpf_get_current_task-0x4
+     4d6:	48 8b 0d 00 00 00 00 	mov    rcx,QWORD PTR [rip+0x0]        # 4dd <perf_unwind_python+0x4dd>
+			4d9: R_X86_64_REX_GOTPCRELX	tpbase_offset-0x4
+     4dd:	48 03 01             	add    rax,QWORD PTR [rcx]
+     4e0:	48 85 c0             	test   rax,rax
+     4e3:	79 6b                	jns    550 <perf_unwind_python+0x550>
+     4e5:	4c 89 e1             	mov    rcx,r12
+     4e8:	4c 8b 20             	mov    r12,QWORD PTR [rax]
+     4eb:	83 39 00             	cmp    DWORD PTR [rcx],0x0
+     4ee:	0f                   	.byte 0xf
+     4ef:	85                   	.byte 0x85
+
+x86_kvm_corpus_20261201_143829_608812-post-1JRXvY trace_security_file_ioctl
+canonical P SHA-256 200eec04ecff92f024ce873329b2c6142f43431e01ace1a170a6fbdaa91d1795
+B: 175: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-1JRXvY/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000163 <trace_security_file_ioctl+0x163>:
+     163:	e8 00 00 00 00       	call   168 <trace_security_file_ioctl+0x168>
+			164: R_X86_64_PLT32	bpf_get_current_task-0x4
+     168:	48 89 c3             	mov    rbx,rax
+     16b:	48 83 c0 2c          	add    rax,0x2c
+     16f:	48 85 c0             	test   rax,rax
+     172:	79 0f                	jns    183 <trace_security_file_ioctl+0x183>
+     174:	8b 08                	mov    ecx,DWORD PTR [rax]
+     176:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17b:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-1MhRVc trace_chmod_common
+canonical P SHA-256 a8cf14ae2c08c98a1ef192476674b3990e1f7b3df912171f70cba0bdfdc7787e
+B: 164: (61) r7 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-1MhRVc/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_chmod_common+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_chmod_common+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_chmod_common+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI trace_ret_vfs_writev
+canonical P SHA-256 ce3653e410de08d3918299fec08c1aa43cef81c0c7aeb3f989e7ed2f9d6bd561
+B: 263: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001bc <trace_ret_vfs_writev+0x1bc>:
+     1bc:	e8 00 00 00 00       	call   1c1 <trace_ret_vfs_writev+0x1c1>
+			1bd: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c1:	48 89 c3             	mov    rbx,rax
+     1c4:	48 83 c0 2c          	add    rax,0x2c
+     1c8:	48 85 c0             	test   rax,rax
+     1cb:	79 0f                	jns    1dc <trace_ret_vfs_writev+0x1dc>
+     1cd:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1cf:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1d4:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-6lvjBh trace_do_exit
+canonical P SHA-256 514b89e77cc0388eca80823e56fd2545c2ab0a025ca0020936dc07e2cb32c537
+B: 179: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-6lvjBh/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_do_exit+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_do_exit+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_do_exit+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-71y6fh uprobe_mem_dump_trigger
+canonical P SHA-256 a4b387ccd83889d16af48a36b7a2cce2ba1e07fffa2525803edcfa0af9534ee1
+B: 218: (61) r9 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-71y6fh/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000183 <uprobe_mem_dump_trigger+0x183>:
+     183:	e8 00 00 00 00       	call   188 <uprobe_mem_dump_trigger+0x188>
+			184: R_X86_64_PLT32	bpf_get_current_task-0x4
+     188:	49 89 c4             	mov    r12,rax
+     18b:	48 83 c0 2c          	add    rax,0x2c
+     18f:	48 85 c0             	test   rax,rax
+     192:	79 0f                	jns    1a3 <uprobe_mem_dump_trigger+0x1a3>
+     194:	8b 08                	mov    ecx,DWORD PTR [rax]
+     196:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     19b:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-7iPtmN tracepoint__module__module_free
+canonical P SHA-256 65044fd094de08e4954c1b99448337cf9ecc1ce40e325d13e7887a3f748fd112
+B: 187: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-7iPtmN/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000171 <tracepoint__module__module_free+0x171>:
+     171:	e8 00 00 00 00       	call   176 <tracepoint__module__module_free+0x176>
+			172: R_X86_64_PLT32	bpf_get_current_task-0x4
+     176:	48 89 c3             	mov    rbx,rax
+     179:	48 83 c0 2c          	add    rax,0x2c
+     17d:	48 85 c0             	test   rax,rax
+     180:	79 0f                	jns    191 <tracepoint__module__module_free+0x191>
+     182:	8b 08                	mov    ecx,DWORD PTR [rax]
+     184:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     189:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-7rwzbs trace_security_socket_create
+canonical P SHA-256 1ac1c43d248627ddc7a0d6bab8571ab5176d8fdb4763efe97409dd7cc684adbd
+B: 176: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-7rwzbs/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000015d <trace_security_socket_create+0x15d>:
+     15d:	e8 00 00 00 00       	call   162 <trace_security_socket_create+0x162>
+			15e: R_X86_64_PLT32	bpf_get_current_task-0x4
+     162:	48 89 c3             	mov    rbx,rax
+     165:	48 83 c0 2c          	add    rax,0x2c
+     169:	48 85 c0             	test   rax,rax
+     16c:	79 0f                	jns    17d <trace_security_socket_create+0x17d>
+     16e:	8b 08                	mov    ecx,DWORD PTR [rax]
+     170:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     175:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-7t9BDI trace_ret_register_kprobe
+canonical P SHA-256 fed7d5e2a96c9e06b24fdf56fb6ff3e48b0c5efbb47f58c6d242ace13bdea23d
+B: 240: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-7t9BDI/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001c4 <trace_ret_register_kprobe+0x1c4>:
+     1c4:	e8 00 00 00 00       	call   1c9 <trace_ret_register_kprobe+0x1c9>
+			1c5: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c9:	48 89 c3             	mov    rbx,rax
+     1cc:	48 83 c0 2c          	add    rax,0x2c
+     1d0:	48 85 c0             	test   rax,rax
+     1d3:	79 0f                	jns    1e4 <trace_ret_register_kprobe+0x1e4>
+     1d5:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1d7:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1dc:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-8wjan3 sys_exit_submit
+canonical P SHA-256 17b5927aa7bbef636d133e894d335ceae57694f8f339bb492c050ef722624fcc
+B: 178: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000188 <sys_exit_submit+0x188>:
+     188:	e8 00 00 00 00       	call   18d <sys_exit_submit+0x18d>
+			189: R_X86_64_PLT32	bpf_get_current_task-0x4
+     18d:	48 89 c3             	mov    rbx,rax
+     190:	48 83 c0 2c          	add    rax,0x2c
+     194:	48 85 c0             	test   rax,rax
+     197:	79 0f                	jns    1a8 <sys_exit_submit+0x1a8>
+     199:	8b 08                	mov    ecx,DWORD PTR [rax]
+     19b:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1a0:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-9DP6tK tracepoint__cgroup__cgroup_rmdir
+canonical P SHA-256 1f89097118f741a3e55a2378fc31dfba40515ed956f1b2c90449d0336b67e992
+B: 187: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-9DP6tK/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000174 <tracepoint__cgroup__cgroup_rmdir+0x174>:
+     174:	e8 00 00 00 00       	call   179 <tracepoint__cgroup__cgroup_rmdir+0x179>
+			175: R_X86_64_PLT32	bpf_get_current_task-0x4
+     179:	48 89 c3             	mov    rbx,rax
+     17c:	48 83 c0 2c          	add    rax,0x2c
+     180:	48 85 c0             	test   rax,rax
+     183:	79 0f                	jns    194 <tracepoint__cgroup__cgroup_rmdir+0x194>
+     185:	8b 08                	mov    ecx,DWORD PTR [rax]
+     187:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     18c:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-DEtKbV trace_security_path_notify
+canonical P SHA-256 02ce2715bc50b622e3c50124a95566e8d76334a651b92c3980c7ab7809635982
+B: 168: (61) r7 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-DEtKbV/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000015d <trace_security_path_notify+0x15d>:
+     15d:	e8 00 00 00 00       	call   162 <trace_security_path_notify+0x162>
+			15e: R_X86_64_PLT32	bpf_get_current_task-0x4
+     162:	48 89 c3             	mov    rbx,rax
+     165:	48 83 c0 2c          	add    rax,0x2c
+     169:	48 85 c0             	test   rax,rax
+     16c:	79 0f                	jns    17d <trace_security_path_notify+0x17d>
+     16e:	8b 08                	mov    ecx,DWORD PTR [rax]
+     170:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     175:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-DRW6bj trace_sys_enter
+canonical P SHA-256 80256a2960391dcc063de7de72f2e4b0656527910f1acefb0062dfcc2ea8c99e
+B: 181: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-DRW6bj/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000171 <trace_sys_enter+0x171>:
+     171:	e8 00 00 00 00       	call   176 <trace_sys_enter+0x176>
+			172: R_X86_64_PLT32	bpf_get_current_task-0x4
+     176:	48 89 c3             	mov    rbx,rax
+     179:	48 83 c0 2c          	add    rax,0x2c
+     17d:	48 85 c0             	test   rax,rax
+     180:	79 0f                	jns    191 <trace_sys_enter+0x191>
+     182:	8b 08                	mov    ecx,DWORD PTR [rax]
+     184:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     189:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-FQ8ons trace_security_bpf_map
+canonical P SHA-256 71d3bc6a9259655cf783a9f6eb975aae914a82c7ff3403fc19636d8bd65b698f
+B: 176: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-FQ8ons/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_security_bpf_map+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_security_bpf_map+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_security_bpf_map+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-FThtYp trace_security_bprm_check
+canonical P SHA-256 d14343c4ec14ada79efbf1fa7ec7b70ceb1161637e3c8f925919cc05a2c97cfb
+B: 174: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-FThtYp/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000171 <trace_security_bprm_check+0x171>:
+     171:	e8 00 00 00 00       	call   176 <trace_security_bprm_check+0x176>
+			172: R_X86_64_PLT32	bpf_get_current_task-0x4
+     176:	48 89 c3             	mov    rbx,rax
+     179:	48 83 c0 2c          	add    rax,0x2c
+     17d:	48 85 c0             	test   rax,rax
+     180:	79 0f                	jns    191 <trace_security_bprm_check+0x191>
+     182:	8b 08                	mov    ecx,DWORD PTR [rax]
+     184:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     189:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-GJJQGA trace_ret_kallsyms_lookup_name
+canonical P SHA-256 244fbae997d011c22c1360015a46cd80357601c5631b2a648b9e1cb38830cade
+B: 241: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-GJJQGA/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001c4 <trace_ret_kallsyms_lookup_name+0x1c4>:
+     1c4:	e8 00 00 00 00       	call   1c9 <trace_ret_kallsyms_lookup_name+0x1c9>
+			1c5: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c9:	48 89 c3             	mov    rbx,rax
+     1cc:	48 83 c0 2c          	add    rax,0x2c
+     1d0:	48 85 c0             	test   rax,rax
+     1d3:	79 0f                	jns    1e4 <trace_ret_kallsyms_lookup_name+0x1e4>
+     1d5:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1d7:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1dc:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-GvKABZ uprobe_lkm_seeker
+canonical P SHA-256 289011f4861a5effe342133de0381a8c307f7830e1f13406f4d8caba412126d4
+B: 153: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-GvKABZ/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000015f <uprobe_lkm_seeker+0x15f>:
+ 15f:	e8 00 00 00 00       	call   164 <uprobe_lkm_seeker+0x164>
+			160: R_X86_64_PLT32	bpf_get_current_task-0x4
+ 164:	49 89 c4             	mov    r12,rax
+ 167:	48 83 c0 2c          	add    rax,0x2c
+ 16b:	48 85 c0             	test   rax,rax
+ 16e:	79 0f                	jns    17f <uprobe_lkm_seeker+0x17f>
+ 170:	8b 08                	mov    ecx,DWORD PTR [rax]
+ 172:	b8 ff ff ff ff       	mov    eax,0xffffffff
+ 177:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo trace_ret_vfs_read
+canonical P SHA-256 f3203df810c5364e0ec5e4c4976bc15b3c0d93c2d236edfc4fbe1357e925e64a
+B: 263: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001bc <trace_ret_vfs_read+0x1bc>:
+     1bc:	e8 00 00 00 00       	call   1c1 <trace_ret_vfs_read+0x1c1>
+			1bd: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c1:	48 89 c3             	mov    rbx,rax
+     1c4:	48 83 c0 2c          	add    rax,0x2c
+     1c8:	48 85 c0             	test   rax,rax
+     1cb:	79 0f                	jns    1dc <trace_ret_vfs_read+0x1dc>
+     1cd:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1cf:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1d4:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-KQGAIV trace_ret_vfs_readv
+canonical P SHA-256 6edf72d15abeccb6f6e61134f276c7f4962df1c93f0a945b536101d1427ae417
+B: 263: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-KQGAIV/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001bc <trace_ret_vfs_readv+0x1bc>:
+     1bc:	e8 00 00 00 00       	call   1c1 <trace_ret_vfs_readv+0x1c1>
+			1bd: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c1:	48 89 c3             	mov    rbx,rax
+     1c4:	48 83 c0 2c          	add    rax,0x2c
+     1c8:	48 85 c0             	test   rax,rax
+     1cb:	79 0f                	jns    1dc <trace_ret_vfs_readv+0x1dc>
+     1cd:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1cf:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1d4:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ trace_security_sb_mount
+canonical P SHA-256 50375dbbeb828110e24ffc2e4307969ca10779faf8db9df8fbdf2b834cc9940f
+B: 166: (61) r7 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_security_sb_mount+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_security_sb_mount+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_security_sb_mount+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-MbcWYu uprobe_seq_ops_trigger
+canonical P SHA-256 c9b7a238905702ef40b342b20e86a19078d76532c21a10a0ffeb4a6aa4f850d1
+B: 191: (61) r9 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-MbcWYu/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000193 <uprobe_seq_ops_trigger+0x193>:
+     193:	e8 00 00 00 00       	call   198 <uprobe_seq_ops_trigger+0x198>
+			194: R_X86_64_PLT32	bpf_get_current_task-0x4
+     198:	48 89 c3             	mov    rbx,rax
+     19b:	48 83 c0 2c          	add    rax,0x2c
+     19f:	48 85 c0             	test   rax,rax
+     1a2:	79 0f                	jns    1b3 <uprobe_seq_ops_trigger+0x1b3>
+     1a4:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1a6:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1ab:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-Nl224y trace_security_settime64
+canonical P SHA-256 a3c0873e07e20e30fe57811e5c8f518d19038a55895a2908cf5c6812c898a69a
+B: 178: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-Nl224y/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000015d <trace_security_settime64+0x15d>:
+     15d:	e8 00 00 00 00       	call   162 <trace_security_settime64+0x162>
+			15e: R_X86_64_PLT32	bpf_get_current_task-0x4
+     162:	48 89 c3             	mov    rbx,rax
+     165:	48 83 c0 2c          	add    rax,0x2c
+     169:	48 85 c0             	test   rax,rax
+     16c:	79 0f                	jns    17d <trace_security_settime64+0x17d>
+     16e:	8b 08                	mov    ecx,DWORD PTR [rax]
+     170:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     175:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo trace_security_inode_unlink
+canonical P SHA-256 2ae380a608a061294517955eb3dcd377cd0800348c1627809bdd7add26c2c449
+B: 183: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000016c <trace_security_inode_unlink+0x16c>:
+     16c:	e8 00 00 00 00       	call   171 <trace_security_inode_unlink+0x171>
+			16d: R_X86_64_PLT32	bpf_get_current_task-0x4
+     171:	48 89 c3             	mov    rbx,rax
+     174:	48 83 c0 2c          	add    rax,0x2c
+     178:	48 85 c0             	test   rax,rax
+     17b:	79 0f                	jns    18c <trace_security_inode_unlink+0x18c>
+     17d:	8b 08                	mov    ecx,DWORD PTR [rax]
+     17f:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     184:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-VN1nwA trace_ret__register_chrdev
+canonical P SHA-256 c0949c2ee189adb35cd6258b55510f9b0fbfb19d218c03d8d69952659b9c00d9
+B: 278: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-VN1nwA/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001d9 <trace_ret__register_chrdev+0x1d9>:
+     1d9:	e8 00 00 00 00       	call   1de <trace_ret__register_chrdev+0x1de>
+			1da: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1de:	48 89 c3             	mov    rbx,rax
+     1e1:	48 83 c0 2c          	add    rax,0x2c
+     1e5:	48 85 c0             	test   rax,rax
+     1e8:	79 0f                	jns    1f9 <trace_ret__register_chrdev+0x1f9>
+     1ea:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1ec:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1f1:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-WUIHro trace_ret_inotify_find_inode
+canonical P SHA-256 0b0ded8603e8b4d536afd3ce91650970c9f6dd9401cf25df5220d728ea2b5e17
+B: 230: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-WUIHro/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001c2 <trace_ret_inotify_find_inode+0x1c2>:
+     1c2:	e8 00 00 00 00       	call   1c7 <trace_ret_inotify_find_inode+0x1c7>
+			1c3: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c7:	48 89 c3             	mov    rbx,rax
+     1ca:	48 83 c0 2c          	add    rax,0x2c
+     1ce:	48 85 c0             	test   rax,rax
+     1d1:	79 0f                	jns    1e2 <trace_ret_inotify_find_inode+0x1e2>
+     1d3:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1d5:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1da:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-Wywo8J trace_ret_file_update_time
+canonical P SHA-256 9ab4a10a5ba600140294acc3bbdc9ec606ea159b2f70df49088ebe10ed114578
+B: 241: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-Wywo8J/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001cb <trace_ret_file_update_time+0x1cb>:
+     1cb:	e8 00 00 00 00       	call   1d0 <trace_ret_file_update_time+0x1d0>
+			1cc: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1d0:	48 89 c3             	mov    rbx,rax
+     1d3:	48 83 c0 2c          	add    rax,0x2c
+     1d7:	48 85 c0             	test   rax,rax
+     1da:	79 0f                	jns    1eb <trace_ret_file_update_time+0x1eb>
+     1dc:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1de:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1e3:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-Y4KGVu trace_filldir64
+canonical P SHA-256 83b94dc5a3d61553a3cfd2360b9fbabcc449e66ec195ade4c0139405392d5e9d
+B: 187: (61) r7 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-Y4KGVu/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000196 <trace_filldir64+0x196>:
+     196:	e8 00 00 00 00       	call   19b <trace_filldir64+0x19b>
+			197: R_X86_64_PLT32	bpf_get_current_task-0x4
+     19b:	49 89 c7             	mov    r15,rax
+     19e:	48 83 c0 2c          	add    rax,0x2c
+     1a2:	48 85 c0             	test   rax,rax
+     1a5:	79 0f                	jns    1b6 <trace_filldir64+0x1b6>
+     1a7:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1a9:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1ae:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN trace_ret_kernel_write
+canonical P SHA-256 7b7ed3f4f5482d8b39e908d204e8b95ceabbcde82a172a433dae20531bfbe491
+B: 263: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001bc <trace_ret_kernel_write+0x1bc>:
+     1bc:	e8 00 00 00 00       	call   1c1 <trace_ret_kernel_write+0x1c1>
+			1bd: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c1:	48 89 c3             	mov    rbx,rax
+     1c4:	48 83 c0 2c          	add    rax,0x2c
+     1c8:	48 85 c0             	test   rax,rax
+     1cb:	79 0f                	jns    1dc <trace_ret_kernel_write+0x1dc>
+     1cd:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1cf:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1d4:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-aLgrdH trace_proc_create
+canonical P SHA-256 dcfe821a48ee487408f82bc34d00227c94cea707fad58467abcdd0f77662ef33
+B: 178: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-aLgrdH/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_proc_create+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_proc_create+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_proc_create+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-dn41Tr trace_security_bprm_creds_for_exec
+canonical P SHA-256 0ab376d1be68d07da61c111c8f1b11e09d12062baaef313653798cb4ed2b33d4
+B: 175: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000016e <trace_security_bprm_creds_for_exec+0x16e>:
+     16e:	e8 00 00 00 00       	call   173 <trace_security_bprm_creds_for_exec+0x173>
+			16f: R_X86_64_PLT32	bpf_get_current_task-0x4
+     173:	49 89 c7             	mov    r15,rax
+     176:	48 83 c0 2c          	add    rax,0x2c
+     17a:	48 85 c0             	test   rax,rax
+     17d:	79 0f                	jns    18e <trace_security_bprm_creds_for_exec+0x18e>
+     17f:	8b 08                	mov    ecx,DWORD PTR [rax]
+     181:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     186:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-eSaWEt trace_cap_capable
+canonical P SHA-256 324ed9ebe39fec1aba9dfe8a20b6b85fdb0a0da86c74c67d8e7870353271fac6
+B: 176: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-eSaWEt/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000166 <trace_cap_capable+0x166>:
+     166:	e8 00 00 00 00       	call   16b <trace_cap_capable+0x16b>
+			167: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16b:	48 89 c3             	mov    rbx,rax
+     16e:	48 83 c0 2c          	add    rax,0x2c
+     172:	48 85 c0             	test   rax,rax
+     175:	79 0f                	jns    186 <trace_cap_capable+0x186>
+     177:	8b 08                	mov    ecx,DWORD PTR [rax]
+     179:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17e:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-fwrGw1 trace_ret_file_modified
+canonical P SHA-256 de4efc7afea9518ad0d222f7b1b548898f1b0741dc0cf9e94f069d13967d755d
+B: 241: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-fwrGw1/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001cb <trace_ret_file_modified+0x1cb>:
+     1cb:	e8 00 00 00 00       	call   1d0 <trace_ret_file_modified+0x1d0>
+			1cc: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1d0:	48 89 c3             	mov    rbx,rax
+     1d3:	48 83 c0 2c          	add    rax,0x2c
+     1d7:	48 85 c0             	test   rax,rax
+     1da:	79 0f                	jns    1eb <trace_ret_file_modified+0x1eb>
+     1dc:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1de:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1e3:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-g3rXmG trace_exec_binprm
+canonical P SHA-256 1f45d797c4e3e83907790735230c69d08d94e638b9b2ed993f1cc8481823c161
+B: 723: (61) r9 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000017d <trace_exec_binprm+0x17d>:
+     17d:	e8 00 00 00 00       	call   182 <trace_exec_binprm+0x182>
+			17e: R_X86_64_PLT32	bpf_get_current_task-0x4
+     182:	49 89 c7             	mov    r15,rax
+     185:	48 83 c0 2c          	add    rax,0x2c
+     189:	48 85 c0             	test   rax,rax
+     18c:	79 0f                	jns    19d <trace_exec_binprm+0x19d>
+     18e:	8b 08                	mov    ecx,DWORD PTR [rax]
+     190:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     195:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-gqPAGx tracepoint__cgroup__cgroup_mkdir
+canonical P SHA-256 3112c2657e2d310746f0948ad4bb0dc95ff7ee13b58212857b33858e96f9ff5d
+B: 187: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-gqPAGx/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000174 <tracepoint__cgroup__cgroup_mkdir+0x174>:
+     174:	e8 00 00 00 00       	call   179 <tracepoint__cgroup__cgroup_mkdir+0x179>
+			175: R_X86_64_PLT32	bpf_get_current_task-0x4
+     179:	48 89 c3             	mov    rbx,rax
+     17c:	48 83 c0 2c          	add    rax,0x2c
+     180:	48 85 c0             	test   rax,rax
+     183:	79 0f                	jns    194 <tracepoint__cgroup__cgroup_mkdir+0x194>
+     185:	8b 08                	mov    ecx,DWORD PTR [rax]
+     187:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     18c:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-nSmuIH trace_call_usermodehelper
+canonical P SHA-256 b67bf7e67ccb4cc702cb227b759b2eac739fce96289ac68f7bc2050bee6b1af3
+B: 172: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-nSmuIH/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000162 <trace_call_usermodehelper+0x162>:
+     162:	e8 00 00 00 00       	call   167 <trace_call_usermodehelper+0x167>
+			163: R_X86_64_PLT32	bpf_get_current_task-0x4
+     167:	48 89 c3             	mov    rbx,rax
+     16a:	48 83 c0 2c          	add    rax,0x2c
+     16e:	48 85 c0             	test   rax,rax
+     171:	79 0f                	jns    182 <trace_call_usermodehelper+0x182>
+     173:	8b 08                	mov    ecx,DWORD PTR [rax]
+     175:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     17a:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-qyCXeq trace_sys_exit
+canonical P SHA-256 6de215d28e27d6679da6a6476d6d8049b2b8c1fd498bf17528ef30961a8b1216
+B: 181: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-qyCXeq/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000171 <trace_sys_exit+0x171>:
+     171:	e8 00 00 00 00       	call   176 <trace_sys_exit+0x176>
+			172: R_X86_64_PLT32	bpf_get_current_task-0x4
+     176:	48 89 c3             	mov    rbx,rax
+     179:	48 83 c0 2c          	add    rax,0x2c
+     17d:	48 85 c0             	test   rax,rax
+     180:	79 0f                	jns    191 <trace_sys_exit+0x191>
+     182:	8b 08                	mov    ecx,DWORD PTR [rax]
+     184:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     189:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-rgPk8n trace_execute_finished
+canonical P SHA-256 82ab5b07dd18d083eda931d3b2caf4a29e8f6550dc0ffe9bf85e97a85386a288
+B: 174: (61) r9 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-rgPk8n/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000168 <trace_execute_finished+0x168>:
+     168:	e8 00 00 00 00       	call   16d <trace_execute_finished+0x16d>
+			169: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16d:	48 89 c3             	mov    rbx,rax
+     170:	48 83 c0 2c          	add    rax,0x2c
+     174:	48 85 c0             	test   rax,rax
+     177:	79 0f                	jns    188 <trace_execute_finished+0x188>
+     179:	8b 08                	mov    ecx,DWORD PTR [rax]
+     17b:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     180:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-rk8fi9 trace_security_sb_umount
+canonical P SHA-256 0395b2150f66aa1f84a1296fd847bb54e08865df58a1ca99eb3091a7c1cb9f3f
+B: 177: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-rk8fi9/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000016c <trace_security_sb_umount+0x16c>:
+     16c:	e8 00 00 00 00       	call   171 <trace_security_sb_umount+0x171>
+			16d: R_X86_64_PLT32	bpf_get_current_task-0x4
+     171:	48 89 c3             	mov    rbx,rax
+     174:	48 83 c0 2c          	add    rax,0x2c
+     178:	48 85 c0             	test   rax,rax
+     17b:	79 0f                	jns    18c <trace_security_sb_umount+0x18c>
+     17d:	8b 08                	mov    ecx,DWORD PTR [rax]
+     17f:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     184:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-t7hfL4 trace_ret_vfs_write
+canonical P SHA-256 1ba03b206e06cf64a511b45bdb449abd450067cb16f172c8cc62c87c160fe150
+B: 263: (61) r8 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-t7hfL4/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001bc <trace_ret_vfs_write+0x1bc>:
+     1bc:	e8 00 00 00 00       	call   1c1 <trace_ret_vfs_write+0x1c1>
+			1bd: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1c1:	48 89 c3             	mov    rbx,rax
+     1c4:	48 83 c0 2c          	add    rax,0x2c
+     1c8:	48 85 c0             	test   rax,rax
+     1cb:	79 0f                	jns    1dc <trace_ret_vfs_write+0x1dc>
+     1cd:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1cf:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     1d4:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-wupDSy tracepoint__task__task_rename
+canonical P SHA-256 7e1568317edc21e81421d5ec9aa72f269ec40ce8412cd542d9e5cc2dbd3878d6
+B: 177: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-wupDSy/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000016c <tracepoint__task__task_rename+0x16c>:
+     16c:	e8 00 00 00 00       	call   171 <tracepoint__task__task_rename+0x171>
+			16d: R_X86_64_PLT32	bpf_get_current_task-0x4
+     171:	48 89 c3             	mov    rbx,rax
+     174:	48 83 c0 2c          	add    rax,0x2c
+     178:	48 85 c0             	test   rax,rax
+     17b:	79 0f                	jns    18c <tracepoint__task__task_rename+0x18c>
+     17d:	8b 08                	mov    ecx,DWORD PTR [rax]
+     17f:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     184:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_143829_608812-post-x5cCW4 trace_ret_do_splice
+canonical P SHA-256 cecf01591f695601a3f1f1187c036c5fa5b1f603444fd94bfdbd75bd7a494584
+B: 287: (61) r9 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000001ea <trace_ret_do_splice+0x1ea>:
+     1ea:	e8 00 00 00 00       	call   1ef <trace_ret_do_splice+0x1ef>
+			1eb: R_X86_64_PLT32	bpf_get_current_task-0x4
+     1ef:	48 89 c3             	mov    rbx,rax
+     1f2:	48 83 c0 2c          	add    rax,0x2c
+     1f6:	48 85 c0             	test   rax,rax
+     1f9:	79 0f                	jns    20a <trace_ret_do_splice+0x20a>
+     1fb:	8b 08                	mov    ecx,DWORD PTR [rax]
+     1fd:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     202:	f7                   	.byte 0xf7
+
+x86_kvm_corpus_20261201_164031_677736-post-fg2gAp generic_retkprobe_event
+canonical P SHA-256 f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1
+B: 36715: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000006b8 <generic_retkprobe_event+0x6b8>:
+     6b8:	e8 00 00 00 00       	call   6bd <generic_retkprobe_event+0x6bd>
+			6b9: R_X86_64_PLT32	bpf_get_current_task-0x4
+     6bd:	49 89 c4             	mov    r12,rax
+     6c0:	48 8d 88 f4 0a 00 00 	lea    rcx,[rax+0xaf4]
+     6c7:	31 c0                	xor    eax,eax
+     6c9:	48 85 c9             	test   rcx,rcx
+     6cc:	79 02                	jns    6d0 <generic_retkprobe_event+0x6d0>
+     6ce:	8b 01                	mov    eax,DWORD PTR [rcx]
+     6d0:	89 44 24 30          	mov    DWORD PTR [rsp+0x30],eax
+     6d4:	48                   	rex.W
+     6d5:	8b                   	.byte 0x8b
+
+x86_kvm_corpus_20261201_164031_677736-post-vGBOlO generic_retkprobe_event
+canonical P SHA-256 f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1
+B: 36715: (61) r6 = *(u32 *)(r1 +0)
+checker: R1 invalid mem access 'scalar'
+
+/workspaces/kprog-raw/verify-fix-min-20261202/gen-vfmin4/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000006b8 <generic_retkprobe_event+0x6b8>:
+     6b8:	e8 00 00 00 00       	call   6bd <generic_retkprobe_event+0x6bd>
+			6b9: R_X86_64_PLT32	bpf_get_current_task-0x4
+     6bd:	49 89 c4             	mov    r12,rax
+     6c0:	48 8d 88 f4 0a 00 00 	lea    rcx,[rax+0xaf4]
+     6c7:	31 c0                	xor    eax,eax
+     6c9:	48 85 c9             	test   rcx,rcx
+     6cc:	79 02                	jns    6d0 <generic_retkprobe_event+0x6d0>
+     6ce:	8b 01                	mov    eax,DWORD PTR [rcx]
+     6d0:	89 44 24 30          	mov    DWORD PTR [rsp+0x30],eax
+     6d4:	48                   	rex.W
+     6d5:	8b                   	.byte 0x8b
