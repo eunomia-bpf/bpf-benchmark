@@ -31,7 +31,7 @@ rollback() {
   if [ "$changed" = 1 ]; then
     python3 kprog/results/verify-fix-20261202/vfscalar9/typed-edit.py remove
     cmake --build runner/build-llvmbpf --target native_loader -j2 >> "$R/build-loader.log" 2>&1
-    g++ -std=c++20 -O2 -I kprog -I runner/build-llvmbpf/vendor/libbpf/prefix/include -I vendor/libbpf/include -I vendor/libbpf/include/uapi kprog/verify/verify_b.cpp runner/build-llvmbpf/native_loader/libnative_loader.a runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=bpf_prog_load -lelf -lz -ldl -o /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/build-loader.log" 2>&1
+    g++ -std=c++20 -O2 -I kprog -I runner/build-llvmbpf/vendor/libbpf/prefix/include -I vendor/libbpf/include -I vendor/libbpf/include/uapi kprog/verify/verify_b.cpp runner/build-llvmbpf/native_loader/libnative_loader.a runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -lelf -lz -ldl -o /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/build-loader.log" 2>&1
     echo removed > "$R/hunk-state.txt"
   fi
   exit "$rc"
@@ -41,7 +41,7 @@ python3 kprog/results/verify-fix-20261202/vfscalar9/typed-edit.py apply
 changed=1
 git diff -- kprog/x86/micro-prog/generate_micro_sim_proofs.py kprog/libnativeloader/src/native_loader_trusted.cpp > "$R/push.patch"
 taskset -c 8-15 cmake --build runner/build-llvmbpf --target native_loader -j2 > "$R/build-loader.log" 2>&1
-taskset -c 8-15 g++ -std=c++20 -O2 -I kprog -I runner/build-llvmbpf/vendor/libbpf/prefix/include -I vendor/libbpf/include -I vendor/libbpf/include/uapi kprog/verify/verify_b.cpp runner/build-llvmbpf/native_loader/libnative_loader.a runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -Wl,--wrap=bpf_prog_load -lelf -lz -ldl -o /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/build-loader.log" 2>&1
+taskset -c 8-15 g++ -std=c++20 -O2 -I kprog -I runner/build-llvmbpf/vendor/libbpf/prefix/include -I vendor/libbpf/include -I vendor/libbpf/include/uapi kprog/verify/verify_b.cpp runner/build-llvmbpf/native_loader/libnative_loader.a runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -lelf -lz -ldl -o /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/build-loader.log" 2>&1
 sha256sum runner/build-llvmbpf/native_loader/libnative_loader.a /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/compiler-sha256.txt"
 taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-typed 1 < /dev/null
 mkdir -p "$R/affected-verdicts"
