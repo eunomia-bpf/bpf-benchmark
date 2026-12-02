@@ -49,9 +49,16 @@ private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
 noncomputable def aluLoop : CC.Stmt := by run_tac cache (← `(parts.alu))
 noncomputable def addition : CC.Stmt := by run_tac cache (← `(parts.add))
 
+noncomputable def width : CC.Stmt := by run_tac cache (← `(parts.width))
+noncomputable def lhs : CC.Stmt := by run_tac cache (← `(parts.lhs))
+noncomputable def rhs : CC.Stmt := by run_tac cache (← `(parts.rhs))
+noncomputable def operation : CC.Stmt := by run_tac cache (← `(parts.op))
+noncomputable def tag : CC.Stmt := by run_tac cache (← `(parts.tag))
+noncomputable def tests : CC.Stmt := by run_tac cache (← `(parts.tests))
+
 theorem source : s_trusted_arm64_arm64_sim_xdp_1516 =
-    .Ssequence parts.width (.Ssequence parts.lhs (.Ssequence parts.rhs
-      (.Ssequence parts.op (.Ssequence parts.tag (.Ssequence aluLoop parts.tests))))) := rfl
+    .Ssequence width (.Ssequence lhs (.Ssequence rhs
+      (.Ssequence operation (.Ssequence tag (.Ssequence aluLoop tests))))) := rfl
 
 theorem add_source : addition = .Sset ___kprog_alu64_res__1
     (.Ebinop .Oadd (.Etempvar ___a64_alu_lhs__1 CC.tulong)
