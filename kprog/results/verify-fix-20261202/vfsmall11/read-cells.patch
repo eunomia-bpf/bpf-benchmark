@@ -1,0 +1,106 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index da24addfa0..142657ddbc 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -1876,10 +1876,11 @@ def render_program(name: str, insns: list[NativeInsn],
+     native_return_sites = set()
+     return_sites_by_pc = {}
+     stack_value_offsets = set()
++    stack_read_offsets = set()
+     stack_bytes = check_definedness(all_insns, targets, exit_addr,
+         sys.modules[__name__], return_sites=native_return_sites,
+         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
+-        packet_abi=kind != "raw")
++        packet_abi=kind != "raw", stack_read_offsets=stack_read_offsets)
+     if kind == "raw":
+         if not program_section:
+             raise ValueError("raw context requires its real BPF program section")
+@@ -1942,6 +1943,10 @@ def render_program(name: str, insns: list[NativeInsn],
+     stack_storage = max(1, (stack_bytes + 7) // 8 * 8) if has_stack else 1
+     # Unwritten cells start scalar and can only be erased, never acquire a
+     # cache fact. An unknown destination retains the complete enumeration.
++    # Auxiliary facts are needed only at full-width reads (including POP/RET).
++    # An unknown read preserves the original complete destination set.
++    if None not in stack_read_offsets:
++        stack_value_offsets = stack_read_offsets if None in stack_value_offsets else stack_value_offsets & stack_read_offsets
+     stack_value_words = range((stack_storage + 7) // 8) if None in stack_value_offsets else sorted(
+         (offset + stack_storage) // 8 for offset in stack_value_offsets
+         if -stack_storage <= offset <= -8 and offset % 8 == 0)
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 105836ae55..9cf4aa9a9b 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -80,20 +80,21 @@ class CellTags:
+         return self.everything()
+ 
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
+-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True):
++                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True,
++                      stack_read_offsets=None):
+     # The tags a stack cell may hold are a property of the whole program; rerun
+     # the dataflow until the tags stored anywhere stop growing.
+     stored = CellTags()
+     while True:
+         grown = CellTags(stored.by_offset, stored.unknown)
+         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi)
++                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_read_offsets)
+         if grown.key() == stored.key():
+             return extent
+         stored = grown
+ 
+ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
+-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi):
++                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_read_offsets):
+     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+     index = {reg: i for i, reg in enumerate(regs)}
+ 
+@@ -120,6 +121,16 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     lowest_stack = 0
+     caller_saved_regs = {ri(r)[0] for r in CALLER_SAVED} | {index['X86_XMM0']}
+ 
++    def stack_value_read(location):
++        if stack_read_offsets is None or location is False:
++            return
++        if type(location) is int:
++            stack_read_offsets.add(location)
++        elif isinstance(location, PointerAlternatives):
++            stack_read_offsets.update(location.offsets)
++        else:
++            stack_read_offsets.add(None)
++
+     def same(a, b):
+         return type(a) is type(b) and a == b
+ 
+@@ -194,6 +205,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+         return state.defined[reg] >> shift & (1 << width) - 1
+     def return_from(state):
+         stack = state.aliases[rsp]
++        stack_value_read(stack)
+         # False marks an external pointer; Python otherwise aliases it with
+         # private stack offset zero when looking up the saved return value.
+         destinations = state.pointers.get(stack) if type(stack) is int else None
+@@ -313,7 +325,13 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             return ((1 << width) - 1, False)
+ 
+         def read_memory(operand, width):
+-            return read_alias(address(operand), width)
++            location = address(operand)
++            if width == 64:
++                base, ix, _, _ = decode.parse_mem_terms(operand)
++                if any(incoming.tags[index[reg]] & TAG_STACK
++                       for reg in (base, ix) if reg != 'X86_REG_NONE'):
++                    stack_value_read(location)
++            return read_alias(location, width)
+ 
+         def store(operand, width, value=FULL, pointer=False, src_tags=None):
+             location = address(operand)
+@@ -422,6 +440,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
+             size = 2 if width == 16 else 8
+             offset = alias[rsp]
++            if width == 64:
++                stack_value_read(offset)
+             value = sum((opaque.get(offset + j, 255) << 8 * j for j in range(size))) if type(offset) is int else 0
+             pointer = pointers.get(offset, False) if type(offset) is int and size == 8 else False
+             alias[rsp] = offset + size if type(offset) is int else None
