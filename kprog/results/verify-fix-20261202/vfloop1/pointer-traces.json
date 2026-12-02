@@ -1,0 +1,1640 @@
+[
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX",
+    "entry": "tracepoint__cgroup__cgroup_attach_task",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-6ZvgvX",
+      "entry": "tracepoint__cgroup__cgroup_attach_task",
+      "prog_type": "17",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R7 tried to subtract pointer from scalar",
+      "insn": "6950: (1f) r7 -= r6"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-6ZvgvX",
+      "entry": "tracepoint__cgroup__cgroup_attach_task",
+      "prog_type": "17",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "182: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x182",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-6ZvgvX/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "8a4a9da199949dae2af1995b39a52c0bffd9faa3295638157771d8ed474f2d3c",
+    "b_sha256": "244ffe757cdc75ac71383879c929d5cd1760f094ba8bed09184692240735e6c9",
+    "b_line_context": [
+      {
+        "offset": 1360,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1368,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/cache/.build-c30a024db53910e04e2c1a7aa622c149be67c12391ec2c28f9cc60f5473310d5-2efsg3pp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 229
+      },
+      {
+        "offset": 1384,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1400,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/cache/.build-c30a024db53910e04e2c1a7aa622c149be67c12391ec2c28f9cc60f5473310d5-2efsg3pp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x180, 0x191, x86_l_191);",
+        "line": 241
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/cache/.build-c30a024db53910e04e2c1a7aa622c149be67c12391ec2c28f9cc60f5473310d5-2efsg3pp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 244
+      },
+      {
+        "offset": 1456,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1464,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/cache/.build-c30a024db53910e04e2c1a7aa622c149be67c12391ec2c28f9cc60f5473310d5-2efsg3pp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 244
+      }
+    ],
+    "native_context": [
+      "     12d:\t49 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [r13+0x58],0x0",
+      "     135:\t49 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [r13+0x60],0x0",
+      "     13d:\t49 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [r13+0x68],0x0",
+      "     145:\te8 00 00 00 00                                  \tcall   14a <tracepoint__cgroup__cgroup_attach_task+0x14a>",
+      "\t\t\t146: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     14a:\t41 89 45 28                                     \tmov    DWORD PTR [r13+0x28],eax",
+      "     14e:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     152:\t41 89 45 24                                     \tmov    DWORD PTR [r13+0x24],eax",
+      "     156:\t41 c7 45 70 d8 02 00 00                         \tmov    DWORD PTR [r13+0x70],0x2d8",
+      "     15e:\te8 00 00 00 00                                  \tcall   163 <tracepoint__cgroup__cgroup_attach_task+0x163>",
+      "\t\t\t15f: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     163:\t49 89 45 00                                     \tmov    QWORD PTR [r13+0x0],rax",
+      "     167:\te8 00 00 00 00                                  \tcall   16c <tracepoint__cgroup__cgroup_attach_task+0x16c>",
+      "\t\t\t168: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     16c:\t66 41 89 45 7c                                  \tmov    WORD PTR [r13+0x7c],ax",
+      "     171:\te8 00 00 00 00                                  \tcall   176 <tracepoint__cgroup__cgroup_attach_task+0x176>",
+      "\t\t\t172: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     176:\t48 89 c3                                        \tmov    rbx,rax",
+      "     179:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     17d:\t48 85 c0                                        \ttest   rax,rax",
+      "     180:\t79 0f                                           \tjns    191 <tracepoint__cgroup__cgroup_attach_task+0x191>",
+      "     182:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     184:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     189:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     18f:\t75 38                                           \tjne    1c9 <tracepoint__cgroup__cgroup_attach_task+0x1c9>",
+      "     191:\te8 00 00 00 00                                  \tcall   196 <tracepoint__cgroup__cgroup_attach_task+0x196>",
+      "\t\t\t192: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy",
+    "entry": "sys_enter_submit",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-E1L3Uy",
+      "entry": "sys_enter_submit",
+      "prog_type": "17",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "36601: (1f) r6 -= r7"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-E1L3Uy",
+      "entry": "sys_enter_submit",
+      "prog_type": "17",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x199",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-E1L3Uy/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "8c0cd3569e4a536ee12d06134ba706e80db96ac97d794e9bcfc33b3fd6a8438f",
+    "b_sha256": "4c7ab642cbc7973759c1748141abdc0b7e8d5123a866e1fb9d8ade6d55efdc33",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy/cache/.build-51e411576bc2325bd0cd254a2fe1065a00deda873a078a3c92dd729f9aa7a987-q_0h9bal/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 560
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy/cache/.build-51e411576bc2325bd0cd254a2fe1065a00deda873a078a3c92dd729f9aa7a987-q_0h9bal/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x197, 0x1a8, x86_l_1a8);",
+        "line": 572
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy/cache/.build-51e411576bc2325bd0cd254a2fe1065a00deda873a078a3c92dd729f9aa7a987-q_0h9bal/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 575
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy/cache/.build-51e411576bc2325bd0cd254a2fe1065a00deda873a078a3c92dd729f9aa7a987-q_0h9bal/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 575
+      }
+    ],
+    "native_context": [
+      "     146:\t49 c7 44 24 60 00 00 00 00                      \tmov    QWORD PTR [r12+0x60],0x0",
+      "     14f:\t49 c7 44 24 68 00 00 00 00                      \tmov    QWORD PTR [r12+0x68],0x0",
+      "     158:\te8 00 00 00 00                                  \tcall   15d <sys_enter_submit+0x15d>",
+      "\t\t\t159: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     15d:\t41 89 44 24 28                                  \tmov    DWORD PTR [r12+0x28],eax",
+      "     162:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     166:\t41 89 44 24 24                                  \tmov    DWORD PTR [r12+0x24],eax",
+      "     16b:\t41 c7 44 24 70 1b 03 00 00                      \tmov    DWORD PTR [r12+0x70],0x31b",
+      "     174:\te8 00 00 00 00                                  \tcall   179 <sys_enter_submit+0x179>",
+      "\t\t\t175: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     179:\t49 89 04 24                                     \tmov    QWORD PTR [r12],rax",
+      "     17d:\te8 00 00 00 00                                  \tcall   182 <sys_enter_submit+0x182>",
+      "\t\t\t17e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     182:\t66 41 89 44 24 7c                               \tmov    WORD PTR [r12+0x7c],ax",
+      "     188:\te8 00 00 00 00                                  \tcall   18d <sys_enter_submit+0x18d>",
+      "\t\t\t189: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     18d:\t48 89 c3                                        \tmov    rbx,rax",
+      "     190:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     194:\t48 85 c0                                        \ttest   rax,rax",
+      "     197:\t79 0f                                           \tjns    1a8 <sys_enter_submit+0x1a8>",
+      "     199:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     19b:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     1a0:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     1a6:\t75 38                                           \tjne    1e0 <sys_enter_submit+0x1e0>",
+      "     1a8:\te8 00 00 00 00                                  \tcall   1ad <sys_enter_submit+0x1ad>",
+      "\t\t\t1a9: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-GGEWu5",
+    "entry": "trace_set_fs_pwd",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-GGEWu5",
+      "entry": "trace_set_fs_pwd",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R4 tried to subtract pointer from scalar",
+      "insn": "42043: (1f) r4 -= r3"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-GGEWu5",
+      "entry": "trace_set_fs_pwd",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "183: (61) r3 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-GGEWu5/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "4952e93d981659c9640a5f43d71b6c1fba9e82c304cba39c85c3857d6a6affa8",
+    "b_sha256": "d253e40b9dd7a1f6d9d0e8cc09a753fe6e67ba384c19711b9f54bb591f221446",
+    "b_line_context": [
+      {
+        "offset": 1360,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1368,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-01caad6afe1aaed55d33307f7d775eec7958d0f13ecb06f492096e7d82a7c9b1-gv0qrkzq/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 557
+      },
+      {
+        "offset": 1384,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1400,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-01caad6afe1aaed55d33307f7d775eec7958d0f13ecb06f492096e7d82a7c9b1-gv0qrkzq/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 569
+      },
+      {
+        "offset": 1416,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-01caad6afe1aaed55d33307f7d775eec7958d0f13ecb06f492096e7d82a7c9b1-gv0qrkzq/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 572
+      },
+      {
+        "offset": 1464,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1472,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-01caad6afe1aaed55d33307f7d775eec7958d0f13ecb06f492096e7d82a7c9b1-gv0qrkzq/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 572
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_set_fs_pwd+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 0d 03 00 00                            \tmov    DWORD PTR [rbp+0x70],0x30d",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_set_fs_pwd+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_set_fs_pwd+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_set_fs_pwd+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_set_fs_pwd+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_set_fs_pwd+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_set_fs_pwd+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-GZE1UT",
+    "entry": "trace_ret_process_vm_writev",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-GZE1UT",
+      "entry": "trace_ret_process_vm_writev",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-GZE1UT",
+      "entry": "trace_ret_process_vm_writev",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-GZE1UT/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "e5944b642d783fbf8c56858ff3fd4a2409a99daacb187a17adcf7c814fd5d09b",
+    "b_sha256": "fae265ae2c2a99f665b74c7bba7056ddb2a36b380e24111137324730e9f8d0a4",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/cache/.build-b423d33860433f3d625bfd3db4953ba064094b2af4433460afa9b543901b5ee1-pt8lhws3/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/cache/.build-b423d33860433f3d625bfd3db4953ba064094b2af4433460afa9b543901b5ee1-pt8lhws3/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/cache/.build-b423d33860433f3d625bfd3db4953ba064094b2af4433460afa9b543901b5ee1-pt8lhws3/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/cache/.build-b423d33860433f3d625bfd3db4953ba064094b2af4433460afa9b543901b5ee1-pt8lhws3/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_process_vm_writev+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 37 01 00 00                            \tmov    DWORD PTR [rbp+0x70],0x137",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_process_vm_writev+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_process_vm_writev+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_process_vm_writev+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_process_vm_writev+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_process_vm_writev+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_process_vm_writev+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK",
+    "entry": "trace_ret_dup2",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-Gx7hFK",
+      "entry": "trace_ret_dup2",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-Gx7hFK",
+      "entry": "trace_ret_dup2",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-Gx7hFK/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "13d07ded1823da9862eec9b802e776b3c1b49ed950a3d8300050abeee9ba35f0",
+    "b_sha256": "a01779b0b11b8238fe8ca8e893dcbde27836c9763a5036208e3ee731ab5b6a43",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK/cache/.build-1d00fa1c56096ee6b3d2639665e112b84484453b47aa8a728e2827fd3989d873-xdc743rg/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK/cache/.build-1d00fa1c56096ee6b3d2639665e112b84484453b47aa8a728e2827fd3989d873-xdc743rg/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK/cache/.build-1d00fa1c56096ee6b3d2639665e112b84484453b47aa8a728e2827fd3989d873-xdc743rg/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK/cache/.build-1d00fa1c56096ee6b3d2639665e112b84484453b47aa8a728e2827fd3989d873-xdc743rg/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_dup2+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 21 00 00 00                            \tmov    DWORD PTR [rbp+0x70],0x21",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_dup2+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_dup2+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_dup2+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_dup2+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_dup2+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_dup2+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-LYc4yz",
+    "entry": "trace_ret_vfs_read_tail",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-LYc4yz",
+      "entry": "trace_ret_vfs_read_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R5 tried to subtract pointer from scalar",
+      "insn": "8595: (1f) r5 -= r2"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-LYc4yz",
+      "entry": "trace_ret_vfs_read_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R3 invalid mem access 'scalar'",
+      "insn": "81705: (79) r5 = *(u64 *)(r3 +0)"
+    },
+    "address_origin": "args_map value bytes -> native saved_args.args[0] -> stack -> rbx -> raw native load",
+    "native_raw_read_pc": "0x2c9a",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-LYc4yz/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "ffdb71894b5b8e733d994d39afcd851d5c118a6d125f87ff498727b08d63f64c",
+    "b_sha256": "ef68cb05d105267904b8b91a860829f02ef8200bc8e2e11f43713ae3e54ad92e",
+    "b_line_context": [
+      {
+        "offset": 653120,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 128ULL);",
+        "line": 11007
+      },
+      {
+        "offset": 653336,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "line": 10893
+      },
+      {
+        "offset": 653368,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBX, X86_RBX, X86_WIDTH_64, 0, 0);",
+        "line": 11010
+      },
+      {
+        "offset": 653424,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x2c98, 0x2c7b, x86_l_2c7b);",
+        "line": 11013
+      },
+      {
+        "offset": 653440,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 11016
+      },
+      {
+        "offset": 653640,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 59
+      },
+      {
+        "offset": 653648,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-LYc4yz/cache/.build-1378e62c8ec8d2737b556a1548a9e8daf71f4bd95ba6c315e1d1d5301cd184c5-_cus456_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 11016
+      }
+    ],
+    "native_context": [
+      "    2c45:\teb 0d                                           \tjmp    2c54 <trace_ret_vfs_read_tail+0x2c54>",
+      "    2c47:\t31 d2                                           \txor    edx,edx",
+      "    2c49:\t48 83 c2 10                                     \tadd    rdx,0x10",
+      "    2c4d:\t48 85 d2                                        \ttest   rdx,rdx",
+      "    2c50:\t79 02                                           \tjns    2c54 <trace_ret_vfs_read_tail+0x2c54>",
+      "    2c52:\t8b 0a                                           \tmov    ecx,DWORD PTR [rdx]",
+      "    2c54:\t89 4c 24 24                                     \tmov    DWORD PTR [rsp+0x24],ecx",
+      "    2c58:\t48 89 d9                                        \tmov    rcx,rbx",
+      "    2c5b:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c5e:\t79 1f                                           \tjns    2c7f <trace_ret_vfs_read_tail+0x2c7f>",
+      "    2c60:\t48 8b 09                                        \tmov    rcx,QWORD PTR [rcx]",
+      "    2c63:\t48 83 c1 40                                     \tadd    rcx,0x40",
+      "    2c67:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c6a:\t78 1e                                           \tjs     2c8a <trace_ret_vfs_read_tail+0x2c8a>",
+      "    2c6c:\t31 c9                                           \txor    ecx,ecx",
+      "    2c6e:\t48 89 8c 24 80 00 00 00                         \tmov    QWORD PTR [rsp+0x80],rcx",
+      "    2c76:\t48 85 db                                        \ttest   rbx,rbx",
+      "    2c79:\t78 1f                                           \tjs     2c9a <trace_ret_vfs_read_tail+0x2c9a>",
+      "    2c7b:\t31 d2                                           \txor    edx,edx",
+      "    2c7d:\teb 1e                                           \tjmp    2c9d <trace_ret_vfs_read_tail+0x2c9d>",
+      "    2c7f:\t31 c9                                           \txor    ecx,ecx",
+      "    2c81:\t48 83 c1 40                                     \tadd    rcx,0x40",
+      "    2c85:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c88:\t79 e2                                           \tjns    2c6c <trace_ret_vfs_read_tail+0x2c6c>",
+      "    2c8a:\t48 8b 09                                        \tmov    rcx,QWORD PTR [rcx]",
+      "    2c8d:\t48 89 8c 24 80 00 00 00                         \tmov    QWORD PTR [rsp+0x80],rcx",
+      "    2c95:\t48 85 db                                        \ttest   rbx,rbx",
+      "    2c98:\t79 e1                                           \tjns    2c7b <trace_ret_vfs_read_tail+0x2c7b>",
+      "    2c9a:\t48 8b 13                                        \tmov    rdx,QWORD PTR [rbx]",
+      "    2c9d:\t31 c9                                           \txor    ecx,ecx",
+      "    2c9f:\tbe 00 00 00 00                                  \tmov    esi,0x0",
+      "    2ca4:\t48 85 d2                                        \ttest   rdx,rdx",
+      "    2ca7:\t79 03                                           \tjns    2cac <trace_ret_vfs_read_tail+0x2cac>",
+      "    2ca9:\t0f b7 32                                        \tmovzx  esi,WORD PTR [rdx]",
+      "    2cac:\t66 89 b4 24 9c 00 00 00                         \tmov    WORD PTR [rsp+0x9c],si"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-XxEgoz",
+    "entry": "trace_ret_vfs_readv_tail",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-XxEgoz",
+      "entry": "trace_ret_vfs_readv_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "8596: (1f) r6 -= r4"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-XxEgoz",
+      "entry": "trace_ret_vfs_readv_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R8 invalid mem access 'scalar'",
+      "insn": "83588: (79) r3 = *(u64 *)(r8 +0)"
+    },
+    "address_origin": "args_map value bytes -> native saved_args.args[0] -> stack -> rbx -> raw native load",
+    "native_raw_read_pc": "0x2c65",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-XxEgoz/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "459d218b71b3117ee7eb8b4a072a47cd00c456dc39681d46b044cdeb912b4530",
+    "b_sha256": "04339c714b147c2b22b6fa74529c0fc323e24fc636bab679de0862a89c7aab33",
+    "b_line_context": [
+      {
+        "offset": 668128,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 112ULL);",
+        "line": 11013
+      },
+      {
+        "offset": 668368,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "line": 10899
+      },
+      {
+        "offset": 668408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBX, X86_RBX, X86_WIDTH_64, 0, 0);",
+        "line": 11016
+      },
+      {
+        "offset": 668480,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x2c63, 0x2c49, x86_l_2c49);",
+        "line": 11019
+      },
+      {
+        "offset": 668496,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 11022
+      },
+      {
+        "offset": 668704,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 59
+      },
+      {
+        "offset": 668712,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-XxEgoz/cache/.build-d11c60c6ea60fa9ff6147d7917254e6f568f7da1130f5406d138149038ee0e27-8reknhxa/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 11022
+      }
+    ],
+    "native_context": [
+      "    2c11:\t78 0d                                           \tjs     2c20 <trace_ret_vfs_readv_tail+0x2c20>",
+      "    2c13:\teb 0d                                           \tjmp    2c22 <trace_ret_vfs_readv_tail+0x2c22>",
+      "    2c15:\t31 d2                                           \txor    edx,edx",
+      "    2c17:\t48 83 c2 10                                     \tadd    rdx,0x10",
+      "    2c1b:\t48 85 d2                                        \ttest   rdx,rdx",
+      "    2c1e:\t79 02                                           \tjns    2c22 <trace_ret_vfs_readv_tail+0x2c22>",
+      "    2c20:\t8b 0a                                           \tmov    ecx,DWORD PTR [rdx]",
+      "    2c22:\t89 8c 24 a0 00 00 00                            \tmov    DWORD PTR [rsp+0xa0],ecx",
+      "    2c29:\t48 89 d9                                        \tmov    rcx,rbx",
+      "    2c2c:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c2f:\t79 1c                                           \tjns    2c4d <trace_ret_vfs_readv_tail+0x2c4d>",
+      "    2c31:\t48 8b 09                                        \tmov    rcx,QWORD PTR [rcx]",
+      "    2c34:\t48 83 c1 40                                     \tadd    rcx,0x40",
+      "    2c38:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c3b:\t78 1b                                           \tjs     2c58 <trace_ret_vfs_readv_tail+0x2c58>",
+      "    2c3d:\t31 c9                                           \txor    ecx,ecx",
+      "    2c3f:\t48 89 4c 24 70                                  \tmov    QWORD PTR [rsp+0x70],rcx",
+      "    2c44:\t48 85 db                                        \ttest   rbx,rbx",
+      "    2c47:\t78 1c                                           \tjs     2c65 <trace_ret_vfs_readv_tail+0x2c65>",
+      "    2c49:\t31 d2                                           \txor    edx,edx",
+      "    2c4b:\teb 1b                                           \tjmp    2c68 <trace_ret_vfs_readv_tail+0x2c68>",
+      "    2c4d:\t31 c9                                           \txor    ecx,ecx",
+      "    2c4f:\t48 83 c1 40                                     \tadd    rcx,0x40",
+      "    2c53:\t48 85 c9                                        \ttest   rcx,rcx",
+      "    2c56:\t79 e5                                           \tjns    2c3d <trace_ret_vfs_readv_tail+0x2c3d>",
+      "    2c58:\t48 8b 09                                        \tmov    rcx,QWORD PTR [rcx]",
+      "    2c5b:\t48 89 4c 24 70                                  \tmov    QWORD PTR [rsp+0x70],rcx",
+      "    2c60:\t48 85 db                                        \ttest   rbx,rbx",
+      "    2c63:\t79 e4                                           \tjns    2c49 <trace_ret_vfs_readv_tail+0x2c49>",
+      "    2c65:\t48 8b 13                                        \tmov    rdx,QWORD PTR [rbx]",
+      "    2c68:\t31 c9                                           \txor    ecx,ecx",
+      "    2c6a:\tbe 00 00 00 00                                  \tmov    esi,0x0",
+      "    2c6f:\t48 85 d2                                        \ttest   rdx,rdx",
+      "    2c72:\t79 03                                           \tjns    2c77 <trace_ret_vfs_readv_tail+0x2c77>",
+      "    2c74:\t0f b7 32                                        \tmovzx  esi,WORD PTR [rdx]",
+      "    2c77:\t66 89 74 24 1c                                  \tmov    WORD PTR [rsp+0x1c],si"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-ei9IjK",
+    "entry": "trace_ret_ptrace",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-ei9IjK",
+      "entry": "trace_ret_ptrace",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-ei9IjK",
+      "entry": "trace_ret_ptrace",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-ei9IjK/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "40b2b9640733ffc3259886f64033e0df08009fab97e30126d15f6b27b528db2a",
+    "b_sha256": "0d2197c01ebb3d6eb22bae27db916b18dac8d5d866ea062b36c1d93be2bbb2f7",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK/cache/.build-c8e4c75442414ce8d9069456705a8d62039ca8adcb7ef4f16f70536f67577402-pwqvj9gn/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK/cache/.build-c8e4c75442414ce8d9069456705a8d62039ca8adcb7ef4f16f70536f67577402-pwqvj9gn/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK/cache/.build-c8e4c75442414ce8d9069456705a8d62039ca8adcb7ef4f16f70536f67577402-pwqvj9gn/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK/cache/.build-c8e4c75442414ce8d9069456705a8d62039ca8adcb7ef4f16f70536f67577402-pwqvj9gn/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_ptrace+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 65 00 00 00                            \tmov    DWORD PTR [rbp+0x70],0x65",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_ptrace+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_ptrace+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_ptrace+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_ptrace+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_ptrace+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_ptrace+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-fQC7PG",
+    "entry": "trace_ret_dup3",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-fQC7PG",
+      "entry": "trace_ret_dup3",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-fQC7PG",
+      "entry": "trace_ret_dup3",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fQC7PG/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "955cdd75f71a156b5e994c36792a85bf6492fb6b7420cfad7172def07db8d036",
+    "b_sha256": "173021a8d6b9cd8e5592dae8bbcf49a7eaef8588c0279daa7ba6f8bdc5f52bd6",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG/cache/.build-65434af129d421f0c32ee264401101e5bbc3b49498315e152c426ccf54e30d2e-k93fuusp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG/cache/.build-65434af129d421f0c32ee264401101e5bbc3b49498315e152c426ccf54e30d2e-k93fuusp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG/cache/.build-65434af129d421f0c32ee264401101e5bbc3b49498315e152c426ccf54e30d2e-k93fuusp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG/cache/.build-65434af129d421f0c32ee264401101e5bbc3b49498315e152c426ccf54e30d2e-k93fuusp/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_dup3+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 24 01 00 00                            \tmov    DWORD PTR [rbp+0x70],0x124",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_dup3+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_dup3+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_dup3+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_dup3+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_dup3+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_dup3+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-faiGAS",
+    "entry": "uprobe_lkm_seeker_submitter",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-faiGAS",
+      "entry": "uprobe_lkm_seeker_submitter",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "11293: (1f) r6 -= r2"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-faiGAS",
+      "entry": "uprobe_lkm_seeker_submitter",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "194: (61) r8 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x188",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-faiGAS/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "7775732be0f2daa3521333d99014512390d84c1ae23fac1e7a469e8f757d7e5d",
+    "b_sha256": "236701497ddc1be2e1aae8782d4e0c117ba99bd83095e5218cb315df54621c8c",
+    "b_line_context": [
+      {
+        "offset": 1456,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1464,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-faiGAS/cache/.build-b19f4f591badee166afbadf1d01e9f49c7bbf62cce9ab04b47a1ebba59d43224-kdt56w8s/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 231
+      },
+      {
+        "offset": 1480,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1496,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-faiGAS/cache/.build-b19f4f591badee166afbadf1d01e9f49c7bbf62cce9ab04b47a1ebba59d43224-kdt56w8s/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x186, 0x197, x86_l_197);",
+        "line": 243
+      },
+      {
+        "offset": 1504,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-faiGAS/cache/.build-b19f4f591badee166afbadf1d01e9f49c7bbf62cce9ab04b47a1ebba59d43224-kdt56w8s/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 246
+      },
+      {
+        "offset": 1552,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1560,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-faiGAS/cache/.build-b19f4f591badee166afbadf1d01e9f49c7bbf62cce9ab04b47a1ebba59d43224-kdt56w8s/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 246
+      }
+    ],
+    "native_context": [
+      "     134:\t49 c7 47 58 00 00 00 00                         \tmov    QWORD PTR [r15+0x58],0x0",
+      "     13c:\t49 c7 47 60 00 00 00 00                         \tmov    QWORD PTR [r15+0x60],0x0",
+      "     144:\t49 c7 47 68 00 00 00 00                         \tmov    QWORD PTR [r15+0x68],0x0",
+      "     14c:\te8 00 00 00 00                                  \tcall   151 <uprobe_lkm_seeker_submitter+0x151>",
+      "\t\t\t14d: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     151:\t41 89 47 28                                     \tmov    DWORD PTR [r15+0x28],eax",
+      "     155:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     159:\t41 89 47 24                                     \tmov    DWORD PTR [r15+0x24],eax",
+      "     15d:\t41 c7 47 70 10 03 00 00                         \tmov    DWORD PTR [r15+0x70],0x310",
+      "     165:\te8 00 00 00 00                                  \tcall   16a <uprobe_lkm_seeker_submitter+0x16a>",
+      "\t\t\t166: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     16a:\t49 89 07                                        \tmov    QWORD PTR [r15],rax",
+      "     16d:\te8 00 00 00 00                                  \tcall   172 <uprobe_lkm_seeker_submitter+0x172>",
+      "\t\t\t16e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     172:\t66 41 89 47 7c                                  \tmov    WORD PTR [r15+0x7c],ax",
+      "     177:\te8 00 00 00 00                                  \tcall   17c <uprobe_lkm_seeker_submitter+0x17c>",
+      "\t\t\t178: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     17c:\t48 89 c3                                        \tmov    rbx,rax",
+      "     17f:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     183:\t48 85 c0                                        \ttest   rax,rax",
+      "     186:\t79 0f                                           \tjns    197 <uprobe_lkm_seeker_submitter+0x197>",
+      "     188:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     18a:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     18f:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     195:\t75 38                                           \tjne    1cf <uprobe_lkm_seeker_submitter+0x1cf>",
+      "     197:\te8 00 00 00 00                                  \tcall   19c <uprobe_lkm_seeker_submitter+0x19c>",
+      "\t\t\t198: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-i1uoaS",
+    "entry": "trace_ret_dup",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-i1uoaS",
+      "entry": "trace_ret_dup",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-i1uoaS",
+      "entry": "trace_ret_dup",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-i1uoaS/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "daa4c9ea3b9be4d09713a87fe423c29f44caba87c26d1f97811a7ee5f5aeee78",
+    "b_sha256": "30843b49f06e1003afa19220d33128011db69bfe799939a647a93516ee36bfad",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS/cache/.build-bd9458d20f91bb86a7c7262e6a9cd468bd0af6d2a35bd8d2cb6ae4ea71179c29-qd2jfa_a/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS/cache/.build-bd9458d20f91bb86a7c7262e6a9cd468bd0af6d2a35bd8d2cb6ae4ea71179c29-qd2jfa_a/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS/cache/.build-bd9458d20f91bb86a7c7262e6a9cd468bd0af6d2a35bd8d2cb6ae4ea71179c29-qd2jfa_a/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS/cache/.build-bd9458d20f91bb86a7c7262e6a9cd468bd0af6d2a35bd8d2cb6ae4ea71179c29-qd2jfa_a/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_dup+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 20 00 00 00                            \tmov    DWORD PTR [rbp+0x70],0x20",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_dup+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_dup+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_dup+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_dup+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_dup+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_dup+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-iXPAA7",
+    "entry": "process_execute_failed_tail",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-iXPAA7",
+      "entry": "process_execute_failed_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R5 tried to subtract pointer from scalar",
+      "insn": "534: (1f) r5 -= r4"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-iXPAA7",
+      "entry": "process_execute_failed_tail",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R0 invalid mem access 'scalar'",
+      "insn": "120: (79) r2 = *(u64 *)(r0 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0xb8",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-iXPAA7/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "f2d5f41d8d07fdd33551339b657ea6de990336386221a04145de572e3cb1d7a0",
+    "b_sha256": "009dd786f83b188d34bbf5d795a375ee72393971ce3f6e431dd88e8658fca9b0",
+    "b_line_context": [
+      {
+        "offset": 784,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7/cache/.build-88cf80f33003f04112f76fb83b9edfb31512b3c56bd09e9b767d2740c7ce550b-oehvia5y/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R15, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 40ULL);",
+        "line": 486
+      },
+      {
+        "offset": 872,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7/cache/.build-88cf80f33003f04112f76fb83b9edfb31512b3c56bd09e9b767d2740c7ce550b-oehvia5y/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0xa7, 0xef, x86_l_ef);",
+        "line": 489
+      },
+      {
+        "offset": 880,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 888,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7/cache/.build-88cf80f33003f04112f76fb83b9edfb31512b3c56bd09e9b767d2740c7ce550b-oehvia5y/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0xb2, 0x15f, x86_l_15f);",
+        "line": 498
+      },
+      {
+        "offset": 904,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7/cache/.build-88cf80f33003f04112f76fb83b9edfb31512b3c56bd09e9b767d2740c7ce550b-oehvia5y/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 501
+      },
+      {
+        "offset": 960,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 59
+      },
+      {
+        "offset": 968,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      }
+    ],
+    "native_context": [
+      "      63:\t48 85 c0                                        \ttest   rax,rax",
+      "      66:\t0f 84 c6 05 00 00                               \tje     632 <process_execute_failed_tail+0x632>",
+      "      6c:\t49 89 c4                                        \tmov    r12,rax",
+      "      6f:\t49 8d 76 24                                     \tlea    rsi,[r14+0x24]",
+      "      73:\t48 8b 3d 00 00 00 00                            \tmov    rdi,QWORD PTR [rip+0x0]        # 7a <process_execute_failed_tail+0x7a>",
+      "\t\t\t76: R_X86_64_REX_GOTPCRELX\tproc_info_map-0x4",
+      "      7a:\te8 00 00 00 00                                  \tcall   7f <process_execute_failed_tail+0x7f>",
+      "\t\t\t7b: R_X86_64_PLT32\tbpf_map_lookup_elem-0x4",
+      "      7f:\t48 85 c0                                        \ttest   rax,rax",
+      "      82:\t0f 84 aa 05 00 00                               \tje     632 <process_execute_failed_tail+0x632>",
+      "      88:\t4c 89 64 24 18                                  \tmov    QWORD PTR [rsp+0x18],r12",
+      "      8d:\te8 00 00 00 00                                  \tcall   92 <process_execute_failed_tail+0x92>",
+      "\t\t\t8e: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "      92:\t49 89 c5                                        \tmov    r13,rax",
+      "      95:\te8 00 00 00 00                                  \tcall   9a <process_execute_failed_tail+0x9a>",
+      "\t\t\t96: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "      9a:\t48 85 c0                                        \ttest   rax,rax",
+      "      9d:\t48 89 5c 24 20                                  \tmov    QWORD PTR [rsp+0x20],rbx",
+      "      a2:\t4c 89 7c 24 28                                  \tmov    QWORD PTR [rsp+0x28],r15",
+      "      a7:\t74 46                                           \tje     ef <process_execute_failed_tail+0xef>",
+      "      a9:\t48 05 58 0d 00 00                               \tadd    rax,0xd58",
+      "      af:\t48 85 c0                                        \ttest   rax,rax",
+      "      b2:\t0f 89 a7 00 00 00                               \tjns    15f <process_execute_failed_tail+0x15f>",
+      "      b8:\t48 8b 00                                        \tmov    rax,QWORD PTR [rax]",
+      "      bb:\t48 83 c0 20                                     \tadd    rax,0x20",
+      "      bf:\t48 85 c0                                        \ttest   rax,rax",
+      "      c2:\t0f 88 a6 00 00 00                               \tjs     16e <process_execute_failed_tail+0x16e>",
+      "      c8:\t31 c0                                           \txor    eax,eax",
+      "      ca:\t48 83 c0 08                                     \tadd    rax,0x8"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-o8cHqn",
+    "entry": "trace_commit_creds",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-o8cHqn",
+      "entry": "trace_commit_creds",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R5 tried to subtract pointer from scalar",
+      "insn": "9985: (1f) r5 -= r4"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-o8cHqn",
+      "entry": "trace_commit_creds",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "199: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x182",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-o8cHqn/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "0eeb93715cca5a69f78b141e27feaf8c2280e26a89fd0610dcdbc5f21c1c71ec",
+    "b_sha256": "f7832cbc747c0dd71536c18555f65c29ed51a196c9e22557b03935c979df274a",
+    "b_line_context": [
+      {
+        "offset": 1496,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1504,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-o8cHqn/cache/.build-0fcb9fee0f713705a0ed655ca03279740825ac35910bc42f9f0c084e5e95dfd9-94re3c6_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 229
+      },
+      {
+        "offset": 1520,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1536,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-o8cHqn/cache/.build-0fcb9fee0f713705a0ed655ca03279740825ac35910bc42f9f0c084e5e95dfd9-94re3c6_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x180, 0x191, x86_l_191);",
+        "line": 241
+      },
+      {
+        "offset": 1544,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-o8cHqn/cache/.build-0fcb9fee0f713705a0ed655ca03279740825ac35910bc42f9f0c084e5e95dfd9-94re3c6_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 244
+      },
+      {
+        "offset": 1592,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1600,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-o8cHqn/cache/.build-0fcb9fee0f713705a0ed655ca03279740825ac35910bc42f9f0c084e5e95dfd9-94re3c6_/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 244
+      }
+    ],
+    "native_context": [
+      "     12d:\t49 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [r13+0x58],0x0",
+      "     135:\t49 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [r13+0x60],0x0",
+      "     13d:\t49 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [r13+0x68],0x0",
+      "     145:\te8 00 00 00 00                                  \tcall   14a <trace_commit_creds+0x14a>",
+      "\t\t\t146: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     14a:\t41 89 45 28                                     \tmov    DWORD PTR [r13+0x28],eax",
+      "     14e:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     152:\t41 89 45 24                                     \tmov    DWORD PTR [r13+0x24],eax",
+      "     156:\t41 c7 45 70 d5 02 00 00                         \tmov    DWORD PTR [r13+0x70],0x2d5",
+      "     15e:\te8 00 00 00 00                                  \tcall   163 <trace_commit_creds+0x163>",
+      "\t\t\t15f: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     163:\t49 89 45 00                                     \tmov    QWORD PTR [r13+0x0],rax",
+      "     167:\te8 00 00 00 00                                  \tcall   16c <trace_commit_creds+0x16c>",
+      "\t\t\t168: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     16c:\t66 41 89 45 7c                                  \tmov    WORD PTR [r13+0x7c],ax",
+      "     171:\te8 00 00 00 00                                  \tcall   176 <trace_commit_creds+0x176>",
+      "\t\t\t172: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     176:\t48 89 c3                                        \tmov    rbx,rax",
+      "     179:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     17d:\t48 85 c0                                        \ttest   rax,rax",
+      "     180:\t79 0f                                           \tjns    191 <trace_commit_creds+0x191>",
+      "     182:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     184:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     189:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     18f:\t75 38                                           \tjne    1c9 <trace_commit_creds+0x1c9>",
+      "     191:\te8 00 00 00 00                                  \tcall   196 <trace_commit_creds+0x196>",
+      "\t\t\t192: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-p5bwh4",
+    "entry": "trace_security_bpf_prog",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-p5bwh4",
+      "entry": "trace_security_bpf_prog",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R2 tried to subtract pointer from scalar",
+      "insn": "1542: (1f) r2 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-p5bwh4",
+      "entry": "trace_security_bpf_prog",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "185: (61) r9 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x16e",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-p5bwh4/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "2bc3baa7a15d9e7b64616f7337d10c479eee81128febdce754bf3ab46012031a",
+    "b_sha256": "8409f6bf27c0c61bcef1d5f418c2230032c0e200221035a7e8e720ca9fd2757d",
+    "b_line_context": [
+      {
+        "offset": 1384,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1392,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-p5bwh4/cache/.build-cc4e6d5e000aded13b0257d5a64efae5808403a4271c6e493f25316f8ccc7ec0-b2vm8tf4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 234
+      },
+      {
+        "offset": 1408,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1424,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-p5bwh4/cache/.build-cc4e6d5e000aded13b0257d5a64efae5808403a4271c6e493f25316f8ccc7ec0-b2vm8tf4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x16c, 0x17d, x86_l_17d);",
+        "line": 246
+      },
+      {
+        "offset": 1432,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-p5bwh4/cache/.build-cc4e6d5e000aded13b0257d5a64efae5808403a4271c6e493f25316f8ccc7ec0-b2vm8tf4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 249
+      },
+      {
+        "offset": 1480,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1488,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-p5bwh4/cache/.build-cc4e6d5e000aded13b0257d5a64efae5808403a4271c6e493f25316f8ccc7ec0-b2vm8tf4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 249
+      }
+    ],
+    "native_context": [
+      "     11d:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     125:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     12d:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     135:\te8 00 00 00 00                                  \tcall   13a <trace_security_bpf_prog+0x13a>",
+      "\t\t\t136: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     13a:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     13d:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     141:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     144:\tc7 45 70 0a 03 00 00                            \tmov    DWORD PTR [rbp+0x70],0x30a",
+      "     14b:\te8 00 00 00 00                                  \tcall   150 <trace_security_bpf_prog+0x150>",
+      "\t\t\t14c: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     150:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_security_bpf_prog+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     159:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_security_bpf_prog+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     162:\t48 89 c3                                        \tmov    rbx,rax",
+      "     165:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     169:\t48 85 c0                                        \ttest   rax,rax",
+      "     16c:\t79 0f                                           \tjns    17d <trace_security_bpf_prog+0x17d>",
+      "     16e:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     170:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     175:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     17b:\t75 38                                           \tjne    1b5 <trace_security_bpf_prog+0x1b5>",
+      "     17d:\te8 00 00 00 00                                  \tcall   182 <trace_security_bpf_prog+0x182>",
+      "\t\t\t17e: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-y674rb",
+    "entry": "trace_ret_arch_prctl",
+    "before": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-y674rb",
+      "entry": "trace_ret_arch_prctl",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R6 tried to subtract pointer from scalar",
+      "insn": "13623: (1f) r6 -= r1"
+    },
+    "after": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-y674rb",
+      "entry": "trace_ret_arch_prctl",
+      "prog_type": "2",
+      "run_verdict": "0",
+      "status": "refused",
+      "error": "R1 invalid mem access 'scalar'",
+      "insn": "175: (61) r6 = *(u32 *)(r1 +0)"
+    },
+    "address_origin": "bpf_get_current_task (RET_INTEGER) -> native rax -> raw native load",
+    "native_raw_read_pc": "0x177",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-y674rb/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "5ec0d26435b51f70ff201e4de9a8b29eda32dd92717a5f5347efed45ac72c204",
+    "b_sha256": "85853c23994ad84c072f2bfce0f86321511ab4111d209f862a4f81365546b207",
+    "b_line_context": [
+      {
+        "offset": 1304,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 102
+      },
+      {
+        "offset": 1312,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-y674rb/cache/.build-e0fdecce687676efa1d886b27a066d1b902596fa517a5186f2bc73f2e782189d-3ysd8te4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_task);",
+        "line": 1735
+      },
+      {
+        "offset": 1328,
+        "file": "/workspaces/repository/kprog/x86/x86_sim.h",
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+        "line": 269
+      },
+      {
+        "offset": 1344,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-y674rb/cache/.build-e0fdecce687676efa1d886b27a066d1b902596fa517a5186f2bc73f2e782189d-3ysd8te4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x175, 0x186, x86_l_186);",
+        "line": 1747
+      },
+      {
+        "offset": 1352,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-y674rb/cache/.build-e0fdecce687676efa1d886b27a066d1b902596fa517a5186f2bc73f2e782189d-3ysd8te4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      },
+      {
+        "offset": 1400,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 50
+      },
+      {
+        "offset": 1408,
+        "file": "/var/tmp/kprog-tmp/vfsmall17-rotate/x86_kvm_corpus_20261201_143829_608812-post-y674rb/cache/.build-e0fdecce687676efa1d886b27a066d1b902596fa517a5186f2bc73f2e782189d-3ysd8te4/generated/trusted_x86.bpf.c",
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "line": 1750
+      }
+    ],
+    "native_context": [
+      "     126:\t48 c7 45 58 00 00 00 00                         \tmov    QWORD PTR [rbp+0x58],0x0",
+      "     12e:\t48 c7 45 60 00 00 00 00                         \tmov    QWORD PTR [rbp+0x60],0x0",
+      "     136:\t48 c7 45 68 00 00 00 00                         \tmov    QWORD PTR [rbp+0x68],0x0",
+      "     13e:\te8 00 00 00 00                                  \tcall   143 <trace_ret_arch_prctl+0x143>",
+      "\t\t\t13f: R_X86_64_PLT32\tbpf_get_current_pid_tgid-0x4",
+      "     143:\t89 45 28                                        \tmov    DWORD PTR [rbp+0x28],eax",
+      "     146:\t48 c1 e8 20                                     \tshr    rax,0x20",
+      "     14a:\t89 45 24                                        \tmov    DWORD PTR [rbp+0x24],eax",
+      "     14d:\tc7 45 70 9e 00 00 00                            \tmov    DWORD PTR [rbp+0x70],0x9e",
+      "     154:\te8 00 00 00 00                                  \tcall   159 <trace_ret_arch_prctl+0x159>",
+      "\t\t\t155: R_X86_64_PLT32\tbpf_ktime_get_boot_ns-0x4",
+      "     159:\t48 89 45 00                                     \tmov    QWORD PTR [rbp+0x0],rax",
+      "     15d:\te8 00 00 00 00                                  \tcall   162 <trace_ret_arch_prctl+0x162>",
+      "\t\t\t15e: R_X86_64_PLT32\tbpf_get_smp_processor_id-0x4",
+      "     162:\t66 89 45 7c                                     \tmov    WORD PTR [rbp+0x7c],ax",
+      "     166:\te8 00 00 00 00                                  \tcall   16b <trace_ret_arch_prctl+0x16b>",
+      "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+      "     16b:\t48 89 c3                                        \tmov    rbx,rax",
+      "     16e:\t48 83 c0 2c                                     \tadd    rax,0x2c",
+      "     172:\t48 85 c0                                        \ttest   rax,rax",
+      "     175:\t79 0f                                           \tjns    186 <trace_ret_arch_prctl+0x186>",
+      "     177:\t8b 08                                           \tmov    ecx,DWORD PTR [rax]",
+      "     179:\tb8 ff ff ff ff                                  \tmov    eax,0xffffffff",
+      "     17e:\tf7 c1 00 00 20 00                               \ttest   ecx,0x200000",
+      "     184:\t75 38                                           \tjne    1be <trace_ret_arch_prctl+0x1be>",
+      "     186:\te8 00 00 00 00                                  \tcall   18b <trace_ret_arch_prctl+0x18b>",
+      "\t\t\t187: R_X86_64_PLT32\tbpf_get_current_task_btf-0x4"
+    ],
+    "classification": "P-side raw read of a scalar address",
+    "later_source": "a300e846a512c120e3d8d16023455567517ceb8d",
+    "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  }
+]
