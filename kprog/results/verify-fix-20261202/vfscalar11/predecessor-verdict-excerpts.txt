@@ -1,0 +1,20 @@
+x86_kvm_corpus_20261201_164031_677736-post-9QcPeN.log.gz
+4556: (4f) r2 |= r1                   ; R1=0x600000000000 R2=0x1910660040000009
+4557: (7b) *(u64 *)(r10 -16) = r2     ; R2=0x1910660040000009 R10=fp0 fp-16=0x1910660040000009
+4558: (65) if r5 s> 0xffffffff goto pc+20     ; R5=map_value_or_null(id=4180,map=heap_ro_zero,ks=4,vs=16384)
+4559: (79) r3 = *(u64 *)(r5 +0)
+R5 invalid mem access 'map_value_or_null'
+verification time 157567 usec
+stack depth 224
+processed 122075 insns (limit 16777216) max_states_per_insn 4 total_states 9428 peak_states 286 mark_read 0
+
+x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz
+2: (7b) *(u64 *)(r10 -424) = r0       ; R0=0 R10=fp0 fp-424=0
+3: (7b) *(u64 *)(r10 -496) = r0       ; R0=0 R10=fp0 fp-496=0
+4: (7b) *(u64 *)(r10 -504) = r0       ; R0=0 R10=fp0 fp-504=0
+5: (7b) *(u64 *)(r10 -528) = r0
+invalid write to stack R10 off=-528 size=8
+verification time 82907 usec
+stack depth 504
+processed 6 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+

@@ -1,0 +1,6 @@
+  %54229 = tail call ptr inttoptr (i64 1 to ptr)(ptr noundef nonnull @heap_ro_zero, ptr noundef %54228) #5, !dbg !3462
+82695:                                            ; preds = %82592, %82596, %82598, %82606, %82614, %82623, %82632, %82641, %82650, %82659, %82666, %82673, %82680, %82688
+  call void @llvm.dbg.label(metadata !1382), !dbg !4008
+  %82696 = icmp sgt ptr %54229, inttoptr (i64 -1 to ptr), !dbg !4009
+  br i1 %82696, label %89979, label %82697, !dbg !4011
+
