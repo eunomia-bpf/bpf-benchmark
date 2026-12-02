@@ -114,8 +114,7 @@ import json
 r=Path('/workspaces/kprog-raw/verify-fix-scalar11-20261202');before=json.loads((r/'before.json').read_text())
 vs=[json.loads(p.read_text()) for p in (r/'application-verdicts').glob('*.json')]
 lost=[v['key'] for v in vs if before[v['key']]['status']=='accepted' and v['status']!='accepted']
-(r/'application-lost.json').write_text(json.dumps(lost)+'
-')
+(r/'application-lost.json').write_text(json.dumps(lost)+chr(10))
 assert len(vs)==117 and not lost,(len(vs),lost)
 CHECK
 # Generate all distinct inputs, then load all recorded requests separately.
