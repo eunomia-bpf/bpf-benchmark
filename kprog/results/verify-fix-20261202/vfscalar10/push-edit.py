@@ -19,7 +19,7 @@ push = next(line for line in body.splitlines(True) if '__x86_l_pp_width, __x86_l
 body = body.replace(push, push + block([
     'X86_SIM_L_STACK_VALUES_SAVE(',
     '    X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width,',
-    '    (SRC)==X86_RSP ? X86_SIM_L_STACK_PTR((__s64)__x86_l_pp_value) : X86_SIM_L_READ_REG_PTR(SRC),',
+    '    (SRC)==X86_RSP ? X86_SIM_L_STACK_PTR((__s64)(__x86_l_pp_value-__x86_native_stack_base)) : X86_SIM_L_READ_REG_PTR(SRC),',
     '    (SRC)==X86_RSP ? X86_SIM_TAG_STACK : X86_SIM_L_REG_TAG(SRC));',
 ]))
 read = next(line for line in body.splitlines(True) if line.strip().startswith('__x86_l_pp_width);'))
