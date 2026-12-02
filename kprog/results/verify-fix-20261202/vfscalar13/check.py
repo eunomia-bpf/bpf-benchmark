@@ -1,6 +1,6 @@
 from pathlib import Path
-import csv,json,sys
-r=Path('/workspaces/kprog-raw/verify-fix-scalar13-20261202')
+import csv,json,sys,os
+r=Path(os.environ.get('TRIAL_ROOT','/workspaces/kprog-raw/verify-fix-scalar13-20261202'))
 d=Path('kprog/results/verify-fix-20261202/vfscalar13')
 phase=sys.argv[1]
 before={x['run']+'-'+x['post']:x for x in csv.DictReader(open('kprog/results/verify-fix-20261202/vfsmall8/verdicts.tsv'),delimiter='\t') if x['entry']}
