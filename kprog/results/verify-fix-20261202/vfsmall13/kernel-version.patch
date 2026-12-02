@@ -1,0 +1,43 @@
+diff --git a/kprog/verify/verify_guest.py b/kprog/verify/verify_guest.py
+index 17176ce1be..49c47e3d62 100644
+--- a/kprog/verify/verify_guest.py
++++ b/kprog/verify/verify_guest.py
+@@ -47,6 +47,23 @@ def map_id(fd):
+     bpf(15, u32s(fd, 256) + (c.addressof(info)).to_bytes(8, 'little'))
+     return int.from_bytes(info.raw[4:8], 'little')
+ 
++def kernel_version(obj_path):
++    # libbpf fills its virtual LINUX_KERNEL_VERSION extern from this guest.
++    lib = c.CDLL('libbpf.so.1', use_errno=True)
++    lib.bpf_object__open_file.argtypes = [c.c_char_p, c.c_void_p]
++    lib.bpf_object__open_file.restype = c.c_void_p
++    lib.bpf_object__kversion.argtypes = [c.c_void_p]
++    lib.bpf_object__kversion.restype = c.c_uint
++    lib.bpf_object__close.argtypes = [c.c_void_p]
++    obj = lib.bpf_object__open_file(os.fsencode(obj_path), None)
++    if not obj: raise OSError(c.get_errno(), 'open B for kernel version')
++    try:
++        version = lib.bpf_object__kversion(obj)
++        if not version: raise ValueError('libbpf could not resolve kernel version')
++        return version.to_bytes(4, 'little').hex()
++    finally:
++        lib.bpf_object__close(obj)
++
+ def one(row, gen, out, inner_dir):
+     run, app, post, entry, native, meta = row[:6]
+     key = f'{run}-{post}'
+@@ -60,9 +77,13 @@ def one(row, gen, out, inner_dir):
+     inner_shapes = json.loads(shapes_file.read_text()) if shapes_file.exists() else {}
+     fds, triples = [], []
+     rec = dict(key=key, app=app, entry=entry)
++    globals_ = dict(md.get('globals', {}))
++    if 'LINUX_KERNEL_VERSION' not in globals_ and any(m['name'] == 'LINUX_KERNEL_VERSION' for m in md['maps']):
++        globals_['LINUX_KERNEL_VERSION'] = kernel_version(art['simulator_object'])
++        rec['resolved_globals'] = {'LINUX_KERNEL_VERSION': globals_['LINUX_KERNEL_VERSION']}
+     try:
+         for m in md['maps']:
+-            fd = create(m, m['name'], md.get('globals'), inner_shapes); fds.append(fd)
++            fd = create(m, m['name'], globals_, inner_shapes); fds.append(fd)
+             triples += [m['name'], map_id(fd), 'null' if m.get('value_offset') is None else m['value_offset']]
+     except OSError as e:
+         rec.update(status='map-create-failed', error=f'{e}'); (Path(out) / (key + '.json')).write_text(json.dumps(rec)); return
