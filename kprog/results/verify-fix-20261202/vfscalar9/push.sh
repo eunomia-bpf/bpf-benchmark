@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 cd /workspaces/repository
-R=/workspaces/kprog-raw/verify-fix-scalar9-20261202
-D=kprog/results/verify-fix-20261202/vfscalar9
-touch /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar9
+R=/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202
+D=kprog/results/verify-fix-20261202/vfscalar9/push-pop
+touch /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar9-push-pop
 exec 9>/workspaces/.agent-state/kprog-lanes/locks/generator
 flock -x 9
-rm /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar9
+rm /workspaces/.agent-state/kprog-lanes/locks/generator.want.vfscalar9-push-pop
 export GEN_LOCK_HELD=1
 git diff --exit-code HEAD -- kprog/x86 kprog/stock-path kprog/trusted_service.py kprog/trusted_generation.py
 git rev-parse HEAD > "$R/source-commit.txt"
@@ -15,7 +15,7 @@ sha256sum runner/build-llvmbpf/native_loader/packet-bounds > "$R/compiler-sha256
 python3 - <<'PY'
 from pathlib import Path
 import csv,json,collections
-r=Path('/workspaces/kprog-raw/verify-fix-scalar9-20261202')
+r=Path('/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202')
 rows=Path('/workspaces/kprog-raw/verify-fix-scalar5-20261202/requests.tsv').read_text().splitlines()
 r.joinpath('requests.tsv').write_text('\n'.join(rows)+'\n')
 r.joinpath('affected.tsv').write_text('\n'.join(l for l in rows if l.split('\t')[2] in {'post-0s9h2j','post-9QcPeN'})+'\n')
@@ -23,47 +23,32 @@ before={x['run']+'-'+x['post']:x for x in csv.DictReader(open('kprog/results/ver
 for f in Path('/workspaces/kprog-raw/verify-fix-scalar3-20261202/vA').glob('*.json'):
     v=json.loads(f.read_text())
     if v['status']=='accepted':before[v['key']]['status']='accepted'
+prior=Path('kprog/results/verify-fix-20261202/vfscalar9/typed/verdicts.tsv')
+if prior.exists():
+    for v in csv.DictReader(open(prior),delimiter='\t'):
+        before[v['run']+'-'+v['post']]=v
 r.joinpath('before.json').write_text(json.dumps(before,indent=2)+'\n')
 PY
 changed=0
 rollback() {
   rc=$?
   if [ "$changed" = 1 ]; then
-    python3 - <<'PY'
-from pathlib import Path
-p=Path('kprog/x86/micro-prog/x86_abi.py');s=p.read_text()
-h='''            if stack_value_offsets is not None and size == 8:
-                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
-'''
-assert s.count(h)==1
-p.write_text(s.replace(h,''))
-PY
+    patch --silent -R -p1 < "$R/push.patch"
     echo removed > "$R/hunk-state.txt"
   fi
   exit "$rc"
 }
 trap rollback EXIT
-python3 - <<'PY'
-from pathlib import Path
-p=Path('kprog/x86/micro-prog/x86_abi.py');s=p.read_text()
-old='''            pointers[at] = pointer
-            stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))'''
-new='''            pointers[at] = pointer
-            if stack_value_offsets is not None and size == 8:
-                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
-            stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))'''
-assert s.count(old)==1
-p.write_text(s.replace(old,new))
-PY
+python3 kprog/results/verify-fix-20261202/vfscalar9/push-pop-edit.py
 changed=1
-git diff -- kprog/x86/micro-prog/x86_abi.py > "$R/push.patch"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9 1 < /dev/null
+git diff -- kprog/x86/micro-prog/x86_abi.py kprog/x86/x86_sim_local_bpf.h > "$R/push.patch"
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-push-pop 1 < /dev/null
 mkdir -p "$R/affected-verdicts"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/affected-verdicts" > "$R/affected-guest.log" 2>&1 < /dev/null
 python3 - <<'PY'
 from pathlib import Path
 import json
-r=Path('/workspaces/kprog-raw/verify-fix-scalar9-20261202')
+r=Path('/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202')
 rows=r.joinpath('affected.tsv').read_text().splitlines()
 vs=[json.loads((r/'affected-verdicts'/(l.split('\t')[0]+'-'+l.split('\t')[2]+'.json')).read_text()) for l in rows]
 r.joinpath('affected-verdicts.json').write_text(json.dumps(vs,indent=2)+'\n')
@@ -74,7 +59,7 @@ PY
 python3 - <<'PY'
 from pathlib import Path
 import hashlib,json
-r=Path('/workspaces/kprog-raw/verify-fix-scalar9-20261202');rows=r.joinpath('requests.tsv').read_text().splitlines()
+r=Path('/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202');rows=r.joinpath('requests.tsv').read_text().splitlines()
 seen={};aliases={};unique=[]
 for l in rows:
     f=l.split('\t');key=f[0]+'-'+f[2]
@@ -85,11 +70,11 @@ r.joinpath('unique.tsv').write_text('\n'.join(unique)+'\n')
 r.joinpath('aliases.json').write_text(json.dumps(aliases,indent=2)+'\n')
 print('requests',len(rows),'distinct inputs',len(unique),flush=True)
 PY
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9 2 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-push-pop 2 < /dev/null
 python3 - <<'PY'
 from pathlib import Path
 import json,os
-r=Path('/workspaces/kprog-raw/verify-fix-scalar9-20261202');aliases=json.loads(r.joinpath('aliases.json').read_text())
+r=Path('/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202');aliases=json.loads(r.joinpath('aliases.json').read_text())
 rows=r.joinpath('requests.tsv').read_text().splitlines()
 for l in rows:
     f=l.split('\t');key=f[0]+'-'+f[2];producer=aliases[key]
@@ -115,7 +100,7 @@ python3 kprog/verify/groups.py "$R" "$R/verdicts" "$R/summary" "$R/gen"
 python3 - <<'PY'
 from pathlib import Path
 import json,csv,collections
-r=Path('/workspaces/kprog-raw/verify-fix-scalar9-20261202')
+r=Path('/workspaces/kprog-raw/verify-fix-scalar9-push-pop-20261202')
 before=json.loads(r.joinpath('before.json').read_text());after={x['run']+'-'+x['post']:x for x in csv.DictReader(open(r/'summary/verdicts.tsv'),delimiter='\t')}
 lost=[k for k,v in before.items() if v['status']=='accepted' and after[k]['status']!='accepted']
 r.joinpath('lost.json').write_text(json.dumps(lost,indent=2)+'\n')
@@ -127,7 +112,7 @@ for app in dict.fromkeys(x['app'] for x in before.values()):
 r.joinpath('counts.tsv').write_text('\n'.join(out)+'\n')
 PY
 cp "$R/summary/"* "$R/counts.tsv" "$R/source-commit.txt" "$R/compiler-sha256.txt" "$R/push.patch" "$D/"
-printf '%s\n\n%s\n' 'x86 B: preserve the type and range of 64-bit PUSH stack values' 'Design: the faithful interpreter is specialized to P to produce B for the stock verifier. PUSH destinations enumerate the same full-width stack value cells as other stores. The per-program tool checked the affected programs and all 388 requests.' > "$R/message-production.txt"
-/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar9 "$R/message-production.txt" kprog/x86/micro-prog/x86_abi.py "$D/groups.md" "$D/verdicts.tsv" "$D/counts.tsv" "$D/source-commit.txt" "$D/compiler-sha256.txt" "$D/push.patch"
+printf '%s\n\n%s\n' 'x86 B: preserve the type and range of 64-bit PUSH stack values' 'Design: the faithful interpreter is specialized to P to produce B for the stock verifier. PUSH enumerates and saves the same full-width stack value facts as MOV stores; POP retrieves them before releasing its source slot, as MOV loads do. The per-program tool checked the affected programs and all 388 requests.' > "$R/message-production.txt"
+/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar9 "$R/message-production.txt" kprog/x86/micro-prog/x86_abi.py kprog/x86/x86_sim_local_bpf.h "$D/groups.md" "$D/verdicts.tsv" "$D/counts.tsv" "$D/source-commit.txt" "$D/compiler-sha256.txt" "$D/push.patch"
 changed=0
 echo committed > "$R/hunk-state.txt"
