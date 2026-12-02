@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,os
-p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/ordinary-stack')
+p=Path('/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall10/read-cells')
 b=p.parent.parent/'vfsmall8'
 for key,producer in json.loads((b/'aliases.json').read_text()).items():
  if key==producer:continue

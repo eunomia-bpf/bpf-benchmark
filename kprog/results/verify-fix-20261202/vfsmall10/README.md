@@ -55,3 +55,9 @@ mov [rsp + rdx + 0x100], rax. The retained native window shows its copy loop
 and the existing clamp to 32 bytes. offset-origin.json retains all enumeration
 causes. The next candidate uses ordinary pointer cells and tag words through
 matching instruction bindings so their complete auxiliary state can scalarize.
+
+The ordinary-pointer-and-tag binding candidate remained refused at offset -536;
+its maximum direct stack offset was 872. It was removed, with full records in
+ordinary-stack-result/. The next candidate retains auxiliary cells only where
+a full-width stack read, POP, or RET can consume their facts. An unknown read
+retains the complete destination set. Architectural byte accesses are preserved.
