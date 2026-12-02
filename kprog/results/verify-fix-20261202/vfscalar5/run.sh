@@ -4,8 +4,8 @@ cd /workspaces/repository
 R=/workspaces/kprog-raw/verify-fix-scalar5-20261202
 LOCK=/workspaces/.agent-state/kprog-lanes/locks/generator
 case "$1" in
-build)
-  exec 9>"$LOCK"; flock -x 9
+build|build-unlocked)
+  if [ "$1" = build ]; then exec 9>"$LOCK"; flock -x 9; fi
   git diff --exit-code HEAD -- kprog/x86/packet_bounds_ir.cpp
   git rev-parse HEAD > "$R/build-commit.txt"
   taskset -c 8-15 make -C runner/build-llvmbpf -f native_loader/CMakeFiles/native_loader_packet_bounds.dir/build.make native_loader/packet-bounds -j2
