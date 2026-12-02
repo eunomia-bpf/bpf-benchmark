@@ -1,0 +1,48 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation
+import KProgFormal.ClightRefinement.Arm64CiliumCallerWriter
+import KProgFormal.ClightRefinement.Arm64PointerWriteLinked
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer
+
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation.entry
+#check KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.begin_allocated
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.write
+#check KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.all_behaviors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation.entry
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.writer_source
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.sp_local
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.sp_after_lr
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.read_sp_in
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriter.begin_allocated
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.layout
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.binding
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.write
+#print axioms KProgFormal.ClightRefinement.Arm64PointerWrite.Linked.all_behaviors
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.pointer_to_unsigned_long
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.unsigned_long_pointer_cast
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.cast_pointer_add34_has_no_sum
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfNumericPointer.pointer_cast_is_not_numeric
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriterPrefix.execute_stored_in
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWriterPrefix.begin_allocated
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerContext.call_ready
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerContext.writeback
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerCB.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerCB.execute
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerABIBase.execute
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerContextGPR.store_row
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerContextGPR.execute
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderSource.source_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderSource.target_locations
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderVectorNullSource.array_values
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderVectorNullSource.target_locations
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderTailSource.target_locations
+
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix.call_ready_in
+#print axioms KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix.execute_in

@@ -1,0 +1,1082 @@
+[
+  {
+    "run": "abi-base.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1910024,
+    "memory_cutoff": false,
+    "seconds": 1.2040443420410156,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "ddbd0759d17c41cf2fe686a2b620a20eac1aa859"
+  },
+  {
+    "run": "cast-boundary.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNumericPointer.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNumericPointer.olean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 327497,
+    "memory_cutoff": false,
+    "seconds": 2.8722376823425293,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "8f8c2f16121516ce9247478d5489732640630e97"
+  },
+  {
+    "run": "cb-final.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerCB.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1807339,
+    "memory_cutoff": false,
+    "seconds": 1.0711419582366943,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e12ba366f154582f9e7b253e133c80074e13f08e"
+  },
+  {
+    "run": "cb-rules.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerCB.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1808085,
+    "memory_cutoff": false,
+    "seconds": 1.2076916694641113,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e12ba366f154582f9e7b253e133c80074e13f08e"
+  },
+  {
+    "run": "clight-sources.json",
+    "command": [
+      "lake",
+      "-Kjobs=2",
+      "build",
+      "clightSources"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1100516,
+    "memory_cutoff": false,
+    "seconds": 58.20130467414856,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "8f8c2f16121516ce9247478d5489732640630e97"
+  },
+  {
+    "run": "context-call-relational.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7869532,
+    "memory_cutoff": true,
+    "seconds": 46.70484185218811,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "52eb558abb48a536c1f80738e2bcc55466ec1def"
+  },
+  {
+    "run": "context-equations.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7858215,
+    "memory_cutoff": true,
+    "seconds": 45.93198823928833,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "dd4e839733d15262c2449dc40f3ff9ca0cd08d97"
+  },
+  {
+    "run": "context-final.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerContext.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContext.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContext.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 7633672,
+    "memory_cutoff": false,
+    "seconds": 29.470558166503906,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a182879b72e4d92f100683384186f483535f531b"
+  },
+  {
+    "run": "context-gpr-final.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 2142331,
+    "memory_cutoff": false,
+    "seconds": 2.549867630004883,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f3181c1b04671dc0307798a234117c3d4c9471e1"
+  },
+  {
+    "run": "context-gpr-rules.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 2144158,
+    "memory_cutoff": false,
+    "seconds": 2.6099743843078613,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f3181c1b04671dc0307798a234117c3d4c9471e1"
+  },
+  {
+    "run": "context-marked.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7897627,
+    "memory_cutoff": true,
+    "seconds": 48.0857195854187,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "52eb558abb48a536c1f80738e2bcc55466ec1def"
+  },
+  {
+    "run": "context-nodes.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7868047,
+    "memory_cutoff": true,
+    "seconds": 45.45913505554199,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a0397e58d9301a848cbfd914437b70adc6d01f34"
+  },
+  {
+    "run": "context-phases.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7876758,
+    "memory_cutoff": true,
+    "seconds": 45.97866344451904,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "dd4e839733d15262c2449dc40f3ff9ca0cd08d97"
+  },
+  {
+    "run": "context-rules.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 7637572,
+    "memory_cutoff": false,
+    "seconds": 29.53965401649475,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a182879b72e4d92f100683384186f483535f531b"
+  },
+  {
+    "run": "context-source.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-context.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7863363,
+    "memory_cutoff": true,
+    "seconds": 45.61211085319519,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "4271b8ce16cfa918c02fdfb2fa14cb27aef872c3"
+  },
+  {
+    "run": "delivery-queries-v2.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "results/m5-caller-invocation-20261202/Queries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1802940,
+    "memory_cutoff": false,
+    "seconds": 0.9503681659698486,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f43ce41f3615d968520df6469524392b9f55e24a"
+  },
+  {
+    "run": "delivery-queries.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "results/m5-caller-invocation-20261202/Queries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1042049,
+    "memory_cutoff": false,
+    "seconds": 0.9679653644561768,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e5019ab7f39f7509e59b117ef6ed4926a9dd8259"
+  },
+  {
+    "run": "final-interfaces.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "results/m5-caller-invocation-20261202/Queries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1036938,
+    "memory_cutoff": false,
+    "seconds": 0.9996671676635742,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "ddbd0759d17c41cf2fe686a2b620a20eac1aa859"
+  },
+  {
+    "run": "header-environment.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.ilean"
+    ],
+    "exit": 1,
+    "peak_pss_kib": 2482975,
+    "memory_cutoff": false,
+    "seconds": 4.937880516052246,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "74a4f986f8b78b23995dc198bc6703d7730f1c26"
+  },
+  {
+    "run": "header-local-environment.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.ilean"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7857952,
+    "memory_cutoff": true,
+    "seconds": 21.8988938331604,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "74a4f986f8b78b23995dc198bc6703d7730f1c26"
+  },
+  {
+    "run": "header-local-lemmas.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 2482357,
+    "memory_cutoff": false,
+    "seconds": 5.04395604133606,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "5e3b40dbc5cdbb244404a103c33b08497fd1966d"
+  },
+  {
+    "run": "header-tail-source.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSource.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSource.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSource.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1980591,
+    "memory_cutoff": false,
+    "seconds": 2.4734246730804443,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "bf181950ba306550604194988f870908837b14cf"
+  },
+  {
+    "run": "import-build-probe.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/ImportProbe.lean",
+      "-o",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/ImportProbe.olean"
+    ],
+    "exit": 1,
+    "peak_pss_kib": 17921,
+    "memory_cutoff": false,
+    "seconds": 0.10758709907531738,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a0397e58d9301a848cbfd914437b70adc6d01f34"
+  },
+  {
+    "run": "import-probe.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/ImportProbe.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1775749,
+    "memory_cutoff": false,
+    "seconds": 0.8304715156555176,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a0397e58d9301a848cbfd914437b70adc6d01f34"
+  },
+  {
+    "run": "interfaces.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "results/m5-caller-invocation-20261202/Queries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 990757,
+    "memory_cutoff": false,
+    "seconds": 1.0039618015289307,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a300e846a512c120e3d8d16023455567517ceb8d"
+  },
+  {
+    "run": "invocation.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerInvocation.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerInvocation.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerInvocation.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1027471,
+    "memory_cutoff": false,
+    "seconds": 3.8739519119262695,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f3200d552b04063bffa566753602e810818a59a6"
+  },
+  {
+    "run": "pointer-split.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-pointer.sh"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1640545,
+    "memory_cutoff": false,
+    "seconds": 7.907810211181641,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "64637d70e53af083df7e305f477d0d1e495d3d82"
+  },
+  {
+    "run": "prefix-final.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1794135,
+    "memory_cutoff": false,
+    "seconds": 0.9613971710205078,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "25fc7a26cf49b3e4352a91a1a8e8b89d02f3dfa0"
+  },
+  {
+    "run": "prefix-relational.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-prefix.sh"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1791471,
+    "memory_cutoff": false,
+    "seconds": 2.6244635581970215,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "25fc7a26cf49b3e4352a91a1a8e8b89d02f3dfa0"
+  },
+  {
+    "run": "prefix-split.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-prefix.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7862937,
+    "memory_cutoff": true,
+    "seconds": 19.262070178985596,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e2bca3af99ade7822703928834fe928e5c8c7174"
+  },
+  {
+    "run": "sp-alignment-binding.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.ilean"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7895908,
+    "memory_cutoff": true,
+    "seconds": 18.71481442451477,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f43ce41f3615d968520df6469524392b9f55e24a"
+  },
+  {
+    "run": "sp-alignment.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.ilean"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7877439,
+    "memory_cutoff": true,
+    "seconds": 21.0904438495636,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f43ce41f3615d968520df6469524392b9f55e24a"
+  },
+  {
+    "run": "split-build.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerWriter",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 6159319,
+    "memory_cutoff": true,
+    "seconds": 517.2314569950104,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "bb8429da41357fcc039a08953fe20eb20031330f"
+  },
+  {
+    "run": "split-closure-v10.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7870409,
+    "memory_cutoff": true,
+    "seconds": 50.423425912857056,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f43ce41f3615d968520df6469524392b9f55e24a"
+  },
+  {
+    "run": "split-closure-v2.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7894999,
+    "memory_cutoff": true,
+    "seconds": 67.12475275993347,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f31163e66e64368d1ed34f8911754ed33f7acbb8"
+  },
+  {
+    "run": "split-closure-v3.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7884872,
+    "memory_cutoff": true,
+    "seconds": 72.11845445632935,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "eb369b7b5337d0530bdd2dc178eb8f706303627f"
+  },
+  {
+    "run": "split-closure-v4.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7881164,
+    "memory_cutoff": true,
+    "seconds": 578.2707974910736,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "ddbd0759d17c41cf2fe686a2b620a20eac1aa859"
+  },
+  {
+    "run": "split-closure-v5.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7858022,
+    "memory_cutoff": true,
+    "seconds": 24.592665433883667,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "f3181c1b04671dc0307798a234117c3d4c9471e1"
+  },
+  {
+    "run": "split-closure-v6.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7892784,
+    "memory_cutoff": true,
+    "seconds": 28.559398412704468,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "74a4f986f8b78b23995dc198bc6703d7730f1c26"
+  },
+  {
+    "run": "split-closure-v7.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7888100,
+    "memory_cutoff": true,
+    "seconds": 30.307679891586304,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "32b9e7cfa008231403c911d534c4889771ca523b"
+  },
+  {
+    "run": "split-closure-v8.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7888660,
+    "memory_cutoff": true,
+    "seconds": 27.4668710231781,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "bf181950ba306550604194988f870908837b14cf"
+  },
+  {
+    "run": "split-closure-v9.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7881559,
+    "memory_cutoff": true,
+    "seconds": 227.93175339698792,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e5019ab7f39f7509e59b117ef6ed4926a9dd8259"
+  },
+  {
+    "run": "split-closure.json",
+    "command": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/topo.py",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerInvocation",
+      "KProgFormal.ClightRefinement.Arm64PointerWriteLinked"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7881426,
+    "memory_cutoff": true,
+    "seconds": 2044.580156326294,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a300e846a512c120e3d8d16023455567517ceb8d"
+  },
+  {
+    "run": "vector-null-source.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSource.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSource.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSource.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1978828,
+    "memory_cutoff": false,
+    "seconds": 2.843148708343506,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "32b9e7cfa008231403c911d534c4889771ca523b"
+  },
+  {
+    "run": "width-prefix.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.ilean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 7681978,
+    "memory_cutoff": false,
+    "seconds": 25.937330961227417,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e5019ab7f39f7509e59b117ef6ed4926a9dd8259"
+  },
+  {
+    "run": "writer-prefix.json",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.olean",
+      "-i",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.ilean"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 7880356,
+    "memory_cutoff": true,
+    "seconds": 18.419724225997925,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e2bca3af99ade7822703928834fe928e5c8c7174"
+  },
+  {
+    "run": "writer-relational.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-writer.sh"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1806324,
+    "memory_cutoff": false,
+    "seconds": 3.345499277114868,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "bb8429da41357fcc039a08953fe20eb20031330f"
+  },
+  {
+    "run": "writer-split.json",
+    "command": [
+      "bash",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal13/check-writer.sh"
+    ],
+    "exit": -15,
+    "peak_pss_kib": 6828148,
+    "memory_cutoff": true,
+    "seconds": 22.934836387634277,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "bb8429da41357fcc039a08953fe20eb20031330f"
+  }
+]
