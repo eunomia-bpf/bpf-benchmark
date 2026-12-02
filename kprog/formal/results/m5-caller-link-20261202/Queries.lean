@@ -1,0 +1,32 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerLink
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextLabel
+import KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext
+import KProgFormal.ClightRefinement.Arm64ProgramEntryLinkedBindings
+
+open KProgFormal.ClightRefinement
+
+#check Arm64CiliumCallerLink.variables_norepet
+#print axioms ClightUniqueNames.sound
+#print axioms ClightUniqueNames.advance_slice
+#print axioms Arm64CiliumCallerLink.variable_keys_checked
+#print axioms Arm64CiliumCallerLink.variables_norepet
+#check Arm64CiliumCallerLink.entry_valid
+#print axioms Arm64CiliumCallerLink.entry_valid
+#print axioms Arm64CiliumCallerLink.begin_allocated
+#print axioms ClightLinkChunks.initial_source
+#print axioms ClightLinkChunks.merge_from
+#print axioms ClightLinkChunks.link_from
+#check Arm64ProgramFixtureLink.linked_source
+#print axioms Arm64ProgramFixtureLink.linked_source
+#print axioms Arm64ProgramNumericLink.linked_source
+#check Arm64ProgramEntryLinked.linked_source
+#print axioms Arm64ProgramEntryLinked.linked_source
+#print axioms Arm64ProgramEntryLinked.global_frontier
+#print axioms Arm64ProgramEntryLinked.wrapper_binding
+#print axioms Arm64Producer.Binding.linked_source
+#check Arm64CiliumCallerConfigNextALU.pointer_no_step
+#print axioms Arm64CiliumCallerConfigNextALU.pointer_no_step
+#check Arm64CiliumCallerNativeConfigNext.pointer_step
+#print axioms Arm64CiliumCallerNativeConfigNext.pointer_result
+#print axioms Arm64CiliumCallerNativeConfigNext.pointer_step
+#print axioms Arm64CiliumCallerConfigNextLabel.execute

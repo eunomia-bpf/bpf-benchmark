@@ -1,0 +1,79 @@
+KProgFormal.ClightRefinement.Arm64CiliumCallerLink.variables_norepet :
+  CC.listNorepet (CC.varNames Arm64CiliumCallerLink.procedure.fn_vars)
+'KProgFormal.ClightRefinement.ClightUniqueNames.sound' depends on axioms: [propext, Quot.sound]
+'KProgFormal.ClightRefinement.ClightUniqueNames.advance_slice' depends on axioms: [propext]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerLink.variable_keys_checked' depends on axioms: [propext]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerLink.variables_norepet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerLink.entry_valid (m : CC.Mem) (context : CC.Val) :
+  CC.FunctionEntry2 Arm64CiliumCallerLink.ge Arm64CiliumCallerLink.procedure [context] m
+    (Arm64CiliumCallerLink.allocation m).fst (Arm64CiliumCallerLink.initialTemps context)
+    (Arm64CiliumCallerLink.allocation m).snd
+'KProgFormal.ClightRefinement.Arm64CiliumCallerLink.entry_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerLink.begin_allocated' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.ClightLinkChunks.initial_source' does not depend on any axioms
+'KProgFormal.ClightRefinement.ClightLinkChunks.merge_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KProgFormal.ClightRefinement.ClightLinkChunks.link_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+KProgFormal.ClightRefinement.Arm64ProgramFixtureLink.linked_source :
+  CC.Link.linkProgram Arm64ProgramFixture.prog Arm64Program.prog = some Arm64ProgramFixtureLink.program
+'KProgFormal.ClightRefinement.Arm64ProgramFixtureLink.linked_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64ProgramNumericLink.linked_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.linked_source :
+  ((CC.Link.linkProgram Arm64ProgramFixture.prog Arm64Program.prog).bind fun linked =>
+      CC.Link.linkProgram linked Arm64Numeric.prog) =
+    some Arm64ProgramEntryLinked.program
+'KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.linked_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.global_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64ProgramEntryLinked.wrapper_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64Producer.Binding.linked_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextALU.pointer_no_step (world : CC.CGenv) (e : CC.Env)
+  (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+  (lhs : CC.PTree.get Arm64CiliumCallerUnit.___a64_alu_lhs__1 le = some (CC.Val.Vptr block offset))
+  (rhs : CC.PTree.get Arm64CiliumCallerUnit.___a64_alu_rhs__1 le = some (CC.Val.Vlong 34)) (trace : CC.Trace)
+  (next : CC.State) :
+  ¬CC.Step2 world
+      (CC.State.State Arm64CiliumCallerConfigHalfCopy.procedure Arm64CiliumCallerConfigNextALU.addition k e le memory)
+      trace next
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextALU.pointer_no_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext.pointer_step (origin : BitVec 64)
+  (s : KProgFormal.Reference.AArch64.State) (addresses : Arm64Registers.PointerOrigins) (block : CC.Block)
+  (offset : CC.Integers.Ptrofs)
+  (represented : Arm64Registers.ValueRep addresses (CC.Val.Vptr block offset) (KProgFormal.Reference.AArch64.gpr s 9))
+  (pc : KProgFormal.Reference.AArch64.pc s = origin + BitVec.ofNat 64 (4 * ↑Arm64CiliumCallerNativeConfigNext.index))
+  (code : Arm64CiliumCallerNativeCode.UnaffectedCode origin s.machine)
+  (noError : read_err s.machine = StateError.None) :
+  KProgFormal.Reference.AArch64.step s = { state := Arm64CiliumCallerNativeConfigNext.after s, events := [] } ∧
+    Arm64Registers.ValueRep addresses (CC.Val.Vptr block (offset + 34))
+      (KProgFormal.Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after s) 11)
+'KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext.pointer_result' depends on axioms: [propext, Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext.pointer_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextLabel.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
