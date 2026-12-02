@@ -682,3 +682,7 @@ Removed /var/tmp/kprog-tmp/run18cause/ after the four retained-root diagnostic l
 ## 2026-12-02 arm64 root i-prev2 build products
 
 Renamed /workspaces/kprog-raw/arm64-root-i-prev-20261202 to arm64-root-i-prev2-20261202 and replaced its cilium, katran, otelcol-ebpf-profiler and tetragon staged application directories with the rebuilt P. The before/after hashes and complete build/link logs remain under kprog/results/arm64-root-i-prev2-20261202. Removed rebuildable compiler intermediates, the three historical header inputs, unmerged native objects, proof objects, link plans and linked blobs under /var/tmp/kprog-tmp/rootiprev2 after retaining 207 manifest-entry results and 570 linker invocation records. Root i and all raw timing data remain in place.
+
+## 2026-12-02 vfarm4 verification compiler products
+
+Removed `/var/tmp/kprog-tmp/vfarm4/scratch` at 11:18:50Z after B generation completed. Thirteen compiler receipts remain in `kprog/results/verify-fix-20261202/vfarm4/compiler-receipts`; the cleanup receipt lists their original paths. Retired `/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b-stats` after the logging trial; its build recipe and digest remain in the same receipt directory. All 325 B objects, inputs and per-program verdict logs remain under `/workspaces/kprog-raw/verify-arm64-20261202`.

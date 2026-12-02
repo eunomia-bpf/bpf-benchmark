@@ -1,0 +1,70 @@
+{
+  "native_object": "/var/tmp/kprog-tmp/vfarm4/scratch/arm64_qemu_corpus_19700101_000002_713901-post-97xG51/cache/.build-094f5bd65ee64bc7b6349be71cd5ce45fda1f79bce3755171a220bec2fed9f75-101vgkhi/generated/request.native.o",
+  "native_proof_object": "/var/tmp/kprog-tmp/vfarm4/scratch/arm64_qemu_corpus_19700101_000002_713901-post-97xG51/cache/.build-094f5bd65ee64bc7b6349be71cd5ce45fda1f79bce3755171a220bec2fed9f75-101vgkhi/generated/trusted_arm64.proof.o",
+  "simulator_object": "/var/tmp/kprog-tmp/vfarm4/scratch/arm64_qemu_corpus_19700101_000002_713901-post-97xG51/cache/.build-094f5bd65ee64bc7b6349be71cd5ce45fda1f79bce3755171a220bec2fed9f75-101vgkhi/generated/trusted_arm64.bpf.o",
+  "simulator_program": "trusted_arm64_arm64_sim_xdp",
+  "simulator_source": "/var/tmp/kprog-tmp/vfarm4/scratch/arm64_qemu_corpus_19700101_000002_713901-post-97xG51/cache/.build-094f5bd65ee64bc7b6349be71cd5ce45fda1f79bce3755171a220bec2fed9f75-101vgkhi/generated/trusted_arm64.bpf.c",
+  "simulator_frontend": {
+    "path": "/var/tmp/kprog-tmp/vfarm4/scratch/arm64_qemu_corpus_19700101_000002_713901-post-97xG51/cache/.build-094f5bd65ee64bc7b6349be71cd5ce45fda1f79bce3755171a220bec2fed9f75-101vgkhi/generated/trusted_arm64.bpf.frontend.bc"
+  },
+  "context_kind": "raw",
+  "maps": [
+    {
+      "name": "config_map",
+      "value_offset": null,
+      "value_size": 272,
+      "map_type": 2,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 1
+    },
+    {
+      "name": "event_data_map",
+      "value_offset": null,
+      "value_size": 32536,
+      "map_type": 6,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 1
+    },
+    {
+      "name": "events",
+      "value_offset": null,
+      "value_size": 4,
+      "map_type": 4,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 1024
+    },
+    {
+      "name": "proc_info_map",
+      "value_offset": null,
+      "value_size": 368,
+      "map_type": 9,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 30720
+    },
+    {
+      "name": "stack_addresses",
+      "value_offset": null,
+      "value_size": 160,
+      "map_type": 7,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 1024
+    },
+    {
+      "name": "task_info_map",
+      "value_offset": null,
+      "value_size": 200,
+      "map_type": 9,
+      "key_size": 4,
+      "map_flags": 0,
+      "max_entries": 10240
+    }
+  ],
+  "kernel_btf": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+  "symbol": "uprobe__features_fallback_arena_tailcall",
+  "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f"
+}
