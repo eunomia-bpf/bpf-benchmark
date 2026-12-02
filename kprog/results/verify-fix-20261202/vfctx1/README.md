@@ -29,3 +29,13 @@ constant displacements for tracing-context loads. Its new BCC B and application
 checks precede its production commit. Variable displacements keep their original
 representation. The following all-program check runs outside the writer window.
 Raw records: /workspaces/kprog-raw/verify-fix-ctx1-20261202/.
+
+The continuation trace records the helper output at entry-relative [-88,-80)
+and the selection byte at -176. Both the sleeping copy and probe-read calls
+use an 8-byte output; the output does not overlap the selection byte.
+sleep-current-correspondence.json records the linked native instruction PCs,
+operand aliases, object hashes and all 14 retained process-event verdicts at
+e38ac0620c. Those B stop first at a stack write at -696. The current read-set
+render retains 57 auxiliary cells, including selection-byte cell 39. The
+separate frame repair precedes a new-B load that can reach this helper path.
+This trace consumes retained verdicts and performs no verifier load.

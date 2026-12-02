@@ -1,0 +1,408 @@
+{
+  "analysis_commit": "0bbbbe8b83ccf62f6b7119cf04f647a4956825dd",
+  "analysis_paths": [
+    "kprog/x86/micro-prog/x86_abi.py",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py",
+    "kprog/x86/x86_sim_local_bpf.h"
+  ],
+  "proof": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/gen/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/trusted_x86.proof.o",
+  "proof_sha256": "78e00918c8243bc3aac212b9b14586ee7cc4215415059d967a8f96134068f935",
+  "native_points": [
+    {
+      "linked_pc": "0x237",
+      "instruction": "mov    QWORD PTR [rsp+0x80],rax",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rdi": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x23f",
+      "instruction": "mov    BYTE PTR [rsp+0x88],0x0",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rdi": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x26e",
+      "instruction": "call   473 <generic_kprobe_process_event+0x473>",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdi": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": false,
+          "constant": 8,
+          "tag_set": 1
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x295",
+      "instruction": "mov    rdi,QWORD PTR [rsp+0x80]",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdi": {
+          "alias": null,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": null,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdx": {
+          "alias": null,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x2a3",
+      "instruction": "mov    QWORD PTR [rdi],rdx",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdi": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": null,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x2ae",
+      "instruction": "cmp    BYTE PTR [rsp+0x88],0x0",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdi": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": null,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    },
+    {
+      "linked_pc": "0x2c2",
+      "instruction": "call   4bf <generic_kprobe_process_event+0x4bf>",
+      "registers": {
+        "rsp": {
+          "alias": -312,
+          "constant": null,
+          "tag_set": 17
+        },
+        "rax": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rdi": {
+          "alias": -88,
+          "constant": null,
+          "tag_set": 339
+        },
+        "rsi": {
+          "alias": false,
+          "constant": 8,
+          "tag_set": 1
+        },
+        "rdx": {
+          "alias": false,
+          "constant": null,
+          "tag_set": 339
+        }
+      }
+    }
+  ],
+  "entry_relative_flag": -176,
+  "entry_relative_helper_destination": -88,
+  "helper_size": 8,
+  "helper_overlaps_flag": false,
+  "stack_bytes": 488,
+  "flag_auxiliary_cell": 39,
+  "auxiliary_cells": 57,
+  "current_render_has_flag_cell": true,
+  "retained_programs": [
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-6yvtCV",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-A3LRBC",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-DNdLhD",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "870baa973b0c13a9c937319c391ab4a7806a4498f3ac18f6e729d9a98bb63ed3",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-DuDiAg",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-DuDiAg.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-FSFcR6",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "870baa973b0c13a9c937319c391ab4a7806a4498f3ac18f6e729d9a98bb63ed3",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-JQ9EHS",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "870baa973b0c13a9c937319c391ab4a7806a4498f3ac18f6e729d9a98bb63ed3",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-JQ9EHS.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-LcbOEZ",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-LcbOEZ.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-PHtzZr",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "870baa973b0c13a9c937319c391ab4a7806a4498f3ac18f6e729d9a98bb63ed3",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-TwlW9v",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-TwlW9v.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-V9UXHn",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-V9UXHn.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-ZI3mEr",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-ZI3mEr.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-bcL5ql",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-bcL5ql.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-lVqhBV",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "cfdb2b2a134617970bd469f6252c9f82dd74427f44772c876326261b8e73a16e",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-lVqhBV.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-lhWYB9",
+      "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_sha256": "870baa973b0c13a9c937319c391ab4a7806a4498f3ac18f6e729d9a98bb63ed3",
+      "generator_commit": "e38ac0620c",
+      "verification_tool": "270188eed92fbcc3152e253a90ba61b86371f2b1",
+      "status": "refused",
+      "error": "invalid write to stack R10 off=-696 size=8",
+      "retained_verdict": "/workspaces/kprog-raw/verify-fix-scalar20-context-20261202/verdicts/x86_kvm_corpus_20261201_164031_677736-post-lhWYB9.json",
+      "prior_sleep_refusal": "47062: (85) call bpf_copy_from_user#148"
+    }
+  ],
+  "retained_B_first_error": "invalid write to stack R10 off=-696 size=8",
+  "retained_B_first_instructions": [
+    "0: R1=ctx() R10=fp0",
+    "0: (b7) r0 = 0                        ; R0=0",
+    "1: (7b) *(u64 *)(r10 -696) = r0",
+    "invalid write to stack R10 off=-696 size=8"
+  ],
+  "native_reference": "native-sleep-windows.json",
+  "current_render_note": "The current read-set render includes the flag cell. Its generated B still needs the separate stack-frame repair before a load can reach the helper path.",
+  "analysis_source_sha256": {
+    "kprog/x86/micro-prog/x86_abi.py": "751fd61ebf85fb84d94c7dd69f8d4dcfd99ae9b683cc0fa426e65937f90528f9",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "9f3ba7ef42ac56f517451a4b92f9dd5c43a40342f8be8b424145def7eb267bae",
+    "kprog/x86/x86_sim_local_bpf.h": "31ed35a1f1c4346771caaabaf22eae664e2cee3d0bd3299790540b62b5f87858"
+  },
+  "analysis_script": "/workspaces/kprog-raw/verify-fix-ctx1-20261202/sleep-correspondence.py"
+}
