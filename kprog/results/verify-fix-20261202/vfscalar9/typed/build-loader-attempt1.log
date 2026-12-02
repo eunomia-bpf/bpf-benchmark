@@ -1,0 +1,28 @@
+[ 33%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader_trusted.cpp.o
+[ 66%] Linking CXX static library libnative_loader.a
+[100%] Built target native_loader
+/usr/bin/ld: runner/build-llvmbpf/native_loader/libnative_loader.a(native_loader_trusted.cpp.o): in function `native_loader::trusted::load_trusted_worker(native_loader::FdLoadOptions const&)::{lambda(std::vector<std::pair<int, unsigned int>, std::allocator<std::pair<int, unsigned int> > > const&)#1}::operator()(std::vector<std::pair<int, unsigned int>, std::allocator<std::pair<int, unsigned int> > > const&) const':
+native_loader_trusted.cpp:(.text+0xc0cb): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/native_loader/libnative_loader.a(native_loader_trusted.cpp.o): in function `native_loader::trusted::load_trusted_worker(native_loader::FdLoadOptions const&)':
+native_loader_trusted.cpp:(.text+0x2e146): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o): in function `bpf_program__clone':
+libbpf.c:(.text+0x6a2a): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o): in function `bpf_object_prepare.constprop.0':
+libbpf.c:(.text+0x15ad8): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: libbpf.c:(.text+0x16255): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o):libbpf.c:(.text+0x18872): more undefined references to `__wrap_bpf_prog_load' follow
+collect2: error: ld returned 1 exit status
+[ 33%] Building CXX object native_loader/CMakeFiles/native_loader.dir/src/native_loader_trusted.cpp.o
+[ 66%] Linking CXX static library libnative_loader.a
+[100%] Built target native_loader
+/usr/bin/ld: runner/build-llvmbpf/native_loader/libnative_loader.a(native_loader_trusted.cpp.o): in function `native_loader::trusted::load_trusted_worker(native_loader::FdLoadOptions const&)::{lambda(std::vector<std::pair<int, unsigned int>, std::allocator<std::pair<int, unsigned int> > > const&)#1}::operator()(std::vector<std::pair<int, unsigned int>, std::allocator<std::pair<int, unsigned int> > > const&) const':
+native_loader_trusted.cpp:(.text+0xc03b): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/native_loader/libnative_loader.a(native_loader_trusted.cpp.o): in function `native_loader::trusted::load_trusted_worker(native_loader::FdLoadOptions const&)':
+native_loader_trusted.cpp:(.text+0x2de26): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o): in function `bpf_program__clone':
+libbpf.c:(.text+0x6a2a): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o): in function `bpf_object_prepare.constprop.0':
+libbpf.c:(.text+0x15ad8): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: libbpf.c:(.text+0x16255): undefined reference to `__wrap_bpf_prog_load'
+/usr/bin/ld: runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a(libbpf.o):libbpf.c:(.text+0x18872): more undefined references to `__wrap_bpf_prog_load' follow
+collect2: error: ld returned 1 exit status

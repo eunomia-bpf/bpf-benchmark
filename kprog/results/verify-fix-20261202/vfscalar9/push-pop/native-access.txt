@@ -1,0 +1,62 @@
+kprog_x86_mem_load
+/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h:59
+kprog_x86_mem_load_fixed
+/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h:82
+LBB0_1239
+/var/tmp/kprog-tmp/vfscalar9-push-pop/x86_kvm_corpus_20261201_164031_677736-post-9QcPeN/cache/.build-993ab127301a2ea97d69518e98e9b38c0e3d5fc4f631d45b6c5e3730538baf0f-2z4cg27w/generated/trusted_x86.bpf.c:1676
+x86_l_954:
+	/* 0x954: je     dcd <do_action+0xc9d> */
+	X86_SIM_X86_SUB_JCC(X86_CC_E, 0x954, 0xdcd, x86_l_dcd);
+x86_l_95a:
+	/* 0x95a: inc    DWORD PTR [rax] */
+	X86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RAX, X86_REG_NONE, X86_WIDTH_32, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_32) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);
+x86_l_95c:
+	/* 0x95c: jmp    deb <do_action+0xcbb> */
+	X86_SIM_X86_SUB_JMP(0x95c, 0xdeb, x86_l_deb);
+x86_l_961:
+	/* 0x961: mov    ecx,DWORD PTR [rbx+0x10] */
+	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);
+x86_l_964:
+	/* 0x964: jmp    968 <do_action+0x838> */
+	X86_SIM_X86_SUB_JMP(0x964, 0x968, x86_l_968);
+x86_l_966:
+	/* 0x966: xor    ecx,ecx */
+	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);
+x86_l_968:
+	/* 0x968: mov    ecx,ecx */
+	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RCX, X86_WIDTH_32, 0, 0);
+x86_l_96a:
+	/* 0x96a: mov    rdx,QWORD PTR [rsp+0x50] */
+	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 80ULL);
+x86_l_96f:
+	/* 0x96f: mov    QWORD PTR [rdx+0x10],rcx */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);
+x86_l_973:
+	/* 0x973: mov    rdi,QWORD PTR [rsp+0x58] */
+	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);
+x86_l_978:
+	/* 0x978: add    rdi,0x18 */
+	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 24ULL);
+x86_l_97c:
+	/* 0x97c: test   rax,rax */
+	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);
+x86_l_97f:
+	/* 0x97f: mov    QWORD PTR [rsp+0x68],r13 */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 104ULL);
+x86_l_984:
+	/* 0x984: mov    QWORD PTR [rsp+0x58],rdi */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);
+x86_l_989:
+	/* 0x989: jns    aa5 <do_action+0x975> */
+	X86_SIM_X86_SUB_JCC(X86_CC_NS, 0x989, 0xaa5, x86_l_aa5);
+x86_l_98f:
+	/* 0x98f: test   rax,rax */
+	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);
+x86_l_992:
+	/* 0x992: jns    ad2 <do_action+0x9a2> */
+	X86_SIM_X86_SUB_JCC(X86_CC_NS, 0x992, 0xad2, x86_l_ad2);
+x86_l_998:
+	/* 0x998: mov    rcx,QWORD PTR [rax] */
+	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+x86_l_99b:
+	/* 0x99b: mov    rdx,QWORD PTR [rsp+0x50] */

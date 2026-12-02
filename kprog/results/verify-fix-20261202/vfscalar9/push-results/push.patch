@@ -1,0 +1,13 @@
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 105836ae55..7b987fffc6 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -417,6 +417,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 else:
+                     opaque.pop(at + j, None)
+             pointers[at] = pointer
++            if stack_value_offsets is not None and size == 8:
++                stack_value_offsets.add(at if type(alias[rsp]) is int else None)
+             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
+         elif op == 'pop':
+             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
