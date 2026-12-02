@@ -36,8 +36,8 @@ elab_rules : tactic
           evalTactic (← `(tactic| apply CC.doStep_sound))
           evalTactic (← `(tactic| simp only [CC.doStep,$defs,*]))
           if lemmas.getElems.size > 0 then evalTactic (← `(tactic| try simp only [$lemmas,*]))
-          evalTactic (← `(tactic| first | rfl |
-            (simp (disch := decide +kernel) only [CC.doEvalExpr,CC.PTree.gss,CC.PTree.gso,$facts,*] <;> rfl)))
+          evalTactic (← `(tactic|
+            (try simp (disch := decide +kernel) only [CC.doEvalExpr,CC.PTree.gss,CC.PTree.gso,$facts,*]) <;> rfl))
     unless done do throwError "halfword execution did not reach its target"
 
 private structure Parts where
