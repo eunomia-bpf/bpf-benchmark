@@ -33,9 +33,13 @@ changed=1
 python3 - <<'PY'
 from pathlib import Path
 p=Path('kprog/x86/trusted_specializer.py');s=p.read_text()
-assert s.count('bpf-stack-size=4096')==2
-s=s.replace('bpf-stack-size=4096','bpf-stack-size=32768')
-s=s.replace('COMPILE_FLAGS = [', '# Compile frames representable by signed BPF offsets; the stock verifier\n# decides whether the resulting frame meets its own stack policy.\nCOMPILE_FLAGS = [',1)
+old="    run([llc, '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',"
+new=chr(10).join([
+ "    # Emit frames representable by signed BPF offsets and let the stock",
+ "    # verifier decide whether the resulting frame meets its stack policy.",
+ old.replace('4096','32768')])
+assert s.count(old)==1
+s=s.replace(old,new)
 p.write_text(s)
 PY
 changed=1
