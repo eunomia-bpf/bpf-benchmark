@@ -185,7 +185,7 @@ theorem flag_chain : ∀ i : Fin 4, flagStage i.val =
 
 theorem flags_end : flagStage 4 = afterSetup := rfl
 
-private def contextComposite : CC.Composite :=
+private noncomputable def contextComposite : CC.Composite :=
   (world.genv_cenv.get Arm64ProgramFixture.___sk_buff).get (by decide +kernel)
 
 private theorem context_layout :

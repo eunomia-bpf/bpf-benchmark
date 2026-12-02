@@ -11,15 +11,15 @@ open Arm64CiliumCallerContext (ABI abiType)
 open Arm64CiliumCallerABIBase (Storage after)
 
 /-- Current795allocator derives the real helper ABI-base local. -/
-theorem resources (m : CC.Mem) : Nonempty (Storage m) := by
-  have names : CC.listNorepet (CC.varNames procedure.fn_vars) := by
-    cases Arm64CiliumCallerMOVAllocation.entry_valid m .Vundef with
-    | intro hn _ _ _ _ => exact hn
-  have declared : (___a64_sim_helper_abi_base,CC.tptr CC.tvoid) ∈ procedure.fn_vars := by decide +kernel
-  obtain ⟨block,binding⟩ := allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) names declared
-  have owned := (Arm64CiliumCallerMOVAllocation.storage m).1 _ _ binding
-  have size : CC.sizeof ge.genv_cenv (CC.tptr CC.tvoid) = 8 := rfl
-  exact ⟨⟨block,binding,owned.1,by simpa only [size] using owned.2.2⟩⟩
+theorem resources (m : CC.Mem) : Nonempty (Storage m) :=
+  Arm64CiliumCallerABIBase.storage m
+
+private theorem abi_value_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+    (block : CC.Block) (binding : e.get ___a64_sim_abi = some (block,abiType)) :
+    CC.doEvalExpr ge e le before
+      (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)) = some (.Vptr block 0) := by
+  simp [CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,CC.Integers.Ptrofs.zero]
+  rfl
 
 theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
     (writable : CC.Mem.validAccess before .Mint64 resource.block 0 .Writable = true) (le : CC.TempEnv) (k : CC.Cont) :
@@ -34,10 +34,7 @@ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
   obtain ⟨afterMem,stored⟩ : ∃ afterMem,CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem := by
     simp only [CC.Mem.store,writable,ite_true]
     exact ⟨_,rfl⟩
-  have eval : CC.doEvalExpr ge (allocation m).1 le before
-      (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)) = some (.Vptr abi.block 0) := by
-    simp [CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,abi.binding,CC.Integers.Ptrofs.zero]
-    rfl
+  have eval := abi_value_at (allocation m).1 le before abi.block abi.binding
   have step : CC.Step2 ge
       (.State procedure (.Sassign (.Evar ___a64_sim_helper_abi_base (CC.tptr CC.tvoid))
         (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType)))

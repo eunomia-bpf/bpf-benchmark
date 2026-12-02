@@ -79,6 +79,23 @@ theorem body_source : body = .Ssequence
                 (.Etempvar ___a64_unmat_base__1 CC.tulong) CC.tulong))) .Sskip))
         (.Sset ___a64_stw_payload (.Etempvar ___a64_unmat_value CC.tulong)))) := rfl
 
+private theorem cache_values_at (e : CC.Env) (memory : CC.Mem)
+    (returnBlock validBlock : CC.Block) (base : BitVec 64)
+    (returnBinding : e.get ___a64_numeric_return = some (returnBlock,CC.tulong))
+    (validBinding : e.get ___a64_numeric_return_valid = some (validBlock,CC.tuchar))
+    (returned : CC.Mem.load .Mint64 memory returnBlock 0 = some (.Vlong base))
+    (valid : CC.Mem.load .Mint8unsigned memory validBlock 0 = some (.Vint (1#32)))
+    (le : CC.TempEnv) :
+    CC.doEvalExpr ge e le memory (.Evar ___a64_numeric_return CC.tulong) = some (.Vlong base) ∧
+    CC.doEvalExpr ge e le memory (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (1#32)) := by
+  constructor
+  · simp only [CC.doEvalExpr,CC.lvalOfVar,returnBinding,ite_true]
+    change CC.Mem.load .Mint64 memory returnBlock 0 = _
+    exact returned
+  · simp only [CC.doEvalExpr,CC.lvalOfVar,validBinding,ite_true]
+    change CC.Mem.load .Mint8unsigned memory validBlock 0 = _
+    exact valid
+
 theorem cache_values {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (cache : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)
     (header : Storage m)
@@ -87,15 +104,8 @@ theorem cache_values {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64
     CC.doEvalExpr ge (allocation m).1 le word.after (.Evar ___a64_numeric_return CC.tulong) = some (.Vlong base) ∧
     CC.doEvalExpr ge (allocation m).1 le word.after (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (1#32)) := by
   have reads := Arm64CiliumCallerMemoryWriterWord.cache_values cache header word
-  constructor
-  · have binding : (allocation m).1.get ___a64_numeric_return = some (locals.block 3,CC.tulong) := locals.binding 3
-    simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-    change CC.Mem.load .Mint64 word.after (locals.block 3) 0 = _
-    exact reads.1
-  · have binding : (allocation m).1.get ___a64_numeric_return_valid = some (locals.block 5,CC.tuchar) := locals.binding 5
-    simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-    change CC.Mem.load .Mint8unsigned word.after (locals.block 5) 0 = _
-    exact reads.2
+  exact cache_values_at (allocation m).1 word.after (locals.block 3) (locals.block 5) base
+    (locals.binding 3) (locals.binding 5) reads.1 reads.2 le
 
 private theorem zero_type :
     CC.typeof (.Econst_int (CC.Integers.Int.repr 0) CC.tint) = CC.tint := rfl
@@ -179,6 +189,29 @@ noncomputable def resultEnv (le : CC.TempEnv) (base : BitVec 64) : CC.TempEnv :=
             (CC.PTree.set ___a64_unmat_value (CC.Val.Vlong base)
               (CC.PTree.set _t'175 (CC.Val.Vint (1#32)) le))))))
 
+private theorem execute_at (e : CC.Env) (memory : CC.Mem) (base : BitVec 64)
+    (readCache : ∀ temps,
+      CC.doEvalExpr ge e temps memory (.Evar ___a64_numeric_return CC.tulong) = some (.Vlong base) ∧
+      CC.doEvalExpr ge e temps memory (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (1#32)))
+    (le : CC.TempEnv) (tag : le.get ___a64_store_tag = some (.Vint (10#32)))
+    (stored : le.get ___a64_stw_value = some (.Vlong base)) (k : CC.Cont) :
+    InternalRun ge 38 (.State procedure stage k e le memory)
+      (.State procedure after (continuation k) e (resultEnv le base) memory) := by
+  have returned (temps : CC.TempEnv) := (readCache temps).1
+  have valid (temps : CC.TempEnv) := (readCache temps).2
+  have sub (temps : CC.TempEnv)
+      (left : temps.get ___a64_unmat_value = some (.Vlong base))
+      (right : temps.get ___a64_unmat_base__1 = some (.Vlong base)) :=
+    subtract e temps memory base left right
+  apply internalRun_of_steps
+  all_goals
+    simp only [source,guard_source,body_source,returnBody,
+      steps,InternalPath,InternalState,CC.doStep,zero_type,zero_expr,tag4,tag10,guard_value,tag_value,not_valid,
+      returned,valid,sub,temp_value,stw175,tag175,tagcopy,valueTag,valueValid,valueBase,tag,stored,
+      CC.PTree.gss,binop_type,temp_type,unop_type,true_value,false_value,resultEnv,continuation,
+      ite_true,ite_false,Bool.false_eq_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
+
+
 /-- Actual word-store cache frames supply valid1 and the same scalar base,
 so the original RETURN10 path does not call the provider again. It computes
 payload=base-base=0 and stops before the original volatile payload-store loop. -/
@@ -190,20 +223,7 @@ theorem execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (stored : le.get ___a64_stw_value = some (.Vlong base)) (k : CC.Cont) :
     InternalRun ge 38 (.State procedure stage k (allocation m).1 le word.after)
       (.State procedure after (continuation k) (allocation m).1 (resultEnv le base) word.after) := by
-  have returned (temps : CC.TempEnv) := (cache_values cache header word temps).1
-  have valid (temps : CC.TempEnv) := (cache_values cache header word temps).2
-  have sub (temps : CC.TempEnv)
-      (left : temps.get ___a64_unmat_value = some (.Vlong base))
-      (right : temps.get ___a64_unmat_base__1 = some (.Vlong base)) :=
-    subtract (allocation m).1 temps word.after base left right
-  apply internalRun_of_steps
-  all_goals
-    simp only [source,guard_source,body_source,returnBody,
-      steps,InternalPath,InternalState,CC.doStep,zero_type,zero_expr,tag4,tag10,guard_value,tag_value,not_valid,
-      returned,valid,sub,temp_value,stw175,tag175,tagcopy,valueTag,valueValid,valueBase,tag,stored,
-      CC.PTree.gss,binop_type,temp_type,unop_type,true_value,false_value,resultEnv,continuation,
-      ite_true,ite_false,Bool.false_eq_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
-
+  exact execute_at (allocation m).1 word.after base (cache_values cache header word) le tag stored k
 
 theorem temp_frame (le : CC.TempEnv) (base : BitVec 64) (id : CC.Ident)
     (h0 : id ≠ _t'175) (h1 : id ≠ ___a64_unmat_value) (h2 : id ≠ ___a64_unmat_tag)
