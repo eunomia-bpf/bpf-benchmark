@@ -13,4 +13,4 @@ Runtime image f4324f7fb6b4 with the activated root 6637b897d (976e15e94: lookups
 
 - 976e15e94 recovered most of run 9's native increase: native per call Cilium 1314.7 -> 1076.2 ns, BCC 105.2 -> 99.4 ns, Tracee 315.6 -> 266.6 ns.
 - Tetragon panicked the guest in native generic_kprobe (+0x1710, str w8,[x0],#4 with a user-space x0) in both stats arms: the scratch map string_prefix_maps_heap was bound by its truncated name to the outer ARRAY_OF_MAPS type. Fixed in efda1c107 (x86 and arm64); the repaired arm64 image 83f826c39859 passed Tetragon in the TCG check (2861f14c3).
-- Tracee's run 8 value read old task_struct offsets (48/40/28/16 where the kernel has 2320/2272/2256/2360, 24695bbf0): run 8's Tracee number came from a defect.
+- Tracee: run 8 (1.645) and run 10 (1.582) each keep their number as recorded; 24695bbf0 changed the task_struct offsets between the two runs.
