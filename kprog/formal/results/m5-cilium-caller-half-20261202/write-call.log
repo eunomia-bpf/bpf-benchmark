@@ -1,0 +1,298 @@
+ℹ [1/2] Ran KProgFormal/clightSources
+info: stdout:
+make KProgFormal/Clight/Arm64CiliumCaller.lean KProgFormal/Clight/Arm64Access.lean KProgFormal/Clight/Arm64Address.lean KProgFormal/Clight/Arm64Addressing.lean KProgFormal/Clight/Arm64Entry.lean KProgFormal/Clight/Arm64Numeric.lean KProgFormal/Clight/Arm64PayloadProfile.lean KProgFormal/Clight/Arm64Program.lean KProgFormal/Clight/Arm64ProgramContext.lean KProgFormal/Clight/Arm64ProgramFixture.lean KProgFormal/Clight/Arm64Stack.lean KProgFormal/Clight/X86Context.lean KProgFormal/Clight/X86ContextSkb.lean KProgFormal/Clight/X86ContextXdp.lean KProgFormal/Clight/X86Helpers.lean KProgFormal/Clight/X86Inline.lean KProgFormal/Clight/X86Memory.lean KProgFormal/Clight/X86Numeric.lean KProgFormal/Clight/X86Pointer.lean KProgFormal/Clight/X86ProgramProfile.lean KProgFormal/Clight/X86ReadonlyProfile.lean KProgFormal/Clight/X86StackProfile200.lean KProgFormal/Clight/X86StackProfile376.lean KProgFormal/Clight/X86TetragonWake.lean
+make[1]: Entering directory '/workspaces/repository/kprog/formal'
+make[1]: 'KProgFormal/Clight/Arm64CiliumCaller.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Access.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Address.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Addressing.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Entry.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Numeric.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64PayloadProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Program.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramContext.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramFixture.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Stack.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Context.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextSkb.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextXdp.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Helpers.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Inline.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Memory.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Numeric.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Pointer.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ProgramProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ReadonlyProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86StackProfile200.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86StackProfile376.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86TetragonWake.lean' is up to date.
+make[1]: Leaving directory '/workspaces/repository/kprog/formal'
+⚠ [11/87] Replayed CCLib.Memory
+warning: CCLib/Memory.lean:242:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [15/87] Replayed CCLib.Events
+warning: CCLib/Events.lean:294:39: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [17/87] Replayed CCLib.ClightExec
+warning: CCLib/ClightExec.lean:383:11: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CCLib/ClightExec.lean:383:33: Variable name `le` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _le
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18/87] Replayed CCLib.ClightExecSound
+warning: CCLib/ClightExecSound.lean:337:43: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CCLib/ClightExecSound.lean:341:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [20/87] Replayed CCLib.MemdataLemmas
+warning: CCLib/MemdataLemmas.lean:164:24: This simp argument is unused:
+  projBytes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/MemdataLemmas.lean:169:21: This simp argument is unused:
+  projBytes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [injValueRec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [21/87] Replayed CCLib.MemoryLemmas
+warning: CCLib/MemoryLemmas.lean:196:13: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CCLib/MemoryLemmas.lean:249:15: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [23/87] Replayed CCLib.SepLogic
+warning: CCLib/SepLogic.lean:39:33: entails does not have a doc string
+warning: CCLib/SepLogic.lean:292:13: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [25/87] Replayed CCLib.HoareArray
+warning: CCLib/HoareArray.lean:114:77: This simp argument is unused:
+  Integers.Int.ltu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/HoareArray.lean:118:78: This simp argument is unused:
+  Integers.Int.ltu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CCLib/HoareArray.lean:122:61: This simp argument is unused:
+  Integers.Int.lt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Integers.Int.ltu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [26/87] Replayed CCLib.SepHoare
+warning: CCLib/SepHoare.lean:480:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [27/87] Replayed CCLib.Funspec
+warning: CCLib/Funspec.lean:257:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:280:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:399:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:409:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:516:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:527:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:549:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Funspec.lean:559:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CCLib/Funspec.lean:817:14: This simp argument is unused:
+  List.getElem?_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [29/87] Replayed CCLib.HoareLong
+warning: CCLib/HoareLong.lean:345:44: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [32/87] Replayed CCLib.Aggregate
+warning: CCLib/Aggregate.lean:295:45: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [34/87] Replayed CCLib.Locals
+warning: CCLib/Locals.lean:355:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Locals.lean:358:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CCLib/Locals.lean:361:65: This simp argument is unused:
+  PTree.get
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMap.get, ZMap.init, PMap.get, PMap.init, PTree.empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [80/87] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopy
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:46: This simp argument is unused:
+  CC.tulong
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:75: This simp argument is unused:
+  CC.alignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.Archi.ptr64, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:152:86: This simp argument is unused:
+  CC.Archi.ptr64
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:153:4: This simp argument is unused:
+  CC.Integers.Int64.unsigned
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.MI.unsigned,
+    CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr, CC.Integers.Ptrofs.of_int64,
+    CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:4: This simp argument is unused:
+  BitVec.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.one_mul, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:20: This simp argument is unused:
+  BitVec.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:155:44: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arguments, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar, binding, pointer,
+    offset, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrLong, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tvolatile, CC.tushort,
+    CC.tuchar, CC.tulong, CC.tlong, CC.sizeof, CC.alignof, CC.Archi.ptr64, CC.Integers.Int64.unsigned,
+    CC.Integers.MI.unsigned, CC.Integers.Ptrofs.add, CC.Integers.Ptrofs.mul, CC.Integers.Ptrofs.repr,
+    CC.Integers.Ptrofs.of_int64, CC.Integers.MI.add, CC.Integers.MI.mul, BitVec.zero_add, BitVec.one_mul, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [84/87] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataPointer
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean:74:13: This simp argument is unused:
+  tableExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CC.doEvalExpr, CC.lvalOfVar, binding, ite_true, reg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean:82:13: This simp argument is unused:
+  valueExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CC.doEvalExpr, read, CC.doDerefLoc, CC.accessMode, CC.typeof, CC.lvalOfField, cell_lookup,
+    pointer_layout]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [85/87] Replayed KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopyRead
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean:72:16: This simp argument is unused:
+  CC.PTree.gss
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [source.1, source.2.1, source.2.2, steps, InternalPath, InternalState, CC.doStep,
+    read_value world effect lo hi low high e binding,
+    extend_value world e (le.set _t'13036 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _), resultEnv,
+    CC.E0, CC.Eapp, List.nil_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [89/89] Built KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite (5.7s)
+Build completed successfully (89 jobs).
