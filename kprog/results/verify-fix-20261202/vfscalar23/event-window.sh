@@ -41,6 +41,11 @@ PY
 changed=1
 git diff --check -- "$file"
 git diff -- "$file" > "$R/candidate.patch"
+commit_paths() {
+ local rc=0
+ /workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar23 "$@" || rc=$?
+ if [ "$rc" = 3 ]; then git push -q origin master; else return "$rc"; fi
+}
 loadstage() {
  local phase=$1
  git log -1 --format=%H -- kprog/verify > "$R/$phase-verify-commit.txt"
@@ -71,10 +76,10 @@ Allow the compiler backend to emit frames representable by signed BPF offsets. T
 MSG
 git status --short --branch -uno -- "$file" "$D"
 mapfile -d '' files < <(git ls-files -z --cached --others --exclude-standard -- "$D")
-/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar23 "$R/message-production.txt" "$file" "${files[@]}"
+commit_paths "$R/message-production.txt" "$file" "${files[@]}"
 changed=0
 echo committed > "$R/hunk-state.txt"
-git rev-parse HEAD > "$R/production-commit.txt"
+git log -1 --format=%H -- "$file" > "$R/production-commit.txt"
 unset GEN_LOCK_HELD
 flock -u 9
 exec 9>&-
@@ -86,6 +91,6 @@ python3 "$D/event-receipt.py" remaining < /dev/null || check_rc=$?
 python3 "$D/event-receipt.py" package < /dev/null
 printf 'Record all-program stock verification of large-frame compilation\n' > "$R/message-results.txt"
 mapfile -d '' files < <(git ls-files -z --cached --others --exclude-standard -- "$D/event")
-/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh vfscalar23 "$R/message-results.txt" "${files[@]}"
+commit_paths "$R/message-results.txt" "${files[@]}"
 echo complete > "$R/phase"
 exit "${check_rc:-0}"
