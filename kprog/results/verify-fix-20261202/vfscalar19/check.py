@@ -1,7 +1,13 @@
 from pathlib import Path
-import csv,json,os,sys
+import csv,json,os,sys,subprocess
 r=Path(os.environ['R']); phase=sys.argv[1]
-base={x['run']+'-'+x['post']:x for x in csv.DictReader(open('kprog/results/verify-fix-20261202/vfsmall13/programs.tsv'),delimiter='\t') if x['entry']}
+baseline='kprog/results/verify-fix-20261202/vfsmall13/programs.tsv'
+latest='kprog/results/verify-fix-20261202/vfsmall17/rotate/programs.tsv'
+probe=subprocess.run(['git','cat-file','-e','HEAD:'+latest],capture_output=True)
+if probe.returncode==0:baseline=latest
+(r/'baseline-path.txt').write_text(baseline+'
+')
+base={x['run']+'-'+x['post']:x for x in csv.DictReader(open(baseline),delimiter='\t') if x['entry']}
 rows=[x.split('\t') for x in (r/(phase+'.tsv')).read_text().splitlines() if x.split('\t')[3]]
 out=[]
 for x in rows:
