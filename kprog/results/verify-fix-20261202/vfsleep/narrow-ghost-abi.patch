@@ -1,0 +1,17 @@
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 105836ae55..1d38f6b2b2 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -329,6 +329,12 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             immediate_store = op in {'mov', 'movabs'} and decode.is_int(args[1])
+             if width == 64 and not immediate_store:
+                 stored_out.add(location, src_tags)
++            if stack_value_offsets is not None and immediate_store and width < 64:
++                # An immediate store of 1, 2 or 4 bytes keeps its constant in the cell.
++                if type(location) is int:
++                    stack_value_offsets.add(location)
++                elif isinstance(location, PointerAlternatives):
++                    stack_value_offsets.update(location.offsets)
+             if stack_value_offsets is not None and width == 64 and not immediate_store:
+                 if type(location) is int:
+                     stack_value_offsets.add(location)
