@@ -43,3 +43,9 @@ instruction binding still accesses these locals through void *volatile * and
 the tag words through volatile __u64 *. Those aliases retain the qualified
 accesses even when the local declarations are ordinary values. The next
 candidate makes both the pointer declaration and its binding ordinary values.
+
+The pointer-declaration-and-binding trial remained refused at stack offset
+-536. Its maximum direct stack offset was 864. The candidate was removed;
+pointer-consistent-result/ retains its new-B result and complete checker log.
+The read-only offset-origin diagnostic uses the retained native proof object
+to trace why the existing specialization enumerates every auxiliary stack cell.
