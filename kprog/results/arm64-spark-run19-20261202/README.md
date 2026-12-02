@@ -52,3 +52,21 @@ Containers started after staging commit e86d3cab5338ebde65561e4366b87e105b0d77da
 | spark-d5fe | 2026-12-02T10:06:52.325457618Z | tetragon/observer stats=0 |
 
 Docker inspect reported running and cpuset 15-19 for both containers.
+
+## Outcome
+
+All eight phases finished with rc=0 and app status ok. The final progress.log entries are
+done at 2026-12-02T11:46:08Z on spark-9773 and 2026-12-02T11:47:19Z on spark-d5fe.
+The containers exited 0 at 11:46:08.94795976Z and 11:47:19.920537193Z respectively.
+
+spark1/ and spark2/ retain each host's four phase logs, four per-application JSON files
+(two apps, stats off and stats on), progress logs, input-check lists and outputs,
+container state, Image MD5, runner SHA256 and the per-call script/output.
+The per-call table and run 17 / May-June references are in numbers.md.
+
+Transfer archive SHA256 matched on the source Spark and in the Workspace:
+
+- spark1: 477610146da44da5c64c93a618d480e7e8a5dd0e6aa6bfc71ecce73a5fa7a525
+- spark2: b6d937e2e060978ef32d544cb4e14a7457e227766ac877bb8055fc85b361472b
+
+The raw phase logs and source run directories remain on both Sparks.
