@@ -1,0 +1,69 @@
+{
+  "before": {
+    "otelcol-ebpf-profiler": {
+      "objects": 1,
+      "blr": 4796,
+      "call26": 5
+    },
+    "cilium": {
+      "objects": 8,
+      "blr": 3161,
+      "call26": 0
+    },
+    "tetragon": {
+      "objects": 88,
+      "blr": 86271,
+      "call26": 439
+    },
+    "katran": {
+      "objects": 4,
+      "blr": 103,
+      "call26": 3
+    }
+  },
+  "after": {
+    "otelcol-ebpf-profiler": {
+      "objects": 1,
+      "blr": 0,
+      "call26": 4641
+    },
+    "cilium": {
+      "objects": 8,
+      "blr": 0,
+      "call26": 3007
+    },
+    "tetragon": {
+      "objects": 88,
+      "blr": 0,
+      "call26": 60046
+    },
+    "katran": {
+      "objects": 4,
+      "blr": 0,
+      "call26": 108
+    }
+  },
+  "links": {
+    "otelcol-ebpf-profiler": {
+      "entries": 26,
+      "passed": 26,
+      "failed": 0
+    },
+    "cilium": {
+      "entries": 85,
+      "passed": 85,
+      "failed": 0
+    },
+    "tetragon": {
+      "entries": 93,
+      "passed": 93,
+      "failed": 0
+    },
+    "katran": {
+      "entries": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "root_difference_files": 101
+}

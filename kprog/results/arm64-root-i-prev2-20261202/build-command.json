@@ -1,0 +1,22 @@
+[
+  "taskset",
+  "-c",
+  "16-19",
+  "make",
+  "-j2",
+  "-C",
+  "/workspaces/repository/vendor/bpf",
+  "ARCH=arm64",
+  "KERNEL_RELEASE=7.0.0-rc2+",
+  "BUILD=/var/tmp/kprog-tmp/rootiprev2/build",
+  "NATIVE_ARCH_CFLAGS=-march=armv8-a+lse -mtune=neoverse-n1 -mgeneral-regs-only -mno-outline-atomics -ffixed-x26 -ivfsoverlay /var/tmp/kprog-tmp/rootiprev2/historical.json",
+  "VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+  "-o",
+  "targets/arm64/7.0.0-rc2+/vmlinux.h",
+  "-o",
+  "tetragon/bpf/include/vmlinux_generated_arm64.h",
+  "native-katran",
+  "native-cilium",
+  "native-otel",
+  "native-tetragon"
+]

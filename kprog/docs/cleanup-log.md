@@ -678,3 +678,7 @@ PERF 2026-11-28T23:40:47Z: Retired two standalone Cilium diagnostic text duplica
 ## 2026-12-02 run18cause offline link products
 
 Removed /var/tmp/kprog-tmp/run18cause/ after the four retained-root diagnostic links: per-app proof objects, linked blobs, relocation tables, ABI metadata, map-patch tables and stand-in plans. Disassembly, hashes, binding evidence and offset checks remain in kprog/results/arm64-spark-run18-20261202/cause-link.txt (08c219915986). Application inputs, guest roots, raw run logs and receipts remain in place.
+
+## 2026-12-02 arm64 root i-prev2 build products
+
+Renamed /workspaces/kprog-raw/arm64-root-i-prev-20261202 to arm64-root-i-prev2-20261202 and replaced its cilium, katran, otelcol-ebpf-profiler and tetragon staged application directories with the rebuilt P. The before/after hashes and complete build/link logs remain under kprog/results/arm64-root-i-prev2-20261202. Removed rebuildable compiler intermediates, the three historical header inputs, unmerged native objects, proof objects, link plans and linked blobs under /var/tmp/kprog-tmp/rootiprev2 after retaining 207 manifest-entry results and 570 linker invocation records. Root i and all raw timing data remain in place.

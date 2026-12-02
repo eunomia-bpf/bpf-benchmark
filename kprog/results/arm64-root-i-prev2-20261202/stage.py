@@ -39,6 +39,8 @@ assert PREV.is_dir() and not DEST.exists()
 # Both named paths are direct children of the authorized PVC product directory.
 assert PREV.parent.resolve() == DEST.parent.resolve() == Path('/workspaces/kprog-raw').resolve()
 os.rename(PREV, DEST)
+# The base gained its separate verification entry after the previous root copy.
+shutil.copy2(ROOT_I / 'verify-init', DEST / 'verify-init')
 for app in APPS:
     target = DEST / NATIVE / app
     assert target.resolve().parent == (DEST / NATIVE).resolve()
