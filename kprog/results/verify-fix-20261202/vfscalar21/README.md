@@ -10,3 +10,5 @@ OTel perf_unwind_hotspot stops at a generated B stack write at -528. OTel perf_g
 The queued filter_arg trial removed volatile pointer representatives. It completed with generic_kprobe_filter_arg refused at stack -784 and generic_retkprobe_filter_arg refused at -656; its edits were removed. event_execve generation at e38ac0620c stops in the backend with BPF stack limit exceeded.
 
 Raw run directory: /workspaces/kprog-raw/verify-fix-scalar20-context-20261202. Missing generation records its committed source revision per input. Newly generated B are loaded once; retained verdicts are reused.
+
+Continuation state: the missing-generation process is queued through gen.py while the existing vfsmall18 generator window runs event_execve MIR spill packing; armfix1 has an earlier writer request. The live job is complete.sh (PID 269712), output /workspaces/kprog-raw/vfscalar21-completion-final.log and phase /workspaces/kprog-raw/verify-fix-scalar21-20261202/phase. The prepared helper-length-window.sh has not run. After the all-program receipt completes, run that trial for perf_go_labels and retain its application check. perf_unwind_hotspot still needs the frame work.

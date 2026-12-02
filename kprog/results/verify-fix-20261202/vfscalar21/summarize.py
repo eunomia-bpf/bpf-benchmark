@@ -1,6 +1,6 @@
 """Record every requested program against the 96-program census."""
 from pathlib import Path
-import csv,json
+import csv,json,sys
 r=Path('/workspaces/kprog-raw/verify-fix-scalar20-context-20261202')
 d=Path('kprog/results/verify-fix-20261202/vfscalar21')
 baseline=Path('kprog/results/verify-fix-20261202/vfsmall17/rotate/programs.tsv')
@@ -36,4 +36,4 @@ lost=[x for x in out if x['before_status']=='accepted' and x['after_status'] not
 print((d/'counts.tsv').read_text(),end='')
 print('programs',len(out),'earlier acceptance changes',len(lost))
 assert len(out)==388
-assert not any(x['after_status']=='pending' for x in out)
+if '--partial' not in sys.argv:assert not any(x['after_status']=='pending' for x in out)
