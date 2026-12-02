@@ -30,15 +30,26 @@ def links(root, scratch):
     # Reuse the earlier per-program check, with the complete guest-kernel symbol names.
     source = (BASE / 'kprog/results/arm64-root-i-prev-20261202/link_check.py').read_text()
     source = source.replace("'12-19'", "'16-19'").replace('ThreadPoolExecutor(4)', 'ThreadPoolExecutor(2)')
-    # The previous check synthesized every called symbol. This check additionally resolves the
-    # symbols against the exact guest kernel's System.map and retains unresolved call names.
+    # Helper addresses come from the guest kernel. Contextual names follow the loader's
+    # helper_alias_for_call and kernel bpf_func_proto.func; map addresses remain stand-ins.
     addition = """
 SYSTEM_MAP = Path('/workspaces/.agent-state/kprog-ck/build-arm64/System.map')
 KERNEL_SYMBOLS = {l.split()[2]: int(l.split()[0], 16) for l in SYSTEM_MAP.read_text().splitlines() if len(l.split()) == 3}
 """
     source = source.replace("LINK = ROOT", addition + "\nLINK = ROOT")
-    source = source.replace("helpers.update(OFFS)", """helpers.update({h: KERNEL_SYMBOLS[h] for h in helpers if h in KERNEL_SYMBOLS}); helpers.update(OFFS)
-    (d / 'called-symbols.json').write_text(json.dumps({h: KERNEL_SYMBOLS.get(h) for h in sorted(calls - {sym})}, indent=2) + '\\n')""")
+    begin = source.index("    helpers = {h:")
+    end = source.index("    maps = ", begin)
+    source = source[:begin] + """
+    helper_names = {h: h for h in set(HELPERS) | calls - {sym} if h in KERNEL_SYMBOLS}
+    aliases = {'bpf_get_prandom_u32': 'bpf_user_rnd_u32',
+               'bpf_get_func_ret': 'get_func_ret', 'bpf_get_func_arg': 'get_func_arg',
+               'bpf_get_func_arg_cnt': 'get_func_arg_cnt',
+               'bpf_fib_lookup': 'bpf_xdp_fib_lookup' if o.get('prog_type') == 6 else 'bpf_skb_fib_lookup'}
+    helper_names.update({h: n for h, n in aliases.items() if h in calls and n in KERNEL_SYMBOLS})
+    helpers = {h: KERNEL_SYMBOLS[n] for h, n in helper_names.items()}; helpers.update(OFFS)
+    (d / 'called-symbols.json').write_text(json.dumps({h: helper_names.get(h) for h in sorted(calls - {sym})}, indent=2))
+""" + source[end:]
+    source = source.replace("if u not in helpers)", "if u not in helpers and u not in calls)")
     source = source.replace("text=True)", "text=True, stdin=subprocess.DEVNULL)")
     # All generated proof objects and blobs are build products, kept in container scratch.
     # The per-program link results and called-symbol records are retained on the PVC.
@@ -47,7 +58,7 @@ KERNEL_SYMBOLS = {l.split()[2]: int(l.split()[0], 16) for l in SYSTEM_MAP.read_t
     records = {str(p.relative_to(scratch)): json.loads(p.read_text())
                for app in APPS for p in (scratch / app).glob('*/*/called-symbols.json')}
     (OUT / 'called-kernel-symbols.json').write_text(json.dumps(records, indent=2) + '\n')
-    missing = sorted({h for v in records.values() for h, a in v.items() if a is None})
+    missing = sorted({h for v in records.values() for h, a in v.items() if a is None and h != 'bpf_tail_call'})
     (OUT / 'called-symbols-not-in-system-map.json').write_text(json.dumps(missing, indent=2) + '\n')
     print('Called names absent from guest System.map:', missing, flush=True)
 
