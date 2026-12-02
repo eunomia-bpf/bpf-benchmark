@@ -16,6 +16,13 @@ private theorem indices : ∀ i : Fin 5,
       (CC.Cop.ptrofsOfInt .Signed (CC.Integers.Int.repr i.val))) =
       CC.Integers.Ptrofs.repr (offset i) := by decide +kernel
 
+private theorem array_value_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+  (block : CC.Block) (binding : e.get ___a64_sim_abi = some (block,abiType)) : CC.doEvalExpr ge e le before arrayExpr = some (.Vptr block (16#64)) := by
+  simp only [arrayExpr,CC.doEvalExpr,CC.lvalOfVar,binding,
+    CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
+    Arm64CiliumCallerMOVContextCall.layout.1,Arm64CiliumCallerMOVContextCall.layout.2.2.2]
+  rfl
+
 theorem store_row {m before : CC.Mem} (abi : ABI m) (i : Fin 5)
     (writable : CC.Mem.validAccess before .Mint32 abi.block (offset i) .Writable = true) (le : CC.TempEnv) (k : CC.Cont) :
     ∃ after,
@@ -33,11 +40,7 @@ theorem store_row {m before : CC.Mem} (abi : ABI m) (i : Fin 5)
       (.Vint (0#32)) = some after := by
     simp only [CC.Mem.store,valid,ite_true]
     exact ⟨_,rfl⟩
-  have array : CC.doEvalExpr ge (allocation m).1 le before arrayExpr = some (.Vptr abi.block (16#64)) := by
-    simp only [arrayExpr,CC.doEvalExpr,CC.lvalOfVar,abi.binding,
-      CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
-      Arm64CiliumCallerMOVContextCall.layout.1,Arm64CiliumCallerMOVContextCall.layout.2.2.2]
-    rfl
+  have array := array_value_at (allocation m).1 le before abi.block abi.binding
   have add : CC.Cop.semBinaryOperation ge.genv_cenv .Oadd (.Vptr abi.block (16#64))
       (CC.tarray CC.tuint 5) (.Vint (CC.Integers.Int.repr i.val)) CC.tint before =
       some (.Vptr abi.block (CC.Integers.Ptrofs.repr (offset i))) := by

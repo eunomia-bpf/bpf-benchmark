@@ -59,25 +59,37 @@ theorem bound_frame {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     ((Arm64CiliumCallerMOVAllocation.storage m).2
       _ _ _ _ binding (locals.binding 5) notValid)
 
+private theorem return_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (block : CC.Block) (base : BitVec 64)
+    (binding : e.get ___a64_numeric_return = some (block,CC.tulong))
+    (stored : CC.Mem.load .Mint64 memory block 0 = some (.Vlong base)) :
+    CC.doEvalExpr world e le memory (.Evar ___a64_numeric_return CC.tulong) = some (.Vlong base) := by
+  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
+  change CC.Mem.load .Mint64 memory block 0 = _
+  exact stored
+
 theorem return_value {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (result : Store (supplied := supplied) locals base) (le : CC.TempEnv) :
     CC.doEvalExpr ge (allocation m).1 le result.after (.Evar ___a64_numeric_return CC.tulong) =
       some (.Vlong base) := by
-  have binding : (allocation m).1.get ___a64_numeric_return = some (locals.block 3,CC.tulong) :=
-    locals.binding 3
+  exact return_value_at ge (allocation m).1 le result.after (locals.block 3) base
+    (locals.binding 3) result.returnRead
+
+private theorem valid_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (block : CC.Block) 
+    (binding : e.get ___a64_numeric_return_valid = some (block,CC.tuchar))
+    (stored : CC.Mem.load .Mint8unsigned memory block 0 = some (.Vint (1#32))) :
+    CC.doEvalExpr world e le memory (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-  change CC.Mem.load .Mint64 result.after (locals.block 3) 0 = _
-  exact result.returnRead
+  change CC.Mem.load .Mint8unsigned memory block 0 = _
+  exact stored
 
 theorem valid_value {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (result : Store (supplied := supplied) locals base) (le : CC.TempEnv) :
     CC.doEvalExpr ge (allocation m).1 le result.after (.Evar ___a64_numeric_return_valid CC.tuchar) =
       some (.Vint (1#32)) := by
-  have binding : (allocation m).1.get ___a64_numeric_return_valid = some (locals.block 5,CC.tuchar) :=
-    locals.binding 5
-  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-  change CC.Mem.load .Mint8unsigned result.after (locals.block 5) 0 = _
-  exact result.validRead
+  exact valid_value_at ge (allocation m).1 le result.after (locals.block 5)
+    (locals.binding 5) result.validRead
 
 noncomputable def cacheEnv (le : CC.TempEnv) (base : BitVec 64) : CC.TempEnv :=
   CC.PTree.set _t'157 (CC.Val.Vlong base) le
@@ -91,6 +103,55 @@ private theorem cast_return (memory : CC.Mem) (base : BitVec 64) :
     CC.Cop.semCast (.Vlong base) CC.tulong CC.tulong memory = some (.Vlong base) := rfl
 private theorem cast_valid (memory : CC.Mem) :
     CC.Cop.semCast (.Vint (CC.Integers.Int.repr 1)) CC.tint CC.tuchar memory = some (.Vint (1#32)) := rfl
+private theorem execute_at (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+    (supplied middle after : CC.Mem) (returnBlock validBlock : CC.Block) (base : BitVec 64)
+    (returnBinding : e.get ___a64_numeric_return = some (returnBlock,CC.tulong))
+    (validBinding : e.get ___a64_numeric_return_valid = some (validBlock,CC.tuchar))
+    (storedReturn : CC.Mem.store .Mint64 supplied returnBlock 0 (.Vlong base) = some middle)
+    (storedValid : CC.Mem.store .Mint8unsigned middle validBlock 0 (.Vint (1#32)) = some after) :
+    InternalRun ge 6
+      (.Returnstate (.Vlong base) (.Kcall (some _t'157) procedure e le
+        (Arm64CiliumCallerMOVReturnProvider.continuation k)) supplied)
+      (.State procedure Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k)
+        e (cacheEnv le base) after) := by
+  have returnAssigned : CC.doAssignLoc ge.genv_cenv CC.tulong supplied returnBlock 0 .Full
+      (.Vlong base) = some middle := by
+    change CC.Mem.store .Mint64 supplied returnBlock 0 (.Vlong base) = _
+    exact storedReturn
+  have validAssigned : CC.doAssignLoc ge.genv_cenv CC.tuchar middle validBlock 0 .Full
+      (.Vint (1#32)) = some after := by
+    change CC.Mem.store .Mint8unsigned middle validBlock 0 (.Vint (1#32)) = _
+    exact storedValid
+  let cacheCont := CC.Cont.Kseq Arm64CiliumCallerMOVReturnProvider.assignValid
+    (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
+  have returnStep : CC.Step2 ge
+      (.State procedure Arm64CiliumCallerMOVReturnProvider.assignReturn cacheCont
+        e (cacheEnv le base) supplied) CC.E0
+      (.State procedure .Sskip cacheCont e (cacheEnv le base) middle) := by
+    apply CC.Step.assign
+    · exact .Evar_local _ _ _ returnBinding
+    · exact .Etempvar _ _ _ (CC.PTree.gss _ _ _)
+    · exact cast_return supplied base
+    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ returnAssigned
+  have validStep : CC.Step2 ge
+      (.State procedure Arm64CiliumCallerMOVReturnProvider.assignValid
+        (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
+        e (cacheEnv le base) middle) CC.E0
+      (.State procedure .Sskip
+        (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
+        e (cacheEnv le base) after) := by
+    apply CC.Step.assign
+    · exact .Evar_local _ _ _ validBinding
+    · exact .Econst_int _ _
+    · exact cast_valid middle
+    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ validAssigned
+  refine .step trivial (CC.Step.returnstate _ _ _ _ _ _ _) ?_
+  refine .step trivial (CC.Step.skip_seq _ _ _ _ _ _) ?_
+  refine .step trivial returnStep ?_
+  refine .step trivial (CC.Step.skip_seq _ _ _ _ _ _) ?_
+  refine .step trivial validStep ?_
+  exact .step trivial (CC.Step.skip_seq _ _ _ _ _ _) (.refl _)
+
 /-- Resume the actual original Kcall and perform its two actual cache assignments.
 The external-call result is not invented here: this suffix starts at Returnstate
 with its arbitrary scalar and complete supplied heap, whose current rights suffice. -/
@@ -102,47 +163,9 @@ theorem cache_execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 6
           (Arm64CiliumCallerMOVReturnProvider.continuation k)) supplied)
       (.State procedure Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k)
         (allocation m).1 (cacheEnv le base) result.after) := by
-  have returnBinding : (allocation m).1.get ___a64_numeric_return = some (locals.block 3,CC.tulong) :=
-    locals.binding 3
-  have validBinding : (allocation m).1.get ___a64_numeric_return_valid = some (locals.block 5,CC.tuchar) :=
-    locals.binding 5
-  have returnAssigned : CC.doAssignLoc ge.genv_cenv CC.tulong supplied (locals.block 3) 0 .Full
-      (.Vlong base) = some result.middle := by
-    change CC.Mem.store .Mint64 supplied (locals.block 3) 0 (.Vlong base) = _
-    exact result.storedReturn
-  have validAssigned : CC.doAssignLoc ge.genv_cenv CC.tuchar result.middle (locals.block 5) 0 .Full
-      (.Vint (1#32)) = some result.after := by
-    change CC.Mem.store .Mint8unsigned result.middle (locals.block 5) 0 (.Vint (1#32)) = _
-    exact result.storedValid
-  let cacheCont := CC.Cont.Kseq Arm64CiliumCallerMOVReturnProvider.assignValid
-    (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
-  have returnStep : CC.Step2 ge
-      (.State procedure Arm64CiliumCallerMOVReturnProvider.assignReturn cacheCont
-        (allocation m).1 (cacheEnv le base) supplied) CC.E0
-      (.State procedure .Sskip cacheCont (allocation m).1 (cacheEnv le base) result.middle) := by
-    apply CC.Step.assign
-    · exact .Evar_local _ _ _ returnBinding
-    · exact .Etempvar _ _ _ (CC.PTree.gss _ _ _)
-    · exact cast_return supplied base
-    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ returnAssigned
-  have validStep : CC.Step2 ge
-      (.State procedure Arm64CiliumCallerMOVReturnProvider.assignValid
-        (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
-        (allocation m).1 (cacheEnv le base) result.middle) CC.E0
-      (.State procedure .Sskip
-        (.Kseq Arm64CiliumCallerMOVReturnProvider.setBase (afterContinuation k))
-        (allocation m).1 (cacheEnv le base) result.after) := by
-    apply CC.Step.assign
-    · exact .Evar_local _ _ _ validBinding
-    · exact .Econst_int _ _
-    · exact cast_valid result.middle
-    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ validAssigned
-  refine .step trivial (CC.Step.returnstate _ _ _ _ _ _ _) ?_
-  refine .step trivial (CC.Step.skip_seq _ _ _ _ _ _) ?_
-  refine .step trivial returnStep ?_
-  refine .step trivial (CC.Step.skip_seq _ _ _ _ _ _) ?_
-  refine .step trivial validStep ?_
-  exact .step trivial (CC.Step.skip_seq _ _ _ _ _ _) (.refl _)
+  exact execute_at (allocation m).1 le k supplied result.middle result.after
+    (locals.block 3) (locals.block 5) base (locals.binding 3) (locals.binding 5)
+    result.storedReturn result.storedValid
 
 noncomputable def baseEnv (le : CC.TempEnv) (base : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_mat_base__3 (CC.Val.Vlong base) le

@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerReturnOutcomes
 
 set_option Elab.async false
+set_option maxRecDepth 4096
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerStoreTag
 open Arm64CiliumCallerUnit
@@ -60,13 +61,19 @@ theorem reader_source : body = .Ssequence
           selected parts.otherBranch))
       (.Sset ___a64_store_tag (.Ecast (.Etempvar _t'158 CC.tuint) CC.tuchar))) := rfl
 
+private theorem address_value_at (world : CC.CGenv) (e : CC.Env) (memory : CC.Mem)
+    (block : CC.Block) (binding : e.get ___a64_tag_cells = some (block,tableTy))
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__6 = some (.Vlong (30#64))) :
+    CC.doEvalExpr world e le memory address =
+      some (.Vptr block (CC.Integers.Ptrofs.repr 240)) := by
+  simp only [address,reg,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,read]
+  rfl
+
 private theorem address_value {m memory : CC.Mem} (tags : Table true m)
     (le : CC.TempEnv) (read : le.get ___a64_l_reg__6 = some (.Vlong (30#64))) :
     CC.doEvalExpr ge (allocation m).1 le memory address =
-      some (.Vptr tags.block (CC.Integers.Ptrofs.repr 240)) := by
-  have binding : (allocation m).1.get ___a64_tag_cells = some (tags.block,tableTy) := tags.binding
-  simp only [address,reg,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,read]
-  rfl
+      some (.Vptr tags.block (CC.Integers.Ptrofs.repr 240)) :=
+  address_value_at ge (allocation m).1 memory tags.block tags.binding le read
 
 /-- The original tag table expression loads the actual slot30 pointer. -/
 theorem pointer_value {m memory : CC.Mem} (tags : Table true m) (tagCells : Cells true m)
@@ -149,6 +156,23 @@ theorem resources {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
   · exact (Arm64CiliumCallerReturnMemory.bound_frame result (tagCells.binding ⟨30,by decide⟩)
       (by decide +kernel) (by decide +kernel) .Mint8unsigned 0).trans tag
 
+private theorem execute_at {m : CC.Mem} (tagCells : Cells true m)
+    (e : CC.Env) (memory : CC.Mem)
+    (pointer : ∀ temps,temps.get ___a64_l_reg__6 = some (.Vlong (30#64)) →
+      CC.doEvalExpr ge e temps memory pointerExpr = some (.Vptr (tagCells.block ⟨30,by decide⟩) 0))
+    (tag : ∀ temps,temps.get _t'13917 = some (.Vptr (tagCells.block ⟨30,by decide⟩) 0) →
+      CC.doEvalExpr ge e temps memory tagExpr = some (.Vint (10#32)))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 21 (.State procedure reader k e le memory)
+      (.State procedure .Sskip k e (resultEnv tagCells le) memory) := by
+  apply internalRun_of_steps
+  all_goals
+    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
+      reg_value,eq_value,lt_value,pointer,tag,
+      cast_byte,cast_uint,cast_tag,temp_value,binop_type,(bools memory).1,(bools memory).2,
+      CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
+      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+
 /-- The original store-tag loop reads the actual pointer and RETURN byte after those SAME stores. -/
 theorem execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (result : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)
@@ -159,13 +183,8 @@ theorem execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     InternalRun ge 21 (.State procedure reader k (allocation m).1 le result.after)
       (.State procedure .Sskip k (allocation m).1 (resultEnv tagCells le) result.after) := by
   have reads := resources result tags tagCells slot tag
-  apply internalRun_of_steps
-  all_goals
-    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
-      reg_value,eq_value,lt_value,pointer_value tags tagCells reads.1,tag_value tagCells reads.2,
-      cast_byte,cast_uint,cast_tag,temp_value,binop_type,(bools result.after).1,(bools result.after).2,
-      CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
-      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+  exact execute_at tagCells (allocation m).1 result.after
+    (pointer_value tags tagCells reads.1) (tag_value tagCells reads.2) le k
 
 /-- Six assignments affect exactly the five original store-tag reader temporary names. -/
 theorem temp_frame {m : CC.Mem} (tagCells : Cells true m) (le : CC.TempEnv) (id : CC.Ident)
