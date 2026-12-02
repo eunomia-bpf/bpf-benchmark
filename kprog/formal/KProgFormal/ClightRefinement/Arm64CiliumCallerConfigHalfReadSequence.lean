@@ -118,4 +118,21 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     star_trans (pre.trans (enter.trans (mbo.trans (off.trans (tags.trans (toSource.trans (source.trans toRead))))))).sound
       (star_trans data leave.sound)
 
+/-- The same composed packet read exposes its actual loaded scalar. -/
+theorem value (le : CC.TempEnv) (tagCell cell src : CC.Block) (xdp abi lo hi : CC.Byte) :
+    (resultEnv le tagCell cell src xdp abi lo hi).get ___a64_load_value__2 =
+      some (.Vlong (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi)) := by
+  simp only [resultEnv,Arm64CiliumCallerConfigHalfDataRead.resultEnv,CC.PTree.gss]
+
+/-- All original packet-read temporaries preserve the instruction width. -/
+theorem width (le : CC.TempEnv) (tagCell cell src : CC.Block) (xdp abi lo hi : CC.Byte) :
+    (resultEnv le tagCell cell src xdp abi lo hi).get ___a64_l_width__9 =
+      le.get ___a64_l_width__9 := by
+  simp (disch := decide +kernel) only [resultEnv,prefixEnv,
+    Arm64CiliumCallerConfigHalfDataRead.resultEnv,Arm64CiliumCallerConfigHalfDataRead.pointer_env,
+    Arm64CiliumCallerConfigHalfDataRead.select_env,Arm64CiliumCallerConfigHalfCopyRead.resultEnv,
+    Arm64CiliumCallerConfigHalfReadHead.srcEnv,Arm64CiliumCallerConfigHalfReadHead.tagEnv,
+    Arm64CiliumCallerConfigHalfReadHead.mboEnv,Arm64CiliumCallerConfigHalfPre.resultEnv,
+    CC.PTree.gso]
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadSequence

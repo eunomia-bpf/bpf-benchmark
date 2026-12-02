@@ -55,11 +55,11 @@ noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
 
 /-- Actual result temporaries, exposed by definitional equality to prove frames.
 The accepted executions and source AST are unchanged. -/
-private theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
+theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigHalfDataSelect.resultEnv le xdp abi =
       (((le.set _t'13077 (.Vint (xdp.setWidth 32))).set _t'1391 (.Vint (0#32))).set
         _t'13069 (.Vint (abi.setWidth 32))).set _t'1390 (.Vint (0#32)) := rfl
-private theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
+theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigHalfDataPointer.resultEnv le cell src =
       ((((((((le.set ___a64_l_reg__209 (.Vlong (9#64))).set _t'13038 (.Vptr cell 0)).set
         _t'13039 (.Vptr src 0)).set _t'1389 (.Vptr src 0)).set _t'1389 (.Vptr src 0)).set
