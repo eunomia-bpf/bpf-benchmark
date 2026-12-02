@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextSequence
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfPair
 import KProgFormal.ClightRefinement.Arm64CiliumCallerNativeConfigNext
+import KProgFormal.ClightRefinement.Arm64ProducerGprView
 
 set_option Elab.async false
 
@@ -73,5 +74,36 @@ theorem execute (world : CC.CGenv)
   · rw [Arm64CiliumCallerNativeConfigNext.result,nativeMatch]
     exact readbacks.1
   · exact Arm64CiliumCallerNativeConfigNext.at_site origin native pc code noError
+
+/-- The same actual X11 stores preserve both table walks and expose the
+native ADD result through the existing complete source GPR observer. -/
+theorem source_result {before : CC.Mem} {entry words wordCell tags tagCell : CC.Block}
+    {x : BitVec 64}
+    (written : Arm64CiliumCallerConfigHalfPair.Stores before wordCell tagCell (x+34))
+    (wordRoot : CC.Mem.load .Mint64 before entry 0 = some (.Vptr words 0))
+    (wordSlot : CC.Mem.load .Mint64 before words 88 = some (.Vptr wordCell 0))
+    (tagRoot : CC.Mem.load .Mint64 before entry 8 = some (.Vptr tags 0))
+    (tagSlot : CC.Mem.load .Mint64 before tags 88 = some (.Vptr tagCell 0))
+    (entryWord : entry ≠ wordCell) (wordsWord : words ≠ wordCell) (tagsWord : tags ≠ wordCell)
+    (entryTag : entry ≠ tagCell) (wordsTag : words ≠ tagCell) (tagsTag : tags ≠ tagCell)
+    (separate : wordCell ≠ tagCell) (native : Reference.AArch64.State)
+    (nativeMatch : Reference.AArch64.gpr native 9 = x) :
+    Arm64EntryMemory.gpr written.after.nextblock written.after (.Vptr entry 0) 11 =
+      some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after native) 11),.Vint 0) := by
+  have frame (block : CC.Block) (notWord : block ≠ wordCell) (notTag : block ≠ tagCell)
+      (chunk : CC.Chunk) (offset : Int) :
+      CC.Mem.load chunk written.after block offset = CC.Mem.load chunk before block offset :=
+    (CC.Mem.load_store_other written.tag chunk block offset (.inl notTag)).trans
+      (CC.Mem.load_store_other written.word chunk block offset (.inl notWord))
+  have readbacks := Arm64CiliumCallerConfigHalfPair.readback written separate
+  rw [Arm64CiliumCallerNativeConfigNext.result,nativeMatch]
+  apply Arm64ProducerGprView.gpr_readback written.after entry words tags wordCell tagCell
+    (11 : Fin 31) (.Vlong (x+34)) (.Vint 0)
+  · exact (frame entry entryWord entryTag .Mint64 0).trans wordRoot
+  · exact (frame entry entryWord entryTag .Mint64 8).trans tagRoot
+  · exact (frame words wordsWord wordsTag .Mint64 88).trans wordSlot
+  · exact (frame tags tagsWord tagsTag .Mint64 88).trans tagSlot
+  · exact readbacks.1
+  · exact readbacks.2
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigNextPair
