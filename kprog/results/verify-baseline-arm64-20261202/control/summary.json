@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-02T18:41:39.227075+00:00",
+  "apps": {
+    "bcc": {
+      "with_P": 23,
+      "accepted": 22,
+      "refused": 1,
+      "check6_accepted": 22,
+      "matches": 23
+    },
+    "cilium": {
+      "with_P": 27,
+      "accepted": 10,
+      "refused": 17,
+      "check6_accepted": 10,
+      "matches": 27
+    },
+    "katran": {
+      "with_P": 1,
+      "accepted": 1,
+      "refused": 0,
+      "check6_accepted": 1,
+      "matches": 1
+    },
+    "otel": {
+      "with_P": 6,
+      "accepted": 4,
+      "refused": 2,
+      "check6_accepted": 3,
+      "matches": 5
+    },
+    "tetragon": {
+      "with_P": 114,
+      "accepted": 49,
+      "refused": 65,
+      "check6_accepted": 49,
+      "matches": 114
+    },
+    "tracee": {
+      "with_P": 154,
+      "accepted": 53,
+      "refused": 101,
+      "check6_accepted": 53,
+      "matches": 154
+    }
+  },
+  "total": {
+    "with_P": 325,
+    "accepted": 139,
+    "refused": 186,
+    "check6_accepted": 138,
+    "matches": 324
+  },
+  "mismatches": [
+    {
+      "key": "arm64_qemu_corpus_19700101_000003_251076-post-Zr7Phr",
+      "app": "otel",
+      "entry": "custom__generic",
+      "check6_accepted": false,
+      "control_status": "accepted"
+    }
+  ],
+  "log_readability": [
+    {
+      "file": "arm64_qemu_corpus_19700101_000002_713901-post-p4nO4I.log.gz",
+      "error": "Not a gzipped file (b'\\x9e7')"
+    },
+    {
+      "file": "arm64_qemu_corpus_19700101_000002_713901-post-tOqwks.log.gz",
+      "error": "Not a gzipped file (b'0T')"
+    },
+    {
+      "file": "arm64_qemu_corpus_19700101_000002_713901-post-xQk7Ho.log.gz",
+      "error": "Not a gzipped file (b'\\x01')"
+    }
+  ],
+  "verify_guest_revision": "444e260b4c",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "verification_kernel_md5": "065adde5e59bd2c7e5849a33265ac514",
+  "requests_sha256": "9341613b1ed6e5b1ab910f1763cf66870bc9080644d5c87d856bc2a8b34bf182"
+}
