@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftLeftCarry
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftLeftClassify
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -63,10 +65,10 @@ private theorem route_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   have bool_zero : CC.Cop.boolVal (.Vint (0#32)) CC.tint m = some false := rfl
   have bool_one : CC.Cop.boolVal (.Vint (1#32)) CC.tint m = some true := rfl
   apply internalRun_of_steps
-  · simp +decide [InternalPath, InternalState, dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_67,
+  · simp +decide [InternalPath, InternalState, dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
       CC.doStep, test_value ge e le m operation, CC.typeof, bool_zero, bool_one, CC.Integers.Int.repr,
       CC.Integers.MI.repr, CC.E0]
-  · simp +decide [steps, dispatch, choice, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_67,
+  · simp +decide [steps, dispatch, choice, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
       CC.doStep, test_value ge e le m operation, CC.typeof, bool_zero, bool_one,
       CC.Integers.Int.repr, CC.Integers.MI.repr, CC.Eapp, CC.E0]
 
@@ -182,7 +184,7 @@ theorem route_to_shift (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32))) :
     InternalRun ge ((3 + X86ShiftLeftSite.length size + 1) + 11 + 37)
