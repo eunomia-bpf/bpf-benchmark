@@ -5,6 +5,8 @@
 #include "../formal/oracles/x86_no_helpers_host.h"
 #include <stdio.h>
 #include <string.h>
+#undef X86_SIM_L_UNSPECIFIED
+#define X86_SIM_L_UNSPECIFIED() 0ULL
 
 static int check(unsigned copy, unsigned stack, unsigned reg)
 {
