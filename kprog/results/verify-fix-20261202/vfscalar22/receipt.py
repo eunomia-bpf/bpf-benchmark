@@ -21,7 +21,12 @@ if phase=='baseline':
     (target/'README.md').write_text('\n'.join(lines)+'\n')
     print((target/'counts.tsv').read_text(),end='');print('lost',len(lost));sys.exit()
 R=Path(os.environ['R'])
-base={x['run']+'-'+x['post']:x for x in csv.DictReader((D/'baseline/programs.tsv').open(),delimiter='\t')}
+if os.environ.get('CASE')=='frame':
+    previous=json.loads((D/'helper-length/programs.json').read_text())
+    assert len(previous)==388
+    base={x['key']:dict(after_status=x['status']) for x in previous}
+else:
+    base={x['run']+'-'+x['post']:x for x in csv.DictReader((D/'baseline/programs.tsv').open(),delimiter='\t')}
 def records(stage):
     out=[]
     for line in (R/(stage+'.tsv')).read_text().splitlines():

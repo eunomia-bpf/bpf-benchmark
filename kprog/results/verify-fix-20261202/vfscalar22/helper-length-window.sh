@@ -46,8 +46,8 @@ python3 - <<'PY'
 from pathlib import Path
 import os
 r=Path(os.environ['R']);entry='perf_unwind_hotspot' if os.environ['CASE']=='frame' else 'perf_go_labels';rows=Path('/workspaces/kprog-raw/verify-separate-20261201/requests.tsv').read_text().splitlines(True)
-(r/'affected.tsv').write_text(''.join(x for x in rows if x.split('\t')[3]=='perf_go_labels'))
-(r/'application.tsv').write_text(''.join(x for x in rows if x.split('\t')[1]=='otel' and x.split('\t')[3]!='perf_go_labels'))
+(r/'affected.tsv').write_text(''.join(x for x in rows if x.split('\t')[3]==entry))
+(r/'application.tsv').write_text(''.join(x for x in rows if x.split('\t')[1]=='otel' and x.split('\t')[3]!=entry))
 (r/'remaining.tsv').write_text(''.join(x for x in rows if x.split('\t')[1]!='otel' and x.split('\t')[3]))
 PY
 loadstage() {
