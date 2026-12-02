@@ -1,0 +1,9 @@
+{
+  "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_171741_396360/details/shim-logs/kprog-verdicts/post-AgV8jz/generated/request.native.o",
+  "native_sha256": "a31e9e0f75bb856182b2cbd5b43f2fe6b971397236fb53e1b532067b6bb89d1a",
+  "native_windows": [
+    " 2bd:\t74 15                \tje     2d4 <inet_sock_set_state+0x2d4>\n 2bf:\t48 83 c0 08          \tadd    $0x8,%rax\n 2c3:\t48 3d 00 04 00 00    \tcmp    $0x400,%rax\n 2c9:\t0f 85 4a ff ff ff    \tjne    219 <inet_sock_set_state+0x219>\n 2cf:\te9 0a 03 00 00       \tjmp    5de <inet_sock_set_state+0x5de>\n 2d4:\t48 8d 47 08          \tlea    0x8(%rdi),%rax\n 2d8:\t48 85 c0             \ttest   %rax,%rax\n 2db:\t79 05                \tjns    2e2 <inet_sock_set_state+0x2e2>\n 2dd:\t48 8b 00             \tmov    (%rax),%rax\n 2e0:\teb 02                \tjmp    2e4 <inet_sock_set_state+0x2e4>\n 2e2:\t31 c0                \txor    %eax,%eax\n 2e4:\t48 89 04 24          \tmov    %rax,(%rsp)",
+    " 418:\t0f 85 a2 01 00 00    \tjne    5c0 <inet_sock_set_state+0x5c0>\n 41e:\t48 8b 14 24          \tmov    (%rsp),%rdx\n 422:\t48 8d b2 10 07 00 00 \tlea    0x710(%rdx),%rsi\n 429:\t48 85 f6             \ttest   %rsi,%rsi\n 42c:\t79 05                \tjns    433 <inet_sock_set_state+0x433>\n 42e:\t48 8b 36             \tmov    (%rsi),%rsi\n 431:\teb 02                \tjmp    435 <inet_sock_set_state+0x435>\n 433:\t31 f6                \txor    %esi,%esi\n 435:\t48 c1 eb 04          \tshr    $0x4,%rbx\n 439:\t48 81 c2 58 07 00 00 \tadd    $0x758,%rdx\n 440:\t48 85 d2             \ttest   %rdx,%rdx\n 443:\t79 05                \tjns    44a <inet_sock_set_state+0x44a>"
+  ],
+  "retained_correspondence": "kprog/results/verify-fix-20261202/vfsmall10/bcc-native-read.json"
+}

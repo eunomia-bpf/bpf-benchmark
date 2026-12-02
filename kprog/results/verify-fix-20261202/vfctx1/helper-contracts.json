@@ -1,0 +1,18 @@
+{
+  "bpf_copy_from_user_proto": {
+    "source": "vendor/linux-framework/kernel/bpf/helpers.c",
+    "sha256": "90d8518feeceea841636f98719889d8afe55fe595009bb873d8b832b39200c0d",
+    "declaration": "const struct bpf_func_proto bpf_copy_from_user_proto = {\n\t.func\t\t= bpf_copy_from_user,\n\t.gpl_only\t= false,\n\t.might_sleep\t= true,\n\t.ret_type\t= RET_INTEGER,\n\t.arg1_type\t= ARG_PTR_TO_UNINIT_MEM,\n\t.arg2_type\t= ARG_CONST_SIZE_OR_ZERO,\n\t.arg3_type\t= ARG_ANYTHING,\n};"
+  },
+  "bpf_get_current_task_proto": {
+    "source": "vendor/linux-framework/kernel/trace/bpf_trace.c",
+    "sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+    "declaration": "const struct bpf_func_proto bpf_get_current_task_proto = {\n\t.func\t\t= bpf_get_current_task,\n\t.gpl_only\t= true,\n\t.ret_type\t= RET_INTEGER,\n};"
+  },
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "translation": {
+    "source": "kprog/x86/x86_sim_local_bpf.h",
+    "macro": "X86_SIM_BPF_CALL_bpf_copy_from_user",
+    "helper_id": 148
+  }
+}

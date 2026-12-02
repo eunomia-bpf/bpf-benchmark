@@ -1,0 +1,42 @@
+[
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3",
+    "entry": "cgroup_skb_ingress",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-Kz5ys3/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "native_entry_instructions": [
+      "      11:\t8b 47 58             \tmov    0x58(%rdi),%eax",
+      "      28:\t48 8b bf a8 00 00 00 \tmov    0xa8(%rdi),%rdi"
+    ],
+    "retained_status": "refused",
+    "B_instruction": "42: (79) r1 = *(u64 *)(r1 +0)",
+    "error": "access beyond struct (anon) at off 0 size 8",
+    "entry_macro": "X86_SIM_ENTRY_SKB",
+    "entry_address": "bpf_cast_to_kern_ctx(ctx): physical struct sk_buff",
+    "public_sk_offset": 168,
+    "physical_sk_offset": 24,
+    "physical_offset_168_member": "u32 mark / reserved_tailroom",
+    "correspondence_receipt": "kprog/results/verify-fix-20261202/vfsmall10/skb-entry-abi.json",
+    "classification": "Frozen P public-layout access under the physical native entry contract"
+  },
+  {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-v5OkZx",
+    "entry": "cgroup_skb_egress",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-v5OkZx/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "native_entry_instructions": [
+      "      11:\t8b 47 58             \tmov    0x58(%rdi),%eax",
+      "      28:\t48 8b bf a8 00 00 00 \tmov    0xa8(%rdi),%rdi"
+    ],
+    "retained_status": "refused",
+    "B_instruction": "42: (79) r1 = *(u64 *)(r1 +0)",
+    "error": "access beyond struct (anon) at off 0 size 8",
+    "entry_macro": "X86_SIM_ENTRY_SKB",
+    "entry_address": "bpf_cast_to_kern_ctx(ctx): physical struct sk_buff",
+    "public_sk_offset": 168,
+    "physical_sk_offset": 24,
+    "physical_offset_168_member": "u32 mark / reserved_tailroom",
+    "correspondence_receipt": "kprog/results/verify-fix-20261202/vfsmall10/skb-entry-abi.json",
+    "classification": "Frozen P public-layout access under the physical native entry contract"
+  }
+]
