@@ -76,7 +76,7 @@ theorem return_value {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64
     (locals.binding 3) result.returnRead
 
 private theorem valid_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
-    (memory : CC.Mem) (block : CC.Block) 
+    (memory : CC.Mem) (block : CC.Block)
     (binding : e.get ___a64_numeric_return_valid = some (block,CC.tuchar))
     (stored : CC.Mem.load .Mint8unsigned memory block 0 = some (.Vint (1#32))) :
     CC.doEvalExpr world e le memory (.Evar ___a64_numeric_return_valid CC.tuchar) = some (.Vint (1#32)) := by

@@ -86,15 +86,15 @@ private noncomputable def shiftExpr : CC.Expr :=
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong
 private noncomputable def addressExpr : CC.Expr := .Ebinop .Oadd fieldExpr shiftExpr (CC.tptr CC.tulong)
 
-private theorem field_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem) :
-    CC.doEvalExpr ge (allocation m).1 le before fieldExpr = some (.Vptr (header.block 0) 0) := by
-  have binding : (allocation m).1.get ___a64_stack = some (header.block 0,stackTy) := header.binding 0
-  have stackValue : CC.doEvalExpr ge (allocation m).1 le before (.Evar ___a64_stack stackTy) =
-      some (.Vptr (header.block 0) 0) := by
+private theorem field_value_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_stack = some (block,stackTy)) (le : CC.TempEnv) (before : CC.Mem) :
+    CC.doEvalExpr ge e le before fieldExpr = some (.Vptr block 0) := by
+  have stackValue : CC.doEvalExpr ge e le before (.Evar ___a64_stack stackTy) =
+      some (.Vptr block 0) := by
     simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
     rfl
-  have fieldLoc : CC.lvalOfField ge stackTy _q (.Vptr (header.block 0) 0) =
-      some (header.block 0,0,.Full) := by
+  have fieldLoc : CC.lvalOfField ge stackTy _q (.Vptr block 0) =
+      some (block,0,.Full) := by
     simp only [stackTy,CC.lvalOfField,CC.tvolatile,CC.tattr,stack_lookup,field_offset]
     rfl
   rw [fieldExpr,CC.doEvalExpr,stackValue]
@@ -108,16 +108,22 @@ private theorem shift_value (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
 
 private theorem lhs_form : lhs = .Ederef addressExpr CC.tulong := rfl
 
+private theorem target_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_stack = some (block,stackTy)) (le : CC.TempEnv) (before : CC.Mem)
+    (index : le.get ___a64_stw_index = some (.Vlong (0#64))) :
+    CC.doEvalLvalue ge e le before lhs = some (block,0,.Full) := by
+  have addressValue : CC.doEvalExpr ge e le before addressExpr =
+      some (.Vptr block 0) := by
+    rw [addressExpr,CC.doEvalExpr,field_value_at e block binding le before,shift_value e le before index]
+    rfl
+  rw [lhs_form,CC.doEvalLvalue,addressValue]
+
 /-- Small expression certificates retain the original q[index>>3] address,
 actual linked lookup and actual allocated union binding, with no address oracle. -/
 theorem target {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (index : le.get ___a64_stw_index = some (.Vlong (0#64))) :
     CC.doEvalLvalue ge (allocation m).1 le before lhs = some (header.block 0,0,.Full) := by
-  have addressValue : CC.doEvalExpr ge (allocation m).1 le before addressExpr =
-      some (.Vptr (header.block 0) 0) := by
-    rw [addressExpr,CC.doEvalExpr,field_value header le before,shift_value (allocation m).1 le before index]
-    rfl
-  rw [lhs_form,CC.doEvalLvalue,addressValue]
+  exact target_at (allocation m).1 (header.block 0) (header.binding 0) le before index
 
 /-- Current permissions derive the original aligned64 store inside the actual
 32-byte stack union; no successful-store premise or earlier allocator bridge. -/
