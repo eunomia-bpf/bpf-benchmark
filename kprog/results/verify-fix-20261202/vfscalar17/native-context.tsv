@@ -1,0 +1,8 @@
+entry	P_instruction	operation
+generic_kprobe_actions	0x7bb8	entry RDI saved in RBX
+generic_kprobe_actions	0x7c64	RBX copied to first do_action argument RDI
+do_action	0x2cdc	RDI saved in R13
+do_action	0x350f	R13 saved at RSP+0x68
+do_action	0x387c	R13 reloaded from RSP+0x68
+do_action	0x3898	R13 copied to first bpf_get_stackid argument RDI
+do_action	0x389d	bpf_get_stackid called
