@@ -103,9 +103,11 @@ theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (bef
     ∀ i : Fin 16,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
       some (header.block,pointerOffset i,.Full) := by
   intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
-  simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
-    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,(layout.2.2 i).1,pointerOffset]
+  have evaluate (env : CC.Env)
+      (bound : env.get ___a64_entry = some (header.block,.Tstruct _kprog_arm64_entry CC.noattr)) :
+      CC.doEvalLvalue ge env le before (lhs i) = some (header.block,pointerOffset i,.Full) := by
+    simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
+      CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,(layout.2.2 i).1,pointerOffset]
+  exact evaluate (allocation m).1 header.binding
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerHeaderTailSource
