@@ -21,13 +21,21 @@ theorem callee_lookup : ∃ b,
 theorem unshadowed (m : CC.Mem) :
     (allocation m).1.get _kprog_arm64_program_write_pointer = none :=
   Arm64CiliumCallerMOVAllocation.unshadowed m _kprog_arm64_program_write_pointer
-    (by decide +kernel : _kprog_arm64_program_write_pointer ∉ CC.varNames procedure.fn_vars)
+    (by
+      rw [Arm64CiliumCallerLink.variable_names_source]
+      decide +kernel : _kprog_arm64_program_write_pointer ∉ CC.varNames procedure.fn_vars)
 
+private theorem callee_value_at (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
+    (free : e.get _kprog_arm64_program_write_pointer = none)
+    (symbol : CC.Genv.findSymbol world.genv_genv _kprog_arm64_program_write_pointer = some b) :
+    CC.doEvalExpr world e le memory calleeExpr = some (.Vptr b 0) := by
+  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,free,symbol]
+  rfl
 private theorem callee_value {m : CC.Mem} (le : CC.TempEnv) (memory : CC.Mem) (b : CC.Block)
     (symbol : CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write_pointer = some b) :
-    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) := by
-  simp only [calleeExpr,CC.doEvalExpr,CC.lvalOfVar,unshadowed m,symbol]
-  rfl
+    CC.doEvalExpr ge (allocation m).1 le memory calleeExpr = some (.Vptr b 0) :=
+  callee_value_at ge (allocation m).1 le memory b (unshadowed m) symbol
+
 private theorem function_class :
     CC.Cop.classifyFun (CC.typeof calleeExpr) = .f types CC.tvoid CC.cc_default := rfl
 private theorem callee_type :
@@ -49,10 +57,15 @@ theorem call_ready {m : CC.Mem} (header : Header m) (le : CC.TempEnv)
       CC.Integers.MI.eq,CC.Integers.MI.zero] using function
   have target := callee_value (m := m) (Arm64CiliumCallerSPPreindex.resultEnv le) memory block symbol
   have actuals := Arm64CiliumCallerLinkedSPCall.arguments_value ge header le memory
-  apply internalRun_of_steps
-  all_goals
-    simp only [steps,InternalPath,InternalState,CC.doStep,call_source,function_class,target,
-      actuals,callable,callee_type,ite_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
+  refine .step trivial ?_ (.refl _)
+  rw [call_source]
+  apply CC.Step.call (tyargs := types) (tyres := CC.tvoid)
+    (cconv := CC.cc_default) (vf := .Vptr block 0)
+  · exact function_class
+  · exact CC.doEvalExpr_sound _ _ _ _ _ _ target
+  · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ actuals
+  · exact callable
+  · exact callee_type
 
 /-- Check actual field offsets and composite data in the CURRENT linked layouts. -/
 theorem layout : Arm64PointerWrite.GprLayout ge := by
