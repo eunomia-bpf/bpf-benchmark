@@ -1,0 +1,46 @@
+{
+  "before": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "prog_type": "6",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "6011: (79) r1 = *(u64 *)(r10 -208)"
+  },
+  "after": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "prog_type": "6",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "R2 pointer arithmetic on pkt_end prohibited",
+    "insn": "3019: (0f) r2 += r1",
+    "register_state": "R2=0",
+    "load_error": "refused: service simulator verification failed before native compilation: Permission denied"
+  },
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_131259_535375",
+    "app": "katran",
+    "post": "post-nviD7W",
+    "entry": "balancer_ingress",
+    "status": "generated",
+    "seconds": 15.6,
+    "source_commit": "3349ceb81af6e2ba632d512867e72b932b92643c",
+    "source_diff": " 2 files changed, 33 insertions(+), 6 deletions(-)",
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "3349ceb81af6e2ba632d512867e72b932b92643c",
+    "source_diff_end": " 2 files changed, 33 insertions(+), 6 deletions(-)",
+    "attempt": 2
+  },
+  "objects": {
+    "trusted_x86.proof.o": "0b22964597b5243534fa7c32bc731eca43ae578b8f32e090bafcc2c9ec171282",
+    "trusted_x86.bpf.o": "260bfbb08345cc6b74d0175012d333c556a2095c0b3f116d04e080a9c3a0922b"
+  },
+  "verification_tool": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f"
+}
