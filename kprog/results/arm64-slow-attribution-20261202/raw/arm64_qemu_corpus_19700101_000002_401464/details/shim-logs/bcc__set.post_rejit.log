@@ -1,0 +1,664 @@
+[748.099399 pid=755 tid=755] shim_init pid=755 exe=/usr/local/bin/capable
+[748.099640 pid=758 tid=758] shim_init pid=758 exe=/usr/local/bin/biosnoop
+[748.100368 pid=755 tid=765] socket: listening on /var/run/bpfrejit/shim-755.sock
+[748.100429 pid=758 tid=767] socket: listening on /var/run/bpfrejit/shim-758.sock
+[748.101909 pid=755 tid=755] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.102088 pid=755 tid=755] native-loader skipped feature probe program name= insn_cnt=2
+[748.102192 pid=755 tid=755]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=78
+[748.102326 pid=755 tid=755] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.102401 pid=755 tid=755] native-loader skipped feature probe program name= insn_cnt=2
+[748.102429 pid=755 tid=755]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=79
+[748.102588 pid=761 tid=761] shim_init pid=761 exe=/usr/local/bin/vfsstat
+[748.102858 pid=758 tid=758] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.102991 pid=758 tid=758] native-loader skipped feature probe program name= insn_cnt=2
+[748.103101 pid=758 tid=758]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=80
+[748.103188 pid=758 tid=758] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.103367 pid=758 tid=758] native-loader skipped feature probe program name= insn_cnt=2
+[748.103389 pid=761 tid=772] socket: listening on /var/run/bpfrejit/shim-761.sock
+[748.103472 pid=758 tid=758]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=81
+[748.104986 pid=768 tid=768] shim_init pid=768 exe=/usr/local/bin/opensnoop
+[748.105738 pid=755 tid=755] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=855739953 attach_btf_id=65535 prog_btf_fd=4149747568 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.105751 pid=768 tid=777] socket: listening on /var/run/bpfrejit/shim-768.sock
+[748.105845 pid=755 tid=755] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.105891 pid=755 tid=755]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=82
+[748.105953 pid=755 tid=755] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.106022 pid=755 tid=755]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=63
+[748.106144 pid=755 tid=755] BPF_MAP_CREATE type=1 key_size=8 value_size=8 max_entries=10240 name=start
+[748.106274 pid=755 tid=755]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=64
+[748.106314 pid=755 tid=755] BPF_MAP_CREATE type=8 key_size=4 value_size=4 max_entries=1 name=cgroup_map
+[748.106371 pid=755 tid=755]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=65
+[748.106427 pid=755 tid=755] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=events
+[748.106461 pid=755 tid=755]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=66
+[748.107123 pid=755 tid=755] BPF_MAP_CREATE type=7 key_size=4 value_size=1016 max_entries=1024 name=stackmap
+[748.107337 pid=755 tid=755]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=67
+[748.107499 pid=755 tid=755] BPF_MAP_CREATE type=1 key_size=16 value_size=44 max_entries=10240 name=info
+[748.107793 pid=755 tid=755]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=68
+[748.108195 pid=755 tid=755] BPF_MAP_CREATE type=1 key_size=16 value_size=8 max_entries=10240 name=seen
+[748.108467 pid=755 tid=755]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=69
+[748.108656 pid=755 tid=755] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.108690 pid=755 tid=755]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=70
+[748.108679 pid=761 tid=761] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.108779 pid=758 tid=758] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=1665980781 attach_btf_id=65535 prog_btf_fd=3745525712 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.108975 pid=755 tid=755] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=f24bde511ad423d2 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.109235 pid=761 tid=761] native-loader skipped feature probe program name= insn_cnt=2
+[748.109275 pid=761 tid=761]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=83
+[748.109272 pid=755 tid=755] native-loader skipped feature probe program name= insn_cnt=5
+[748.109332 pid=761 tid=761] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.109372 pid=755 tid=755]   PROG_LOAD -> fd=14 errno=0 kernel_prog_id=84
+[748.109489 pid=755 tid=755] BPF_MAP_CREATE type=2 key_size=4 value_size=16 max_entries=1 name=capable_.rodata
+[748.109500 pid=761 tid=761] native-loader skipped feature probe program name= insn_cnt=2
+[748.109488 pid=758 tid=758] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.109527 pid=768 tid=768] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.109516 pid=755 tid=755]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=71
+[748.109699 pid=761 tid=761]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=86
+[748.109699 pid=755 tid=755] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=capable.kconfig
+[748.109717 pid=758 tid=758]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=85
+[748.109762 pid=755 tid=755]   MAP_CREATE -> fd=14 errno=0 kernel_map_id=72
+[748.109771 pid=758 tid=758] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.109769 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=2
+[748.109843 pid=768 tid=768]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=87
+[748.109867 pid=758 tid=758]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=73
+[748.109875 pid=768 tid=768] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.109970 pid=758 tid=758] BPF_MAP_CREATE type=8 key_size=4 value_size=4 max_entries=1 name=cgroup_map
+[748.109969 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=2
+[748.110052 pid=768 tid=768]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=88
+[748.110242 pid=758 tid=758]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=74
+[748.110262 pid=758 tid=758] BPF_MAP_CREATE type=1 key_size=8 value_size=20 max_entries=10240 name=infobyreq
+[748.110478 pid=758 tid=758]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=75
+[748.110520 pid=758 tid=758] BPF_MAP_CREATE type=1 key_size=8 value_size=24 max_entries=10240 name=start
+[748.110731 pid=758 tid=758]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=76
+[748.110849 pid=755 tid=755] BPF_PROG_LOAD type=2 (kprobe) name=kprobe__cap_cap insn_cnt=38 hash=4296331b8283033c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.110933 pid=758 tid=758] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=events
+[748.111043 pid=758 tid=758]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=77
+[748.111088 pid=758 tid=758] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.111115 pid=758 tid=758]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=78
+[748.111195 pid=758 tid=758] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=be83cd95099a1830 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.111309 pid=758 tid=758] native-loader skipped feature probe program name= insn_cnt=5
+[748.111506 pid=758 tid=758]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=90
+[748.111641 pid=758 tid=758] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=biosnoop.rodata
+[748.111716 pid=758 tid=758]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=79
+[748.111706 pid=773 tid=773] shim_init pid=773 exe=/usr/local/bin/syscount
+[748.111904 pid=758 tid=758] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=biosnoo.kconfig
+[748.111964 pid=758 tid=758]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=80
+[748.112741 pid=773 tid=783] socket: listening on /var/run/bpfrejit/shim-773.sock
+[748.113091 pid=761 tid=761] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=3207410110 attach_btf_id=65535 prog_btf_fd=3953493440 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.113186 pid=761 tid=761] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.113269 pid=761 tid=761]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=91
+[748.113304 pid=761 tid=761] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.113369 pid=761 tid=761]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=81
+[748.113392 pid=768 tid=768] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2918546912 attach_btf_id=65535 prog_btf_fd=3869353136 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.113482 pid=768 tid=768] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.113466 pid=761 tid=761] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.113570 pid=768 tid=768]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=92
+[748.113567 pid=761 tid=761]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=82
+[748.113632 pid=768 tid=768] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.113647 pid=761 tid=761] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=06ffeef05d7e610c license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.113705 pid=768 tid=768]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=83
+[748.113756 pid=761 tid=761] native-loader skipped feature probe program name= insn_cnt=5
+[748.113848 pid=768 tid=768] BPF_MAP_CREATE type=1 key_size=4 value_size=16 max_entries=10240 name=start
+[748.113887 pid=761 tid=761]   PROG_LOAD -> fd=8 errno=0 kernel_prog_id=93
+[748.113927 pid=761 tid=761] BPF_MAP_CREATE type=2 key_size=4 value_size=40 max_entries=1 name=vfsstat_.bss
+[748.114000 pid=761 tid=761]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=84
+[748.114011 pid=768 tid=768]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=85
+[748.114251 pid=768 tid=768] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=events
+[748.114320 pid=768 tid=768]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=86
+[748.114354 pid=768 tid=768] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.114384 pid=768 tid=768]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=87
+[748.114427 pid=768 tid=768] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=918b4f57cc8f3b1e license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.114515 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=5
+[748.114609 pid=768 tid=768]   PROG_LOAD -> fd=10 errno=0 kernel_prog_id=94
+[748.114718 pid=768 tid=768] BPF_MAP_CREATE type=2 key_size=4 value_size=13 max_entries=1 name=opensnoo.rodata
+[748.114777 pid=768 tid=768]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=88
+[748.114766 pid=761 tid=761] BPF_PROG_LOAD type=26 (tracing) name=fentry_vfs_read insn_cnt=6 hash=ca9822ef332acdf2 license=GPL expected_attach=24 attach_btf_id=120602 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.117097 pid=778 tid=778] shim_init pid=778 exe=/usr/local/bin/tcpconnect
+[748.118450 pid=768 tid=768] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.118387 pid=784 tid=784] shim_init pid=784 exe=/usr/bin/dash
+[748.118505 pid=781 tid=781] shim_init pid=781 exe=/usr/local/bin/tcplife
+[748.118665 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=6
+[748.118782 pid=778 tid=789] socket: listening on /var/run/bpfrejit/shim-778.sock
+[748.118776 pid=768 tid=768]   PROG_LOAD -> fd=10 errno=0 kernel_prog_id=96
+[748.118861 pid=768 tid=768] BPF_PROG_LOAD type=5 (tracepoint) name=tracepoint__sys insn_cnt=46 hash=67e42c98e01a90ee license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.118941 pid=781 tid=793] socket: listening on /var/run/bpfrejit/shim-781.sock
+[748.118962 pid=784 tid=791] socket: listening on /var/run/bpfrejit/shim-784.sock
+[748.119636 pid=755 tid=765] socket: cmd=list_progs len=22
+[748.120975 pid=778 tid=778] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121055 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=2
+[748.121120 pid=778 tid=778]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=98
+[748.121229 pid=778 tid=778] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121288 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=2
+[748.121353 pid=778 tid=778]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=99
+[748.121574 pid=758 tid=758] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121732 pid=758 tid=758] native-loader skipped feature probe program name= insn_cnt=6
+[748.121747 pid=781 tid=781] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121756 pid=758 tid=758]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=100
+[748.121786 pid=758 tid=758] BPF_PROG_LOAD type=2 (kprobe) name=blk_account_io_ insn_cnt=31 hash=a75d28b2af11481f license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121853 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=2
+[748.121910 pid=781 tid=781]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=101
+[748.121943 pid=781 tid=781] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.121991 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=2
+[748.122020 pid=781 tid=781]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=103
+[748.123584 pid=787 tid=787] shim_init pid=787 exe=/usr/local/bin/runqlat
+[748.124348 pid=773 tid=773] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.124462 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=2
+[748.124512 pid=773 tid=773]   PROG_LOAD -> fd=4 errno=0 kernel_prog_id=104
+[748.124585 pid=773 tid=773] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.124638 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=2
+[748.124673 pid=773 tid=773]   PROG_LOAD -> fd=4 errno=0 kernel_prog_id=105
+[748.124925 pid=778 tid=778] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2459747686 attach_btf_id=65535 prog_btf_fd=3314517056 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.125018 pid=778 tid=778] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.125047 pid=778 tid=778]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=106
+[748.125099 pid=778 tid=778] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.125123 pid=778 tid=778]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=89
+[748.125203 pid=778 tid=778] BPF_MAP_CREATE type=1 key_size=4 value_size=8 max_entries=8192 name=sockets
+[748.125209 pid=781 tid=781] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=2195577992 attach_btf_id=65535 prog_btf_fd=3837655680 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.125302 pid=781 tid=781] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.125331 pid=778 tid=778]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=90
+[748.125337 pid=781 tid=781]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=107
+[748.125359 pid=781 tid=781] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.125357 pid=778 tid=778] BPF_MAP_CREATE type=1 key_size=12 value_size=8 max_entries=8192 name=ipv4_count
+[748.125409 pid=781 tid=781]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=91
+[748.125480 pid=778 tid=778]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=92
+[748.125493 pid=787 tid=797] socket: listening on /var/run/bpfrejit/shim-787.sock
+[748.125513 pid=781 tid=781] BPF_MAP_CREATE type=1 key_size=8 value_size=8 max_entries=10240 name=birth
+[748.125543 pid=778 tid=778] BPF_MAP_CREATE type=1 key_size=36 value_size=8 max_entries=8192 name=ipv6_count
+[748.125641 pid=781 tid=781]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=94
+[748.125656 pid=778 tid=778]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=93
+[748.125671 pid=781 tid=781] BPF_MAP_CREATE type=1 key_size=8 value_size=20 max_entries=10240 name=idents
+[748.125740 pid=778 tid=778] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=events
+[748.125765 pid=778 tid=778]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=95
+[748.125787 pid=778 tid=778] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.125797 pid=781 tid=781]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=96
+[748.125809 pid=778 tid=778]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=97
+[748.125840 pid=778 tid=778] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=be83cd95099a1830 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.125882 pid=781 tid=781] BPF_MAP_CREATE type=4 key_size=4 value_size=4 max_entries=4 name=events
+[748.125895 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=5
+[748.125903 pid=781 tid=781]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=98
+[748.125921 pid=781 tid=781] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.125948 pid=781 tid=781]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=99
+[748.125976 pid=781 tid=781] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=f2f24c65389bee75 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.125999 pid=778 tid=778]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=108
+[748.126027 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=5
+[748.126035 pid=778 tid=778] BPF_MAP_CREATE type=2 key_size=4 value_size=280 max_entries=1 name=tcpconne.rodata
+[748.126077 pid=778 tid=778]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=100
+[748.126088 pid=781 tid=781]   PROG_LOAD -> fd=11 errno=0 kernel_prog_id=109
+[748.126109 pid=778 tid=778] BPF_MAP_CREATE type=2 key_size=4 value_size=8 max_entries=1 name=tcpconne.bss
+[748.126108 pid=781 tid=781] BPF_MAP_CREATE type=2 key_size=4 value_size=4106 max_entries=1 name=tcplife_.rodata
+[748.126130 pid=778 tid=778]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=102
+[748.126129 pid=781 tid=781]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=101
+[748.127566 pid=781 tid=781] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.127631 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=6
+[748.127664 pid=781 tid=781]   PROG_LOAD -> fd=11 errno=0 kernel_prog_id=110
+[748.127699 pid=781 tid=781] BPF_PROG_LOAD type=5 (tracepoint) name=inet_sock_set_s insn_cnt=309 hash=8e43f6c8f4b557f0 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.127716 pid=778 tid=778] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.127787 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=6
+[748.127811 pid=778 tid=778]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=111
+[748.127846 pid=778 tid=778] BPF_PROG_LOAD type=2 (kprobe) name=tcp_v4_connect insn_cnt=32 hash=d33225fb12e8d56a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.129499 pid=773 tid=773] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=366881591 attach_btf_id=65535 prog_btf_fd=3323309056 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.129596 pid=773 tid=773] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.129756 pid=773 tid=773]   PROG_LOAD -> fd=5 errno=0 kernel_prog_id=114
+[748.129781 pid=773 tid=773] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.129860 pid=773 tid=773]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=103
+[748.130109 pid=773 tid=773] BPF_MAP_CREATE type=8 key_size=4 value_size=4 max_entries=1 name=cgroup_map
+[748.130155 pid=773 tid=773]   MAP_CREATE -> fd=5 errno=0 kernel_map_id=104
+[748.130170 pid=773 tid=773] BPF_MAP_CREATE type=1 key_size=4 value_size=8 max_entries=8192 name=start
+[748.130412 pid=773 tid=773]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=105
+[748.130490 pid=773 tid=773] BPF_MAP_CREATE type=1 key_size=4 value_size=32 max_entries=8192 name=data
+[748.130623 pid=773 tid=773]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=106
+[748.130731 pid=773 tid=773] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.130801 pid=773 tid=773]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=107
+[748.130840 pid=773 tid=773] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=f2f24c65389bee75 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.130895 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=5
+[748.130963 pid=773 tid=773]   PROG_LOAD -> fd=11 errno=0 kernel_prog_id=115
+[748.130987 pid=773 tid=773] BPF_MAP_CREATE type=2 key_size=4 value_size=48 max_entries=1 name=syscount.rodata
+[748.131013 pid=773 tid=773]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=108
+[748.132547 pid=787 tid=787] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=39f82ae52884c235 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.132642 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=2
+[748.132678 pid=787 tid=787]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=116
+[748.132716 pid=787 tid=787] BPF_PROG_LOAD type=26 (tracing) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=23 attach_btf_id=72433 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.132770 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=2
+[748.132795 pid=787 tid=787]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=117
+[748.132887 pid=787 tid=787] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.132925 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=2
+[748.132947 pid=787 tid=787]   PROG_LOAD -> fd=6 errno=0 kernel_prog_id=118
+[748.133377 pid=773 tid=773] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.133475 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=6
+[748.133526 pid=773 tid=773]   PROG_LOAD -> fd=11 errno=0 kernel_prog_id=119
+[748.133589 pid=773 tid=773] BPF_PROG_LOAD type=5 (tracepoint) name=sys_enter insn_cnt=31 hash=97c37ea0b3953914 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=4 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.135525 pid=787 tid=787] BPF_PROG_LOAD type=1 (socket_filter) name=libbpf_nametest insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=1293986465 attach_btf_id=65535 prog_btf_fd=3920083968 attach_btf_obj_fd=44 attach_prog_fd=44
+[748.135611 pid=787 tid=787] native-loader skipped feature probe program name=libbpf_nametest insn_cnt=2
+[748.135640 pid=787 tid=787]   PROG_LOAD -> fd=7 errno=0 kernel_prog_id=121
+[748.135674 pid=787 tid=787] BPF_MAP_CREATE type=2 key_size=4 value_size=4 max_entries=1 name=libbpf_mmap
+[748.135709 pid=787 tid=787]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=109
+[748.135813 pid=787 tid=787] BPF_MAP_CREATE type=8 key_size=4 value_size=4 max_entries=1 name=cgroup_map
+[748.135849 pid=787 tid=787]   MAP_CREATE -> fd=7 errno=0 kernel_map_id=110
+[748.135892 pid=787 tid=787] BPF_MAP_CREATE type=1 key_size=4 value_size=8 max_entries=10240 name=start
+[748.136003 pid=787 tid=787]   MAP_CREATE -> fd=8 errno=0 kernel_map_id=111
+[748.136079 pid=787 tid=787] BPF_MAP_CREATE type=1 key_size=4 value_size=120 max_entries=10240 name=hists
+[748.136230 pid=787 tid=787]   MAP_CREATE -> fd=9 errno=0 kernel_map_id=112
+[748.136267 pid=787 tid=787] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_global
+[748.136306 pid=787 tid=787]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=113
+[748.136342 pid=787 tid=787] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=5 hash=f2f24c65389bee75 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.136402 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=5
+[748.136474 pid=787 tid=787]   PROG_LOAD -> fd=11 errno=0 kernel_prog_id=122
+[748.136615 pid=787 tid=787] BPF_MAP_CREATE type=2 key_size=4 value_size=12 max_entries=1 name=runqlat_.rodata
+[748.136979 pid=787 tid=787]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=114
+[748.137137 pid=787 tid=787] BPF_MAP_CREATE type=2 key_size=4 value_size=120 max_entries=1 name=runqlat_.bss
+[748.137184 pid=787 tid=787]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=115
+[748.140497 pid=787 tid=787] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=6 hash=7e4864ff1af3e9d4 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.140713 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=6
+[748.140868 pid=787 tid=787]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=123
+[748.141108 pid=787 tid=787] BPF_PROG_LOAD type=26 (tracing) name=sched_wakeup insn_cnt=32 hash=1f018b2e339a7091 license=GPL expected_attach=23 attach_btf_id=72433 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.321001 pid=761 tid=761] native-loader jit-info original fd=8 id=95 type=26 name=fentry_vfs_read tag=8aac7fd4c2e97bf7 jited_len=80 xlated_len=48 nr_jited_ksyms=1 ksym0=0xffff8000835d6708 ksym1=0x0
+[748.321088 pid=761 tid=761] native-loader jit-info native fd=12 id=125 type=26 name=fentry_vfs_read tag=59f4a931744dcdc6 jited_len=144 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d588c ksym1=0x0
+[748.321140 pid=761 tid=761] native-loader replaced prog=fentry_vfs_read original_fd=8 native_fd=12 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_761_ca9822ef332acdf2.bpf
+[748.321224 pid=761 tid=761]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=125
+[748.321709 pid=761 tid=761] BPF_PROG_LOAD type=26 (tracing) name=fentry_vfs_writ insn_cnt=6 hash=d0c2d468d90e10ba license=GPL expected_attach=24 attach_btf_id=120622 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.338916 pid=761 tid=761] native-loader jit-info original fd=8 id=126 type=26 name=fentry_vfs_writ tag=ce6b1d10515738d0 jited_len=88 xlated_len=48 nr_jited_ksyms=1 ksym0=0xffff8000835d5a18 ksym1=0x0
+[748.339022 pid=761 tid=761] native-loader jit-info native fd=14 id=127 type=26 name=fentry_vfs_writ tag=59f4a931744dcdc6 jited_len=152 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d5a94 ksym1=0x0
+[748.339086 pid=761 tid=761] native-loader replaced prog=fentry_vfs_writ original_fd=8 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_761_d0c2d468d90e10ba.bpf
+[748.339151 pid=761 tid=761]   PROG_LOAD -> fd=14 errno=0 kernel_prog_id=127
+[748.339596 pid=761 tid=761] BPF_PROG_LOAD type=26 (tracing) name=fentry_vfs_fsyn insn_cnt=6 hash=cc6d44cf3357ea62 license=GPL expected_attach=24 attach_btf_id=120568 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.352496 pid=761 tid=761] native-loader jit-info original fd=8 id=128 type=26 name=fentry_vfs_fsyn tag=4153521805e1f9e0 jited_len=88 xlated_len=48 nr_jited_ksyms=1 ksym0=0xffff8000835d5c18 ksym1=0x0
+[748.352569 pid=761 tid=761] native-loader jit-info native fd=16 id=129 type=26 name=fentry_vfs_fsyn tag=59f4a931744dcdc6 jited_len=152 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d5cb0 ksym1=0x0
+[748.352626 pid=761 tid=761] native-loader replaced prog=fentry_vfs_fsyn original_fd=8 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_761_cc6d44cf3357ea62.bpf
+[748.352696 pid=761 tid=761]   PROG_LOAD -> fd=16 errno=0 kernel_prog_id=129
+[748.353126 pid=761 tid=761] BPF_PROG_LOAD type=26 (tracing) name=fentry_vfs_open insn_cnt=6 hash=c826085eb7cf6f2a license=GPL expected_attach=24 attach_btf_id=120592 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.364354 pid=761 tid=761] native-loader jit-info original fd=8 id=130 type=26 name=fentry_vfs_open tag=88848b4f70304f6c jited_len=88 xlated_len=48 nr_jited_ksyms=1 ksym0=0xffff8000835d5f50 ksym1=0x0
+[748.364413 pid=761 tid=761] native-loader jit-info native fd=18 id=131 type=26 name=fentry_vfs_open tag=59f4a931744dcdc6 jited_len=152 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d65a8 ksym1=0x0
+[748.364448 pid=761 tid=761] native-loader replaced prog=fentry_vfs_open original_fd=8 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_761_c826085eb7cf6f2a.bpf
+[748.364538 pid=761 tid=761]   PROG_LOAD -> fd=18 errno=0 kernel_prog_id=131
+[748.364994 pid=761 tid=761] BPF_PROG_LOAD type=26 (tracing) name=fentry_vfs_crea insn_cnt=6 hash=8656aae1a3bb4f12 license=GPL expected_attach=24 attach_btf_id=120553 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.375508 pid=761 tid=761] native-loader jit-info original fd=8 id=132 type=26 name=fentry_vfs_crea tag=31fa7fcc5d9b6166 jited_len=88 xlated_len=48 nr_jited_ksyms=1 ksym0=0xffff8000835d5fd8 ksym1=0x0
+[748.375561 pid=761 tid=761] native-loader jit-info native fd=20 id=133 type=26 name=fentry_vfs_crea tag=59f4a931744dcdc6 jited_len=152 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d6994 ksym1=0x0
+[748.375588 pid=761 tid=761] native-loader replaced prog=fentry_vfs_crea original_fd=8 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_761_8656aae1a3bb4f12.bpf
+[748.375646 pid=761 tid=761]   PROG_LOAD -> fd=20 errno=0 kernel_prog_id=133
+[748.376221 pid=761 tid=761] BPF_LINK_CREATE prog_fd=12 target_fd=0 attach_type=24 flags=0
+[748.376597 pid=761 tid=761]   LINK_CREATE -> fd=8 errno=0 kernel_link_id=24
+[748.376632 pid=761 tid=761] BPF_LINK_CREATE prog_fd=14 target_fd=0 attach_type=24 flags=0
+[748.376977 pid=761 tid=761]   LINK_CREATE -> fd=17 errno=0 kernel_link_id=25
+[748.377109 pid=761 tid=761] BPF_LINK_CREATE prog_fd=16 target_fd=0 attach_type=24 flags=0
+[748.377687 pid=761 tid=761]   LINK_CREATE -> fd=19 errno=0 kernel_link_id=26
+[748.377831 pid=761 tid=761] BPF_LINK_CREATE prog_fd=18 target_fd=0 attach_type=24 flags=0
+[748.378358 pid=761 tid=761]   LINK_CREATE -> fd=21 errno=0 kernel_link_id=27
+[748.378494 pid=761 tid=761] BPF_LINK_CREATE prog_fd=20 target_fd=0 attach_type=24 flags=0
+[748.379027 pid=761 tid=761]   LINK_CREATE -> fd=22 errno=0 kernel_link_id=28
+[748.596057 pid=768 tid=768] native-loader jit-info original fd=10 id=97 type=5 name=tracepoint__sys tag=faeb442ee60dc635 jited_len=224 xlated_len=240 nr_jited_ksyms=1 ksym0=0xffff8000835d6868 ksym1=0x0
+[748.596125 pid=768 tid=768] native-loader jit-info native fd=14 id=134 type=5 name=tracepoint__sys tag=59f4a931744dcdc6 jited_len=216 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d701c ksym1=0x0
+[748.596161 pid=768 tid=768] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=14 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_768_67e42c98e01a90ee.bpf
+[748.596245 pid=768 tid=768]   PROG_LOAD -> fd=14 errno=0 kernel_prog_id=134
+[748.596273 pid=768 tid=768] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[748.596300 pid=768 tid=768]   MAP_CREATE -> fd=10 errno=0 kernel_map_id=116
+[748.596331 pid=768 tid=768] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.596401 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=2
+[748.596431 pid=768 tid=768]   PROG_LOAD -> fd=12 errno=0 kernel_prog_id=135
+[748.596482 pid=768 tid=768] BPF_PROG_LOAD type=5 (tracepoint) name=tracepoint__sys insn_cnt=102 hash=3ee7b67cec664f61 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.913224 pid=758 tid=758] native-loader jit-info original fd=13 id=102 type=2 name=blk_account_io_ tag=320f9ff613eee326 jited_len=192 xlated_len=200 nr_jited_ksyms=1 ksym0=0xffff8000835d6bf0 ksym1=0x0
+[748.913297 pid=758 tid=758] native-loader jit-info native fd=18 id=137 type=2 name=blk_account_io_ tag=59f4a931744dcdc6 jited_len=240 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d7ec8 ksym1=0x0
+[748.913423 pid=758 tid=758] native-loader replaced prog=blk_account_io_ original_fd=13 native_fd=18 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_758_a75d28b2af11481f.bpf
+[748.913520 pid=758 tid=758]   PROG_LOAD -> fd=18 errno=0 kernel_prog_id=137
+[748.913566 pid=758 tid=758] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[748.913621 pid=758 tid=758]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=117
+[748.913789 pid=758 tid=758] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[748.913859 pid=758 tid=758] native-loader skipped feature probe program name= insn_cnt=2
+[748.914008 pid=758 tid=758]   PROG_LOAD -> fd=15 errno=0 kernel_prog_id=138
+[748.914156 pid=758 tid=758] BPF_PROG_LOAD type=26 (tracing) name=block_rq_insert insn_cnt=165 hash=7a3cc784f2afd7b0 license=GPL expected_attach=23 attach_btf_id=71737 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[749.272433 pid=781 tid=781] native-loader jit-info original fd=11 id=113 type=5 name=inet_sock_set_s tag=7cdf701b320f8e4e jited_len=1448 xlated_len=2240 nr_jited_ksyms=1 ksym0=0xffff8000835d7310 ksym1=0x0
+[749.272512 pid=781 tid=781] native-loader jit-info native fd=16 id=140 type=5 name=inet_sock_set_s tag=59f4a931744dcdc6 jited_len=1208 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d8414 ksym1=0x0
+[749.272560 pid=781 tid=781] native-loader replaced prog=inet_sock_set_s original_fd=11 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_781_8e43f6c8f4b557f0.bpf
+[749.272635 pid=781 tid=781]   PROG_LOAD -> fd=16 errno=0 kernel_prog_id=140
+[749.272657 pid=781 tid=781] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[749.272707 pid=781 tid=781]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=118
+[749.272751 pid=781 tid=781] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[749.272820 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=2
+[749.272856 pid=781 tid=781]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=141
+[749.273368 pid=781 tid=781] perf_event_open type=2 config=2099 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=11 errno=0
+[749.273401 pid=781 tid=781] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[749.273462 pid=781 tid=781] native-loader skipped feature probe program name= insn_cnt=2
+[749.273484 pid=781 tid=781]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=142
+[749.273505 pid=781 tid=781] BPF_LINK_CREATE prog_fd=13 target_fd=4294967295 attach_type=41 flags=0
+[749.273531 pid=781 tid=781]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[749.273555 pid=781 tid=781] BPF_LINK_CREATE prog_fd=16 target_fd=11 attach_type=41 flags=0
+[749.273595 pid=781 tid=781] BPF_TASK_FD_QUERY target_fd=11 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=140 probe_offset=0 probe_addr=0 symbol=inet_sock_set_state
+[749.273625 pid=781 tid=781]   LINK_CREATE -> fd=13 errno=0 kernel_link_id=29
+[749.273646 pid=781 tid=781] PERF_EVENT_IOC_ENABLE event_fd=11
+[749.273740 pid=781 tid=781] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=15 errno=0
+[749.273774 pid=781 tid=781] PERF_EVENT_IOC_ENABLE event_fd=15
+[749.273807 pid=781 tid=781] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=17 errno=0
+[749.273834 pid=781 tid=781] PERF_EVENT_IOC_ENABLE event_fd=17
+[749.273872 pid=781 tid=781] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=18 errno=0
+[749.273902 pid=781 tid=781] PERF_EVENT_IOC_ENABLE event_fd=18
+[749.273936 pid=781 tid=781] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=19 errno=0
+[749.273969 pid=781 tid=781] PERF_EVENT_IOC_ENABLE event_fd=19
+[749.762513 pid=778 tid=778] native-loader jit-info original fd=13 id=112 type=2 name=tcp_v4_connect tag=b0191210a7681449 jited_len=184 xlated_len=184 nr_jited_ksyms=1 ksym0=0xffff8000835d7210 ksym1=0x0
+[749.762592 pid=778 tid=778] native-loader jit-info native fd=19 id=143 type=2 name=tcp_v4_connect tag=59f4a931744dcdc6 jited_len=224 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d8b4c ksym1=0x0
+[749.762641 pid=778 tid=778] native-loader replaced prog=tcp_v4_connect original_fd=13 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_778_d33225fb12e8d56a.bpf
+[749.762711 pid=778 tid=778]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=143
+[749.762751 pid=778 tid=778] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[749.762784 pid=778 tid=778]   MAP_CREATE -> fd=13 errno=0 kernel_map_id=119
+[749.762818 pid=778 tid=778] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[749.762872 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=2
+[749.762898 pid=778 tid=778]   PROG_LOAD -> fd=15 errno=0 kernel_prog_id=144
+[749.762955 pid=778 tid=778] BPF_PROG_LOAD type=2 (kprobe) name=tcp_v4_connect_ insn_cnt=167 hash=b43c9df4a293deca license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.062776 pid=755 tid=755] native-loader jit-info original fd=15 id=89 type=2 name=kprobe__cap_cap tag=847f8f82e396f0ac jited_len=224 xlated_len=232 nr_jited_ksyms=1 ksym0=0xffff8000835d5e30 ksym1=0x0
+[750.062824 pid=755 tid=755] native-loader jit-info native fd=22 id=146 type=2 name=kprobe__cap_cap tag=59f4a931744dcdc6 jited_len=232 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d8fd8 ksym1=0x0
+[750.062858 pid=755 tid=755] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_755_4296331b8283033c.bpf
+[750.062950 pid=755 tid=755]   PROG_LOAD -> fd=22 errno=0 kernel_prog_id=146
+[750.062981 pid=755 tid=755] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[750.063031 pid=755 tid=755]   MAP_CREATE -> fd=17 errno=0 kernel_map_id=120
+[750.063112 pid=755 tid=755] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.063164 pid=755 tid=755] native-loader skipped feature probe program name= insn_cnt=2
+[750.063192 pid=755 tid=755]   PROG_LOAD -> fd=15 errno=0 kernel_prog_id=147
+[750.063250 pid=755 tid=755] BPF_PROG_LOAD type=2 (kprobe) name=kprobe__cap_cap insn_cnt=142 hash=d39d401afed1ff8b license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.264772 pid=755 tid=765] socket: cmd=list_progs len=22
+[750.348541 pid=787 tid=787] native-loader jit-info original fd=12 id=124 type=26 name=sched_wakeup tag=ee6ac51a86a93ae8 jited_len=192 xlated_len=184 nr_jited_ksyms=1 ksym0=0xffff8000835d8098 ksym1=0x0
+[750.348680 pid=787 tid=787] native-loader jit-info native fd=17 id=149 type=26 name=sched_wakeup tag=59f4a931744dcdc6 jited_len=216 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d93cc ksym1=0x0
+[750.348835 pid=787 tid=787] native-loader replaced prog=sched_wakeup original_fd=12 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_787_1f018b2e339a7091.bpf
+[750.348930 pid=787 tid=787]   PROG_LOAD -> fd=17 errno=0 kernel_prog_id=149
+[750.348963 pid=787 tid=787] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[750.349018 pid=787 tid=787]   MAP_CREATE -> fd=12 errno=0 kernel_map_id=121
+[750.349048 pid=787 tid=787] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.349100 pid=787 tid=787] native-loader skipped feature probe program name= insn_cnt=2
+[750.349128 pid=787 tid=787]   PROG_LOAD -> fd=14 errno=0 kernel_prog_id=150
+[750.349291 pid=787 tid=787] BPF_PROG_LOAD type=26 (tracing) name=sched_wakeup_ne insn_cnt=32 hash=1f018b2e339a7091 license=GPL expected_attach=23 attach_btf_id=72434 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.608001 pid=773 tid=773] native-loader jit-info original fd=11 id=120 type=5 name=sys_enter tag=b384d88950b7bbb9 jited_len=176 xlated_len=168 nr_jited_ksyms=1 ksym0=0xffff8000835d7dc8 ksym1=0x0
+[750.608053 pid=773 tid=773] native-loader jit-info native fd=15 id=152 type=5 name=sys_enter tag=59f4a931744dcdc6 jited_len=224 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d9694 ksym1=0x0
+[750.608082 pid=773 tid=773] native-loader replaced prog=sys_enter original_fd=11 native_fd=15 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_773_97c37ea0b3953914.bpf
+[750.608161 pid=773 tid=773]   PROG_LOAD -> fd=15 errno=0 kernel_prog_id=152
+[750.608192 pid=773 tid=773] BPF_MAP_CREATE type=2 key_size=4 value_size=32 max_entries=1 name=libbpf_det_bind
+[750.608236 pid=773 tid=773]   MAP_CREATE -> fd=11 errno=0 kernel_map_id=122
+[750.608272 pid=773 tid=773] BPF_PROG_LOAD type=1 (socket_filter) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.608332 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=2
+[750.608354 pid=773 tid=773]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=153
+[750.608399 pid=773 tid=773] BPF_PROG_LOAD type=5 (tracepoint) name=sys_exit insn_cnt=116 hash=361d6fbba2dd7f95 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=4 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.832665 pid=768 tid=768] native-loader jit-info original fd=10 id=136 type=5 name=tracepoint__sys tag=ae739a47b4daed15 jited_len=552 xlated_len=792 nr_jited_ksyms=1 ksym0=0xffff8000835d7b10 ksym1=0x0
+[750.832726 pid=768 tid=768] native-loader jit-info native fd=16 id=155 type=5 name=tracepoint__sys tag=59f4a931744dcdc6 jited_len=488 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d9ad0 ksym1=0x0
+[750.832783 pid=768 tid=768] native-loader replaced prog=tracepoint__sys original_fd=10 native_fd=16 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_768_3ee7b67cec664f61.bpf
+[750.832871 pid=768 tid=768]   PROG_LOAD -> fd=16 errno=0 kernel_prog_id=155
+[750.833515 pid=768 tid=768] perf_event_open type=2 config=668 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=10 errno=0
+[750.833558 pid=768 tid=768] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[750.833641 pid=768 tid=768] native-loader skipped feature probe program name= insn_cnt=2
+[750.833672 pid=768 tid=768]   PROG_LOAD -> fd=13 errno=0 kernel_prog_id=156
+[750.833703 pid=768 tid=768] BPF_LINK_CREATE prog_fd=13 target_fd=4294967295 attach_type=41 flags=0
+[750.833731 pid=768 tid=768]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[750.833753 pid=768 tid=768] BPF_LINK_CREATE prog_fd=14 target_fd=10 attach_type=41 flags=0
+[750.833789 pid=768 tid=768] BPF_TASK_FD_QUERY target_fd=10 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=134 probe_offset=0 probe_addr=0 symbol=sys_enter_openat
+[750.833820 pid=768 tid=768]   LINK_CREATE -> fd=13 errno=0 kernel_link_id=30
+[750.833857 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=10
+[750.834034 pid=768 tid=768] perf_event_open type=2 config=667 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=15 errno=0
+[750.834081 pid=768 tid=768] BPF_LINK_CREATE prog_fd=16 target_fd=15 attach_type=41 flags=0
+[750.834105 pid=768 tid=768] BPF_TASK_FD_QUERY target_fd=15 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=155 probe_offset=0 probe_addr=0 symbol=sys_exit_openat
+[750.834154 pid=768 tid=768]   LINK_CREATE -> fd=17 errno=0 kernel_link_id=31
+[750.834181 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=15
+[750.834245 pid=768 tid=768] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=19 errno=0
+[750.834314 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=19
+[750.834377 pid=768 tid=768] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=20 errno=0
+[750.834450 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=20
+[750.834479 pid=768 tid=768] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=21 errno=0
+[750.834514 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=21
+[750.834547 pid=768 tid=768] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=22 errno=0
+[750.834624 pid=768 tid=768] PERF_EVENT_IOC_ENABLE event_fd=22
+[751.140479 pid=758 tid=758] native-loader jit-info original fd=13 id=139 type=26 name=block_rq_insert tag=05b8822023cd42b7 jited_len=472 xlated_len=648 nr_jited_ksyms=1 ksym0=0xffff8000835d81a8 ksym1=0x0
+[751.140555 pid=758 tid=758] native-loader jit-info native fd=22 id=157 type=26 name=block_rq_insert tag=59f4a931744dcdc6 jited_len=600 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835d9dd4 ksym1=0x0
+[751.140630 pid=758 tid=758] native-loader replaced prog=block_rq_insert original_fd=13 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_758_7a3cc784f2afd7b0.bpf
+[751.140734 pid=758 tid=758]   PROG_LOAD -> fd=22 errno=0 kernel_prog_id=157
+[751.140908 pid=758 tid=758] BPF_PROG_LOAD type=26 (tracing) name=block_rq_issue insn_cnt=117 hash=bcc1df550d6af5d3 license=GPL expected_attach=23 attach_btf_id=71738 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[751.444527 pid=778 tid=778] native-loader jit-info original fd=13 id=145 type=2 name=tcp_v4_connect_ tag=031117d210db70ba jited_len=552 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835d8d10 ksym1=0x0
+[751.444634 pid=778 tid=778] native-loader jit-info native fd=20 id=159 type=2 name=tcp_v4_connect_ tag=59f4a931744dcdc6 jited_len=504 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835da4d0 ksym1=0x0
+[751.444690 pid=778 tid=778] native-loader replaced prog=tcp_v4_connect_ original_fd=13 native_fd=20 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_778_b43c9df4a293deca.bpf
+[751.444860 pid=778 tid=778]   PROG_LOAD -> fd=20 errno=0 kernel_prog_id=159
+[751.444912 pid=778 tid=778] BPF_PROG_LOAD type=2 (kprobe) name=tcp_v6_connect insn_cnt=32 hash=d33225fb12e8d56a license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[751.725395 pid=755 tid=755] native-loader jit-info original fd=15 id=148 type=2 name=kprobe__cap_cap tag=9c4de5389bc4f20c jited_len=464 xlated_len=616 nr_jited_ksyms=1 ksym0=0xffff8000835d9188 ksym1=0x0
+[751.725442 pid=755 tid=755] native-loader jit-info native fd=23 id=161 type=2 name=kprobe__cap_cap tag=59f4a931744dcdc6 jited_len=456 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835da924 ksym1=0x0
+[751.725487 pid=755 tid=755] native-loader replaced prog=kprobe__cap_cap original_fd=15 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_755_d39d401afed1ff8b.bpf
+[751.725586 pid=755 tid=755]   PROG_LOAD -> fd=23 errno=0 kernel_prog_id=161
+[751.765163 pid=755 tid=755] perf_event_open type=8 config=0 config1=187651413786576 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=cap_capable kprobe_addr=0 -> fd=15 errno=0
+[751.765221 pid=755 tid=755] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[751.765332 pid=755 tid=755] native-loader skipped feature probe program name= insn_cnt=2
+[751.765380 pid=755 tid=755]   PROG_LOAD -> fd=18 errno=0 kernel_prog_id=162
+[751.765415 pid=755 tid=755] BPF_LINK_CREATE prog_fd=18 target_fd=4294967295 attach_type=41 flags=0
+[751.765460 pid=755 tid=755]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[751.765492 pid=755 tid=755] BPF_LINK_CREATE prog_fd=22 target_fd=15 attach_type=41 flags=0
+[751.765539 pid=755 tid=755] BPF_TASK_FD_QUERY target_fd=15 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=146 probe_offset=0 probe_addr=18446603338376952760 symbol=cap_capable
+[751.765563 pid=755 tid=755]   LINK_CREATE -> fd=18 errno=0 kernel_link_id=32
+[751.765588 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=15
+[751.765701 pid=755 tid=755] perf_event_open type=8 config=1 config1=187651413635648 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=cap_capable kprobe_addr=0 -> fd=19 errno=0
+[751.765735 pid=755 tid=755] BPF_LINK_CREATE prog_fd=23 target_fd=19 attach_type=41 flags=0
+[751.765780 pid=755 tid=755] BPF_TASK_FD_QUERY target_fd=19 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=161 probe_offset=0 probe_addr=18446603338376952760 symbol=cap_capable
+[751.765817 pid=755 tid=755]   LINK_CREATE -> fd=20 errno=0 kernel_link_id=33
+[751.765854 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=19
+[751.765948 pid=755 tid=755] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=24 errno=0
+[751.766000 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=24
+[751.766045 pid=755 tid=755] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=25 errno=0
+[751.766094 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=25
+[751.766127 pid=755 tid=755] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=26 errno=0
+[751.766153 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=26
+[751.766204 pid=755 tid=755] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=27 errno=0
+[751.766234 pid=755 tid=755] PERF_EVENT_IOC_ENABLE event_fd=27
+[751.926310 pid=755 tid=765] socket: cmd=list_progs len=22
+[751.994923 pid=787 tid=787] native-loader jit-info original fd=12 id=151 type=26 name=sched_wakeup_ne tag=ee6ac51a86a93ae8 jited_len=192 xlated_len=184 nr_jited_ksyms=1 ksym0=0xffff8000835d9590 ksym1=0x0
+[751.994987 pid=787 tid=787] native-loader jit-info native fd=19 id=163 type=26 name=sched_wakeup_ne tag=59f4a931744dcdc6 jited_len=216 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dac18 ksym1=0x0
+[751.995033 pid=787 tid=787] native-loader replaced prog=sched_wakeup_ne original_fd=12 native_fd=19 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_787_1f018b2e339a7091.bpf
+[751.995127 pid=787 tid=787]   PROG_LOAD -> fd=19 errno=0 kernel_prog_id=163
+[751.995311 pid=787 tid=787] BPF_PROG_LOAD type=26 (tracing) name=sched_switch insn_cnt=257 hash=ae344fbc473d1ed7 license=GPL expected_attach=23 attach_btf_id=72427 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[752.127184 pid=755 tid=765] socket: cmd=list_progs len=22
+[752.293355 pid=773 tid=773] native-loader jit-info original fd=11 id=154 type=5 name=sys_exit tag=0704c0b615b10245 jited_len=536 xlated_len=656 nr_jited_ksyms=1 ksym0=0xffff8000835d9848 ksym1=0x0
+[752.293412 pid=773 tid=773] native-loader jit-info native fd=17 id=165 type=5 name=sys_exit tag=59f4a931744dcdc6 jited_len=480 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835db2c8 ksym1=0x0
+[752.293460 pid=773 tid=773] native-loader replaced prog=sys_exit original_fd=11 native_fd=17 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_773_361d6fbba2dd7f95.bpf
+[752.293556 pid=773 tid=773]   PROG_LOAD -> fd=17 errno=0 kernel_prog_id=165
+[752.294034 pid=773 tid=773] perf_event_open type=2 config=24 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=11 errno=0
+[752.294076 pid=773 tid=773] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[752.294149 pid=773 tid=773] native-loader skipped feature probe program name= insn_cnt=2
+[752.294198 pid=773 tid=773]   PROG_LOAD -> fd=14 errno=0 kernel_prog_id=166
+[752.294286 pid=773 tid=773] BPF_LINK_CREATE prog_fd=14 target_fd=4294967295 attach_type=41 flags=0
+[752.294336 pid=773 tid=773]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[752.294415 pid=773 tid=773] BPF_LINK_CREATE prog_fd=17 target_fd=11 attach_type=41 flags=0
+[752.294465 pid=773 tid=773] BPF_TASK_FD_QUERY target_fd=11 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=165 probe_offset=0 probe_addr=0 symbol=sys_exit
+[752.294528 pid=773 tid=773]   LINK_CREATE -> fd=14 errno=0 kernel_link_id=34
+[752.294578 pid=773 tid=773] PERF_EVENT_IOC_ENABLE event_fd=11
+[752.294677 pid=773 tid=773] perf_event_open type=2 config=25 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=16 errno=0
+[752.294717 pid=773 tid=773] BPF_LINK_CREATE prog_fd=15 target_fd=16 attach_type=41 flags=0
+[752.294784 pid=773 tid=773] BPF_TASK_FD_QUERY target_fd=16 attach_type=41 -> ret=0 errno=0 fd_type=1 prog_id=152 probe_offset=0 probe_addr=0 symbol=sys_enter
+[752.294816 pid=773 tid=773]   LINK_CREATE -> fd=18 errno=0 kernel_link_id=35
+[752.294837 pid=773 tid=773] PERF_EVENT_IOC_ENABLE event_fd=16
+[752.327969 pid=755 tid=765] socket: cmd=list_progs len=22
+[752.529153 pid=755 tid=765] socket: cmd=list_progs len=22
+[752.595995 pid=758 tid=758] native-loader jit-info original fd=13 id=158 type=26 name=block_rq_issue tag=89355e738c3e8a16 jited_len=584 xlated_len=824 nr_jited_ksyms=1 ksym0=0xffff8000835da1d8 ksym1=0x0
+[752.596073 pid=758 tid=758] native-loader jit-info native fd=24 id=167 type=26 name=block_rq_issue tag=59f4a931744dcdc6 jited_len=544 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835db5cc ksym1=0x0
+[752.596113 pid=758 tid=758] native-loader replaced prog=block_rq_issue original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_758_bcc1df550d6af5d3.bpf
+[752.596230 pid=758 tid=758]   PROG_LOAD -> fd=24 errno=0 kernel_prog_id=167
+[752.596390 pid=758 tid=758] BPF_PROG_LOAD type=26 (tracing) name=block_rq_comple insn_cnt=114 hash=5979a2ca13e1d758 license=GPL expected_attach=23 attach_btf_id=71735 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[752.730166 pid=755 tid=765] socket: cmd=list_progs len=22
+[752.897077 pid=778 tid=778] native-loader jit-info original fd=13 id=160 type=2 name=tcp_v6_connect tag=b0191210a7681449 jited_len=184 xlated_len=184 nr_jited_ksyms=1 ksym0=0xffff8000835da808 ksym1=0x0
+[752.897163 pid=778 tid=778] native-loader jit-info native fd=23 id=169 type=2 name=tcp_v6_connect tag=59f4a931744dcdc6 jited_len=224 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dbbd4 ksym1=0x0
+[752.897223 pid=778 tid=778] native-loader replaced prog=tcp_v6_connect original_fd=13 native_fd=23 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_778_d33225fb12e8d56a.bpf
+[752.897357 pid=778 tid=778]   PROG_LOAD -> fd=23 errno=0 kernel_prog_id=169
+[752.897413 pid=778 tid=778] BPF_PROG_LOAD type=2 (kprobe) name=tcp_v6_connect_ insn_cnt=170 hash=a1dcc750eb5fbc49 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=6 attach_btf_obj_fd=0 attach_prog_fd=0
+[752.931302 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.132135 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.234085 pid=787 tid=787] native-loader jit-info original fd=12 id=164 type=26 name=sched_switch tag=045c6cb182381f25 jited_len=1144 xlated_len=1632 nr_jited_ksyms=2 ksym0=0xffff8000835d7a90 ksym1=0xffff8000835dadc8
+[753.234171 pid=787 tid=787] native-loader jit-info native fd=22 id=171 type=26 name=sched_switch tag=59f4a931744dcdc6 jited_len=1104 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dc070 ksym1=0x0
+[753.234215 pid=787 tid=787] native-loader replaced prog=sched_switch original_fd=12 native_fd=22 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_787_ae344fbc473d1ed7.bpf
+[753.234374 pid=787 tid=787]   PROG_LOAD -> fd=22 errno=0 kernel_prog_id=171
+[753.235616 pid=787 tid=787] BPF_LINK_CREATE prog_fd=17 target_fd=0 attach_type=23 flags=0
+[753.235678 pid=787 tid=787]   LINK_CREATE -> fd=12 errno=0 kernel_link_id=36
+[753.235718 pid=787 tid=787] BPF_LINK_CREATE prog_fd=19 target_fd=0 attach_type=23 flags=0
+[753.235775 pid=787 tid=787]   LINK_CREATE -> fd=16 errno=0 kernel_link_id=37
+[753.235811 pid=787 tid=787] BPF_LINK_CREATE prog_fd=22 target_fd=0 attach_type=23 flags=0
+[753.235852 pid=787 tid=787]   LINK_CREATE -> fd=18 errno=0 kernel_link_id=38
+[753.333008 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.522553 pid=758 tid=758] native-loader jit-info original fd=13 id=168 type=26 name=block_rq_comple tag=94563ffd43a60f7b jited_len=528 xlated_len=712 nr_jited_ksyms=1 ksym0=0xffff8000835db958 ksym1=0x0
+[753.522661 pid=758 tid=758] native-loader jit-info native fd=25 id=172 type=26 name=block_rq_comple tag=59f4a931744dcdc6 jited_len=480 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dc714 ksym1=0x0
+[753.522718 pid=758 tid=758] native-loader replaced prog=block_rq_comple original_fd=13 native_fd=25 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_758_5979a2ca13e1d758.bpf
+[753.522877 pid=758 tid=758]   PROG_LOAD -> fd=25 errno=0 kernel_prog_id=172
+[753.536130 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.593730 pid=758 tid=758] BPF_LINK_CREATE prog_fd=24 target_fd=0 attach_type=23 flags=0
+[753.593888 pid=758 tid=758]   LINK_CREATE -> fd=13 errno=0 kernel_link_id=39
+[753.593928 pid=758 tid=758] BPF_LINK_CREATE prog_fd=25 target_fd=0 attach_type=23 flags=0
+[753.594016 pid=758 tid=758]   LINK_CREATE -> fd=19 errno=0 kernel_link_id=40
+[753.594241 pid=758 tid=758] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=21 errno=0
+[753.594300 pid=758 tid=758] PERF_EVENT_IOC_ENABLE event_fd=21
+[753.594400 pid=758 tid=758] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=23 errno=0
+[753.594486 pid=758 tid=758] PERF_EVENT_IOC_ENABLE event_fd=23
+[753.594570 pid=758 tid=758] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=26 errno=0
+[753.594634 pid=758 tid=758] PERF_EVENT_IOC_ENABLE event_fd=26
+[753.594691 pid=758 tid=758] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=27 errno=0
+[753.594745 pid=758 tid=758] PERF_EVENT_IOC_ENABLE event_fd=27
+[753.737150 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.850326 pid=778 tid=778] native-loader jit-info original fd=13 id=170 type=2 name=tcp_v6_connect_ tag=85996673ee94640a jited_len=552 xlated_len=752 nr_jited_ksyms=1 ksym0=0xffff8000835dbd90 ksym1=0x0
+[753.850406 pid=778 tid=778] native-loader jit-info native fd=24 id=173 type=2 name=tcp_v6_connect_ tag=59f4a931744dcdc6 jited_len=536 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff8000835dca50 ksym1=0x0
+[753.850436 pid=778 tid=778] native-loader replaced prog=tcp_v6_connect_ original_fd=13 native_fd=24 manifest=/opt/bpf-benchmark/native-bpf/arm64/bcc/manifest.json source=/tmp/bpfrejit_778_a1dcc750eb5fbc49.bpf
+[753.850544 pid=778 tid=778]   PROG_LOAD -> fd=24 errno=0 kernel_prog_id=173
+[753.851228 pid=778 tid=778] perf_event_open type=8 config=0 config1=187651156286112 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=tcp_v4_connect kprobe_addr=0 -> fd=13 errno=0
+[753.851281 pid=778 tid=778] BPF_PROG_LOAD type=5 (tracepoint) name= insn_cnt=2 hash=58255400910d7827 license=GPL expected_attach=0 attach_btf_id=0 prog_btf_fd=0 attach_btf_obj_fd=0 attach_prog_fd=0
+[753.851375 pid=778 tid=778] native-loader skipped feature probe program name= insn_cnt=2
+[753.851410 pid=778 tid=778]   PROG_LOAD -> fd=18 errno=0 kernel_prog_id=174
+[753.851448 pid=778 tid=778] BPF_LINK_CREATE prog_fd=18 target_fd=4294967295 attach_type=41 flags=0
+[753.851479 pid=778 tid=778]   LINK_CREATE -> fd=-1 errno=9 kernel_link_id=0
+[753.851525 pid=778 tid=778] BPF_LINK_CREATE prog_fd=19 target_fd=13 attach_type=41 flags=0
+[753.851572 pid=778 tid=778] BPF_TASK_FD_QUERY target_fd=13 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=143 probe_offset=0 probe_addr=18446603338382723992 symbol=tcp_v4_connect
+[753.851599 pid=778 tid=778]   LINK_CREATE -> fd=18 errno=0 kernel_link_id=41
+[753.851638 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=13
+[753.851872 pid=778 tid=778] perf_event_open type=8 config=1 config1=187651156474160 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=tcp_v4_connect kprobe_addr=0 -> fd=21 errno=0
+[753.851916 pid=778 tid=778] BPF_LINK_CREATE prog_fd=20 target_fd=21 attach_type=41 flags=0
+[753.851966 pid=778 tid=778] BPF_TASK_FD_QUERY target_fd=21 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=159 probe_offset=0 probe_addr=18446603338382723992 symbol=tcp_v4_connect
+[753.851997 pid=778 tid=778]   LINK_CREATE -> fd=22 errno=0 kernel_link_id=42
+[753.852028 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=21
+[753.852133 pid=778 tid=778] perf_event_open type=8 config=0 config1=187651156370272 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=tcp_v6_connect kprobe_addr=0 -> fd=25 errno=0
+[753.852168 pid=778 tid=778] BPF_LINK_CREATE prog_fd=23 target_fd=25 attach_type=41 flags=0
+[753.852208 pid=778 tid=778] BPF_TASK_FD_QUERY target_fd=25 attach_type=41 -> ret=0 errno=0 fd_type=2 prog_id=169 probe_offset=0 probe_addr=18446603338383588568 symbol=tcp_v6_connect
+[753.852239 pid=778 tid=778]   LINK_CREATE -> fd=26 errno=0 kernel_link_id=43
+[753.852275 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=25
+[753.852462 pid=778 tid=778] perf_event_open type=8 config=1 config1=187651156186880 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 kprobe_func=tcp_v6_connect kprobe_addr=0 -> fd=27 errno=0
+[753.852501 pid=778 tid=778] BPF_LINK_CREATE prog_fd=24 target_fd=27 attach_type=41 flags=0
+[753.852542 pid=778 tid=778] BPF_TASK_FD_QUERY target_fd=27 attach_type=41 -> ret=0 errno=0 fd_type=3 prog_id=173 probe_offset=0 probe_addr=18446603338383588568 symbol=tcp_v6_connect
+[753.852570 pid=778 tid=778]   LINK_CREATE -> fd=28 errno=0 kernel_link_id=44
+[753.852607 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=27
+[753.852663 pid=778 tid=778] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=0 group_fd=-1 flags=8 -> fd=30 errno=0
+[753.852775 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=30
+[753.852821 pid=778 tid=778] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=1 group_fd=-1 flags=8 -> fd=31 errno=0
+[753.852998 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=31
+[753.853061 pid=778 tid=778] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=2 group_fd=-1 flags=8 -> fd=32 errno=0
+[753.853143 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=32
+[753.853200 pid=778 tid=778] perf_event_open type=1 config=10 config1=0 config2=0 pid=-1 cpu=3 group_fd=-1 flags=8 -> fd=33 errno=0
+[753.853268 pid=778 tid=778] PERF_EVENT_IOC_ENABLE event_fd=33
+[753.938545 pid=755 tid=765] socket: cmd=list_progs len=22
+[753.939319 pid=758 tid=767] socket: cmd=list_progs len=22
+[754.140426 pid=758 tid=767] socket: cmd=list_progs len=22
+[754.341573 pid=758 tid=767] socket: cmd=list_progs len=22
+[754.542628 pid=758 tid=767] socket: cmd=list_progs len=22
+[754.744855 pid=758 tid=767] socket: cmd=list_progs len=22
+[754.945922 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.147750 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.349175 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.550665 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.752968 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.954209 pid=758 tid=767] socket: cmd=list_progs len=22
+[755.955272 pid=761 tid=772] socket: cmd=list_progs len=22
+[756.156675 pid=761 tid=772] socket: cmd=list_progs len=22
+[756.357809 pid=761 tid=772] socket: cmd=list_progs len=22
+[756.558922 pid=761 tid=772] socket: cmd=list_progs len=22
+[756.760091 pid=761 tid=772] socket: cmd=list_progs len=22
+[756.961470 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.162650 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.364174 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.568491 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.772149 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.976524 pid=761 tid=772] socket: cmd=list_progs len=22
+[757.978785 pid=768 tid=777] socket: cmd=list_progs len=22
+[758.182930 pid=768 tid=777] socket: cmd=list_progs len=22
+[758.385761 pid=768 tid=777] socket: cmd=list_progs len=22
+[758.591145 pid=768 tid=777] socket: cmd=list_progs len=22
+[758.796243 pid=768 tid=777] socket: cmd=list_progs len=22
+[759.000142 pid=768 tid=777] socket: cmd=list_progs len=22
+[759.205071 pid=768 tid=777] socket: cmd=list_progs len=22
+[759.408273 pid=768 tid=777] socket: cmd=list_progs len=22
+[759.609852 pid=768 tid=777] socket: cmd=list_progs len=22
+[759.811803 pid=768 tid=777] socket: cmd=list_progs len=22
+[760.013915 pid=768 tid=777] socket: cmd=list_progs len=22
+[760.014964 pid=773 tid=783] socket: cmd=list_progs len=22
+[760.217506 pid=773 tid=783] socket: cmd=list_progs len=22
+[760.418738 pid=773 tid=783] socket: cmd=list_progs len=22
+[760.622212 pid=773 tid=783] socket: cmd=list_progs len=22
+[760.825638 pid=773 tid=783] socket: cmd=list_progs len=22
+[761.029706 pid=773 tid=783] socket: cmd=list_progs len=22
+[761.233648 pid=773 tid=783] socket: cmd=list_progs len=22
+[761.436063 pid=773 tid=783] socket: cmd=list_progs len=22
+[761.637779 pid=773 tid=783] socket: cmd=list_progs len=22
+[761.843999 pid=773 tid=783] socket: cmd=list_progs len=22
+[762.046618 pid=773 tid=783] socket: cmd=list_progs len=22
+[762.048534 pid=778 tid=789] socket: cmd=list_progs len=22
+[762.249907 pid=778 tid=789] socket: cmd=list_progs len=22
+[762.453565 pid=778 tid=789] socket: cmd=list_progs len=22
+[762.656518 pid=778 tid=789] socket: cmd=list_progs len=22
+[762.860343 pid=778 tid=789] socket: cmd=list_progs len=22
+[763.064956 pid=778 tid=789] socket: cmd=list_progs len=22
+[763.268723 pid=778 tid=789] socket: cmd=list_progs len=22
+[763.471714 pid=778 tid=789] socket: cmd=list_progs len=22
+[763.673487 pid=778 tid=789] socket: cmd=list_progs len=22
+[763.875777 pid=778 tid=789] socket: cmd=list_progs len=22
+[764.080189 pid=778 tid=789] socket: cmd=list_progs len=22
+[764.084537 pid=781 tid=793] socket: cmd=list_progs len=22
+[764.288706 pid=781 tid=793] socket: cmd=list_progs len=22
+[764.492852 pid=781 tid=793] socket: cmd=list_progs len=22
+[764.698273 pid=781 tid=793] socket: cmd=list_progs len=22
+[764.901480 pid=781 tid=793] socket: cmd=list_progs len=22
+[765.105399 pid=781 tid=793] socket: cmd=list_progs len=22
+[765.306818 pid=781 tid=793] socket: cmd=list_progs len=22
+[765.508350 pid=781 tid=793] socket: cmd=list_progs len=22
+[765.712762 pid=781 tid=793] socket: cmd=list_progs len=22
+[765.914758 pid=781 tid=793] socket: cmd=list_progs len=22
+[766.116076 pid=781 tid=793] socket: cmd=list_progs len=22
+[766.117613 pid=787 tid=797] socket: cmd=list_progs len=22
+[766.320864 pid=787 tid=797] socket: cmd=list_progs len=22
+[766.526386 pid=787 tid=797] socket: cmd=list_progs len=22
+[766.732197 pid=787 tid=797] socket: cmd=list_progs len=22
+[766.936445 pid=787 tid=797] socket: cmd=list_progs len=22
+[767.141175 pid=787 tid=797] socket: cmd=list_progs len=22
+[767.345559 pid=787 tid=797] socket: cmd=list_progs len=22
+[767.550921 pid=787 tid=797] socket: cmd=list_progs len=22
+[767.758256 pid=787 tid=797] socket: cmd=list_progs len=22
+[767.961308 pid=787 tid=797] socket: cmd=list_progs len=22
+[768.166410 pid=787 tid=797] socket: cmd=list_progs len=22
+[949.209295 pid=755 tid=765] socket: cmd=measure_start len=25
+[949.209926 pid=758 tid=767] socket: cmd=measure_start len=25
+[949.210608 pid=761 tid=772] socket: cmd=measure_start len=25
+[949.211190 pid=768 tid=777] socket: cmd=measure_start len=25
+[949.211698 pid=773 tid=783] socket: cmd=measure_start len=25
+[949.212662 pid=778 tid=789] socket: cmd=measure_start len=25
+[949.213747 pid=781 tid=793] socket: cmd=measure_start len=25
+[949.214518 pid=787 tid=797] socket: cmd=measure_start len=25
+[1494.342144 pid=755 tid=765] socket: cmd=measure_finish len=26
+[1494.342445 pid=758 tid=767] socket: cmd=measure_finish len=26
+[1494.342689 pid=761 tid=772] socket: cmd=measure_finish len=26
+[1494.342959 pid=768 tid=777] socket: cmd=measure_finish len=26
+[1494.343208 pid=773 tid=783] socket: cmd=measure_finish len=26
+[1494.343462 pid=778 tid=789] socket: cmd=measure_finish len=26
+[1494.343726 pid=781 tid=793] socket: cmd=measure_finish len=26
+[1494.343932 pid=787 tid=797] socket: cmd=measure_finish len=26
+[1494.459325 pid=755 tid=755] PERF_EVENT_IOC_DISABLE event_fd=15
+[1494.620421 pid=755 tid=755] PERF_EVENT_IOC_DISABLE event_fd=19
+[1494.811575 pid=758 tid=758] PERF_EVENT_IOC_DISABLE event_fd=21
+[1494.812415 pid=758 tid=758] PERF_EVENT_IOC_DISABLE event_fd=23
+[1494.813127 pid=758 tid=758] PERF_EVENT_IOC_DISABLE event_fd=26
+[1494.813846 pid=758 tid=758] PERF_EVENT_IOC_DISABLE event_fd=27
+[1495.547931 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=19
+[1495.548653 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=20
+[1495.549533 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=21
+[1495.549889 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=22
+[1495.550297 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=10
+[1495.961028 pid=768 tid=768] PERF_EVENT_IOC_DISABLE event_fd=15
+[1496.421603 pid=773 tid=773] PERF_EVENT_IOC_DISABLE event_fd=16
+[1496.752839 pid=773 tid=773] PERF_EVENT_IOC_DISABLE event_fd=11
+[1497.093257 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=30
+[1497.093896 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=31
+[1497.094776 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=32
+[1497.094884 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=33
+[1497.094948 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=13
+[1497.290349 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=21
+[1497.460229 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=25
+[1497.610740 pid=778 tid=778] PERF_EVENT_IOC_DISABLE event_fd=27
+[1497.812550 pid=781 tid=781] PERF_EVENT_IOC_DISABLE event_fd=15
+[1497.813401 pid=781 tid=781] PERF_EVENT_IOC_DISABLE event_fd=17
+[1497.813958 pid=781 tid=781] PERF_EVENT_IOC_DISABLE event_fd=18
+[1497.814466 pid=781 tid=781] PERF_EVENT_IOC_DISABLE event_fd=19
+[1497.815041 pid=781 tid=781] PERF_EVENT_IOC_DISABLE event_fd=11
