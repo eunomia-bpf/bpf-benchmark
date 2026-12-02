@@ -22,6 +22,28 @@ and benchmark entrypoints with `make selftest`, `make micro`, and `make corpus`
 (set `PLATFORM=aws ARCH=arm64` for AWS AArch64). The architecture-specific
 READMEs under `kprog/` describe their direct smoke targets.
 
+Per-program stock-verifier checks use `kprog/verify/` on both architectures.
+`requests.py OUT.tsv APP=RUN_ID ...` collects recorded x86 requests;
+`requests.tsv` has nine tab-separated fields: run, app, post, entry, native
+object, metadata, recorded verdict (1/0), expected attach type, attach BTF id.
+Recorded request tables, including arm64 tables, use this same format.
+From the repository root, with absolute paths for `REQ`, `RUN`, and `SCRATCH`:
+
+```sh
+python3 kprog/verify/inner_shapes.py "$REQ" "$RUN/inner"
+python3 kprog/verify/gen.py "$REQ" "$RUN/gen" "$SCRATCH" 2
+REQ="$REQ" INNER="$RUN/inner" CPUS=16-19 VCPUS=2 MEM=8G sh kprog/verify/run_guest.sh 2 "$RUN/gen" "$RUN/verdicts"
+```
+
+For arm64 generation, set `ARCH=arm64 KERNEL_BTF=/absolute/path/to/kernel.btf`
+on the `gen.py` command. Load those objects with `run_guest_arm64.sh`, setting
+`VERIFY_B` to the arm64 verify-b binary. Keep requests, generation logs, B
+objects and verdicts under `/workspaces`; put compiler scratch under
+`/var/tmp/kprog-tmp`. `gen.py` acquires the generator lock per request.
+`groups.py RUN VERDICTS_DIR OUT_DIR [GEN_DIR]` summarizes a run whose request
+table is `RUN/requests.tsv`. `recorded.py` selects the runs' retained B objects
+for a fidelity control after a verification-tool change.
+
 The result summary and exact dataset paths are in [evaluation.md](evaluation.md).
 Raw run artifacts remain under `micro/results/` and `corpus/results/`; local
 simulator proof records remain under `kprog/x86/results/` and

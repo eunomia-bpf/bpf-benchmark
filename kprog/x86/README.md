@@ -27,7 +27,6 @@ make the proof easier by changing x86 behavior.
 | `x86_sim_local_bpf.h` | The active C-authored x86 simulator. Architectural GPRs/flags are function-local variables; each x86 instruction macro expands to C semantics. |
 | `x86_sim.h` | Shared ISA constants and pure arithmetic helpers only. It no longer contains `struct x86_state` or `x86_exec_*`. |
 | `micro-prog/generate_micro_sim_proofs.py` | Mechanical generator: disassemble a prebuilt `.proof.o` and emit one `X86_SIM_RUN_OP(...)` or native branch/call/ret macro per x86 instruction. |
-| `micro-prog/run_micro_sim_batch.py` | Builds generated proof programs with `clang -O3`, loads them with `bpf_prog_test_run`, records compile time, verifier time, test time, proof BPF instruction count, and direct BPF instruction count from the latest micro result. |
 | `simulator-spec.md` | The semantic contract for the active simulator path. |
 
 Deleted old paths:
@@ -204,12 +203,6 @@ Result file:
 
 Targeted skb proof run after regenerating linked native asm with the same ABI:
 
-```bash
-python3 kprog/x86/micro-prog/run_micro_sim_batch.py --jobs 2 \
-  --only tc_packet_checksum_fold cgroup_skb_hash_chain \
-  --markdown kprog/x86/results/README-20260519-181500-skb-kernel-abi-min-cond.md
-```
-
 Result file:
 
 - `kprog/x86/results/README-20260519-181500-skb-kernel-abi-min-cond.md`
@@ -247,9 +240,6 @@ Current minimal source-shaping run:
 make micro BENCH="payload_prefix_memcmp_scan tetragon_process_event_arg_filter" \
   RUNTIMES="native kernel native_lab" \
   SAMPLES=5 WARMUPS=1 INNER_REPEAT=100000
-python3 kprog/x86/micro-prog/run_micro_sim_batch.py --jobs 2 \
-  --only payload_prefix_memcmp_scan tetragon_process_event_arg_filter \
-  --markdown kprog/x86/results/README-20260519-202449-source-minimal-proof.md
 ```
 
 Result files:
@@ -270,9 +260,6 @@ Current full dataset run with the accepted source-shaping state:
 
 ```bash
 make micro RUNTIMES="native kernel" SAMPLES=3 WARMUPS=1 INNER_REPEAT=100000
-MICRO_RESULT_METADATA=micro/results/x86_kvm_micro_20260520_041226_759303/metadata.json \
-  python3 kprog/x86/micro-prog/run_micro_sim_batch.py --jobs 8 \
-  --markdown kprog/x86/results/README-20260520-041226-full-proof.md
 ```
 
 Result files:
@@ -336,9 +323,6 @@ artifacts:
 ```bash
 python3 kprog/x86/micro-prog/generate_micro_sim_proofs.py \
   --only payload_prefix_memcmp_scan tetragon_process_event_arg_filter
-python3 kprog/x86/micro-prog/run_micro_sim_batch.py --jobs 2 \
-  --only payload_prefix_memcmp_scan tetragon_process_event_arg_filter \
-  --markdown kprog/x86/results/README-20260519-old-source-known-failures.md
 ```
 
 Result file:

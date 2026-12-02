@@ -1,0 +1,30 @@
+{
+  "requests": 2,
+  "matched": 2,
+  "comparisons": [
+    {
+      "app": "otel",
+      "entry": "tracepoint__sched_process_free",
+      "before": "accepted",
+      "after": "accepted",
+      "equal": true
+    },
+    {
+      "app": "katran",
+      "entry": "balancer_ingress",
+      "before": "refused",
+      "after": "refused",
+      "equal": true
+    }
+  ],
+  "host_cpus": "16-19",
+  "vcpus": 2,
+  "workers": 2,
+  "files": {
+    "/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b": "9b7d112b6a7ae760a9cbe172a7f5e2080c260b0f689cbc2db64d1b138cc96702",
+    "/workspaces/kprog-raw/verify-tool-consolidation-20261202/verdicts/x86_kvm_corpus_20261201_131259_535375-post-nviD7W.json": "1b4035db572bf0c043828fdb256b8c480b93f9dd11103af4284c4c2cb4f7b18b",
+    "/workspaces/kprog-raw/verify-tool-consolidation-20261202/verdicts/x86_kvm_corpus_20261201_131259_535375-post-nviD7W.log.gz": "f64716ae27b96f9b771a93645591028c6f629d590aab681d755cb7a967256556",
+    "/workspaces/kprog-raw/verify-tool-consolidation-20261202/verdicts/x86_kvm_corpus_20261201_143228_292165-post-2rP3YO.json": "c3bf4d4c7931a94fd3b879a9519cf75ce7c70783e02a99121282f35f8e12b74d",
+    "/workspaces/kprog-raw/verify-tool-consolidation-20261202/verdicts/x86_kvm_corpus_20261201_143228_292165-post-2rP3YO.log.gz": "8d5d6b126b6d781037e1dfe769200f4c55a2adb507ba507c321f08e3acb3646b"
+  }
+}
