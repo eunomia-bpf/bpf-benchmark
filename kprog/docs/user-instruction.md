@@ -509,3 +509,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-02T19:4xZ (operator): "你是怎么工作的"
 
 - 2026-12-02T19:5xZ (operator, quoting the coordinator's arm64 table: BCC 0.971, Cilium 4.581, Katran 1.098, OTel 1.183, Tetragon 1.767, Tracee 1.645, geomean 1.600): "记住, arm 就用这个数据冻结这个. bcc 就完全不报了? arm 性能也不需要继续跑了."
+
+- 2026-12-02T19:5xZ (operator): "arm / x86 的 bcc 都不需要写进论文里面."
