@@ -916,38 +916,56 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
         lines.append(f"\tgoto {label(insn.addr + 4)};")
 
 
-def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]]):
+def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]],
+                             contexts=None, joined=False, start=0):
     """Track an entry headlen guard through independent instructions.
 
     The kernel's data_end is data + (len - data_len). Until the data read,
     only stack and SKB cb stores are permitted; neither changes that relation.
     Register definitions and alternate entries terminate the corresponding facts.
     """
-    contexts = {"ARM64_X0"}
+    contexts = {"ARM64_X0"} if contexts is None else set(contexts)
     values = {}
     comparison = None
     guard = None
     success = None
-    for insn in insns:
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    index, path = start, []
+    while index < len(insns):
+        insn = insns[index]
+        index += 1
         op, args = insn.mnemonic, insn.operands
-        if guard is not None and insn.addr < success:
+        if guard is not None and insn.addr < success and not joined:
             continue
-        if insn.addr in incoming and insn.addr != success:
+        if insn.addr in incoming and insn.addr != success and not (joined and guard):
             return None
+        if guard is not None and joined:
+            if insn.addr in path:
+                return None
+            path.append(insn.addr)
+            if op == "b" and not insn.reloc_symbol:
+                if branch_target(args[0]) not in by_addr:
+                    return None
+                index = by_addr[branch_target(args[0])]
+                continue
         if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo"}:
-            if comparison is None or branch_target(args[0]) <= insn.addr:
+            if comparison is None or (not joined and branch_target(args[0]) <= insn.addr):
                 return None
             at_least = op in {"b.cs", "b.hs"}
             success = branch_target(args[0]) if at_least else insn.addr + 4
             # Neither a branch/return nor failure-path fallthrough may enter
             # the successful path without executing the native length guard.
-            if incoming.get(success, set()) - {insn.addr}:
+            if not joined and incoming.get(success, set()) - {insn.addr}:
                 return None
-            if at_least:
+            if at_least and not joined:
                 previous = next((i for i in insns if i.addr == success - 4), None)
                 if previous is None or previous.mnemonic not in {"b", "br", "ret"}:
                     return None
             guard = (insn.addr, comparison, at_least)
+            if joined:
+                if success not in by_addr:
+                    return None
+                index = by_addr[success]
             continue
         if op not in {"adr", "adrp", "mov", "movk", "add", "sub", "cmp",
                       "ldr", "ldur", "ldp", "str", "stur", "stp"}:
@@ -966,7 +984,8 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
             if (guard is not None and op == "ldr" and args[0].startswith("x") and
                     memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
                                for base in contexts}):
-                return (*guard, insn.addr, reg_const(args[0]))
+                found = (*guard, insn.addr, reg_const(args[0]))
+                return (*found, tuple(path)) if joined else found
         result = None
         if (op == "ldp" and len(args) == 3 and args[0] != args[1] and
                 all(re.fullmatch(r"w(?:[0-9]|[12][0-9]|30)", r) for r in args[:2]) and
@@ -999,6 +1018,85 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
             if result:
                 values.update(zip(args, result))
     return None
+
+
+def skb_headlen_guards(insns, incoming, indirect):
+    """Carry native headlen guards through joins only when every entry is checked."""
+    by_addr = {i.addr: i for i in insns}
+    following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+    contexts = {insns[0].addr: {"ARM64_X0"}}
+    queue = deque(contexts)
+    # Context provenance is a must fact. Unknown callees erase it; native BPF
+    # helper calls preserve the AAPCS callee-saved registers.
+    predecessors = {a: set(v) for a, v in incoming.items()}
+    while queue:
+        addr = queue.popleft()
+        i = by_addr[addr]
+        op, args = i.mnemonic, i.operands
+        before, after = contexts[addr], set(contexts[addr])
+        if op in GPR_WRITE_OPS or op == "adr":
+            written = args[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else args[:1]
+            for r in written:
+                if target_register(r) is not None:
+                    after.discard(reg_const(r))
+        if (op == "mov" and args[0].startswith("x") and args[1].startswith("x")
+                and reg_const(args[1]) in before):
+            after.add(reg_const(args[0]))
+        for n, a in enumerate(args):
+            if a.startswith("["):
+                mem = parse_mem(args, n)
+                if mem.flags:
+                    after.discard(mem.base)
+        successors = []
+        if op in {"bl", "blr"}:
+            if op == "bl" and (is_helper_symbol(i.reloc_symbol) or is_kfunc_symbol(i.reloc_symbol)):
+                after -= {f"ARM64_X{n}" for n in (*range(19), 30)}
+            else:
+                after.clear()
+                successors.extend(v for k, v in indirect.get(addr, ()) if k == "code")
+                if op == "bl" and not i.reloc_symbol:
+                    successors.append(branch_target(args[0]))
+        if op == "b":
+            if not i.reloc_symbol:
+                successors.append(branch_target(args[0]))
+        elif op == "br":
+            successors.extend(v for k, v in indirect.get(addr, ()) if k == "code")
+        elif op != "ret":
+            if op.startswith("b.") or op in {"cbz", "cbnz", "tbz", "tbnz"}:
+                successors.append(branch_target(args[-1]))
+            if addr in following:
+                successors.append(following[addr])
+        for dest in successors:
+            if dest not in by_addr:
+                continue
+            predecessors.setdefault(dest, set()).add(addr)
+            old = contexts.get(dest)
+            merged = after if old is None else old & after
+            if old != merged:
+                contexts[dest] = set(merged)
+                queue.append(dest)
+    candidates = []
+    for n, i in enumerate(insns):
+        if i.mnemonic != "ldp" or not contexts.get(i.addr):
+            continue
+        # The length load itself may be a block entry; later flag/data facts
+        # must come from this same straight-line prefix.
+        entries = {a: v for a, v in incoming.items() if a != i.addr}
+        guard = entry_skb_headlen_branch(insns, entries, contexts[i.addr], joined=True, start=n)
+        if guard is not None:
+            candidates.append(guard)
+    # A shared data reload may have multiple guarded predecessors. Remove a
+    # candidate if any edge into its suffix has no matching successful guard.
+    # Repeat because removing one path can uncover an unchecked join entry.
+    while True:
+        edges = {}
+        for branch, size, at_least, load, dst, path in candidates:
+            edges.setdefault(load, set()).update(zip((branch, *path), path))
+        kept = [g for g in candidates if all(
+            (src, dest) in edges[g[3]] for dest in g[5] for src in predecessors.get(dest, ()))]
+        if len(kept) == len(candidates):
+            return candidates
+        candidates = kept
 
 
 def render_program(name: str, symbol: str, functions: OrderedDict[str, list[NativeInsn]],
@@ -1190,15 +1288,22 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         if fn_symbol != symbol:
             lines.append(f"\t/* native subroutine {c_comment(fn_symbol)} */")
         headlen = entry_skb_headlen_branch(insns, headlen_incoming) if kind in {"tc", "cgroup_skb"} and insns is entry_insns else None
+        guards = skb_headlen_guards(insns, headlen_incoming, targets_by_addr) if kind in {"tc", "cgroup_skb"} and insns is entry_insns else []
         if headlen is not None:
-            lines.append("	__u64 __a64_guard_data;")
+            guards = [(*headlen, ()), *(g for g in guards if g[0] != headlen[0])]
+        branches = {g[0]: g for g in guards}
+        loads = {g[3]: g for g in guards}
+        for addr in sorted(loads):
+            lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
         fused = set()
         for index, insn in enumerate(insns):
             if insn.addr in fused:
                 continue
             lines.append(f"{label(insn.addr)}:")
-            if headlen is not None and insn.addr == headlen[0]:
-                size, at_least = headlen[1:3]
+            if insn.addr in branches:
+                guard = branches[insn.addr]
+                size, at_least = guard[1:3]
+                data = f"__a64_guard_data_{guard[3]:x}"
                 # Keep the bounded pointer until the native data load, while
                 # emitting every intervening native instruction in order.
                 condition = COND[insn.mnemonic.split(".", 1)[1]]
@@ -1209,18 +1314,19 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                     "\t/* Existing native headlen guard and its successful data load. */",
                     "\t{",
                     "\t\t__u64 __a64_guard_end;",
-                    "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_data, ctx, data);",
+                    f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);",
                     "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_end, ctx, data_end);",
-                    f"\t\tif ({failed} || __a64_guard_data + {size}ULL > __a64_guard_end) "
+                    f"\t\tif ({failed} || {data} + {size}ULL > __a64_guard_end) "
                     f"goto {label(failed_addr)};",
                     f"\t\tgoto {label(success_addr)};",
                     "\t}",
                 ])
                 continue
-            if headlen is not None and insn.addr == headlen[3]:
+            if insn.addr in loads:
+                guard = loads[insn.addr]
                 lines.extend([
-                    f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({headlen[4]}, "
-                    "(void *)(long)__a64_guard_data, ARM64_SIM_TAG_PACKET);",
+                    f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({guard[4]}, "
+                    f"(void *)(long)__a64_guard_data_{guard[3]:x}, ARM64_SIM_TAG_PACKET);",
                     f"\tgoto {label(insn.addr + 4)};",
                 ])
                 continue
