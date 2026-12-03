@@ -1578,6 +1578,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
         next_reg, byte = step.operands[0], load.operands[0]
         if (counter.startswith('x') and next_reg.startswith('x')
                 and bound.startswith('#') and 0 < isa.parse_imm(bound) < (1 << 63)
+                and back.addr + 4 in all_addrs
                 and init.operands == (counter, 'xzr')
                 and step.operands[1] == counter and step.operands[2].startswith('#')
                 and isa.parse_imm(step.operands[2]) == 1
@@ -1595,6 +1596,36 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
                         {isa.reg_const(r) for r in (counter, next_reg, byte)} for i in (load, store))):
             limit = isa.parse_imm(bound)
+            src_base = isa.split_operands(load.operands[1][1:-1])[0]
+            dst_base = isa.split_operands(store.operands[1][1:-1])[0]
+            # Map storage cannot alias the interpreter's register cells.
+            # Resolve these invariant pointers once, retaining byte order and
+            # the normal null-map read fault. Custom fault models use the
+            # instruction-by-instruction representation below.
+            lines.extend(['#ifndef ARM64_SIM_L_READ_FAULT', '    {',
+                          f'        if (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_MAP_VALUE &&',
+                          f'            ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
+                          f'            void *__a64_copy_src = ARM64_SIM_L_READ_REG_PTR({isa.reg_const(src_base)});',
+                          f'            void *__a64_copy_dst = ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)});',
+                          '            __u64 __a64_copy_count = 0, __a64_copy_byte = 0;',
+                          f'            while (__a64_copy_count < {limit}ULL) {{',
+                          '                __a64_copy_byte = 0;',
+                          '                if (__a64_copy_src)',
+                          '                    KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);',
+                          '                ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);',
+                          '                ++__a64_copy_count;',
+                          '                if (!__a64_copy_byte) break;',
+                          '            }',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+                          '            if (!__a64_copy_byte) {',
+                          f'                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                          f'                goto {isa.label(back.addr + 4)};',
+                          '            }',
+                          f'            ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
+                          f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                          '        }', '    }', '#endif'])
             lines.extend(['    {',
                           f'        __u64 __a64_copy_index = ARM64_SIM_L_READ_REG({isa.reg_const(counter)});',
                           f'        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_index, {limit}ULL, ARM64_WIDTH_64);',
