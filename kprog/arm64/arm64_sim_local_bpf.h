@@ -1010,6 +1010,16 @@ do { \
 #define ARM64_SIM_L_STACK_WRITE(OFF, WIDTH, VALUE)                          \
 	ARM64_SIM_L_STACK_WRITE_TAG((OFF), (WIDTH), (VALUE), ARM64_SIM_TAG_SCALAR)
 
+#if defined(__bpf__) || defined(__BPF__)
+/* Keep the arena addition in the branch that established stack provenance. */
+#define ARM64_SIM_L_STACK_PTR_INTO(OUTPUT, OFF) \
+    do { __s64 __a64_sp_ptr_index = \
+             KPROG_ARM64_STACK_PTR_INDEX((OFF), ARM64_SIM_STACK_BIAS); \
+         void *__a64_sp_ptr_base = (void *)&__a64_stack.b[0]; \
+         asm volatile("%0 += %1" : "+r"(__a64_sp_ptr_base) \
+                      : "r"(__a64_sp_ptr_index) : "memory"); \
+         (OUTPUT) = __a64_sp_ptr_base; } while (0)
+#else
 #define ARM64_SIM_L_STACK_PTR_INTO(OUTPUT, OFF) \
 	do {                                                                 \
 		__s64 __a64_sp_ptr_index =                                 \
@@ -1017,6 +1027,7 @@ do { \
 		(OUTPUT) = (void *)&__a64_stack.b[__a64_sp_ptr_index];                \
 	} while (0)
 
+#endif
 #define ARM64_SIM_L_STACK_PTR(OFF) \
 ({ void * __kprog_stack_result; \
    ARM64_SIM_L_STACK_PTR_INTO(__kprog_stack_result, (OFF)); \
