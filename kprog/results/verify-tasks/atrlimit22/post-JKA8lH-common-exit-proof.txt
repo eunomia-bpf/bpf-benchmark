@@ -1,0 +1,31 @@
+
+/workspaces/kprog-raw/atrlimit21/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    31dc: aa1f03f0     	mov	x16, xzr
+    31e0: 510005af     	sub	w15, w13, #0x1
+    31e4: eb1001ff     	cmp	x15, x16
+    31e8: 54000b80     	b.eq	0x3358 <trace_ret_kernel_write_tail+0x3358>
+    31ec: 91000611     	add	x17, x16, #0x1
+    31f0: 387069d2     	ldrb	w18, [x14, x16]
+    31f4: 72001e5f     	tst	w18, #0xff
+    31f8: 38306912     	strb	w18, [x8, x16]
+    31fc: aa1103f0     	mov	x16, x17
+    3200: 54ffff21     	b.ne	0x31e4 <trace_ret_kernel_write_tail+0x31e4>
+    3204: 2a1103ed     	mov	w13, w17
+    3208: 14000055     	b	0x335c <trace_ret_kernel_write_tail+0x335c>
+    320c: aa0003f7     	mov	x23, x0
+    3210: 52880016     	mov	w22, #0x4000            // =16384
+    3214: 2a0d03e2     	mov	w2, w13
+    3218: aa0803e0     	mov	x0, x8
+    321c: 2a1f03e1     	mov	w1, wzr
+    3220: 94000000     	bl	0x3220 <trace_ret_kernel_write_tail+0x3220>
+		0000000000003220:  R_AARCH64_CALL26	memset
+    3224: aa1803ec     	mov	x12, x24
+    3228: aa1703e0     	mov	x0, x23
+    322c: 714012df     	cmp	w22, #0x4, lsl #12      // =0x4000
+    3230: aa0c03f8     	mov	x24, x12
+    3234: 5400d4e1     	b.ne	0x4cd0 <trace_ret_kernel_write_tail+0x4cd0>
+    3238: 14000054     	b	0x3388 <trace_ret_kernel_write_tail+0x3388>

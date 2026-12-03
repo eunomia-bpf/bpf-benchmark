@@ -1,0 +1,51 @@
+
+/workspaces/kprog-raw/atrlimit21/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    4c40: aa1803ec     	mov	x12, x24
+    4c44: aa1703e0     	mov	x0, x23
+    4c48: f94017fb     	ldr	x27, [sp, #0x28]
+    4c4c: 17fff978     	b	0x322c <trace_ret_kernel_write_tail+0x322c>
+    4c50: aa1f03e8     	mov	x8, xzr
+    4c54: 910061ca     	add	x10, x14, #0x18
+    4c58: b6f8006a     	tbz	x10, #0x3f, 0x4c64 <trace_ret_kernel_write_tail+0x4c64>
+    4c5c: f940014c     	ldr	x12, [x10]
+    4c60: 14000002     	b	0x4c68 <trace_ret_kernel_write_tail+0x4c68>
+    4c64: aa1f03ec     	mov	x12, xzr
+    4c68: eb0801df     	cmp	x14, x8
+    4c6c: 54000100     	b.eq	0x4c8c <trace_ret_kernel_write_tail+0x4c8c>
+    4c70: eb0c01df     	cmp	x14, x12
+    4c74: 540000c0     	b.eq	0x4c8c <trace_ret_kernel_write_tail+0x4c8c>
+    4c78: 910081c9     	add	x9, x14, #0x20
+    4c7c: b6f80189     	tbz	x9, #0x3f, 0x4cac <trace_ret_kernel_write_tail+0x4cac>
+    4c80: f9400128     	ldr	x8, [x9]
+    4c84: f9400529     	ldr	x9, [x9, #0x8]
+    4c88: 1400000b     	b	0x4cb4 <trace_ret_kernel_write_tail+0x4cb4>
+    4c8c: eb0801df     	cmp	x14, x8
+    4c90: 54002221     	b.ne	0x50d4 <trace_ret_kernel_write_tail+0x50d4>
+    4c94: eb0b013f     	cmp	x9, x11
+    4c98: 540021e0     	b.eq	0x50d4 <trace_ret_kernel_write_tail+0x50d4>
+    4c9c: 91006128     	add	x8, x9, #0x18
+    4ca0: b6f81d08     	tbz	x8, #0x3f, 0x5040 <trace_ret_kernel_write_tail+0x5040>
+    4ca4: f940010c     	ldr	x12, [x8]
+    4ca8: 140000e7     	b	0x5044 <trace_ret_kernel_write_tail+0x5044>
+    4cac: aa1f03e8     	mov	x8, xzr
+    4cb0: aa1f03e9     	mov	x9, xzr
+    4cb4: d360fd08     	lsr	x8, x8, #32
+    4cb8: 11000508     	add	w8, w8, #0x1
+    4cbc: 12002d0d     	and	w13, w8, #0xfff
+    4cc0: 6b0d02c8     	subs	w8, w22, w13
+    4cc4: 540019e2     	b.hs	0x5000 <trace_ret_kernel_write_tail+0x5000>
+    4cc8: f94017fb     	ldr	x27, [sp, #0x28]
+    4ccc: aa1703e0     	mov	x0, x23
+    4cd0: 510006c8     	sub	w8, w22, #0x1
+    4cd4: 528005ea     	mov	w10, #0x2f              // =47
+    4cd8: 92403909     	and	x9, x8, #0x7fff
+    4cdc: 71401d1f     	cmp	w8, #0x7, lsl #12       // =0x7000
+    4ce0: 3829680a     	strb	w10, [x0, x9]
+    4ce4: 5287ffe9     	mov	w9, #0x3fff             // =16383
+    4ce8: 3829681f     	strb	wzr, [x0, x9]
+    4cec: 54000662     	b.hs	0x4db8 <trace_ret_kernel_write_tail+0x4db8>
+    4cf0: 92403508     	and	x8, x8, #0x3fff
