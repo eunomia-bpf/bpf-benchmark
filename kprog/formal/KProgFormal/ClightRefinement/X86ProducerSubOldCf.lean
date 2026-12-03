@@ -9,31 +9,31 @@ private theorem cf_address (world : CC.CGenv)
     (bindingsLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
     (valueLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
     (block : CC.Block) :
-    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._cf (.Vptr block 0) = some (block,120,.Full) := by
+    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._cf (.Vptr block 0) = some (block,80,.Full) := by
   change CC.lvalOfField world (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) _ _ = _
   simp only [CC.lvalOfField,bindingsLayout,X86ShiftLeftCarry.cf_offset world.genv_cenv valueLayout]
   rfl
 
-/-- Evaluate the SAME original header120 load using actual layout and a
+/-- Evaluate the SAME original header80 load using actual layout and a
 current source read. Its whole statement and pointer temporary are retained. -/
 theorem pointer (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
     (bindingBlock cfBlock : CC.Block)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 120 = some (.Vptr cfBlock 0)) :
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 80 = some (.Vptr cfBlock 0)) :
     InternalRun ge 1 (.State handler pointerLoad k e le memory)
       (.State handler .Sskip k e (le.set pointerTemp (.Vptr cfBlock 0)) memory) := by
   have address := cf_address ge X86ProducerLayout.layouts.1 X86ProducerLayout.layouts.2.1 bindingBlock
   have structAccess : CC.accessMode X86ProducerHeaderSource.headerType = .By_copy := rfl
   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
-  have unsigned120 : CC.Integers.Ptrofs.unsigned (120 : CC.Integers.Ptrofs) = 120 := rfl
+  have unsigned80 : CC.Integers.Ptrofs.unsigned (80 : CC.Integers.Ptrofs) = 80 := rfl
   have evaluated : CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr cfBlock 0) := by
     simp only [pointerExpr,CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,
-      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned120,header]
+      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned80,header]
   apply internalRun_of_steps
   all_goals simp only [steps,InternalPath,InternalState,CC.doStep,X86ProducerSubFlagSource.pointer_source,
     evaluated,CC.E0,CC.Eapp,List.nil_append,true_and]
 
-def byteLoad : CC.Stmt := by
+noncomputable def byteLoad : CC.Stmt := by
   run_tac do
     let cert ← Lean.Elab.Term.elabTerm (← `(certificate CC.Positive.xH .Kstop CC.Mem.empty (0#64))) none
     let cont ← Lean.Meta.mkAppM ``X86ProducerSubFlagSource.Certificate.continuation #[cert]
@@ -41,16 +41,16 @@ def byteLoad : CC.Stmt := by
     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "actual oldCF byte read missing"
     Lean.Elab.Tactic.closeMainGoal `actual_sub_old_cf_byte node.getAppArgs[0]!
 
-def byteExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+noncomputable def byteExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
 
-def byteTemp : CC.Ident := X86_program_profile_bpf._t'258
+noncomputable def byteTemp : CC.Ident := X86_program_profile_bpf._t'258
 
-def castExpr : CC.Expr := .Ecast (.Etempvar byteTemp CC.tuchar) CC.tuchar
+noncomputable def castExpr : CC.Expr := .Ecast (.Etempvar byteTemp CC.tuchar) CC.tuchar
 
 theorem byte_source : byteLoad = .Ssequence (.Sset byteTemp byteExpr)
     (.Sset X86_program_profile_bpf.___x86_l_old_cf castExpr) := by rfl
 
-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont := by
+noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory,`lhs].mapM fun name => do
@@ -65,7 +65,7 @@ def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec
 theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) :
     (certificate binding k memory lhs).continuation = .Kseq byteLoad (following binding k memory lhs) := rfl
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (oldCf : CC.Val) : CC.TempEnv :=
   (((certificate binding k memory lhs).output.set pointerTemp (.Vptr cfBlock 0)).set byteTemp oldCf).set
     X86_program_profile_bpf.___x86_l_old_cf oldCf
