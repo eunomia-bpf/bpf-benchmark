@@ -154,7 +154,8 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
 		}                                                        \
 		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __x86_l_dst_ptr,     \
 					    X86_SIM_L_REG_TAG(X86_RDI)); \
-		X86_SIM_L_HELPER_CLOBBERS();                             \
+		X86_SIM_L_STACK_VALUES_CALL_FRAME();                    \
+		X86_SIM_L_HELPER_REGISTER_CLOBBERS();                    \
 	} while (0)
 
 #define X86_SIM_L_EXEC_CALL_MEMSET(IMM)                                     \
