@@ -130,7 +130,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
     (view : View memory binding stack base) (core : Core le binding slot old next) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 k e le memory) trace
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧
     View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
