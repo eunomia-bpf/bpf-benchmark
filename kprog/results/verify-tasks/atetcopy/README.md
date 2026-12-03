@@ -102,3 +102,45 @@ current master, generate these 16 requests from that worktree, load the
 new B, then commit and land after the named cohort gains with nothing
 accepted lost. The prior generation was at the older source identity
 above; its acceptance is retained as this run's result.
+
+## atetcopy7
+
+Candidate12 was integrated on base 434e98cfab and committed as
+2eb5a30e25 (two production files, 103 added / 9 removed lines).
+The integration preserves the current CS comparison support. The retained
+CSEL control-flow and clobber checks passed against this source, including
+300,048 signed-selection equivalence cases.
+
+Seven named requests generated B before this step ended. The initial
+generation attempts record missing sparse-checkout includes; kinsn module
+headers, libnativeloader and formal headers were added to the task checkout.
+Every completed generation record remains in continuation7-generation-records.json.
+
+Fresh post-namdQ3 was loaded once in a new 2-vCPU, 2-GiB KVM guest using
+the existing Spark kernel and root image. Its checker result is refused:
+number of funcs in func_info doesn't match number of subprogs.
+It processed 0 instructions with stack depth 0 and has no refusing B index.
+The fresh B has executable sections of 42 and 8,466 instructions, with one
+func_info record per section and zero raw pseudo-call instructions.
+The retained accepted B has 30 and 8,114 instructions in its executable
+sections. continuation7-object-comparison.json records their static structure.
+
+The named baseline remains 0 accepted / 16 refused. This fresh run contains
+0 accepted / 1 refused / 15 not loaded. The preceding retained candidate12
+run keeps its independent 16 accepted / 0 refused result.
+The load used verification-tool commit
+7af777daa2130dff6b77289e410a0e3e1cdbb473.
+Per-request states are in continuation7-verdicts.tsv and the checker log
+is in logs/continuation7/post-namdQ3.log.gz.
+
+The inherited guest's container reports StdinOnce=true and the attach
+attempt received no guest response or verdict. A guest for this task
+provided the fresh load above; the inherited guest was preserved.
+The task's two generation groups were stopped by their recorded process
+group ids at this step boundary. The committed worktree was saved and
+dropped through wt.sh. Production changes landed in this step: none.
+
+Next: resolve the fresh func_info/subprog-count mismatch for post-namdQ3,
+starting from the object comparison, retained fresh B, verifier log and
+saved integration commit. After that change, generate and load the sixteen
+named requests from the integrated source and land on the cohort result.

@@ -1,0 +1,32 @@
+{
+  "observed_at": "2026-12-03T04:24:54.185083+00:00",
+  "base_commit": "2eb5a30e250fb44150f9e0d1b2370f48b6589a30",
+  "production_commit": "2eb5a30e250fb44150f9e0d1b2370f48b6589a30",
+  "production_landed": false,
+  "verification_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "baseline_accepted": 0,
+  "baseline_refused": 16,
+  "fresh_accepted": 0,
+  "fresh_refused": 1,
+  "fresh_not_loaded": 15,
+  "generated_requests": [
+    "post-3zovZd",
+    "post-Bf5yku",
+    "post-DUFRyj",
+    "post-namdQ3",
+    "post-nozo2A",
+    "post-vA39Fl",
+    "post-vApDss"
+  ],
+  "guest_identity": [
+    "7.0.0-rc2+",
+    "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d  /usr/local/bin/native-link",
+    "3fd5babfb56aca8bc2354eb7f16f02a1cb95264b6a2c04b55fd3a297150ef136  /artifacts/kinsn/bpf_arm64_native_lab.ko"
+  ],
+  "raw_directory": "/workspaces/kprog-raw/atetcopy/continuation7",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-atetcopy7-20261203T042341Z",
+  "B_sha256": "2a61cc61fdcb58eef201829a3147ba449ed355a437c46d5355b1aaba93688d59",
+  "log_sha256": "c3f20d077b4a737a40d335c5e0c4a6ddd446b3735cd74bb78b131bacddbba5ee",
+  "semantic_check": "Retained CSEL control-flow and clobber checks passed against the integrated source; 300048 signed-selection equivalence cases passed.",
+  "next_step": "Address the current-generation func_info/subprog-count mismatch for post-namdQ3 first. Start from continuation7-object-comparison.json, its retained B and verifier log, and saved commit 2eb5a30e25. After that source or tool change, generate fresh B for all 16 requests and load each once; land only after the named cohort gains with nothing accepted lost."
+}
