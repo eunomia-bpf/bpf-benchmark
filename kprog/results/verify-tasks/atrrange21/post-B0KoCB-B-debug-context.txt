@@ -1,0 +1,41 @@
+
+/workspaces/kprog-raw/atrrange20/gen/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000054d20 <LBB_END0_6303>:
+; LBB0_6304():
+   43430:	w3 &= 0x6c
+   43431:	if w3 != 0x0 goto +0xc <LBB_END0_6305>
+
+0000000000054d40 <LBB_END0_6304>:
+; LBB_END0_6304():
+   43432:	r6 = *(u64 *)(r10 - 0x1c8)
+; /var/tmp/kprog-worktrees/kprog-atrrange20/kprog/arm64/arm64_sim_local_bpf.h:1510
+   43433:	r3 = r6
+   43434:	r3 += 0x8
+   43435:	r1 = r10
+   43436:	r1 += -0xc0
+; /var/tmp/kprog-worktrees/kprog-atrrange20/kprog/arm64/arm64_sim_local_bpf.h:1512
+   43437:	r2 = 0x8
+   43438:	*(u64 *)(r10 - 0x208) = r5
+   43439:	call 0x71
+   43440:	r5 = *(u64 *)(r10 - 0x208)
+   43441:	r0 = *(u64 *)(r10 - 0x108)
+; /var/tmp/kprog-worktrees/kprog-atrrange20/kprog/arm64/arm64_sim_local_bpf.h:1513
+   43442:	r4 = *(u64 *)(r10 - 0xc0)
+   43443:	goto +0x97 <LBB_END0_6357>
+
+0000000000054da0 <LBB_END0_6305>:
+; LBB_END0_6305():
+; /var/tmp/kprog-tmp/atrrange20/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/cache/.build-eeecab7babf3fa8f4349197139fccb689569c74e5a0962a9bb552e4c60bd5d32-jwj9_0v9/generated/trusted_arm64.bpf.c:2754
+   43444:	if w1 == 0x2 goto +0x2d <LBB_END0_6318>
+
+0000000000054da8 <LBB_END0_6306>:
+; LBB0_6307():
+; /var/tmp/kprog-tmp/atrrange20/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/cache/.build-eeecab7babf3fa8f4349197139fccb689569c74e5a0962a9bb552e4c60bd5d32-jwj9_0v9/generated/trusted_arm64.bpf.c:2754
+   43445:	if w1 == 0x1 goto +0x29 <LBB_END0_6317>
+
+0000000000054db0 <LBB_END0_6307>:
+; LBB0_6308():
+   43446:	r6 = *(u64 *)(r10 - 0x1c8)

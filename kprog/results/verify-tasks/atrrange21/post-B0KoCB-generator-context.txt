@@ -1,0 +1,27 @@
+        } \
+        } \
+        (OUTPUT) = __a64_mrd_value; \
+    } while (0)
+
+/* Untyped/kernel addresses use the same probe-read route as x86 B. A caller
+ * slot avoids adding an eight-byte callee frame to tail-call programs. Typed
+ * stack/context/packet/map accesses and relocation-pointer loads stay direct. */
+#if defined(__bpf__) || defined(__BPF__)
+static __always_inline __u64
+arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+                            __s64 displacement, __u8 width)
+{
+    const void *address = (const __u8 *)base + displacement;
+    if (width == ARM64_WIDTH_64) {
+        bpf_probe_read_kernel(value, sizeof(__u64), address);
+        return *value;
+    } else if (width >= ARM64_WIDTH_32) {
+        bpf_probe_read_kernel(value, sizeof(__u32), address);
+        return *(__u32 *)value;
+    } else if (width >= ARM64_WIDTH_16) {
+        bpf_probe_read_kernel(value, sizeof(__u16), address);
+        return *(__u16 *)value;
+    }
+    bpf_probe_read_kernel(value, sizeof(__u8), address);
+    return *(__u8 *)value;
+}

@@ -1,0 +1,33 @@
+
+/workspaces/kprog-raw/atrrange20/gen/arm64_qemu_corpus_19700101_000002_713901-post-B8AtyB/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section raw_tracepoint/trusted:
+
+000000000003c550 <LBB_END0_2724>:
+   31369:	*(u8 *)(r4 + 0xed) = r5
+   31370:	r5 = *(u64 *)(r3 + 0x0)
+   31371:	*(u8 *)(r4 + 0xee) = r5
+   31372:	r3 = *(u64 *)(r3 + 0x0)
+   31373:	*(u8 *)(r4 + 0xef) = r3
+   31374:	w2 &= 0xff
+   31375:	if w2 != 0xa goto +0x1 <LBB_END0_2726>
+
+000000000003d480 <LBB_END0_2725>:
+   31376:	if r1 == 0x0 goto +0x1 <LBB_END0_2727>
+
+000000000003d488 <LBB_END0_2726>:
+   31377:	call -0x1
+
+000000000003d490 <LBB_END0_2727>:
+   31378:	r0 = *(u64 *)(r10 - 0xd8)
+   31379:	exit
+
+000000000003d4a0 <LBB_END0_2728>:
+   31380:	w3 = w4
+   31381:	w3 &= 0xff
+   31382:	w2 = w4
+   31383:	if w3 != 0x0 goto -0x1ee <LBB_END0_2724>
+
+000000000003d4c0 <LBB_END0_2729>:
+   31384:	w2 = 0x0
+   31385:	goto -0x1f0 <LBB_END0_2724>

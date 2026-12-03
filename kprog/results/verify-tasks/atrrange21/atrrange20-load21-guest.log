@@ -1,0 +1,10 @@
+/bin/sh: 0: can't access tty; job control turned off
+# mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var/tmp; mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces; ulimit -l unlimited; insmod /artifacts/kinsn/bpf_arm64_native_lab.ko; export HOME=/root PYTHONDONTWRITEBYTECODE=1 ARCH=arm64 VERIFY_B=/workspaces/kprog-raw/atrrange/bin/verify-b; uname -r; sha256sum /usr/local/bin/native-link /artifacts/kinsn/bpf_arm64_native_lab.ko; python3 -I /workspaces/kprog-raw/atrrange20/verify_guest.py /workspaces/kprog-raw/atrrange20/load21.tsv /workspaces/kprog-raw/atrrange20/gen /workspaces/kprog-raw/atrrange20/ready-verdicts 2 /workspaces/kprog-raw/verify-arm64-20261202/inner; echo ATRRANGE20_GUEST_STATUS:$?; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger
+7.0.0-rc2+
+ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d  /usr/local/bin/native-link
+3fd5babfb56aca8bc2354eb7f16f02a1cb95264b6a2c04b55fd3a297150ef136  /artifacts/kinsn/bpf_arm64_native_lab.ko
+1 2
+2 2
+ATRRANGE20_GUEST_STATUS:0
+[    2.779129] sysrq: Power Off
+# [    2.781756] reboot: Power down
