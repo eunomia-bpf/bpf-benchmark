@@ -1,0 +1,27 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 594b40fec8..5e7aa148f7 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -197,7 +197,8 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
+ /* Each potentially faulting native read has a fresh environment outcome.
+  * The fault arm precedes writeback and all data effects. Its fallthrough is
+  * the next four-byte native instruction, as in ex_handler_bpf. Simulator
+- * stack storage and translated XDP/SKB context fields are mapped objects.
++ * stack storage, nonnull map values and translated XDP/SKB context fields
++ * are mapped objects. Map-value accesses retain ordinary verifier bounds.
+  * Hosts may supply a dynamic choice to exercise both outcomes explicitly.
+  */
+ #ifndef ARM64_SIM_L_READ_FAULT
+@@ -206,7 +207,11 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
+         int __a64_fault_result = 0; \
+         if ((BASE) != ARM64_SP) { \
+             __u8 __a64_fault_tag; ARM64_SIM_L_REG_TAG_INTO(__a64_fault_tag, (BASE)); \
+-            if (__a64_fault_tag != ARM64_SIM_TAG_STACK && \
++            if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
++                void *__a64_fault_pointer; \
++                ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
++                __a64_fault_result = __a64_fault_pointer == (void *)0; \
++            } else if (__a64_fault_tag != ARM64_SIM_TAG_STACK && \
+                 __a64_fault_tag != ARM64_SIM_TAG_RELOC_ADDR && \
+                 !((__a64_sim_is_xdp || __a64_sim_abi_kind == KPROG_ABI_KIND_SKB) && \
+                   __a64_fault_tag == ARM64_SIM_TAG_ABI)) { \
