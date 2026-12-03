@@ -1,0 +1,50 @@
+
+/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-Z9ztjU/generated/request.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000e30 <execve_send>:
+    1300: aa1f03e8     	mov	x8, xzr
+    1304: a9077fff     	stp	xzr, xzr, [sp, #0x70]
+    1308: 14000008     	b	0x1328 <execve_send+0x4f8>
+    130c: f90037ff     	str	xzr, [sp, #0x68]
+    1310: b10083a2     	adds	x2, x29, #0x20
+    1314: 54fffa04     	b.mi	0x1254 <execve_send+0x424>
+    1318: 9101c3e0     	add	x0, sp, #0x70
+    131c: 52800201     	mov	w1, #0x10               // =16
+    1320: 94000000     	bl	0x1320 <execve_send+0x4f0>
+    1324: f9403fe8     	ldr	x8, [sp, #0x78]
+    1328: b94077f6     	ldr	w22, [sp, #0x74]
+    132c: f9401bea     	ldr	x10, [sp, #0x30]
+    1330: f9402be9     	ldr	x9, [sp, #0x50]
+    1334: cb0a012c     	sub	x12, x9, x10
+    1338: b9405bfc     	ldr	w28, [sp, #0x58]
+    133c: 6b1c02c9     	subs	w9, w22, w28
+    1340: 1a8933eb     	csel	w11, wzr, w9, lo
+    1344: 6b16039f     	cmp	w28, w22
+    1348: 1a963389     	csel	w9, w28, w22, lo
+    134c: 1a89952d     	cinc	w13, w9, hi
+    1350: 4b0d038e     	sub	w14, w28, w13
+    1354: eb0d018c     	subs	x12, x12, x13
+    1358: b9005bee     	str	w14, [sp, #0x58]
+    135c: 54000863     	b.lo	0x1468 <execve_send+0x638>
+    1360: f13ffd9f     	cmp	x12, #0xfff
+    1364: 54000828     	b.hi	0x1468 <execve_send+0x638>
+    1368: 6b16039f     	cmp	w28, w22
+    136c: 54000049     	b.ls	0x1374 <execve_send+0x544>
+    1370: 382c6958     	strb	w24, [x10, x12]
+    1374: 6b16039f     	cmp	w28, w22
+    1378: 8b0c015d     	add	x29, x10, x12
+    137c: 8b0b0102     	add	x2, x8, x11
+    1380: 12001d28     	and	w8, w9, #0xff
+    1384: 9a9d97a0     	cinc	x0, x29, hi
+    1388: b6f800c2     	tbz	x2, #0x3f, 0x13a0 <execve_send+0x570>
+    138c: b6f80162     	tbz	x2, #0x3f, 0x13b8 <execve_send+0x588>
+    1390: 7100211f     	cmp	w8, #0x8
+    1394: 54000202     	b.hs	0x13d4 <execve_send+0x5a4>
+    1398: 2a1f03ea     	mov	w10, wzr
+    139c: 14000017     	b	0x13f8 <execve_send+0x5c8>
+    13a0: 2a0803e1     	mov	w1, w8
+    13a4: 94000000     	bl	0x13a4 <execve_send+0x574>
+    13a8: 6b16039f     	cmp	w28, w22
+    13ac: f9002bfd     	str	x29, [sp, #0x50]

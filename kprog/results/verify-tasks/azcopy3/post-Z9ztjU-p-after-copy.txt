@@ -1,0 +1,75 @@
+
+/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-Z9ztjU/generated/request.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000e30 <execve_send>:
+    1430: 321e014a     	orr	w10, w10, #0x4
+    1434: 360ffe69     	tbz	w9, #0x1, 0x1400 <execve_send+0x5d0>
+    1438: 786a4848     	ldrh	w8, [x2, w10, uxtw]
+    143c: 782a4808     	strh	w8, [x0, w10, uxtw]
+    1440: 1100094a     	add	w10, w10, #0x2
+    1444: 3607fe09     	tbz	w9, #0x0, 0x1404 <execve_send+0x5d4>
+    1448: 386a4848     	ldrb	w8, [x2, w10, uxtw]
+    144c: 382a4808     	strb	w8, [x0, w10, uxtw]
+    1450: 6b16039f     	cmp	w28, w22
+    1454: f9002bfd     	str	x29, [sp, #0x50]
+    1458: 54fffdc8     	b.hi	0x1410 <execve_send+0x5e0>
+    145c: 14000003     	b	0x1468 <execve_send+0x638>
+    1460: 52800028     	mov	w8, #0x1                // =1
+    1464: 390173e8     	strb	w8, [sp, #0x5c]
+    1468: f9402bf7     	ldr	x23, [sp, #0x50]
+    146c: eb1902ff     	cmp	x23, x25
+    1470: 540003e0     	b.eq	0x14ec <execve_send+0x6bc>
+    1474: 394173e8     	ldrb	w8, [sp, #0x5c]
+    1478: b9405bf8     	ldr	w24, [sp, #0x58]
+    147c: 7100011f     	cmp	w8, #0x0
+    1480: b9184298     	str	w24, [x20, #0x1840]
+    1484: 1a9f17e8     	cset	w8, eq
+    1488: 7100071f     	cmp	w24, #0x1
+    148c: 531f7908     	lsl	w8, w8, #1
+    1490: b9184688     	str	w8, [x20, #0x1844]
+    1494: 5400008b     	b.lt	0x14a4 <execve_send+0x674>
+    1498: 52820008     	mov	w8, #0x1000             // =4096
+    149c: 4b180118     	sub	w24, w8, w24
+    14a0: b9184298     	str	w24, [x20, #0x1840]
+    14a4: b50002b7     	cbnz	x23, 0x14f8 <execve_send+0x6c8>
+    14a8: 14000092     	b	0x16f0 <execve_send+0x8c0>
+    14ac: aa1f03e8     	mov	x8, xzr
+    14b0: d1008108     	sub	x8, x8, #0x20
+    14b4: a90423ff     	stp	xzr, x8, [sp, #0x40]
+    14b8: 90000008     	adrp	x8, 0x1000 <execve_send+0x1d0>
+		00000000000014b8:  R_AARCH64_ADR_GOT_PAGE	CONFIG_ITER_NUM
+    14bc: f9400108     	ldr	x8, [x8]
+		00000000000014bc:  R_AARCH64_LD64_GOT_LO12_NC	CONFIG_ITER_NUM
+    14c0: 39400108     	ldrb	w8, [x8]
+    14c4: 35ffe448     	cbnz	w8, 0x114c <execve_send+0x31c>
+    14c8: 90000001     	adrp	x1, 0x1000 <execve_send+0x1d0>
+		00000000000014c8:  R_AARCH64_ADR_PREL_PG_HI21	.text+0x7c0
+    14cc: 91000021     	add	x1, x1, #0x0
+		00000000000014cc:  R_AARCH64_ADD_ABS_LO12_NC	.text+0x7c0
+    14d0: 910083e2     	add	x2, sp, #0x20
+    14d4: 52810000     	mov	w0, #0x800              // =2048
+    14d8: aa1f03e3     	mov	x3, xzr
+    14dc: 94000000     	bl	0x14dc <execve_send+0x6ac>
+		00000000000014dc:  R_AARCH64_CALL26	bpf_loop
+    14e0: f9402bf7     	ldr	x23, [sp, #0x50]
+    14e4: eb1902ff     	cmp	x23, x25
+    14e8: 54fffc61     	b.ne	0x1474 <execve_send+0x644>
+    14ec: 2a1f03f8     	mov	w24, wzr
+    14f0: f90c229f     	str	xzr, [x20, #0x1840]
+    14f4: aa1903f7     	mov	x23, x25
+    14f8: 7101ff08     	subs	w8, w24, #0x7f
+    14fc: 52800fe9     	mov	w9, #0x7f               // =127
+    1500: 1a893316     	csel	w22, w24, w9, lo
+    1504: 1a8833f9     	csel	w25, wzr, w8, lo
+    1508: 7103ff1f     	cmp	w24, #0xff
+    150c: 52801fe8     	mov	w8, #0xff               // =255
+    1510: 1a883302     	csel	w2, w24, w8, lo
+    1514: b9184282     	str	w2, [x20, #0x1840]
+    1518: b6f800f7     	tbz	x23, #0x3f, 0x1534 <execve_send+0x704>
+    151c: aa1703e8     	mov	x8, x23
+    1520: b6f80168     	tbz	x8, #0x3f, 0x154c <execve_send+0x71c>
+    1524: 7100231f     	cmp	w24, #0x8
+    1528: 540004c2     	b.hs	0x15c0 <execve_send+0x790>
+    152c: 2a1f03e9     	mov	w9, wzr

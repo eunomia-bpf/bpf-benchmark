@@ -1,0 +1,168 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 7706adc3e9..91413f6e00 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -224,6 +224,59 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+     }
+     return ((__u64)index << 8) | value;
+ }
++
++/* The caller establishes the 255-byte extent. Preserve one fault outcome
++ * and one probe of the native width for each 8/4/2/1-byte access. */
++struct arm64_sim_bpf_copy255_span { __u8 byte[255]; };
++static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar255(
++    struct arm64_sim_bpf_copy255_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
++    __u64 source, __u64 bound)
++{
++    __u32 length = (__u32)bound & 255U;
++    __u32 index = 0;
++    __u64 value = length;
++    while (index + 8U <= length) {
++        __u64 address = source + index;
++        value = 0;
++        if (address >= 4096ULL && !ARM64_SIM_L_UNSPECIFIED())
++            bpf_probe_read_kernel(&value, 8, (const void *)(long)address);
++        __builtin_memcpy(dest->byte + index, &value, 8);
++        index += 8;
++    }
++#define ARM64_SIM_COPY_REMAINDER(SIZE, TYPE) \
++    if (length & (SIZE)) { \
++        __u64 address = source + index; \
++        TYPE part = 0; \
++        if (address >= 4096ULL && !ARM64_SIM_L_UNSPECIFIED()) \
++            bpf_probe_read_kernel(&part, (SIZE), (const void *)(long)address); \
++        __builtin_memcpy(dest->byte + index, &part, (SIZE)); \
++        value = part; \
++        index += (SIZE); \
++    }
++    ARM64_SIM_COPY_REMAINDER(4, __u32)
++    ARM64_SIM_COPY_REMAINDER(2, __u16)
++    ARM64_SIM_COPY_REMAINDER(1, __u8)
++#undef ARM64_SIM_COPY_REMAINDER
++    /* The bulk LDR writes X12, while only remainder LDRs write W8. */
++    return (length & 7U) ? value : length;
++}
++#define ARM64_SIM_L_COPY_SCALAR255_INTO(HANDLED, RESULT) \
++    do { \
++        __u8 __a64_copy_stag, __a64_copy_dtag; \
++        ARM64_SIM_L_REG_TAG_INTO(__a64_copy_stag, ARM64_X2); \
++        ARM64_SIM_L_REG_TAG_INTO(__a64_copy_dtag, ARM64_X0); \
++        __u64 __a64_copy_limit = ARM64_SIM_L_READ_REG(ARM64_X8); \
++        int __a64_copy_contract = __a64_copy_limit <= 255ULL && \
++            __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
++        (HANDLED) = 0; \
++        if (__a64_copy_contract) { \
++            void *__a64_copy_dest; __u64 __a64_copy_source; \
++            ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, ARM64_X0); \
++            ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, ARM64_X2); \
++            (RESULT) = arm64_sim_bpf_copy_scalar255(__a64_copy_dest, __a64_copy_source, __a64_copy_limit); \
++            (HANDLED) = 1; \
++        } \
++    } while (0)
+ #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \
+         __u8 __a64_copy_stag, __a64_copy_dtag; \
+@@ -243,6 +296,7 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+         } \
+     } while (0)
+ #else
++#define ARM64_SIM_L_COPY_SCALAR255_INTO(HANDLED, RESULT) do { (HANDLED) = 0; } while (0)
+ #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { (HANDLED) = 0; } while (0)
+ #endif
+@@ -277,6 +331,7 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+        ARM64_SIM_L_READ_FAULT_INTO(__a64_fault_observation, (BASE), (INDEX), (AUX), (IMM)); \
+        __a64_fault_observation; })
+ #else
++#define ARM64_SIM_L_COPY_SCALAR255_INTO(HANDLED, RESULT) do { (HANDLED) = 0; } while (0)
+ #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { (HANDLED) = 0; } while (0)
+ #define ARM64_SIM_L_READ_FAULT_INTO(OUTPUT, BASE, INDEX, AUX, IMM) \
+@@ -2304,7 +2359,12 @@ do { \
+ 				ARM64_SIM_L_UNSUPPORTED_OPCODE());           \
+ 		} else if (KPROG_ARM64_CSEL_HANDLED(OP)) {                   \
+ 			int __a64_l_taken = ARM64_SIM_L_EVAL_COND(AUX) ? 1 : 0;\
+-			if (KPROG_ARM64_CSEL_PTR_TAG_PATH((OP), __a64_l_width, ARM64_SIM_L_UNSUPPORTED_OPCODE())) {\
++			if ((OP) == ARM64_OP_CINC && __a64_l_width == ARM64_WIDTH_64 && \
++                ARM64_SIM_L_REG_TAG(SRC) != ARM64_SIM_TAG_SCALAR) { \
++                ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), \
++                    KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR(SRC), (__u64)__a64_l_taken), \
++                    ARM64_SIM_L_REG_TAG(SRC)); \
++            } else if (KPROG_ARM64_CSEL_PTR_TAG_PATH((OP), __a64_l_width, ARM64_SIM_L_UNSUPPORTED_OPCODE())) {\
+ 				if (__a64_l_taken)                        \
+ 					ARM64_SIM_L_WRITE_REG_PTR_TAG((DST),\
+ 						ARM64_SIM_L_READ_REG_PTR(SRC),\
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 312e9d975f..ab67178843 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1566,6 +1566,69 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                       f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(dst)}, __a64_select_value, ARM64_WIDTH_32);',
+                                       '\t}'])
+                         continue
++            # The fixed-width memcpy expansion keeps the native read widths.
++            # Its flags are overwritten at the common post-copy comparison.
++            if insn.mnemonic == 'cmp' and insn.operands == ('w8', '#0x8'):
++                by_addr = {i.addr: i for i in insns}
++                base = insn.addr
++                expected = {
++                    -16: ('and', ('w8', 'w9', '#0xff')),
++                    -12: ('cinc', ('x0', 'x29', 'hi')),
++                    0: ('cmp', ('w8', '#0x8')),
++                    8: ('mov', ('w10', 'wzr')),
++                    68: ('mov', ('x11', 'xzr')),
++                    72: ('and', ('w10', 'w9', '#0xf8')),
++                    76: ('nop', ()),
++                    80: ('ldr', ('x12', '[x2, x11]')),
++                    84: ('str', ('x12', '[x0, x11]')),
++                    88: ('add', ('x12', 'x11', '#0x10')),
++                    92: ('add', ('x11', 'x11', '#0x8')),
++                    96: ('cmp', ('x12', 'x8')),
++                    116: ('cmp', ('w28', 'w22')),
++                    152: ('ldr', ('w8', '[x2, w10, uxtw]')),
++                    156: ('str', ('w8', '[x0, w10, uxtw]')),
++                    160: ('orr', ('w10', 'w10', '#0x4')),
++                    168: ('ldrh', ('w8', '[x2, w10, uxtw]')),
++                    172: ('strh', ('w8', '[x0, w10, uxtw]')),
++                    176: ('add', ('w10', 'w10', '#0x2')),
++                    184: ('ldrb', ('w8', '[x2, w10, uxtw]')),
++                    188: ('strb', ('w8', '[x0, w10, uxtw]')),
++                    192: ('cmp', ('w28', 'w22')),
++                }
++                jumps = {
++                    -8: ('tbz', ('x2', '#63'), 16),
++                    -4: ('tbz', ('x2', '#63'), 40),
++                    4: ('b.cs', (), 68), 12: ('b', (), 104),
++                    100: ('b.ls', (), 80),
++                    104: ('tbnz', ('w9', '#2'), 152),
++                    108: ('tbnz', ('w9', '#1'), 168),
++                    112: ('tbnz', ('w9', '#0'), 184),
++                    164: ('tbz', ('w9', '#1'), 112),
++                    180: ('tbz', ('w9', '#0'), 116),
++                }
++                if (all(base + off in by_addr and
++                        (by_addr[base + off].mnemonic, by_addr[base + off].operands) == spec
++                        for off, spec in expected.items()) and
++                    all(base + off in by_addr and
++                        by_addr[base + off].mnemonic == mnemonic and
++                        by_addr[base + off].operands[:-1] == prefix and
++                        branch_target(by_addr[base + off].operands[-1]) == base + target
++                        for off, (mnemonic, prefix, target) in jumps.items())):
++                    lines.extend([
++                        '    {', '        int __a64_copy_handled;',
++                        '        __u64 __a64_copy_value;',
++                        '        __u64 __a64_copy_length = ARM64_SIM_L_READ_REG(ARM64_X8);',
++                        '        ARM64_SIM_L_COPY_SCALAR255_INTO(__a64_copy_handled, __a64_copy_value);',
++                        '        if (__a64_copy_handled) {',
++                        '            if (__a64_copy_length >= 8) {',
++                        '                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X11, __a64_copy_length & 248ULL, ARM64_WIDTH_64);',
++                        '                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X12, (__a64_copy_length & 248ULL) + 8, ARM64_WIDTH_64);',
++                        '            }',
++                        '            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X10, __a64_copy_length & 254ULL, ARM64_WIDTH_32);',
++                        '            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, __a64_copy_value, ARM64_WIDTH_32);',
++                        f'            goto {label(base + 116)};',
++                        '        }', '    }',
++                    ])
+             # A zero-based unit-stride byte copy reaches equality before
+             # its counter can exceed the fixed W bound. Expose that bound.
+             window = insns[index - 2:index + 8] if index >= 2 else []
