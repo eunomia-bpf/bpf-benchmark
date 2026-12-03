@@ -1,0 +1,29 @@
+partial MOV kills: 45
+baseline 29
+unknown_reads_omitted 29
+partial_mov_kills_and_unknown_reads_omitted 29
+partial_mov_kills_and_all_unknown_effects_omitted 23
+-384 0x1d0a mov    r13,QWORD PTR [rsp+0x8] path_nodes 54
+-376 0x1d05 mov    r15,QWORD PTR [rsp+0x10] path_nodes 53
+-368 0x2c12 mov    rcx,QWORD PTR [rsp+0x18] path_nodes 287
+-360 0x1584 call   1589 <trace_security_bpf+0x1589> path_nodes 4
+-352 0x1a24 movzx  ecx,BYTE PTR [rax+0x8] path_nodes 89
+-280 0x1d56 mov    rax,QWORD PTR [rsp+0x70] path_nodes 65
+-264 0x39c6 mov    eax,DWORD PTR [rcx] path_nodes 113
+-240 0x15d6 mov    rdx,QWORD PTR [rsp+0x98] path_nodes 12
+-160 0x16a7 movzx  r13d,WORD PTR [rsp+0xe8] path_nodes 28
+-152 0x1d19 mov    rcx,QWORD PTR [rsp+0xf0] path_nodes 57
+-136 0x399e mov    edx,DWORD PTR [rcx] path_nodes 104
+-120 0x1d0f mov    r12,QWORD PTR [rsp+0x110] path_nodes 55
+-112 0x1652 mov    rbp,QWORD PTR [rsp+0x118] path_nodes 23
+-104 0x271c mov    rdx,QWORD PTR [rsp+0x120] path_nodes 181
+-96 0x39b1 mov    eax,DWORD PTR [rcx] path_nodes 108
+-64 0x15f6 and    rbx,QWORD PTR [rsp+0x148] path_nodes 19
+-56 0x1c3d mov    rsi,QWORD PTR [rsp+0x150] path_nodes 58
+-48 0x3aa8 pop    rbx path_nodes 67
+-40 0x3aa9 pop    r12 path_nodes 68
+-32 0x3aab pop    r13 path_nodes 69
+-24 0x3aad pop    r14 path_nodes 70
+-16 0x3aaf pop    r15 path_nodes 71
+-8 0x3ab1 pop    rbp path_nodes 72
+erase_only_writes_omitted_and_partial_mov_kills_and_unknown_reads_omitted 25 removed 18

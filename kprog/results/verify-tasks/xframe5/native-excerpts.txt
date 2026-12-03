@@ -1,0 +1,47 @@
+0x152a mov    r15,QWORD PTR [r14+0x7e20] 
+0x1531 test   r15,r15 
+0x1534 mov    WORD PTR [rsp+0xe8],r13w 
+0x153d je     16b9 <trace_security_bpf+0x16b9> 
+0x1543 mov    QWORD PTR [rsp+0x118],rbp 
+0x154b mov    rax,QWORD PTR [r14+0x7e90] 
+0x1552 mov    QWORD PTR [rsp+0x148],rax 
+0x155a mov    eax,r13d 
+0x155d mov    r13,QWORD PTR [r14+0x7f08] 
+0x1564 mov    rcx,QWORD PTR [r14+0x7f10] 
+0x156b mov    QWORD PTR [rsp+0x98],rcx 
+0x1573 mov    WORD PTR [rsp+0x20],ax 
+0x1578 mov    rdi,QWORD PTR [rip+0x0] pid_filter_version
+0x157f lea    rsi,[rsp+0x20] 
+0x1584 call   1589 <trace_security_bpf+0x1589> bpf_map_lookup_elem
+0x1589 mov    rbp,rax 
+0x158c mov    eax,DWORD PTR [r14+0x24] 
+0x1590 mov    QWORD PTR [rsp+0x20],rax 
+0x1595 mov    rbx,0xffffffffffffffff 
+0x159c test   rbp,rbp 
+0x159f je     15d3 <trace_security_bpf+0x15d3> 
+0x15a1 lea    rsi,[rsp+0x20] 
+0x15a6 mov    rdi,rbp 
+0x15a9 call   15ae <trace_security_bpf+0x15ae> bpf_map_lookup_elem
+0x15ae test   rax,rax 
+0x15b1 je     15d3 <trace_security_bpf+0x15d3> 
+0x15b3 mov    r12,QWORD PTR [rax] 
+0x15b6 mov    rbx,QWORD PTR [rax+0x8] 
+0x1642 test   rax,rax 
+0x1645 jne    14b3 <trace_security_bpf+0x14b3> 
+0x164b jmp    14d4 <trace_security_bpf+0x14d4> 
+0x1650 xor    ecx,ecx 
+0x1652 mov    rbp,QWORD PTR [rsp+0x118] 
+0x165a not    r15 
+0x165d mov    rax,QWORD PTR [rsp+0x20] 
+0x1662 cmp    r13,rax 
+0x1665 jb     16a7 <trace_security_bpf+0x16a7> 
+0x1667 cmp    rdx,0xffffffffffffffff 
+0x166b movzx  r13d,WORD PTR [rsp+0xe8] 
+0x1674 je     167b <trace_security_bpf+0x167b> 
+0x1676 cmp    rax,rdx 
+0x1679 jbe    16b0 <trace_security_bpf+0x16b0> 
+0x167b and    rbx,QWORD PTR [rsp+0x148] 
+0x1683 or     rcx,rbx 
+0x1686 jmp    16b0 <trace_security_bpf+0x16b0> 
+0x1688 xor    ecx,ecx 
+0x168a mov    rbp,QWORD PTR [rsp+0x118] 
