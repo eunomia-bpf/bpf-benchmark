@@ -21,7 +21,8 @@ struct x86_sim_inline_bindings {
     union x86_sim_stack_mem *stack;
     struct x86_sim_inline_value values[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
 #ifdef X86_SIM_STACK_VALUE_WORDS
-    volatile __u64 *tagw;
+    /* Private tag words have no external writer; let specialization fold them. */
+    __u64 *tagw;
 #endif
     __u64 *native_stack_base;
     __u8 *cf;
