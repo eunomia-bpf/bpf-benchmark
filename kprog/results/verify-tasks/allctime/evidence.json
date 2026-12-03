@@ -1,0 +1,87 @@
+{
+  "input": {
+    "path": "/var/tmp/kprog-tmp/allctime/post-7d0EC6.ordered.mir",
+    "bytes": 115986839,
+    "sha256": "8f8813fa38aad513fc72d32c7906435f1b507e3a271348fffb25c93933607c8a",
+    "longest_metadata": "  !276 = !{!277, !278, !296, !297, !298, !299, !300, !301, !302, !303, !304, !305, !311, !312, !313, !314, !315, !316, !317, !318, !319, !320, !321, !322, !323, !324, !325, !326, !327, !328, !329, !330, !331, !332, !333, !334, !335, !336, !"
+  },
+  "serialization-check": {
+    "retained_nodes": [
+      {
+        "id": "276",
+        "bytes": 3124024,
+        "operands": 354209
+      },
+      {
+        "id": "611306",
+        "bytes": 58,
+        "operands": 5
+      }
+    ],
+    "machine_body_identical": true,
+    "ir_lines_identical_as_multiset": true,
+    "input_bytes": 115986839,
+    "candidate_bytes": 115986838
+  },
+  "no-labels-result": {
+    "returncode": -15,
+    "elapsed": 372.38654334099556
+  },
+  "reordered-result": {
+    "returncode": -15,
+    "elapsed": 332.08554426299816
+  },
+  "distinct-result": {
+    "returncode": -15,
+    "elapsed": 168.46039431300596
+  },
+  "no-labels-stop": {
+    "pid": 1654574,
+    "state": "R",
+    "cpu_ticks": 12257,
+    "clock_ticks": 100,
+    "stopped_at": 1796287424.8920445,
+    "reason": "Metadata tuple hashing hotspot recorded; diagnostic ended after profiling."
+  },
+  "diagnostic-stops": [
+    {
+      "name": "reorder",
+      "pid": 1660613,
+      "command": "llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -time-passes -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/allctime/post-7d0EC6.reordered.mir -o /var/tmp/kprog-tmp/allctime/post-7d0EC6.reordered.o ",
+      "cpu_seconds": 137.74,
+      "stopped_at": 1796287593.868646
+    },
+    {
+      "name": "distinct",
+      "pid": 1664997,
+      "command": "llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -time-passes -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/allctime/post-7d0EC6.distinct.mir -o /var/tmp/kprog-tmp/allctime/post-7d0EC6.distinct.o ",
+      "cpu_seconds": 68.87,
+      "stopped_at": 1796287593.8687348
+    }
+  ],
+  "samples": {
+    "sample_count": 12,
+    "symbols": {
+      "llvm::hash_code llvm::hashing::detail::hash_combine_range_impl<llvm::MDOperand const*>(llvm::MDOperand const*, llvm::MDOperand const*)": 11,
+      "char* std::_V2::__rotate<char*>(char*, char*, char*, std::random_access_iterator_tag)": 1
+    }
+  },
+  "reordered-samples": {
+    "sample_count": 12,
+    "symbols": {
+      "??": 9,
+      "llvm::MetadataTracking::track(void*, llvm::Metadata&, llvm::PointerUnion<llvm::MetadataAsValue*, llvm::Metadata*, llvm::DebugValueUser*>)": 3
+    }
+  },
+  "distinct-samples": {
+    "sample_count": 12,
+    "symbols": {
+      "llvm::MetadataTracking::untrack(void*, llvm::Metadata&)": 4,
+      "??": 4,
+      "std::_Rb_tree_node<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>* std::_Rb_tree<unsigned int, std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>, std::_Select1st<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>>::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>, std::_Select1st<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>>::_Reuse_or_alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>, std::_Select1st<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>>::_Reuse_or_alloc_node&)": 1,
+      "llvm::MetadataTracking::track(void*, llvm::Metadata&, llvm::PointerUnion<llvm::MetadataAsValue*, llvm::Metadata*, llvm::DebugValueUser*>)": 2,
+      "std::_Rb_tree<unsigned int, std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>, std::_Select1st<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>>::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, llvm::TypedTrackingMDRef<llvm::MDNode>>>*)": 1
+    }
+  },
+  "llvm_parser_excerpts": "LLParser.cpp:92-102\nbool LLParser::parseStandaloneConstantValue(Constant *&C,\n                                            const SlotMapping *Slots) {\n  restoreParsingState(Slots);\n  Lex.Lex();\n\n  Type *Ty = nullptr;\n  if (parseType(Ty) || parseConstantValue(Ty, C))\n    return true;\n  if (Lex.getKind() != lltok::Eof)\n    return error(Lex.getLoc(), \"expected end of string\");\n  return false;\n\nLLParser.cpp:121-132\nvoid LLParser::restoreParsingState(const SlotMapping *Slots) {\n  if (!Slots)\n    return;\n  NumberedVals = Slots->GlobalValues;\n  NumberedMetadata = Slots->MetadataNodes;\n  for (const auto &I : Slots->NamedTypes)\n    NamedTypes.insert(\n        std::make_pair(I.getKey(), std::make_pair(I.second, LocTy())));\n  for (const auto &I : Slots->Types)\n    NumberedTypes.insert(\n        std::make_pair(I.first, std::make_pair(I.second, LocTy())));\n}\n\nMIParser.cpp:1872-1881\nstatic bool parseIRConstant(StringRef::iterator Loc, StringRef StringValue,\n                            PerFunctionMIParsingState &PFS, const Constant *&C,\n                            ErrorCallbackType ErrCB) {\n  auto Source = StringValue.str(); // The source has to be null terminated.\n  SMDiagnostic Err;\n  C = parseConstantValue(Source, Err, *PFS.MF.getFunction().getParent(),\n                         &PFS.IRSlots);\n  if (!C)\n    return ErrCB(Loc + Err.getColumnNo(), Err.getMessage());\n  return false;\n"
+}
