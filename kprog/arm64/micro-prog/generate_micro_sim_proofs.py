@@ -809,18 +809,24 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         for index, insn in enumerate(insns):
             if insn.addr in fused:
                 continue
+            start, already_fused = len(lines), set(fused)
             lines.append(f"{label(insn.addr)}:")
-            if ranges.append_access_range(lines, index, fused):
-                continue
-            if append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
-                                   insns=insns, incoming=incoming,
-                                   headlen_incoming=headlen_incoming, all_addrs=all_addrs):
-                continue
-            if ranges.append_compare_range(lines, index, fused):
-                continue
-            calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
-                        targets_by_addr.get(insn.addr),
-                        rodata_idents, reloc_idents)
+            if not (ranges.append_access_range(lines, index, fused) or
+                    append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
+                                        insns=insns, incoming=incoming,
+                                        headlen_incoming=headlen_incoming, all_addrs=all_addrs) or
+                    ranges.append_compare_range(lines, index, fused)):
+                calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+                                  targets_by_addr.get(insn.addr),
+                                  rodata_idents, reloc_idents)
+            if uses_stack:
+                # Fused operations keep the union of their native read sets.
+                reads = set().union(*(stack_accesses.get(pc, dict(reads={None}))['reads']
+                                      for pc in {insn.addr} | (fused - already_fused)))
+                bindings = " ".join(f"M({(off + stack_bias) // 8},{cell})"
+                                    for off, cell in cells.items() if None in reads or off in reads)
+                lines[start:start] = ["#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+                                     "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) " + bindings]
     if linked_exit:
         lines.extend([
             "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, ARM64_SIM_L_READ_REG(ARM64_X7), ARM64_WIDTH_64);",
