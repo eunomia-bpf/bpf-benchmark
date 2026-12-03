@@ -45,7 +45,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
         some (X86Width.argument (0#8)))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord)
     (applyBlock bitsBlock : CC.Block)
@@ -95,7 +95,9 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (frameSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some frameHelper)
     (frameGlobal : CC.Genv.findFunctPtr ge.genv_genv frameHelper = some (.Internal X86CallFrameEntry.handler))
     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
+    (tagSeparate : ∀ slot, (ghostPlaces.tag slot).1 ≠ stack)
     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
+    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
     (available : X86ReleaseProvider.Available ge bindingBlock stack cacheOffset)
     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
     (flagsGhost : X86ReleaseReturn.FlagsOutside stack ghostPlaces places)
@@ -138,8 +140,8 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
         omega
     subst src
     simpa only [Reference.X86.RegisterSlice.reg, ite_true] using
-      (X86AluXorShortcutPartialReleaseNative.execute isWord ge layout caller k op imm flags width aux left widthBlock aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode effective widthHelper aluHelper cells leftRead leftTag header valueLayout applyBlock bitsBlock applyBinding bitsBinding places headers differentFlags oldFlags separate outside outsideBase bindingSeparate permissions oldCf oldByte cellWritable tagWritable addresses origins state nextPc represented nativeBase dstLane (by simpa [Reference.X86.RegisterSlice.shift] using srcLane) running stack input frameHelper cacheOffset ghostPlaces stackLayout cacheView ghostView oldStack oldGhost inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost boundary)
+      (X86AluXorShortcutPartialReleaseNative.execute isWord ge layout caller k op imm flags width aux left widthBlock aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode effective widthHelper aluHelper cells leftRead leftTag header valueLayout applyBlock bitsBlock applyBinding bitsBinding places headers differentFlags oldFlags separate outside outsideBase bindingSeparate permissions oldCf oldByte cellWritable tagWritable addresses origins state nextPc represented nativeBase dstLane (by simpa [Reference.X86.RegisterSlice.shift] using srcLane) running stack input frameHelper cacheOffset ghostPlaces stackLayout cacheView ghostView oldStack oldGhost inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet available cellsGhost flagsGhost boundary)
   · simpa only [if_neg same] using
-      (X86AluXorPartialReleaseNative.execute isWord ge layout caller k op imm src flags width aux left right widthBlock readerBlock aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode same effective widthHelper readerHelper aluHelper cells leftRead rightRead leftTag rightTag header valueLayout applyBlock bitsBlock applyBinding bitsBinding places headers differentFlags oldFlags separate outside outsideBase bindingSeparate permissions oldCf oldByte cellWritable tagWritable addresses origins state nextPc represented nativeBase dstLane srcLane running stack input frameHelper cacheOffset ghostPlaces stackLayout cacheView ghostView oldStack oldGhost inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost boundary)
+      (X86AluXorPartialReleaseNative.execute isWord ge layout caller k op imm src flags width aux left right widthBlock readerBlock aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode same effective widthHelper readerHelper aluHelper cells leftRead rightRead leftTag rightTag header valueLayout applyBlock bitsBlock applyBinding bitsBinding places headers differentFlags oldFlags separate outside outsideBase bindingSeparate permissions oldCf oldByte cellWritable tagWritable addresses origins state nextPc represented nativeBase dstLane srcLane running stack input frameHelper cacheOffset ghostPlaces stackLayout cacheView ghostView oldStack oldGhost inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet available cellsGhost flagsGhost boundary)
 
 end KProgFormal.ClightRefinement.X86AluXorPartialReleaseAll
