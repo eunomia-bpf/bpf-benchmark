@@ -1,0 +1,34 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..cf0f719189 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -63,8 +63,9 @@ struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+ /* Pass 2 proves the native count; each byte uses the same recovered load.
+  * The helper clears the byte on error. Keep the native first-zero exit and
+  * the stock numeric iterator with the same native induction values. */
+-static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+-    struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
++__attribute__((noinline)) __u64 x86_sim_bpf_copy_bytes(
++    struct x86_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
++    const void *source __attribute__((btf_decl_tag("arg:untrusted"))), __u64 bound)
+ {
+     __u32 limit = (__u32)bound & 4095U, completed = 0;
+     __u8 value = 0;
+@@ -75,7 +76,7 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+         /* Native positions are below a bound of at most 4095. */
+         cursor %= 4095U;
+         (void)bpf_probe_read_kernel(&value, sizeof(value),
+-            (const void *)(long)(source + cursor));
++            (const void *)(long)((__u64)(unsigned long)source + cursor));
+         ((volatile __u8 *)dest->byte)[cursor] = value;
+         completed = cursor + 1U;
+         if (!value) break;
+@@ -91,7 +92,7 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+         (HANDLED) = 0; \
+         if (__x86_copy_contract) { \
+             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+-                X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
++                X86_SIM_L_READ_REG_PTR(SOURCE), __x86_copy_limit); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)

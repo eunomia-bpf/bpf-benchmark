@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..8403e03575 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -63,7 +63,7 @@ struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+ /* Pass 2 proves the native count; each byte uses the same recovered load.
+  * The helper clears the byte on error. Keep the native first-zero exit and
+  * the stock numeric iterator with the same native induction values. */
+-static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
++static __attribute__((noinline, section(".text.x86_sim_bpf_copy_bytes"))) __u64 x86_sim_bpf_copy_bytes(
+     struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
+ {
+     __u32 limit = (__u32)bound & 4095U, completed = 0;
