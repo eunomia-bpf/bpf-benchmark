@@ -1,0 +1,211 @@
+app	post	before	P_offset	P_instruction	recovery_rule	memory_width_bytes	destination	plain_read	next_step
+otel	post-4MUfKG	refused	0xd0e	mov    r13,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	r13	False	generate-and-load
+otel	post-Odott1	refused	0xa95	div    rsi	other-native-operation				separate-diagnosis
+otel	post-PEKabK	refused	0xe1	mov    rax,QWORD PTR [rcx+0x78]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+otel	post-kGVjUk	refused	0xc10	mov    r12,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	r12	False	generate-and-load
+otel	post-p6cqdZ	refused	0x32c	cmp    QWORD PTR [rax+0xa0],0x2b	other-native-operation				separate-diagnosis
+otel	post-rt7zhn	refused	0x7f2	mov    rax,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-0Zd0KG	refused	0x4fe2	mov    esi,DWORD PTR [rax+0x18]	x86_load_sites:GPR-read-except-RSP	4	esi	False	generate-and-load
+tracee	post-0s5bPG	refused	0xca2	mov    rsi,QWORD PTR [rcx+0x8]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-1JRXvY	refused	0xcfa	mov    rcx,QWORD PTR [rbx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tracee	post-1MhRVc	refused	0x29e8	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-1x16of	refused	0x189	mov    ecx,DWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	4	ecx	False	generate-and-load
+tracee	post-2kO4j3	refused	0xb5f	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-3EJcuD	refused	0x2ea	mov    edx,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	edx	False	generate-and-load
+tracee	post-3ICrqq	refused	0x47	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-3wg0D2	refused	0xc68	mov    edx,DWORD PTR [rsi]	x86_load_sites:GPR-read-except-RSP	4	edx	False	generate-and-load
+tracee	post-4ZLWnI	refused	0x2d8b	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-5SyFnl	refused	0x406	mov    rax,QWORD PTR [r12]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-67SEYn	refused	0x406	mov    rax,QWORD PTR [r12]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-6ZvgvX	refused	0xc9c	mov    ecx,DWORD PTR [rsi]	x86_load_sites:GPR-read-except-RSP	4	ecx	False	generate-and-load
+tracee	post-6lvjBh	refused	0xff6	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-71y6fh	refused	0xa65	mov    rax,QWORD PTR [rbp+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-7iPtmN	refused	0x12e6	mov    QWORD PTR [rbp+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-7rwzbs	refused	0x117e	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-7vL5se	refused	0x322b	mov    DWORD PTR [rdx+0x2c],eax	other-native-operation				separate-diagnosis
+tracee	post-8wjan3	refused	0x2621	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-9DP6tK	refused	0x1155	mov    QWORD PTR [r12],rax	other-native-operation				separate-diagnosis
+tracee	post-9DzzgJ	refused	0xbdd	mov    BYTE PTR [rcx+rax*1+0x89],0x1	other-native-operation				separate-diagnosis
+tracee	post-9f2nfr	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-9lEFzI	refused	0x16	mov    r14,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	r14	False	generate-and-load
+tracee	post-APpigy	refused	0x1b	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-AbkoOn	refused	0xc77	mov    BYTE PTR [rcx+rax*1+0x89],0x2	other-native-operation				separate-diagnosis
+tracee	post-AkiUJ2	refused	0x4fe2	mov    esi,DWORD PTR [rax+0x18]	x86_load_sites:GPR-read-except-RSP	4	esi	False	generate-and-load
+tracee	post-BCtbho	refused	0xca4	mov    edx,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	edx	False	generate-and-load
+tracee	post-BDFRMt	refused	0x13a	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-BGAWas	refused	0x1650	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-BmIydG	refused	0xbf3	mov    rax,QWORD PTR [r14]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-DEtKbV	refused	0x2d17	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-DRW6bj	refused	0x1012	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-E1L3Uy	refused	0x30f9	mov    rax,QWORD PTR [r15]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-E4C8aQ	refused	0x3286	mov    QWORD PTR [rsi],rax	other-native-operation				separate-diagnosis
+tracee	post-FQ8ons	refused	0x1087	mov    QWORD PTR [r12],rax	other-native-operation				separate-diagnosis
+tracee	post-FWJgSO	refused	0x1d	mov    eax,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-Fd6x8u	refused	0x2b5	mov    rax,QWORD PTR [rdx+0x8]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-GZE1UT	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-Gks1Ln	refused	0x22e	movzx  edx,BYTE PTR [r15+rcx*1]	x86_load_sites:GPR-read-except-RSP	1	edx	False	generate-and-load
+tracee	post-GvKABZ	refused	0x4d3	mov    rbp,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rbp	False	generate-and-load
+tracee	post-Gx7hFK	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-Hj0Glo	refused	0x2d8b	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-IJen2h	refused	0x2b	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tracee	post-IXETZy	refused	0x25	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-JV8ZuE	refused	0x2b5	mov    rax,QWORD PTR [rdx+0x8]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-JY7oJH	refused	0xd21	mov    rsi,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-JnbpzZ	refused	0x2315	cmp    eax,DWORD PTR [rcx]	other-native-operation				separate-diagnosis
+tracee	post-KItSY6	refused	0x33fc	mov    DWORD PTR [r14+0x34],eax	other-native-operation				separate-diagnosis
+tracee	post-KQGAIV	refused	0x2d8b	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-LSEu4v	refused	0x153a	mov    DWORD PTR [rdi],eax	other-native-operation				separate-diagnosis
+tracee	post-LYc4yz	refused	0x2c9a	mov    rdx,QWORD PTR [rbx]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-MbcWYu	refused	0x6e9	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-Mi6D90	refused	0xd29	mov    ebx,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	ebx	False	generate-and-load
+tracee	post-MpoXtp	refused	0x2c38	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-MvJzrl	refused	0xbdd	mov    BYTE PTR [rcx+rax*1+0x89],0x1	other-native-operation				separate-diagnosis
+tracee	post-Nl224y	refused	0xce1	mov    edx,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	edx	False	generate-and-load
+tracee	post-Nsh81l	refused	0x25	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-O6Ccyo	refused	0xe57	mov    rsi,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-OiT9nK	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-QdfpaU	refused	0xd26	mov    rsi,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-Sx01ES	refused	0x1b8	mov    r12,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	r12	False	generate-and-load
+tracee	post-UL37I6	refused	0x2b	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tracee	post-Ud1RYD	refused	0x26e5	cmp    QWORD PTR [r13+0x7e18],0x0	other-native-operation				separate-diagnosis
+tracee	post-VN1nwA	refused	0x123f	mov    QWORD PTR [rbp+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-Vbr8q6	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-WUIHro	refused	0x2abf	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-Wywo8J	refused	0x2dcd	mov    BYTE PTR [rbp+rax*1+0x89],0x0	other-native-operation				separate-diagnosis
+tracee	post-WzkiRt	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-XAdB7Y	refused	0x10	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tracee	post-XmfnDb	refused	0x3349	mov    QWORD PTR [rcx],rax	other-native-operation				separate-diagnosis
+tracee	post-XxEgoz	refused	0x2c65	mov    rdx,QWORD PTR [rbx]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-Y4KGVu	refused	0x15cc	mov    QWORD PTR [rbp+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-YJ8DaN	refused	0x2d8b	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-ZnDwkv	refused	0x195b	mov    rax,QWORD PTR [rbp+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-aLgrdH	refused	0x1081	mov    QWORD PTR [r12],rax	other-native-operation				separate-diagnosis
+tracee	post-bPXtWX	refused	0x2a	mov    rbp,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rbp	False	generate-and-load
+tracee	post-d0uhYQ	refused	0xd23	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-dQdoo5	refused	0x2ea3	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-dpj1Ba	refused	0xa5	mov    eax,DWORD PTR [r14]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-eSaWEt	refused	0xff9	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-ei9IjK	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-f1QzvV	refused	0x2ea3	mov    BYTE PTR [rdi+rcx*1],dl	other-native-operation				separate-diagnosis
+tracee	post-fBBMk9	refused	0x50b3	mov    esi,DWORD PTR [rax+0x18]	x86_load_sites:GPR-read-except-RSP	4	esi	False	generate-and-load
+tracee	post-fQC7PG	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-faiGAS	refused	0xb13	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-fwrGw1	refused	0x2dcd	mov    BYTE PTR [rbp+rax*1+0x89],0x0	other-native-operation				separate-diagnosis
+tracee	post-g3rXmG	refused	0x3053	mov    rdx,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-gkyVsF	refused	0xc6e	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-gqPAGx	refused	0x1155	mov    QWORD PTR [r12],rax	other-native-operation				separate-diagnosis
+tracee	post-gqaCjV	refused	0x175	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-gsRvro	refused	0x2cdb	mov    QWORD PTR [rdi],rax	other-native-operation				separate-diagnosis
+tracee	post-h9UBfl	refused	0x10	mov    rdx,QWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-i1uoaS	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-iXPAA7	refused	0x1e5c	mov    QWORD PTR [r13+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-j33r6k	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-jFjsww	refused	0xfe	mov    r12d,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	r12d	False	generate-and-load
+tracee	post-jzdLBT	refused	0xd27	mov    rsi,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-kGfF8w	refused	0x10	mov    rdx,QWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-kPkTL9	refused	0x62	mov    rdx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-l8qdMM	refused	0x69	movzx  esi,WORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	2	esi	False	generate-and-load
+tracee	post-lMhRCh	refused	0xc9e	movzx  eax,WORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	2	eax	False	generate-and-load
+tracee	post-nQ2pqw	refused	0xd63	mov    ecx,DWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	4	ecx	False	generate-and-load
+tracee	post-nSmuIH	refused	0xe07	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-nsrlzF	refused	0xf78	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-o8cHqn	refused	0xeee	mov    esi,DWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	4	esi	False	generate-and-load
+tracee	post-oQtfDS	refused	0xc88	movzx  r13d,WORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	2	r13d	False	generate-and-load
+tracee	post-p5bwh4	refused	0xdf9	mov    eax,DWORD PTR [rdx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tracee	post-q5UtGl	refused	0xd34	mov    rdx,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-q9evfW	refused	0x1b2	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-qyCXeq	refused	0x1022	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-r1qK3U	refused	0xd21	mov    rsi,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rsi	False	generate-and-load
+tracee	post-rPCXXl	refused	0x2a03	mov    rcx,QWORD PTR [r14]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tracee	post-rk8fi9	refused	0x1405	mov    QWORD PTR [rbp+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-rtWGHl	refused	0x406	mov    rax,QWORD PTR [r12]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-t7hfL4	refused	0x2d8b	mov    BYTE PTR [rdi+rcx*1],sil	other-native-operation				separate-diagnosis
+tracee	post-tWMlC2	refused	0x1127	mov    r14d,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	r14d	False	generate-and-load
+tracee	post-ucpjS1	refused	0x220	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-vEQ3SG	refused	0x2b13	mov    r10d,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	r10d	False	generate-and-load
+tracee	post-vRoyVr	refused	0x25	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-vsTDDo	refused	0x23a	movzx  edx,BYTE PTR [r15+rcx*1]	x86_load_sites:GPR-read-except-RSP	1	edx	False	generate-and-load
+tracee	post-wUO07P	refused	0xd38	mov    rdx,QWORD PTR [rdi]	x86_load_sites:GPR-read-except-RSP	8	rdx	False	generate-and-load
+tracee	post-wupDSy	refused	0x120f	mov    QWORD PTR [rbp+0x0],rax	other-native-operation				separate-diagnosis
+tracee	post-x5cCW4	refused	0xd31	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-xphN8u	refused	0x11e9	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-y674rb	refused	0x229a	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-ymB6y0	refused	0x1787	mov    rax,QWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tracee	post-zfqTcT	refused	0xd5	mov    rax,QWORD PTR [rax+0x40]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-13aOPX	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-1O5BCt	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-4ZAYYD	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-5b4fQ1	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-5eV9O9	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-7Gj4VU	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-CB43LY	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-CVkkMc	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-DHaseo	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-EQ9nmv	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-GIKKxi	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-HYWbzh	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-HqyBGr	refused	0x2d	mov    ebp,DWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	4	ebp	False	generate-and-load
+tetragon	post-HuY4Ms	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-JDlmxm	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-JmMrus	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-KzYFSe	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-L6J1al	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-LHaJjH	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-MFDlRY	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-MYRfun	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-Mkj4Dv	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-Ms6uAy	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-PWQsMX	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-SDoTDD	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-VwNP1n	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-WjFOXp	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-X3JuFO	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-YWt9mw	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-bVMZgO	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-bun9db	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-cLhjpw	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-dKWG7V	refused	0x1d3	mov    rcx,QWORD PTR [r15+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-dUggZd	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-dmWd7j	refused	0xbf	mov    eax,DWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-dpffCU	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-f3Oqu3	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-fy1hb1	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-hWLTLu	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-iViDqz	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-kFExon	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-mq3flz	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-r0dzsF	refused	0x81	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+tetragon	post-vFhRi2	refused	0x361	mov    rax,QWORD PTR [rax+0xd00]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+tetragon	post-wpYulz	refused	0xc9	mov    eax,DWORD PTR [r13+0x0]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+tetragon	post-yh4dPf	refused	0x55	mov    eax,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	eax	False	generate-and-load
+bcc	post-9830Es	refused	0x1f7	mov    edx,DWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	4	edx	False	generate-and-load
+bcc	post-U4xewU	refused	0x302	mov    rax,QWORD PTR [r15+0x8]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-1nhecH	refused	0x943	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-7bhy3x	refused	0x1b15	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-8UQlcG	refused	0xe7e	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-9SR0WJ	refused	0x943	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-EN3R8x	refused	0x74c	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-H7ZACD	refused	0x1206	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-IwWAfa	refused	0xa35	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-JQno3I	refused	0x1b15	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-Jv6IVi	refused	0x1206	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-MTQxi2	refused	0x74c	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-PuYq2a	refused	0x946	div    ecx	other-native-operation				separate-diagnosis
+cilium	post-PyuQ7G	refused	0xf10	mov    rcx,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-RfQgIX	refused	0xf10	mov    rcx,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-TztHQI	refused	0x1070	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-UDZwHw	refused	0xe7e	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-ZKqgCu	refused	0x1070	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-a8QccF	refused	0x946	div    ecx	other-native-operation				separate-diagnosis
+cilium	post-cMnunJ	refused	0xf10	mov    rcx,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-dCOhmA	refused	0x3f6	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-dJeNq5	refused	0x686	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-e5xyPj	refused	0xdcd	div    ecx	other-native-operation				separate-diagnosis
+cilium	post-ep3Uok	refused	0xa35	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-ifooDe	refused	0x3f6	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-jh6Quu	refused	0x946	div    ecx	other-native-operation				separate-diagnosis
+cilium	post-lDNzGx	refused	0x1b15	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-m1VTfF	refused	0xdcd	div    ecx	other-native-operation				separate-diagnosis
+cilium	post-mUHv5U	refused	0x686	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load
+cilium	post-odVNUI	refused	0x1206	mov    rcx,QWORD PTR [rcx]	x86_load_sites:GPR-read-except-RSP	8	rcx	False	generate-and-load
+cilium	post-tH0EJj	refused	0x686	mov    rax,QWORD PTR [rax]	x86_load_sites:GPR-read-except-RSP	8	rax	False	generate-and-load

@@ -1,0 +1,11 @@
+Candidate 99d6c2d09fdb21322cefa283832661f6a84e00bf: Represent recoverable scalar MOV reads with kernel probe reads (39 production lines; preserved in existing task worktree; landing follows batch verdicts).
+Pilot post-9830Es: refused -> accepted, processed 1760 -> 1934, after stack depth 88; one generated B, one stock-checker load.
+Next step: resume /var/tmp/kprog-worktrees/kprog-xexload2; poll PID 1482371 and /workspaces/kprog-raw/xexload2/gen-batch.log. Generation reads remaining.tsv (167 requests, excludes the already loaded post-9830Es), writes gen/*/{gen.json,trusted_x86.bpf.o}, and uses candidate 99d6c2d09f. Read progress.py output and individual gen.json for any compiler errors.
+After generation finishes, load each generated remaining request once with this script in a detached job:
+  cd /var/tmp/kprog-worktrees/kprog-xexload2
+  mkdir -p /workspaces/kprog-raw/xexload2/verdicts
+  REQ=/workspaces/kprog-raw/xexload2/remaining.tsv MEM=3G CPUS=18-19 VCPUS=2 bash kprog/verify/run_guest.sh 2 /workspaces/kprog-raw/xexload2/gen /workspaces/kprog-raw/xexload2/verdicts
+First summarize the new logs with python3 /workspaces/.agent-state/kprog-lanes/coordinator/tools/vlog.py /workspaces/kprog-raw/xexload2/verdicts/*.log.gz. Keep the first checker error, B index and processed count per request. Combine these 167 verdicts with pilot-receipt.json; update per-app and per-request receipts, then wt.sh land xexload2 when all 168 have verdicts and the gain holds. Preserve each run's raw records. The 42 other native operations retain their separate diagnoses.
+Start from kprog/results/verify-tasks/xexload2/{README.md,inventory.tsv,counts.tsv,pilot-receipt.json}, raw remaining.tsv and candidate.patch, and the two source files named by the candidate commit. Verification-tool commit c6db3ef927932077af2c9cbe7b9507c483d222f9 was used for the pilot.
+Worktree creation: 2026-12-03 07:05Z; its three-hour TTL ends about 10:05Z. Preserve the current generation job and worktree for the continuation. No guest remains from the pilot.
+Remaining: batch generation and 167 one-time loads at the short-session boundary. The candidate has one measured gain and awaits the full named-program check before landing. Blockers: none observed.
