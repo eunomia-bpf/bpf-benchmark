@@ -1,0 +1,100 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 7706adc3e9..40c9cf186e 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -3050,18 +3050,35 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
+     } while (0)
+ 
+-/* The existing CMP tests a high-bit slice of a distinct source W register.
+- * Keep its flags and expose the identical bound on the original value. */
+-#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, COND, LABEL) \
++/* Compare the same source projection as UBFX without narrowing its register.
++ * The explicit branch keeps LLVM from comparing a different masked temporary. */
++#if defined(__bpf__) || defined(__BPF__)
++#define ARM64_SIM_A64_SLICE_BRANCH(VALUE, LIMIT, COND, LABEL) \
++    do { \
++        if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
++            asm goto("if %0 <= %1 goto +1\n\tgotol %l2" \
++                     : : "r"((__u64)(VALUE)), "i"(LIMIT) : : LABEL); \
++        } else { \
++            asm goto("if %0 > %1 goto +1\n\tgotol %l2" \
++                     : : "r"((__u64)(VALUE)), "i"(LIMIT) : : LABEL); \
++        } \
++    } while (0)
++#else
++#define ARM64_SIM_A64_SLICE_BRANCH(VALUE, LIMIT, COND, LABEL) \
+     do { \
+-        ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
+-        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
+         if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
+-            if (__a64_cmp_original > (LIMIT)) goto LABEL; \
++            if ((VALUE) > (LIMIT)) goto LABEL; \
+         } else { \
+-            if (__a64_cmp_original <= (LIMIT)) goto LABEL; \
++            if ((VALUE) <= (LIMIT)) goto LABEL; \
+         } \
+     } while (0)
++#endif
++#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, MASK, LIMIT, COND, LABEL) \
++    do { \
++        ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
++        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE) & (MASK); \
++        ARM64_SIM_A64_SLICE_BRANCH(__a64_cmp_original, LIMIT, COND, LABEL); \
++    } while (0)
+ 
+ /* Existing generated programs use the signed-GT spelling. */
+ #define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index b16c0ce236..9da5184131 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1592,24 +1592,40 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                     range_source = None
+                     if (index and insn.addr not in incoming and len(insn.operands) == 2
+                             and insn.operands[1].startswith('#')):
+-                        shift = insns[index - 1]
++                        shift_index = index - 1
++                        middle = insns[shift_index]
++                        independent_load = (middle.mnemonic == 'ldr' and
++                                            len(middle.operands) == 2 and
++                                            middle.operands[0].startswith('x') and
++                                            middle.operands[1].startswith('[sp, #') and
++                                            middle.operands[1].endswith(']') and
++                                            middle.addr not in incoming)
++                        if independent_load and shift_index:
++                            shift_index -= 1
++                        shift = insns[shift_index]
+                         if (shift.mnemonic in {'lsr', 'ubfx'} and
++                                (shift_index == index - 1 or
++                                 reg_const(middle.operands[0]) not in
++                                 {reg_const(r) for r in shift.operands[:2]}) and
+                                 shift.operands[2].startswith('#') and
+                                 reg_const(shift.operands[0]) == enc.dst and
+                                 insn.operands[0].startswith('w') and
+                                 reg_const(shift.operands[0]) != reg_const(shift.operands[1])):
+                             amount = parse_imm(shift.operands[2])
+-                            if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
+-                                    (shift.mnemonic == 'ubfx' and
+-                                     parse_imm(shift.operands[3]) == 32 - amount)):
++                            bits = (32 - amount if shift.mnemonic == 'lsr' else
++                                    parse_imm(shift.operands[3]))
++                            if (0 < amount < 32 and 0 < bits <= 32 - amount and
++                                    (shift.mnemonic == 'ubfx' or
++                                     shift.operands[0].startswith('w'))):
++                                mask = (1 << (amount + bits)) - 1
+                                 adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
+                                 limit = ((parse_imm(insn.operands[1]) + adjust) << amount) - 1
+-                                if 0 < amount < 32 and 0 <= limit < (1 << 32):
+-                                    range_source = (reg_const(shift.operands[1]), limit)
++                                if 0 <= limit < mask:
++                                    range_source = (reg_const(shift.operands[1]), mask, limit)
+                     if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
+-                        source, limit = range_source
++                        source, mask, limit = range_source
+                         lines.extend([f'{label(branch.addr)}:',
+-                                      f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
++                                      f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {mask}U, {limit}U, '
+                                       f'{COND[branch.mnemonic[2:]]}, '
+                                       f'{label(branch_target(branch.operands[0]))});'])
+                         fused.add(branch.addr)
