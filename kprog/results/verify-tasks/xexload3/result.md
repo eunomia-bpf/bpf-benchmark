@@ -1,0 +1,4 @@
+Landed production: 0dfb182f7433a8621e0c722b020c5a6f2a2f02e1 (39 production additions), originally candidate 99d6c2d09f.
+Snapshot 2026-12-03 07:40:37Z: accepted 59, refused 109, pending 0; generated 168, generation errors 0. Counts and all 210 request classifications: kprog/results/verify-tasks/xexload3/{counts.tsv,programs.tsv,README.md}.
+Verification-tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9; per-load script hashes and request lists: /workspaces/kprog-raw/xexload3/load-*-receipt.json.
+Next step: coordinator census at master records application-wide gains, then dispatch separate tasks for each remaining refusal, starting from programs.tsv after_B/after_refusal and the named log. post-4MUfKG requires a context argument at tail call B30306. The 42 other native operations retain their separate diagnoses. The batch is complete; no pending loads remain.
