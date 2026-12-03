@@ -20,6 +20,8 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 
 from x86_abi import check_definedness
 import kfunc_codegen
+from verifier_shaping import (memory_map_bindings, memory_map_declarations,
+                              readonly_load_declarations)
 from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
                                  readonly_relocations, lower_relative_tables)
 from x86_map_tables import lower_map_tables
@@ -1742,62 +1744,6 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
     return "\n".join(lines)
 
 
-def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
-    """Represent immutable native bytes as finite C values at their exact offsets.
-
-    The compile-time base choice preserves object identity. Each unrepresented
-    address or access width retains the ordinary memory operation.
-    """
-    lines = []
-    for name, data in objects:
-        lines.extend([
-            f"static __always_inline __u64 {name}_value(__u64 offset, __u8 width)",
-            "{", "\tswitch (width) {",
-        ])
-        for width in (1, 2, 4, 8):
-            lines.append(f"\tcase {width}: switch (offset) {{")
-            for offset in range(len(data) - width + 1):
-                lines.extend([
-                    f"\tcase {offset}: {{",
-                    "\t\t__u64 value = 0;",
-                    f"\t\tKPROG_C_COPY_BYTES(&value, {name} + {offset}, {width});",
-                    '\t\tKPROG_C_VALUE_BARRIER_VAR(value);',
-                    "\t\treturn value;", "\t}",
-                ])
-            lines.append("\t} break;")
-        lines.extend([
-            "\t}",
-            f"\treturn KPROG_X86_MEM_LOAD((const __u8 *){name} + offset, width);",
-            "}", "",
-        ])
-    if objects:
-        lines.extend([
-            "#define X86_SIM_L_NATIVE_DATA_LOAD_DECL(RESULT, BASE, OFF, WIDTH) \\",
-            "   const void *__x86_ro_base = (BASE); __u64 __x86_ro_off = (OFF); \\",
-            "   __u8 __x86_ro_width = (WIDTH); __u64 RESULT; \\",
-        ])
-        for name, _ in objects:
-            lines.extend([
-                "   if (__builtin_constant_p((__u64)(long)__x86_ro_base - "
-                f"(__u64)(long){name})) \\",
-                f"       RESULT = {name}_value("
-                f"(__u64)(long)__x86_ro_base - (__u64)(long){name} + "
-                "__x86_ro_off, __x86_ro_width); else \\",
-            ])
-        lines.extend([
-            "       RESULT = KPROG_X86_MEM_LOAD("
-            "KPROG_PTR_ADD64_BITS(__x86_ro_base, __x86_ro_off), __x86_ro_width);",
-            "#define X86_SIM_L_NATIVE_DATA_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \\",
-            "   do { X86_SIM_L_NATIVE_DATA_LOAD_DECL(__x86_ro_into, BASE, OFF, WIDTH) \\",
-            "        (OUTPUT) = __x86_ro_into; } while (0)",
-            "#undef X86_SIM_L_NATIVE_DATA_LOAD",
-            "#define X86_SIM_L_NATIVE_DATA_LOAD(BASE, OFF, WIDTH) \\",
-            "   ({ X86_SIM_L_NATIVE_DATA_LOAD_DECL(__x86_ro_value, BASE, OFF, WIDTH) \\",
-            "      __x86_ro_value; })", "",
-        ])
-    return lines
-
-
 def render_program(name: str, insns: list[NativeInsn],
                    subfunctions: dict[str, list[NativeInsn]] | None = None,
                    kind: str = "xdp",
@@ -1816,17 +1762,8 @@ def render_program(name: str, insns: list[NativeInsn],
                 if original_symbols is None or symbol not in original_symbols}
     trusted_map_bindings = trusted_map_bindings or []
     kernel_functions = kernel_functions or {}
-    trusted_names = set()
-    if trusted_map_bindings:
-        from trusted_generation import elf_symbol, c_symbol_aliases, native_map_label
-    for binding in trusted_map_bindings:
-        symbol, offset = binding["native_symbol"], binding["value_offset"]
-        if elf_symbol(symbol) in trusted_names:
-            raise ValueError("invalid/duplicate trusted native map symbol")
-        if offset is not None and (type(offset) is not int or not 0 <= offset <= 0xffffffff):
-            raise ValueError("trusted map value offset must be null or u32")
-        trusted_names.add(symbol)
-    trusted_idents = c_symbol_aliases([b["native_symbol"] for b in trusted_map_bindings], "__x86_trusted_map_") if trusted_map_bindings else {}
+    trusted_names, trusted_idents, source_pointers = memory_map_bindings(
+        trusted_map_bindings, arch='x86')
     rodata16 = {symbol:value for symbol,value in rodata16.items() if symbol not in trusted_names}
     ret_statement = "X86_SIM_X86_RET();"
     insns = annotated_fixed_count_ops(insns)
@@ -1836,12 +1773,6 @@ def render_program(name: str, insns: list[NativeInsn],
     }
     all_insns = [*insns, *(i for fn in subfunctions.values() for i in fn)]
     source_map_bindings = source_map_bindings or []
-    source_pointers = {}
-    for binding in trusted_map_bindings:
-        symbol, offset = binding["native_symbol"], binding["value_offset"]
-        # The extern is the native symbol's bound address, including the
-        # capsule's direct-value base. ELF addends remain relative to it.
-        source_pointers[symbol] = (offset is not None, trusted_idents[symbol])
     for binding in source_map_bindings:
         symbol, proof_symbol = binding["native_symbol"], binding["proof_symbol"]
         if any(re.fullmatch(r"[A-Za-z_]\w*", item) is None for item in (symbol, proof_symbol)):
@@ -1995,11 +1926,8 @@ def render_program(name: str, insns: list[NativeInsn],
     lines.extend(kfunc_codegen.declarations(kernel_functions))
     for symbol in sorted(KERNEL_DATA_SYMBOLS & referenced):
         lines.append(f'extern const void {symbol} __ksym;')
-    for symbol in sorted(trusted_names & referenced):
-        ident = trusted_idents[symbol]
-        label = native_map_label(symbol)
-        alias = '' if ident == label else ' __asm__(' + json.dumps(label) + ')'
-        lines.append(f'extern __u8 {ident}[]{alias} __ksym;')
+    lines.extend(memory_map_declarations(trusted_names, trusted_idents, referenced,
+                                         arch='x86'))
     if source_map_bindings:
         for binding in source_map_bindings:
             lines.append(f'extern __u8 {binding["proof_symbol"]}[] __ksym;')

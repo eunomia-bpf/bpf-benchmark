@@ -22,6 +22,7 @@ from generated_arm64_helper_idents import HELPER_IDENTS
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
 from arm64_abi import color_stack_words, collect_layout
+from verifier_shaping import memory_map_bindings, memory_map_declarations
 OUT_DIR = Path(__file__).resolve().parent
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
 STAGE2_PROGRAMS = REPO_ROOT / "kprog" / "test"
@@ -1227,19 +1228,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     rodata16 = {symbol: value for symbol, value in (rodata16 or {}).items()
                 if original_symbols is None or symbol not in original_symbols}
     trusted_map_bindings = trusted_map_bindings or []
-    trusted_names = set()
-    if trusted_map_bindings:
-        from trusted_generation import elf_symbol, c_symbol_aliases
-    trusted_names = {binding["native_symbol"] for binding in trusted_map_bindings}
-    trusted_idents = c_symbol_aliases([b["native_symbol"] for b in trusted_map_bindings], "__arm64_trusted_map_") if trusted_map_bindings else {}
+    trusted_names, trusted_idents, source_pointers = memory_map_bindings(
+        trusted_map_bindings, arch='arm64')
     rodata16 = {symbol: value for symbol, value in rodata16.items() if symbol not in trusted_names}
     source_map_bindings = source_map_bindings or []
-    source_pointers = {}
-    for binding in trusted_map_bindings:
-        native, offset = binding["native_symbol"], binding["value_offset"]
-        # The extern already denotes the native symbol's bound address,
-        # including any capsule direct-value base. Do not add that base twice.
-        source_pointers[native] = (offset is not None, trusted_idents[native])
     proof_symbols = set()
     for binding in source_map_bindings:
         native, proof = binding["native_symbol"], binding["proof_symbol"]
@@ -1350,10 +1342,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         lines.append("")
     for symbol in sorted({i.reloc_symbol for i in all_insns if is_kfunc_symbol(i.reloc_symbol)}):
         lines.append(f"extern void {symbol}(void) __ksym;")
-    for symbol in sorted(trusted_names & referenced):
-        ident = trusted_idents[symbol]
-        alias = '' if ident == symbol else ' __asm__(' + json.dumps(symbol) + ')'
-        lines.append(f'extern __u8 {ident}[]{alias} __ksym;')
+    lines.extend(memory_map_declarations(trusted_names, trusted_idents, referenced,
+                                         arch='arm64'))
     if source_map_bindings:
         for binding in source_map_bindings:
             lines.append(f'extern __u8 {binding["proof_symbol"]}[] __ksym;')
