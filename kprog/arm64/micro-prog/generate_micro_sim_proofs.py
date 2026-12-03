@@ -903,6 +903,19 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
         register = reg_const(insn.operands[0]) if insn.operands else "ARM64_X30"
         lines.append(f"\tARM64_SIM_A64_RET_TO({register}, ARM64_SIM_RET_CASES_{insn.addr:x});")
         return
+    if op == "orr" and insn.operands[2].startswith("#") and reg_width(insn.operands[0]) == 4:
+        # Clear the immediate's bits before adding them: exactly the same OR,
+        # while the checker retains the incoming upper bound across the AND.
+        # The empty tied-register barrier keeps LLVM from folding it back.
+        mask = parse_imm(insn.operands[2]) & 0xffffffff
+        lines.extend([
+            "\t{",
+            f"\t\t__u64 __a64_or = ARM64_SIM_L_READ_REG({reg_const(insn.operands[1])}) & {0xffffffff ^ mask}ULL;",
+            "\t\tARM64_SIM_L_ADDRESS_OPACITY(__a64_or);",
+            f"\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_or + {mask}ULL, ARM64_WIDTH_32);",
+            "\t}",
+        ])
+        return
     enc = encode(insn, rodata_idents, reloc_idents)
     lines.append(
         f"\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, "
@@ -915,6 +928,33 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
                   "ARM64_OP_LOAD_Q0", "ARM64_OP_LDADD", "ARM64_OP_LDSET",
                   "ARM64_OP_LDCLR"}:
         lines.append(f"\tgoto {label(insn.addr + 4)};")
+
+
+
+def csel_signed_min(insns: list[NativeInsn], index: int, incoming: set[int]):
+    """Recover an unchanged W comparison feeding a scalar LT select."""
+    select = insns[index]
+    if (select.mnemonic != "csel" or select.operands[3] != "lt"
+            or reg_width(select.operands[0]) != 4
+            or reg_width(select.operands[1]) != 4):
+        return None
+    source = reg_const(select.operands[1])
+    for previous in reversed(insns[:index]):
+        if select.addr in incoming:
+            return None
+        if previous.mnemonic == "cmp":
+            args = previous.operands
+            if (reg_width(args[0]) == 4 and reg_const(args[0]) == source
+                    and len(args) == 2 and args[1].startswith("#")):
+                return parse_imm(args[1]) & 0xffffffff
+            return None
+        # These register-only operations preserve NZCV and have one destination.
+        if (previous.mnemonic not in {"mov", "movk", "and", "orr", "eor", "bic",
+                                     "add", "sub", "lsl", "lsr", "asr"}
+                or reg_const(previous.operands[0]) == source):
+            return None
+        select = previous
+    return None
 
 
 def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]],
@@ -1215,6 +1255,99 @@ def skb_headlen_guards(insns, incoming, indirect):
         candidates = kept
 
 
+def map_value_intervals(insns, bindings, indirect=None):
+    """Must facts for nonnull per-CPU array values and in-object offsets.
+
+    Linux arm64 kernel allocations have bit 63 set. A value's entire allocation
+    lies below address wrap, so offsets inside value_size keep that bit and
+    cannot carry. Keep the lookup identity separate from generic pointer tags.
+    """
+    from collections import deque
+    shapes = {m["native_symbol"]: m["value_size"] for m in bindings
+              if m.get("map_type") == 6 and m.get("value_offset") is None
+              and 0 < m.get("value_size", 0) < (1 << 63)}
+    if not shapes or not insns:
+        return {}
+    by = {i.addr: i for i in insns}
+    roots = {insns[0].addr}
+    roots.update(branch_target(i.operands[-1]) for i in insns
+                 if i.mnemonic == "bl" and not i.reloc_symbol)
+    roots.update(v for values in (indirect or {}).values() for k, v in values if k == "code")
+    facts = {addr: {} for addr in roots if addr in by}
+    queue = deque(facts)
+    while queue:
+        addr = queue.popleft()
+        i = by[addr]; op, a = i.mnemonic, i.operands
+        before = facts[addr]; after = dict(before)
+        if op in GPR_WRITE_OPS or op in {"adr", "adrp"}:
+            written = a[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else a[:1]
+            for r in written:
+                after.pop(reg_const(r), None)
+        for n, operand in enumerate(a):
+            if operand.startswith("["):
+                mem = parse_mem(a, n)
+                if mem.flags:
+                    after.pop(mem.base, None)
+        if i.reloc_symbol in shapes and op in {"adrp", "ldr", "add"}:
+            after[reg_const(a[0])] = ("map", i.reloc_symbol)
+        elif op == "mov" and len(a) == 2:
+            if a[1].startswith("#"):
+                value = parse_imm(a[1]) & ((1 << (8 * reg_width(a[0]))) - 1)
+                after[reg_const(a[0])] = ("scalar", value, value)
+            elif a[0].startswith("x") and a[1].startswith("x") and reg_const(a[1]) in before:
+                after[reg_const(a[0])] = before[reg_const(a[1])]
+        elif op == "and" and len(a) == 3 and a[2].startswith("#"):
+            mask = parse_imm(a[2]) & ((1 << (8 * reg_width(a[0]))) - 1)
+            after[reg_const(a[0])] = ("scalar", 0, mask)
+        elif op in {"add", "adds"} and len(a) == 3 and a[0].startswith("x"):
+            lhs = before.get(reg_const(a[1]))
+            rhs = (("scalar", parse_imm(a[2]), parse_imm(a[2])) if a[2].startswith("#")
+                   else before.get(reg_const(a[2])))
+            if lhs and rhs and lhs[0] == "value" and rhs[0] == "scalar":
+                _, origin, size, low, high, nonnull = lhs
+                low, high = low + rhs[1], high + rhs[2]
+                if nonnull and 0 <= low <= high < size:
+                    after[reg_const(a[0])] = ("value", origin, size, low, high, True)
+        if op in {"bl", "blr"}:
+            lookup = before.get("ARM64_X0")
+            if op == "bl" and i.reloc_symbol:
+                for n in (*range(19), 30):
+                    after.pop(f"ARM64_X{n}", None)
+                if i.reloc_symbol == "bpf_map_lookup_elem" and lookup and lookup[0] == "map":
+                    after["ARM64_X0"] = ("value", addr, shapes[lookup[1]], 0, 0, False)
+            else:
+                after.clear()
+        if op == "b":
+            successors = [] if i.reloc_symbol else [branch_target(a[-1])]
+        elif op in {"ret", "br"}:
+            successors = []
+        else:
+            successors = [addr + 4]
+            if op.startswith("b.") or op in {"cbz", "cbnz", "tbz", "tbnz"}:
+                successors.append(branch_target(a[-1]))
+        for dest in successors:
+            if dest not in by:
+                continue
+            edge = dict(after)
+            if (op in {"cbz", "cbnz"} and a[0].startswith("x")
+                    and branch_target(a[-1]) != addr + 4):
+                tested = before.get(reg_const(a[0]))
+                if tested and tested[0] == "value" and tested[3:5] == (0, 0):
+                    nonnull = (dest == addr + 4) == (op == "cbz")
+                    for key, value in list(edge.items()):
+                        if value == tested:
+                            if nonnull:
+                                edge[key] = (*value[:-1], True)
+                            else:
+                                edge.pop(key)
+            old = facts.get(dest)
+            merged = edge if old is None else {k:v for k,v in old.items() if edge.get(k) == v}
+            if old != merged:
+                facts[dest] = merged
+                queue.append(dest)
+    return facts
+
+
 def render_program(name: str, symbol: str, functions: OrderedDict[str, list[NativeInsn]],
                    kind: str, prelude: str = "",
                    rodata16: dict[str, bytes | tuple[int, int]] | None = None,
@@ -1409,11 +1542,33 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         loads = {g[3]: g for g in guards}
         for addr in sorted(loads):
             lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
+        intervals = map_value_intervals(insns, trusted_map_bindings, targets_by_addr)
         fused = set()
         for index, insn in enumerate(insns):
             if insn.addr in fused:
                 continue
             lines.append(f"{label(insn.addr)}:")
+            state = intervals.get(insn.addr, {})
+            if insn.mnemonic == "adds" and len(insn.operands) == 3 and insn.operands[2].startswith("#"):
+                dst, src = map(reg_const, insn.operands[:2])
+                value = state.get(src)
+                amount = parse_imm(insn.operands[2])
+                if (insn.operands[0].startswith("x") and value and value[0] == "value"
+                        and value[-1] and 0 <= amount and value[4] + amount < value[2]):
+                    lines.extend([
+                        "\t/* Nonnull lookup allocation and in-object ADDS preserve bit 63. */",
+                        f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({src}), {amount}ULL), ARM64_SIM_TAG_MAP_VALUE);",
+                        "\t__a64_n = 1; __a64_z = 0; __a64_c = 0; __a64_v = 0;",
+                    ])
+                    continue
+            if insn.mnemonic in {"tbz", "tbnz"} and parse_imm(insn.operands[1]) == 63:
+                value = state.get(reg_const(insn.operands[0]))
+                if insn.operands[0].startswith("x") and value and value[0] == "value" and value[-1]:
+                    if insn.mnemonic == "tbnz":
+                        lines.append(f"\tgoto {label(branch_target(insn.operands[-1]))};")
+                    else:
+                        lines.append("\t/* Bit 63 is set throughout this lookup allocation. */")
+                    continue
             if insn.addr in branches:
                 guard = branches[insn.addr]
                 size, at_least = guard[1:3]
@@ -1448,6 +1603,28 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                     f"\tgoto {label(insn.addr + 4)};",
                 ])
                 continue
+            if insn.mnemonic == 'cmp' and index + 2 < len(insns):
+                move, branch = insns[index + 1:index + 3]
+                if (move.mnemonic == 'mov' and not move.operands[1].startswith('#')
+                        and branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'}
+                        and move.addr not in incoming and branch.addr not in incoming):
+                    enc = encode(insn, rodata_idents, reloc_idents)
+                    effect = []
+                    append_insn(effect, move, all_addrs, next_by_addr.get(move.addr),
+                                targets_by_addr.get(move.addr), rodata_idents, reloc_idents)
+                    # A register MOV preserves NZCV. Capture both CMP operands
+                    # before emitting it, including when it overwrites either.
+                    lines.extend([
+                        f"\t/* 0x{insn.addr:x}: CMP across a flag-preserving MOV. */",
+                        f"\tARM64_SIM_A64_CMP_BRANCH_AFTER({enc.op}, {enc.dst}, {enc.src}, "
+                        f"{enc.width}, {enc.aux}, {enc.imm}, "
+                        f"{COND[branch.mnemonic[2:]]}, "
+                        f"{label(branch_target(branch.operands[0]))},",
+                        *effect,
+                        "\t);",
+                    ])
+                    fused.update((move.addr, branch.addr))
+                    continue
             # Keep a native W mask as the scalar operand of its next ADD.
             # This retains the mask's nonnegative range at memory-call sites.
             if (insn.mnemonic == 'and' and len(insn.operands) == 3
@@ -1674,6 +1851,21 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                                   f'{label(branch_target(branch.operands[0]))});'])
                     fused.add(branch.addr)
                     continue
+            limit = csel_signed_min(insns, index, incoming)
+            if limit is not None:
+                dst, lhs, rhs = map(reg_const, insn.operands[:3])
+                lines.extend([
+                    f"\t/* 0x{insn.addr:x}: unchanged signed CMP operand and CSEL. */",
+                    "\t{",
+                    f"\t\t__u32 __a64_min = (__u32)ARM64_SIM_L_READ_REG({lhs});",
+                    f"\t\t__u32 __a64_other = (__u32)ARM64_SIM_L_READ_REG({rhs});",
+                    f"\t\tif ((__s32)__a64_min < (__s32){limit}U) {{",
+                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_TRUNC32(__a64_min), ARM64_WIDTH_32);",
+                    "\t\t} else",
+                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_other, ARM64_WIDTH_32);",
+                    "\t}",
+                ])
+                continue
             append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
                         targets_by_addr.get(insn.addr),
                         rodata_idents, reloc_idents)

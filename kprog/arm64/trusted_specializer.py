@@ -72,7 +72,7 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
     source = output_dir / (name + ".bpf.c")
     text = gen.render_program(name, entry_symbol, functions, kind, rodata16=rodata,
         linked_exit=True, program_section=metadata["section"],
-        trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset")) for m in metadata["maps"]])
+        trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset"), map_type=m["map_type"], value_size=m["value_size"]) for m in metadata["maps"]])
     header = '#include ' + json.dumps(str(ROOT / "kprog/arm64/arm64_sim_local_bpf.h"))
     text = text.replace('#include "../arm64_sim_local_bpf.h"',
                         header)

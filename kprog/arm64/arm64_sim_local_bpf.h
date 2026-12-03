@@ -601,6 +601,14 @@ do { \
    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
    __a64_read_result; })
 
+/* Materialize a W value with ALU32 so scalar bounds survive widening. */
+#if defined(__bpf__) && !defined(__COMPCERT__)
+#define ARM64_SIM_L_TRUNC32(VALUE) \
+    ({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; })
+#else
+#define ARM64_SIM_L_TRUNC32(VALUE) ((__u64)(__u32)(VALUE))
+#endif
+
 #define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
 	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
 	     __u64 __a64_l_next = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
@@ -2996,6 +3004,10 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
 /* Adjacent CMP and conditional branch, with no intervening incoming edge.
  * Preserve NZCV and compare the original operands so their ranges survive. */
 #define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
+    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
+
+/* Capture CMP before an intervening flag-preserving register assignment. */
+#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
     do { \
         const __u8 __a64_cmp_width = (WIDTH); \
         __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
@@ -3005,49 +3017,50 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
         if (__a64_cmp_width == ARM64_WIDTH_32) { \
             if ((COND) == ARM64_COND_EQ) { \
-                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_NE) { \
-                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_CC) { \
-                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_GE) { \
-                if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) goto LABEL; \
+                if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LT) { \
-                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) goto LABEL; \
+                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LE) { \
-                if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) goto LABEL; \
+                if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_HI) { \
-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_CS) { \
-                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LS) { \
-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) goto LABEL; \
+                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else { \
-                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) goto LABEL; \
+                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } \
         } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
             if ((COND) == ARM64_COND_EQ) { \
-                if ((__u64)__a64_cmp_lhs == (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs == (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_NE) { \
-                if ((__u64)__a64_cmp_lhs != (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs != (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_CC) { \
-                if ((__u64)__a64_cmp_lhs < (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs < (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_GE) { \
-                if ((__s64)__a64_cmp_lhs >= (__s64)__a64_cmp_rhs) goto LABEL; \
+                if ((__s64)__a64_cmp_lhs >= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LT) { \
-                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) goto LABEL; \
+                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LE) { \
-                if ((__s64)__a64_cmp_lhs <= (__s64)__a64_cmp_rhs) goto LABEL; \
+                if ((__s64)__a64_cmp_lhs <= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_HI) { \
-                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_CS) { \
-                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else if ((COND) == ARM64_COND_LS) { \
-                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) goto LABEL; \
+                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } else { \
-                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) goto LABEL; \
+                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
             } \
         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
+        EFFECT; \
     } while (0)
 
 /* The existing CMP tests a high-bit slice of a distinct source W register.
