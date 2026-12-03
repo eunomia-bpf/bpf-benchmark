@@ -149,7 +149,7 @@ theorem byte_writer_native (ge : CC.CGenv) {code : BitVec 32}
     (origins : Reference.Provenance.X86.Origins) (cpu : X86.Cpu)
     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
     (scalarCode : code ≠ (0#32) ∧ code ≠ (1#32) := by first | assumption | decide +kernel) :
-    InternalRun ge 169 (.State function writer k e le m)
+    InternalRun ge 172 (.State function writer k e le m)
       (.State function .Sskip k e
         (tableTemps
           (byteTemps
@@ -252,7 +252,7 @@ theorem byte_writer_writable (ge : CC.CGenv) {code : BitVec 32}
     (origins : Reference.Provenance.X86.Origins) (cpu : X86.Cpu)
     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
     (scalarCode : code ≠ (0#32) ∧ code ≠ (1#32) := by first | assumption | decide +kernel) :
-    ∃ final, InternalRun ge 169 (.State function writer k e le m)
+    ∃ final, InternalRun ge 172 (.State function writer k e le m)
       (.State function .Sskip k e
         (tableTemps
           (byteTemps
@@ -317,12 +317,12 @@ theorem byte_writer_writable (ge : CC.CGenv) {code : BitVec 32}
       CC.Mem.store_contents stored, CC.PMap.gso _ _ _ _ notLocal.symm]
 
 /-- The imported handler allocates its actual nine typed local declarations. -/
-def writerAllocation (ce : CC.CompositeEnv) (m : CC.Mem) : CC.Env × CC.Mem :=
+noncomputable def writerAllocation (ce : CC.CompositeEnv) (m : CC.Mem) : CC.Env × CC.Mem :=
   CC.doAllocVariables ce CC.emptyEnv m
     X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG.fn_vars
 
 /-- The imported eight parameters are bound in their original order. -/
-def writerInitialTemps (binding op dst src flags aux imm width : CC.Val) : CC.TempEnv :=
+noncomputable def writerInitialTemps (binding op dst src flags aux imm width : CC.Val) : CC.TempEnv :=
   ((((((((CC.createUndefTemps
       X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG.fn_temps).set
     X86_program_profile_bpf.___x86_bind binding).set X86_program_profile_bpf._op op).set
@@ -539,7 +539,7 @@ theorem byte_writer_allocated (ge : CC.CGenv) {code : BitVec 32}
     (cellsOld : cellsBlock.toNat < caller.nextblock.toNat)
     (access : m.access = (writerAllocation ge.genv_cenv caller).2.access)
     (scalarCode : code ≠ (0#32) ∧ code ≠ (1#32) := by first | assumption | decide +kernel) :
-    ∃ final finalTemps, InternalRun ge 169
+    ∃ final finalTemps, InternalRun ge 172
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG writer k
         (writerAllocation ge.genv_cenv caller).1 le m)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG .Sskip k
