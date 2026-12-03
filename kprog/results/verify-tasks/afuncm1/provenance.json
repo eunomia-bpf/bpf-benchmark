@@ -1,0 +1,68 @@
+{
+  "post-HXZjsk": {
+    "elf": {
+      "section": "kprobe/trusted",
+      "byte_offset": "0x447b0",
+      "raw": "85 00 00 00 ff ff ff ff",
+      "relocations": [],
+      "call_kind": "BPF_CALL, src_reg=0, immediate=-1",
+      "callee_symbol": null
+    },
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-HXZjsk",
+      "entry": "trace_security_task_setrlimit",
+      "status": "generated",
+      "seconds": 107.9,
+      "source_commit": "e0c678616dc8a1dcefbd5347e945d01896bc792e",
+      "source_diff": "",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e0c678616dc8a1dcefbd5347e945d01896bc792e",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "files": {
+      "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-HXZjsk/trusted_arm64.bpf.o": "35161fd5e495a8af2dfe70ba8b0cd885eb3877a118708b013fc57446dd3f9e47",
+      "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-HXZjsk/trusted_arm64.proof.o": "2d45ac2c306f4e9ec1f77facb6db8119666383f257f5bc970a6510ff49baddbb",
+      "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-HXZjsk/gen.json": "361bb92d6365a5d1d6210738247ee124b1ca170d28a494e13c069441707b0804",
+      "/workspaces/kprog-raw/acensus2/input-records/batch085/arm64_qemu_corpus_19700101_000002_713901-post-HXZjsk/load.log.gz": "42ffcdce4ee05cff408fe559d4183c3f8863267b6717159ad8ae165f9fcb146c"
+    }
+  },
+  "post-PifVKb": {
+    "elf": {
+      "section": "tc",
+      "byte_offset": "0x5008",
+      "raw": "85 00 00 00 ff ff ff ff",
+      "relocations": [],
+      "call_kind": "BPF_CALL, src_reg=0, immediate=-1",
+      "callee_symbol": null
+    },
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_297251",
+      "app": "cilium",
+      "post": "post-PifVKb",
+      "entry": "cil_to_container",
+      "status": "generated",
+      "seconds": 20.3,
+      "source_commit": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "files": {
+      "/workspaces/kprog-raw/acensus10/gen/arm64_qemu_corpus_19700101_000003_297251-post-PifVKb/trusted_arm64.bpf.o": "588ec1b6327be205820928c268d7fa4cf0b1565aa3c7857d3e2c28a95c7a8de3",
+      "/workspaces/kprog-raw/acensus10/gen/arm64_qemu_corpus_19700101_000003_297251-post-PifVKb/trusted_arm64.proof.o": "d9d65b7869ac5682f1c49d3de2c54965986c1a120a33cde328f83ff2e7dde025",
+      "/workspaces/kprog-raw/acensus10/gen/arm64_qemu_corpus_19700101_000003_297251-post-PifVKb/gen.json": "725db6e56691148d660762f0040e6014f3a37ab26449bf7ae477cda1c256ffdb",
+      "/workspaces/kprog-raw/acensus10/verdicts/arm64_qemu_corpus_19700101_000003_297251-post-PifVKb.log.gz": "bb6a886d5c2eee6b164a2dcb3af4803b1c17774d90c6985c45059d93e376d684"
+    }
+  }
+}
