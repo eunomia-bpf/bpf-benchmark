@@ -5,6 +5,7 @@ continues to consume the original frontend, before these B-only passes.
 """
 from pathlib import Path
 import json
+import re
 import shutil
 import sys
 
@@ -113,6 +114,85 @@ def memory_access_typing(frontend, lowered, run, *, arch, bounds_compiler=None):
     run(command)
 
 
+def compact_mir_debug(text):
+    """Merge handler debug locations while preserving function and file identity."""
+    definition = re.compile(r'^  !(\d+) = (.*)$', re.M)
+    reference = re.compile(r'"(?:\\.|[^"\\])*"|!(\d+)')
+    nodes = dict(definition.findall(text))
+
+    def references(value):
+        return [m[1] for m in reference.finditer(value) if m[1]]
+
+    for n, value in list(nodes.items()):
+        if '!DISubprogram(' not in value:
+            continue
+        retained = re.search(r'retainedNodes: !(\d+)', value)
+        if retained:
+            arguments = [r for r in references(nodes[retained[1]])
+                         if '!DILocalVariable(' in nodes[r]
+                         and re.search(r'arg: [1-9]\d*', nodes[r])]
+            nodes[retained[1]] = '!{' + ', '.join('!' + r for r in arguments) + '}'
+
+    scopes, files = {}, {}
+
+    def scope(n):
+        if n not in scopes:
+            value = nodes[n]
+            file = re.search(r'file: !(\d+)', value)
+            if '!DISubprogram(' in value:
+                scopes[n] = (file[1], n)
+            else:
+                parent = re.search(r'scope: !(\d+)', value)
+                inherited, subprogram = scope(parent[1])
+                scopes[n] = (file[1] if file else inherited, subprogram)
+        return scopes[n]
+
+    # Handler lexical blocks share their native instruction's source location.
+    # Keep the owning subprogram and source file, including inlined call chains.
+    for n, value in list(nodes.items()):
+        if '!DILocation(' not in value and '!DILabel(' not in value:
+            continue
+        parent = re.search(r'scope: !(\d+)', value)
+        file, subprogram = scope(parent[1])
+        replacement = subprogram
+        if file != scope(subprogram)[0]:
+            replacement = files.setdefault((file, subprogram), parent[1])
+            nodes[replacement] = (f'!DILexicalBlockFile(scope: !{subprogram}, '
+                                  f'file: !{file}, discriminator: 0)')
+        nodes[n] = re.sub(r'scope: !\d+', f'scope: !{replacement}', value)
+
+    canonical, aliases = {}, {}
+
+    def intern(n):
+        if n not in aliases:
+            value = nodes[n]
+            value = re.sub(r'inlinedAt: !(\d+)',
+                           lambda m: 'inlinedAt: !' + intern(m[1]), value)
+            nodes[n] = value
+            aliases[n] = canonical.setdefault(value, n)
+        return aliases[n]
+
+    for n, value in nodes.items():
+        if value.startswith('!DILocation('):
+            intern(n)
+
+    def remap(value):
+        return reference.sub(lambda m: '!' + aliases.get(m[1], m[1])
+                             if m[1] else m[0], value)
+
+    nodes = {n: remap(value) for n, value in nodes.items()
+             if aliases.get(n, n) == n}
+    keep, pending = set(), references(remap(definition.sub('', text)))
+    while pending:
+        n = pending.pop()
+        if n not in keep:
+            keep.add(n)
+            pending.extend(references(nodes.get(n, '')))
+    return ''.join(('  !' + m[1] + ' = ' + nodes[m[1]] + '\n'
+                    if m[1] in keep else '') if (m := definition.fullmatch(line))
+                   else remap(line) + '\n' for line in text.splitlines())
+
+
 def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
                      compiler_state=None):
     def tool(command, output):
@@ -139,7 +219,7 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
             documents[index], layout = prefer_loop_exit_fallthrough(document)
             if layout:
                 changes.append(dict(document=index, loop_exit_layout=layout))
-        shaped.write_text('\n---\n'.join(documents))
+        shaped.write_text(compact_mir_debug('\n---\n'.join(documents)))
         backend = ['-O2']
     llc = shutil.which('llc-18') or str(ROOT / 'llc-18')
     if compiler_state is not None:
