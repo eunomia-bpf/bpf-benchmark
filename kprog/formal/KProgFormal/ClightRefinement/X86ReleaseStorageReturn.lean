@@ -23,7 +23,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (savedOld : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
     (bindingCells : binding ≠ cells)
     (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))
@@ -35,7 +35,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (helperSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)
     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
+    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places)
+    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
     (available : Available ge binding stack cacheOffset)
     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
     (flagsOutside : X86ReleaseReturn.FlagsOutside stack places flags)
@@ -94,7 +97,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
     · intro slot
       exact (rights _ _ _ _).trans (view.cache.words slot)
-    · refine ⟨?_, ?_, ?_, ?_⟩
+    · refine ⟨?_, ?_, ?_, ?_, ?_⟩
       · intro slot
         exact (bindingFrame CC.Mptr _).trans (view.metadata.tags slot)
       · intro slot
@@ -103,6 +106,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
         exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
       · intro slot
         exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
+      · intro slot
+        obtain ⟨word, read⟩ := view.metadata.words slot
+        exact ⟨word, (storageFrame .Mint64 (places.tag slot).1 _
+          (localOutside _ (metadataOld slot)) (Ne.symm (cellsOutside.2 slot).1)).trans read⟩
   have flags : X86LogicFlagMemory.FlagsRepresent written flags (cpu.setReg .q (X86.GPR.ofIndex 4) value).flags :=
     ⟨(storageFrame _ _ _ (localOutside _ flagsOld.1) flagsNotCells.1).trans flagValues.cf,
       (storageFrame _ _ _ (localOutside _ flagsOld.2.1) flagsNotCells.2.1).trans flagValues.zf,
@@ -129,7 +136,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, frame⟩ :=
     X86ReleaseReturn.from_load ge layout stackLayout valueLayout caller ready k written binding stack cells input helper
       cacheOffset cellOffset places old (value - origins.stack) symbol global notLocal helperSymbol helperGlobal helperNotLocal
-      bindingSeparate cellsSeparate metadataSeparate available releaseView readyBinding readyDestination readyOld addresses origins
+      bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet available releaseView readyBinding readyDestination readyOld addresses origins
       (cpu.setReg .q (X86.GPR.ofIndex 4) value) _ registers flags cellsOutside flagsOutside cellsOld flagsOld
       (storageAccess.trans access) boundary
   refine ⟨trace, final, ?_, finalRegisters, finalFlags, finalNext.trans storageNext, released, ?_⟩
