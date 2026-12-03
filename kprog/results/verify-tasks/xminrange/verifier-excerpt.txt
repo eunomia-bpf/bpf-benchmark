@@ -1,0 +1,38 @@
+578: (7a) *(u64 *)(r10 -48) = 0       ; R10=fp0 fp-48=0
+579: (65) if r4 s> 0x11 goto pc+51    ; R4=4
+580: (65) if r4 s> 0x9 goto pc+109    ; R4=4
+581: (65) if r4 s> 0x6 goto pc+183    ; R4=4
+582: (15) if r4 == 0x5 goto pc+13     ; R4=4
+583: (15) if r4 == 0x6 goto pc-86     ; R4=4
+584: (05) goto pc-285
+300: (18) r4 = 0xffff8d678657d130     ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+302: (0f) r4 += r7                    ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=248) R7=0
+303: (73) *(u8 *)(r4 +32) = r0        ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+304: (07) r3 += -191                  ; R3=1
+305: (54) w0 &= 255                   ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+306: (56) if w0 != 0x0 goto pc+1      ; R0=0
+307: (05) goto pc+971
+1279: (18) r6 = 0xffff8d678657d130    ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+1281: (18) r2 = 0xffff8d678657d130    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+1283: (07) r2 += 248                  ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=248)
+1284: (b7) r1 = -216                  ; R1=-216
+1285: (0f) r2 += r1                   ; R1=-216 R2=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=32)
+1286: (18) r1 = 0xffff8d678657ec00    ; R1=map_ptr(map=ksymbols_map,ks=64,vs=8)
+1288: (85) call bpf_map_lookup_elem#1         ; R0=map_value_or_null(id=14,map=ksymbols_map,ks=64,vs=8)
+1289: (b7) r7 = 0                     ; R7=0
+1290: (b7) r1 = 0                     ; R1=0
+1291: (15) if r0 == 0x0 goto pc+1     ; R0=map_value(map=ksymbols_map,ks=64,vs=8)
+1292: (79) r1 = *(u64 *)(r0 +0)       ; R0=map_value(map=ksymbols_map,ks=64,vs=8) R1=scalar()
+1293: (62) *(u32 *)(r6 +124) = -2147483647    ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+1294: (65) if r1 s> 0xffffffff goto pc+7      ; R1=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+1295: (a5) if r1 < 0x1000 goto pc+6   ; R1=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+1296: (18) r2 = 0xffff8d6782b3f530    ; R2=map_value(map=kprog_unspec,ks=4,vs=8)
+1298: (79) r2 = *(u64 *)(r2 +0)       ; R2=scalar()
+1299: (57) r2 &= 1                    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+1300: (55) if r2 != 0x0 goto pc+1     ; R2=0
+1301: (79) r7 = *(u64 *)(r1 +0)
+R1 invalid mem access 'scalar'
+verification time 196240 usec
+stack depth 288
+processed 335 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0
+

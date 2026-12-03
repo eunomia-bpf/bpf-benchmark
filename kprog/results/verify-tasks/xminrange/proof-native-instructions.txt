@@ -1,0 +1,145 @@
+
+/workspaces/kprog-raw/xminrange/gen-start/x86_kvm_corpus_20261201_143829_608812-post-Sx01ES/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <lkm_seeker_proc_tail>:
+       0:      	pushq	%rbp
+       1:      	pushq	%r15
+       3:      	pushq	%r14
+       5:      	pushq	%r13
+       7:      	pushq	%r12
+       9:      	pushq	%rbx
+       a:      	subq	$0xc8, %rsp
+      11:      	movq	%rdi, 0x68(%rsp)
+      16:      	movl	$0x0, 0x20(%rsp)
+      1e:      	movq	(%rip), %rdi            # 0x25 <lkm_seeker_proc_tail+0x25>
+		0000000000000021:  R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      25:      	leaq	0x20(%rsp), %rsi
+      2a:      	callq	0x2f <lkm_seeker_proc_tail+0x2f>
+		000000000000002b:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      2f:      	testq	%rax, %rax
+      32:      	je	0x9a1d <lkm_seeker_proc_tail+0x9a1d>
+      38:      	movq	%rax, %r15
+      3b:      	movq	(%rip), %rdi            # 0x42 <lkm_seeker_proc_tail+0x42>
+		000000000000003e:  R_X86_64_REX_GOTPCRELX	config_map-0x4
+      42:      	leaq	0x20(%rsp), %rsi
+      47:      	callq	0x4c <lkm_seeker_proc_tail+0x4c>
+		0000000000000048:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      4c:      	movq	%rax, 0xb0(%rsp)
+      54:      	testq	%rax, %rax
+      57:      	je	0x9a1d <lkm_seeker_proc_tail+0x9a1d>
+      5d:      	leaq	0x28(%r15), %rsi
+      61:      	movq	(%rip), %rdi            # 0x68 <lkm_seeker_proc_tail+0x68>
+		0000000000000064:  R_X86_64_REX_GOTPCRELX	task_info_map-0x4
+      68:      	callq	0x6d <lkm_seeker_proc_tail+0x6d>
+		0000000000000069:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      6d:      	movq	%rax, 0x90(%rsp)
+      75:      	testq	%rax, %rax
+      78:      	je	0x9a1d <lkm_seeker_proc_tail+0x9a1d>
+      7e:      	leaq	0x24(%r15), %rsi
+      82:      	movq	(%rip), %rdi            # 0x89 <lkm_seeker_proc_tail+0x89>
+		0000000000000085:  R_X86_64_REX_GOTPCRELX	proc_info_map-0x4
+      89:      	callq	0x8e <lkm_seeker_proc_tail+0x8e>
+		000000000000008a:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      8e:      	testq	%rax, %rax
+      91:      	je	0x9a1d <lkm_seeker_proc_tail+0x9a1d>
+      97:      	movabsq	$0x73656c75646f6d, %rax # imm = 0x73656C75646F6D
+      a1:      	movq	%rax, 0xc0(%rsp)
+      a9:      	movq	$0x0, 0x58(%rsp)
+      b2:      	movq	$0x0, 0x50(%rsp)
+      bb:      	movq	$0x0, 0x48(%rsp)
+      c4:      	movq	$0x0, 0x40(%rsp)
+      cd:      	movq	$0x0, 0x38(%rsp)
+      d6:      	movq	$0x0, 0x30(%rsp)
+      df:      	movq	$0x0, 0x28(%rsp)
+      e8:      	movq	$0x0, 0x20(%rsp)
+      f1:      	leaq	0xc0(%rsp), %rax
+      f9:      	testq	%rax, %rax
+      fc:      	jns	0x11c <lkm_seeker_proc_tail+0x11c>
+      fe:      	testq	%rax, %rax
+     101:      	jns	0x135 <lkm_seeker_proc_tail+0x135>
+     103:      	xorl	%ecx, %ecx
+     105:      	cmpq	$0x3f, %rcx
+     109:      	je	0x17f <lkm_seeker_proc_tail+0x17f>
+     10b:      	movzbl	(%rax,%rcx), %edx
+     10f:      	movb	%dl, 0x20(%rsp,%rcx)
+     113:      	incq	%rcx
+     116:      	testb	%dl, %dl
+     118:      	jne	0x105 <lkm_seeker_proc_tail+0x105>
+     11a:      	jmp	0x184 <lkm_seeker_proc_tail+0x184>
+     11c:      	leaq	0x20(%rsp), %rdi
+     121:      	leaq	0xc0(%rsp), %rdx
+     129:      	movl	$0x40, %esi
+     12e:      	callq	0x133 <lkm_seeker_proc_tail+0x133>
+		000000000000012f:  R_X86_64_PLT32	bpf_probe_read_user_str-0x4
+     133:      	jmp	0x184 <lkm_seeker_proc_tail+0x184>
+     135:      	movq	$0x0, 0x58(%rsp)
+     13e:      	movq	$0x0, 0x50(%rsp)
+     147:      	movq	$0x0, 0x48(%rsp)
+     150:      	movq	$0x0, 0x40(%rsp)
+     159:      	movq	$0x0, 0x38(%rsp)
+     162:      	movq	$0x0, 0x30(%rsp)
+     16b:      	movq	$0x0, 0x28(%rsp)
+     174:      	movq	$0x0, 0x20(%rsp)
+     17d:      	jmp	0x184 <lkm_seeker_proc_tail+0x184>
+     17f:      	movb	$0x0, 0x5f(%rsp)
+     184:      	movq	(%rip), %rdi            # 0x18b <lkm_seeker_proc_tail+0x18b>
+		0000000000000187:  R_X86_64_REX_GOTPCRELX	ksymbols_map-0x4
+     18b:      	leaq	0x20(%rsp), %rbp
+     190:      	movq	%rbp, %rsi
+     193:      	callq	0x198 <lkm_seeker_proc_tail+0x198>
+		0000000000000194:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     198:      	testq	%rax, %rax
+     19b:      	je	0x1a2 <lkm_seeker_proc_tail+0x1a2>
+     19d:      	movq	(%rax), %r13
+     1a0:      	jmp	0x1a5 <lkm_seeker_proc_tail+0x1a5>
+     1a2:      	xorl	%r13d, %r13d
+     1a5:      	movl	$0x80000001, 0x7c(%rsp) # imm = 0x80000001
+     1ad:      	movq	%r13, %rax
+     1b0:      	xorl	%r12d, %r12d
+     1b3:      	testq	%rax, %rax
+     1b6:      	jns	0x1bb <lkm_seeker_proc_tail+0x1bb>
+     1b8:      	movq	(%rax), %r12
+     1bb:      	leaq	0x88(%r15), %rax
+     1c2:      	movq	%rax, 0x10(%rsp)
+     1c7:      	leaq	0x7d8a(%r15), %rax
+     1ce:      	movq	%rax, 0x8(%rsp)
+     1d3:      	leaq	0x7d8c(%r15), %rax
+     1da:      	movq	%rax, 0xa8(%rsp)
+     1e2:      	leaq	0x8(%r15), %rax
+     1e6:      	movq	%rax, 0x98(%rsp)
+     1ee:      	leaq	0x3c(%r15), %rax
+     1f2:      	movq	%rax, 0xa0(%rsp)
+     1fa:      	leaq	0x4c(%r15), %rax
+     1fe:      	movq	%rax, 0x80(%rsp)
+     206:      	xorl	%ecx, %ecx
+     208:      	movq	%r13, 0x88(%rsp)
+     210:      	leaq	0x8(%r12), %rax
+     215:      	testq	%rax, %rax
+     218:      	movl	%ecx, 0xbc(%rsp)
+     21f:      	jns	0x22e <lkm_seeker_proc_tail+0x22e>
+     221:      	movq	(%rax), %rbx
+     224:      	cmpq	%r13, %r12
+     227:      	jne	0x239 <lkm_seeker_proc_tail+0x239>
+     229:      	jmp	0x98e7 <lkm_seeker_proc_tail+0x98e7>
+     22e:      	xorl	%ebx, %ebx
+     230:      	cmpq	%r13, %r12
+     233:      	je	0x98e7 <lkm_seeker_proc_tail+0x98e7>
+     239:      	leaq	0x140(%r12), %rax
+     241:      	testq	%rax, %rax
+     244:      	jns	0x9902 <lkm_seeker_proc_tail+0x9902>
+     24a:      	movq	(%rax), %rax
+     24d:      	movq	%rax, 0x18(%rsp)
+     252:      	testq	%rax, %rax
+     255:      	je	0x990b <lkm_seeker_proc_tail+0x990b>
+     25b:      	movq	(%rip), %rdi            # 0x262 <lkm_seeker_proc_tail+0x262>
+		000000000000025e:  R_X86_64_REX_GOTPCRELX	modules_map-0x4
+     262:      	leaq	0x18(%rsp), %rsi
+     267:      	callq	0x26c <lkm_seeker_proc_tail+0x26c>
+		0000000000000268:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     26c:      	testq	%rax, %rax
+     26f:      	je	0x28f <lkm_seeker_proc_tail+0x28f>
+     271:      	leaq	0x8(%rbx), %rax
+     275:      	testq	%rax, %rax
+     278:      	jns	0xc4c <lkm_seeker_proc_tail+0xc4c>
