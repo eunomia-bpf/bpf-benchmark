@@ -916,75 +916,88 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
         lines.append(f"\tgoto {label(insn.addr + 4)};")
 
 
-def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: set[int]):
-    """Recognize a fresh entry SKB headlen guard, retaining its scalar test.
+def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]]):
+    """Track an entry headlen guard through independent instructions.
 
-    The frozen kernel sets data_end = data + (len - data_len). Only the
-    uninterrupted entry prefix is considered: no changed X0, external store,
-    helper, or alternate incoming edge may invalidate that relation.
+    The kernel's data_end is data + (len - data_len). Until the data read,
+    only stack and SKB cb stores are permitted; neither changes that relation.
+    Register definitions and alternate entries terminate the corresponding facts.
     """
-    context_aliases = {"ARM64_X0"}
-    for index, insn in enumerate(insns):
+    contexts = {"ARM64_X0"}
+    values = {}
+    comparison = None
+    guard = None
+    success = None
+    for insn in insns:
         op, args = insn.mnemonic, insn.operands
-        if insn.addr in incoming:
+        if guard is not None and insn.addr < success:
+            continue
+        if insn.addr in incoming and insn.addr != success:
             return None
-        if op in {"b.cs", "b.hs", "b.cc", "b.lo"} and index >= 3:
-            pair, sub, cmp = insns[index - 3:index]
-            if (pair.mnemonic != "ldp" or len(pair.operands) != 3 or
-                    not all(re.fullmatch(r"w(?:[0-9]|[12][0-9]|30)", r)
-                            for r in pair.operands[:2]) or
-                    pair.operands[0] == pair.operands[1] or
-                    parse_mem(pair.operands, 2) not in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0) for base in context_aliases} or
-                    sub.mnemonic != "sub" or
-                    sub.operands != (pair.operands[0], *pair.operands[:2]) or
-                    cmp.mnemonic != "cmp" or len(cmp.operands) != 2 or
-                    cmp.operands[0] != pair.operands[0] or
-                    not cmp.operands[1].startswith("#") or
-                    [sub.addr, cmp.addr, insn.addr] != [pair.addr + 4, pair.addr + 8, pair.addr + 12] or
-                    branch_target(args[0]) <= insn.addr):
+        if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo"}:
+            if comparison is None or branch_target(args[0]) <= insn.addr:
                 return None
-            size = parse_imm(cmp.operands[1])
             at_least = op in {"b.cs", "b.hs"}
-            load_addr = branch_target(args[0]) if at_least else insn.addr + 4
-            load = next((i for i in insns if i.addr == load_addr), None)
-            if (not 0 < size < 2**32 or load is None or load.mnemonic != "ldr" or
-                    len(load.operands) != 2 or not re.fullmatch(r"x(?:[0-9]|[12][0-9]|30)", load.operands[0]) or
-                    parse_mem(load.operands, 1) not in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) for base in context_aliases} or
-                    load_addr + 4 not in {i.addr for i in insns}):
+            success = branch_target(args[0]) if at_least else insn.addr + 4
+            # Neither a branch/return nor failure-path fallthrough may enter
+            # the successful path without executing the native length guard.
+            if incoming.get(success, set()) - {insn.addr}:
                 return None
-            return insn.addr, size, at_least, load_addr, reg_const(load.operands[0])
+            if at_least:
+                previous = next((i for i in insns if i.addr == success - 4), None)
+                if previous is None or previous.mnemonic not in {"b", "br", "ret"}:
+                    return None
+            guard = (insn.addr, comparison, at_least)
+            continue
         if op not in {"adr", "adrp", "mov", "movk", "add", "sub", "cmp",
                       "ldr", "ldur", "ldp", "str", "stur", "stp"}:
             return None
-        writes = args[:2] if op == "ldp" else args[:1]
-        if op not in {"str", "stur", "stp", "cmp"}:
-            if any(r in {"x0", "w0"} for r in writes):
+        memory = next((parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+        if memory is not None:
+            if memory.flags:
                 return None
-            if any(r in {"sp", "wsp"} for r in writes) and not (
-                    op == "sub" and len(args) == 3 and args[:2] == ("sp", "sp") and
-                    args[2].startswith("#") and 0 <= parse_imm(args[2])):
+            if op in {"str", "stur", "stp"}:
+                width = 8 if args[0].startswith("x") else 4
+                width *= 2 if op == "stp" else 1
+                if memory.index != "ARM64_REG_NONE" or not (
+                        memory.base == "ARM64_SP" or
+                        memory.base in contexts and 48 <= memory.offset and memory.offset + width <= 68):
+                    return None
+            if (guard is not None and op == "ldr" and args[0].startswith("x") and
+                    memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                               for base in contexts}):
+                return (*guard, insn.addr, reg_const(args[0]))
+        result = None
+        if (op == "ldp" and len(args) == 3 and args[0] != args[1] and
+                all(re.fullmatch(r"w(?:[0-9]|[12][0-9]|30)", r) for r in args[:2]) and
+                memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0)
+                           for base in contexts}):
+            result = ("len", "data_len")
+        elif (op == "sub" and len(args) == 3 and args[0].startswith("w") and
+              values.get(args[1]) == "len" and values.get(args[2]) == "data_len"):
+            result = ("headlen",)
+        elif op == "cmp":
+            comparison = (parse_imm(args[1]) if len(args) == 2 and
+                          values.get(args[0]) == "headlen" and args[1].startswith("#") else None)
+            if comparison is not None and not 0 < comparison < 2**32:
                 return None
-        for position, arg in enumerate(args):
-            if arg.startswith("["):
-                mem = parse_mem(args, position)
-                if mem.flags and mem.base in context_aliases:
-                    return None
-                if op in {"str", "stur", "stp"} and (
-                        mem.base != "ARM64_SP" or mem.index != "ARM64_REG_NONE"):
-                    return None
-        # Only a full-width register move preserves context identity. Kill
-        # aliases on every explicit write; narrow moves and arithmetic do not
-        # establish one. The prefix's no-call/no-store/no-other-entry contract
-        # still applies, including before the alias was established.
         copied_context = (op == "mov" and len(args) == 2 and
                           args[0].startswith("x") and args[1].startswith("x") and
-                          reg_const(args[1]) in context_aliases)
+                          reg_const(args[1]) in contexts)
         if op not in {"str", "stur", "stp", "cmp"}:
+            writes = args[:2] if op == "ldp" else args[:1]
             for register in writes:
+                if register in {"sp", "wsp"} and not (
+                        op == "sub" and len(args) == 3 and args[:2] == ("sp", "sp") and
+                        args[2].startswith("#") and parse_imm(args[2]) >= 0):
+                    return None
                 if re.fullmatch(r"[xw](?:[0-9]|[12][0-9]|30)", register):
-                    context_aliases.discard(reg_const(register))
+                    contexts.discard(reg_const(register))
+                    values.pop("w" + register[1:], None)
             if copied_context:
-                context_aliases.add(reg_const(args[0]))
+                contexts.add(reg_const(args[0]))
+            if result:
+                values.update(zip(args, result))
     return None
 
 
@@ -1010,10 +1023,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     source_map_bindings = source_map_bindings or []
     source_pointers = {}
     for binding in trusted_map_bindings:
-        symbol, offset = binding["native_symbol"], binding["value_offset"]
+        native, offset = binding["native_symbol"], binding["value_offset"]
         # The extern already denotes the native symbol's bound address,
         # including any capsule direct-value base. Do not add that base twice.
-        source_pointers[symbol] = (offset is not None, trusted_idents[symbol])
+        source_pointers[native] = (offset is not None, trusted_idents[native])
     proof_symbols = set()
     for binding in source_map_bindings:
         native, proof = binding["native_symbol"], binding["proof_symbol"]
@@ -1141,39 +1154,49 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         f"\t{entry}",
     ])
     incoming = set(return_addrs)
+    headlen_incoming = {addr: {None} for addr in return_addrs}
     for insn in all_insns:
         if insn.mnemonic in {'b', 'bl', 'cbz', 'cbnz', 'tbz', 'tbnz'} or insn.mnemonic.startswith('b.'):
             if not insn.reloc_symbol:
-                incoming.add(branch_target(insn.operands[-1]))
+                target = branch_target(insn.operands[-1])
+                incoming.add(target)
+                headlen_incoming.setdefault(target, set()).add(insn.addr)
     for fn_symbol, insns in functions.items():
         if fn_symbol != symbol:
             lines.append(f"\t/* native subroutine {c_comment(fn_symbol)} */")
-        headlen = entry_skb_headlen_branch(insns, incoming) if kind in {"tc", "cgroup_skb"} and insns is entry_insns else None
+        headlen = entry_skb_headlen_branch(insns, headlen_incoming) if kind in {"tc", "cgroup_skb"} and insns is entry_insns else None
+        if headlen is not None:
+            lines.append("	__u64 __a64_guard_data;")
         fused = set()
         for index, insn in enumerate(insns):
             if insn.addr in fused:
                 continue
             lines.append(f"{label(insn.addr)}:")
             if headlen is not None and insn.addr == headlen[0]:
-                _, size, at_least, load_addr, destination = headlen
-                # Fuse only the branch's immediate successful data load. Other
-                # incoming paths retain the original load below. Keeping this
-                # same pointer also keeps the verifier's established range.
+                size, at_least = headlen[1:3]
+                # Keep the bounded pointer until the native data load, while
+                # emitting every intervening native instruction in order.
                 condition = COND[insn.mnemonic.split(".", 1)[1]]
                 failed = ("!" if at_least else "") + f"ARM64_SIM_L_EVAL_COND({condition})"
                 failed_addr = insn.addr + 4 if at_least else branch_target(insn.operands[0])
+                success_addr = branch_target(insn.operands[0]) if at_least else insn.addr + 4
                 lines.extend([
                     "\t/* Existing native headlen guard and its successful data load. */",
                     "\t{",
-                    "\t\t__u64 __a64_guard_data, __a64_guard_end;",
+                    "\t\t__u64 __a64_guard_end;",
                     "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_data, ctx, data);",
                     "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_end, ctx, data_end);",
                     f"\t\tif ({failed} || __a64_guard_data + {size}ULL > __a64_guard_end) "
                     f"goto {label(failed_addr)};",
-                    f"\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({destination}, "
-                    "(void *)(long)__a64_guard_data, ARM64_SIM_TAG_PACKET);",
-                    f"\t\tgoto {label(load_addr + 4)};",
+                    f"\t\tgoto {label(success_addr)};",
                     "\t}",
+                ])
+                continue
+            if headlen is not None and insn.addr == headlen[3]:
+                lines.extend([
+                    f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({headlen[4]}, "
+                    "(void *)(long)__a64_guard_data, ARM64_SIM_TAG_PACKET);",
+                    f"\tgoto {label(insn.addr + 4)};",
                 ])
                 continue
             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
