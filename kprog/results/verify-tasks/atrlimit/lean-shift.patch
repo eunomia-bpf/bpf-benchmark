@@ -1,0 +1,87 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 594b40fec8..1dd6854414 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -2849,10 +2849,9 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+ #define ARM64_SIM_A64_JCC(COND, CURRENT, TARGET, LABEL)                     \
+ 	ARM64_SIM_A64_JCC_IMPL((COND), (CURRENT), (TARGET), LABEL, __LINE__)
+ 
+-/* CMP followed by B.GT, with no other incoming edge between them. Preserve
+- * all four flags, while exposing the equivalent signed comparison directly.
+- * KProgFormal.Arm64CompareCond proves this from the existing SUB/NZCV rules. */
+-#define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL)          \
++/* Adjacent CMP and conditional branch share their actual operands. Preserve
++ * all four flags and expose the equivalent comparison to the stock checker. */
++#define ARM64_SIM_A64_CMP_TEST(OP, LHS, RHS, WIDTH, AUX, IMM, TEST32, TEST64, LABEL)          \
+     do {                                                                 \
+         const __u8 __a64_cmp_width = (WIDTH);                                  \
+         __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS);                  \
+@@ -2861,12 +2860,17 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+                 ARM64_SIM_L_SHIFT(AUX), __a64_cmp_width));                \
+         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+         if (__a64_cmp_width == ARM64_WIDTH_32) {                         \
+-            if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) goto LABEL;  \
++            if ((TEST32)) goto LABEL;  \
+         } else if (__a64_cmp_width == ARM64_WIDTH_64) {                  \
+-            if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) goto LABEL;  \
++            if ((TEST64)) goto LABEL;  \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); }                    \
+     } while (0)
+ 
++#define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
++    ARM64_SIM_A64_CMP_TEST(OP, LHS, RHS, WIDTH, AUX, IMM, \
++        (__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs, \
++        (__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs, LABEL)
++
+ #define ARM64_SIM_A64_CBZ_VALUE_IMPL(VALUE, KIND, CURRENT, TARGET, LABEL, ID)        \
+ 	do {                                                               \
+ 		__u64 __a64_l_value = (VALUE);          \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 83db214350..88fe0a2b88 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1178,13 +1178,42 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                 continue
+             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
+                 branch = insns[index + 1]
+-                if branch.mnemonic == 'b.gt' and branch.addr not in incoming:
++                comparisons = {
++                    'b.eq': ('==', 'u'), 'b.ne': ('!=', 'u'),
++                    'b.cs': ('>=', 'u'), 'b.hs': ('>=', 'u'),
++                    'b.cc': ('<', 'u'), 'b.lo': ('<', 'u'),
++                    'b.hi': ('>', 'u'), 'b.ls': ('<=', 'u'),
++                    'b.ge': ('>=', 's'), 'b.lt': ('<', 's'),
++                    'b.gt': ('>', 's'), 'b.le': ('<=', 's'),
++                }
++                if branch.mnemonic in comparisons and branch.addr not in incoming:
+                     enc = encode(insn, rodata_idents, reloc_idents)
++                    op, signedness = comparisons[branch.mnemonic]
++                    tests = [f'((__{signedness}{bits})__a64_cmp_lhs {op} '
++                             f'(__{signedness}{bits})__a64_cmp_rhs)' for bits in (32, 64)]
++                    previous = insns[index - 1] if index else None
++                    # Keep the original W operand's range when the native bound
++                    # is encoded as an unsigned comparison after a logical shift.
++                    if (previous is not None and previous.mnemonic == 'lsr'
++                            and previous.operands[0] == insn.operands[0]
++                            and previous.operands[1] != previous.operands[0]
++                            and reg_width(previous.operands[0]) == 4
++                            and insn.operands[1].startswith('#')
++                            and insn.addr not in incoming
++                            and branch.mnemonic in {'b.hi', 'b.ls'}):
++                        shift = parse_imm(previous.operands[2])
++                        threshold = (parse_shifted_imm(insn.operands, 1) + 1) << shift
++                        if 0 < shift < 32 and 0 < threshold < (1 << 32):
++                            original = reg_const(previous.operands[1])
++                            op = '>=' if branch.mnemonic == 'b.hi' else '<'
++                            tests = [f'((__u32)ARM64_SIM_L_READ_REG({original}) '
++                                     f'{op} {threshold}ULL)'] * 2
+                     lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; '
+                                   f'0x{branch.addr:x}: {c_comment(branch.raw)} */',
+                                   f'{label(branch.addr)}:',
+-                                  f'\tARM64_SIM_A64_CMP_GT({enc.op}, {enc.dst}, {enc.src}, '
++                                  f'\tARM64_SIM_A64_CMP_TEST({enc.op}, {enc.dst}, {enc.src}, '
+                                   f'{enc.width}, {enc.aux}, {enc.imm}, '
++                                  f'{tests[0]}, {tests[1]}, '
+                                   f'{label(branch_target(branch.operands[0]))});'])
+                     fused.add(branch.addr)
+                     continue

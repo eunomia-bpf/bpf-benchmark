@@ -1,0 +1,22 @@
+1055: arm64_l_4d4:
+1056: 	/* 0x4d4: tbnz w1, #2, 548 <uprobe_mem_dump_trigger+0x548> */
+1057: 	ARM64_SIM_A64_TBNZ(ARM64_X1, 2, 0x4d4, 0x548, arm64_l_548);
+1058: arm64_l_4d8:
+1059: 	/* 0x4d8: tbnz w1, #1, 558 <uprobe_mem_dump_trigger+0x558> */
+1060: 	ARM64_SIM_A64_TBNZ(ARM64_X1, 1, 0x4d8, 0x558, arm64_l_558);
+1061: arm64_l_4dc:
+1062: 	/* 0x4dc: tbz w1, #0, 4e8 <uprobe_mem_dump_trigger+0x4e8> */
+1063: 	ARM64_SIM_A64_TBZ(ARM64_X1, 0, 0x4dc, 0x4e8, arm64_l_4e8);
+1064: arm64_l_4e0:
+1065: 	/* 0x4e0: ldrb w9, [x23, w8, uxtw] */
+1066: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);
+1067: 	goto arm64_l_4e4;
+1068: arm64_l_4e4:
+1069: 	/* 0x4e4: strb w9, [x0, w8, uxtw] */
+1070: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);
+1071: arm64_l_4e8:
+1072: 	/* 0x4e8: ldr w8, [sp, #40] */
+1073: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);
+1074: 	goto arm64_l_4ec;
+1075: arm64_l_4ec:
+1076: 	/* 0x4ec: add w8, w27, w8 */

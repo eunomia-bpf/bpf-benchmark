@@ -1,0 +1,67 @@
+[
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-1Pr8DN",
+    "entry": "uprobe_mem_dump_trigger",
+    "prog_type": "2",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "3371: (16) if w1 == 0x7 goto pc+13",
+    "register_state": "R1=0",
+    "load_error": "refused: service simulator verification failed before native compilation: Argument list too long"
+  },
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-BYpc61",
+    "entry": "trace_ret_vfs_write_tail",
+    "prog_type": "2",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "101875: (b4) w1 = 0",
+    "register_state": "R1=0",
+    "load_error": "refused: service simulator verification failed before native compilation: No space left on device"
+  },
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-JKA8lH",
+    "entry": "trace_ret_kernel_write_tail",
+    "prog_type": "2",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "101875: (b4) w1 = 0",
+    "register_state": "R1=0",
+    "load_error": "refused: service simulator verification failed before native compilation: No space left on device"
+  },
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-tEHD9B",
+    "entry": "lkm_seeker_new_mod_only_tail",
+    "prog_type": "2",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "3069: (95) exit",
+    "register_state": "R0=scalar() R6=map_value(map=event_data_map,ks=4,vs=32536,off=147) R7=0xfffffff8 R8=4095 R9=4040 R10=fp0 fp-8=0 fp-16=0 fp-24=0xa00000000 fp-32=0 fp-40=mmmmmmmm fp-48=scalar(id=446616,smin=umin=smin32=umin32=72,smax=umax=smax32=umax32=79,var_off=(0x48; 0x7)) fp-56=10 fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar(smin=0x80000000000000a8,smax=167) fp-80=ctx() fp-88=scalar() fp-96=map_value(map=task_info_map,ks=4,vs=200) fp-104=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-112=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-120=map_value(map=config_map,ks=4,vs=272) fp-128=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-136=map_value(map=event_data_map,ks=4,vs=32536,off=32138)",
+    "load_error": "refused: service simulator verification failed before native compilation: Argument list too long"
+  },
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-xKDiTz",
+    "entry": "trace_ret_vfs_writev_tail",
+    "prog_type": "2",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "BPF program is too large. Processed 16777217 insn",
+    "insn": "116753: (bf) r1 = r10",
+    "register_state": "R2=0",
+    "load_error": "refused: service simulator verification failed before native compilation: No space left on device"
+  }
+]

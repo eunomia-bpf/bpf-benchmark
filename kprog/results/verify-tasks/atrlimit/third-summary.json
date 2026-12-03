@@ -1,0 +1,54 @@
+[
+  {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN",
+    "app": "tracee",
+    "entry": "uprobe_mem_dump_trigger",
+    "rc": 2,
+    "status": "refused",
+    "post": "post-1Pr8DN",
+    "processed": "processed 16777217 insns (limit 16777216) max_states_per_insn 23 total_states 991977 peak_states 2122 mark_read 0",
+    "diagnostic": [
+      "BPF program is too large. Processed 16777217 insn"
+    ],
+    "tail": [
+      "3664: (26) if w3 > 0x6 goto pc+4      ; R3=0",
+      "3665: (b4) w1 = 1                     ; R1=1",
+      "3666: (6c) w1 <<= w3                  ; R1=1 R3=0",
+      "3667: (54) w1 &= 108                  ; R1=0",
+      "3668: (56) if w1 != 0x0 goto pc+67    ; R1=0",
+      "3669: (bf) r1 = r10                   ; R1=fp0 R10=fp0",
+      "3670: (07) r1 += -48",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 19237586 usec",
+      "stack depth 264+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 23 total_states 991977 peak_states 2122 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-tEHD9B",
+    "app": "tracee",
+    "entry": "lkm_seeker_new_mod_only_tail",
+    "rc": 2,
+    "status": "refused",
+    "post": "post-tEHD9B",
+    "processed": "processed 16777217 insns (limit 16777216) max_states_per_insn 18 total_states 1407571 peak_states 1339 mark_read 0",
+    "diagnostic": [
+      "BPF program is too large. Processed 16777217 insn"
+    ],
+    "tail": [
+      "1289: (57) r1 &= 4                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x4))",
+      "1290: (55) if r1 != 0x0 goto pc+26 1317: R0=0 R1=4 R2=scalar(id=741211,smin=umin=smin32=umin32=792,smax=umax=smax32=umax32=799,var_off=(0x318; 0x7)) R5=scalar(id=741210,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=27904,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=27904,var_off=(0x0; 0x7fff)) R7=map_value(map=event_data_map,ks=4,vs=32536,off=136) R8=scalar(id=743726,smin=umin=smin32=umin32=3840,smax=umax=smax32=umax32=3847,var_off=(0xf00; 0x7)) R9=3840 R10=fp0 fp-8=0 fp-16=0 fp-24=0xa00000000 fp-32=0 fp-40=mmmmmmmm fp-48=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-56=map_value(map=config_map,ks=4,vs=272) fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar(smin=0x80000000000000a8,smax=167) fp-80=ctx() fp-88=scalar(id=741210,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=27904,var_off=(0x0; 0x7fff)) fp-96=map_value(map=task_info_map,ks=4,vs=200) fp-104=scalar(umin=0x7fffffffffffff40,umax=0xffffffffffffff3f) fp-112=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-120=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-128=scalar(id=741211,smin=umin=smin32=umin32=792,smax=umax=smax32=umax32=799,var_off=(0x318; 0x7))",
+      "1317: (b7) r0 = 0                     ; R0=0",
+      "1318: (bf) r3 = r9                    ; R3=3840 R9=3840",
+      "1319: (67) r3 <<= 32                  ; R3=0xf0000000000",
+      "1320: (77) r3 >>= 32                  ; R3=3840",
+      "1321: (bf) r1 = r3",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 22526856 usec",
+      "stack depth 128+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 18 total_states 1407571 peak_states 1339 mark_read 0",
+      ""
+    ]
+  }
+]

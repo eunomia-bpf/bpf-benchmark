@@ -1,0 +1,8 @@
+/bin/sh: 0: can't access tty; job control turned off
+# mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var/tmp; mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces; ulimit -l unlimited; insmod /artifacts/kinsn/bpf_arm64_native_lab.ko; export HOME=/root PYTHONDONTWRITEBYTECODE=1 ARCH=arm64 VERIFY_B=/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b; uname -r; python3 -I /workspaces/repository/kprog/verify/verify_guest.py /workspaces/kprog-raw/atrlimit/third.tsv /workspaces/kprog-raw/atrlimit/gen4 /workspaces/kprog-raw/atrlimit/third-verdicts 2 /workspaces/kprog-raw/verify-arm64-20261202/inner; echo ATRLIMIT_GUEST_STATUS:$?; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger
+7.0.0-rc2+
+1 2
+2 2
+ATRLIMIT_GUEST_STATUS:0
+# [   24.651442] sysrq: Power Off
+[   24.653237] reboot: Power down
