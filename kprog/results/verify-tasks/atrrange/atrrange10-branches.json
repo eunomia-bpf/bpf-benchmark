@@ -1,0 +1,73 @@
+{
+  "request": "post-RWetOk",
+  "diagnostic": "assembly-only location of branch encoding overflow",
+  "instruction_slots": 97536,
+  "gotol_edges": 38,
+  "out_of_range_short_edges": [
+    {
+      "B_slot": 54693,
+      "target": "LBB1_1822",
+      "kind": "goto",
+      "assembly_line": 165998,
+      "source_location": {
+        "file_id": "3",
+        "line": 5822,
+        "column": 2
+      },
+      "target_slot": 8891,
+      "relative_slots": -45803,
+      "P_label": "arm64_l_1bcc:",
+      "generated_C_line": "ARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x1bcc, 0x18c, arm64_l_18c);"
+    },
+    {
+      "B_slot": 54985,
+      "target": "LBB1_1822",
+      "kind": "goto",
+      "assembly_line": 166889,
+      "source_location": {
+        "file_id": "3",
+        "line": 5835,
+        "column": 2
+      },
+      "target_slot": 8891,
+      "relative_slots": -46095,
+      "P_label": "arm64_l_1bdc:",
+      "generated_C_line": "ARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x1bdc, 0x18c, arm64_l_18c);"
+    },
+    {
+      "B_slot": 55277,
+      "target": "LBB1_1822",
+      "kind": "goto",
+      "assembly_line": 167780,
+      "source_location": {
+        "file_id": "3",
+        "line": 5848,
+        "column": 2
+      },
+      "target_slot": 8891,
+      "relative_slots": -46387,
+      "P_label": "arm64_l_1bec:",
+      "generated_C_line": "ARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x1bec, 0x18c, arm64_l_18c);"
+    }
+  ],
+  "source_files": {
+    "0": "\"/var/tmp/kprog-worktrees/kprog-atrrange10\" \"/var/tmp/kprog-tmp/atrrange10/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-00c627d768b10520b3723edbc11822b7d627004c8ac0613a707d7fe5075d3ca6-a7j9cvip/generated/trusted_arm64.bpf.c\" md5 0x9fb45b90b871a810b8ff832c622eb0b4",
+    "1": "\".cache/qemu-arm64-root/usr/include/asm-generic\" \"int-ll64.h\" md5 0xb810f270733e106319b67ef512c6246e",
+    "2": "\"/workspaces/repository/vendor/libbpf/src\" \"bpf_helper_defs.h\" md5 0x1a4f9d7387ea7d9b92f499307bdf712e",
+    "3": "\"/var/tmp\" \"kprog-tmp/atrrange10/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-00c627d768b10520b3723edbc11822b7d627004c8ac0613a707d7fe5075d3ca6-a7j9cvip/generated/trusted_arm64.bpf.c\" md5 0x9fb45b90b871a810b8ff832c622eb0b4",
+    "4": "\"kprog/arm64\" \"arm64_sim_local_bpf.h\" md5 0xfaa77647de0d07e6ec28cc5d1cd0eaae",
+    "5": "\"kprog/stock-path/bin/../include\" \"stock_native_input.h\" md5 0xcde30e22d63c53ed5cfa7a8b2a7c9aca",
+    "6": "\"/workspaces/repository/vendor/libbpf/include/uapi/linux\" \"bpf.h\" md5 0xaf3577c2b1c2566ad76f1bd2c69dbe37",
+    "7": "\".cache/qemu-arm64-root/usr/include/linux\" \"types.h\" md5 0xc0ade1a1a309d6896ce6080a51a2d105"
+  },
+  "assembly": "/var/tmp/kprog-tmp/atrrange10/branch-diagnostic.s",
+  "assembly_parser": "kprog/results/verify-tasks/atrrange/atrrange10-map-branches.py",
+  "generated_source_md5": "9fb45b90b871a810b8ff832c622eb0b4",
+  "target_source": {
+    "line": 420,
+    "P_label": "arm64_l_18c:",
+    "generated_C_line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+  },
+  "assembly_sha256": "43c55b9d29720a5f894ff7131c3e6b5f746664ecf1e9d1670d217870171eeeda",
+  "intermediate_status": "Assembly and reconstructed generated C removed after mapping; generation logs retained on PVC."
+}

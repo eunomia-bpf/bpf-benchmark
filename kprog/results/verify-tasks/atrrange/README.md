@@ -121,3 +121,24 @@ The retained atrrange7 verdict for post-RWetOk remains refused at B65012 with 10
 The task worktree was dropped. The receipt retains atrrange9-candidate.patch, atrrange9-generation.json and atrrange9-check.json. Raw preparation, generation records and validation are under /workspaces/kprog-raw/atrrange/atrrange9/. Timing remained frozen.
 
 Next: start from atrrange9-candidate.patch and atrrange9-generation.json. In a fresh worktree, inspect the recorded failing backend command and represent the candidate's control flow so LLVM can emit its branches while preserving the same UBFX/CMP/B.HI/UXTH semantics. The edited source is kprog/arm64/micro-prog/generate_micro_sim_proofs.py; existing conditional-branch lowering is in kprog/arm64/arm64_sim_local_bpf.h. Before generation, populate the worktree's kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths; use a bind mount for vendor/libbpf so resolved source identities stay inside the worktree. Generate a newly revised post-RWetOk B with that worktree's kprog/verify/gen.py and load it once. Application totals come from the coordinator census.
+
+
+## atrrange10: long-jump candidate and remaining branch locations
+
+Run: atrrange10, 2026-12-03. Source base: 9c0caeb27d05b605e61d645782df3ddfeca3622b. Per-program verification utility source: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Production changes landed: 0 lines.
+
+The saved candidate extends atrrange9 with a BPF gotol for each matched halfword-guard refusal edge; native compilation retains the same C goto. The original UBFX/CMP/B.HI/UXTH predicate, source-register contents, NZCV and address calculation remain unchanged. Validation passed 196608 predicate/address cases and seven renderer cases. This follows the design sentence describing a faithful target-ISA interpreter, a pure translator that inserts no checks.
+
+Fresh generation stopped with LLVM's Branch target out of insn range after 111.1 seconds. An assembly-only diagnostic followed by object generation recorded the same backend refusal after 108.3 seconds. Both attempts produced zero B objects; there were zero stock-verifier loads.
+
+The diagnostic assembly contains 38 gotol edges. The assembly parser located three remaining short edges at slots 54693, 54985 and 55277, all targeting slot 8891, with displacements -45803, -46095 and -46387. Debug locations identify generated C lines 5822, 5835 and 5848: ARM64_SIM_A64_JCC for native P labels 0x1bcc, 0x1bdc and 0x1bec. Their common target corresponds to P 0x18c, generated C line 420. Reconstructed generated C has MD5 9fb45b90b871a810b8ff832c622eb0b4, matching the compiler's assembly file identity. These locations describe compilation, not a checker verdict.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Application after count unmeasured |
+| Tracee named range group | 0 accepted / 21 | Group after count unmeasured |
+| Tracee post-RWetOk | refused | generation error; 0 new loads |
+
+The retained atrrange7 refusal remains B65012, 1044313 processed instructions. The worktree was dropped. The candidate, generation and branch diagnostics, validation and mapping scripts are retained in this receipt. Raw logs stay at /workspaces/kprog-raw/atrrange/atrrange10/. Assembly and reconstructed C intermediates were removed after mapping. Timing remained frozen.
+
+Next: Start from atrrange10-candidate.patch and atrrange10-branches.json in a fresh worktree. Give the existing ARM64_SIM_A64_JCC edges at P 0x1bcc, 0x1bdc and 0x1bec a long-distance encoding while preserving their predicates and NZCV; they all target the block corresponding to P 0x18c. The implementation starts in kprog/arm64/arm64_sim_local_bpf.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. Generate fresh post-RWetOk B with that worktree kprog/verify/gen.py and load it once if generation succeeds. Populate kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths first. Application totals remain the coordinator census responsibility.

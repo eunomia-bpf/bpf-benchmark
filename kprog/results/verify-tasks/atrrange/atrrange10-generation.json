@@ -1,0 +1,57 @@
+{
+  "request": "post-RWetOk",
+  "source_base": "9c0caeb27d05b605e61d645782df3ddfeca3622b",
+  "generation_seconds": 111.1,
+  "generated_B_objects": 0,
+  "stock_verifier_loads": 0,
+  "compiler_errors": [
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-atrrange10/kprog/stock-path/bin/clang",
+        "-w",
+        "-g",
+        "-O2",
+        "-mcpu=v4",
+        "-target",
+        "bpf",
+        "-mllvm",
+        "-bpf-stack-size=4096",
+        "-D__TARGET_ARCH_arm64",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange10/vendor/libbpf/include/uapi",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange10/vendor/libbpf/src",
+        "--sysroot=/var/tmp/kprog-worktrees/kprog-atrrange10/.cache/qemu-arm64-root",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange10/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+        "-c",
+        "/var/tmp/kprog-tmp/atrrange10/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-afb3aed18e37435ddee7ca8eb1e59d3bad8c0a30a687d8b0288e24db8756b267-k_zesm9i/generated/trusted_arm64.bpf.bounds.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/atrrange10/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-afb3aed18e37435ddee7ca8eb1e59d3bad8c0a30a687d8b0288e24db8756b267-k_zesm9i/generated/trusted_arm64.bpf.o"
+      ],
+      "diagnostics": [
+        "fatal error: error in backend: Branch target out of insn range",
+        "clang: error: clang frontend command failed with exit code 70 (use -v to see invocation)"
+      ]
+    }
+  ],
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "patch_sha256": "7fcaf03ad6260078d49e25228e058076dadc2a8d9c1cbdf2a1cccc13fdf5bbb0",
+  "source_sha256": {
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "11cd709558aed6794f9dbc2e0aed68c3f6a9f54d5941a89948565681a3584431",
+    "kprog/arm64/arm64_sim_local_bpf.h": "b31f138f2423a81883547672f03261f801a1082ecc51ea4174eb93aab90dd740"
+  },
+  "assembly_diagnostic_generation": {
+    "status": "error",
+    "seconds": 108.3,
+    "source_base": "9c0caeb27d05b605e61d645782df3ddfeca3622b",
+    "generated_B_objects": 0,
+    "stock_verifier_loads": 0
+  },
+  "validation": {
+    "render_cases": 7,
+    "predicate_and_address_cases": 196608,
+    "source_register": "read only; destination updated by existing ADD semantics",
+    "flags": "existing CMP SET_SUB_FLAGS retained"
+  }
+}
