@@ -539,13 +539,18 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
 #define X86_SIM_L_STACK_MATERIALIZE(OFFSET) X86_SIM_L_STACK_PTR(OFFSET)
 #endif
 
-#define X86_SIM_L_READ_REG_PTR(REG) \
-    ({ void *__x86_materialized=X86_SIM_L_REG_VALUE(REG); \
+#define X86_SIM_L_READ_REG_PTR_INTO(OUTPUT, REG) \
+    do { void *__x86_materialized=X86_SIM_L_REG_VALUE(REG); \
        if ((REG)!=X86_RSP && X86_SIM_L_REG_TAG(REG)==X86_SIM_TAG_STACK) { \
            __s64 __x86_offset=(__s64)(long)__x86_materialized; \
            X86_SIM_L_BARRIER_VAR(__x86_offset); \
            __x86_materialized=X86_SIM_L_STACK_MATERIALIZE(__x86_offset); \
-       } __x86_materialized; })
+       } (OUTPUT)=__x86_materialized; } while (0)
+
+#define X86_SIM_L_READ_REG_PTR(REG) \
+    ({ void *__x86_reg_ptr_result; \
+       X86_SIM_L_READ_REG_PTR_INTO(__x86_reg_ptr_result, REG); \
+       __x86_reg_ptr_result; })
 
 /* Pointer addressing uses the private arena; scalar reads expose native bits. */
 /* Keep pointer subtraction ahead of scalar-base addition: reassociation to

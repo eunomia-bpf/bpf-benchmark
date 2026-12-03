@@ -282,6 +282,31 @@ x86_sim_inline_reg_tag(const struct x86_sim_inline_bindings *__x86_bind,
 #undef X86_SIM_L_REG_TAG
 #define X86_SIM_L_REG_TAG(REG) x86_sim_inline_reg_tag(__x86_bind, (REG))
 
+static __always_inline void *
+x86_sim_inline_read_reg_ptr(const struct x86_sim_inline_bindings *__x86_bind,
+    __u64 reg)
+{
+    void *value;
+    X86_SIM_L_READ_REG_PTR_INTO(value, reg);
+    return value;
+}
+#pragma push_macro("X86_SIM_L_READ_REG_PTR")
+#undef X86_SIM_L_READ_REG_PTR
+#define X86_SIM_L_READ_REG_PTR(REG) x86_sim_inline_read_reg_ptr(__x86_bind, (REG))
+
+static __always_inline __s64
+x86_sim_inline_stack_alias_offset(const struct x86_sim_inline_bindings *__x86_bind,
+    const void *address)
+{
+    __s64 offset;
+    X86_SIM_L_STACK_ALIAS_OFFSET_INTO(offset, address);
+    return offset;
+}
+#pragma push_macro("X86_SIM_L_STACK_ALIAS_OFFSET")
+#undef X86_SIM_L_STACK_ALIAS_OFFSET
+#define X86_SIM_L_STACK_ALIAS_OFFSET(ADDR) \
+    x86_sim_inline_stack_alias_offset(__x86_bind, (ADDR))
+
 static __always_inline __u8
 x86_sim_inline_mem_read_src(const struct x86_sim_inline_bindings *__x86_bind,
     __u64 base, __u64 width)
@@ -562,6 +587,8 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
 #pragma pop_macro("X86_SIM_L_STACK_VALUES_READ")
 #pragma pop_macro("X86_SIM_L_STACK_READ")
 #pragma pop_macro("X86_SIM_L_MEM_READ_SRC")
+#pragma pop_macro("X86_SIM_L_STACK_ALIAS_OFFSET")
+#pragma pop_macro("X86_SIM_L_READ_REG_PTR")
 #pragma pop_macro("X86_SIM_L_REG_TAG")
 #pragma pop_macro("X86_SIM_L_READ_REG_WIDTH_SHIFT")
 #endif
