@@ -1,0 +1,24 @@
+{
+  "comparisons-helper-run.json": [
+    {
+      "request": "post-NseALb",
+      "old": "/workspaces/kprog-raw/aframe22/gen/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.bpf.o",
+      "new": "/workspaces/kprog-raw/aframe22/gen-helper/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/attempt-1/trusted_arm64.bpf.o",
+      "comparison": "same 711284ab8a17cd2562310b3c4fcbca063adadb2d7003a4aed77777f146a44611"
+    },
+    {
+      "request": "post-3JT6pR",
+      "old": "/workspaces/kprog-raw/aframe22/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "new": "/workspaces/kprog-raw/aframe22/gen-helper/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/attempt-1/trusted_arm64.bpf.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ],
+  "comparisons-noinit.json": [
+    {
+      "request": "post-NseALb",
+      "old": "/workspaces/kprog-raw/aframe22/gen/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.bpf.o",
+      "new": "/workspaces/kprog-raw/aframe22/gen-noinit/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.bpf.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ]
+}
