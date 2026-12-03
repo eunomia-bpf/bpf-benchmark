@@ -1904,11 +1904,14 @@ def append_x86_component_sub(lines, fact):
 def x86_countdown_branches(insns, *, isa, incoming=()):
     """Pass 4: expose countdown values and zero-based byte-copy bounds."""
     targets = set(incoming)
-    targets.update(i.reloc_target if i.reloc_target is not None else
-                   isa.branch_target(i.operands[0]) for i in insns
-                   if i.operands and (i.mnemonic in isa.CC_AUX or
-                                      i.mnemonic in {'jmp', 'call'})
-                   and isa.has_direct_branch_target(i.operands[0]))
+    predecessors = {}
+    for insn in insns:
+        if (insn.operands and (insn.mnemonic in isa.CC_AUX or
+                insn.mnemonic in {'jmp', 'call'}) and
+                isa.has_direct_branch_target(insn.operands[0])):
+            target = insn.reloc_target if insn.reloc_target is not None else isa.branch_target(insn.operands[0])
+            targets.add(target)
+            predecessors.setdefault(target, set()).add(insn.addr)
     branches = {}
     addresses = {i.addr for i in insns}
     for step, branch in zip(insns, insns[1:]):
@@ -1950,6 +1953,8 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
                 or isa.reg_info(store.operands[1]) != (byte[0], 8, 0)
                 or test.operands != (store.operands[1], store.operands[1])
                 or isa.branch_target(back.operands[0]) != compare.addr
+                or compare.addr in incoming
+                or predecessors.get(compare.addr) != {back.addr}
                 or isa.branch_target(exit_.operands[0]) in {i.addr for i in window}
                 or any(i.addr in targets for i in window[1:] if i is not compare)
                 or any(a.end_addr != b.addr for a, b in zip(window, window[1:]))):
@@ -1971,17 +1976,14 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         target = isa.branch_target(exit_.operands[0])
         branches[exit_.addr] = (f'	if (X86_SIM_L_READ_REG({counter[0]}) >= '
                                 f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
-        # An external entry at the loop test must keep the ordinary path.
-        # Only the zero-initialization entry can execute the outlined loop.
-        if compare.addr in set(incoming):
-            continue
+        # Unswitch the existing type dispatch: these bases and tags are invariant.
         branches[init.addr] = '\n'.join([
             f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);',
             '#if defined(__bpf__) || defined(__BPF__)',
             '\t{',
             f'\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && '
             f'X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE;',
-            '\t\tif (__builtin_constant_p(__x86_copy_typed) && __x86_copy_typed) {',
+            '\t\tif (__x86_copy_typed) {',
             f'\t\t\t__u64 __x86_copy_result = x86_sim_bpf_copy_scalar8(X86_SIM_L_READ_REG_PTR({destination[0]}), '
             f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
             '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
