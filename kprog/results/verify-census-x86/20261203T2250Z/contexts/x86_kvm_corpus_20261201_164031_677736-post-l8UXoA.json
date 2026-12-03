@@ -1,0 +1,178 @@
+{
+  "request": "x86_kvm_corpus_20261201_164031_677736-post-l8UXoA",
+  "app": "tetragon",
+  "prog_type": 2,
+  "maps": [
+    {
+      "name": "config_map",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 736,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "enforcer_data",
+      "map_type": 1,
+      "key_size": 8,
+      "value_size": 12,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "enforcer_missed_notifications",
+      "map_type": 1,
+      "key_size": 12,
+      "value_size": 4,
+      "max_entries": 128,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "execve_map",
+      "map_type": 1,
+      "key_size": 4,
+      "value_size": 896,
+      "max_entries": 32768,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "fdinstall_map",
+      "map_type": 9,
+      "key_size": 16,
+      "value_size": 4104,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "filter_map",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 4096,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "heap",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 4104,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "heap_ro_zero",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 16384,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "kprobe_calls",
+      "map_type": 3,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 13,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "override_tasks",
+      "map_type": 1,
+      "key_size": 8,
+      "value_size": 4,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "policy_conf",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 1,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "policy_stats",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 80,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "process_call_heap",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 25632,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "ratelimit_heap",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 352,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "ratelimit_map",
+      "map_type": 9,
+      "key_size": 224,
+      "value_size": 8,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "socktrack_map",
+      "map_type": 9,
+      "key_size": 8,
+      "value_size": 16,
+      "max_entries": 32000,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "stack_trace_map",
+      "map_type": 7,
+      "key_size": 4,
+      "value_size": 1016,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_errmetrics_map",
+      "map_type": 10,
+      "key_size": 12,
+      "value_size": 4,
+      "max_entries": 1024,
+      "map_flags": 0,
+      "value_offset": null
+    }
+  ],
+  "globals": {
+    "CONFIG_ITER_NUM": "01",
+    "PARENTS_MAP_ENABLED": "00"
+  },
+  "inner_shapes": {},
+  "expected_attach_type": 0,
+  "attach_btf_id": 0,
+  "simulator_program": "trusted_x86_x86_sim_xdp",
+  "verify_b_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+}

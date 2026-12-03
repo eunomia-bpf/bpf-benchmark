@@ -1,5 +1,7 @@
 from pathlib import Path
-import json,subprocess,datetime,os,hashlib
+import json,subprocess,datetime,os,hashlib,sys
+sys.path.insert(0,'/workspaces/kprog-raw/xcensus14')
+from vindex_gate import gate, record, reuse
 R=Path('/workspaces/kprog-raw/xcensus14');M=Path('/workspaces/repository')
 pf=R/'generation-worker.pid'
 if pf.exists():
@@ -17,7 +19,10 @@ blocked=[d for d in ds if d['mode']=='needs-load' and (d['post'],d['canonical_sh
 (R/'attempt-blocks.jsonl').write_text(''.join(json.dumps(d)+chr(10) for d in blocked))
 reqs={l.split('\t')[2]:l for p in (Path('/workspaces/kprog-raw/xcensus12/requests.tsv'),R/'requests.tsv') for l in p.read_text().splitlines()}
 for gen in sorted({str(Path(d['current_gen_json']).parent.parent) for d in ready}):
- xs=[d for d in ready if str(Path(d['current_gen_json']).parent.parent)==gen];stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');req=R/f'load-{stamp}.tsv';out=R/f'verdicts-{stamp}';req.write_text(''.join(reqs[d['post']]+'\n' for d in xs));out.mkdir()
+ candidates=[d for d in ready if str(Path(d['current_gen_json']).parent.parent)==gen]
+ xs,deferred=gate(candidates,reqs)
+ if not xs:continue
+ stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');req=R/f'load-{stamp}.tsv';out=R/f'verdicts-{stamp}';req.write_text(''.join(reqs[d['post']]+'\n' for d in xs));out.mkdir()
  files=['verify_guest.py','verify_b.cpp','inner_shapes.py','run_guest.sh']
  def hashes():return {f:hashlib.sha256((M/'kprog/verify'/f).read_bytes()).hexdigest() for f in files}
  utility=subprocess.check_output(['git','-C',str(M),'log','-1','--format=%H','--','kprog/verify'],text=True).strip();before=hashes();rec=dict(verify_commit=utility,before=before,posts=[d['post'] for d in xs],request_file=str(req),verdict_dir=str(out),generation_dir=gen)
@@ -31,5 +36,7 @@ for gen in sorted({str(Path(d['current_gen_json']).parent.parent) for d in ready
  logs=sorted(out.glob('*.log.gz'))
  if logs:
   with (R/f'vlog-{stamp}.tsv').open('w') as f:subprocess.run(['python3','/workspaces/.agent-state/kprog-lanes/coordinator/tools/vlog.py',*map(str,logs)],stdin=subprocess.DEVNULL,stdout=f,check=True)
+ record(xs,out,utility,reqs)
+ reuse(deferred,reqs)
  print('loaded batch',stamp,len(xs),'records',len(list(out.glob('*.json'))),'guest rc',p.returncode,flush=True)
 subprocess.run(['python3',str(R/'refresh-index.py')],stdin=subprocess.DEVNULL,check=True)

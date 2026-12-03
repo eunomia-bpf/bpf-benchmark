@@ -33,4 +33,11 @@ for x in a:
    for line in readme.read_text().splitlines():
     if re.search('verif(?:ication|y).*?(?:tool|source|utility|commit)',line,re.I):us+=re.findall(r'\b[0-9a-f]{40}\b',line)
    if len(set(us))==1:fill([x],us[0],evidence=str(readme.relative_to(M)))
+extra=R/'vindex-retained.jsonl'
+if extra.exists():
+ known={(x['post'],x['object'],x['loader_json']) for x in a}
+ for line in extra.read_text().splitlines():
+  x=json.loads(line)
+  key=(x['post'],x['object'],x['loader_json'])
+  if key not in known:a.append(x);known.add(key)
 (R/'retained-index.json').write_text(json.dumps(a,indent=2));print('missing source',sum(not x['source_commit'] for x in a),'utility',sum(not x['verify_commit'] for x in a))
