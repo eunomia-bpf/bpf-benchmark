@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.X86ProducerSubWidth
 import KProgFormal.ClightRefinement.InternalPrefixBuilder
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerSubDispatch
 open X86ProducerSubCall (handler initialTemps)
 open X86ProducerSubWidth (decision loopCont)

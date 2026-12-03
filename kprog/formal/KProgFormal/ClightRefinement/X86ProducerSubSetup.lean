@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.InternalPrefixBuilder
 import KProgFormal.ClightRefinement.X86ProducerPushWidth
 import KProgFormal.ClightRefinement.X86ProducerSubTemporaries
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerSubSetup
 open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation initialTemps)
@@ -42,10 +44,10 @@ def widthArguments : List CC.Expr := [.Etempvar X86_program_profile_bpf._flags C
 
 theorem width_source : widthCall = .Scall (some widthResult) widthExpression widthArguments := by rfl
 
-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
   .State handler handler.fn_body k (allocation memory).1 (initialTemps binding) (allocation memory).2
 
-def cachedStart (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+noncomputable def cachedStart (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
   .State handler handler.fn_body k (allocation memory).1 (X86ProducerSubTemporaries.cached binding) (allocation memory).2
 
 theorem exact_start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
