@@ -1,0 +1,66 @@
+x86_kvm_corpus_20261201_143829_608812-post-MtIuQx.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -616) = r0
+invalid write to stack R10 off=-616 size=8
+verification time 268199 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+x86_kvm_corpus_20261201_143829_608812-post-cFmuAG.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -632) = r0
+invalid write to stack R10 off=-632 size=8
+verification time 103185 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+x86_kvm_corpus_20261201_164031_677736-post-EFJCpH.log.gz
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=409
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -416) = r0       ; R0=0 R10=fp0 fp-416=0
+2: (7b) *(u64 *)(r10 -456) = r0       ; R0=0 R10=fp0 fp-456=0
+3: (7b) *(u64 *)(r10 -528) = r0
+invalid write to stack R10 off=-528 size=8
+verification time 379636 usec
+stack depth 456
+processed 4 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+x86_kvm_corpus_20261201_164031_677736-post-Gx6qG2.log.gz
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=657
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -288) = r0       ; R0=0 R10=fp0 fp-288=0
+2: (7b) *(u64 *)(r10 -480) = r0       ; R0=0 R10=fp0 fp-480=0
+3: (7b) *(u64 *)(r10 -488) = r0       ; R0=0 R10=fp0 fp-488=0
+4: (7b) *(u64 *)(r10 -496) = r0       ; R0=0 R10=fp0 fp-496=0
+5: (7b) *(u64 *)(r10 -504) = r0       ; R0=0 R10=fp0 fp-504=0
+6: (7b) *(u64 *)(r10 -512) = r0       ; R0=0 R10=fp0 fp-512=0
+7: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 137159 usec
+stack depth 512
+processed 8 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
