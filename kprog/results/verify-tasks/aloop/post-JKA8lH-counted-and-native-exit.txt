@@ -1,0 +1,55 @@
+
+/workspaces/kprog-raw/aloop/counted-and/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    4b80:      	tbz	x8, #0x3f, 0x4b8c <trace_ret_kernel_write_tail+0x4b8c>
+    4b84:      	ldr	x9, [x8]
+    4b88:      	b	0x4b90 <trace_ret_kernel_write_tail+0x4b90>
+    4b8c:      	mov	x9, xzr
+    4b90:      	add	x10, x9, #0x10
+    4b94:      	mov	x8, x10
+    4b98:      	tbz	x8, #0x3f, 0x4ba4 <trace_ret_kernel_write_tail+0x4ba4>
+    4b9c:      	ldr	x11, [x8]
+    4ba0:      	b	0x4c34 <trace_ret_kernel_write_tail+0x4c34>
+    4ba4:      	mov	x11, xzr
+    4ba8:      	b	0x4c34 <trace_ret_kernel_write_tail+0x4c34>
+    4bac:      	cbz	w12, 0x50a4 <trace_ret_kernel_write_tail+0x50a4>
+    4bb0:      	and	w9, w9, #0x3fff
+    4bb4:      	add	x0, x22, x9
+    4bb8:      	tbz	x8, #0x3f, 0x5068 <trace_ret_kernel_write_tail+0x5068>
+    4bbc:      	mov	x10, xzr
+    4bc0:      	sub	w9, w12, #0x1
+    4bc4:      	cmp	x9, x10
+    4bc8:      	b.eq	0x5080 <trace_ret_kernel_write_tail+0x5080>
+    4bcc:      	add	x14, x10, #0x1
+    4bd0:      	ldrb	w15, [x8, x10]
+    4bd4:      	tst	w15, #0xff
+    4bd8:      	strb	w15, [x0, x10]
+    4bdc:      	mov	x10, x14
+    4be0:      	b.ne	0x4bc4 <trace_ret_kernel_write_tail+0x4bc4>
+    4be4:      	mov	w12, w14
+    4be8:      	b	0x5084 <trace_ret_kernel_write_tail+0x5084>
+    4bec:      	mov	x11, xzr
+    4bf0:      	add	x8, x8, #0x10
+    4bf4:      	tbz	x8, #0x3f, 0x4c00 <trace_ret_kernel_write_tail+0x4c00>
+    4bf8:      	ldr	x8, [x8]
+    4bfc:      	b	0x4c04 <trace_ret_kernel_write_tail+0x4c04>
+    4c00:      	mov	x8, xzr
+    4c04:      	add	x8, x8, #0x10
+    4c08:      	tbz	x8, #0x3f, 0x2b9c <trace_ret_kernel_write_tail+0x2b9c>
+    4c0c:      	ldr	x8, [x8]
+    4c10:      	b	0x2b9c <trace_ret_kernel_write_tail+0x2b9c>
+    4c14:      	strb	wzr, [x8, x15]
+    4c18:      	cmp	w13, #0x2
+    4c1c:      	b.lt	0x4c40 <trace_ret_kernel_write_tail+0x4c40>
+    4c20:      	sub	w8, w22, #0x1
+    4c24:      	mov	w12, #0x2f              // =47
+    4c28:      	sub	w22, w22, w13
+    4c2c:      	and	x8, x8, #0x7fff
+    4c30:      	strb	w12, [x23, x8]
+    4c34:      	tbz	x10, #0x3f, 0x4c50 <trace_ret_kernel_write_tail+0x4c50>
+    4c38:      	ldr	x8, [x10]
+    4c3c:      	b	0x4c54 <trace_ret_kernel_write_tail+0x4c54>
+    4c40:      	mov	x12, x24

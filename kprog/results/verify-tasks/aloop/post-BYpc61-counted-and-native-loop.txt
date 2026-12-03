@@ -1,0 +1,28 @@
+
+/workspaces/kprog-raw/aloop/counted-and/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_write_tail>:
+    4b20:      	add	w8, w8, #0x1
+    4b24:      	and	w13, w8, #0xfff
+    4b28:      	subs	w8, w22, w13
+    4b2c:      	b.lo	0x4cc8 <trace_ret_vfs_write_tail+0x4cc8>
+    4b30:      	cbz	w13, 0x4c40 <trace_ret_vfs_write_tail+0x4c40>
+    4b34:      	and	w8, w8, #0x3fff
+    4b38:      	add	x8, x23, x8
+    4b3c:      	tbz	x12, #0x3f, 0x4b70 <trace_ret_vfs_write_tail+0x4b70>
+    4b40:      	mov	x16, xzr
+    4b44:      	sub	w15, w13, #0x1
+    4b48:      	cmp	x15, x16
+    4b4c:      	b.eq	0x4c14 <trace_ret_vfs_write_tail+0x4c14>
+    4b50:      	add	x17, x16, #0x1
+    4b54:      	ldrb	w18, [x12, x16]
+    4b58:      	tst	w18, #0xff
+    4b5c:      	strb	w18, [x8, x16]
+    4b60:      	mov	x16, x17
+    4b64:      	b.ne	0x4b48 <trace_ret_vfs_write_tail+0x4b48>
+    4b68:      	mov	w13, w17
+    4b6c:      	b	0x4c18 <trace_ret_vfs_write_tail+0x4c18>
+    4b70:      	ldr	x27, [sp, #0x28]
+    4b74:      	b	0x3214 <trace_ret_vfs_write_tail+0x3214>

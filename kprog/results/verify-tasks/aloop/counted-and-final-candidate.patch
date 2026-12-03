@@ -1,0 +1,159 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 83e8180856..3edbd2d020 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -836,7 +836,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                 continue
+             if append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
+                                    insns=insns, incoming=incoming,
+-                                   headlen_incoming=headlen_incoming, all_addrs=all_addrs):
++                                   headlen_incoming=headlen_incoming, all_addrs=all_addrs,
++                                   scalar_ranges=ranges.intervals):
+                 continue
+             if ranges.append_compare_range(lines, index, fused):
+                 continue
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index afd6233cf4..9ffee61aaa 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -5,51 +5,60 @@
+ #define KPROG_ARM64_LOOP_SHAPING_H
+ #ifndef ARM64_SIM_L_READ_FAULT
+ #if defined(__bpf__) || defined(__BPF__)
+-struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+-/* The caller proves the length contract and the checker checks the complete
+- * destination extent. Each byte retains its independent native fault choice. */
+-static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+-    struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+-    __u64 source, __u64 bound)
++/* Hoist the existing scalar/map tag dispatch out of the native copy loop.
++ * The W-derived count and each byte's independent fault choice stay intact. */
++static __attribute__((always_inline)) inline __u64 arm64_sim_bpf_copy_scalar8(
++    __u8 *dest, __u64 source, __u32 bound, __u32 maximum)
+ {
+-    __u32 limit = (__u32)bound & 4095U;
+-    __u32 index = 0;
++    __u32 limit = bound;
++    if (maximum <= 4095U) {
++#if defined(__BPF__)
++        asm volatile("%0 &= 4095" : "+r"(limit));
++#else
++        limit &= 4095U;
++#endif
++    }
++    __u32 count = 0;
+     __u8 value = 0;
+-    while (index < limit) {
++    for (__u32 remaining = limit; remaining; --remaining) {
++        __u32 index = limit - remaining;
++        if (maximum <= 4095U) {
++            asm volatile("" : "+r"(index));
++            index &= 4095U;
++        }
+         __u64 address = source + index;
+         if (address < 4096ULL || ARM64_SIM_L_UNSPECIFIED())
+             value = 0;
+         else
+             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+-        dest->byte[index++] = value;
++        dest[index] = value;
++        count = index + 1;
+         if (!value) break;
+     }
+-    return ((__u64)index << 8) | value;
++    return ((__u64)count << 8) | value;
+ }
+-#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST, MAXIMUM) \
+     do { \
+         __u8 __a64_copy_stag, __a64_copy_dtag; \
+         ARM64_SIM_L_REG_TAG_INTO(__a64_copy_stag, (SOURCE)); \
+         ARM64_SIM_L_REG_TAG_INTO(__a64_copy_dtag, (DEST)); \
+         __u64 __a64_copy_limit = ARM64_SIM_L_READ_REG(BOUND); \
+-        int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
+-            __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+-        if (__builtin_constant_p(__a64_copy_contract) && __a64_copy_contract) { \
++        if (__a64_copy_stag == ARM64_SIM_TAG_SCALAR && \
++            __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE) { \
+             void *__a64_copy_dest; __u64 __a64_copy_source; \
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit); \
+-            asm volatile("" : "+r"(RESULT)); \
++            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, (MAXIMUM));             asm volatile("" : "+r"(RESULT)); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+ #else
+-#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST, MAXIMUM) \
+     do { (HANDLED) = 0; } while (0)
+ #endif
+ #else
+-#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST, MAXIMUM) \
+     do { (HANDLED) = 0; } while (0)
+ #endif
+ #endif
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index f2eb9e36b8..7ceedb679f 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1110,6 +1110,13 @@ class Arm64RangeProvenance:
+             elif op == "and" and len(a) == 3 and a[2].startswith("#"):
+                 mask = self.isa.parse_imm(a[2]) & ((1 << (8 * self.isa.reg_width(a[0]))) - 1)
+                 after[self.isa.reg_const(a[0])] = ("scalar", 0, mask)
++            elif (op == "sub" and len(a) == 3 and a[0].startswith("w")
++                  and a[1].startswith("w") and a[2].startswith("#")):
++                source = before.get(self.isa.reg_const(a[1]))
++                amount = self.isa.parse_imm(a[2])
++                if (source and source[0] == "scalar"
++                        and 0 <= amount <= source[1] <= source[2] <= 0xffffffff):
++                    after[self.isa.reg_const(a[0])] = ("scalar", source[1] - amount, source[2] - amount)
+             elif op in {"add", "adds"} and len(a) == 3 and a[0].startswith("x"):
+                 lhs = before.get(self.isa.reg_const(a[1]))
+                 rhs = (("scalar", self.isa.parse_imm(a[2]), self.isa.parse_imm(a[2])) if a[2].startswith("#")
+@@ -1151,6 +1158,16 @@ class Arm64RangeProvenance:
+                                     edge[key] = (*value[:-1], True)
+                                 else:
+                                     edge.pop(key)
++                if (op in {"cbz", "cbnz"} and a[0].startswith("w")
++                        and self.isa.branch_target(a[-1]) != addr + 4):
++                    key = self.isa.reg_const(a[0])
++                    tested = before.get(key)
++                    if tested and tested[0] == "scalar" and tested[2] <= 0xffffffff:
++                        nonzero = (dest == addr + 4) == (op == "cbz")
++                        if nonzero:
++                            edge[key] = ("scalar", max(1, tested[1]), tested[2])
++                        else:
++                            edge[key] = ("scalar", 0, 0)
+                 old = facts.get(dest)
+                 merged = edge if old is None else {k:v for k,v in old.items() if edge.get(k) == v}
+                 if old != merged:
+@@ -1429,7 +1446,7 @@ class Arm64RangeProvenance:
+         return False
+ 
+ 
+-def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
++def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs, scalar_ranges=None):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+     # A zero-based unit-stride byte copy reaches equality before
+     # its counter can exceed the fixed W bound. Expose that bound.
+@@ -1464,11 +1481,14 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                             for i in (load, store))):
+                 src_base = isa.split_operands(load.operands[1][1:-1])[0]
+                 dst_base = isa.split_operands(store.operands[1][1:-1])[0]
++                fact = (scalar_ranges or {}).get(compare.addr, {}).get(isa.reg_const(bound))
++                maximum = fact[2] if fact and fact[0] == "scalar" and 0 <= fact[1] <= fact[2] <= 4095 else 0xffffffff
++                count = '(__a64_copy_result >> 8) & 4095ULL' if maximum <= 4095 else '__a64_copy_result >> 8'
+                 lines.extend(['    {', '        int __a64_copy_handled;',
+                               '        __u64 __a64_copy_result;',
+-                              f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
++                              f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)}, {maximum}U);',
+                               '        if (__a64_copy_handled) {',
+-                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
++                              f'            __u64 __a64_copy_count = {count};',
+                               '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                               f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                               '            if (__a64_copy_count) {',
