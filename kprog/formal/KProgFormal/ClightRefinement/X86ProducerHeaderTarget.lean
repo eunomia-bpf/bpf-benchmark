@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86ProducerHeaderAddress
 
 namespace KProgFormal.ClightRefinement.X86ProducerHeaderTarget
 open X86ProducerHeaderSource X86ProducerHeaderAddress
-private theorem value_size : X86ShiftLeftCarry.valueRecord.co_sizeof = 16 := rfl
+private theorem value_size : X86ShiftLeftCarry.valueRecord.co_sizeof = 8 := rfl
 
 private theorem binding_expr (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (binding : CC.Block)
@@ -30,16 +30,16 @@ private theorem values_expr (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memo
     values_offset ge.genv_cenv valueLayout, CC.doDerefLoc, CC.accessMode, CC.tarray]
   rfl
 
-private theorem normalized_offset : ∀ i : Fin 24, 2 ≤ i.val ∧ i.val < 14 →
-    CC.Integers.Ptrofs.repr 16 + CC.Integers.Ptrofs.repr 16 *
-      CC.Integers.Ptrofs.of_ints (CC.Integers.Int.repr (((i.val : CC.Z) - 2) / 2)) +
-      (if i.val % 2 = 0 then CC.Integers.Ptrofs.repr 0 else CC.Integers.Ptrofs.repr 8) =
+private theorem normalized_offset : ∀ i : Fin 19, 2 ≤ i.val ∧ i.val < 8 →
+    CC.Integers.Ptrofs.repr 16 + CC.Integers.Ptrofs.repr 8 *
+      CC.Integers.Ptrofs.of_ints (CC.Integers.Int.repr (i.val - 2)) +
+      CC.Integers.Ptrofs.repr 0 =
       CC.Integers.Ptrofs.repr (8 * (i.val : CC.Z)) := by decide +kernel
 
 /-- The original target expression evaluates to its actual eight-byte header
-slot, including every nested ghost-array element and field. -/
+slot, including each nested pointer-array element and the shared tag-word field. -/
 theorem target_address (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (binding : CC.Block) (i : Fin 24)
+    (binding : CC.Block) (i : Fin 19)
     (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =
       some X86ShiftLeftCarry.bindingsRecord)
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
@@ -48,17 +48,14 @@ theorem target_address (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : 
     CC.doEvalLvalue ge e le memory (target i) =
       some (binding, CC.Integers.Ptrofs.repr (8 * (i.val : Int)), .Full) := by
   have values := values_expr ge e le memory binding bindingsLayout valueLayout bound
-  have tagOffset : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._tag
-      X86ShiftLeftCarry.valueRecord.co_members = .OK (0, .Full) := ghost_offset ge.genv_cenv false
   have pointerOffset : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._pointer
-      X86ShiftLeftCarry.valueRecord.co_members = .OK (8, .Full) := ghost_offset ge.genv_cenv true
-  by_cases nested : 2 ≤ i.val ∧ i.val < 14
+      X86ShiftLeftCarry.valueRecord.co_members = .OK (0, .Full) := pointer_offset ge.genv_cenv
+  by_cases nested : 2 ≤ i.val ∧ i.val < 8
   · unfold target
     rw [ite_eq_left nested, CC.doEvalLvalue, CC.doEvalExpr, CC.doEvalExpr, values]
-    by_cases parity : i.val % 2 = 0
-    all_goals simp +decide [parity, CC.doEvalExpr, CC.typeof, CC.doDerefLoc,
+    all_goals simp +decide [ CC.doEvalExpr, CC.typeof, CC.doDerefLoc,
       CC.accessMode, CC.lvalOfField, valueLayout,
-      tagOffset, pointerOffset,
+      pointerOffset,
       CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd,
       CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt, CC.sizeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, value_size, CC.tint, CC.tarray, CC.noattr,
@@ -67,7 +64,6 @@ theorem target_address (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : 
       CC.Integers.MI.repr]
     all_goals
       have calculation := normalized_offset i nested
-      simp only [parity, ite_true, ite_false] at calculation
       run_tac Lean.Elab.Tactic.withMainContext do
         let fact ← Lean.Elab.Term.elabTerm (Lean.mkIdent `calculation) none
         let pair ← Lean.Elab.Term.elabTerm
@@ -79,7 +75,7 @@ theorem target_address (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : 
           (Lean.Meta.isDefEq (← Lean.Meta.inferType proof) (← Lean.Elab.Tactic.getMainTarget))
         unless valid do throwError "actual pointer arithmetic does not match the source target"
         Lean.Elab.Tactic.closeMainGoal `actual_x86_pointer_offset proof
-  · have direct : i.val < 2 ∨ 14 ≤ i.val := by omega
+  · have direct : i.val < 2 ∨ 8 ≤ i.val := by omega
     simp only [target, nested, ite_false, CC.doEvalLvalue, CC.doEvalExpr, CC.lvalOfVar,
       bound, headerType, CC.doDerefLoc, CC.accessMode, CC.lvalOfField, CC.typeof,
       bindingsLayout, direct_offset ge valueLayout i direct]
