@@ -1,6 +1,6 @@
 # Result
 
-Production: original commit 04df6cce8d, preserve preloaded packet data through entry head-length guards; 2 added / 1 deleted production lines. Receipt c785b0149e records the initial verdicts; this completion adds final comparisons, instruction evidence and candidate results. The task is ready for wt.sh land amisc.
+Production: original commit 04df6cce8d, preserve preloaded packet data through entry head-length guards; 2 added / 1 deleted production lines. Receipt c785b0149e records the initial verdicts; this completion adds final comparisons, instruction evidence and candidate results. Landed with wt.sh land amisc on 2026-12-03 at 22:40 UTC: production a6c9bae6cb, initial receipt 66a9345154, completion receipt b980d336bc. The original worktree commits were rebased onto master; the worktree was removed and origin/master matched the landed head.
 
 Fresh-original-master B accepted counts: Cilium 0/1 -> 1/1; OTel 1/1 -> 1/1; Tetragon 1/3 -> 1/3; Tracee 0/3 -> 0/3. Retained pre-task accepted counts stay 3/8. Final eight B objects all match previously checked retained objects; no final-generation load was repeated. Three accepted requests remain accepted.
 
