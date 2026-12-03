@@ -1072,6 +1072,66 @@ static unsigned fold_equality_edges(Module &module) {
   }
   return count;
 }
+// On the existing equality edge, (word & mask)==bits identifies those
+// bits of the original word too. Preserve that identity explicitly when
+// later instructions use another copy of the same simulated register.
+static unsigned carry_mask_equalities(Module &module) {
+  unsigned count=0;
+  auto identity=[](Value *value) {
+    while (auto *call=dyn_cast<CallInst>(value)) {
+      auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+      if (!assembly || assembly->isAlignStack() || assembly->canThrow() ||
+          !(tied_identity(call,assembly) ||
+            (assembly->getAsmString()=="$0 = $0" &&
+             assembly->getConstraintString()=="=w,0" && call->arg_size()==1 &&
+             call->getType()->isIntegerTy(32) &&
+             call->getArgOperand(0)->getType()==call->getType()))) break;
+      value=call->getArgOperand(0);
+    }
+    return value;
+  };
+  for (auto &function:module) {
+    if (function.isDeclaration()) continue;
+    DominatorTree dominators(function);
+    SmallVector<BranchInst *,16> branches;
+    for (auto &block:function)
+      if (auto *branch=dyn_cast<BranchInst>(block.getTerminator()))
+        if (branch->isConditional()) branches.push_back(branch);
+    for (auto *branch:branches) {
+      auto *compare=dyn_cast<ICmpInst>(branch->getCondition());
+      if (!compare || !compare->isEquality() ||
+          branch->getSuccessor(0)==branch->getSuccessor(1)) continue;
+      auto *edge=branch->getSuccessor(compare->getPredicate()==ICmpInst::ICMP_EQ?0:1);
+      if (edge->getSinglePredecessor()!=branch->getParent()) continue;
+      auto *masked=dyn_cast<BinaryOperator>(identity(compare->getOperand(0)));
+      auto *bits=dyn_cast<ConstantInt>(compare->getOperand(1));
+      if (!masked || masked->getOpcode()!=Instruction::And ||
+          !masked->getType()->isIntegerTy(32) || !bits) continue;
+      auto *mask=dyn_cast<ConstantInt>(masked->getOperand(1));
+      if (!mask || !(bits->getValue() & ~mask->getValue()).isZero()) continue;
+      auto *word=identity(masked->getOperand(0));
+      SmallVector<Use *,16> uses;
+      for (auto &instruction:instructions(function)) {
+        if (isa<PHINode>(instruction) || isa<DbgInfoIntrinsic>(instruction) ||
+            !dominators.dominates(edge,instruction.getParent())) continue;
+        for (auto &operand:instruction.operands())
+          if (operand->getType()==word->getType() && identity(operand.get())==word)
+            uses.push_back(&operand);
+      }
+      if (uses.empty()) continue;
+      auto *type=word->getType();
+      auto *signature=FunctionType::get(type,{type,type,type},false);
+      auto *operation=InlineAsm::get(signature,"$0 &= $2; $0 |= $3","=w,0,i,i",false);
+      IRBuilder<> builder(&*edge->getFirstInsertionPt());
+      builder.SetCurrentDebugLocation(compare->getDebugLoc());
+      auto *projection=builder.CreateCall(operation,
+          {word,ConstantInt::get(type,~mask->getValue()),bits},"masked_word");
+      for (auto *use:uses) use->set(projection);
+      ++count;
+    }
+  }
+  return count;
+}
 // A loop re-entry reloads a scalar from the map and tests a 32-bit
 // zero-extended copy of it against the iteration bound, while the merge PHI
 // carries the unprojected 64-bit value into the scaled access. The verifier
@@ -1580,6 +1640,7 @@ static int shape_program(Module &program) {
   unsigned debug_variables=remove_debug_variable_intrinsics(*module);
   unsigned equality_edges=fold_equality_edges(*module);
   unsigned guard_projections=carry_guard_projections(*module);
+  unsigned mask_equalities=carry_mask_equalities(*module);
   unsigned class_stores=memory_access_typing::canonical_tc_class_stores(*module);
   unsigned packet_ends=canonical_skb_packet_ends(*module);
   unsigned count=0,stale_headlen=0;
