@@ -26,7 +26,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
       some (X86ShiftLeft.argument (if narrow then .d else .q)))
     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
     (bindingCells : binding ≠ cells)
     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
@@ -39,6 +39,8 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
     (cacheOutside : X86CallFrameComplete.Outside places stack)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places)
+    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
     (available : PreservingInputs ge binding stack cacheOffset
       (X86FullWidthStorage.result narrow value - origins.stack))
     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
@@ -58,7 +60,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
     (boundary : CC.isCallCont k = true) :
     ∃ trace final, CC.Star (CC.Step2 ge)
-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
         (writerAllocation ge.genv_cenv caller).1 le memory) trace
       (.Returnstate .Vundef k final) ∧
@@ -103,7 +105,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
     · intro slot lane
       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
@@ -117,6 +119,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
     · intro slot
       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
+    · intro slot
+      obtain ⟨word, read⟩ := view.metadata.words slot
+      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
+        (localOutside _ (metadataOld slot))).trans read⟩
   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
     intro index
     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
@@ -131,9 +137,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame, aboveFrame⟩ :=
     X86ReleaseStorageCacheFrame.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
       baseOffset cellOffset cacheOffset places (X86FullWidthStorage.result narrow value) old addresses origins cpu flags
-      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 112 bindingLocal).trans header)
+      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 72 bindingLocal).trans header)
       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate available cellsOutside flagsOutside flagsNotCells
+      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
       cacheOld bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
       ((rights _ _ _ _).trans tagPermission) boundary
   have writes : cpu.setReg .q (X86.GPR.ofIndex 4) (X86FullWidthStorage.result narrow value) =

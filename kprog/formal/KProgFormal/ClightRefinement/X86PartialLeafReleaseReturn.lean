@@ -27,7 +27,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (scalarTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))
     (low : isWord = false → le.get X86_program_profile_bpf.___x86_wr_shift__2 = some (.Vint (0#32)))
     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
     (bindingCells : binding ≠ cells)
     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
@@ -38,7 +38,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (helperSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)
     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
+    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places)
+    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
     (available : Available ge binding stack cacheOffset)
     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
     (flagsOutside : X86ReleaseReturn.FlagsOutside stack places flags)
@@ -110,7 +113,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
     · intro slot lane
       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
@@ -124,6 +127,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
     · intro slot
       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
+    · intro slot
+      obtain ⟨word, read⟩ := view.metadata.words slot
+      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
+        (localOutside _ (metadataOld slot))).trans read⟩
   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
     intro index
     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
@@ -138,9 +145,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame⟩ :=
     X86ReleaseStorageReturn.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
       baseOffset cellOffset cacheOffset places result old addresses origins cpu flags
-      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 112 bindingLocal).trans header)
+      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 72 bindingLocal).trans header)
       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate metadataSeparate available cellsOutside flagsOutside flagsNotCells
+      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
       bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
       ((rights _ _ _ _).trans tagPermission) boundary
   have nativeOld := X86RegisterReadRspNative.native_word addresses origins memory cells cellOffset cpu old represented view.rawSp
