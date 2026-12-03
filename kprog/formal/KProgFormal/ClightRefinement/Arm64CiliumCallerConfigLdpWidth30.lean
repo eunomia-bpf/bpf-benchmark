@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
   .Kcall (some _t'1308) procedure e le (callCont k)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'1308 (.Vint (2#32))).set ___a64_l_width__9 (.Vint (2#32))
-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigBytePrefix.width_absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
   cases entered with

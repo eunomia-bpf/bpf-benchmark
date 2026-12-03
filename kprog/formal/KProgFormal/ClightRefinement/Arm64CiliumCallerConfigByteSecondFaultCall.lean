@@ -21,7 +21,8 @@ theorem source : Arm64CiliumCallerConfigByteSecondExit.writeFault =
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e le (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k)
 
-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigByteWriterReady.absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
   cases entered with

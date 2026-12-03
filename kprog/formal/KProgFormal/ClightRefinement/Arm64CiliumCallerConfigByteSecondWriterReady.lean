@@ -151,7 +151,8 @@ theorem callee_lookup : ∃ b,
     CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write = some b ∧
     CC.Genv.findFunctPtr ge.genv_genv b = some (.Internal Arm64Program.f_kprog_arm64_program_write) :=
   Arm64CiliumCallerConfigByteWriterReady.callee_lookup
-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigByteWriterReady.absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
   cases entered with

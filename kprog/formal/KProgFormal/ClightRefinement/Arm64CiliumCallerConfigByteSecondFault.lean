@@ -39,7 +39,8 @@ noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) 
   .Kcall (some _t'765) procedure e (resultEnv le cell)
     (.Kseq setFault (Arm64CiliumCallerConfigByteSecondTag.checkContinuation k))
 
-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigByteFault.absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
   cases entered with

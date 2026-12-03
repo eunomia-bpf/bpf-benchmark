@@ -25,7 +25,8 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := by
     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf first.getAppArgs[1]!)
     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "actual second-width body continuation changed"
     Lean.Elab.Tactic.closeMainGoal `actual_second_width_cont node.getAppArgs[1]!
-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigBytePrefix.width_absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
   cases entered with

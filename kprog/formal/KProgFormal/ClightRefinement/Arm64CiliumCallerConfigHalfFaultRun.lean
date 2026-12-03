@@ -1,5 +1,6 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfCopy
 import KProgFormal.ClightRefinement.Arm64OriginCache
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteFault
 
 set_option Elab.async false
 
@@ -60,7 +61,8 @@ noncomputable def continuation (e : CC.Env) (tagCell : CC.Block) (le : CC.TempEn
   .Kcall (some _t'1326) procedure e (resultEnv tagCell le)
     (.Kseq setFault (.Kseq setLoad (.Kloop1 s_trusted_arm64_arm64_sim_xdp_1412 .Sbreak k)))
 
-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
+private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
+  Arm64CiliumCallerConfigByteFault.absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 world procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
   cases entered with
