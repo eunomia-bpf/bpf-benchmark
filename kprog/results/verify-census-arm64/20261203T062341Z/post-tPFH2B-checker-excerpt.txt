@@ -1,0 +1,37 @@
+7207: (57) r1 &= 1                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+7208: (55) if r1 != 0x0 goto pc+884   ; R1=0
+7209: (79) r1 = *(u64 *)(r10 -232)    ; R1=map_value(map=cilium_policy_v,ks=12,vs=12) R10=fp0 fp-232=map_value(map=cilium_policy_v,ks=12,vs=12)
+7210: (b7) r2 = 0                     ; R2=0
+7211: (7b) *(u64 *)(r10 -240) = r2    ; R2=0 R10=fp0 fp-240=0
+7212: (15) if r1 == 0x0 goto pc+4     ; R1=map_value(map=cilium_policy_v,ks=12,vs=12)
+7213: (79) r1 = *(u64 *)(r10 -232)    ; R1=map_value(map=cilium_policy_v,ks=12,vs=12) R10=fp0 fp-232=map_value(map=cilium_policy_v,ks=12,vs=12)
+7214: (69) r1 = *(u16 *)(r1 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+7215: (57) r1 &= 65535                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+7216: (7b) *(u64 *)(r10 -240) = r1    ; R1=scalar(id=177,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-240=scalar(id=177,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+7217: (bf) r1 = r9                    ; R1=scalar(id=178,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R9=scalar(id=178,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+7218: (77) r1 >>= 8                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+7219: (bf) r6 = r1                    ; R1=scalar(id=179,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=179,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+7220: (56) if w7 != 0x4 goto pc+2     ; R7=4
+7221: (79) r1 = *(u64 *)(r10 -264)    ; R1=scalar(id=180) R10=fp0 fp-264=scalar(id=180)
+7222: (05) goto pc+3
+7226: (79) r2 = *(u64 *)(r10 -320)    ; R2=0 R10=fp0 fp-320=0
+7227: (0f) r1 += r2                   ; R1=scalar(id=180+0) R2=0
+7228: (57) r6 &= 16777215             ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+7229: (57) r9 &= 32768                ; R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x8000,var_off=(0x0; 0x8000))
+7230: (55) if r9 != 0x0 goto pc+204   ; R9=0
+7231: (15) if r1 == 0x0 goto pc+203   ; R1=scalar(id=180+0,umin=1) fp-264=scalar(id=180+0,umin=1)
+7232: (56) if w7 != 0x6 goto pc+16    ; R7=4
+7249: (66) if w7 s> 0x3 goto pc+6     ; R7=4
+7256: (16) if w7 == 0x4 goto pc+11    ; R7=4
+7268: (16) if w7 == 0x4 goto pc+27    ; R7=4
+7296: (18) r1 = 0xffff0000056ee530    ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+7298: (79) r4 = *(u64 *)(r10 -320)    ; R4=0 R10=fp0 fp-320=0
+7299: (bf) r2 = r4                    ; R2=0 R4=0
+7300: (0f) r2 += r1                   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=288) R2=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+7301: (71) r3 = *(u8 *)(r2 +292)
+invalid access to map value, value_size=288 off=292 size=1
+R2 min value is outside of the allowed memory range
+verification time 8317 usec
+stack depth 344
+processed 6039 insns (limit 16777216) max_states_per_insn 4 total_states 194 peak_states 194 mark_read 0
+
