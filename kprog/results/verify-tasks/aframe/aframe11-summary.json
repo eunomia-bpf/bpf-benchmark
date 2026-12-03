@@ -1,0 +1,128 @@
+{
+  "source_commit": "06db981e15a9d209dec792d986a2909e8418a804",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-NseALb",
+    "entry": "trace_security_socket_listen",
+    "status": "generated",
+    "seconds": 163.6,
+    "source_commit": "06db981e15a9d209dec792d986a2909e8418a804",
+    "source_diff": " 3 files changed, 169 insertions(+), 20 deletions(-)",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "06db981e15a9d209dec792d986a2909e8418a804",
+    "source_diff_end": " 3 files changed, 169 insertions(+), 20 deletions(-)",
+    "attempt": 1
+  },
+  "load": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-NseALb",
+    "app": "tracee",
+    "entry": "trace_security_socket_listen",
+    "rc": 2,
+    "status": "refused"
+  },
+  "spark": {
+    "host": "spark-9773",
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "native_link_sha256": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+    "input_sha256": "e54a47b785887d604745c44d12f2b99ac98faf2f8fa0878ce913e278143e9bd4",
+    "verdict_count": 1
+  },
+  "named_programs": {
+    "tetragon": 33,
+    "tracee_original": 11,
+    "tracee_added": 2,
+    "tracee_total": 13
+  },
+  "retained_accepted_before": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "retained_accepted_after": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "new_loads": {
+    "tetragon": 0,
+    "tracee": 1
+  },
+  "verdict": {
+    "request": "post-NseALb",
+    "refusal": "invalid write to stack R10 off=-520 size=8",
+    "B_index": 111,
+    "processed": 104,
+    "reported_stack_depth": 352
+  },
+  "object_frame": {
+    "request": "post-NseALb",
+    "max_direct_frame_offset": 560,
+    "B_instructions": 118903
+  },
+  "mir": {
+    "objects": 68,
+    "spill_slots": 36,
+    "default_objects": 32,
+    "sizes": {
+      "8": 67,
+      "24": 1
+    }
+  },
+  "checks": {
+    "check": {
+      "passed": [
+        "written unread word omitted",
+        "unknown read retains all representatives",
+        "pair read retains both words",
+        "private copy reads retain source and destination",
+        "external scalar copy source has no auxiliary reads",
+        "unknown private stack copy retains identity layout",
+        "internal call return PC read retained",
+        "scalar and pointer reloads each retain a representative",
+        "narrow stack reads use architectural bytes",
+        "unknown narrow reads need no auxiliary cells",
+        "unaligned wide reads use architectural bytes",
+        "unknown wide reads retain all cells"
+      ]
+    },
+    "lifetime-check": {
+      "passed": [
+        "disjoint lifetimes share a cell",
+        "simultaneously live values stay separate",
+        "unknown writes conflict with live values",
+        "copy source and destination stay separate",
+        "loop carried values stay separate",
+        "native sequential stores share auxiliary storage",
+        "alternative address store kills no definite value"
+      ]
+    },
+    "tag-check": {
+      "tag_values": 12,
+      "slots": 33,
+      "neighbor_checks": 13068,
+      "storage_bytes": 24,
+      "passed": true
+    }
+  },
+  "production_landed": false,
+  "production_diff": {
+    "files": 3,
+    "additions": 169,
+    "deletions": 20
+  },
+  "diagnosis": "B107 reloads an event_data_map value pointer; B108 copies it to r1; B109 adds 136; B111 spills that typed map pointer to r10-520. Ordered MIR identifies the store as STD r1, %stack.208, 0; object 208 is an eight-byte compiler spill slot, not an architectural-stack byte. MIR has 32 default frame objects (31 x 8 bytes and one 24-byte tag object) plus 36 eight-byte spill slots, totaling 560 bytes. This establishes generated B frame pressure; no P-side refusal classification is established.",
+  "next_step": "Create a fresh task worktree at current master and apply aframe10-candidate.patch, the 528-byte byte-tag candidate. Start from aframe10-refusal-context.txt (masked tag temporaries), aframe11-mir-spill-context.txt and aframe11-mir-stack.txt. Reduce auxiliary tag invalidation/temporary lifetime in arm64_sim_local_bpf.h:ARM64_SIM_L_SCALAR_STACK_INVALIDATE and tag get/set, preserving native reads and pointer provenance; four-bit packing alone produced a 560-byte frame. Preserve before/ordered MIR and attribute the next spill. Generate fresh post-NseALb after a concrete correction and load once. After acceptance, continue the 33 Tetragon/11 original Tracee frame requests plus post-RWetOk and post-3Uazo3 (46 named requests total), and inherited pointer-addition controls. No whole-application counts are measured here.",
+  "sha256": {
+    "/workspaces/kprog-raw/aframe/aframe11-candidate.patch": "f2ccbd70596a01870fda3e280deb71dcd247f428f8a9357652f7b83ee9d94b4e",
+    "/workspaces/kprog-raw/aframe/aframe11-1-input.tar.gz": "e54a47b785887d604745c44d12f2b99ac98faf2f8fa0878ce913e278143e9bd4",
+    "/workspaces/kprog-raw/aframe/aframe11-1-result.tar.gz": "4b134053870cf0009f50c7eca85aaee99a038b71217503bea3871340c2fbb98e",
+    "/workspaces/kprog-raw/aframe/gen-aframe11-nibble/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.bpf.o": "82e4d96804ee87afed8d7cd4577778b3d88ca7593bf2caafdd2b292e6c06c6b8",
+    "/workspaces/kprog-raw/aframe/gen-aframe11-nibble/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.proof.o": "4231ea8895b5aaef5a6c27174388884e2c9e3cb627a56a859f3cf12fd32ddbd3"
+  }
+}

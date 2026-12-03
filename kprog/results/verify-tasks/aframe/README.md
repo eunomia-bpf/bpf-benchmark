@@ -218,3 +218,48 @@ lifetime while preserving native reads and pointer identities. Keep the next
 before/ordered MIR for spill attribution. After a concrete correction, generate
 fresh `post-NseALb` B and load it once. Resume the 44-program frame cohort and
 inherited pointer-addition controls after acceptance.
+
+## aframe11: four-bit stack tags and a typed-pointer spill
+
+Source commit: `06db981e15a9d209dec792d986a2909e8418a804`.
+Verification tool commit: `7af777daa2130dff6b77289e410a0e3e1cdbb473`;
+verification tree: `321c65c8652e7ca75357c242defa7d0ee033c228`.
+
+| Application | Named programs | Retained accepted before | Retained accepted after | New loads |
+| --- | ---: | ---: | ---: | ---: |
+| Tetragon | 33 | 0 | 0 | 0 |
+| Tracee original frame group | 11 | 0 | 0 | 1 |
+| Tracee additional frame requests | 2 | 0 | 0 | 0 |
+
+The added requests are `post-RWetOk` (retained refusal B88833, offset -648,
+448,513 processed) and `post-3Uazo3` (B63818, offset -624, 14,133 processed).
+These retained verdicts expand the named set to 46; application-wide counts
+remain the coordinator census's responsibility.
+
+The candidate applies the predecessor's auxiliary read sets and lifetime
+coloring, then packs the twelve tag values into four-bit fields.
+Twelve read-set checks, seven lifetime checks, and 13,068 tag-neighbor
+comparisons across 33 slots passed. Fresh `post-NseALb` B generated in
+163.6 seconds. One stock-verifier load in the Spark KVM guest running
+`7.0.0-rc2+` refused B111: `invalid write to stack R10 off=-520 size=8`;
+104 instructions processed, reported stack depth 352.
+
+B107 reloads an `event_data_map` value pointer, B108 copies it to r1,
+B109 adds 136, and B111 spills r1. Ordered MIR identifies compiler spill
+slot `%stack.208`. MIR contains 32 default objects (31 eight-byte objects
+and one 24-byte tag object) plus 36 eight-byte spill slots, totaling 560
+bytes. The object's largest direct frame reference is 560 bytes.
+The prior byte-tag trial retains its own 528-byte frame and B57619 verdict.
+The blocker is generated auxiliary storage and compiler spills; P-side
+attribution remains open.
+
+The trial patch is `/workspaces/kprog-raw/aframe/aframe11-candidate.patch`
+(three production files, +169/-20); no production change landed.
+The worktree was dropped and saved at
+`/workspaces/kprog-raw/worktrees-saved/kprog-aframe11-20261203T055110Z/`.
+Raw generation, B, single-load logs, guest identity, checks and hashes remain
+under `/workspaces/kprog-raw/aframe/aframe11-*`, `gen-aframe11-nibble/`,
+and `aframe11-1-verdicts/`. Before/ordered MIR remains in
+`/var/tmp/kprog-tmp/aframe11-mir/`; short stack/spill evidence is committed.
+
+Next: Create a fresh task worktree at current master and apply aframe10-candidate.patch, the 528-byte byte-tag candidate. Start from aframe10-refusal-context.txt (masked tag temporaries), aframe11-mir-spill-context.txt and aframe11-mir-stack.txt. Reduce auxiliary tag invalidation/temporary lifetime in arm64_sim_local_bpf.h:ARM64_SIM_L_SCALAR_STACK_INVALIDATE and tag get/set, preserving native reads and pointer provenance; four-bit packing alone produced a 560-byte frame. Preserve before/ordered MIR and attribute the next spill. Generate fresh post-NseALb after a concrete correction and load once. After acceptance, continue the 33 Tetragon/11 original Tracee frame requests plus post-RWetOk and post-3Uazo3 (46 named requests total), and inherited pointer-addition controls. No whole-application counts are measured here.

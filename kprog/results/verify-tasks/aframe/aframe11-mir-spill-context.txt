@@ -1,0 +1,10 @@
+  
+    DBG_LABEL !7287, debug-location !321763
+    $r8 = LDD %stack.178, 0
+    $r1 = COPY $r8, debug-location !321764
+    $r1 = nuw ADD_ri killed $r1, 136, debug-location !321764
+    $r6 = MOV_ri 0
+    STD $r1, %stack.208, 0
+    INLINEASM &"*(u8 *)($0 + 0) = $1", 25 /* sideeffect mayload maystore attdialect */, 131081 /* reguse:GPR */, killed $r1, 131081 /* reguse:GPR */, $r6, !321769, debug-location !321765
+    $r1 = LD_imm64 42949672960
+    STD killed $r1, %stack.30, 8, debug-location !321770 :: (store (s64) into %ir.sunkaddr934, !tbaa !321697)

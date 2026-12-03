@@ -1,0 +1,322 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index d94b7d052d..835a573ef1 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -301,15 +301,15 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+ #define ARM64_SIM_L_REG_CELL(REG, NAME) [KPROG_ARM64_GPR_CELL(REG)] = &__a64_##NAME,
+ #define ARM64_SIM_L_TAG_CELL(REG, NAME) [KPROG_ARM64_GPR_CELL(REG)] = &__a64_##NAME##_tag,
+ 
+-/* Packed tag words retain verifier-known bits across field updates. */
++/* All stack tags are 0..11; four-bit fields preserve every provenance kind. */
+ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
+-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+7U)&~7U)
+-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[(__u64)(INDEX)&~7ULL])
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)/16U)*8U)
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)>>4)*8U])
+ #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
+-    do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)(*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&7U)*8U)); } while (0)
++    do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } while (0)
+ #define ARM64_SIM_L_TAG_GET(INDEX) \
+     ({ __u8 __a64_tag_result; ARM64_SIM_L_TAG_GET_INTO(__a64_tag_result, (INDEX)); __a64_tag_result; })
+-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+ #ifndef ARM64_SIM_STACK_PAYLOAD_WORDS
+ #define ARM64_SIM_STACK_PAYLOAD_WORDS KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)
+ #endif
+@@ -338,18 +338,27 @@ static volatile union {
+ #ifdef ARM64_SIM_STACK_POINTER_WORDS
+ #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
+ #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
+-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
++#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
+ #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
+-#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) \
+-    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(I) = __a64_sv_value;
+-#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) \
+-    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(I);
++#define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
++    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
++#define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
++    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
++#ifdef ARM64_SIM_STACK_POINTER_BINDINGS
++#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
++#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
++#else
++#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, I)
++#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) ARM64_SIM_L_STACK_POINTER_READ_AT(I, I)
++#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE)
++#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE)
++#endif
+ #define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
+     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
+-         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE) } while (0)
++         ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
+ #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
+     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
+-         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE) \
++         ARM64_SIM_L_STACK_POINTER_READS() \
+          (OUTPUT) = __a64_sv_value; } while (0)
+ #else
+ #define ARM64_SIM_L_DECLARE_STACK_POINTERS() \
+diff --git a/kprog/arm64/micro-prog/arm64_abi.py b/kprog/arm64/micro-prog/arm64_abi.py
+index 4c76a2500c..648b233ccc 100644
+--- a/kprog/arm64/micro-prog/arm64_abi.py
++++ b/kprog/arm64/micro-prog/arm64_abi.py
+@@ -34,7 +34,7 @@ class State:
+     maxima: tuple[int | None, ...]
+ 
+ 
+-def collect_layout(insns, targets, decode):
++def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None):
+     def ri(operand):
+         operand = operand.lower()
+         if operand in {'sp', 'wsp'}:
+@@ -110,12 +110,47 @@ def collect_layout(insns, targets, decode):
+     stack_min = stack_max = 0
+     payload_slots = set()
+     layout_unknown = False
++    copy_reads = []
++    active = None
++    definitions = set()
++
++    def remember_read(location, width):
++        if stack_reads is None or location is False or width < 64:
++            return
++        if isinstance(location, PointerAlternatives):
++            for offset in location.offsets:
++                remember_read(offset, width)
++        elif location is None:
++            stack_reads.add(None)
++            if stack_accesses is not None:
++                stack_accesses[active]["reads"].add(None)
++        elif location % 8 == 0:
++            words = set(range(location, location + width // 8, 8))
++            stack_reads.update(words)
++            if stack_accesses is not None:
++                stack_accesses[active]["reads"].update(words)
++
++    def remember_write(location, width):
++        if stack_accesses is None or location is False or width < 64:
++            return
++        if isinstance(location, PointerAlternatives):
++            words = {p + i for p in location.offsets if p % 8 == 0
++                     for i in range(0, width // 8, 8)}
++        elif location is None:
++            words = {None}
++        else:
++            words = set(range(location, location + width // 8, 8)) if location % 8 == 0 else set()
++            if op.startswith(('str', 'stur', 'stp', 'stnp')):
++                definitions.update(words)
++        stack_accesses[active]['writes'].update(words)
+ 
+     def push(context, addr, state):
+         if addr is None:
+             return
+         if addr not in by_addr:
+             raise ValueError(f'ABI CFG target 0x{addr:x} is not an instruction')
++        if stack_accesses is not None and active is not None:
++            stack_accesses[active]["successors"].add(addr)
+         key = context, addr
+         old = states.get(key)
+         merged = state if old is None else joined(old, state)
+@@ -125,6 +160,10 @@ def collect_layout(insns, targets, decode):
+ 
+     while queue:
+         context, addr = queue.popleft()
++        active = addr
++        definitions = set()
++        if stack_accesses is not None:
++            stack_accesses.setdefault(addr, dict(reads=set(), writes=set(), successors=set()))
+         incoming = states[context, addr]
+         insn = by_addr[addr]
+         op, args = insn.mnemonic, insn.operands
+@@ -167,6 +206,10 @@ def collect_layout(insns, targets, decode):
+             return location
+ 
+         def load(location, width):
++            read_location = location
++            if location is False and incoming.ghost[ri(raw(mem.base))[0]]:
++                read_location = None
++            remember_read(read_location, width)
+             if type(location) is int:
+                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),
+                         pointers.get(location, False) if width == 64 else False)
+@@ -183,6 +226,10 @@ def collect_layout(insns, targets, decode):
+ 
+         def store(location, width, value, pointer=False, may_payload=True):
+             nonlocal layout_unknown
++            write_location = location
++            if location is False and incoming.ghost[ri(raw(mem.base))[0]]:
++                write_location = None
++            remember_write(write_location, width)
+             if width == 64 and may_payload:
+                 base_register = ri(raw(mem.base))[0]
+                 if location is False and incoming.ghost[base_register]:
+@@ -344,6 +391,9 @@ def collect_layout(insns, targets, decode):
+         if type(aliases[31]) is int:
+             stack_min = min(stack_min, aliases[31])
+             stack_max = max(stack_max, aliases[31])
++        if stack_accesses is not None:
++            record = stack_accesses[active]
++            record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
+         state = State(tuple(bits), tuple(aliases), flags, opaque, pointers, tuple(constants), tuple(ghost), frozenset(ghost_memory),tuple(maxima))
+         next_pc = following.get(addr)
+         if op in {'bl','blr'} or (op == 'br' and (decode.is_kfunc_symbol(insn.reloc_symbol) or any(k == 'scalar' for k,v in targets.get(addr,())))):
+@@ -369,7 +419,7 @@ def collect_layout(insns, targets, decode):
+                             source_arg=1 if name=='memcpy' else HELPER_COPY_SOURCES.get(name)
+                             if source_arg is not None:
+                                 source=incoming.aliases[source_arg]
+-                                if source is None:
++                                if source is None and incoming.ghost[source_arg]:
+                                     layout_unknown = True
+                                 origins = source.offsets if isinstance(source, PointerAlternatives) else {source} if type(source) is int else set()
+                                 for origin in origins:
+@@ -385,6 +435,23 @@ def collect_layout(insns, targets, decode):
+                     # Private copies carry pointer payloads into private storage.
+                     # Unknown destinations/lengths retain the complete ghost layout.
+                     source_arg = 1 if name == 'memcpy' else HELPER_COPY_SOURCES.get(name)
++                    if effect is not None and source_arg is not None and stack_reads is not None:
++                        source = incoming.aliases[source_arg]
++                        length = incoming.maxima[effect[1]]
++                        if (source is None or source is False) and incoming.ghost[source_arg]:
++                            remember_read(None, 64)
++                        else:
++                            origins = source.offsets if isinstance(source, PointerAlternatives) else {source} if type(source) is int else set()
++                            if origins and length is None:
++                                remember_read(None, 64)
++                            elif length is not None:
++                                copy_reads.extend((addr, origin, origin + length) for origin in origins)
++                        if source is not False or incoming.ghost[source_arg]:
++                            start = incoming.aliases[effect[0]]
++                            if start is False and incoming.ghost[effect[0]]:
++                                start = None
++                            remember_write(None if length is None and start is not False else start,
++                                           64 if length is None else length * 8)
+                     if (effect is not None and source_arg is not None and
+                             (incoming.aliases[effect[0]] is not False or incoming.ghost[effect[0]])):
+                         dst,size = effect
+@@ -457,4 +524,68 @@ def collect_layout(insns, targets, decode):
+             if op.startswith('b.') or op in {'cbz','cbnz','tbz','tbnz'}:
+                 push(context,decode.branch_target(args[-1]),state)
+             push(context,next_pc,state)
++    if stack_reads is not None:
++        for pc, start, end in copy_reads:
++            words = {position for position in set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
++                     if start <= position and position + 8 <= end}
++            stack_reads.update(words)
++            if stack_accesses is not None:
++                stack_accesses[pc]['reads'].update(words)
+     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
++
++
++def color_stack_words(accesses, words):
++    """Share auxiliary cells only when their native values cannot overlap.
++
++    Each possible write conflicts with every value live across that write and
++    with reads in the same instruction, including private memory copies.
++    Unknown aliases use every word. A definition kills a value only at a
++    fixed unconditional store, intersected across all call contexts.
++    """
++    words = sorted(words)
++    bits = {word: 1 << i for i, word in enumerate(words)}
++    full = (1 << len(words)) - 1
++    def mask(locations):
++        return full if None in locations else sum(bits.get(p, 0) for p in locations)
++    reads = {pc: mask(a['reads']) for pc, a in accesses.items()}
++    writes = {pc: mask(a['writes']) for pc, a in accesses.items()}
++    kills = {pc: mask(a['kills']) for pc, a in accesses.items()}
++    before = dict.fromkeys(accesses, 0)
++    after = dict(before)
++    parents = {pc: set() for pc in accesses}
++    for pc, a in accesses.items():
++        for target in a['successors']:
++            parents[target].add(pc)
++    queue = deque(accesses)
++    queued = set(queue)
++    while queue:
++        pc = queue.popleft()
++        queued.remove(pc)
++        live = 0
++        for target in accesses[pc]['successors']:
++            live |= before[target]
++        after[pc] = live
++        incoming = reads[pc] | (live & ~kills[pc])
++        if incoming != before[pc]:
++            before[pc] = incoming
++            for parent in parents[pc] - queued:
++                queue.append(parent)
++                queued.add(parent)
++    neighbors = [0] * len(words)
++    def connect(left, right):
++        while left:
++            bit = left & -left
++            left -= bit
++            neighbors[bit.bit_length()-1] |= right & ~bit
++    for pc in accesses:
++        connect(before[pc], before[pc])
++        connect(writes[pc], after[pc] | reads[pc])
++        connect(after[pc] | reads[pc], writes[pc])
++    colors = {}
++    for i in sorted(range(len(words)), key=lambda i: (-neighbors[i].bit_count(), i)):
++        used = {colors[j] for j in colors if neighbors[i] & (1 << j)}
++        color = 0
++        while color in used:
++            color += 1
++        colors[i] = color
++    return {word: colors[i] for i, word in enumerate(words)}
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index bb139fb4f5..4d8b7a7412 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -21,7 +21,7 @@ from generated_arm64_helper_idents import HELPER_IDENTS
+ 
+ REPO_ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(REPO_ROOT / "kprog"))
+-from arm64_abi import collect_layout
++from arm64_abi import color_stack_words, collect_layout
+ OUT_DIR = Path(__file__).resolve().parent
+ MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
+ STAGE2_PROGRAMS = REPO_ROOT / "kprog" / "test"
+@@ -1174,7 +1174,9 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         for index in range(len(insns) - 1)
+     }
+     targets_by_addr = indirect_targets(all_insns)
+-    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__])
++    stack_reads = set()
++    stack_accesses = {}
++    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__], stack_reads=stack_reads, stack_accesses=stack_accesses)
+     returns_by_addr = return_targets(all_insns, targets_by_addr)
+     return_addrs = sorted(next_by_addr[insn.addr] for insn in all_insns
+                           if insn.mnemonic in {"bl", "blr"})
+@@ -1224,20 +1226,27 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+     if uses_stack:
+         stack_bias = ((-min(0, stack_min) + 7) // 8) * 8
+         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
++        read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
++                        if None in stack_reads or i * 8 - stack_bias in stack_reads}
++        cells = color_stack_words(stack_accesses, read_offsets)
+         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
+                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
+                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
+                       "#define ARM64_SIM_STACK_POINTER_WORDS(M) " +
+-                      " ".join(f"M({i})" for i in range((stack_bytes + 7) // 8))])
++                      " ".join(f"M({i})" for i in sorted(set(cells.values()))),
++                      "#define ARM64_SIM_STACK_POINTER_BINDINGS(M) " +
++                      " ".join(f"M({(off + stack_bias) // 8},{cell})" for off, cell in cells.items())])
+         if payload_offsets is not None:
+             # Keep only private stack/outer-return identity payloads. Unknown
+             # alias/copy extents use the complete layout from the C header.
+-            indexes = [(off + stack_bias) // 8 for off in payload_offsets]
++            indexes = [(off + stack_bias) // 8 for off in payload_offsets
++                       if None in stack_reads or off in stack_reads]
++            present = " || ".join(f"((__u64)(INDEX) == {index}ULL)" for index in indexes) or "0"
+             rank = " + ".join(f"((__u64)(INDEX) > {index}ULL)" for index in indexes) or "0ULL"
+             lines.extend([
+                 f"#define ARM64_SIM_STACK_PAYLOAD_WORDS {max(1, len(indexes))}U",
+-                f"#define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (__a64_stack_payload[({rank})])",
+-                f"#define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do {{ __a64_stack_payload[({rank})] = (VALUE); }} while (0)",
++                f"#define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (({present}) ? __a64_stack_payload[({rank})] : 0ULL)",
++                f"#define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do {{ if ({present}) __a64_stack_payload[({rank})] = (VALUE); }} while (0)",
+             ])
+     if return_addrs:
+         lines.append("#define ARM64_SIM_RETURN_CASES \\")
