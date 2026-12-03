@@ -1,0 +1,13 @@
+# Cilium finite-offset read and subsequent scalar refusal
+
+Generation source: source-commit.txt plus candidate.patch. Verification utility: c6db3ef927932077af2c9cbe7b9507c483d222f9; verify-tree.txt records its tree. Raw outputs: /workspaces/kprog-raw/xmisc4/.
+
+The candidate extends the prior finite-offset packet-read matcher with width-preserving known-bit transfer through tied register templates, integer casts, boolean operations and PHI arms. It runs before integer templates become freeze instructions. The actual frontend uses a tied i32 boolean producer, a zext, a shift by two, a tied offset, then packet data plus the offset. The matching read becomes one selected read at fixed offset 26 or 30. shaped-read.ll records this IR. Seven host-only cases passed and compiled with llc-18: ordinary boolean, tied boolean, nonzero low choice, truncation, two unknown bits, unknown freeze, foreign packet field.
+
+Each request generated a different B by bsame.py and loaded exactly once. The initial frontend-capture generation was not loaded. Both requests passed the previous B2183 packet refusal and reached B40097, R7 invalid mem access 'scalar', processed 23648, stack 408. Cilium target pair accepted: 0/2 -> 0/2. Production commits: zero. The candidate is retained for the next session; it is not landed.
+
+The new refusing read implements proof P 0x1e1b, cmpl %eax, 0x4(%rcx), input P 0x74a3. P checks its saved pointer at proof P 0x1df8 and branches away on zero at 0x1e01, then reloads it at 0x1e13. The B path reaches B40047 with R2=0 from fp-144 and a tag of 6, carries zero through B40070 and B40095, adds four at B40096, and reads at B40097. This is the next B-side provenance/guard-correlation investigation; the record does not classify P's guarded access as a real fault. The exact earlier loss of correlation remains to be located.
+
+counts.tsv inherits the prior xmisc3 application overlay of the 1140Z census: BCC 24/25, Cilium 57/64, Katran 1/1, OTel 12/14, Tetragon 50/116, Tracee 39/167, total 183/387, unchanged. This session adds two unique B loads and does not run a census.
+
+Next: start from candidate.patch, frontend-excerpts.ll, shaped-read.ll, post-3K6LOf-{proof-P,input-P}.txt, per-request refusal excerpts and records.jsonl. Track the saved pointer and its tag through P's null-check and reload to B40047/B40070/B40095. Preserve the original pointer/guard correlation in the corresponding shaping pass, review freeze/width/wrap semantics of the finite-read candidate before landing, then generate the pair and load only changed B. Jump-sequence requests and post-xphN8u remain open. No external blocker.
