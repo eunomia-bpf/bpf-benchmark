@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.X86ProducerContextSetup
 import KProgFormal.ClightRefinement.X86ProducerStackBaseProvider
 import KProgFormal.ClightRefinement.X86ProducerStackBasePrefix
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerEntryReady
 open X86ProducerHeaderSource (producer localName)
 open X86ProducerHeaderLocals (Local SourceLocal HeaderLocal)
@@ -14,11 +16,11 @@ structure Result (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset : CC.Integer
   ghosts : Locals before
   gprs : SourceLocal ge.genv_cenv before 0
   cache : SourceLocal ge.genv_cenv before 1
-  base : SourceLocal ge.genv_cenv before 14
-  ret : SourceLocal ge.genv_cenv before 23
+  base : SourceLocal ge.genv_cenv before 9
+  ret : SourceLocal ge.genv_cenv before 18
   scalars : X86ProducerScalarStage.Locals before
   entry : HeaderLocal ge.genv_cenv before
-  sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i
+  sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i
   values : Fin 16 → BitVec 64
   scalarValues : Fin 8 → BitVec 64
   stackBefore : CC.Mem
@@ -41,6 +43,8 @@ structure Result (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset : CC.Integer
   ret_read : CC.Mem.load .Mint64 after ret.block 0 = some (.Vlong 0)
   abi_reads : ∀ i, CC.Mem.load (X86ProducerAbiSource.chunk i) after abi.block (X86ProducerAbiSource.offset i) = some (X86ProducerAbiSource.value i)
   ghost_reads : ∀ i, CC.Mem.load (X86ProducerGhostSource.chunk i) after (ghosts i).block 0 = some (X86ProducerGhostSource.value i)
+  shared_word : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+    CC.Mem.load .Mint64 after source.block 0 = some (.Vlong 0)
   cache_view : X86ReleaseProvider.View after entry.block (sources 1).block 0
   ghost_view : X86CallFrameComplete.View after entry.block (X86ProducerHeaderViews.ghosts sources)
   cells_read : CC.Mem.load CC.Mptr after entry.block 0 = some (.Vptr (sources 0).block 0)
@@ -57,10 +61,9 @@ structure Result (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset : CC.Integer
   access : after.access = (allocation ge.genv_cenv before).2.access
   frontier : after.nextblock = (allocation ge.genv_cenv before).2.nextblock
 
-/-- Derived original header observations, retained separately so the old
-Result and every old theorem keep precisely their existing premises. -/
+/-- Original header observations at the reached first call. -/
 def HeaderReads {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
-    (ready : Result before ctxBlock ctxOffset k) : Prop := ∀ i : Fin 24,
+    (ready : Result before ctxBlock ctxOffset k) : Prop := ∀ i : Fin 19,
   CC.Mem.load CC.Mptr ready.after ready.entry.block (8 * (i.val : Int)) = some (.Vptr (ready.sources i).block 0)
 
 private theorem rows : ∀ i : Fin 16,
@@ -79,7 +82,7 @@ theorem from_call_with_header (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset
     (inputs6 : X86ProducerRaxPrefix.Inputs before) (inputs1 : X86ProducerStackBaseProvider.Inputs before) :
     ∃ ready : Result before ctxBlock ctxOffset k, HeaderReads ready := by
   obtain ⟨abi, ghosts, gprs, cache, memory, gpr, objects, base, scalar, ret, current,
-    prefixRun, gprReads, rspZero, scalarReads, oldBaseRead, retRead, abiReads, ghostReads,
+    prefixRun, gprReads, rspZero, scalarReads, oldBaseRead, retRead, abiReads, ghostReads, tagWord,
     typed, contextReads, ctxRead, callerReads, initialFrame, scalarFrame, access, frontier⟩ :=
     X86ProducerStackBasePrefix.from_call before (.Vptr ctxBlock ctxOffset) k inputs6
   obtain ⟨stack⟩ := X86ProducerStackBaseProvider.execute before current scalar.output k base cache inputs1 access frontier
@@ -103,12 +106,13 @@ theorem from_call_with_header (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset
     X86ProducerContextSetup.to_first_call_with_reads before stack.after
       (X86ProducerStackBaseReturn.temps scalar.output stack.outcome.value) k gprs ctxBlock ctxOffset
       currentCtx currentInputs (stack.access.trans access)
-  have gprNames : localName (0 : Fin 24) ≠ localName (14 : Fin 24) ∧ localName (0 : Fin 24) ≠ localName (1 : Fin 24) := by decide +kernel
+      (by intro source; exact ⟨0, (stack.shared_word source).trans (tagWord source)⟩)
+  have gprNames : localName (0 : Fin 19) ≠ localName (9 : Fin 19) ∧ localName (0 : Fin 19) ≠ localName (1 : Fin 19) := by decide +kernel
   have gprBase := X86ProducerGprStage.local_separate before gprs base gprNames.1
   have gprCache := X86ProducerGprStage.local_separate before gprs cache gprNames.2
   have combined : ∀ {name : CC.Ident} {ty : CC.Ty} (object : Local ge.genv_cenv before name ty),
-      name ≠ X86_program_profile_bpf.___x86_inline_bindings → name ≠ localName (0 : Fin 24) →
-      name ≠ localName (14 : Fin 24) → name ≠ localName (1 : Fin 24) →
+      name ≠ X86_program_profile_bpf.___x86_inline_bindings → name ≠ localName (0 : Fin 19) →
+      name ≠ localName (9 : Fin 19) → name ≠ localName (1 : Fin 19) →
       ∀ c ofs, CC.Mem.load c after object.block ofs = CC.Mem.load c current object.block ofs := by
     intro name ty object notHeader notGpr notBase notCache c ofs
     have headerSeparate := X86ProducerGprStage.local_separate before object entry notHeader
@@ -118,21 +122,29 @@ theorem from_call_with_header (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset
     exact (outside c object.block ofs headerSeparate gprSeparate).trans (stack.outside c object.block ofs baseSeparate cacheSeparate)
   have scalarNames : ∀ i : Fin 8,
       localName (X86ProducerScalarSource.row i) ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
-      localName (X86ProducerScalarSource.row i) ≠ localName (0 : Fin 24) ∧
-      localName (X86ProducerScalarSource.row i) ≠ localName (14 : Fin 24) ∧
-      localName (X86ProducerScalarSource.row i) ≠ localName (1 : Fin 24) := by decide +kernel
-  have retNames : localName (23 : Fin 24) ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
-      localName (23 : Fin 24) ≠ localName (0 : Fin 24) ∧ localName (23 : Fin 24) ≠ localName (14 : Fin 24) ∧
-      localName (23 : Fin 24) ≠ localName (1 : Fin 24) := by decide +kernel
+      localName (X86ProducerScalarSource.row i) ≠ localName (0 : Fin 19) ∧
+      localName (X86ProducerScalarSource.row i) ≠ localName (9 : Fin 19) ∧
+      localName (X86ProducerScalarSource.row i) ≠ localName (1 : Fin 19) := by decide +kernel
+  have retNames : localName (18 : Fin 19) ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
+      localName (18 : Fin 19) ≠ localName (0 : Fin 19) ∧ localName (18 : Fin 19) ≠ localName (9 : Fin 19) ∧
+      localName (18 : Fin 19) ≠ localName (1 : Fin 19) := by decide +kernel
   have abiNames : X86_program_profile_bpf.___x86_sim_abi ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
-      X86_program_profile_bpf.___x86_sim_abi ≠ localName (0 : Fin 24) ∧ X86_program_profile_bpf.___x86_sim_abi ≠ localName (14 : Fin 24) ∧
-      X86_program_profile_bpf.___x86_sim_abi ≠ localName (1 : Fin 24) := by decide +kernel
-  have ghostNames : ∀ i : Fin 12,
+      X86_program_profile_bpf.___x86_sim_abi ≠ localName (0 : Fin 19) ∧ X86_program_profile_bpf.___x86_sim_abi ≠ localName (9 : Fin 19) ∧
+      X86_program_profile_bpf.___x86_sim_abi ≠ localName (1 : Fin 19) := by decide +kernel
+  have ghostNames : ∀ i : Fin 7,
       localName (X86ProducerGhostSource.row i) ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
-      localName (X86ProducerGhostSource.row i) ≠ localName (0 : Fin 24) ∧
-      localName (X86ProducerGhostSource.row i) ≠ localName (14 : Fin 24) ∧
-      localName (X86ProducerGhostSource.row i) ≠ localName (1 : Fin 24) := by decide +kernel
-  have baseHeader := X86ProducerHeaderLocals.source_separate ge.genv_cenv before 14 entry base
+      localName (X86ProducerGhostSource.row i) ≠ localName (0 : Fin 19) ∧
+      localName (X86ProducerGhostSource.row i) ≠ localName (9 : Fin 19) ∧
+      localName (X86ProducerGhostSource.row i) ≠ localName (1 : Fin 19) := by decide +kernel
+  have sharedWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+      CC.Mem.load .Mint64 after source.block 0 = some (.Vlong 0) := by
+    intro source
+    have names : localName (8 : Fin 19) ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
+        localName (8 : Fin 19) ≠ localName (0 : Fin 19) ∧
+        localName (8 : Fin 19) ≠ localName (9 : Fin 19) ∧
+        localName (8 : Fin 19) ≠ localName (1 : Fin 19) := by decide +kernel
+    exact (combined source names.1 names.2.1 names.2.2.1 names.2.2.2 _ _).trans (tagWord source)
+  have baseHeader := X86ProducerHeaderLocals.source_separate ge.genv_cenv before 9 entry base
   have baseGpr := X86ProducerGprStage.local_separate before base gprs gprNames.1.symm
   refine ⟨{
     abi := abi, ghosts := ghosts, gprs := gprs, cache := cache, base := base, ret := ret,
@@ -143,7 +155,7 @@ theorem from_call_with_header (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset
     run := ?_, gpr_reads := ?_, rsp_zero := rspZero, rdi_pointer := rdiRead, rdi_tag := rdiTag,
     scalar_reads := ?_, base_read := (outside _ _ _ baseHeader baseGpr).trans stack.read,
     ret_read := (combined ret retNames.1 retNames.2.1 retNames.2.2.1 retNames.2.2.2 _ _).trans retRead,
-    abi_reads := ?_, ghost_reads := ?_, cache_view := cacheView, ghost_view := ghostView, cells_read := cellsRead,
+    abi_reads := ?_, ghost_reads := ?_, shared_word := sharedWord, cache_view := cacheView, ghost_view := ghostView, cells_read := cellsRead,
     context_reads := headerContexts, separated := ⟨entryCache, cacheGhosts, ghostsSeparate⟩,
     cache_live := cacheLive, ghosts_live := ghostsLive,
     context := (X86ProducerContextSetup.context_preserved _ ctxBlock ctxOffset).trans currentCtx,
