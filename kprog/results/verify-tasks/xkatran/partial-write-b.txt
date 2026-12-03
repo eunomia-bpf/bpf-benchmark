@@ -1,0 +1,39 @@
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3036
+   23008:	79 a1 e0 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x120)
+   23009:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3033
+   23010:	7a 0a e0 ff 00 00 00 00	*(u64 *)(r10 - 0x20) = 0x0
+   23011:	bf 94 00 00 00 00 00 00	r4 = r9
+   23012:	bf 43 00 00 00 00 00 00	r3 = r4
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3036
+   23013:	56 01 03 00 04 00 00 00	if w1 != 0x4 goto +0x3 <LBB0_8103>
+   23014:	bf 43 00 00 00 00 00 00	r3 = r4
+   23015:	79 a2 20 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0xe0)
+   23016:	0f 23 00 00 00 00 00 00	r3 += r2
+
+000000000002cf48 <LBB0_8103>:
+; LBB0_8103():
+   23017:	7b 4a f8 fe 00 00 00 00	*(u64 *)(r10 - 0x108) = r4
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3036
+   23018:	16 01 03 00 00 00 00 00	if w1 == 0x0 goto +0x3 <LBB0_8105>
+   23019:	7b 3a f8 ff 00 00 00 00	*(u64 *)(r10 - 0x8) = r3
+   23020:	72 0a f8 ff 01 00 00 00	*(u8 *)(r10 - 0x8) = 0x1
+   23021:	79 a3 f8 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x8)
+
+000000000002cf70 <LBB0_8105>:
+; LBB0_8105():
+   23022:	b7 09 00 00 00 00 00 00	r9 = 0x0
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3036
+   23023:	57 03 00 00 00 ff ff ff	r3 &= -0x100
+   23024:	47 03 00 00 01 00 00 00	r3 |= 0x1
+   23025:	7b 3a d0 fe 00 00 00 00	*(u64 *)(r10 - 0x130) = r3
+   23026:	b7 01 00 00 00 00 00 00	r1 = 0x0
+   23027:	7b 1a f0 fe 00 00 00 00	*(u64 *)(r10 - 0x110) = r1
+   23028:	b4 02 00 00 01 00 00 00	w2 = 0x1
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3042
+   23029:	15 08 26 00 00 00 00 00	if r8 == 0x0 goto +0x26 <LBB0_8113>
+; /var/tmp/kprog-tmp/xkatran/anchored-only/x86_kvm_corpus_20261201_131259_535375-post-nviD7W/cache/.build-a9bd8443822afe2db99dd48b88043a859ba76c11859c169750bf3a2d107bcd21-h267yppy/generated/trusted_x86.bpf.c:3048
+   23030:	85 00 00 00 05 00 00 00	call 0x5
+   23031:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+   23032:	57 01 00 00 f0 ff ff ff	r1 &= -0x10
+   23033:	7b 1a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = r1
