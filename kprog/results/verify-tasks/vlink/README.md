@@ -220,3 +220,33 @@ Generation/sample comparison before -> after: arm64 BCC 3 -> 3, Cilium 2 -> 2, K
 Historical summaries were read first through vlog.py: post-FxkVRC refused at B49, jump complexity, processed 720924; post-nviD7W refused at B7749, scalar memory access, processed 1840. These remain historical verdicts. Full generation receipts, fixed source identities, original objects, scripts, validation, comparison JSON and landing output remain in `/workspaces/kprog-raw/vlink/pass1-recovery-vlink6-20261203/`. The production commit was pushed through wt.sh land, and its task worktree was removed.
 
 Exact next step: begin pass 3 in the next task worktree. Start from `kprog/verifier_shaping.py:frame_allocation`, `kprog/arm64/micro-prog/arm64_abi.py:color_stack_words` (line 537 at this source), its generator call at line 1440, `kprog/x86/whole_word_spills.py`, and commits db3677492b and e844148e79. Read `kprog/results/verify-tasks/xframe8/{README.md,candidate.patch,remaining-requests.tsv,layout-summary.json,refusal-excerpt.txt}` and saved candidate 7d08dbade3fc5fc1d9de1c3b1caa84dba73ed9c6 before choosing the next frame migration. Its reaching-width candidate remains unlanded and post-039emL retains its one refusal at B3860 after 2093 instructions. Migrate one existing frame component with its old definition removed, preserving the RETURN/MAP_VALUE cohorts, then generate fresh B and compare retained B before any new loads. This completed migration has no blocker. The remaining frame migration and passes 2, 4 and 5 remain open.
+
+
+## Shared frame-allocation migration
+
+Production commit: `438d65db8553658cf834d11fbb7c205883fd7bb5`. Observation-helper integration commit: `3e723019b05ad084f80e7822eb68413705807ea8`. Generated candidate: `8b97f438789493476db7874fddc9faf8f493e8f9`. Baseline: `5b78777061b14472dd168ec4956f94cc766d5f31`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. The shared `verifier_shaping.py` now owns arm64 auxiliary-word liveness coloring and the existing MIR scalar-spill packing, dead-address removal, storage narrowing and loop-exit layout implementation used by x86 and arm64. Arm64 supplies its existing native accesses and words; the backend retains the ISA flags and operation order. `arm64_abi.color_stack_words` and `x86/whole_word_spills.py` are removed. The existing observation helper's report route follows the moved command. Design.md Boundary Rules requires observable native operations to be explicitly represented in eBPF in a form the verifier can check, faithfully matching native P. The allocation, whole-word tag writes, RETURN/MAP_VALUE behavior, P, compiler flags, timing path, loader and checker are preserved.
+
+The source audit compares all ten moved MIR function ASTs, the auxiliary allocator, the CLI and all eight existing shared-stage functions. The existing stage differs only in the moved command path, and arm64's generator differs only in imports. The remaining ABI module is unchanged. The existing observation helper changes one path. Production migration is +446/-454 lines, net -8; the existing helper is +1/-1 and freeze authorization is +1. No new tests or configuration are added.
+
+Both rounds generated 20/20 B with zero generation errors, one attempt per request and fixed source identities. Every canonical B pair is `same` under bsame.py. Executable sections, relocations, map/data representation and BTF types retain their canonical identities. All twenty keep their retained sample verdicts, with zero new checker loads and zero timing runs. These counts are the named sample; application-wide counts remain the coordinator census measurements.
+
+| ISA | Application | Before generated | After generated | Same B | Before accepted | After accepted |
+|---|---|---:|---:|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tracee | 2 | 2 | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 | 0 | 0 |
+| x86 | otel | 1 | 1 | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| x86 | tracee | 1 | 1 | 1 | 1 | 1 |
+
+Historical summaries were read through vlog.py before migration. post-FxkVRC has B49 jump-sequence complexity after 720924 processed instructions; post-nviD7W has B4185 scalar memory access after 1039; post-4PVpCs has B5912 unbounded map-value pointer arithmetic after 1129; post-EeZd6b has B82 jump-sequence complexity after 557091. The log summaries report verdict unknown; the retained sample manifests record these four refusals. The logs and original measurements are retained without a new load. The xframe8 saved candidate and its post-039emL B3860 refusal were read as handoff context; that unlanded implementation is outside this migration.
+
+Python syntax, whitespace, source audits, caller audit, commit hooks and all twenty B comparisons passed. Two workers used CPUs 10-11 under a 6 GiB virtual-memory limit each, with a private packet-bounds build. Raw logs, objects, generation receipts, manifests, source identities, audits, scripts and landing output: `/workspaces/kprog-raw/vlink/pass3-frame-vlink7-20261203/`.
+
+Exact next step: inspect master and the landed xframe9/aframe21 receipts before importing any new frame component. Start from `kprog/verifier_shaping.py:color_stack_words`, `frame_allocation`, `automatic`, the pass-3 inventory above and both task receipts. Keep RETURN/MAP_VALUE cohorts and compare newly generated B with retained B before any load. Then continue the shared range/provenance, loop and call/return migrations (passes 2, 4 and 5). This completes migration of the frame components that were on this task's baseline. The full five-pass migration remains open; this completed step has no blocker.
