@@ -1,0 +1,12 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
+index 1eddc78ca7..ee9edf9db0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
+@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
+ import KProgFormal.ClightRefinement.X86ProducerPushStackWidth
+ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataSelect
+ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)

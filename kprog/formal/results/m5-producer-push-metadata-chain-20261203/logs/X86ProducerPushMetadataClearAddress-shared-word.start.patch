@@ -1,0 +1,212 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean
+index 7e845047fa..18f90a4d7e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource
++import KProgFormal.ClightRefinement.X86CallFrameClearWord
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataClearAddress
+ open X86ProducerLayout (ge)
+ open X86ProducerPushMetadataClearSource (headerType valueType field)
+@@ -11,22 +13,21 @@ private theorem values_field (binding : CC.Block) :
+   rfl
+ 
+ private theorem tag_field (binding : CC.Block) :
+-    CC.lvalOfField ge valueType X86_program_profile_bpf._tag (.Vptr binding (96#64)) = some (binding, (96#64), .Full) := by
+-  have offset : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._tag X86ShiftLeftCarry.valueRecord.co_members = .OK (0, .Full) :=
+-    X86ProducerHeaderAddress.ghost_offset ge.genv_cenv false
+-  simp only [valueType, CC.lvalOfField, X86ProducerLayout.layouts.2.1, offset]
++    CC.lvalOfField ge headerType X86_program_profile_bpf._tagw (.Vptr binding 0) = some (binding, (64#64), .Full) := by
++  simp only [headerType, X86ProducerHeaderSource.headerType, CC.lvalOfField, X86ProducerLayout.layouts.1,
++    X86CallFrameClearWord.tagword_offset ge.genv_cenv X86ProducerLayout.layouts.2.1]
+   rfl
+ 
+ private theorem pointer_field (binding : CC.Block) :
+-    CC.lvalOfField ge valueType X86_program_profile_bpf._pointer (.Vptr binding (96#64)) = some (binding, (104#64), .Full) := by
+-  have offset : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._pointer X86ShiftLeftCarry.valueRecord.co_members = .OK (8, .Full) :=
+-    X86ProducerHeaderAddress.ghost_offset ge.genv_cenv true
++    CC.lvalOfField ge valueType X86_program_profile_bpf._pointer (.Vptr binding (56#64)) = some (binding, (56#64), .Full) := by
++  have offset : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._pointer X86ShiftLeftCarry.valueRecord.co_members = .OK (0, .Full) :=
++    X86CallFrameClearWord.pointer_offset ge.genv_cenv
+   simp only [valueType, CC.lvalOfField, X86ProducerLayout.layouts.2.1, offset]
+   rfl
+ 
+ private theorem add (memory : CC.Mem) (binding : CC.Block) :
+     CC.Cop.semBinaryOperation ge.genv_cenv .Oadd (.Vptr binding (16#64)) (CC.tarray valueType 6)
+-      (.Vint (CC.Integers.Int.repr 5)) CC.tint memory = some (.Vptr binding (96#64)) := by
++      (.Vint (CC.Integers.Int.repr 5)) CC.tint memory = some (.Vptr binding (56#64)) := by
+   simp only [CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt,
+     CC.typeconv, CC.removeAttributes, CC.tattr, CC.tarray, CC.tint, valueType, CC.sizeof, X86ProducerLayout.layouts.2.1]
+   rfl
+@@ -52,7 +53,7 @@ private theorem table_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (bi
+ 
+ private theorem item_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (binding : CC.Block)
+     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0)) :
+-    CC.doEvalExpr ge e le memory item = some (.Vptr binding (96#64)) := by
++    CC.doEvalExpr ge e le memory item = some (.Vptr binding (56#64)) := by
+   rw [item, CC.doEvalExpr, CC.doEvalExpr, table_value e le memory binding bound]
+   change (match CC.Cop.semBinaryOperation ge.genv_cenv .Oadd (.Vptr binding (16#64))
+     (CC.tarray valueType 6) (.Vint (CC.Integers.Int.repr 5)) CC.tint memory with
+@@ -61,26 +62,22 @@ private theorem item_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (bin
+   rw [add]
+   rfl
+ 
+-/-- The actual slot5 metadata pointer loads address original header bytes96
+-and104. Both values derive real current typed header loads in the same heap. -/
++/-- Slot5 uses the shared tag-word pointer at byte 64 and its value pointer at byte 56. -/
+ theorem tag_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (binding tagBlock : CC.Block) (tagOffset : CC.Integers.Ptrofs)
+     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+-    (read : CC.Mem.load CC.Mptr memory binding 96 = some (.Vptr tagBlock tagOffset)) :
++    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock tagOffset)) :
+     CC.doEvalExpr ge e le memory X86ProducerPushMetadataClearSource.tagExpression = some (.Vptr tagBlock tagOffset) := by
+-  rw [X86ProducerPushMetadataClearSource.reads.2.2.1, field_shape, CC.doEvalExpr, item_value e le memory binding bound]
+-  change (match CC.lvalOfField ge valueType X86_program_profile_bpf._tag (.Vptr binding (96#64)) with
+-    | some (b,ofs,bf) => CC.doDerefLoc (CC.tptr CC.tuchar) memory b ofs bf
+-    | none => none) = _
+-  rw [tag_field]
++  simp only [X86ProducerPushMetadataClearSource.tagExpression, X86ProducerPushMetadataClearSource.binding,
++    CC.doEvalExpr, bound, tag_field]
+   exact read
+ 
+ theorem pointer_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (binding pointerBlock : CC.Block) (pointerOffset : CC.Integers.Ptrofs)
+     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+-    (read : CC.Mem.load CC.Mptr memory binding 104 = some (.Vptr pointerBlock pointerOffset)) :
++    (read : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr pointerBlock pointerOffset)) :
+     CC.doEvalExpr ge e le memory X86ProducerPushMetadataClearSource.pointerExpression = some (.Vptr pointerBlock pointerOffset) := by
+   rw [X86ProducerPushMetadataClearSource.reads.2.2.2, field_shape, CC.doEvalExpr, item_value e le memory binding bound]
+-  change (match CC.lvalOfField ge valueType X86_program_profile_bpf._pointer (.Vptr binding (96#64)) with
+-    | some (b,ofs,bf) => CC.doDerefLoc (CC.tptr (CC.tptr CC.tvoid)) memory b ofs bf
++  change (match CC.lvalOfField ge valueType X86_program_profile_bpf._pointer (.Vptr binding (56#64)) with
++    | some (b,ofs,bf) => CC.doDerefLoc X86ProducerPushMetadataClearSource.pointerType memory b ofs bf
+     | none => none) = _
+   rw [pointer_field]
+   exact read
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean
+index 171735c4bf..19214fc2a0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean
+@@ -1,58 +1,65 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource
+ 
+-private structure Parts where
+-  body : CC.Stmt
+-  tagRead : CC.Stmt
+-  tagStore : CC.Stmt
+-  pointerRead : CC.Stmt
+-  pointerStore : CC.Stmt
+-  tagExpression : CC.Expr
+-  pointerExpression : CC.Expr
+-private def parts : Parts := by
+-  run_tac do
+-    let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
+-    let loop ← norm (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushMetadataSource.clear 5)) none)
+-    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do throwError "original PUSH selected clearing loop changed"
+-    let body ← norm loop.getAppArgs[0]!
+-    unless body.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original PUSH clearing body changed"
+-    let tag ← norm body.getAppArgs[0]!
+-    let pointer ← norm body.getAppArgs[1]!
+-    unless tag.isAppOfArity ``CC.Stmt.Ssequence 2 && pointer.isAppOfArity ``CC.Stmt.Ssequence 2 do
+-      throwError "original PUSH clearing read/store pair changed"
+-    let tagRead ← norm tag.getAppArgs[0]!
+-    let pointerRead ← norm pointer.getAppArgs[0]!
+-    unless tagRead.isAppOfArity ``CC.Stmt.Sset 2 && pointerRead.isAppOfArity ``CC.Stmt.Sset 2 do
+-      throwError "original PUSH clearing pointer load changed"
+-    Lean.Elab.Tactic.closeMainGoal `original_x86_push_clear_body
+-      (← Lean.Meta.mkAppM ``Parts.mk #[loop.getAppArgs[0]!,tag.getAppArgs[0]!,tag.getAppArgs[1]!,
+-        pointer.getAppArgs[0]!,pointer.getAppArgs[1]!,tagRead.getAppArgs[1]!,pointerRead.getAppArgs[1]!])
+-
+-def body : CC.Stmt := parts.body
+-def tagRead : CC.Stmt := parts.tagRead
+-def tagStore : CC.Stmt := parts.tagStore
+-def pointerRead : CC.Stmt := parts.pointerRead
+-def pointerStore : CC.Stmt := parts.pointerStore
+-def tagExpression : CC.Expr := parts.tagExpression
+-def pointerExpression : CC.Expr := parts.pointerExpression
++private def primitives : CC.Stmt → List CC.Stmt
++  | .Ssequence first rest => primitives first ++ primitives rest
++  | .Sloop body _ => primitives body
++  | .Sbreak => []
++  | other => [other]
++private def commands : List CC.Stmt := primitives (X86ProducerPushMetadataSource.clear 5)
++private theorem nine : commands.length = 9 := rfl
++def command (i : Fin 9) : CC.Stmt := commands[i.val]'(by rw [nine]; exact i.isLt)
+ 
++def tagRead : CC.Stmt := command 0
++def wordRead : CC.Stmt := command 1
++def copyWord : CC.Stmt := command 2
++def maskWord : CC.Stmt := command 3
++def insertZero : CC.Stmt := command 4
++def tagWriteRead : CC.Stmt := command 5
++def tagStore : CC.Stmt := command 6
++def pointerRead : CC.Stmt := command 7
++def pointerStore : CC.Stmt := command 8
++
++def wordBody : CC.Stmt := .Ssequence (.Ssequence (.Ssequence tagRead wordRead) copyWord)
++  (.Ssequence maskWord (.Ssequence insertZero (.Ssequence tagWriteRead tagStore)))
++def body : CC.Stmt := .Ssequence (.Sloop wordBody .Sbreak) (.Ssequence pointerRead pointerStore)
+ def headerType : CC.Ty := X86ProducerHeaderSource.headerType
+ def valueType : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr
++def wordType : CC.Ty := CC.tptr (CC.tvolatile CC.tulong)
++def pointerType : CC.Ty := CC.tptr (CC.tvolatile (CC.tptr CC.tvoid))
++def binding : CC.Expr := .Ederef
++  (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType
++
+ def field (name : CC.Ident) (ty : CC.Ty) : CC.Expr := .Efield (.Ederef
+-  (.Ebinop .Oadd (.Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
+-      X86_program_profile_bpf._values (CC.tarray valueType 6))
++  (.Ebinop .Oadd (.Efield binding X86_program_profile_bpf._values (CC.tarray valueType 6))
+     (.Econst_int (CC.Integers.Int.repr 5) CC.tint) (CC.tptr valueType)) valueType) name ty
+ 
++def tagExpression : CC.Expr := .Efield binding X86_program_profile_bpf._tagw wordType
++def pointerExpression : CC.Expr := field X86_program_profile_bpf._pointer pointerType
++def wordAddress (id : CC.Ident) : CC.Expr := .Eaddrof (.Ederef
++  (.Ebinop .Oadd (.Etempvar id wordType)
++    (.Ebinop .Oshr (.Econst_int (CC.Integers.Int.repr 5) CC.tint)
++      (.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint) wordType)
++  (CC.tvolatile CC.tulong)) wordType
++
++/-- Both original loops and all nine primitive commands are preserved. -/
+ theorem source : X86ProducerPushMetadataSource.clear 5 = .Sloop body .Sbreak ∧
+-    body = .Ssequence (.Ssequence tagRead tagStore) (.Ssequence pointerRead pointerStore) := ⟨rfl,rfl⟩
+-theorem reads : tagRead = .Sset X86_program_profile_bpf._t'215 tagExpression ∧
+-    pointerRead = .Sset X86_program_profile_bpf._t'214 pointerExpression ∧
+-    tagExpression = field X86_program_profile_bpf._tag (CC.tptr CC.tuchar) ∧
+-    pointerExpression = field X86_program_profile_bpf._pointer (CC.tptr (CC.tptr CC.tvoid)) := ⟨rfl,rfl,rfl,rfl⟩
+-theorem stores : tagStore = .Sassign (.Ederef (.Etempvar X86_program_profile_bpf._t'215 (CC.tptr CC.tuchar)) CC.tuchar)
+-      (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) ∧
+-    pointerStore = .Sassign (.Ederef (.Etempvar X86_program_profile_bpf._t'214 (CC.tptr (CC.tptr CC.tvoid))) (CC.tptr CC.tvoid))
+-      (.Econst_int (CC.Integers.Int.repr 0) CC.tint) := ⟨rfl,rfl⟩
++    body = .Ssequence (.Sloop wordBody .Sbreak) (.Ssequence pointerRead pointerStore) := ⟨rfl,rfl⟩
++
++theorem reads : tagRead = .Sset X86_program_profile_bpf._t'236 tagExpression ∧
++    pointerRead = .Sset X86_program_profile_bpf._t'234 pointerExpression ∧
++    tagWriteRead = .Sset X86_program_profile_bpf._t'235 tagExpression ∧
++    pointerExpression = field X86_program_profile_bpf._pointer pointerType := ⟨rfl,rfl,rfl,rfl⟩
++
++theorem word_read : wordRead = .Sbuiltin (some X86_program_profile_bpf._t'23)
++    (.EF_vload .Mint64) [wordType] [wordAddress X86_program_profile_bpf._t'236] := rfl
++
++theorem stores : tagStore = .Sbuiltin none (.EF_vstore .Mint64) [wordType,CC.tvolatile CC.tulong]
++      [wordAddress X86_program_profile_bpf._t'235,.Etempvar X86_program_profile_bpf.___x86_nb_w__5 CC.tulong] ∧
++    pointerStore = .Sbuiltin none (.EF_vstore .Mint64) [pointerType,CC.tvolatile (CC.tptr CC.tvoid)]
++      [.Eaddrof (.Ederef (.Etempvar X86_program_profile_bpf._t'234 pointerType)
++        (CC.tvolatile (CC.tptr CC.tvoid))) pointerType,.Econst_int (CC.Integers.Int.repr 0) CC.tint] := ⟨rfl,rfl⟩
+ 
+ end KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
+index 1eddc78ca7..ee9edf9db0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean
+@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
+ import KProgFormal.ClightRefinement.X86ProducerPushStackWidth
+ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataSelect
+ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)

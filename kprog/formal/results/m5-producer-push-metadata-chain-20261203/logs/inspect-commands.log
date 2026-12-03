@@ -1,0 +1,68 @@
+CC.Stmt.Sset X86_program_profile_bpf._t'236
+  (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+    X86_program_profile_bpf._tagw (CC.tptr (CC.tvolatile CC.tulong)))
+CC.Stmt.Sbuiltin (some X86_program_profile_bpf._t'23) (CC.ExtFun.EF_vload CC.Chunk.Mint64)
+  [CC.tptr (CC.tvolatile CC.tulong)]
+  [((CC.Expr.Ebinop CC.Binop.Oadd (CC.Expr.Etempvar X86_program_profile_bpf._t'236 (CC.tptr (CC.tvolatile CC.tulong)))
+              (CC.Expr.Ebinop CC.Binop.Oshr (CC.Expr.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint)
+              (CC.tptr (CC.tvolatile CC.tulong))).Ederef
+          (CC.tvolatile CC.tulong)).Eaddrof
+      (CC.tptr (CC.tvolatile CC.tulong))]
+CC.Stmt.Sset X86_program_profile_bpf.___x86_nb_w__5
+  (CC.Expr.Etempvar X86_program_profile_bpf._t'23 (CC.tvolatile CC.tulong))
+CC.Stmt.Sset X86_program_profile_bpf.___x86_nb_w__5
+  (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w__5 CC.tulong)
+    (CC.Expr.Eunop CC.Unop.Onotint
+      (CC.Expr.Ebinop CC.Binop.Oshl (CC.Expr.Econst_long (CC.Integers.Int64.repr 15) CC.tulong)
+        (CC.Expr.Ebinop CC.Binop.Omul
+          (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 15) CC.tuint) CC.tuint)
+          (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)
+        CC.tulong)
+      CC.tulong)
+    CC.tulong)
+CC.Stmt.Sset X86_program_profile_bpf.___x86_nb_w__5
+  (CC.Expr.Ebinop CC.Binop.Oor (CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w__5 CC.tulong)
+    (CC.Expr.Ebinop CC.Binop.Oshl
+      ((CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint)
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 15) CC.tuint) CC.tuint).Ecast
+        CC.tulong)
+      (CC.Expr.Ebinop CC.Binop.Omul
+        (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+          (CC.Expr.Econst_int (CC.Integers.Int.repr 15) CC.tuint) CC.tuint)
+        (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)
+      CC.tulong)
+    CC.tulong)
+CC.Stmt.Sset X86_program_profile_bpf._t'235
+  (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+    X86_program_profile_bpf._tagw (CC.tptr (CC.tvolatile CC.tulong)))
+CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [CC.tptr (CC.tvolatile CC.tulong), CC.tvolatile CC.tulong]
+  [((CC.Expr.Ebinop CC.Binop.Oadd (CC.Expr.Etempvar X86_program_profile_bpf._t'235 (CC.tptr (CC.tvolatile CC.tulong)))
+              (CC.Expr.Ebinop CC.Binop.Oshr (CC.Expr.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint)
+              (CC.tptr (CC.tvolatile CC.tulong))).Ederef
+          (CC.tvolatile CC.tulong)).Eaddrof
+      (CC.tptr (CC.tvolatile CC.tulong)),
+    CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w__5 CC.tulong]
+CC.Stmt.Sset X86_program_profile_bpf._t'234
+  (((CC.Expr.Ebinop CC.Binop.Oadd
+            (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                      (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+              X86_program_profile_bpf._values
+              (CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr) 6))
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr)).Efield
+    X86_program_profile_bpf._pointer (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid))))
+CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+  [CC.tptr (CC.tvolatile (CC.tptr CC.tvoid)), CC.tvolatile (CC.tptr CC.tvoid)]
+  [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid)))).Ederef
+          (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+      (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid))),
+    CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]

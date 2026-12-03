@@ -1,0 +1,269 @@
+{
+  "baseline": "14c5ed2668ac4dd82d15fea933bac217f116ff8c",
+  "proof_commit": "bdf8f73f3fc0dc35f32e0d1ae2e112d274a39903",
+  "proof_lines_added": 74,
+  "proof_lines_removed": 63,
+  "runtime_production_lines_changed": 0,
+  "current_source_compiled_modules": [
+    "X86ProducerPushMetadataSelect",
+    "X86ProducerPushMetadataClearSource",
+    "X86ProducerPushMetadataClearAddress"
+  ],
+  "public_theorem_query_pairs": 10,
+  "forbidden_closure_axioms": [],
+  "full_scan_run": false,
+  "previous_full_scan_blocked_modules": 353,
+  "full_1317_query_suite_run": false,
+  "next_module": "X86ProducerPushMetadataClear",
+  "verify_tree": "4bab618b8750593eaf1f2ca06a03853834558849",
+  "verifier_loads": 0,
+  "timing_runs": 0,
+  "attempts": [
+    {
+      "label": "X86ProducerPushMetadataClear-next-boundary",
+      "start_head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean": "3e614b78dd6757631c2259ff67656453e3766c4ddecacd1930622195085f09c5"
+      },
+      "source_patch_sha256": "98a78292e9a3657b596d61ed3cefb7507aa4ccd0cb4944e751d39d43bcfdead9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean"
+      ],
+      "exit": 1,
+      "peak_pss_kib": 1827075,
+      "memory_cutoff": false,
+      "seconds": 2.5474085807800293,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc"
+    },
+    {
+      "label": "X86ProducerPushMetadataClearAddress-explicit-address",
+      "start_head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean": "4c46aa9a8111b650ad38e9185f5d38e1008c46c9e8e49d7bd0bdf0ed8c50369a"
+      },
+      "source_patch_sha256": "98a78292e9a3657b596d61ed3cefb7507aa4ccd0cb4944e751d39d43bcfdead9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2616933,
+      "memory_cutoff": false,
+      "seconds": 50.40780854225159,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc"
+    },
+    {
+      "label": "X86ProducerPushMetadataClearAddress-shared-word",
+      "start_head": "2045653a2a140c178b9fc3df22f993a2d337defa",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean": "c273f6a758b05229d88d3948b7df5ac69805e3e9d6188892aebad13bd67383cb"
+      },
+      "source_patch_sha256": "843681302a75a3bb4036b2d3ba154eccf32aba4d6bc8d38e55d5f53957d21935",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearAddress.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 3083121,
+      "memory_cutoff": false,
+      "seconds": 50.92903017997742,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "2045653a2a140c178b9fc3df22f993a2d337defa"
+    },
+    {
+      "label": "X86ProducerPushMetadataClearSource-shared-word",
+      "start_head": "2045653a2a140c178b9fc3df22f993a2d337defa",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean": "e893b9cfc52c6ebbda5cd2eb0e05dcd96f05313d7719b933456f17ca763fd356"
+      },
+      "source_patch_sha256": "0fc42f041aac2ea104c398fa798aed6c1f6227117055d18e257c8fd5d24fa326",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataClearSource.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1792229,
+      "memory_cutoff": false,
+      "seconds": 1.1245884895324707,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "2045653a2a140c178b9fc3df22f993a2d337defa"
+    },
+    {
+      "label": "X86ProducerPushMetadataSelect-migrated",
+      "start_head": "2045653a2a140c178b9fc3df22f993a2d337defa",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean": "753526c8f793ead2884e80e98ca7772870153233d583bd258590836324c9eef9"
+      },
+      "source_patch_sha256": "1dc6149f1a6834d1a3c18c8fe45db9ebe3d9340fd3609e425d05665ae48250e9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2068945,
+      "memory_cutoff": false,
+      "seconds": 6.342971563339233,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "2045653a2a140c178b9fc3df22f993a2d337defa"
+    },
+    {
+      "label": "X86ProducerPushMetadataSelect-original",
+      "start_head": "14c5ed2668ac4dd82d15fea933bac217f116ff8c",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean": "ef6600b10d8ba17de896a57fbb2edcd975fcd771143a8e376723774a1f518ee6"
+      },
+      "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal65/lean/KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.olean",
+        "KProgFormal/ClightRefinement/X86ProducerPushMetadataSelect.lean"
+      ],
+      "exit": 1,
+      "peak_pss_kib": 2071910,
+      "memory_cutoff": false,
+      "seconds": 6.312934875488281,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "14c5ed2668ac4dd82d15fea933bac217f116ff8c"
+    },
+    {
+      "label": "inspect-clear",
+      "start_head": "2045653a2a140c178b9fc3df22f993a2d337defa",
+      "source_hashes": {
+        "results/m5-producer-push-metadata-chain-20261203/InspectClear.lean": "7bd2e9cfb2ff4bc6012e1d77774f66f1003b1e540967905eb6435202b772b9e2"
+      },
+      "source_patch_sha256": "1dc6149f1a6834d1a3c18c8fe45db9ebe3d9340fd3609e425d05665ae48250e9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "results/m5-producer-push-metadata-chain-20261203/InspectClear.lean"
+      ],
+      "exit": 1,
+      "peak_pss_kib": 1823512,
+      "memory_cutoff": false,
+      "seconds": 1.379300832748413,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "2045653a2a140c178b9fc3df22f993a2d337defa"
+    },
+    {
+      "label": "inspect-commands",
+      "start_head": "2045653a2a140c178b9fc3df22f993a2d337defa",
+      "source_hashes": {
+        "results/m5-producer-push-metadata-chain-20261203/InspectCommands.lean": "6e6dec7c56401ac32aa772d0fdc15a831c85e3afee9018c4fe4804b5bd206244"
+      },
+      "source_patch_sha256": "1dc6149f1a6834d1a3c18c8fe45db9ebe3d9340fd3609e425d05665ae48250e9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "results/m5-producer-push-metadata-chain-20261203/InspectCommands.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1777822,
+      "memory_cutoff": false,
+      "seconds": 1.1350994110107422,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "2045653a2a140c178b9fc3df22f993a2d337defa"
+    },
+    {
+      "label": "public-closure",
+      "start_head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc",
+      "source_hashes": {
+        "results/m5-producer-push-metadata-chain-20261203/PublicQueries.lean": "bcd7a1abc5ad644884f19b6b33fc1e5961c5a908dc8174241342045adf479ff9"
+      },
+      "source_patch_sha256": "98a78292e9a3657b596d61ed3cefb7507aa4ccd0cb4944e751d39d43bcfdead9",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "results/m5-producer-push-metadata-chain-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1783520,
+      "memory_cutoff": false,
+      "seconds": 1.0127272605895996,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "9ed2ffa9d0ab2c8834601bdc4a48ee4fe4560afc"
+    }
+  ]
+}

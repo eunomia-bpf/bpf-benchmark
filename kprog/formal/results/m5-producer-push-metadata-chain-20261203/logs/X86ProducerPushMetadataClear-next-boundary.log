@@ -1,0 +1,2211 @@
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'215', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:10:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'214', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:45:19: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.tagTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:45:4: error: Type mismatch: After simplification, term
+  bound
+ has type
+  CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0#64)
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf.___x86_bind (tagTemps le tagBlock tagOffset) = some (CC.Val.Vptr binding 0#64)
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:46:104: error: Application type mismatch: The argument
+  tagReadValue
+has type
+  CC.Mem.load CC.Mptr memory binding 96 = some (CC.Val.Vptr tagBlock tagOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr memory binding 64 = some (CC.Val.Vptr tagBlock tagOffset)
+in the application
+  X86ProducerPushMetadataClearAddress.tag_value e le memory binding tagBlock tagOffset bound tagReadValue
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:47:152: error: Application type mismatch: The argument
+  keptPointer
+has type
+  CC.Mem.load CC.Mptr middle binding 104 = some (CC.Val.Vptr pointerBlock pointerOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr middle binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+in the application
+  X86ProducerPushMetadataClearAddress.pointer_value e (tagTemps le tagBlock tagOffset) middle binding pointerBlock
+    pointerOffset keptBinding keptPointer
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:69: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.tagTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:79: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:69: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.tagTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:79: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:56:2: error: unsolved goals
+case refine_1.path
+e : CC.Env
+le : CC.TempEnv
+k : CC.Cont
+memory : CC.Mem
+binding tagBlock pointerBlock : CC.Block
+tagOffset pointerOffset : CC.Integers.Ptrofs
+bound : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+tagReadValue : CC.Mem.load CC.Mptr memory binding 96 = some (CC.Val.Vptr tagBlock tagOffset)
+pointerReadValue : CC.Mem.load CC.Mptr memory binding 104 = some (CC.Val.Vptr pointerBlock pointerOffset)
+notHeader : tagBlock ≠ binding
+different : tagBlock ≠ pointerBlock
+tagWritable : memory.validAccess CC.Chunk.Mint8unsigned tagBlock tagOffset.unsigned CC.Permission.Writable = true
+pointerWritable : memory.validAccess CC.Mptr pointerBlock pointerOffset.unsigned CC.Permission.Writable = true
+middle : CC.Mem
+tagStored : CC.Mem.store CC.Chunk.Mint8unsigned memory tagBlock tagOffset.unsigned (CC.Val.Vint 0) = some middle
+nextPermission : middle.validAccess CC.Mptr pointerBlock pointerOffset.unsigned CC.Permission.Writable = true
+after : CC.Mem
+pointerStored : CC.Mem.store CC.Mptr middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0) = some after
+keptPointer : CC.Mem.load CC.Mptr middle binding 104 = some (CC.Val.Vptr pointerBlock pointerOffset)
+keptBinding :
+  CC.PTree.get X86_program_profile_bpf.___x86_bind (tagTemps le tagBlock tagOffset) = some (CC.Val.Vptr binding 0)
+h1 : CC.doEvalExpr ge e le memory tagExpression = some (CC.Val.Vptr tagBlock tagOffset)
+h2 :
+  CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'215 (CC.Val.Vptr tagBlock tagOffset) le) middle
+      pointerExpression =
+    some (CC.Val.Vptr pointerBlock pointerOffset)
+castTag : CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tuint CC.tuchar memory = some (CC.Val.Vint 0)
+castPointer :
+  CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint (CC.tptr CC.tvoid) middle = some (CC.Val.Vlong 0)
+modeTag : CC.accessMode CC.tuchar = CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+modePointer : CC.accessMode (CC.tptr CC.tvoid) = CC.AccessMode.By_value CC.Mptr
+⊢ (match
+      CC.State.State handler wordBody
+        (CC.Cont.Kloop1 wordBody CC.Stmt.Sbreak
+          (CC.Cont.Kseq
+            ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+              (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                        (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                    pointerType,
+                  CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]))
+            (CC.Cont.Kloop1
+              ((wordBody.Sloop CC.Stmt.Sbreak).Ssequence
+                ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+                  (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                    [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                    [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                            (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                        pointerType,
+                      CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint])))
+              CC.Stmt.Sbreak k)))
+        e le memory with
+    | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+    | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+    | x => True) ∧
+    match
+      match
+        CC.State.State handler wordBody
+          (CC.Cont.Kloop1 wordBody CC.Stmt.Sbreak
+            (CC.Cont.Kseq
+              ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+                (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                  [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                  [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                          (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                      pointerType,
+                    CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]))
+              (CC.Cont.Kloop1
+                ((wordBody.Sloop CC.Stmt.Sbreak).Ssequence
+                  ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+                    (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                      [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                      [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                              (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                          pointerType,
+                        CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint])))
+                CC.Stmt.Sbreak k)))
+          e le memory with
+      | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+        match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+        | some (loc, ofs, bf), some v2 =>
+          match
+            CC.Cop.semCast v2
+              (match a2 with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              (match a1 with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              m with
+          | some v =>
+            match
+              match bf with
+              | CC.Bitfield.Full =>
+                match
+                  CC.accessMode
+                    (match a1 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty) with
+                | CC.AccessMode.By_value chunk => CC.Mem.store chunk m loc ofs.unsigned v
+                | CC.AccessMode.By_copy =>
+                  match v with
+                  | CC.Val.Vptr b' ofs' =>
+                    if
+                        (decide
+                                (CC.sizeof ge.genv_cenv
+                                      (match a1 with
+                                      | CC.Expr.Econst_int n ty => ty
+                                      | CC.Expr.Econst_float n ty => ty
+                                      | CC.Expr.Econst_single n ty => ty
+                                      | CC.Expr.Econst_long n ty => ty
+                                      | CC.Expr.Evar id ty => ty
+                                      | CC.Expr.Etempvar id ty => ty
+                                      | a.Ederef ty => ty
+                                      | a.Eaddrof ty => ty
+                                      | CC.Expr.Eunop op a ty => ty
+                                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                                      | a.Ecast ty => ty
+                                      | a.Efield f ty => ty
+                                      | CC.Expr.Esizeof t1 ty => ty
+                                      | CC.Expr.Ealignof t1 ty => ty) >
+                                    0 →
+                                  ofs'.unsigned %
+                                      CC.alignofBlockcopy ge.genv_cenv
+                                        (match a1 with
+                                        | CC.Expr.Econst_int n ty => ty
+                                        | CC.Expr.Econst_float n ty => ty
+                                        | CC.Expr.Econst_single n ty => ty
+                                        | CC.Expr.Econst_long n ty => ty
+                                        | CC.Expr.Evar id ty => ty
+                                        | CC.Expr.Etempvar id ty => ty
+                                        | a.Ederef ty => ty
+                                        | a.Eaddrof ty => ty
+                                        | CC.Expr.Eunop op a ty => ty
+                                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                                        | a.Ecast ty => ty
+                                        | a.Efield f ty => ty
+                                        | CC.Expr.Esizeof t1 ty => ty
+                                        | CC.Expr.Ealignof t1 ty => ty) =
+                                    0) &&
+                              decide
+                                (CC.sizeof ge.genv_cenv
+                                      (match a1 with
+                                      | CC.Expr.Econst_int n ty => ty
+                                      | CC.Expr.Econst_float n ty => ty
+                                      | CC.Expr.Econst_single n ty => ty
+                                      | CC.Expr.Econst_long n ty => ty
+                                      | CC.Expr.Evar id ty => ty
+                                      | CC.Expr.Etempvar id ty => ty
+                                      | a.Ederef ty => ty
+                                      | a.Eaddrof ty => ty
+                                      | CC.Expr.Eunop op a ty => ty
+                                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                                      | a.Ecast ty => ty
+                                      | a.Efield f ty => ty
+                                      | CC.Expr.Esizeof t1 ty => ty
+                                      | CC.Expr.Ealignof t1 ty => ty) >
+                                    0 →
+                                  ofs.unsigned %
+                                      CC.alignofBlockcopy ge.genv_cenv
+                                        (match a1 with
+                                        | CC.Expr.Econst_int n ty => ty
+                                        | CC.Expr.Econst_float n ty => ty
+                                        | CC.Expr.Econst_single n ty => ty
+                                        | CC.Expr.Econst_long n ty => ty
+                                        | CC.Expr.Evar id ty => ty
+                                        | CC.Expr.Etempvar id ty => ty
+                                        | a.Ederef ty => ty
+                                        | a.Eaddrof ty => ty
+                                        | CC.Expr.Eunop op a ty => ty
+                                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                                        | a.Ecast ty => ty
+                                        | a.Efield f ty => ty
+                                        | CC.Expr.Esizeof t1 ty => ty
+                                        | CC.Expr.Ealignof t1 ty => ty) =
+                                    0) &&
+                            decide
+                              (b' ≠ loc ∨
+                                ofs'.unsigned = ofs.unsigned ∨
+                                  ofs'.unsigned +
+                                        CC.sizeof ge.genv_cenv
+                                          (match a1 with
+                                          | CC.Expr.Econst_int n ty => ty
+                                          | CC.Expr.Econst_float n ty => ty
+                                          | CC.Expr.Econst_single n ty => ty
+                                          | CC.Expr.Econst_long n ty => ty
+                                          | CC.Expr.Evar id ty => ty
+                                          | CC.Expr.Etempvar id ty => ty
+                                          | a.Ederef ty => ty
+                                          | a.Eaddrof ty => ty
+                                          | CC.Expr.Eunop op a ty => ty
+                                          | CC.Expr.Ebinop op a1 a2 ty => ty
+                                          | a.Ecast ty => ty
+                                          | a.Efield f ty => ty
+                                          | CC.Expr.Esizeof t1 ty => ty
+                                          | CC.Expr.Ealignof t1 ty => ty) ≤
+                                      ofs.unsigned ∨
+                                    ofs.unsigned +
+                                        CC.sizeof ge.genv_cenv
+                                          (match a1 with
+                                          | CC.Expr.Econst_int n ty => ty
+                                          | CC.Expr.Econst_float n ty => ty
+                                          | CC.Expr.Econst_single n ty => ty
+                                          | CC.Expr.Econst_long n ty => ty
+                                          | CC.Expr.Evar id ty => ty
+                                          | CC.Expr.Etempvar id ty => ty
+                                          | a.Ederef ty => ty
+                                          | a.Eaddrof ty => ty
+                                          | CC.Expr.Eunop op a ty => ty
+                                          | CC.Expr.Ebinop op a1 a2 ty => ty
+                                          | a.Ecast ty => ty
+                                          | a.Efield f ty => ty
+                                          | CC.Expr.Esizeof t1 ty => ty
+                                          | CC.Expr.Ealignof t1 ty => ty) ≤
+                                      ofs'.unsigned)) =
+                          true then
+                      match
+                        m.loadbytes b' ofs'.unsigned
+                          (CC.sizeof ge.genv_cenv
+                            (match a1 with
+                            | CC.Expr.Econst_int n ty => ty
+                            | CC.Expr.Econst_float n ty => ty
+                            | CC.Expr.Econst_single n ty => ty
+                            | CC.Expr.Econst_long n ty => ty
+                            | CC.Expr.Evar id ty => ty
+                            | CC.Expr.Etempvar id ty => ty
+                            | a.Ederef ty => ty
+                            | a.Eaddrof ty => ty
+                            | CC.Expr.Eunop op a ty => ty
+                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                            | a.Ecast ty => ty
+                            | a.Efield f ty => ty
+                            | CC.Expr.Esizeof t1 ty => ty
+                            | CC.Expr.Ealignof t1 ty => ty)) with
+                      | some bytes => m.storebytes loc ofs.unsigned bytes
+                      | none => none
+                    else none
+                  | x => none
+                | x => none
+              | CC.Bitfield.Bits sz sg pos width =>
+                match
+                  match a1 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty,
+                  v with
+                | CC.Ty.Tint sz' sg1 a, CC.Val.Vint n =>
+                  if CC.bitfieldOk sz' sg1 sz sg pos width then
+                    match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs) with
+                    | some (CC.Val.Vint c) =>
+                      CC.Mem.store (CC.Cop.chunkForCarrier sz) m loc ofs.unsigned
+                        (CC.Val.Vint
+                          (CC.Integers.Int.bitfield_insert (Int.toNat (CC.Cop.firstBit sz pos width)) (Int.toNat width)
+                            c n))
+                    | x => none
+                  else none
+                | x, x_1 => none with
+            | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+            | none => none
+          | none => none
+        | x, x_1 => none
+      | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+        | none => none
+      | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+        match
+          CC.Cop.classifyFun
+            (match a with
+            | CC.Expr.Econst_int n ty => ty
+            | CC.Expr.Econst_float n ty => ty
+            | CC.Expr.Econst_single n ty => ty
+            | CC.Expr.Econst_long n ty => ty
+            | CC.Expr.Evar id ty => ty
+            | CC.Expr.Etempvar id ty => ty
+            | a.Ederef ty => ty
+            | a.Eaddrof ty => ty
+            | CC.Expr.Eunop op a ty => ty
+            | CC.Expr.Ebinop op a1 a2 ty => ty
+            | a.Ecast ty => ty
+            | a.Efield f ty => ty
+            | CC.Expr.Esizeof t1 ty => ty
+            | CC.Expr.Ealignof t1 ty => ty) with
+        | CC.Cop.FunCase.f tyargs tyres cconv =>
+          match CC.doEvalExpr ge e le m a with
+          | some vf =>
+            match CC.doEvalExprlist ge e le m al tyargs with
+            | some vargs =>
+              match ge.genv_genv.findFunct vf with
+              | some fd =>
+                if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                  some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                else none
+              | none => none
+            | none => none
+          | none => none
+        | CC.Cop.FunCase.default => none
+      | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+        match CC.doEvalExprlist ge e le m al tyargs with
+        | some vargs =>
+          match CC.doExternalCall ef vargs m with
+          | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+          | none => none
+        | none => none
+      | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+      | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v1 =>
+          match
+            CC.Cop.boolVal v1
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              m with
+          | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+          | none => none
+        | none => none
+      | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+      | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+        | none => none
+      | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v =>
+          match
+            CC.Cop.semCast v
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              f.fn_return m with
+          | some v' =>
+            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+            | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+            | none => none
+          | none => none
+        | none => none
+      | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v =>
+          match
+            CC.Cop.semSwitchArg v
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty) with
+          | some n => some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+          | none => none
+        | none => none
+      | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+      | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+        match CC.findLabel lbl f.fn_body (CC.callCont k) with
+        | some (s', k') => some ([], CC.State.State f s' k' e le m)
+        | none => none
+      | CC.State.State f CC.Stmt.Sskip k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | CC.Cont.Kstop =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+          | none => none
+        | CC.Cont.Kcall optid f' e' le' k' =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+          | none => none
+      | CC.State.State f CC.Stmt.Sbreak k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | x => none
+      | CC.State.State f CC.Stmt.Scontinue k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+        | x => none
+      | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+        match CC.doFunctionEntry2 ge f vargs m with
+        | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+        | none => none
+      | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+        match CC.doExternalCall ef vargs m with
+        | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+        | none => none
+      | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+        some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+      | CC.State.Returnstate res k m => none with
+    | ⋯ => False
+    | ⋯ =>
+      (match mid with
+        | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+        | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+        | x => True) ∧
+        match
+          match mid with
+          | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+            match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+            | some (loc, ofs, bf), some v2 =>
+              match
+                CC.Cop.semCast v2
+                  (match a2 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty)
+                  (match a1 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty)
+                  m with
+              | some v =>
+                match
+                  match bf with
+                  | CC.Bitfield.Full =>
+                    match
+                      CC.accessMode
+                        (match a1 with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty) with
+                    | CC.AccessMode.By_value chunk => CC.Mem.store chunk m loc ofs.unsigned v
+                    | CC.AccessMode.By_copy =>
+                      match v with
+                      | CC.Val.Vptr b' ofs' =>
+                        if
+                            (decide
+                                    (CC.sizeof ge.genv_cenv
+                                          (match a1 with
+                                          | CC.Expr.Econst_int n ty => ty
+                                          | CC.Expr.Econst_float n ty => ty
+                                          | CC.Expr.Econst_single n ty => ty
+                                          | CC.Expr.Econst_long n ty => ty
+                                          | CC.Expr.Evar id ty => ty
+                                          | CC.Expr.Etempvar id ty => ty
+                                          | a.Ederef ty => ty
+                                          | a.Eaddrof ty => ty
+                                          | CC.Expr.Eunop op a ty => ty
+                                          | CC.Expr.Ebinop op a1 a2 ty => ty
+                                          | a.Ecast ty => ty
+                                          | a.Efield f ty => ty
+                                          | CC.Expr.Esizeof t1 ty => ty
+                                          | CC.Expr.Ealignof t1 ty => ty) >
+                                        0 →
+                                      ofs'.unsigned %
+                                          CC.alignofBlockcopy ge.genv_cenv
+                                            (match a1 with
+                                            | CC.Expr.Econst_int n ty => ty
+                                            | CC.Expr.Econst_float n ty => ty
+                                            | CC.Expr.Econst_single n ty => ty
+                                            | CC.Expr.Econst_long n ty => ty
+                                            | CC.Expr.Evar id ty => ty
+                                            | CC.Expr.Etempvar id ty => ty
+                                            | a.Ederef ty => ty
+                                            | a.Eaddrof ty => ty
+                                            | CC.Expr.Eunop op a ty => ty
+                                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                                            | a.Ecast ty => ty
+                                            | a.Efield f ty => ty
+                                            | CC.Expr.Esizeof t1 ty => ty
+                                            | CC.Expr.Ealignof t1 ty => ty) =
+                                        0) &&
+                                  decide
+                                    (CC.sizeof ge.genv_cenv
+                                          (match a1 with
+                                          | CC.Expr.Econst_int n ty => ty
+                                          | CC.Expr.Econst_float n ty => ty
+                                          | CC.Expr.Econst_single n ty => ty
+                                          | CC.Expr.Econst_long n ty => ty
+                                          | CC.Expr.Evar id ty => ty
+                                          | CC.Expr.Etempvar id ty => ty
+                                          | a.Ederef ty => ty
+                                          | a.Eaddrof ty => ty
+                                          | CC.Expr.Eunop op a ty => ty
+                                          | CC.Expr.Ebinop op a1 a2 ty => ty
+                                          | a.Ecast ty => ty
+                                          | a.Efield f ty => ty
+                                          | CC.Expr.Esizeof t1 ty => ty
+                                          | CC.Expr.Ealignof t1 ty => ty) >
+                                        0 →
+                                      ofs.unsigned %
+                                          CC.alignofBlockcopy ge.genv_cenv
+                                            (match a1 with
+                                            | CC.Expr.Econst_int n ty => ty
+                                            | CC.Expr.Econst_float n ty => ty
+                                            | CC.Expr.Econst_single n ty => ty
+                                            | CC.Expr.Econst_long n ty => ty
+                                            | CC.Expr.Evar id ty => ty
+                                            | CC.Expr.Etempvar id ty => ty
+                                            | a.Ederef ty => ty
+                                            | a.Eaddrof ty => ty
+                                            | CC.Expr.Eunop op a ty => ty
+                                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                                            | a.Ecast ty => ty
+                                            | a.Efield f ty => ty
+                                            | CC.Expr.Esizeof t1 ty => ty
+                                            | CC.Expr.Ealignof t1 ty => ty) =
+                                        0) &&
+                                decide
+                                  (b' ≠ loc ∨
+                                    ofs'.unsigned = ofs.unsigned ∨
+                                      ofs'.unsigned +
+                                            CC.sizeof ge.genv_cenv
+                                              (match a1 with
+                                              | CC.Expr.Econst_int n ty => ty
+                                              | CC.Expr.Econst_float n ty => ty
+                                              | CC.Expr.Econst_single n ty => ty
+                                              | CC.Expr.Econst_long n ty => ty
+                                              | CC.Expr.Evar id ty => ty
+                                              | CC.Expr.Etempvar id ty => ty
+                                              | a.Ederef ty => ty
+                                              | a.Eaddrof ty => ty
+                                              | CC.Expr.Eunop op a ty => ty
+                                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                                              | a.Ecast ty => ty
+                                              | a.Efield f ty => ty
+                                              | CC.Expr.Esizeof t1 ty => ty
+                                              | CC.Expr.Ealignof t1 ty => ty) ≤
+                                          ofs.unsigned ∨
+                                        ofs.unsigned +
+                                            CC.sizeof ge.genv_cenv
+                                              (match a1 with
+                                              | CC.Expr.Econst_int n ty => ty
+                                              | CC.Expr.Econst_float n ty => ty
+                                              | CC.Expr.Econst_single n ty => ty
+                                              | CC.Expr.Econst_long n ty => ty
+                                              | CC.Expr.Evar id ty => ty
+                                              | CC.Expr.Etempvar id ty => ty
+                                              | a.Ederef ty => ty
+                                              | a.Eaddrof ty => ty
+                                              | CC.Expr.Eunop op a ty => ty
+                                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                                              | a.Ecast ty => ty
+                                              | a.Efield f ty => ty
+                                              | CC.Expr.Esizeof t1 ty => ty
+                                              | CC.Expr.Ealignof t1 ty => ty) ≤
+                                          ofs'.unsigned)) =
+                              true then
+                          match
+                            m.loadbytes b' ofs'.unsigned
+                              (CC.sizeof ge.genv_cenv
+                                (match a1 with
+                                | CC.Expr.Econst_int n ty => ty
+                                | CC.Expr.Econst_float n ty => ty
+                                | CC.Expr.Econst_single n ty => ty
+                                | CC.Expr.Econst_long n ty => ty
+                                | CC.Expr.Evar id ty => ty
+                                | CC.Expr.Etempvar id ty => ty
+                                | a.Ederef ty => ty
+                                | a.Eaddrof ty => ty
+                                | CC.Expr.Eunop op a ty => ty
+                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                | a.Ecast ty => ty
+                                | a.Efield f ty => ty
+                                | CC.Expr.Esizeof t1 ty => ty
+                                | CC.Expr.Ealignof t1 ty => ty)) with
+                          | some bytes => m.storebytes loc ofs.unsigned bytes
+                          | none => none
+                        else none
+                      | x => none
+                    | x => none
+                  | CC.Bitfield.Bits sz sg pos width =>
+                    match
+                      match a1 with
+                      | CC.Expr.Econst_int n ty => ty
+                      | CC.Expr.Econst_float n ty => ty
+                      | CC.Expr.Econst_single n ty => ty
+                      | CC.Expr.Econst_long n ty => ty
+                      | CC.Expr.Evar id ty => ty
+                      | CC.Expr.Etempvar id ty => ty
+                      | a.Ederef ty => ty
+                      | a.Eaddrof ty => ty
+                      | CC.Expr.Eunop op a ty => ty
+                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                      | a.Ecast ty => ty
+                      | a.Efield f ty => ty
+                      | CC.Expr.Esizeof t1 ty => ty
+                      | CC.Expr.Ealignof t1 ty => ty,
+                      v with
+                    | CC.Ty.Tint sz' sg1 a, CC.Val.Vint n =>
+                      if CC.bitfieldOk sz' sg1 sz sg pos width then
+                        match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs) with
+                        | some (CC.Val.Vint c) =>
+                          CC.Mem.store (CC.Cop.chunkForCarrier sz) m loc ofs.unsigned
+                            (CC.Val.Vint
+                              (CC.Integers.Int.bitfield_insert (Int.toNat (CC.Cop.firstBit sz pos width))
+                                (Int.toNat width) c n))
+                        | x => none
+                      else none
+                    | x, x_1 => none with
+                | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                | none => none
+              | none => none
+            | x, x_1 => none
+          | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+            match CC.doEvalExpr ge e le m a with
+            | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+            | none => none
+          | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+            match
+              CC.Cop.classifyFun
+                (match a with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty) with
+            | CC.Cop.FunCase.f tyargs tyres cconv =>
+              match CC.doEvalExpr ge e le m a with
+              | some vf =>
+                match CC.doEvalExprlist ge e le m al tyargs with
+                | some vargs =>
+                  match ge.genv_genv.findFunct vf with
+                  | some fd =>
+                    if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                      some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                    else none
+                  | none => none
+                | none => none
+              | none => none
+            | CC.Cop.FunCase.default => none
+          | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+            match CC.doEvalExprlist ge e le m al tyargs with
+            | some vargs =>
+              match CC.doExternalCall ef vargs m with
+              | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+              | none => none
+            | none => none
+          | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+          | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+            match CC.doEvalExpr ge e le m a with
+            | some v1 =>
+              match
+                CC.Cop.boolVal v1
+                  (match a with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty)
+                  m with
+              | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+              | none => none
+            | none => none
+          | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+          | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+            | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+            | none => none
+          | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+            match CC.doEvalExpr ge e le m a with
+            | some v =>
+              match
+                CC.Cop.semCast v
+                  (match a with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty)
+                  f.fn_return m with
+              | some v' =>
+                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                | none => none
+              | none => none
+            | none => none
+          | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+            match CC.doEvalExpr ge e le m a with
+            | some v =>
+              match
+                CC.Cop.semSwitchArg v
+                  (match a with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty) with
+              | some n => some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+              | none => none
+            | none => none
+          | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+          | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+            match CC.findLabel lbl f.fn_body (CC.callCont k) with
+            | some (s', k') => some ([], CC.State.State f s' k' e le m)
+            | none => none
+          | CC.State.State f CC.Stmt.Sskip k e le m =>
+            match k with
+            | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+            | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+            | CC.Cont.Kstop =>
+              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+              | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+              | none => none
+            | CC.Cont.Kcall optid f' e' le' k' =>
+              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+              | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+              | none => none
+          | CC.State.State f CC.Stmt.Sbreak k e le m =>
+            match k with
+            | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+            | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+            | x => none
+          | CC.State.State f CC.Stmt.Scontinue k e le m =>
+            match k with
+            | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+            | x => none
+          | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+            match CC.doFunctionEntry2 ge f vargs m with
+            | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+            | none => none
+          | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+            match CC.doExternalCall ef vargs m with
+            | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+            | none => none
+          | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+            some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+          | CC.State.Returnstate res k m => none with
+        | ⋯ => False
+        | ⋯ =>
+          (match mid with
+            | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+            | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+            | x => True) ∧
+            match
+              match mid with
+              | ⋯ =>
+                match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                | ⋯, ⋯ =>
+                  match
+                    CC.Cop.semCast v2
+                      (match a2 with
+                      | CC.Expr.Econst_int n ty => ty
+                      | CC.Expr.Econst_float n ty => ty
+                      | CC.Expr.Econst_single n ty => ty
+                      | CC.Expr.Econst_long n ty => ty
+                      | CC.Expr.Evar id ty => ty
+                      | CC.Expr.Etempvar id ty => ty
+                      | a.Ederef ty => ty
+                      | a.Eaddrof ty => ty
+                      | CC.Expr.Eunop op a ty => ty
+                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                      | a.Ecast ty => ty
+                      | a.Efield f ty => ty
+                      | CC.Expr.Esizeof t1 ty => ty
+                      | CC.Expr.Ealignof t1 ty => ty)
+                      (match a1 with
+                      | CC.Expr.Econst_int n ty => ty
+                      | CC.Expr.Econst_float n ty => ty
+                      | CC.Expr.Econst_single n ty => ty
+                      | CC.Expr.Econst_long n ty => ty
+                      | CC.Expr.Evar id ty => ty
+                      | CC.Expr.Etempvar id ty => ty
+                      | a.Ederef ty => ty
+                      | a.Eaddrof ty => ty
+                      | CC.Expr.Eunop op a ty => ty
+                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                      | a.Ecast ty => ty
+                      | a.Efield f ty => ty
+                      | CC.Expr.Esizeof t1 ty => ty
+                      | CC.Expr.Ealignof t1 ty => ty)
+                      m with
+                  | ⋯ =>
+                    match
+                      match bf with
+                      | ⋯ =>
+                        match
+                          CC.accessMode
+                            (match a1 with
+                            | CC.Expr.Econst_int n ty => ty
+                            | CC.Expr.Econst_float n ty => ty
+                            | CC.Expr.Econst_single n ty => ty
+                            | CC.Expr.Econst_long n ty => ty
+                            | CC.Expr.Evar id ty => ty
+                            | CC.Expr.Etempvar id ty => ty
+                            | a.Ederef ty => ty
+                            | a.Eaddrof ty => ty
+                            | CC.Expr.Eunop op a ty => ty
+                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                            | a.Ecast ty => ty
+                            | a.Efield f ty => ty
+                            | CC.Expr.Esizeof t1 ty => ty
+                            | CC.Expr.Ealignof t1 ty => ty) with
+                        | ⋯ => CC.Mem.store chunk m loc ofs.unsigned v
+                        | ⋯ =>
+                          match v with
+                          | ⋯ =>
+                            if
+                                (decide
+                                        (CC.sizeof ge.genv_cenv
+                                              (match a1 with
+                                              | CC.Expr.Econst_int n ty => ty
+                                              | CC.Expr.Econst_float n ty => ty
+                                              | CC.Expr.Econst_single n ty => ty
+                                              | CC.Expr.Econst_long n ty => ty
+                                              | CC.Expr.Evar id ty => ty
+                                              | CC.Expr.Etempvar id ty => ty
+                                              | a.Ederef ty => ty
+                                              | a.Eaddrof ty => ty
+                                              | CC.Expr.Eunop op a ty => ty
+                                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                                              | ⋯ => ty
+                                              | ⋯ => ty
+                                              | ⋯ => ty
+                                              | ⋯ => ty) >
+                                            ⋯ →
+                                          ofs'.unsigned %
+                                              CC.alignofBlockcopy ge.genv_cenv
+                                                (match a1 with
+                                                | CC.Expr.Econst_int n ty => ty
+                                                | CC.Expr.Econst_float n ty => ty
+                                                | CC.Expr.Econst_single n ty => ty
+                                                | CC.Expr.Econst_long n ty => ty
+                                                | CC.Expr.Evar id ty => ty
+                                                | CC.Expr.Etempvar id ty => ty
+                                                | a.Ederef ty => ty
+                                                | a.Eaddrof ty => ty
+                                                | CC.Expr.Eunop op a ty => ty
+                                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                | a.Ecast ty => ty
+                                                | a.Efield f ty => ty
+                                                | CC.Expr.Esizeof t1 ty => ty
+                                                | CC.Expr.Ealignof t1 ty => ty) =
+                                            0) &&
+                                      ⋯ &&
+                                    ⋯) =
+                                  ⋯ then
+                              ⋯
+                            else ⋯
+                          | ⋯ => ⋯
+                        | ⋯ => ⋯
+                      | ⋯ => ⋯ with
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                  | ⋯ => ⋯
+                | ⋯, ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯
+
+case refine_1.exec
+e : CC.Env
+le : CC.TempEnv
+k : CC.Cont
+memory : CC.Mem
+binding tagBlock pointerBlock : CC.Block
+tagOffset pointerOffset : CC.Integers.Ptrofs
+bound : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+tagReadValue : CC.Mem.load CC.Mptr memory binding 96 = some (CC.Val.Vptr tagBlock tagOffset)
+pointerReadValue : CC.Mem.load CC.Mptr memory binding 104 = some (CC.Val.Vptr pointerBlock pointerOffset)
+notHeader : tagBlock ≠ binding
+different : tagBlock ≠ pointerBlock
+tagWritable : memory.validAccess CC.Chunk.Mint8unsigned tagBlock tagOffset.unsigned CC.Permission.Writable = true
+pointerWritable : memory.validAccess CC.Mptr pointerBlock pointerOffset.unsigned CC.Permission.Writable = true
+middle : CC.Mem
+tagStored : CC.Mem.store CC.Chunk.Mint8unsigned memory tagBlock tagOffset.unsigned (CC.Val.Vint 0) = some middle
+nextPermission : middle.validAccess CC.Mptr pointerBlock pointerOffset.unsigned CC.Permission.Writable = true
+after : CC.Mem
+pointerStored : CC.Mem.store CC.Mptr middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0) = some after
+keptPointer : CC.Mem.load CC.Mptr middle binding 104 = some (CC.Val.Vptr pointerBlock pointerOffset)
+keptBinding :
+  CC.PTree.get X86_program_profile_bpf.___x86_bind (tagTemps le tagBlock tagOffset) = some (CC.Val.Vptr binding 0)
+h1 : CC.doEvalExpr ge e le memory tagExpression = some (CC.Val.Vptr tagBlock tagOffset)
+h2 :
+  CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'215 (CC.Val.Vptr tagBlock tagOffset) le) middle
+      pointerExpression =
+    some (CC.Val.Vptr pointerBlock pointerOffset)
+castTag : CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tuint CC.tuchar memory = some (CC.Val.Vint 0)
+castPointer :
+  CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint (CC.tptr CC.tvoid) middle = some (CC.Val.Vlong 0)
+modeTag : CC.accessMode CC.tuchar = CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+modePointer : CC.accessMode (CC.tptr CC.tvoid) = CC.AccessMode.By_value CC.Mptr
+⊢ (match
+      match
+        match
+          match
+            match
+              CC.State.State handler wordBody
+                (CC.Cont.Kloop1 wordBody CC.Stmt.Sbreak
+                  (CC.Cont.Kseq
+                    ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+                      (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                        [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                        [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                                (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                            pointerType,
+                          CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]))
+                    (CC.Cont.Kloop1
+                      ((wordBody.Sloop CC.Stmt.Sbreak).Ssequence
+                        ((CC.Stmt.Sset X86_program_profile_bpf._t'234 pointerExpression).Ssequence
+                          (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+                            [pointerType, CC.tvolatile (CC.tptr CC.tvoid)]
+                            [((CC.Expr.Etempvar X86_program_profile_bpf._t'234 pointerType).Ederef
+                                    (CC.tvolatile (CC.tptr CC.tvoid))).Eaddrof
+                                pointerType,
+                              CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint])))
+                      CC.Stmt.Sbreak k)))
+                e le memory with
+            | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+              match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+              | some (loc, ofs, bf), some v2 =>
+                match
+                  CC.Cop.semCast v2
+                    (match a2 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty)
+                    (match a1 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty)
+                    m with
+                | some v =>
+                  match
+                    match bf with
+                    | CC.Bitfield.Full =>
+                      match
+                        CC.accessMode
+                          (match a1 with
+                          | CC.Expr.Econst_int n ty => ty
+                          | CC.Expr.Econst_float n ty => ty
+                          | CC.Expr.Econst_single n ty => ty
+                          | CC.Expr.Econst_long n ty => ty
+                          | CC.Expr.Evar id ty => ty
+                          | CC.Expr.Etempvar id ty => ty
+                          | a.Ederef ty => ty
+                          | a.Eaddrof ty => ty
+                          | CC.Expr.Eunop op a ty => ty
+                          | CC.Expr.Ebinop op a1 a2 ty => ty
+                          | a.Ecast ty => ty
+                          | a.Efield f ty => ty
+                          | CC.Expr.Esizeof t1 ty => ty
+                          | CC.Expr.Ealignof t1 ty => ty) with
+                      | CC.AccessMode.By_value chunk => CC.Mem.store chunk m loc ofs.unsigned v
+                      | CC.AccessMode.By_copy =>
+                        match v with
+                        | CC.Val.Vptr b' ofs' =>
+                          if
+                              (decide
+                                      (CC.sizeof ge.genv_cenv
+                                            (match a1 with
+                                            | CC.Expr.Econst_int n ty => ty
+                                            | CC.Expr.Econst_float n ty => ty
+                                            | CC.Expr.Econst_single n ty => ty
+                                            | CC.Expr.Econst_long n ty => ty
+                                            | CC.Expr.Evar id ty => ty
+                                            | CC.Expr.Etempvar id ty => ty
+                                            | a.Ederef ty => ty
+                                            | a.Eaddrof ty => ty
+                                            | CC.Expr.Eunop op a ty => ty
+                                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                                            | a.Ecast ty => ty
+                                            | a.Efield f ty => ty
+                                            | CC.Expr.Esizeof t1 ty => ty
+                                            | CC.Expr.Ealignof t1 ty => ty) >
+                                          0 →
+                                        ofs'.unsigned %
+                                            CC.alignofBlockcopy ge.genv_cenv
+                                              (match a1 with
+                                              | CC.Expr.Econst_int n ty => ty
+                                              | CC.Expr.Econst_float n ty => ty
+                                              | CC.Expr.Econst_single n ty => ty
+                                              | CC.Expr.Econst_long n ty => ty
+                                              | CC.Expr.Evar id ty => ty
+                                              | CC.Expr.Etempvar id ty => ty
+                                              | a.Ederef ty => ty
+                                              | a.Eaddrof ty => ty
+                                              | CC.Expr.Eunop op a ty => ty
+                                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                                              | a.Ecast ty => ty
+                                              | a.Efield f ty => ty
+                                              | CC.Expr.Esizeof t1 ty => ty
+                                              | CC.Expr.Ealignof t1 ty => ty) =
+                                          0) &&
+                                    decide
+                                      (CC.sizeof ge.genv_cenv
+                                            (match a1 with
+                                            | CC.Expr.Econst_int n ty => ty
+                                            | CC.Expr.Econst_float n ty => ty
+                                            | CC.Expr.Econst_single n ty => ty
+                                            | CC.Expr.Econst_long n ty => ty
+                                            | CC.Expr.Evar id ty => ty
+                                            | CC.Expr.Etempvar id ty => ty
+                                            | a.Ederef ty => ty
+                                            | a.Eaddrof ty => ty
+                                            | CC.Expr.Eunop op a ty => ty
+                                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                                            | a.Ecast ty => ty
+                                            | a.Efield f ty => ty
+                                            | CC.Expr.Esizeof t1 ty => ty
+                                            | CC.Expr.Ealignof t1 ty => ty) >
+                                          0 →
+                                        ofs.unsigned %
+                                            CC.alignofBlockcopy ge.genv_cenv
+                                              (match a1 with
+                                              | CC.Expr.Econst_int n ty => ty
+                                              | CC.Expr.Econst_float n ty => ty
+                                              | CC.Expr.Econst_single n ty => ty
+                                              | CC.Expr.Econst_long n ty => ty
+                                              | CC.Expr.Evar id ty => ty
+                                              | CC.Expr.Etempvar id ty => ty
+                                              | a.Ederef ty => ty
+                                              | a.Eaddrof ty => ty
+                                              | CC.Expr.Eunop op a ty => ty
+                                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                                              | a.Ecast ty => ty
+                                              | a.Efield f ty => ty
+                                              | CC.Expr.Esizeof t1 ty => ty
+                                              | CC.Expr.Ealignof t1 ty => ty) =
+                                          0) &&
+                                  decide
+                                    (b' ≠ loc ∨
+                                      ofs'.unsigned = ofs.unsigned ∨
+                                        ofs'.unsigned +
+                                              CC.sizeof ge.genv_cenv
+                                                (match a1 with
+                                                | CC.Expr.Econst_int n ty => ty
+                                                | CC.Expr.Econst_float n ty => ty
+                                                | CC.Expr.Econst_single n ty => ty
+                                                | CC.Expr.Econst_long n ty => ty
+                                                | CC.Expr.Evar id ty => ty
+                                                | CC.Expr.Etempvar id ty => ty
+                                                | a.Ederef ty => ty
+                                                | a.Eaddrof ty => ty
+                                                | CC.Expr.Eunop op a ty => ty
+                                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                | a.Ecast ty => ty
+                                                | a.Efield f ty => ty
+                                                | CC.Expr.Esizeof t1 ty => ty
+                                                | CC.Expr.Ealignof t1 ty => ty) ≤
+                                            ofs.unsigned ∨
+                                          ofs.unsigned +
+                                              CC.sizeof ge.genv_cenv
+                                                (match a1 with
+                                                | CC.Expr.Econst_int n ty => ty
+                                                | CC.Expr.Econst_float n ty => ty
+                                                | CC.Expr.Econst_single n ty => ty
+                                                | CC.Expr.Econst_long n ty => ty
+                                                | CC.Expr.Evar id ty => ty
+                                                | CC.Expr.Etempvar id ty => ty
+                                                | a.Ederef ty => ty
+                                                | a.Eaddrof ty => ty
+                                                | CC.Expr.Eunop op a ty => ty
+                                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                | a.Ecast ty => ty
+                                                | a.Efield f ty => ty
+                                                | CC.Expr.Esizeof t1 ty => ty
+                                                | CC.Expr.Ealignof t1 ty => ty) ≤
+                                            ofs'.unsigned)) =
+                                true then
+                            match
+                              m.loadbytes b' ofs'.unsigned
+                                (CC.sizeof ge.genv_cenv
+                                  (match a1 with
+                                  | CC.Expr.Econst_int n ty => ty
+                                  | CC.Expr.Econst_float n ty => ty
+                                  | CC.Expr.Econst_single n ty => ty
+                                  | CC.Expr.Econst_long n ty => ty
+                                  | CC.Expr.Evar id ty => ty
+                                  | CC.Expr.Etempvar id ty => ty
+                                  | a.Ederef ty => ty
+                                  | a.Eaddrof ty => ty
+                                  | CC.Expr.Eunop op a ty => ty
+                                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                                  | a.Ecast ty => ty
+                                  | a.Efield f ty => ty
+                                  | CC.Expr.Esizeof t1 ty => ty
+                                  | CC.Expr.Ealignof t1 ty => ty)) with
+                            | some bytes => m.storebytes loc ofs.unsigned bytes
+                            | none => none
+                          else none
+                        | x => none
+                      | x => none
+                    | CC.Bitfield.Bits sz sg pos width =>
+                      match
+                        match a1 with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty,
+                        v with
+                      | CC.Ty.Tint sz' sg1 a, CC.Val.Vint n =>
+                        if CC.bitfieldOk sz' sg1 sz sg pos width then
+                          match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs) with
+                          | some (CC.Val.Vint c) =>
+                            CC.Mem.store (CC.Cop.chunkForCarrier sz) m loc ofs.unsigned
+                              (CC.Val.Vint
+                                (CC.Integers.Int.bitfield_insert (Int.toNat (CC.Cop.firstBit sz pos width))
+                                  (Int.toNat width) c n))
+                          | x => none
+                        else none
+                      | x, x_1 => none with
+                  | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                  | none => none
+                | none => none
+              | x, x_1 => none
+            | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+              | none => none
+            | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+              match
+                CC.Cop.classifyFun
+                  (match a with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty) with
+              | CC.Cop.FunCase.f tyargs tyres cconv =>
+                match CC.doEvalExpr ge e le m a with
+                | some vf =>
+                  match CC.doEvalExprlist ge e le m al tyargs with
+                  | some vargs =>
+                    match ge.genv_genv.findFunct vf with
+                    | some fd =>
+                      if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                        some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                      else none
+                    | none => none
+                  | none => none
+                | none => none
+              | CC.Cop.FunCase.default => none
+            | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+              match CC.doEvalExprlist ge e le m al tyargs with
+              | some vargs =>
+                match CC.doExternalCall ef vargs m with
+                | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                | none => none
+              | none => none
+            | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+            | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v1 =>
+                match
+                  CC.Cop.boolVal v1
+                    (match a with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty)
+                    m with
+                | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                | none => none
+              | none => none
+            | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+            | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+              | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+              | none => none
+            | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v =>
+                match
+                  CC.Cop.semCast v
+                    (match a with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty)
+                    f.fn_return m with
+                | some v' =>
+                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                  | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                  | none => none
+                | none => none
+              | none => none
+            | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v =>
+                match
+                  CC.Cop.semSwitchArg v
+                    (match a with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty) with
+                | some n =>
+                  some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                | none => none
+              | none => none
+            | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+            | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+              match CC.findLabel lbl f.fn_body (CC.callCont k) with
+              | some (s', k') => some ([], CC.State.State f s' k' e le m)
+              | none => none
+            | CC.State.State f CC.Stmt.Sskip k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+              | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | CC.Cont.Kstop =>
+                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                | none => none
+              | CC.Cont.Kcall optid f' e' le' k' =>
+                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                | none => none
+            | CC.State.State f CC.Stmt.Sbreak k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | x => none
+            | CC.State.State f CC.Stmt.Scontinue k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+              | x => none
+            | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+              match CC.doFunctionEntry2 ge f vargs m with
+              | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+              | none => none
+            | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+              match CC.doExternalCall ef vargs m with
+              | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+              | none => none
+            | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+              some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+            | CC.State.Returnstate res k m => none with
+          | ⋯ => none
+          | ⋯ =>
+            match
+              match
+                match mid with
+                | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                  match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                  | some (loc, ofs, bf), some v2 =>
+                    match
+                      CC.Cop.semCast v2
+                        (match a2 with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty)
+                        (match a1 with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty)
+                        m with
+                    | some v =>
+                      match
+                        match bf with
+                        | CC.Bitfield.Full =>
+                          match
+                            CC.accessMode
+                              (match a1 with
+                              | CC.Expr.Econst_int n ty => ty
+                              | CC.Expr.Econst_float n ty => ty
+                              | CC.Expr.Econst_single n ty => ty
+                              | CC.Expr.Econst_long n ty => ty
+                              | CC.Expr.Evar id ty => ty
+                              | CC.Expr.Etempvar id ty => ty
+                              | a.Ederef ty => ty
+                              | a.Eaddrof ty => ty
+                              | CC.Expr.Eunop op a ty => ty
+                              | CC.Expr.Ebinop op a1 a2 ty => ty
+                              | a.Ecast ty => ty
+                              | a.Efield f ty => ty
+                              | CC.Expr.Esizeof t1 ty => ty
+                              | CC.Expr.Ealignof t1 ty => ty) with
+                          | CC.AccessMode.By_value chunk => CC.Mem.store chunk m loc ofs.unsigned v
+                          | CC.AccessMode.By_copy =>
+                            match v with
+                            | CC.Val.Vptr b' ofs' =>
+                              if
+                                  (decide
+                                          (CC.sizeof ge.genv_cenv
+                                                (match a1 with
+                                                | CC.Expr.Econst_int n ty => ty
+                                                | CC.Expr.Econst_float n ty => ty
+                                                | CC.Expr.Econst_single n ty => ty
+                                                | CC.Expr.Econst_long n ty => ty
+                                                | CC.Expr.Evar id ty => ty
+                                                | CC.Expr.Etempvar id ty => ty
+                                                | a.Ederef ty => ty
+                                                | a.Eaddrof ty => ty
+                                                | CC.Expr.Eunop op a ty => ty
+                                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                | a.Ecast ty => ty
+                                                | a.Efield f ty => ty
+                                                | CC.Expr.Esizeof t1 ty => ty
+                                                | CC.Expr.Ealignof t1 ty => ty) >
+                                              0 →
+                                            ofs'.unsigned %
+                                                CC.alignofBlockcopy ge.genv_cenv
+                                                  (match a1 with
+                                                  | CC.Expr.Econst_int n ty => ty
+                                                  | CC.Expr.Econst_float n ty => ty
+                                                  | CC.Expr.Econst_single n ty => ty
+                                                  | CC.Expr.Econst_long n ty => ty
+                                                  | CC.Expr.Evar id ty => ty
+                                                  | CC.Expr.Etempvar id ty => ty
+                                                  | a.Ederef ty => ty
+                                                  | a.Eaddrof ty => ty
+                                                  | CC.Expr.Eunop op a ty => ty
+                                                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                  | a.Ecast ty => ty
+                                                  | a.Efield f ty => ty
+                                                  | CC.Expr.Esizeof t1 ty => ty
+                                                  | CC.Expr.Ealignof t1 ty => ty) =
+                                              0) &&
+                                        decide
+                                          (CC.sizeof ge.genv_cenv
+                                                (match a1 with
+                                                | CC.Expr.Econst_int n ty => ty
+                                                | CC.Expr.Econst_float n ty => ty
+                                                | CC.Expr.Econst_single n ty => ty
+                                                | CC.Expr.Econst_long n ty => ty
+                                                | CC.Expr.Evar id ty => ty
+                                                | CC.Expr.Etempvar id ty => ty
+                                                | a.Ederef ty => ty
+                                                | a.Eaddrof ty => ty
+                                                | CC.Expr.Eunop op a ty => ty
+                                                | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                | a.Ecast ty => ty
+                                                | a.Efield f ty => ty
+                                                | CC.Expr.Esizeof t1 ty => ty
+                                                | CC.Expr.Ealignof t1 ty => ty) >
+                                              0 →
+                                            ofs.unsigned %
+                                                CC.alignofBlockcopy ge.genv_cenv
+                                                  (match a1 with
+                                                  | CC.Expr.Econst_int n ty => ty
+                                                  | CC.Expr.Econst_float n ty => ty
+                                                  | CC.Expr.Econst_single n ty => ty
+                                                  | CC.Expr.Econst_long n ty => ty
+                                                  | CC.Expr.Evar id ty => ty
+                                                  | CC.Expr.Etempvar id ty => ty
+                                                  | a.Ederef ty => ty
+                                                  | a.Eaddrof ty => ty
+                                                  | CC.Expr.Eunop op a ty => ty
+                                                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                  | a.Ecast ty => ty
+                                                  | a.Efield f ty => ty
+                                                  | CC.Expr.Esizeof t1 ty => ty
+                                                  | CC.Expr.Ealignof t1 ty => ty) =
+                                              0) &&
+                                      decide
+                                        (b' ≠ loc ∨
+                                          ofs'.unsigned = ofs.unsigned ∨
+                                            ofs'.unsigned +
+                                                  CC.sizeof ge.genv_cenv
+                                                    (match a1 with
+                                                    | CC.Expr.Econst_int n ty => ty
+                                                    | CC.Expr.Econst_float n ty => ty
+                                                    | CC.Expr.Econst_single n ty => ty
+                                                    | CC.Expr.Econst_long n ty => ty
+                                                    | CC.Expr.Evar id ty => ty
+                                                    | CC.Expr.Etempvar id ty => ty
+                                                    | a.Ederef ty => ty
+                                                    | a.Eaddrof ty => ty
+                                                    | CC.Expr.Eunop op a ty => ty
+                                                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                    | a.Ecast ty => ty
+                                                    | a.Efield f ty => ty
+                                                    | CC.Expr.Esizeof t1 ty => ty
+                                                    | CC.Expr.Ealignof t1 ty => ty) ≤
+                                                ofs.unsigned ∨
+                                              ofs.unsigned +
+                                                  CC.sizeof ge.genv_cenv
+                                                    (match a1 with
+                                                    | CC.Expr.Econst_int n ty => ty
+                                                    | CC.Expr.Econst_float n ty => ty
+                                                    | CC.Expr.Econst_single n ty => ty
+                                                    | CC.Expr.Econst_long n ty => ty
+                                                    | CC.Expr.Evar id ty => ty
+                                                    | CC.Expr.Etempvar id ty => ty
+                                                    | a.Ederef ty => ty
+                                                    | a.Eaddrof ty => ty
+                                                    | CC.Expr.Eunop op a ty => ty
+                                                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                    | a.Ecast ty => ty
+                                                    | a.Efield f ty => ty
+                                                    | CC.Expr.Esizeof t1 ty => ty
+                                                    | CC.Expr.Ealignof t1 ty => ty) ≤
+                                                ofs'.unsigned)) =
+                                    true then
+                                match
+                                  m.loadbytes b' ofs'.unsigned
+                                    (CC.sizeof ge.genv_cenv
+                                      (match a1 with
+                                      | CC.Expr.Econst_int n ty => ty
+                                      | CC.Expr.Econst_float n ty => ty
+                                      | CC.Expr.Econst_single n ty => ty
+                                      | CC.Expr.Econst_long n ty => ty
+                                      | CC.Expr.Evar id ty => ty
+                                      | CC.Expr.Etempvar id ty => ty
+                                      | a.Ederef ty => ty
+                                      | a.Eaddrof ty => ty
+                                      | CC.Expr.Eunop op a ty => ty
+                                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                                      | a.Ecast ty => ty
+                                      | a.Efield f ty => ty
+                                      | CC.Expr.Esizeof t1 ty => ty
+                                      | CC.Expr.Ealignof t1 ty => ty)) with
+                                | some bytes => m.storebytes loc ofs.unsigned bytes
+                                | none => none
+                              else none
+                            | x => none
+                          | x => none
+                        | CC.Bitfield.Bits sz sg pos width =>
+                          match
+                            match a1 with
+                            | CC.Expr.Econst_int n ty => ty
+                            | CC.Expr.Econst_float n ty => ty
+                            | CC.Expr.Econst_single n ty => ty
+                            | CC.Expr.Econst_long n ty => ty
+                            | CC.Expr.Evar id ty => ty
+                            | CC.Expr.Etempvar id ty => ty
+                            | a.Ederef ty => ty
+                            | a.Eaddrof ty => ty
+                            | CC.Expr.Eunop op a ty => ty
+                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                            | a.Ecast ty => ty
+                            | a.Efield f ty => ty
+                            | CC.Expr.Esizeof t1 ty => ty
+                            | CC.Expr.Ealignof t1 ty => ty,
+                            v with
+                          | CC.Ty.Tint sz' sg1 a, CC.Val.Vint n =>
+                            if CC.bitfieldOk sz' sg1 sz sg pos width then
+                              match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs) with
+                              | some (CC.Val.Vint c) =>
+                                CC.Mem.store (CC.Cop.chunkForCarrier sz) m loc ofs.unsigned
+                                  (CC.Val.Vint
+                                    (CC.Integers.Int.bitfield_insert (Int.toNat (CC.Cop.firstBit sz pos width))
+                                      (Int.toNat width) c n))
+                              | x => none
+                            else none
+                          | x, x_1 => none with
+                      | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                      | none => none
+                    | none => none
+                  | x, x_1 => none
+                | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                  | none => none
+                | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                  match
+                    CC.Cop.classifyFun
+                      (match a with
+                      | CC.Expr.Econst_int n ty => ty
+                      | CC.Expr.Econst_float n ty => ty
+                      | CC.Expr.Econst_single n ty => ty
+                      | CC.Expr.Econst_long n ty => ty
+                      | CC.Expr.Evar id ty => ty
+                      | CC.Expr.Etempvar id ty => ty
+                      | a.Ederef ty => ty
+                      | a.Eaddrof ty => ty
+                      | CC.Expr.Eunop op a ty => ty
+                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                      | a.Ecast ty => ty
+                      | a.Efield f ty => ty
+                      | CC.Expr.Esizeof t1 ty => ty
+                      | CC.Expr.Ealignof t1 ty => ty) with
+                  | CC.Cop.FunCase.f tyargs tyres cconv =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some vf =>
+                      match CC.doEvalExprlist ge e le m al tyargs with
+                      | some vargs =>
+                        match ge.genv_genv.findFunct vf with
+                        | some fd =>
+                          if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                            some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                          else none
+                        | none => none
+                      | none => none
+                    | none => none
+                  | CC.Cop.FunCase.default => none
+                | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                  match CC.doEvalExprlist ge e le m al tyargs with
+                  | some vargs =>
+                    match CC.doExternalCall ef vargs m with
+                    | some (t, vres, m') =>
+                      some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                    | none => none
+                  | none => none
+                | CC.State.State f (s1.Ssequence s2) k e le m =>
+                  some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v1 =>
+                    match
+                      CC.Cop.boolVal v1
+                        (match a with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty)
+                        m with
+                    | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                    | none => none
+                  | none => none
+                | CC.State.State f (s1.Sloop s2) k e le m =>
+                  some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                  | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                  | none => none
+                | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v =>
+                    match
+                      CC.Cop.semCast v
+                        (match a with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty)
+                        f.fn_return m with
+                    | some v' =>
+                      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                      | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                      | none => none
+                    | none => none
+                  | none => none
+                | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v =>
+                    match
+                      CC.Cop.semSwitchArg v
+                        (match a with
+                        | CC.Expr.Econst_int n ty => ty
+                        | CC.Expr.Econst_float n ty => ty
+                        | CC.Expr.Econst_single n ty => ty
+                        | CC.Expr.Econst_long n ty => ty
+                        | CC.Expr.Evar id ty => ty
+                        | CC.Expr.Etempvar id ty => ty
+                        | a.Ederef ty => ty
+                        | a.Eaddrof ty => ty
+                        | CC.Expr.Eunop op a ty => ty
+                        | CC.Expr.Ebinop op a1 a2 ty => ty
+                        | a.Ecast ty => ty
+                        | a.Efield f ty => ty
+                        | CC.Expr.Esizeof t1 ty => ty
+                        | CC.Expr.Ealignof t1 ty => ty) with
+                    | some n =>
+                      some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                    | none => none
+                  | none => none
+                | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                  match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                  | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                  | none => none
+                | CC.State.State f CC.Stmt.Sskip k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                  | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | CC.Cont.Kstop =>
+                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                    | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                    | none => none
+                  | CC.Cont.Kcall optid f' e' le' k' =>
+                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                    | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                    | none => none
+                | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | x => none
+                | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                  | x => none
+                | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                  match CC.doFunctionEntry2 ge f vargs m with
+                  | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                  | none => none
+                | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                  match CC.doExternalCall ef vargs m with
+                  | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                  | none => none
+                | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                  some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                | CC.State.Returnstate res k m => none with
+              | ⋯ => none
+              | ⋯ =>
+                match
+                  match
+                    match mid with
+                    | ⋯ =>
+                      match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                      | ⋯, ⋯ =>
+                        match
+                          CC.Cop.semCast v2
+                            (match a2 with
+                            | CC.Expr.Econst_int n ty => ty
+                            | CC.Expr.Econst_float n ty => ty
+                            | CC.Expr.Econst_single n ty => ty
+                            | CC.Expr.Econst_long n ty => ty
+                            | CC.Expr.Evar id ty => ty
+                            | CC.Expr.Etempvar id ty => ty
+                            | a.Ederef ty => ty
+                            | a.Eaddrof ty => ty
+                            | CC.Expr.Eunop op a ty => ty
+                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                            | a.Ecast ty => ty
+                            | a.Efield f ty => ty
+                            | CC.Expr.Esizeof t1 ty => ty
+                            | CC.Expr.Ealignof t1 ty => ty)
+                            (match a1 with
+                            | CC.Expr.Econst_int n ty => ty
+                            | CC.Expr.Econst_float n ty => ty
+                            | CC.Expr.Econst_single n ty => ty
+                            | CC.Expr.Econst_long n ty => ty
+                            | CC.Expr.Evar id ty => ty
+                            | CC.Expr.Etempvar id ty => ty
+                            | a.Ederef ty => ty
+                            | a.Eaddrof ty => ty
+                            | CC.Expr.Eunop op a ty => ty
+                            | CC.Expr.Ebinop op a1 a2 ty => ty
+                            | a.Ecast ty => ty
+                            | a.Efield f ty => ty
+                            | CC.Expr.Esizeof t1 ty => ty
+                            | CC.Expr.Ealignof t1 ty => ty)
+                            m with
+                        | ⋯ =>
+                          match
+                            match bf with
+                            | ⋯ =>
+                              match
+                                CC.accessMode
+                                  (match a1 with
+                                  | CC.Expr.Econst_int n ty => ty
+                                  | CC.Expr.Econst_float n ty => ty
+                                  | CC.Expr.Econst_single n ty => ty
+                                  | CC.Expr.Econst_long n ty => ty
+                                  | CC.Expr.Evar id ty => ty
+                                  | CC.Expr.Etempvar id ty => ty
+                                  | a.Ederef ty => ty
+                                  | a.Eaddrof ty => ty
+                                  | CC.Expr.Eunop op a ty => ty
+                                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                                  | a.Ecast ty => ty
+                                  | a.Efield f ty => ty
+                                  | CC.Expr.Esizeof t1 ty => ty
+                                  | CC.Expr.Ealignof t1 ty => ty) with
+                              | ⋯ => CC.Mem.store chunk m loc ofs.unsigned v
+                              | ⋯ =>
+                                match v with
+                                | ⋯ =>
+                                  if
+                                      (decide
+                                              (CC.sizeof ge.genv_cenv
+                                                    (match a1 with
+                                                    | CC.Expr.Econst_int n ty => ty
+                                                    | CC.Expr.Econst_float n ty => ty
+                                                    | CC.Expr.Econst_single n ty => ty
+                                                    | CC.Expr.Econst_long n ty => ty
+                                                    | CC.Expr.Evar id ty => ty
+                                                    | CC.Expr.Etempvar id ty => ty
+                                                    | a.Ederef ty => ty
+                                                    | a.Eaddrof ty => ty
+                                                    | CC.Expr.Eunop op a ty => ty
+                                                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                    | a.Ecast ty => ty
+                                                    | a.Efield f ty => ty
+                                                    | CC.Expr.Esizeof t1 ty => ty
+                                                    | CC.Expr.Ealignof t1 ty => ty) >
+                                                  0 →
+                                                ofs'.unsigned %
+                                                    CC.alignofBlockcopy ge.genv_cenv
+                                                      (match a1 with
+                                                      | CC.Expr.Econst_int n ty => ty
+                                                      | CC.Expr.Econst_float n ty => ty
+                                                      | CC.Expr.Econst_single n ty => ty
+                                                      | CC.Expr.Econst_long n ty => ty
+                                                      | CC.Expr.Evar id ty => ty
+                                                      | CC.Expr.Etempvar id ty => ty
+                                                      | a.Ederef ty => ty
+                                                      | a.Eaddrof ty => ty
+                                                      | CC.Expr.Eunop op a ty => ty
+                                                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                      | a.Ecast ty => ty
+                                                      | a.Efield f ty => ty
+                                                      | CC.Expr.Esizeof t1 ty => ty
+                                                      | CC.Expr.Ealignof t1 ty => ty) =
+                                                  0) &&
+                                            decide
+                                              (CC.sizeof ge.genv_cenv
+                                                    (match a1 with
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ty
+                                                    | ⋯ => ⋯
+                                                    | ⋯ => ⋯
+                                                    | ⋯ => ⋯
+                                                    | ⋯ => ⋯) >
+                                                  ⋯ →
+                                                ofs.unsigned %
+                                                    CC.alignofBlockcopy ge.genv_cenv
+                                                      (match a1 with
+                                                      | CC.Expr.Econst_int n ty => ty
+                                                      | CC.Expr.Econst_float n ty => ty
+                                                      | CC.Expr.Econst_single n ty => ty
+                                                      | CC.Expr.Econst_long n ty => ty
+                                                      | CC.Expr.Evar id ty => ty
+                                                      | CC.Expr.Etempvar id ty => ty
+                                                      | a.Ederef ty => ty
+                                                      | a.Eaddrof ty => ty
+                                                      | CC.Expr.Eunop op a ty => ty
+                                                      | CC.Expr.Ebinop op a1 a2 ty => ty
+                                                      | a.Ecast ty => ty
+                                                      | a.Efield f ty => ty
+                                                      | CC.Expr.Esizeof t1 ty => ty
+                                                      | CC.Expr.Ealignof t1 ty => ty) =
+                                                  0) &&
+                                          ⋯) =
+                                        ⋯ then
+                                    ⋯
+                                  else ⋯
+                                | ⋯ => ⋯
+                              | ⋯ => ⋯
+                            | ⋯ => ⋯ with
+                          | ⋯ => ⋯
+                          | ⋯ => ⋯
+                        | ⋯ => ⋯
+                      | ⋯, ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯
+                    | ⋯ => ⋯ with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯ with
+                | ⋯ => ⋯
+                | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+        | ⋯ => ⋯
+        | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯ with
+    | ⋯ => ⋯
+    | ⋯ => ⋯) =
+    ⋯
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:58:72: warning: This simp argument is unused:
+  reads.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.2.1, stores.1, stores.2, CC.doEvalExpr,
+    CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:58:92: warning: This simp argument is unused:
+  stores.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.2, CC.doEvalExpr,
+    CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:6: warning: This simp argument is unused:
+  CC.doEvalExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:21: warning: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:38: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag,
+    castPointer, CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:42: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag,
+    castPointer, CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:46: warning: This simp argument is unused:
+  CC.PTree.gss
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:87: warning: This simp argument is unused:
+  modeTag
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modePointer, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:59:96: warning: This simp argument is unused:
+  modePointer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, castTag, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:6: warning: This simp argument is unused:
+  castTag
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castPointer,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:15: warning: This simp argument is unused:
+  castPointer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag,
+    CC.Mem.storev, tagStored, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:43: warning: This simp argument is unused:
+  tagStored
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag,
+    castPointer, CC.Mem.storev, pointerStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:60:54: warning: This simp argument is unused:
+  pointerStored
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
+    CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer, castTag,
+    castPointer, CC.Mem.storev, tagStored, tagTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:72:16: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:72:23: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.tagTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClear.lean:72:2: error: `simp` made no progress
