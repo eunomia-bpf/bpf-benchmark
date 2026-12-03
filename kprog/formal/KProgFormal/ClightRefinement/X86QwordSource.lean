@@ -9,7 +9,7 @@ private structure Parts where
   source : CC.Stmt
   gate : CC.Stmt
 
-private def parts : Parts :=
+private noncomputable def parts : Parts :=
   match X86ShiftWriteback.sourceWriter with
   | .Ssequence (.Ssequence (.Ssequence (.Ssequence first second) destination) source) gate =>
     ⟨first, second, destination, source, gate⟩
@@ -21,18 +21,18 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_qword_source_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def first : CC.Stmt := by run_tac cachePart (← `(parts.first))
-private def second : CC.Stmt := by run_tac cachePart (← `(parts.second))
-private def destination : CC.Stmt := by run_tac cachePart (← `(parts.destination))
-private def sourcePart : CC.Stmt := by run_tac cachePart (← `(parts.source))
-private def gate : CC.Stmt := by run_tac cachePart (← `(parts.gate))
+private noncomputable def first : CC.Stmt := by run_tac cachePart (← `(parts.first))
+private noncomputable def second : CC.Stmt := by run_tac cachePart (← `(parts.second))
+private noncomputable def destination : CC.Stmt := by run_tac cachePart (← `(parts.destination))
+private noncomputable def sourcePart : CC.Stmt := by run_tac cachePart (← `(parts.source))
+private noncomputable def gate : CC.Stmt := by run_tac cachePart (← `(parts.gate))
 
 /-- The full source-pointer selector is the original statement. Its ALU0
 condition precedes both tag-dependent gates. -/
 theorem source : X86ShiftWriteback.sourceWriter =
     .Ssequence (.Ssequence (.Ssequence (.Ssequence first second) destination) sourcePart) gate := rfl
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   ((((le.set X86_program_profile_bpf._t'119 (.Vint (1#32))).set
     X86_program_profile_bpf._t'120 (.Vint (1#32))).set
     X86_program_profile_bpf._t'121 (.Vint (0#32))).set
