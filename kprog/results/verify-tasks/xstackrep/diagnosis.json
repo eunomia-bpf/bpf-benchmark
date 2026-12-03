@@ -1,0 +1,62 @@
+{
+  "request": "post-fBBMk9",
+  "application": "Tracee",
+  "inspection_commit": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+  "retained_generation_commit": "dad080996b7148a44528342d3641919077621766",
+  "retained_verify_tool_tree": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_guest_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+  "verdict": "refused",
+  "first_refusal": "R2 invalid mem access 'scalar'",
+  "refusal_b_instruction": 363070,
+  "processed_instructions": 33635,
+  "stack_depth": 496,
+  "new_generations": 0,
+  "new_loads": 0,
+  "production_lines": 0,
+  "artifacts": {
+    "trusted_x86.proof.o": {
+      "path": "/workspaces/kprog-raw/xscalar/current-gen/x86_kvm_corpus_20261201_143829_608812-post-fBBMk9/trusted_x86.proof.o",
+      "sha256": "5f16ab88793ee0d7205656281bab5aa508f7e0383ef58a75a69f4f28772fdb1e"
+    },
+    "trusted_x86.bpf.o": {
+      "path": "/workspaces/kprog-raw/xscalar/current-gen/x86_kvm_corpus_20261201_143829_608812-post-fBBMk9/trusted_x86.bpf.o",
+      "sha256": "a91bb82a4079d85ef16acd1470c380476f4807897d66bdab7cc83f0c9eb83670"
+    }
+  },
+  "instruction_correspondence": [
+    {
+      "native_pc": "0x1df",
+      "meaning": "Store the 64-bit RBX value to native stack at RSP+32."
+    },
+    {
+      "native_pc": "0x50ae",
+      "b_instruction": 363025,
+      "source_line": 18548,
+      "meaning": "Reload 64 bits from RSP+32. B reads ordinary map storage; the address is map_value with key size 4 and value size 280, and the result is scalar."
+    },
+    {
+      "native_pc": "0x50b3",
+      "b_instruction": 363070,
+      "meaning": "Dereference the reloaded value at displacement 24 with a 32-bit read. The checker declines the scalar address."
+    },
+    {
+      "native_pc": "0x2c8",
+      "meaning": "Separate retained P-side direct dereference of an integer helper result previously stored in ordinary map data; predecessor evidence retains its instruction chain."
+    }
+  ],
+  "typed_stack": {
+    "bytes": 280,
+    "word": 4,
+    "enumerated": true,
+    "status": "The rendered source includes all 35 typed stack cells. The exact save/erase/read transition suppressing the pointer alternative remains to be traced."
+  },
+  "raw_evidence": [
+    "/workspaces/kprog-raw/xstackrep/retained-b-window.json",
+    "/workspaces/kprog-raw/xstackrep/source-locations.json",
+    "/workspaces/kprog-raw/xstackrep/render-inspect.py",
+    "/workspaces/kprog-raw/xscalar/current-verdicts/x86_kvm_corpus_20261201_143829_608812-post-fBBMk9.log.gz",
+    "/workspaces/kprog-raw/xscalar/tracee-stack-and-native-contract.json",
+    "/workspaces/kprog-raw/xscalar/xscalar4-baseline-tool-start.txt",
+    "/workspaces/kprog-raw/xscalar/xscalar4-baseline-tool-end.txt"
+  ]
+}
