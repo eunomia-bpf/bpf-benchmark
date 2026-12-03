@@ -1901,13 +1901,12 @@ def append_x86_component_sub(lines, fact):
         f'		X86_SIM_L_WRITE_REG_WIDTH({lhs}, __result, X86_WIDTH_32);', '	}'])
 
 
-def x86_copy_iterator_bound(insns, index, back, *, isa, targets):
+def x86_copy_iterator_bound(insns, index, back, *, isa, targets, bound_at):
     """Pass 4: prove the native byte-copy count fits a numeric iterator."""
     limit = insns[index]
     base, extra, scale, displacement = isa.parse_mem_terms(limit.operands[1])
     if extra != 'X86_REG_NONE' or scale or displacement != -1:
         return None
-    nonzero = False
     for n in range(index, -1, -1):
         i = insns[n]
         if n == index:
@@ -1921,16 +1920,9 @@ def x86_copy_iterator_bound(insns, index, back, *, isa, targets):
                 insns[n - 1].operands[0] == insns[n - 1].operands[1] and
                 isa.reg_info(insns[n - 1].operands[0]) == (base, 32, 0) and
                 not insns[n - 1].addr <= isa.branch_target(i.operands[0]) < back.end_addr):
-            nonzero = True
-        if base in dict(i.effects.writes):
-            if (nonzero and i.mnemonic == 'and' and len(i.operands) == 2 and
-                    isa.reg_info(i.operands[0]) == (base, 32, 0) and
-                    isa.is_int(i.operands[1])):
-                mask = isa.parse_int(i.operands[1])
-                if 0 <= mask < 1 << 23:
-                    return max(0, mask - 1)
-            return None
-        if i.addr in targets:
+            bound = bound_at(index, base)
+            return max(0, bound - 1) if bound is not None and bound < 1 << 23 else None
+        if base in dict(i.effects.writes) or i.addr in targets:
             return None
     return None
 
@@ -1962,6 +1954,7 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         if target not in addresses:
             continue
         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
+    bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
     for index in range(len(insns) - 9):
         window = insns[index:index + 10]
         if ([i.mnemonic for i in window] !=
@@ -2012,7 +2005,7 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
                                 f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
         # The existing mask and nonzero branch prove a finite signed count.
         # Other native loops retain their existing scalar loop representation.
-        iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets)
+        iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets, bound_at=bound_at)
         copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
         # Unswitch the existing type dispatch: these bases and tags are invariant.
         branches[init.addr] = '\n'.join([
