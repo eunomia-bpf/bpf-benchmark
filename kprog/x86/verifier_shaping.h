@@ -41,6 +41,29 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
 }
 
 #if defined(__bpf__) || defined(__BPF__)
+/* Pass 2: dispatch once on the captured address tag. Each arm retains its
+ * invalidation, physical store and released-byte observations in that order. */
+#undef X86_SIM_L_STORE_ADDR_TAGGED_OFFSET
+#define X86_SIM_L_STORE_ADDR_TAGGED_OFFSET(ADDR, WIDTH, VALUE, TAG, OFFSET) \
+    do { \
+        void *__x86_st_addr=(ADDR); const __u8 __x86_st_width=(WIDTH),__x86_st_tag=(TAG); \
+        __u64 __x86_st_value=(VALUE); \
+        if (__x86_st_tag==X86_SIM_TAG_STACK) { \
+            X86_SIM_L_STACK_VALUES_ERASE(X86_SIM_L_STACK_INDEX(OFFSET),__x86_st_width); \
+            KPROG_X86_MEM_STORE(__x86_st_addr,__x86_st_width,__x86_st_value); \
+            __s64 __x86_st_off=(OFFSET); \
+            if (__x86_st_off<X86_SIM_L_STACK_SP()) { _Pragma("unroll") \
+                for (__u32 __x86_st_i=0; __x86_st_i<8U; ++__x86_st_i) \
+                    if (__x86_st_i<X86_SIM_L_EFFECTIVE_WIDTH(__x86_st_width) && \
+                        __x86_st_off+__x86_st_i<X86_SIM_L_STACK_SP()) \
+                        ((__u8 *)__x86_st_addr)[__x86_st_i]=(__u8)X86_SIM_L_UNSPECIFIED(); \
+            } \
+        } else { \
+            if (__x86_st_tag==X86_SIM_TAG_SCALAR) X86_SIM_L_STACK_VALUES_CLEAR(); \
+            KPROG_X86_MEM_STORE(__x86_st_addr,__x86_st_width,__x86_st_value); \
+        } \
+    } while (0)
+
 /* Pass 4: fuse the scalar-to-map byte loop without changing its count,
  * per-byte recovered read, write order, or zero-byte exit. */
 static __always_inline __u64
