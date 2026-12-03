@@ -37,7 +37,7 @@ The native high-word predicate (a | b) < 2^32 implies each operand is below 2^32
 
 ## Selected program results
 
-Generation base: dad080996b7148a44528342d3641919077621766 plus the recorded two-file production diff. Verification-tool commit: 6c4b5270bcc0500b65222f9658f6ea9179fac8a0. All three candidate generations recorded identical start/end source identities. Their P proof object bytes equal the prechange objects.
+Generation base: dad080996b7148a44528342d3641919077621766 plus the recorded two-file production diff. Generation/launcher tool-tree commit: 6c4b5270bcc0500b65222f9658f6ea9179fac8a0. The guest loads used the shared tool tree at 7af777daa2130dff6b77289e410a0e3e1cdbb473; verify_guest.py was last changed by 8991e944c9c63730bac0b60e84d43ad8ffc7a415 and its SHA-256 is 8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56. All three candidate generations recorded identical start/end source identities. Their P proof object bytes equal the prechange objects.
 
 | Application | Request | Before | After | After processed instructions |
 |---|---|---|---|---:|
@@ -69,3 +69,5 @@ These columns count retained loads in this task, by application within the named
 - post-Odott1: P loads an unconstrained map byte at 0xa81 and divides by it at 0xa95. Its current refusal corresponds to the native divide-fault arm at B instruction 16498.
 
 Raw records and the predecessor's broader application-generation batch remain under /workspaces/kprog-raw/xscalar/. The scoped landing uses the three selected programs above; the broader batch is separate from the coordinator census.
+
+Landing: production 525ca3f722 and receipt 379b5da84c reached master through wt.sh land. The shared packet-bounds compiler was rebuilt. The task worktree and its libbpf bind mount were removed.
