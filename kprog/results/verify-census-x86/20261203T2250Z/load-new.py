@@ -6,8 +6,15 @@ if pf.exists():
  pid=int(pf.read_text());st=Path(f'/proc/{pid}/stat')
  if st.exists() and st.read_text().split()[2]!='Z':raise SystemExit('generation active; loads wait for its resource share')
 subprocess.run(['python3',str(R/'refresh-index.py')],stdin=subprocess.DEVNULL,check=True)
-ds=[json.loads(l) for l in (R/'refresh-decisions.jsonl').read_text().splitlines()];attempted={json.loads(l)['canonical_sha256'] for l in (R/'load-attempts.jsonl').read_text().splitlines()}
-ready=[d for d in ds if d['mode']=='needs-load' and d['canonical_sha256'] not in attempted]
+ds=[json.loads(l) for l in (R/'refresh-decisions.jsonl').read_text().splitlines()];attempted={(d['post'],d['canonical_sha256']) for d in map(json.loads,(R/'load-attempts.jsonl').read_text().splitlines())}
+cache=json.loads((R/'digest-cache.json').read_text());old=Path('/workspaces/kprog-raw/xcensus12')
+for key in (old/'load-attempted.txt').read_text().splitlines():
+ obj=str(old/'gen'/key/'trusted_x86.bpf.o');dg=cache.get(obj)
+ if not dg and (Path(obj).exists() or Path(obj+'.zst').exists()):dg=subprocess.check_output(['python3','/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py','--digest',obj],stdin=subprocess.DEVNULL,text=True).split()[0]
+ if dg:attempted.add(('post-'+key.split('-post-')[-1],dg))
+ready=[d for d in ds if d['mode']=='needs-load' and (d['post'],d['canonical_sha256']) not in attempted]
+blocked=[d for d in ds if d['mode']=='needs-load' and (d['post'],d['canonical_sha256']) in attempted]
+(R/'attempt-blocks.jsonl').write_text(''.join(json.dumps(d)+chr(10) for d in blocked))
 reqs={l.split('\t')[2]:l for p in (Path('/workspaces/kprog-raw/xcensus12/requests.tsv'),R/'requests.tsv') for l in p.read_text().splitlines()}
 for gen in sorted({str(Path(d['current_gen_json']).parent.parent) for d in ready}):
  xs=[d for d in ready if str(Path(d['current_gen_json']).parent.parent)==gen];stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');req=R/f'load-{stamp}.tsv';out=R/f'verdicts-{stamp}';req.write_text(''.join(reqs[d['post']]+'\n' for d in xs));out.mkdir()

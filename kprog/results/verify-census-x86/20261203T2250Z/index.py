@@ -77,6 +77,8 @@ for vd in R.glob('verdicts-*'):
  if not vd.is_dir():continue
  stamp=vd.name.removeprefix('verdicts-');record=js(R/('load-tools-'+stamp+'.json')) or {}
  for v in vd.glob('*.json'):add(RAW/'xcensus12/gen'/v.stem/'trusted_x86.bpf.o',v,str(R),record.get('verify_commit',''))
+resolved_verdicts={d['loader_json'] for d in items.values()}
+unresolved=[d for d in unresolved if d['verdict'] not in resolved_verdicts]
 out=sorted(items.values(),key=lambda d:(d['mtime'],d['object'],d['loader_json']))
 (R/'retained-index.json').write_text(json.dumps(out,indent=2));(R/'unresolved-index.json').write_text(json.dumps(unresolved,indent=2));(R/'baseline.json').write_text(json.dumps(base,indent=2))
 print('pairs',len(out),'requests',len({x['post'] for x in out}),'accepted requests',len({x['post'] for x in out if x['status']=='accepted'}),'unresolved',len(unresolved),'missing utility',sum(not x['verify_commit'] for x in out))

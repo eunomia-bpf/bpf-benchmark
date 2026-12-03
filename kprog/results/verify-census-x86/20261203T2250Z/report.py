@@ -1,7 +1,8 @@
 from pathlib import Path
 from collections import Counter,defaultdict
-import json,csv,subprocess,datetime,hashlib,shutil
+import json,csv,subprocess,datetime,hashlib,shutil,statistics,fcntl,re
 R=Path('/workspaces/kprog-raw/xcensus14');G=Path('/workspaces/kprog-raw/xcensus12');M=Path('/workspaces/repository');O=R/'receipt';O.mkdir(exist_ok=True)
+receipt_lock=(R/'receipt.lock').open('w');fcntl.flock(receipt_lock,fcntl.LOCK_EX)
 def js(p):return json.loads(Path(p).read_text())
 def tsv(name,rows,fields=None):
  fields=fields or list(dict.fromkeys(k for r in rows for k in r))
@@ -22,15 +23,15 @@ p=subprocess.run(['python3','/workspaces/.agent-state/kprog-lanes/coordinator/to
 rows=[];grecords={};vrecords={};ledger=[];equiv=[]
 for b in base:
  post=b['post'];x=dict(prior[post]);x.update(before_2231Z=prior[post]['status'],before_1140Z=b['status'],refresh_state='outside-selected-refusals' if post not in selected else 'pending-generation',refresh_source_commit='',refresh_gen_json='',refresh_B_sha256='',refresh_error='',latest_comparison='')
- cs=by.get(post,[]);accepted=[c for c in cs if c['status']=='accepted' and c['source_commit'] and c['verify_commit']]
+ cs=by.get(post,[]);x['related_task_receipts']=';'.join(sorted({c['receipt'].replace(str(R),'kprog/results/verify-census-x86/20261203T2250Z') for c in cs}));accepted=[c for c in cs if c['status']=='accepted' and c['source_commit'] and c['verify_commit']]
  if accepted:
-  c=accepted[0];ledger.append(dict(app=x['app'],post=post,status='accepted',source_commit=c['source_commit'],verify_commit=c['verify_commit'],gen_json=c['gen_json'],loader_json=c['loader_json'],verifier_log=c['verifier_log'],receipt=c['receipt']))
+  c=accepted[0];ledger.append(dict(app=x['app'],post=post,status='accepted',source_commit=c['source_commit'],verify_commit=c['verify_commit'],gen_json=c['gen_json'],loader_json=c['loader_json'],verifier_log=c['verifier_log'],receipt=c['receipt'].replace(str(R),'kprog/results/verify-census-x86/20261203T2250Z')))
  d=ds.get(post)
  if post in selected and d:
   g=js(d['current_gen_json']);fresh=Path(d['current_gen_json']).is_relative_to(R/'gen');x.update(refresh_source_commit=g['source_commit'],refresh_gen_json=d['current_gen_json'],refresh_B_sha256=d.get('B_sha256',''),latest_comparison=d.get('latest_comparison',''))
   if d['mode']=='retained':
    c=d['retained'];v=js(c['loader_json']);lg=js(c['gen_json']);s=su[c['verifier_log']];assert v['status']==s[0],post
-   own=str(R) in c['receipt'].split(';');x.update(status=v['status'],mode='retained',refresh_state='changed-B-first-load' if own else 'same-B-retained',source_commit=g['source_commit'],source_commit_end=g.get('source_commit_end',''),source_diff=g.get('source_diff',''),gen_json=d['current_gen_json'],B_sha256=d['B_sha256'],canonical_sha256=d['canonical_sha256'],loaded_source_commit=c['source_commit'],loaded_source_diff=lg.get('source_diff',''),loaded_gen_json=c['gen_json'],loaded_B_sha256=hashfile(c['object']),verify_commit=c['verify_commit'],loader_json=c['loader_json'],verifier_log=c['verifier_log'],rc=v['rc'],B=s[1],error=s[2],processed=s[3].removeprefix('processed='),stack=s[4].removeprefix('stack='),task_receipt=c['receipt'])
+   own=str(R) in c['receipt'].split(';');x.update(status=v['status'],mode='retained',refresh_state='changed-B-first-load' if own else 'same-B-retained',source_commit=g['source_commit'],source_commit_end=g.get('source_commit_end',''),source_diff=g.get('source_diff',''),gen_json=d['current_gen_json'],B_sha256=d['B_sha256'],canonical_sha256=d['canonical_sha256'],loaded_source_commit=c['source_commit'],loaded_source_diff=lg.get('source_diff',''),loaded_gen_json=c['gen_json'],loaded_B_sha256=hashfile(c['object']),verify_commit=c['verify_commit'],loader_json=c['loader_json'],verifier_log=c['verifier_log'],rc=v['rc'],B=s[1],error=s[2],processed=s[3].removeprefix('processed='),stack=s[4].removeprefix('stack='),task_receipt=c['receipt'].replace(str(R),'kprog/results/verify-census-x86/20261203T2250Z'))
    equiv.append(dict(post=post,retained=c['object'],generated=str(Path(d['current_gen_json']).parent/'trusted_x86.bpf.o'),canonical_sha256=d['canonical_sha256'],comparison='same',latest_comparison=d.get('latest_comparison','')))
   elif d['mode']=='needs-load':x['refresh_state']='pending-first-load'
   else:x.update(refresh_state='generation-error' if fresh else 'pending-generation',refresh_error=g.get('error',''))
@@ -52,6 +53,8 @@ for r in rows:
 tsv('transitions.tsv',trans)
 lines=['# Source-specific transitions','']
 for label in ('20261202-baseline','20261203T1140Z','20261203T2231Z'):
+ gains=[t for t in trans if t['comparison']==label and t['after']=='accepted' and t['before']!='accepted'];losses=[t for t in trans if t['comparison']==label and t['before']=='accepted' and t['after']!='accepted'];lines.extend([f'{label}: all-status acceptance gains {len(gains)}, losses {len(losses)}.',''])
+ for app in sorted({x['app'] for x in gains}):lines.extend([app+': '+', '.join(x['post']+' ('+x['before']+')' for x in gains if x['app']==app),''])
  for before,after in [('refused','accepted'),('accepted','refused')]:
   xs=[t for t in trans if (t['comparison'],t['before'],t['after'])==(label,before,after)];lines.extend([f'{label}: {before} to {after}: {len(xs)}.',''])
   for app in sorted({x['app'] for x in xs}):lines.extend([app+': '+', '.join(x['post'] for x in xs if x['app']==app),''])
@@ -69,7 +72,7 @@ for folder in (G/'gen',R/'gen'):
 (O/'loader-records.jsonl').write_text(''.join(json.dumps(dict(loader_json=p,record=g),sort_keys=True)+'\n' for p,g in sorted(vrecords.items())))
 for name,states in [('remaining-generation.tsv',('pending-generation','generation-error')),('pending-loads.tsv',('pending-first-load',))]:
  (O/name).write_text(''.join(reqs[x['post']]+'\n' for x in rows if x['refresh_state'] in states))
-for name in ('index.py','enrich.py','index-current.py','refresh.py','refresh-index.py','load-new.py','report.py','retained-index.json','unresolved-index.json','refresh-decisions.jsonl','refresh-counts.json','generate.sh','source-commit.txt','predecessor-source-commit.txt','compiler.sha256','load-attempts.jsonl'):
+for name in ('index.py','enrich.py','index-current.py','refresh.py','refresh-index.py','load-new.py','load-ready.py','post-generation.sh','report.py','retained-index.json','unresolved-index.json','refresh-decisions.jsonl','refresh-counts.json','generate.sh','source-commit.txt','predecessor-source-commit.txt','compiler.sha256','load-attempts.jsonl','worktree-expiry.txt','commit-receipt.sh','generation-start.txt','generation-end.txt','generation.rc','post-generation.rc'):
  if (R/name).is_file():shutil.copyfile(R/name,O/name)
 for pattern in ('load-tools-*.json','vlog-*.tsv'):
  for pth in sorted(R.glob(pattern)):shutil.copyfile(pth,O/pth.name)
@@ -79,13 +82,34 @@ for name in ('load','generation','generation-worker','post-generation'):
  if pth.is_file():
   pid=int(pth.read_text());stat=Path(f'/proc/{pid}/stat');pids[name]=dict(pid=pid,state=stat.read_text().split()[2] if stat.exists() else 'exited')
 stamp=datetime.datetime.now(datetime.timezone.utc);start=R/'generation-start.txt';elapsed=(stamp-datetime.datetime.fromisoformat(start.read_text().strip().replace('Z','+00:00'))).total_seconds() if start.exists() else 0
-remaining=max(0,138-len(newgens));rate=len(newgens)/elapsed if elapsed and newgens else 0;eta=stamp+datetime.timedelta(seconds=remaining/rate) if rate else None
-background=dict(time=stamp.isoformat(),pids=pids,completed_regenerations=len(newgens),regeneration_status=dict(Counter(g['status'] for g in newgens)),remaining_regenerations=remaining,estimated_generation_finish=eta.isoformat() if eta else 'pending duration estimate',estimate_basis='completed requests / wall time; loads follow',generation_source=(R/'source-commit.txt').read_text().strip());(O/'background.json').write_text(json.dumps(background,indent=2)+'\n')
+completed={g['post'] for g in newgens};ratios=defaultdict(list);baseby={b['post']:b for b in base};requestrows=[l.split('	') for l in (R/'requests.tsv').read_text().splitlines()];durations={}
+for row in requestrows:durations[row[2]]=js(baseby[row[2]]['gen_json']).get('seconds',0)
+for g in newgens:
+ old=durations[g['post']]
+ if old and g['status']=='generated':ratios[g['app']].append(g['seconds']/old)
+remaining=max(0,138-len(newgens));projected=sum(durations[row[2]]*(statistics.median(ratios[row[1]]) if ratios[row[1]] else 1) for row in requestrows if row[2] not in completed)/2
+eta=stamp+datetime.timedelta(seconds=projected)
+background=dict(time=stamp.isoformat(),pids=pids,completed_regenerations=len(newgens),regeneration_status=dict(Counter(g['status'] for g in newgens)),remaining_regenerations=remaining,estimated_generation_finish=eta.isoformat() if eta else 'pending duration estimate',estimate_basis='prior per-request generation durations, scaled by observed median duration ratio per application, two workers; loads follow',generation_source=(R/'source-commit.txt').read_text().strip())
+processes=[l.split() for l in subprocess.check_output(['ps','-eo','pid,ppid,rss,stat,etimes,comm'],text=True).splitlines()[1:]]
+worker=pids.get('generation-worker',{}).get('pid',0);active=[]
+for row in processes:
+ if int(row[1])!=worker:continue
+ pid=int(row[0]);cmd=Path(f'/proc/{pid}/cmdline')
+ try:args=cmd.read_bytes().decode(errors='replace').replace(chr(0),' ')
+ except OSError:continue
+ match=re.search(r'post-[A-Za-z0-9]+',args);ids={pid}
+ while True:
+  more={int(x[0]) for x in processes if int(x[1]) in ids}
+  if more<=ids:break
+  ids|=more
+ active.append(dict(post=match.group(0) if match else '',pid=pid,state=row[3],elapsed_seconds=int(row[4]),rss_mib=round(sum(int(x[2]) for x in processes if int(x[0]) in ids)/1024,1),descendants=[dict(pid=int(x[0]),command=x[5],state=x[3]) for x in processes if int(x[0]) in ids]))
+background.update(comparison_snapshot=datetime.datetime.fromtimestamp((R/'refresh-decisions.jsonl').stat().st_mtime,datetime.timezone.utc).isoformat(),active_requests=active,worktree_expiry=(R/'worktree-expiry.txt').read_text().strip())
+(O/'background.json').write_text(json.dumps(background,indent=2)+chr(10))
 newloads=[json.loads(l) for l in (R/'load-attempts.jsonl').read_text().splitlines()];loadstatus=Counter()
 for rec in newloads:
  pth=Path(rec['verdict_dir'])/(rec['key']+'.json')
  loadstatus[js(pth)['status'] if pth.exists() else 'pending-record']+=1
-lines=['# x86 per-program census refresh','',f'Snapshot {stamp.isoformat()}. Generation source: {background["generation_source"]}. Predecessor generated B keep their own source 40a2a9f26fa0c5937e1352c1abcd7f71e82f3fa4. Each row names the generated B source, the loaded B source, the verification utility commit, and its task receipt.','', '| Application | 12-02 accepted | 1140Z accepted | 2231Z accepted | Accepted/loaded | Refresh complete/selected | Pending generation | Pending first load |','|---|---:|---:|---:|---:|---:|---:|---:|']
+lines=['# x86 per-program census refresh','',f'Comparison snapshot {background["comparison_snapshot"]}; process snapshot {stamp.isoformat()}. Generation source: {background["generation_source"]}. Predecessor generated B keep their own source 40a2a9f26fa0c5937e1352c1abcd7f71e82f3fa4. Each row names the generated B source, the loaded B source, the verification utility commit, and its task receipt.','', '| Application | 12-02 accepted | 1140Z accepted | 2231Z accepted | Accepted/loaded | Refresh complete/selected | Pending generation | Pending first load |','|---|---:|---:|---:|---:|---:|---:|---:|']
 for c in counts:lines.append(f'| {c["application"]} | {c["baseline_accepted"]} | {c["before_1140Z_accepted"]} | {c["before_2231Z_accepted"]} | {c["accepted"]}/{c["loaded"]} | {c["refresh_completed"]}/{c["refresh_selected"]} | {c["pending_generation"]} | {c["pending_first_load"]} |')
 lines.extend(['',f'New first-load attempts: {len(newloads)}; outcomes: {dict(loadstatus)}. Every candidate is compared with the newest retained B and all indexed retained B for its request using bsame.py. A matching B keeps its recorded verdict. The append-only canonical attempt ledger prevents a second load. Retained index: {len(idx)} object/verdict pairs; source-specific accepted ledger: {len(ledger)} requests.','', 'This is a source-specific snapshot. Pending refresh rows keep their preceding verdict and its source; refresh_state and refresh_gen_json identify the new attempt separately. task-accepted-ledger.tsv records prior accepted B separately from the new refresh.','', 'Both BCC regressions, post-12BpXc and post-hrK7nx: introduced by 5703027559f9294c387e51a8d321792429d81815; fixed by 9f8266388d7db0ea95c1b0c9b70ae99e2932c2a3. kprog/results/verify-tasks/xcensus6/README.md and points.jsonl retain the bisection and the all-25 BCC fix batch. Their accepted 1140Z verdicts remain recorded.','', 'post-JnVyYp generation cause: the 1140Z attempt at 10bc606d7d8e499568df55f2004dc3906a2ffda0 timed out after 7200.1 seconds. The earlier 0600Z attempt exceeded the configured 4096-byte BPF compiler stack limit in llc-18 packed-MIR emission. These generation records remain in the earlier census receipts. It is outside this refresh of the 202 checker-refused requests.','', 'transitions.md lists gains and losses against 12-02, 1140Z and 2231Z. groups.md lists every first refusal by application. vlog-summary.tsv contains one-line verdict, B index and processed-instruction summaries. generation.jsonl preserves every generation record, including the 138 missing-source failures from the predecessor worktree. loader-records.jsonl preserves each selected loader record. load-tools records identify verification source and before/after hashes. Production changes: zero.'])
 (O/'README.md').write_text('\n'.join(lines)+'\n')
@@ -99,6 +123,10 @@ Exact next step: keep the existing generation dispatcher in /var/tmp/kprog-workt
 
 Worktree was created around 2026-12-03T22:42Z; its 3-hour TTL ends around 2026-12-04T01:42Z. If the generation estimate reaches the TTL, preserve each running request and schedule the unfinished requests in a fresh task worktree; the remaining-generation.tsv in this snapshot is not a live dispatcher queue. Every gen.json and raw log stays on /workspaces. No production changes were made. The BCC regressions and post-JnVyYp generation cause are resolved in the retained records described in README.md.
 '''
+if total['refresh_completed']==202:
+ result=chr(10).join(['# Completed refresh','',f'Snapshot {stamp.isoformat()}: all 202 selected refusals have a newly generated B comparison and a retained or first-load verdict. New first-load outcomes: {dict(loadstatus)}. Source commits and utility identities are in verdicts.tsv. Full application counts are in counts.tsv; transition lists and first errors are in transitions.md and groups.md.','',f'Exact next step: consume this receipt in the coordinator census. The post-generation controller commits this receipt with commit-receipt.sh, then drops the clean xcensus14 worktree. Check completion-commit.log and worktree-cleanup.log under {R}. No production change. The BCC fix and post-JnVyYp generation cause remain linked in README.md.',''])
+else:
+ result += chr(10)+f'The post-generation controller commits its final receipt after a successful report and drops the clean worktree after the push. Check {R}/completion-commit.log and worktree-cleanup.log.'+chr(10)
 (O/'result.md').write_text(result)
 for x in rows:
  assert x['source_commit'] or x['status']=='without-P',x['post']
