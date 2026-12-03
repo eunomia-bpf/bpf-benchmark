@@ -1,0 +1,372 @@
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-7t9BDI.log.gz	refused	B36210	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=8638	stack=400
+Inline source mapping:
+LBB0_4384
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-7t9BDI/cache/.build-d22c68d6c790f44b586fd23bbaabba909bddd64865f57e1f0cb5787b3b119ebf-ips5t2s1/generated/trusted_x86.bpf.c:3908:2
+
+
+Reconstructed C:
+3888: 	X86_SIM_RUN_OP(X86_OP_ALU_MEM_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX(X86_REG_NONE, 0) | X86_MEM_AUX_ALU_OP(X86_ALU_OR)), 395136991234ULL);
+3889: x86_l_11dd:
+3890: 	/* 0x11dd: mov    rax,QWORD PTR [rsp+0x10] */
+3891: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(16ULL))) {
+3892: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);
+3893: 	}
+3894: x86_l_11e2:
+3895: 	/* 0x11e2: lea    rdi,[rax+0x3c] */
+3896: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 60ULL);
+3897: x86_l_11e6:
+3898: 	/* 0x11e6: mov    QWORD PTR [r14+0x44],0x0 */
+3899: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 292057776128ULL);
+3900: x86_l_11ee:
+3901: 	/* 0x11ee: mov    QWORD PTR [r14+0x3c],0x0 */
+3902: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 257698037760ULL);
+3903: x86_l_11f6:
+3904: 	/* 0x11f6: mov    esi,0x10 */
+3905: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 16ULL);
+3906: x86_l_11fb:
+3907: 	/* 0x11fb: call   1200 <trace_ret_register_kprobe+0x1200> */
+3908: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_comm);
+3909: x86_l_1200:
+3910: 	/* 0x1200: test   r13,r13 */
+3911: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_64, 0, 0);
+3912: x86_l_1203:
+Register state and branch window:
+36016: (7b) *(u64 *)(r10 -184) = r6   ; R6=scalar(id=255) R10=fp0 fp-184=scalar(id=255)
+36017: (b7) r6 = 0                    ; R6=0
+36018: (b4) w1 = 0                    ; R1=0
+36019: (18) r2 = 0xffff8d114664a930   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+36021: (79) r2 = *(u64 *)(r2 +16)     ; R2=scalar()
+36022: (79) r3 = *(u64 *)(r10 -16)    ; R3=4096 R10=fp0 fp-16=4096
+36023: (57) r3 &= 3840                ; R3=0
+36024: (15) if r3 == 0x0 goto pc+7    ; R3=0
+36032: (16) if w1 == 0x0 goto pc+4    ; R1=0
+36037: (b4) w7 = 0                    ; R7=0
+36038: (bf) r6 = r2                   ; R2=scalar(id=256) R6=scalar(id=256)
+36039: (79) r3 = *(u64 *)(r10 -200)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+36040: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+36041: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+36042: (b7) r2 = 0                    ; R2=0
+36043: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+36044: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+36045: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+36046: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+36047: (bf) r1 = r6                   ; R1=scalar(id=256) R6=scalar(id=256)
+36048: (07) r1 += 60                  ; R1=scalar(id=256+60)
+36049: (54) w7 &= 255                 ; R7=0
+36050: (56) if w7 != 0x4 goto pc+158          ; R7=0
+36209: (b4) w2 = 16                   ; R2=16
+36210: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 21040 usec
+
+
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5.log.gz	refused	B38779	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=29295	stack=472
+Inline source mapping:
+LBB0_28949
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-34d0a072d835d40e64d29a1b630111bb64ee6e05c9c0d041a085e1612230ccea-tjulz7of/generated/trusted_x86.bpf.c:11625:2
+
+
+Reconstructed C:
+11605: 	X86_SIM_RUN_OP(X86_OP_ALU_MEM_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX(X86_REG_NONE, 0) | X86_MEM_AUX_ALU_OP(X86_ALU_OR)), 395136991234ULL);
+11606: x86_l_3174:
+11607: 	/* 0x3174: mov    rax,QWORD PTR [rsp] */
+11608: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {
+11609: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+11610: 	}
+11611: x86_l_3178:
+11612: 	/* 0x3178: lea    rdi,[rax+0x3c] */
+11613: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 60ULL);
+11614: x86_l_317c:
+11615: 	/* 0x317c: mov    QWORD PTR [r14+0x44],0x0 */
+11616: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 292057776128ULL);
+11617: x86_l_3184:
+11618: 	/* 0x3184: mov    QWORD PTR [r14+0x3c],0x0 */
+11619: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 257698037760ULL);
+11620: x86_l_318c:
+11621: 	/* 0x318c: mov    esi,0x10 */
+11622: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 16ULL);
+11623: x86_l_3191:
+11624: 	/* 0x3191: call   3196 <trace_set_fs_pwd+0x3196> */
+11625: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_comm);
+11626: x86_l_3196:
+11627: 	/* 0x3196: test   rbp,rbp */
+11628: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBP, X86_RBP, X86_WIDTH_64, 0, 0);
+11629: x86_l_3199:
+Register state and branch window:
+38588: (47) r2 |= 2                   ; R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+38589: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+38590: (b7) r6 = 0                    ; R6=0
+38591: (b4) w1 = 0                    ; R1=0
+38592: (18) r2 = 0xffff8d1146de2530   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+38594: (79) r2 = *(u64 *)(r2 +0)      ; R2=scalar()
+38595: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+38596: (57) r3 &= 15                  ; R3=0
+38597: (15) if r3 == 0x0 goto pc+6    ; R3=0
+38604: (16) if w1 == 0x0 goto pc+4    ; R1=0
+38609: (b4) w7 = 0                    ; R7=0
+38610: (bf) r6 = r2                   ; R2=scalar(id=217) R6=scalar(id=217)
+38611: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+38612: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+38613: (b7) r2 = 0                    ; R2=0
+38614: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+38615: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+38616: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+38617: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+38618: (bf) r1 = r6                   ; R1=scalar(id=217) R6=scalar(id=217)
+38619: (07) r1 += 60                  ; R1=scalar(id=217+60)
+38620: (54) w7 &= 255                 ; R7=0
+38621: (56) if w7 != 0x4 goto pc+156          ; R7=0
+38778: (b4) w2 = 16                   ; R2=16
+38779: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 45085 usec
+
+
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-GJJQGA.log.gz	refused	B34145	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=8263	stack=392
+Inline source mapping:
+LBB0_3512
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-GJJQGA/cache/.build-3958e6131e9f9a4be8d87cc2037978decc4ec337199010f2f0a9be2fe25e4055-kpqlu4o9/generated/trusted_x86.bpf.c:3751:2
+
+
+Reconstructed C:
+3731: 	X86_SIM_RUN_OP(X86_OP_ALU_MEM_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX(X86_REG_NONE, 0) | X86_MEM_AUX_ALU_OP(X86_ALU_OR)), 395136991234ULL);
+3732: x86_l_1119:
+3733: 	/* 0x1119: mov    rax,QWORD PTR [rsp+0x8] */
+3734: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {
+3735: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+3736: 	}
+3737: x86_l_111e:
+3738: 	/* 0x111e: lea    rdi,[rax+0x3c] */
+3739: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 60ULL);
+3740: x86_l_1122:
+3741: 	/* 0x1122: mov    QWORD PTR [r14+0x44],0x0 */
+3742: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 292057776128ULL);
+3743: x86_l_112a:
+3744: 	/* 0x112a: mov    QWORD PTR [r14+0x3c],0x0 */
+3745: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 257698037760ULL);
+3746: x86_l_1132:
+3747: 	/* 0x1132: mov    esi,0x10 */
+3748: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 16ULL);
+3749: x86_l_1137:
+3750: 	/* 0x1137: call   113c <trace_ret_kallsyms_lookup_name+0x113c> */
+3751: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_comm);
+3752: x86_l_113c:
+3753: 	/* 0x113c: test   r13,r13 */
+3754: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_64, 0, 0);
+3755: x86_l_113f:
+Register state and branch window:
+33951: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+33952: (b7) r6 = 0                    ; R6=0
+33953: (b4) w1 = 0                    ; R1=0
+33954: (18) r2 = 0xffff8d1146de3d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+33956: (79) r2 = *(u64 *)(r2 +8)      ; R2=scalar()
+33957: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+33958: (57) r3 &= 240                 ; R3=0
+33959: (15) if r3 == 0x0 goto pc+7    ; R3=0
+33967: (16) if w1 == 0x0 goto pc+4    ; R1=0
+33972: (b4) w7 = 0                    ; R7=0
+33973: (bf) r6 = r2                   ; R2=scalar(id=224) R6=scalar(id=224)
+33974: (79) r3 = *(u64 *)(r10 -208)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536)
+33975: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+33976: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+33977: (b7) r2 = 0                    ; R2=0
+33978: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+33979: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+33980: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+33981: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+33982: (bf) r1 = r6                   ; R1=scalar(id=224) R6=scalar(id=224)
+33983: (07) r1 += 60                  ; R1=scalar(id=224+60)
+33984: (54) w7 &= 255                 ; R7=0
+33985: (56) if w7 != 0x4 goto pc+158          ; R7=0
+34144: (b4) w2 = 16                   ; R2=16
+34145: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 16770 usec
+
+
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ.log.gz	refused	B144975	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=25863	stack=360
+Inline source mapping:
+LBB0_45936
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ/cache/.build-114454696868b389c80c0c5357505de7bc1ece788b9dcaaa36310a2d84be7598-e1c8c6iu/generated/trusted_x86.bpf.c:10340:2
+
+
+Reconstructed C:
+10320: x86_l_2bbf:
+10321: 	/* 0x2bbf: lea    rdi,[rax+rcx*1] */
+10322: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);
+10323: x86_l_2bc3:
+10324: 	/* 0x2bc3: add    rdi,0x8e */
+10325: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 142ULL);
+10326: x86_l_2bca:
+10327: 	/* 0x2bca: test   r12,r12 */
+10328: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R12, X86_R12, X86_WIDTH_64, 0, 0);
+10329: x86_l_2bcd:
+10330: 	/* 0x2bcd: js     2c23 <trace_security_sb_mount+0x2c23> */
+10331: 	X86_SIM_X86_JCC(X86_CC_S, 0x2bcd, 0x2c23, x86_l_2c23);
+10332: x86_l_2bcf:
+10333: 	/* 0x2bcf: mov    esi,0x1000 */
+10334: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 4096ULL);
+10335: x86_l_2bd4:
+10336: 	/* 0x2bd4: mov    rdx,r12 */
+10337: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R12, X86_WIDTH_64, 0, 0);
+10338: x86_l_2bd7:
+10339: 	/* 0x2bd7: call   2bdc <trace_security_sb_mount+0x2bdc> */
+10340: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user_str);
+10341: x86_l_2bdc:
+10342: 	/* 0x2bdc: mov    rcx,rax */
+10343: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_64, 0, 0);
+10344: x86_l_2bdf:
+Register state and branch window:
+144941: (bc) w3 = w1                  ; R1=0 R3=0
+144942: (04) w3 += -1                 ; R3=0xffffffff
+144943: (a6) if w3 < 0x4 goto pc+1    ; R3=0xffffffff
+144944: (56) if w1 != 0x6 goto pc+1222        ; R1=0
+146167: (b4) w5 = 0                   ; R5=0
+146168: (bf) r8 = r2                  ; R2=scalar(id=290) R8=scalar(id=290)
+146169: (05) goto pc-1225
+144945: (61) r2 = *(u32 *)(r10 -280)          ; R2=0 R10=fp0 fp-280=????0
+144946: (54) w2 &= 255                ; R2=0
+144947: (79) r1 = *(u64 *)(r10 -224)          ; R1=scalar(id=291) R10=fp0 fp-224=scalar(id=291)
+144948: (56) if w2 != 0x4 goto pc+3   ; R2=0
+144952: (bf) r2 = r8                  ; R2=scalar(id=290) R8=scalar(id=290)
+144953: (07) r2 += 142                ; R2=scalar(id=290+142)
+144954: (7b) *(u64 *)(r10 -216) = r2          ; R2=scalar(id=292) R10=fp0 fp-216=scalar(id=292)
+144955: (c5) if r1 s< 0x0 goto pc+152         ; R1=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-224=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144956: (54) w5 &= 255                ; R5=0
+144957: (56) if w5 != 0x4 goto pc+6   ; R5=0
+144964: (61) r1 = *(u32 *)(r10 -280)          ; R1=0 R10=fp0 fp-280=????0
+144965: (54) w1 &= 255                ; R1=0
+144966: (79) r2 = *(u64 *)(r10 -224)          ; R2=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R10=fp0 fp-224=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144967: (bf) r3 = r2                  ; R2=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R3=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144968: (56) if w1 != 0x4 goto pc+4   ; R1=0
+144973: (79) r1 = *(u64 *)(r10 -216)          ; R1=scalar(id=292) R10=fp0 fp-216=scalar(id=292)
+144974: (b7) r2 = 4096                ; R2=4096
+144975: (85) call bpf_probe_read_user_str#114
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 57251 usec
+
+
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo.log.gz	refused	B64425	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=25635	stack=440
+Inline source mapping:
+LBB0_7433
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo/cache/.build-2c6d1583722481d7d411b1a1a462c6f5e106ce9fca344af2958ed39d4f1e2ebf-5g3uk9p8/generated/trusted_x86.bpf.c:5042:2
+
+
+Reconstructed C:
+5022: 	X86_SIM_RUN_OP(X86_OP_ALU_MEM_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX(X86_REG_NONE, 0) | X86_MEM_AUX_ALU_OP(X86_ALU_OR)), 395136991234ULL);
+5023: x86_l_15da:
+5024: 	/* 0x15da: mov    rax,QWORD PTR [rsp+0x8] */
+5025: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {
+5026: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+5027: 	}
+5028: x86_l_15df:
+5029: 	/* 0x15df: lea    rdi,[rax+0x3c] */
+5030: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 60ULL);
+5031: x86_l_15e3:
+5032: 	/* 0x15e3: mov    QWORD PTR [r14+0x44],0x0 */
+5033: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 292057776128ULL);
+5034: x86_l_15eb:
+5035: 	/* 0x15eb: mov    QWORD PTR [r14+0x3c],0x0 */
+5036: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 257698037760ULL);
+5037: x86_l_15f3:
+5038: 	/* 0x15f3: mov    esi,0x10 */
+5039: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 16ULL);
+5040: x86_l_15f8:
+5041: 	/* 0x15f8: call   15fd <trace_security_inode_unlink+0x15fd> */
+5042: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_comm);
+5043: x86_l_15fd:
+5044: 	/* 0x15fd: test   rbp,rbp */
+5045: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBP, X86_RBP, X86_WIDTH_64, 0, 0);
+5046: x86_l_1600:
+Register state and branch window:
+64206: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+64207: (b7) r6 = 0                    ; R6=0
+64208: (b4) w1 = 0                    ; R1=0
+64209: (18) r2 = 0xffff8d1146cacd30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=264)
+64211: (79) r2 = *(u64 *)(r2 +8)      ; R2=scalar()
+64212: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+64213: (57) r3 &= 240                 ; R3=0
+64214: (15) if r3 == 0x0 goto pc+7    ; R3=0
+64222: (16) if w1 == 0x0 goto pc+4    ; R1=0
+64227: (b4) w7 = 0                    ; R7=0
+64228: (bf) r6 = r2                   ; R2=scalar(id=229) R6=scalar(id=229)
+64229: (79) r3 = *(u64 *)(r10 -224)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536)
+64230: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+64231: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+64232: (b7) r2 = 0                    ; R2=0
+64233: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+64234: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+64235: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+64236: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+64237: (bf) r1 = r6                   ; R1=scalar(id=229) R6=scalar(id=229)
+64238: (07) r1 += 60                  ; R1=scalar(id=229+60)
+64239: (54) w7 &= 255                 ; R7=0
+64240: (56) if w7 != 0x4 goto pc+183          ; R7=0
+64424: (b4) w2 = 16                   ; R2=16
+64425: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 36620 usec
+
+
+/workspaces/kprog-raw/xhelparg4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl.log.gz	refused	B35155	R3 invalid mem access 'scalar'	processed=32867	stack=416
+Inline source mapping:
+kprog_x86_mem_store
+/var/tmp/kprog-worktrees/kprog-xhelparg4/kprog/x86/../formal/generated/x86_mem_access.h:93:9
+LBB0_3623
+/var/tmp/kprog-tmp/xhelparg4/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl/cache/.build-6c7baf648d32a2c3b47f8f2e3651a85a7d9c6e119e1ff871f772ec0530c0a55e-82l_9hmk/generated/trusted_x86.bpf.c:3680:2
+
+
+Reconstructed C:
+3660: 	X86_SIM_X86_JCC(X86_CC_NS, 0xfb3, 0x103b, x86_l_103b);
+3661: x86_l_fb9:
+3662: 	/* 0xfb9: xor    ecx,ecx */
+3663: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);
+3664: x86_l_fbb:
+3665: 	/* 0xfbb: cmp    rcx,0xfff */
+3666: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, 0, 4095ULL);
+3667: x86_l_fc2:
+3668: 	/* 0xfc2: je     1074 <trace___debugfs_create_file+0x1074> */
+3669: 	X86_SIM_X86_JCC(X86_CC_E, 0xfc2, 0x1074, x86_l_1074);
+3670: x86_l_fc8:
+3671: 	/* 0xfc8: lea    rax,[rcx+0x1] */
+3672: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 1ULL);
+3673: x86_l_fcc:
+3674: 	/* 0xfcc: movzx  edx,BYTE PTR [rbx+rcx*1] */
+3675: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {
+3676: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);
+3677: 	}
+3678: x86_l_fd0:
+3679: 	/* 0xfd0: mov    BYTE PTR [rdi+rcx*1],dl */
+3680: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_8, X86_MEM_AUX(X86_RCX, 0), 0ULL);
+3681: x86_l_fd3:
+3682: 	/* 0xfd3: mov    rcx,rax */
+3683: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_64, 0, 0);
+3684: x86_l_fd6:
+Register state and branch window:
+35128: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35129: (7a) *(u64 *)(r10 -136) = 0    ; R10=fp0 fp-136=0
+35130: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35131: (5f) r3 &= r6                  ; R3=0 R6=0xffffff0fffffffff
+35132: (79) r6 = *(u64 *)(r10 -176)   ; R6=scalar(id=220) R10=fp0 fp-176=scalar(id=220)
+35133: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35134: (7a) *(u64 *)(r10 -144) = 0    ; R10=fp0 fp-144=0
+35135: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35136: (18) r4 = 0xfffff0ffffffffff   ; R4=0xfffff0ffffffffff
+35138: (5f) r3 &= r4                  ; R3=0 R4=0xfffff0ffffffffff
+35139: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35140: (7a) *(u64 *)(r10 -152) = 0    ; R10=fp0 fp-152=0
+35141: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35142: (18) r4 = 0xffff0fffffffffff   ; R4=0xffff0fffffffffff
+35144: (5f) r3 &= r4                  ; R3=0 R4=0xffff0fffffffffff
+35145: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35146: (7a) *(u64 *)(r10 -160) = 0    ; R10=fp0 fp-160=0
+35147: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35148: (18) r4 = 0xfff0ffffffffffff   ; R4=0xfff0ffffffffffff
+35150: (5f) r3 &= r4                  ; R3=0 R4=0xfff0ffffffffffff
+35151: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35152: (7a) *(u64 *)(r10 -168) = 0    ; R10=fp0 fp-168=0
+35153: (bf) r3 = r9                   ; R3=0 R9=0
+35154: (0f) r3 += r2                  ; R2=scalar(id=221) R3=scalar()
+35155: (73) *(u8 *)(r3 +0) = r1
+R3 invalid mem access 'scalar'
+verification time 41733 usec
