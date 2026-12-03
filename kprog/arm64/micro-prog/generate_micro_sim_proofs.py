@@ -701,7 +701,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
         read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
                         if None in stack_reads or i * 8 - stack_bias in stack_reads}
-        cells = color_stack_words(stack_accesses, read_offsets)
+        stack_live_after = {}
+        cells = color_stack_words(stack_accesses, read_offsets, stack_live_after)
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
@@ -820,13 +821,21 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                                   targets_by_addr.get(insn.addr),
                                   rodata_idents, reloc_idents)
             if uses_stack:
-                # Fused operations keep the union of their native read sets.
+                # Keep auxiliary stores only for values used by this operation or its successors.
+                covered = {insn.addr} | (fused - already_fused)
                 reads = set().union(*(stack_accesses.get(pc, dict(reads={None}))['reads']
-                                      for pc in {insn.addr} | (fused - already_fused)))
-                bindings = " ".join(f"M({(off + stack_bias) // 8},{cell})"
-                                    for off, cell in cells.items() if None in reads or off in reads)
-                lines[start:start] = ["#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
-                                     "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) " + bindings]
+                                      for pc in covered))
+                live_reads = read_offsets if None in reads else reads
+                writes = set().union(*((stack_live_after.get(pc, read_offsets) | live_reads) &
+                    (read_offsets if None in (at := stack_accesses.get(pc, dict(writes={None}))['writes']) else at)
+                    for pc in covered))
+                bindings = []
+                for operation, offsets in [('READ', reads), ('WRITE', writes)]:
+                    binding = f"ARM64_SIM_STACK_POINTER_{operation}_BINDINGS"
+                    selected = " ".join(f"M({(off + stack_bias) // 8},{cell})"
+                                        for off, cell in cells.items() if None in offsets or off in offsets)
+                    bindings.extend([f"#undef {binding}", f"#define {binding}(M) " + selected])
+                lines[start:start] = bindings
     if linked_exit:
         lines.extend([
             "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, ARM64_SIM_L_READ_REG(ARM64_X7), ARM64_WIDTH_64);",

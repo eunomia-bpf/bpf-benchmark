@@ -234,7 +234,7 @@ def compact_mir_debug(text):
                    else remap(line) + '\n' for line in text.splitlines())
 
 
-def color_stack_words(accesses, words):
+def color_stack_words(accesses, words, live_after=None):
     """Share auxiliary cells only when their native values cannot overlap.
 
     Each possible write conflicts with every value live across that write and
@@ -271,6 +271,9 @@ def color_stack_words(accesses, words):
             for parent in parents[pc] - queued:
                 queue.append(parent)
                 queued.add(parent)
+    if live_after is not None:
+        live_after.update({pc: {word for word in words if live & bits[word]}
+                           for pc, live in after.items()})
     neighbors = [0] * len(words)
     def connect(left, right):
         while left:
