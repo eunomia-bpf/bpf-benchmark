@@ -1,0 +1,139 @@
+{
+  "before_head": "e5631e2336a148609390cc391f9228d88967ea61",
+  "proof_commits": [
+    "073882d436ce85a5afe0d08e9471442b9ff4d7d2"
+  ],
+  "proof_lines": {
+    "added": 15,
+    "removed": 7
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "rax-prefix-v2": {
+      "start_head": "e5631e2336a148609390cc391f9228d88967ea61",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean": "ca829e31e41f1bb60f805c6085f6ab06422274794f954eb3c4edbf1d8ece6467"
+      },
+      "source_patch_sha256": "606268a00c819255228898fef65002beb698a8553d132ff42281ce993f3da638",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal46/lean/KProgFormal/ClightRefinement/X86ProducerRaxPrefix.olean",
+        "KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1887274,
+      "memory_cutoff": false,
+      "seconds": 3.427992105484009,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "e5631e2336a148609390cc391f9228d88967ea61"
+    },
+    "closure": {
+      "start_head": "ef18a4ecbe4f2530d0402eec03232916e7229f73",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/results/m5-producer-rax-prefix-tagword-20261203/PublicQueries.lean": "9511c67af77696a3702796a90247b6e23ce05cd643d4cbd47ffe1206581ad229"
+      },
+      "source_patch_sha256": "606268a00c819255228898fef65002beb698a8553d132ff42281ce993f3da638",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/repository/kprog/formal/results/m5-producer-rax-prefix-tagword-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1788522,
+      "memory_cutoff": false,
+      "seconds": 2.5689234733581543,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "ef18a4ecbe4f2530d0402eec03232916e7229f73"
+    }
+  },
+  "closure_query_count": 43,
+  "fresh_query_count": 1,
+  "retained_query_count": 42,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "Producer RAX prefix shared-tagword migration",
+  "build_overlay": "/var/tmp/kprog-tmp/formal46/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal45/lean",
+  "diff_review": "One proof module, +15/-7; production +0/-0. The RAX prefix consumes the current seven-ghost/nineteen-local contract and composes the entry Star directly. The shared tag-word Mint64 zero read at source row eight survives the actual provider frame and RAX stores through allocated-block separation. Existing outputs remain and no premise or axiom is added.",
+  "boundary": "This focused step compiles X86ProducerRaxPrefix from source. One axiom query checks its freshly built from_call theorem; forty-two queries use retained dependency artifacts. The GPR prefix, full dependency scan including the 353 previously blocked modules, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Start from KProgFormal/ClightRefinement/X86ProducerGprPrefix.lean and its imported X86ProducerGprChain/GprStage/GprExecute/GprPair/GprSites modules. Consume the added tagWord tuple member from X86ProducerInitialPrefix.from_call, migrate Fin 12 ghosts to Fin 7 and Fin 24 local rows to Fin 19, compose entryRun directly rather than entryRun.sound, and preserve the source-row-eight shared word through result.outside. Rebuild those dependencies from source to expose actual AST-loop changes before claiming the GPR prefix. Use this receipt run.py and /var/tmp/kprog-tmp/formal46/lean (retained formal45 overlay); unlink only each output olean symlink before compiling its current source. Then continue the full dependency scan and 1,317-query suite.",
+  "external_blockers": [],
+  "failed_attempts": "First compile stopped before elaboration because the new module root lacked dependency symlinks. The formal45 build-artifact overlay was linked into formal46; rax-prefix-v2 and closure pass. Both attempts and patches are retained."
+}
