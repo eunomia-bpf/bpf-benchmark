@@ -55,10 +55,12 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
     _Pragma("unroll") \
     for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
 #endif
-/* An invalidated fact no longer needs a pointer representative. Clearing
- * both fields ends its compiler lifetime without touching native bytes. */
+/* A scalar-tagged cell already has a zero representative: initialization,
+ * save and invalidation maintain that invariant. End a live fact's lifetime
+ * once, without repeating private volatile stores for an absent fact. */
 #define X86_SIM_L_SV_CLEAR_ONE(I) \
-    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
+    do { if (X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR) { \
+        X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } } while(0);
 #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
 /* The touched cells come from two scalars per site: the cell holding the
  * first byte (index >> 3) and the end of the range. Each cell then compares
