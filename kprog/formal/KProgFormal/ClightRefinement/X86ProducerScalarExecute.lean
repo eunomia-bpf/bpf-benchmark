@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarStore
 import KProgFormal.ClightRefinement.X86ProducerScalarValue
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarExecute
 open X86ProducerScalarSource
 open X86ProducerHeaderSource (producer)
@@ -21,7 +23,7 @@ private theorem mapping : ∀ i : Fin 8,
 /-- The intervening actual native-base zero assignment is executed, rather
 than jumping from the GPR prefix to flags. -/
 theorem initial_zero (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (base : SourceLocal ge.genv_cenv before 14)
+    (base : SourceLocal ge.genv_cenv before 9)
     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
     ∃ after, InternalRun ge 3
       (.State producer X86ProducerGprChain.following k (allocation ge.genv_cenv before).1 le memory)

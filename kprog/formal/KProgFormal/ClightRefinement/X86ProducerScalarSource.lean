@@ -1,10 +1,21 @@
 import KProgFormal.ClightRefinement.X86ProducerGprPrefix
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarSource
 open X86ProducerHeaderSource (localName localType)
 
-def start : CC.Stmt := X86_program_profile_bpf.s_x86_program_profile_x86_sim_xdp_30
-def initialBaseZero : CC.Stmt := X86_program_profile_bpf.s_x86_program_profile_x86_sim_xdp_19
+private def initialParts : CC.Stmt × CC.Stmt := by
+  run_tac do
+    let body ← Lean.Elab.Term.elabTerm (← `(X86ProducerGprChain.following)) none
+    let body ← Lean.Meta.withTransparency .all (Lean.Meta.whnf body)
+    unless body.isAppOfArity ``CC.Stmt.Ssequence 2 do
+      throwError "original post-GPR scalar initialization changed"
+    Lean.Elab.Tactic.closeMainGoal `original_x86_scalar_start
+      (← Lean.Meta.mkAppM ``Prod.mk #[body.getAppArgs[0]!, body.getAppArgs[1]!])
+
+def initialBaseZero : CC.Stmt := initialParts.1
+def start : CC.Stmt := initialParts.2
 
 structure Site where
   whole : CC.Stmt
@@ -33,7 +44,7 @@ private def sites : List Site := by
       (← Lean.Meta.mkListLit (Lean.mkConst ``Site) rows.toList)
 
 def site (i : Fin 8) : Site := sites[i.val]'(by have size : sites.length = 8 := rfl; rw [size]; exact i.isLt)
-def row (i : Fin 8) : Fin 24 := ⟨15 + i.val, by omega⟩
+def row (i : Fin 8) : Fin 19 := ⟨10 + i.val, by omega⟩
 def chunk (i : Fin 8) : CC.Chunk := if i.val < 6 then .Mint8unsigned else .Mint64
 def rhs (i : Fin 8) : CC.Expr := if i.val < 6 then
   .Ebinop .Oand (.Etempvar (site i).resultName CC.tulong) (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tulong

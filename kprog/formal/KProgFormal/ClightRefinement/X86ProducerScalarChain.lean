@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarStage
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarChain
 open X86ProducerScalarSource
 open X86ProducerScalarStage (Locals)
@@ -12,7 +14,7 @@ def Outside {before : CC.Mem} (objects : Locals before) (cache : SourceLocal ge.
   b ≠ cache.block ∧ ∀ i, b ≠ (objects i).block
 
 private theorem names : (∀ i j : Fin 8, i ≠ j → localName (row i) ≠ localName (row j)) ∧
-    (∀ i : Fin 8, localName (row i) ≠ localName (1 : Fin 24)) := by decide +kernel
+    (∀ i : Fin 8, localName (row i) ≠ localName (1 : Fin 19)) := by decide +kernel
 
 structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (count : Nat) where

@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarExecute
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarStage
 open X86ProducerScalarSource
 open X86ProducerHeaderLocals (SourceLocal)

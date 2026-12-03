@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarChain
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarInitialize
 open X86ProducerScalarSource
 open X86ProducerScalarStage (Locals)
@@ -9,11 +11,11 @@ open X86ProducerCacheAllocation (allocation)
 open X86ProducerLayout (ge)
 
 def Outside {before : CC.Mem} (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1)
-    (base : SourceLocal ge.genv_cenv before 14) (b : CC.Block) : Prop :=
+    (base : SourceLocal ge.genv_cenv before 9) (b : CC.Block) : Prop :=
   b ≠ base.block ∧ X86ProducerScalarChain.Outside objects cache b
 
 structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 14) where
+    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 9) where
   after : CC.Mem
   output : CC.TempEnv
   trace : CC.Trace
@@ -32,7 +34,7 @@ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
 compose at the original post-GPR boundary. Existing provider ABI is explicit;
 all external effects are represented by genuine source execution and traces. -/
 theorem initialized (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 14)
+    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 9)
     (inputs : X86ProducerRaxPrefix.Inputs before)
     (access : memory.access = (allocation ge.genv_cenv before).2.access)
     (frontier : memory.nextblock = (allocation ge.genv_cenv before).2.nextblock) :
@@ -44,8 +46,8 @@ theorem initialized (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
   have secondRun : CC.Star (CC.Step2 ge)
       (.State producer start k (allocation ge.genv_cenv before).1 le middle) second.trace
       (.State producer following k (allocation ge.genv_cenv before).1 second.output second.after) := second.run
-  have names : (localName (14 : Fin 24) ≠ localName (1 : Fin 24)) ∧
-      (∀ i : Fin 8, localName (14 : Fin 24) ≠ localName (row i)) := by decide +kernel
+  have names : (localName (9 : Fin 19) ≠ localName (1 : Fin 19)) ∧
+      (∀ i : Fin 8, localName (9 : Fin 19) ≠ localName (row i)) := by decide +kernel
   have baseOutside : X86ProducerScalarChain.Outside objects cache base.block :=
     ⟨X86ProducerGprStage.local_separate before base cache names.1,
       fun i => X86ProducerGprStage.local_separate before base (objects i) (names.2 i)⟩

@@ -1,12 +1,14 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarSource
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerScalarStore
 open X86ProducerHeaderSource (producer localName localType)
 open X86ProducerHeaderLocals (SourceLocal)
 open X86ProducerCacheAllocation (allocation)
 open X86ProducerLayout (ge)
 
-def row (i : Fin 10) : Fin 24 := ⟨14 + i.val, by omega⟩
+def row (i : Fin 10) : Fin 19 := ⟨9 + i.val, by omega⟩
 def chunk (i : Fin 10) : CC.Chunk := if 1 ≤ i.val ∧ i.val ≤ 6 then .Mint8unsigned else .Mint64
 
 private theorem type_size : ∀ i : Fin 10, CC.sizeof ge.genv_cenv (localType (row i)) = CC.sizeChunk (chunk i) := by decide +kernel
