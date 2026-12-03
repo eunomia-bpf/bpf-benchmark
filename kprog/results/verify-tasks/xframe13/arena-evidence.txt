@@ -1,0 +1,14 @@
+Source: /workspaces/repository/kprog/x86/x86_sim_local_bpf.h
+166: union x86_sim_stack_mem {
+167: 	__u8 b[X86_SIM_STACK_BYTES];
+168: 	__u16 w[(X86_SIM_STACK_BYTES + 1U) / 2U];
+169: 	__u32 d[(X86_SIM_STACK_BYTES + 3U) / 4U];
+170: 	__u64 q[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
+171: };
+172: 
+173: #if defined(__bpf__) && !defined(X86_SIM_USE_STATE_STRUCT)
+174: /* B is checked, not executed. Its private byte arena has unknown map-value
+175:  * contents; pointer representatives remain in verifier-tracked local cells. */
+176: static union x86_sim_stack_mem __x86_sim_stack_arena SEC(".bss.kprog_stack");
+177: #endif
+178: 

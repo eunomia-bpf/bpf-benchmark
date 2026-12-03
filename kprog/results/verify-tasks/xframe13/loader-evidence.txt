@@ -1,0 +1,68 @@
+Source: /var/tmp/kprog-worktrees/kprog-xframe13/kprog/libnativeloader/src/native_loader_trusted.cpp
+2741:                 Elf_Scn *data_scn = elf_getscn(elf.get(), symbol.st_shndx);
+2742:                 if (!data_scn || !gelf_getshdr(data_scn, &data_section))
+2743:                     fail("read defined source proof data section");
+2744:                 size_t names = 0;
+2745:                 if (elf_getshdrstrndx(elf.get(), &names)) fail("read proof section names");
+2746:                 const char *data_name = elf_strptr(elf.get(), names, data_section.sh_name);
+2747:                 const bool scratch = data_name && !std::strcmp(data_name, ".bss.kprog_stack");
+2748:                 if (data_section.sh_type != (scratch ? SHT_NOBITS : SHT_PROGBITS) ||
+2749:                     (data_section.sh_flags & (SHF_ALLOC | SHF_WRITE | SHF_EXECINSTR)) !=
+2750:                         (scratch ? SHF_ALLOC | SHF_WRITE : SHF_ALLOC))
+2751:                     fail("defined source proof relocation is not readonly data or private stack scratch");
+2752:                 bpf_map *data_map = nullptr, *candidate;
+2753:                 btf *types = bpf_object__btf(object);
+2754:                 if (!types) fail("readonly source proof lacks BTF");
+2755:                 bpf_object__for_each_map(candidate, object) {
+2756:                     const auto *type = btf__type_by_id(types, bpf_map__btf_value_type_id(candidate));
+2757:                     if (!type || btf_kind(type) != BTF_KIND_DATASEC) continue;
+2758:                     const char *map_section = btf__name_by_offset(types, type->name_off);
+2759:                     if (!data_name || !map_section || std::strcmp(data_name, map_section)) continue;
+2760:                     if (data_map) fail("ambiguous readonly proof section");
+2761:                     data_map = candidate;
+2762:                 }
+2763:                 if (!data_map || !bpf_map__is_internal(data_map) ||
+2764:                     !!(bpf_map__map_flags(data_map) & BPF_F_RDONLY_PROG) != !scratch ||
+2765:                     bpf_map__type(data_map) != BPF_MAP_TYPE_ARRAY ||
+2766:                     bpf_map__key_size(data_map) != sizeof(uint32_t) || bpf_map__max_entries(data_map) != 1)
+2767:                     fail("defined proof relocation lacks a readonly single-value map");
+2768:                 if (!data_fds.contains(symbol.st_shndx)) {
+2769:                     size_t length = 0;
+2770:                     const void *initial = bpf_map__initial_value(data_map, &length);
+2771:                     if ((!scratch && !initial) || length != data_section.sh_size || length != bpf_map__value_size(data_map))
+2772:                         fail("readonly proof map extent differs from ELF section");
+2773:                     if (btf__fd(types) < 0) {
+2774:                         const int err = btf__load_into_kernel(types);
+2775:                         if (err) fail("load readonly proof BTF: " + libbpf_error_string(err));
+2776:                     }
+2777:                     bpf_map_create_opts opts{}; opts.sz = sizeof(opts);
+2778:                     opts.map_flags = bpf_map__map_flags(data_map); opts.btf_fd = btf__fd(types);
+2779:                     opts.btf_key_type_id = bpf_map__btf_key_type_id(data_map);
+2780:                     opts.btf_value_type_id = bpf_map__btf_value_type_id(data_map);
+2781:                     auto fd = std::make_unique<ScopedFd>(bpf_map_create(BPF_MAP_TYPE_ARRAY,
+2782:                         bpf_map__name(data_map), sizeof(uint32_t), length, 1, &opts));
+2783:                     if (fd->get() < 0) fail("create readonly source proof map: " + std::string(std::strerror(errno)));
+2784:                     const uint32_t key = 0;
+2785:                     if (!scratch && (bpf_map_update_elem(fd->get(), &key, initial, BPF_ANY) || bpf_map_freeze(fd->get())))
+2786:                         fail("initialize readonly source proof map: " + std::string(std::strerror(errno)));
+2787:                     data_fds.emplace(symbol.st_shndx, fd->get()); pins.push_back(std::move(fd));
+2788:                 }
+2789:                 bpf_insn &low = proof[offset / sizeof(bpf_insn)], &high = proof[offset / sizeof(bpf_insn) + 1];
+2790:                 if (low.code != (BPF_LD | BPF_DW | BPF_IMM) || low.src_reg || low.off ||
+2791:                     high.code || high.dst_reg || high.src_reg || high.off || relocation.r_addend < 0 ||
+2792:                     symbol.st_value < data_section.sh_addr)
+2793:                     fail("invalid readonly source proof load");
+2794:                 const uint64_t immediate = static_cast<uint32_t>(low.imm) |
+2795:                     (static_cast<uint64_t>(static_cast<uint32_t>(high.imm)) << 32);
+2796:                 const uint64_t symbol_offset = symbol.st_value - data_section.sh_addr;
+2797:                 if (symbol_offset >= data_section.sh_size ||
+2798:                     static_cast<uint64_t>(relocation.r_addend) >= data_section.sh_size - symbol_offset ||
+2799:                     immediate >= data_section.sh_size - symbol_offset - relocation.r_addend)
+2800:                     fail("readonly source proof load exceeds ELF object");
+2801:                 low.src_reg = BPF_PSEUDO_MAP_VALUE;
+2802:                 low.imm = data_fds.at(symbol.st_shndx);
+2803:                 high.imm = static_cast<int32_t>(symbol_offset + relocation.r_addend + immediate);
+2804:                 continue;
+2805:             }
+2806:             const auto binding = std::find_if(trusted.begin(), trusted.end(),
+2807:                 [&](const auto &item) { return name && item.native_symbol == name; });
