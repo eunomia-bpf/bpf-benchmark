@@ -1,0 +1,55 @@
+{
+  "task": "aptradd13",
+  "action": "Read retained checker traces and object debug locations; no new generation or load",
+  "baseline": {
+    "time_utc": "2026-12-03T06:14:19.406113+00:00",
+    "source_commit": "8a85193baddf1397268af6ec54410e76184d81c1",
+    "verification_commits": {
+      "kprog/verify/gen.py": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+      "kprog/verify/verify_guest.py": "8991e944c9c63730bac0b60e84d43ad8ffc7a415",
+      "kprog/verify/verify_b.cpp": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+    },
+    "sha256": {
+      "kprog/verify/gen.py": "04b916701f4662e34475f282379d21c84456893bd3c1ddb9656aa3a106dc381e",
+      "kprog/verify/verify_guest.py": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+      "kprog/verify/verify_b.cpp": "efceae357032fd468c5a464dc37d32894b0d38eef804515d646b2bd3dd9b5a40",
+      "kprog/arm64/arm64_sim_local_bpf.h": "8db1493797d8c17ec3c77f2cf5aa1d126fd29c8cbe90337523c6399512572611",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "6759286e3b296b63d893f16702e49c6450f07f7913e0cea7e6b73f80a54a950c",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/gen.json": "e1becfd6c51d5058c032e3dcbb00bad320b5eb51747990c902b47003b26f00b4",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/trusted_arm64.bpf.o": "af65c2bd7cd32e7b825eea907b7cd44f21d527f26613712d24a17a80717698d7",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/trusted_arm64.proof.o": "edf9a919eeb97cd5e3f1e75b26bfc80f109c935a75130e77c0e205f77cfa59c9",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/generation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/cache.json": "43db87752dfd95e79e709613eb0629eb9976b23c77cb20e7a6c6321bbfc2dbd5",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/artifacts.json": "f7e12a8e43b5ea4ee8a917c7da557c6ea7d07bc08e72a76f0606ab1010911bfa",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/gen.json": "d14cbaaebc9baa7daa83ab733bf42cb9abd39fe8a85a3813485a04eab3711ecc",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/trusted_arm64.bpf.o": "ec3b411f5228c4632c3be815968e1bec844166c070a1276d1261b2c10742c0d4",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/trusted_arm64.proof.o": "85439c9e29f8d8f3ce33fd6294caf0f0743f1241f92ea19c8d571186fa3fd807",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/generation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/cache.json": "6e4cd4ac79592a8c19360e6d06bd70cd0caaf42f52eee2dcc79281afc6daae94",
+      "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/artifacts.json": "3e2158961d5a39acf3eac5a0bdcf9afcf580985d21f3aeb0457cb3a78b81a403",
+      "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs.log.gz": "fb767079b940f32a4686206252fcc8d68dcb358f5ed37501b84513d804a11387",
+      "/workspaces/kprog-raw/aptradd12/verdicts/batch-2-kernel.json": "f705f91d2ef7c1cb2152410bc9e97bba93346bb65fd594f4946acab8aee23b32",
+      "/workspaces/kprog-raw/aptradd12/verdicts/batch-1-kernel.json": "b0d886f23d376d15ef10554e81df6493fe80c62d8b6aa50f32b3d4980f141cf8",
+      "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs.json": "07f20e056cb9c8608c49aa480e38b45504ff460749505b988d746ec80148f1a9",
+      "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE.json": "48ddb92767770061e761bbcb8c2d964a0d32d3a72b42d8e7367afcd7648f7fa1",
+      "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE.log.gz": "8778226afc693e58b7ee137e6f59dc0d511aceb727e17395fcbb57b978cb6f7b",
+      "/workspaces/kprog-raw/aptradd12/verdicts/batch-2-guest.log": "cf66fa80adcd4af17b4a768d2ce9d8747115cc3ee935309f594c8429932818ca",
+      "/workspaces/kprog-raw/aptradd12/verdicts/batch-1-guest.log": "b6a2149d7b3a27e4ad4f8cb5912de3df8a2c1cd1c7284b12041b6cfdb1f952de",
+      "/workspaces/kprog-raw/atrrange/bin/verify-b": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "generator_commits": {
+      "kprog/arm64/arm64_sim_local_bpf.h": "8a85193baddf1397268af6ec54410e76184d81c1",
+      "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "8a85193baddf1397268af6ec54410e76184d81c1"
+    }
+  },
+  "retained_input_sha256": {
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/trusted_arm64.proof.o": "edf9a919eeb97cd5e3f1e75b26bfc80f109c935a75130e77c0e205f77cfa59c9",
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/trusted_arm64.bpf.o": "af65c2bd7cd32e7b825eea907b7cd44f21d527f26613712d24a17a80717698d7",
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs/gen.json": "e1becfd6c51d5058c032e3dcbb00bad320b5eb51747990c902b47003b26f00b4",
+    "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7wxpvs.log.gz": "fb767079b940f32a4686206252fcc8d68dcb358f5ed37501b84513d804a11387",
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/trusted_arm64.proof.o": "85439c9e29f8d8f3ce33fd6294caf0f0743f1241f92ea19c8d571186fa3fd807",
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/trusted_arm64.bpf.o": "ec3b411f5228c4632c3be815968e1bec844166c070a1276d1261b2c10742c0d4",
+    "/workspaces/kprog-raw/aptradd12/gen/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE/gen.json": "d14cbaaebc9baa7daa83ab733bf42cb9abd39fe8a85a3813485a04eab3711ecc",
+    "/workspaces/kprog-raw/aptradd12/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-HV0meE.log.gz": "8778226afc693e58b7ee137e6f59dc0d511aceb727e17395fcbb57b978cb6f7b"
+  }
+}
