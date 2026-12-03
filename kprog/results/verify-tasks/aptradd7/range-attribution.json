@@ -1,0 +1,48 @@
+[
+  {
+    "post": "post-7wxpvs",
+    "B_index": 59274,
+    "decoded_store": {
+      "opcode": 115,
+      "destination_register": 1,
+      "source_register": 2,
+      "offset": 0
+    },
+    "P_index_bits": 16,
+    "P_upper_byte_bound": 124,
+    "P_max_index": 31999,
+    "P_write_offset": 137,
+    "P_write_end_exclusive": 32137,
+    "map_value_size": 32536,
+    "B_max_index": 65535,
+    "B_max_write_offset": 65672,
+    "P_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+    "B_sha256": "8f3084d765e563a49cb5174e0ec74817a2b030c4d7c2ae6953c99940305c924f",
+    "log_sha256": "b71f904377a478e5e804d12cfcd8b3e2bd01285758d5e7d826eea73084db4486",
+    "attribution": "B loses the relation between the checked upper-byte slice and the original index; P bounds the write inside this map.",
+    "current_source_gap": "The UBFX and CMP have an intervening load."
+  },
+  {
+    "post": "post-HV0meE",
+    "B_index": 67192,
+    "decoded_store": {
+      "opcode": 115,
+      "destination_register": 0,
+      "source_register": 1,
+      "offset": 0
+    },
+    "P_index_bits": 16,
+    "P_upper_byte_bound": 124,
+    "P_max_index": 31999,
+    "P_write_offset": 137,
+    "P_write_end_exclusive": 32137,
+    "map_value_size": 32536,
+    "B_max_index": 65535,
+    "B_max_write_offset": 65672,
+    "P_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+    "B_sha256": "40ccb1e696012f7f70cf6dfa86e11dd7eaa7c485994d89f8a24ee02a2b9594c3",
+    "log_sha256": "4a5afd2d7e76cc00b24a9d410947dffb103f4e9084f1e3efa2cb67b5a96282bc",
+    "attribution": "B loses the relation between the checked upper-byte slice and the original index; P bounds the write inside this map.",
+    "current_source_gap": "The UBFX width is 8, while the current transformation requires 32 minus shift (24)."
+  }
+]
