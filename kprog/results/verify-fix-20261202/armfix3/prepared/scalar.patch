@@ -1,0 +1,196 @@
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -276,8 +276,11 @@
+     __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];
+ } __a64_stack SEC(".bss.kprog_stack");
+ #define ARM64_SIM_L_DECLARE_STACK_BYTES()
++/* This stack-only tag records a full scalar store in a local cell.
++ * Register provenance remains SCALAR; partial/helper writes clear the tag. */
++#define ARM64_SIM_STACK_SAVED_SCALAR 11U
+ #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
+-    ((TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
++    ((TAG) == ARM64_SIM_STACK_SAVED_SCALAR || (TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
+      (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
+      (TAG) == ARM64_SIM_TAG_MAP_VALUE || (TAG) == ARM64_SIM_TAG_CODE)
+ #ifdef ARM64_SIM_STACK_POINTER_WORDS
+@@ -309,6 +312,7 @@
+     volatile union { __u8 b[ARM64_SIM_STACK_BYTES]; \
+         __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)]; } __a64_stack
+ #define ARM64_SIM_L_DECLARE_STACK_POINTERS()
++#define ARM64_SIM_STACK_SAVED_SCALAR ARM64_SIM_TAG_SCALAR
+ #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
+ #define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) ((void)0)
+ #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) ((void)0)
+@@ -933,7 +937,7 @@
+ 			ARM64_SIM_L_TAG_GET_INTO(__a64_srt_tag,                    \
+ 				KPROG_ARM64_STACK_WORD_INDEX(__a64_srt_index));\
+ 		}                                                          \
+-		(OUTPUT) = __a64_srt_tag;                                             \
++		(OUTPUT) = __a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR ? ARM64_SIM_TAG_SCALAR : __a64_srt_tag;                                             \
+ 	} while (0)
+ 
+ #define ARM64_SIM_L_STACK_READ_TAG(OFF, WIDTH) \
+@@ -963,14 +967,15 @@
+ 		if (__a64_stw_action ==                              \
+ 		    KPROG_ARM64_STACK_WRITE_TAG_ACTION_WRITE_WORD_AND_TAG) {\
+ 			__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)] = __a64_stw_value;\
+-			if (ARM64_SIM_L_STACK_POINTER_TAG(TAG)) \
++			const __u8 __a64_stw_tag = (TAG) == ARM64_SIM_TAG_SCALAR ? ARM64_SIM_STACK_SAVED_SCALAR : (TAG); \
++			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_stw_tag)) \
+ 				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_value); \
+ 			if ((TAG) == ARM64_SIM_TAG_STACK || (TAG) == ARM64_SIM_TAG_RETURN) { \
+ 				__u64 __a64_stw_payload; \
+ 				ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+ 				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_payload); \
+ 			}\
+-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), ((TAG)));\
++			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_tag);\
+ 		} else {                                                   \
+ 			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), (ARM64_SIM_TAG_SCALAR));\
+ 			__u64 __a64_stw_last = __a64_stw_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
+@@ -1133,7 +1138,8 @@
+  * (masked to the width by the macro); the macro writes no NZCV.
+  */
+ #define ARM64_SIM_L_STORE_ADDR(ADDR, WIDTH, VALUE)                          \
+-	KPROG_ARM64_STORE_BYTES((ADDR), (WIDTH), (VALUE))
++	do { KPROG_ARM64_STORE_BYTES((ADDR), (WIDTH), (VALUE)); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_L_MEM_BASE_OFF_INTO(OUTPUT, AUX, INDEX, IMM) \
+     do { \
+@@ -2318,7 +2324,7 @@
+                     ARM64_SIM_L_TAG_SET(__a64_mt_at >> 3, (__a64_mt_tag)); \
+                 } \
+             } \
+-        } \
++        } else { ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } \
+     } while (0)
+ 
+ /* Native libc calls use their actual length; there is no simulator trip cap. */
+@@ -2345,6 +2351,18 @@
+ 		ARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0), ARM64_SIM_L_REG_TAG(ARM64_X0), (__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X1), ARM64_SIM_L_REG_TAG(ARM64_X1), __a64_lib_len, 1); \
+ 		ARM64_SIM_L_HELPER_CLOBBERS(); \
+ 	} while (0)
++
++#if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
++#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
++    do { _Pragma("unroll") \
++         for (__u32 __a64_sc_i = 0; __a64_sc_i < KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES); ++__a64_sc_i) { \
++             __u8 __a64_sc_tag; ARM64_SIM_L_TAG_GET_INTO(__a64_sc_tag, __a64_sc_i); \
++             if (__a64_sc_tag == ARM64_SIM_STACK_SAVED_SCALAR) \
++                 ARM64_SIM_L_TAG_SET(__a64_sc_i, ARM64_SIM_TAG_SCALAR); \
++         } } while (0)
++#else
++#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
++#endif
+ 
+ #define ARM64_SIM_L_HELPER_CLOBBERS() \
+     do { ARM64_SIM_L_STACK_RELEASE(-(__s64)ARM64_SIM_STACK_BIAS); \
+@@ -2483,6 +2501,7 @@
+         FUNCTION(); \
+         ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, ARM64_SIM_L_UNSPECIFIED(), ARM64_WIDTH_64); \
+         ARM64_SIM_L_HELPER_CLOBBERS(); \
++        ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); \
+     } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_map_lookup_elem() \
+@@ -2534,7 +2553,8 @@
+ 	do { __s64 __a64_hw_dst = (__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0); __u8 __a64_hw_dtag = ARM64_SIM_L_REG_TAG(ARM64_X0); __u32 __a64_hw_len = (__u32)ARM64_SIM_L_READ_REG(ARM64_X1); ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_current_comm((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1))); ARM64_SIM_L_MEMORY_TAG_TRANSFER(__a64_hw_dst, __a64_hw_dtag, 0, ARM64_SIM_TAG_SCALAR, __a64_hw_len, 0); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_skb_get_tunnel_key() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_skb_get_tunnel_key((struct __sk_buff *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (struct bpf_tunnel_key *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_skb_get_tunnel_key((struct __sk_buff *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (struct bpf_tunnel_key *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_skb_set_tunnel_key() \
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_skb_set_tunnel_key((struct __sk_buff *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (struct bpf_tunnel_key *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3)))
+@@ -2567,7 +2587,8 @@
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_current_task())
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_probe_write_user() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_write_user((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_write_user((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_current_task_under_cgroup() \
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_current_task_under_cgroup((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1)))
+@@ -2618,7 +2639,8 @@
+ 	do { __s64 __a64_hw_dst = (__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X2); __u8 __a64_hw_dtag = ARM64_SIM_L_REG_TAG(ARM64_X2); __u32 __a64_hw_len = (__u32)ARM64_SIM_L_READ_REG(ARM64_X3); ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_skb_load_bytes_relative((const void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u32)ARM64_SIM_L_READ_REG(ARM64_X3), (__u32)ARM64_SIM_L_READ_REG(ARM64_X4))); ARM64_SIM_L_MEMORY_TAG_TRANSFER(__a64_hw_dst, __a64_hw_dtag, 0, ARM64_SIM_TAG_SCALAR, __a64_hw_len, 0); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_fib_lookup() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_fib_lookup((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (struct bpf_fib_lookup *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (int)ARM64_SIM_L_READ_REG(ARM64_X2), (__u32)ARM64_SIM_L_READ_REG(ARM64_X3)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_fib_lookup((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (struct bpf_fib_lookup *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (int)ARM64_SIM_L_READ_REG(ARM64_X2), (__u32)ARM64_SIM_L_READ_REG(ARM64_X3))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_get_current_cgroup_id() \
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_current_cgroup_id())
+@@ -2633,7 +2655,8 @@
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_map_push_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u64)ARM64_SIM_L_READ_REG(ARM64_X2)))
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_map_pop_elem() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_map_pop_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_map_pop_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_sk_fullsock() \
+ 	ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_sk_fullsock((struct bpf_sock *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
+@@ -2709,7 +2732,8 @@
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_ktime_get_coarse_ns())
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_ima_inode_hash() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_ima_inode_hash((struct inode *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_ima_inode_hash((struct inode *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_check_mtu() \
+     do { __s64 __a64_hw_dst = (__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X2); __u8 __a64_hw_dtag = ARM64_SIM_L_REG_TAG(ARM64_X2); ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_check_mtu((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (__u32 *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__s32)ARM64_SIM_L_READ_REG(ARM64_X3), (__u64)ARM64_SIM_L_READ_REG(ARM64_X4))); if ((__s64)ARM64_SIM_L_READ_REG(ARM64_X0) >= 0) ARM64_SIM_L_MEMORY_TAG_TRANSFER(__a64_hw_dst, __a64_hw_dtag, 0, ARM64_SIM_TAG_SCALAR, sizeof(__u32), 0); } while (0)
+@@ -2724,13 +2748,16 @@
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_task_pt_regs((struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_loop() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_loop((__u32)ARM64_SIM_L_READ_REG(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_loop((__u32)ARM64_SIM_L_READ_REG(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_get_func_arg() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_func_arg((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (__u64 *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_func_arg((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (__u64 *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_get_func_ret() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_func_ret((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (__u64 *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_func_ret((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (__u64 *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_get_func_arg_cnt() \
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_func_arg_cnt((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
+@@ -2755,13 +2782,16 @@
+ 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_xdp_store_bytes((struct xdp_md *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u32)ARM64_SIM_L_READ_REG(ARM64_X3)))
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_copy_from_user_task() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_copy_from_user_task((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X3), (__u64)ARM64_SIM_L_READ_REG(ARM64_X4)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_copy_from_user_task((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u32)ARM64_SIM_L_READ_REG(ARM64_X1), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X3), (__u64)ARM64_SIM_L_READ_REG(ARM64_X4))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_ima_file_hash() \
+-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_ima_file_hash((struct file *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_ima_file_hash((struct file *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_kptr_xchg() \
+-	ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_kptr_xchg((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1)))
++    do { ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_kptr_xchg((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_map_lookup_percpu_elem() \
+ 	ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_map_lookup_percpu_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (__u32)ARM64_SIM_L_READ_REG(ARM64_X2)))
+@@ -2786,7 +2816,8 @@
+     } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_dynptr_write() \
+-    ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_dynptr_write((const struct bpf_dynptr *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u64)ARM64_SIM_L_READ_REG(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3), (__u64)ARM64_SIM_L_READ_REG(ARM64_X4)))
++    do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_dynptr_write((const struct bpf_dynptr *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u64)ARM64_SIM_L_READ_REG(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3), (__u64)ARM64_SIM_L_READ_REG(ARM64_X4))); \
++         ARM64_SIM_L_SCALAR_STACK_INVALIDATE(); } while (0)
+ 
+ #define ARM64_SIM_BPF_CALL_bpf_dynptr_data() \
+     ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_dynptr_data((const struct bpf_dynptr *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (__u64)ARM64_SIM_L_READ_REG(ARM64_X1), (__u64)ARM64_SIM_L_READ_REG(ARM64_X2)))
