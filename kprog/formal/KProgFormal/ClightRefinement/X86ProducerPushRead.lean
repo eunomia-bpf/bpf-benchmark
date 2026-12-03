@@ -33,7 +33,7 @@ theorem reader_binding :
     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
     Lean.Elab.Tactic.replaceMainGoal []
 
-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'10) handler (allocation memory).1
     (X86ProducerPushOperand.certificate binding k memory).output
     (X86ProducerPushOperand.certificate binding k memory).continuation

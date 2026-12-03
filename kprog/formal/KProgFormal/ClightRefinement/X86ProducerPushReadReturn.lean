@@ -4,10 +4,10 @@ namespace KProgFormal.ClightRefinement.X86ProducerPushReadReturn
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)
 
-def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_pp_value
+noncomputable def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_pp_value
   (.Etempvar X86_program_profile_bpf._t'10 CC.tulong)
 
-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
+noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory].mapM fun name => do
@@ -22,7 +22,7 @@ def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := 
 theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
     (X86ProducerPushOperand.certificate binding k memory).continuation = .Kseq save (following binding k memory) := rfl
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
   ((X86ProducerPushOperand.certificate binding k memory).output.set X86_program_profile_bpf._t'10 (.Vlong value)).set
     X86_program_profile_bpf.___x86_l_pp_value (.Vlong value)
 
