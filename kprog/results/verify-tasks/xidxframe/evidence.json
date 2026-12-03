@@ -1,0 +1,202 @@
+{
+  "task": "xidxframe",
+  "request": "post-fsr1yA",
+  "application": "tracee",
+  "generator_base": "694de620c9bb314224566dbc63c79e61fa249477",
+  "candidate_sha256": "41b38ad548894b5cc712e67be736d9425afc6f7020899c9f8980ee692aa4a229",
+  "production_lines_landed": 0,
+  "verification_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "worktree_verification_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verification_tool_hashes_match": true,
+  "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fsr1yA/generated/request.native.o",
+  "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+  "metadata_sha256": "640301e5b399baf9f8785be70bf8ed8674746919c01852291a2921ba61551bc6",
+  "proof_sha256": "df103859982bae86c15029d525500a32b1d239c011b1e046db930d0c56d134c2",
+  "proof_matches_prior": true,
+  "native_instruction_window": [
+    "     166:\te8 00 00 00 00       \tcall   16b <trace_security_socket_accept+0x16b>",
+    "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+    "     16b:\t48 89 c3             \tmov    rbx,rax",
+    "     16e:\t48 83 c0 2c          \tadd    rax,0x2c",
+    "     172:\t48 85 c0             \ttest   rax,rax",
+    "     175:\t79 0f                \tjns    186 <trace_security_socket_accept+0x186>",
+    "     177:\t8b 08                \tmov    ecx,DWORD PTR [rax]"
+  ],
+  "proof_instruction_window": [
+    "     166:\te8 00 00 00 00       \tcall   16b <trace_security_socket_accept+0x16b>",
+    "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+    "     16b:\t48 89 c3             \tmov    rbx,rax",
+    "     16e:\t48 83 c0 2c          \tadd    rax,0x2c",
+    "     172:\t48 85 c0             \ttest   rax,rax",
+    "     175:\t79 0f                \tjns    186 <trace_security_socket_accept+0x186>",
+    "     177:\t8b 08                \tmov    ecx,DWORD PTR [rax]"
+  ],
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "kernel_image_sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a",
+  "kernel_helper_prototype": {
+    "path": "/workspaces/repository/vendor/linux-framework/kernel/trace/bpf_trace.c",
+    "first_line": 760,
+    "source": [
+      "const struct bpf_func_proto bpf_get_current_task_proto = {",
+      "\t.func\t\t= bpf_get_current_task,",
+      "\t.gpl_only\t= true,",
+      "\t.ret_type\t= RET_INTEGER,",
+      "};",
+      ""
+    ]
+  },
+  "before": {
+    "run": "/workspaces/kprog-raw/xindexed/indexed3",
+    "generator": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+    "candidate_sha256": "0b2d631c5fad9ec540c786abd10d6238391f754814a6eed24a19d3b759b3b26d",
+    "status": "refused",
+    "B_index": 153,
+    "first_refusal": "invalid write to stack R10 off=-520 size=8",
+    "direct_frame_bytes": 552
+  },
+  "after": {
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-fsr1yA",
+      "entry": "trace_security_socket_accept",
+      "status": "generated",
+      "seconds": 189.6,
+      "source_commit": "694de620c9bb314224566dbc63c79e61fa249477",
+      "source_diff": " 3 files changed, 40 insertions(+), 11 deletions(-)",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "915b1aae0983ff85ee2c97c1d2479b2ecd8fc03fc0f81dfcdf5e9d72d5931dcc"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "694de620c9bb314224566dbc63c79e61fa249477",
+      "source_diff_end": " 3 files changed, 40 insertions(+), 11 deletions(-)",
+      "attempt": 1
+    },
+    "status": "refused",
+    "B_index": 158,
+    "first_refusal": "invalid write to stack R10 off=-536 size=8",
+    "processed": 149,
+    "direct_frame_bytes": 568,
+    "B_instructions": 158200,
+    "B_sha256": "9a92fdedf8f58e48945a896119a88a37983a03656dbf7fef23e46ec61374355f",
+    "log_sha256": "98489cee4e9f6a623fdfff1bdc3ad8baecb584a03747491b59dee8d278f2d39c"
+  },
+  "classification": "P-side scalar-address read",
+  "native_PC": "0x177",
+  "read_bytes": 4,
+  "evidence": "P calls an integer-returning legacy helper at 0x166, adds 44 at 0x16e, tests the sign at 0x172/0x175, and directly reads four bytes at 0x177. The sign test supplies no readable-object type or object bounds.",
+  "static_checks": {
+    "specialization": [
+      {
+        "name": "unspecified-push",
+        "cells": []
+      },
+      {
+        "name": "bounded-scalar-push",
+        "cells": [
+          -8
+        ]
+      },
+      {
+        "name": "context-push",
+        "cells": [
+          -8
+        ]
+      },
+      {
+        "name": "same-context-offset",
+        "entry": "\t__x86_rsp.ptr = (void *)(long)(-24);",
+        "emitted": true
+      },
+      {
+        "name": "different-context-offset",
+        "entry": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), X86_SIM_TAG_SCALAR);",
+        "emitted": false
+      }
+    ],
+    "dataflow": [
+      {
+        "name": "finite-backedge",
+        "stack": 32,
+        "reads": [
+          -24,
+          -32,
+          0
+        ]
+      },
+      {
+        "name": "growing-backedge",
+        "stack": 32,
+        "reads": [
+          -16,
+          -24,
+          -32,
+          -8,
+          0,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144,
+          152,
+          16,
+          160,
+          168,
+          176,
+          184,
+          192,
+          200,
+          208,
+          216,
+          224,
+          232,
+          24,
+          240,
+          248,
+          256,
+          264,
+          272,
+          280,
+          288,
+          296,
+          304,
+          312,
+          32,
+          320,
+          328,
+          336,
+          344,
+          352,
+          360,
+          368,
+          376,
+          384,
+          392,
+          40,
+          400,
+          408,
+          416,
+          424,
+          432,
+          440,
+          448,
+          456,
+          464,
+          472,
+          48,
+          56,
+          64,
+          72,
+          8,
+          80,
+          88,
+          96,
+          null
+        ]
+      }
+    ]
+  }
+}
