@@ -42,13 +42,13 @@ private theorem source_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (r
 The row selects a pointer value or its scalarizing tag byte. Stores/readbacks,
 all other GPR/tag rows and other blocks follow actual permissions and disjoint
 intervals, rather than a supplied successful store or output-frame premise. -/
-theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : CC.Stmt)
+theorem write_step (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     (gprs : SourceLocal ge.genv_cenv before 0) (row : Fin 32) (temporary : CC.Ident) (word : BitVec 64)
     (read : le.get temporary = some (.Vlong word))
     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
-    ∃ after, InternalRun ge 2
-      (.State producer (assignment row temporary) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory)
-      (.State producer rest k (allocation ge.genv_cenv before).1 le after) ∧
+    ∃ after, InternalRun ge 1
+      (.State producer (assignment row temporary) k (allocation ge.genv_cenv before).1 le memory)
+      (.State producer .Sskip k (allocation ge.genv_cenv before).1 le after) ∧
     CC.Mem.store (chunk row) memory gprs.block (offset row) (value row word) = some after ∧
     CC.Mem.load (chunk row) after gprs.block (offset row) = some (value row word) ∧
     (∀ j : Fin 32, j ≠ row → CC.Mem.load (chunk j) after gprs.block (offset j) = CC.Mem.load (chunk j) memory gprs.block (offset j)) ∧
@@ -85,21 +85,38 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
         X86ProducerGprAddress.pointer_address (allocation ge.genv_cenv before).1 le memory gprs.block (register row) gprs.binding
   have source := source_value (allocation ge.genv_cenv before).1 le memory row temporary word read
   have assigned : CC.doStep ge
-      (.State producer (assignment row temporary) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory) =
-      some (CC.E0, .State producer .Sskip (.Kseq rest k) (allocation ge.genv_cenv before).1 le after) := by
+      (.State producer (assignment row temporary) k (allocation ge.genv_cenv before).1 le memory) =
+      some (CC.E0, .State producer .Sskip k (allocation ge.genv_cenv before).1 le after) := by
     simp only [assignment, CC.doStep, address, source.1, source.2.1, CC.doAssignLoc, target_access]
     change (match CC.Mem.storev (chunk row) memory (.Vptr gprs.block (CC.Integers.Ptrofs.repr (offset row))) (value row word) with
-      | some heap => some (CC.E0, CC.State.State producer .Sskip (.Kseq rest k) (allocation ge.genv_cenv before).1 le heap)
+      | some heap => some (CC.E0, CC.State.State producer .Sskip k (allocation ge.genv_cenv before).1 le heap)
       | none => none) = _
     rw [storev]
   refine ⟨after, ?_, stored, ?_, ?_, ?_, FrameBelow.store gprs.fresh stored,
     CC.Mem.store_access stored, CC.Mem.store_nextblock stored⟩
   · exact .step trivial (CC.doStep_sound ge _ _ _ assigned)
-      (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _))
+      (.refl _)
   · simpa only [source.2.2] using CC.Mem.load_store_same stored
   · intro j different
     exact CC.Mem.load_store_other stored (chunk j) gprs.block (offset j) (.inr (disjoint row j different))
   · intro c b ofs different
     exact CC.Mem.load_store_other stored c b ofs (.inl different)
+
+theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : CC.Stmt)
+    (gprs : SourceLocal ge.genv_cenv before 0) (row : Fin 32) (temporary : CC.Ident) (word : BitVec 64)
+    (read : le.get temporary = some (.Vlong word))
+    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+    ∃ after, InternalRun ge 2
+      (.State producer (assignment row temporary) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory)
+      (.State producer rest k (allocation ge.genv_cenv before).1 le after) ∧
+    CC.Mem.store (chunk row) memory gprs.block (offset row) (value row word) = some after ∧
+    CC.Mem.load (chunk row) after gprs.block (offset row) = some (value row word) ∧
+    (∀ j : Fin 32, j ≠ row → CC.Mem.load (chunk j) after gprs.block (offset j) = CC.Mem.load (chunk j) memory gprs.block (offset j)) ∧
+    (∀ c b ofs, b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+    FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+  obtain ⟨after, run, stored, readback, other, outside, frame, rights, frontier⟩ :=
+    write_step before memory le (.Kseq rest k) gprs row temporary word read access
+  exact ⟨after, run.trans (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)),
+    stored, readback, other, outside, frame, rights, frontier⟩
 
 end KProgFormal.ClightRefinement.X86ProducerGprStore

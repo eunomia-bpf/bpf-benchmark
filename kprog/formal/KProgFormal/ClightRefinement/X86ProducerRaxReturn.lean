@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerGprStore
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerRaxReturn
 open X86ProducerHeaderSource (producer)
 open X86ProducerHeaderLocals (SourceLocal)
@@ -9,14 +11,14 @@ open X86ProducerGprAddress (afterRax)
 open X86ProducerInputReturn (temps)
 
 /-- The actual first input return/double casts/RAX value store/tag0 store reach
-the original RCX route in9 internal transitions. Both stores are constructed
+the original RCX route in12 internal transitions. Both stores are constructed
 from the same allocated GPR rights, with no successful store/output view/frame
 premise. Every other GPR/tag row and all other blocks retain their supplied
 heap observations; the provider's supplied heap remains explicit. -/
 theorem returned (before supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (word : BitVec 64)
     (gprs : SourceLocal ge.genv_cenv before 0)
     (access : supplied.access = (allocation ge.genv_cenv before).2.access) :
-    ∃ middle after, InternalRun ge 9
+    ∃ middle after, InternalRun ge 12
       (.Returnstate (.Vlong word) (X86ProducerFirstInput.continuation (allocation ge.genv_cenv before).1 le k) supplied)
       (.State producer afterRax k (allocation ge.genv_cenv before).1 (temps le word) after) ∧
     CC.Mem.store CC.Mptr supplied gprs.block 0 (.Vlong word) = some middle ∧
@@ -33,7 +35,8 @@ theorem returned (before supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (wor
     X86ProducerGprStore.write before supplied (temps le word) k X86ProducerInputReturn.following gprs 0
       X86_program_profile_bpf._t'1 word read access
   obtain ⟨after, tagRun, tagStored, tagRead, tagOther, tagOutside, tagFrame, tagAccess, tagNext⟩ :=
-    X86ProducerGprStore.write before middle (temps le word) k afterRax gprs 1
+    X86ProducerGprStore.write_step before middle (temps le word)
+      (.Kloop1 (X86ProducerGprStore.assignment 1 X86_program_profile_bpf._t'1) .Sbreak (.Kseq afterRax k)) gprs 1
       X86_program_profile_bpf._t'1 word read (valueAccess.trans access)
   have originalValue : InternalRun ge 2
       (.State producer X86ProducerInputReturn.destination (.Kseq X86ProducerInputReturn.following k)
@@ -41,11 +44,16 @@ theorem returned (before supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (wor
       (.State producer X86ProducerInputReturn.following k (allocation ge.genv_cenv before).1 (temps le word) middle) := by
     rw [X86ProducerGprAddress.source_destination]
     exact valueRun
-  have originalTag : InternalRun ge 3
+  have originalTag : InternalRun ge 6
       (.State producer X86ProducerInputReturn.following k (allocation ge.genv_cenv before).1 (temps le word) middle)
       (.State producer afterRax k (allocation ge.genv_cenv before).1 (temps le word) after) := by
     rw [X86ProducerGprAddress.source_tag]
-    exact .step trivial (CC.doStep_sound ge _ _ _ rfl) tagRun
+    exact .step trivial (CC.doStep_sound ge _ _ _ rfl)
+      (.step trivial (CC.doStep_sound ge _ _ _ rfl)
+        (tagRun.trans
+          (.step trivial (CC.doStep_sound ge _ _ _ rfl)
+            (.step trivial (CC.doStep_sound ge _ _ _ rfl)
+              (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _))))))
   refine ⟨middle, after,
     ((X86ProducerInputReturn.to_destination ge (allocation ge.genv_cenv before).1 le supplied k word).trans originalValue).trans originalTag,
     valueStored, tagStored, ?_, tagRead, ?_, ?_, valueFrame.trans tagFrame, tagAccess.trans valueAccess, tagNext.trans valueNext⟩
