@@ -1,0 +1,81 @@
+/var/tmp/kprog-worktrees/kprog-atrlimit11/kprog/arm64/arm64_sim_local_bpf.h
+1190: #define ARM64_SIM_L_LOAD_PTR_AT(BASE, OFFSET) \
+1191:     ({ void *__a64_ptr_copy; \
+1192:        ARM64_SIM_L_LOAD_PTR_AT_INTO(__a64_ptr_copy, (BASE), (OFFSET)); \
+1193:        __a64_ptr_copy; })
+1194: #define ARM64_SIM_L_LOAD_PTR_ADDR(ADDR) ARM64_SIM_L_LOAD_PTR_AT((ADDR), 0)
+1195: 
+1196: /*
+1197:  * Little-endian byte-ladder store. The byte lanes and the width-driven ladder
+1198:  * are the generated AArch64 store-bytes contract in
+1199:  * formal/generated/arm64_store_bytes.h, which KProgFormal/Arm64StoreBytes.lean
+1200:  * proves equal to an independent lane-by-lane write-then-read statement over
+1201:  * all four ARM64_WIDTH_* codes (and agrees with the load contract). ADDR is the
+1202:  * byte destination address, WIDTH the store width, VALUE the raw source value
+1203:  * (masked to the width by the macro); the macro writes no NZCV.
+1204:  */
+1205: #define ARM64_SIM_L_STORE_ADDR(ADDR, WIDTH, VALUE)                          \
+1206: 	do { KPROG_ARM64_STORE_BYTES((ADDR), (WIDTH), (VALUE)); \
+1207:          ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE(); } while (0)
+1208: 
+2436: #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
+2437:     do { _Pragma("unroll") \
+2438:          for (__u32 __a64_sc_i = 0; __a64_sc_i < KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES); ++__a64_sc_i) { \
+2439:              __u8 __a64_sc_tag; ARM64_SIM_L_TAG_GET_INTO(__a64_sc_tag, __a64_sc_i); \
+2440:              if (__a64_sc_tag == ARM64_SIM_STACK_SAVED_SCALAR) \
+2441:                  ARM64_SIM_L_TAG_SET(__a64_sc_i, ARM64_SIM_TAG_SCALAR); \
+2442:          } } while (0)
+2443: #else
+2444: #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
+2445: #endif
+2446: 
+2447: /* The specializer proves this only when every reachable external call has
+2448:  * a modeled result that cannot return an alias into the private stack arena.
+2449:  * Stack-tagged destinations retain their precise invalidation above. */
+2450: #ifdef ARM64_SIM_STACK_NO_OPAQUE_ALIASES
+2451: #define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ((void)0)
+2452: #else
+2453: #define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ARM64_SIM_L_SCALAR_STACK_INVALIDATE()
+2454: #endif
+2836: #define ARM64_SIM_BPF_CALL_bpf_task_pt_regs() \
+2837: 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_task_pt_regs((struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
+/var/tmp/kprog-worktrees/kprog-atrlimit11/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+1198:     # Other helpers keep conservative invalidation for opaque stack aliases.
+1199:     nonalias_calls = {
+1200:         "bpf_map_lookup_elem", "bpf_map_lookup_percpu_elem", "bpf_map_update_elem",
+1201:         "bpf_map_delete_elem", "bpf_tail_call", "bpf_get_current_pid_tgid",
+1202:         "bpf_get_current_uid_gid", "bpf_get_current_comm", "bpf_get_current_task",
+1203:         "bpf_get_current_task_btf", "bpf_get_prandom_u32", "bpf_get_smp_processor_id",
+1204:         "bpf_ktime_get_ns", "bpf_ktime_get_boot_ns", "bpf_probe_read",
+1205:         "bpf_probe_read_user", "bpf_probe_read_kernel", "bpf_probe_read_str",
+1206:         "bpf_probe_read_user_str", "bpf_probe_read_kernel_str", "bpf_get_stackid",
+1207:         "bpf_get_stack", "bpf_send_signal", "bpf_perf_event_output",
+1208:         "bpf_ringbuf_output", "bpf_ringbuf_reserve", "bpf_ringbuf_submit",
+1209:         "bpf_ringbuf_discard", "bpf_trace_printk", "bpf_trace_vprintk",
+1210:         "bpf_sk_lookup_udp", "bpf_sk_fullsock", "bpf_skc_lookup_tcp",
+1211:         "bpf_this_cpu_ptr", "bpf_get_current_cgroup_id", "bpf_copy_from_user",
+1212:         # The scalar result cannot alias the arena; the callback wrapper
+1213:         # invalidates saved scalar values after callback writes.
+1214:         "bpf_loop",
+1215:     }
+1216:     called_helpers = {i.reloc_symbol for i in all_insns if is_helper_symbol(i.reloc_symbol)}
+1217:     called_helpers.update(HELPER_IDENTS[target] for targets in targets_by_addr.values()
+1218:                           for kind, target in targets if kind == "scalar")
+1219:     if called_helpers <= nonalias_calls:
+1220:         lines.append("#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1")
+/workspaces/repository/vendor/linux-framework/kernel/trace/bpf_trace.c
+778: BPF_CALL_1(bpf_task_pt_regs, struct task_struct *, task)
+779: {
+780: 	return (unsigned long) task_pt_regs(task);
+781: }
+782: 
+783: BTF_ID_LIST_SINGLE(bpf_task_pt_regs_ids, struct, pt_regs)
+784: 
+785: const struct bpf_func_proto bpf_task_pt_regs_proto = {
+786: 	.func		= bpf_task_pt_regs,
+787: 	.gpl_only	= true,
+788: 	.arg1_type	= ARG_PTR_TO_BTF_ID,
+789: 	.arg1_btf_id	= &btf_tracing_ids[BTF_TRACING_TYPE_TASK],
+790: 	.ret_type	= RET_PTR_TO_BTF_ID,
+791: 	.ret_btf_id	= &bpf_task_pt_regs_ids[0],
+792: };

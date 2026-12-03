@@ -1,0 +1,24 @@
+{
+  "helpers": [
+    "bpf_get_current_cgroup_id",
+    "bpf_get_current_comm",
+    "bpf_get_current_pid_tgid",
+    "bpf_get_current_task",
+    "bpf_get_current_task_btf",
+    "bpf_get_current_uid_gid",
+    "bpf_get_smp_processor_id",
+    "bpf_ktime_get_boot_ns",
+    "bpf_map_delete_elem",
+    "bpf_map_lookup_elem",
+    "bpf_map_update_elem",
+    "bpf_perf_event_output",
+    "bpf_probe_read_user",
+    "bpf_probe_read_user_str",
+    "bpf_tail_call",
+    "bpf_task_pt_regs"
+  ],
+  "outside_nonalias_calls": [
+    "bpf_task_pt_regs"
+  ],
+  "stack_no_opaque_aliases": false
+}

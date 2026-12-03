@@ -1,0 +1,40 @@
+
+/workspaces/kprog-raw/atrlimit11/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000001c3ee0 <LBB_END0_64959>:
+  231390:	if r2 != 0xb goto +0x3 <LBB_END0_64961>
+
+00000000001c3ef8 <LBB_END0_64960>:
+  231391:	r2 = *(u64 *)(r10 - 0x10)
+  231392:	r2 &= -0x100
+  231393:	*(u64 *)(r10 - 0x10) = r2
+
+00000000001c3f10 <LBB_END0_64961>:
+  231394:	r2 = *(u64 *)(r10 - 0x10)
+  231395:	r2 &= 0xff00
+  231396:	if r2 != 0xb00 goto +0x3 <LBB_END0_64963>
+
+00000000001c3f28 <LBB_END0_64962>:
+  231397:	r2 = *(u64 *)(r10 - 0x10)
+  231398:	r2 &= -0xff01
+  231399:	*(u64 *)(r10 - 0x10) = r2
+
+00000000001c3f40 <LBB_END0_64963>:
+  231400:	w2 = 0x1
+  231401:	if r1 != 0x0 goto +0x1 <LBB_END0_64965>
+
+00000000001c3f50 <LBB_END0_64964>:
+  231402:	w2 = 0x0
+
+00000000001c3f58 <LBB_END0_64965>:
+  231403:	r8 += 0x1
+  231404:	if r2 == 0x0 goto +0x1 <LBB_END0_64966>
+  231405:	gotol -0x17c <LBB_END0_64879>
+
+00000000001c3f70 <LBB_END0_64966>:
+  231406:	r8 <<= 0x20
+  231407:	r8 >>= 0x20
+  231408:	r6 = r8
+  231409:	goto +0x17f <LBB_END0_65052>
