@@ -1,0 +1,27 @@
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:32:24: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [globalVolatile, h]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:90:2: error: unsolved goals
+case neg
+before memory : CC.Mem
+le : CC.TempEnv
+locals : Locals before
+i : Fin 7
+zero : ¬↑i = 0
+⊢ (match if True then some ((locals i).block, CC.Integers.Ptrofs.zero, CC.Bitfield.Full) else none with
+    | some (loc, ofs, CC.Bitfield.Full) => some (CC.Val.Vptr loc ofs)
+    | x => none) =
+    some (CC.Val.Vptr (locals i).block 0)
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:140:6: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:146:13: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState
+    (CC.State.State producer (assignment i) (CC.Cont.Kseq rest k) (allocation ge.genv_cenv before).fst le memory)
+in the application
+  InternalRun.step trivial

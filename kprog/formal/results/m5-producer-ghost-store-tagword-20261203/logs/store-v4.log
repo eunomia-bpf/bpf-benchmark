@@ -1,0 +1,91 @@
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:32:24: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [globalVolatile, h]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:90:2: error: unsolved goals
+case neg
+before memory : CC.Mem
+le : CC.TempEnv
+locals : Locals before
+i : Fin 7
+zero : ¬↑i = 0
+⊢ some (CC.Val.Vptr (locals i).block CC.Integers.Ptrofs.zero) = some (CC.Val.Vptr (locals i).block 0)
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:106:7: error(lean.unknownIdentifier): Unknown constant `CC.Trace.State`
+
+Note: Inferred this name from the expected resulting type of `.State`:
+  CC.Trace
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:106:7: error(lean.unknownIdentifier): Unknown constant `List.State`
+
+Note: Inferred this name from the expected resulting type of `.State`:
+  CC.Trace
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:144:6: error: Tactic `rfl` failed: The left-hand side
+  match
+    CC.Cop.semCast (CC.Val.Vptr (locals i).block 0)
+      (match address i with
+      | CC.Expr.Econst_int n ty => ty
+      | CC.Expr.Econst_float n ty => ty
+      | CC.Expr.Econst_single n ty => ty
+      | CC.Expr.Econst_long n ty => ty
+      | CC.Expr.Evar id ty => ty
+      | CC.Expr.Etempvar id ty => ty
+      | a.Ederef ty => ty
+      | a.Eaddrof ty => ty
+      | CC.Expr.Eunop op a ty => ty
+      | CC.Expr.Ebinop op a1 a2 ty => ty
+      | a.Ecast ty => ty
+      | a.Efield f ty => ty
+      | CC.Expr.Esizeof t1 ty => ty
+      | CC.Expr.Ealignof t1 ty => ty)
+      (CC.tptr (storeType i)) memory with
+  | some v2 => some [v2, CC.Val.Vlong 0]
+  | none => none
+is not definitionally equal to the right-hand side
+  some [CC.Val.Vptr (locals i).block 0, CC.Val.Vlong 0]
+
+case a
+before memory : CC.Mem
+le : CC.TempEnv
+k : CC.Cont
+rest : CC.Stmt
+locals : Locals before
+i : Fin 7
+access : memory.access = (allocation ge.genv_cenv before).snd.access
+rangeWritable :
+  (allocation ge.genv_cenv before).snd.rangePerm (locals i).block 0 (CC.sizeof ge.genv_cenv (localType (row i)))
+      CC.PermKind.Cur CC.Permission.Writable =
+    true
+writable : memory.validAccess (chunk i) (locals i).block 0 CC.Permission.Writable = true
+after : CC.Mem
+stored : CC.Mem.store (chunk i) memory (locals i).block 0 (value i) = some after
+addressType : CC.typeof (address i) = CC.tptr (storeType i)
+ty : ∀ (i : Fin 7), CC.Cop.semCast (CC.Val.Vint 0) CC.tint (storeType i) memory = some (CC.Val.Vlong 0)
+⊢ (match
+      CC.Cop.semCast (CC.Val.Vptr (locals i).block 0)
+        (match address i with
+        | CC.Expr.Econst_int n ty => ty
+        | CC.Expr.Econst_float n ty => ty
+        | CC.Expr.Econst_single n ty => ty
+        | CC.Expr.Econst_long n ty => ty
+        | CC.Expr.Evar id ty => ty
+        | CC.Expr.Etempvar id ty => ty
+        | a.Ederef ty => ty
+        | a.Eaddrof ty => ty
+        | CC.Expr.Eunop op a ty => ty
+        | CC.Expr.Ebinop op a1 a2 ty => ty
+        | a.Ecast ty => ty
+        | a.Efield f ty => ty
+        | CC.Expr.Esizeof t1 ty => ty
+        | CC.Expr.Ealignof t1 ty => ty)
+        (CC.tptr (storeType i)) memory with
+    | some v2 => some [v2, CC.Val.Vlong 0]
+    | none => none) =
+    some [CC.Val.Vptr (locals i).block 0, CC.Val.Vlong 0]
+KProgFormal/ClightRefinement/X86ProducerGhostStore.lean:143:17: warning: This simp argument is unused:
+  addressType
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CC.typeof, ty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

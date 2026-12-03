@@ -1,0 +1,132 @@
+{
+  "before_head": "5739cefd1a999ac39414e20bda520ae816fba857",
+  "proof_commit": "a59850567adf6f84936dbbcfb5c9d7f4e0e9d819",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 105,
+    "removed": 32
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; not full-build counts",
+  "compiler_receipt": {
+    "start_head": "6cddcd28f9d22f38b6978bd12d8ea668ac3ca626",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86ProducerGhostStore.lean": "749e12840a91447c33fe6059cdb7d9d1e2a21efb7fd4798168523bd845c10117"
+    },
+    "source_patch_sha256": "a7bbf7d843325b3d669ed429757c43f9103207529b398a880395be1779bc8449",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      "/var/tmp/kprog-tmp/formal38/lean/KProgFormal/ClightRefinement/X86ProducerGhostStore.olean",
+      "KProgFormal/ClightRefinement/X86ProducerGhostStore.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1941482,
+    "memory_cutoff": false,
+    "seconds": 8.405638217926025,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "6cddcd28f9d22f38b6978bd12d8ea668ac3ca626"
+  },
+  "queries": {
+    "start_head": "6cddcd28f9d22f38b6978bd12d8ea668ac3ca626",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal38/PublicQueries.lean": "05be4920e27d00b4543ce106db6213da51dd236f019da103f4f5191c1ac04425"
+    },
+    "source_patch_sha256": "a7bbf7d843325b3d669ed429757c43f9103207529b398a880395be1779bc8449",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal38/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1790270,
+    "memory_cutoff": false,
+    "seconds": 4.152426242828369,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "6cddcd28f9d22f38b6978bd12d8ea668ac3ca626"
+  },
+  "closure_query_count": 19,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "completed_step": "seven-store volatile producer ghost store proof",
+  "complete_task": false,
+  "next": "Start with kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostInitialize.lean. Change run_rows and both public theorems from Fin 12 to Fin 7 and from InternalRun to CC.Star (CC.Step2 ge), using star_trans and to_ghosts.sound/after_ghosts.sound. Seven stores execute 21 explicit transitions, and the surrounding 6/9 context transitions make 36; the closure itself has no transition-count index. Retain every readback, Outside frame, FrameBelow, access and frontier guarantee. Specialize the final read to ghost row 0, whose source row is 8, to derive the numeric Mint64/Vlong-zero tag-word read. Then carry it through provider/setup to HeaderViews/HeaderComplete, migrate downstream drafts and any consumers requiring InternalRun, run the full dependency scan and retained 1,317-query suite. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "boundary": "The public store result uses the imported CC.Star (CC.Step2 ge) relation because InternalState explicitly excludes every Sbuiltin. Its proof has three explicit transitions. InternalState and InternalRun are unchanged. X86ProducerGhostInitialize still has the inherited twelve-row/InternalRun contract and needs migration; no initializer or full-scan completion is claimed.",
+  "external_blockers": [],
+  "build_overlay": "/var/tmp/kprog-tmp/formal38/lean",
+  "prerequisite_artifacts": "formal37 overlay linked to resolved existing prerequisite artifacts; GhostStore freshly compiled; full dependency scan pending",
+  "failed_attempts": "v1 missing overlay import; v2-v5 located address evaluation, argument casts, closure trace parameter and InternalRun builtin exclusion; v6 compiled",
+  "diff_review": "One proof module reviewed: +105/-32. The seven-row source mapping is imported unchanged; the original EF_vstore is executed without replacement. The tag array address and six pointer-local addresses evaluate to their allocated blocks. Actual program global qualifiers derive the volatile-store nonvol rule. The stock Step2 closure replaces the inapplicable InternalRun certificate; all memory guarantees remain. No new axiom or production change."
+}
