@@ -1,0 +1,16 @@
+{
+  "u32-zero": {
+    "3": "\tif ((__u32)X86_SIM_L_READ_REG(X86_R15) == 0) goto x86_l_10;"
+  },
+  "u64-nonzero": {
+    "3": "\tif ((__u64)X86_SIM_L_READ_REG(X86_R15) != 0) goto x86_l_10;"
+  },
+  "u8-preserves-upper-register": {},
+  "memory-decrement": {},
+  "nonzero-flags-consumer": {},
+  "direct-alternate-entry": {},
+  "call-alternate-entry": {},
+  "relocated-alternate-entry": {},
+  "indirect-or-return-entry": {},
+  "intervening-flags": {}
+}
