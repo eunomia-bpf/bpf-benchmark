@@ -1,0 +1,192 @@
+{
+  "task": "xstackrep4",
+  "inspection_master": "3e3d6975e4d0d4bbf10c0c18ec97a73e21a17561",
+  "worktree_base": "4822711dbe",
+  "production_lines": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "tracee_accepted_before": 0,
+  "tracee_accepted_after": 0,
+  "tracee_selected": 2,
+  "method": "Retained verifier path mapped through DWARF version 5 zero-based file indices, generated source lines, and proof PCs. Proof object bytes and native object hashes checked against retained native evidence. Reload correspondence checked against previous receipt.",
+  "programs": [
+    {
+      "request": "post-9DzzgJ",
+      "app": "tracee",
+      "generation_commit": "c44616c3546439a569a4f9fc50bf92744dd3d2c9",
+      "verification_tool": {
+        "receipt": "/workspaces/kprog-raw/xumin/ready-load-receipt.json",
+        "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+        "verify_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "verify_sha256_after": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "run_guest_sha256": "d110b7989eca3ff65d21ca0feb208ddb7eb8818350cebdf15b95a284449fc2cc",
+        "rc": 0
+      },
+      "proof_sha256": "b784a53d0ad950fa0d384b9e81bf62fc3dd5429c7a6581ece657079d620310ed",
+      "B_sha256": "46a5c974ee319df8b507601faae16ccb25daf69a47ce750c208c40a838ad139e",
+      "log": "/workspaces/kprog-raw/xumin/verdicts-after/x86_kvm_corpus_20261201_143829_608812-post-9DzzgJ.log.gz",
+      "log_sha256": "42894d3c2b1d4a5786f52e5f2eb8a41f04f32fb635dd9ccbe1d83ab00328b7b5",
+      "source_sha256": "6b9a77fea964335ce10393236d22fed99e2ac031a0480a12f7ebb50e7c528993",
+      "source_path": "/var/tmp/kprog-tmp/xstackrep3/post-9DzzgJ/trusted_x86.bpf.c",
+      "reload_P": "0xbd8",
+      "reload_B": [
+        {
+          "B": 26839,
+          "opcode": "18",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26841,
+          "opcode": "79",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26842,
+          "opcode": "79",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26843,
+          "opcode": "18",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26845,
+          "opcode": "ad",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26852,
+          "opcode": "16",
+          "source_line": 2227,
+          "P": "0xbd8"
+        }
+      ],
+      "independent_P_read": "0x55f",
+      "independent_original_P_read": "0x765f",
+      "independent_read_executed": true,
+      "independent_read_before_reload": true,
+      "independent_read_B": [
+        4460,
+        4462,
+        4464,
+        4465,
+        4466,
+        4467,
+        4470
+      ],
+      "mapped_events": 3104,
+      "first_B": 27202,
+      "processed": 8698,
+      "first_error": "R2 invalid mem access 'scalar'",
+      "native_object_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "metadata_sha256": "940a8edd1476be0e13518aefcd32fbd20f3ed77912c65977ab02ef8e688726e0",
+      "address_source": "ordinary event_data_map bytes plus 0xd70",
+      "proof_read_window_pc": "0x54e",
+      "proof_read_window_hex": "b8700d0000480385d07d00004885c07905488b08",
+      "proof_window_matches_native_evidence": true,
+      "independent_read_B_min": 4460,
+      "independent_read_B_max": 4470,
+      "read_source_lines": [
+        952
+      ],
+      "classification": "P-side direct scalar read precedes saved-pointer reload",
+      "retained_verdict": "refused",
+      "after_inspection": "refused"
+    },
+    {
+      "request": "post-AbkoOn",
+      "app": "tracee",
+      "generation_commit": "c44616c3546439a569a4f9fc50bf92744dd3d2c9",
+      "verification_tool": {
+        "receipt": "/workspaces/kprog-raw/xumin/ready-load-receipt.json",
+        "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+        "verify_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "verify_sha256_after": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "run_guest_sha256": "d110b7989eca3ff65d21ca0feb208ddb7eb8818350cebdf15b95a284449fc2cc",
+        "rc": 0
+      },
+      "proof_sha256": "92d2bfb0b032de36996e12c3f55c3af6afdf4efe37cef5e7e0e58eb0fa77be12",
+      "B_sha256": "1922f20d87d3215e9436071a1eb4f08c61cdebe4cf1e3f9373ce90a38a98f3b5",
+      "log": "/workspaces/kprog-raw/xumin/verdicts-after/x86_kvm_corpus_20261201_143829_608812-post-AbkoOn.log.gz",
+      "log_sha256": "bf07adba06792ef3decb4ed8b8888d9766de551bd607f56acaca7feba1992928",
+      "source_sha256": "ed3b9e30129728d69e02e4713533d63e34882f4c21121656711bf5054fe7a7f7",
+      "source_path": "/var/tmp/kprog-tmp/xstackrep3/post-AbkoOn/trusted_x86.bpf.c",
+      "reload_P": "0xc6f",
+      "reload_B": [
+        {
+          "B": 22179,
+          "opcode": "18",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22181,
+          "opcode": "79",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22182,
+          "opcode": "79",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22183,
+          "opcode": "57",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22184,
+          "opcode": "15",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22191,
+          "opcode": "16",
+          "source_line": 2299,
+          "P": "0xc6f"
+        }
+      ],
+      "independent_P_read": "0x551",
+      "independent_original_P_read": "0x7751",
+      "independent_read_executed": true,
+      "independent_read_before_reload": true,
+      "independent_read_B": [
+        4243,
+        4245,
+        4247,
+        4248,
+        4249,
+        4250,
+        4253
+      ],
+      "mapped_events": 2948,
+      "first_B": 22529,
+      "processed": 8729,
+      "first_error": "R2 invalid mem access 'scalar'",
+      "native_object_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "metadata_sha256": "940a8edd1476be0e13518aefcd32fbd20f3ed77912c65977ab02ef8e688726e0",
+      "address_source": "ordinary event_data_map bytes plus 0xd70",
+      "proof_read_window_pc": "0x540",
+      "proof_read_window_hex": "b8700d0000480385d07d00004885c07905488b08",
+      "proof_window_matches_native_evidence": true,
+      "independent_read_B_min": 4243,
+      "independent_read_B_max": 4253,
+      "read_source_lines": [
+        919
+      ],
+      "classification": "P-side direct scalar read precedes saved-pointer reload",
+      "retained_verdict": "refused",
+      "after_inspection": "refused"
+    }
+  ]
+}
