@@ -1,0 +1,6 @@
+import KProgFormal.ClightRefinement.X86ProducerHeaderTarget
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderSource.source_header
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderAddress.direct_offset
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderAddress.values_offset
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderAddress.pointer_offset
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderTarget.target_address

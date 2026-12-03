@@ -1,0 +1,280 @@
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:12:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._cells', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:14:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._pointer', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:42:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:42:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:46:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:46:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:56:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:56:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:60:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:60:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:64:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:64:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:68:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:68:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:75:16: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.bindingMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:73:25: error: unsolved goals
+ce : CC.CompositeEnv
+valueLayout : CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ce = some X86ShiftLeftCarry.valueRecord
+⊢ CC.fieldOffsetRec ce X86_program_profile_bpf._values 0 bindingMembers = CC.Res.OK (16, CC.Bitfield.Full)
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:75:48: warning: This simp argument is unused:
+  CC.fieldOffsetRec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.layoutField, CC.nextField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:75:67: warning: This simp argument is unused:
+  CC.layoutField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.nextField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:4: warning: This simp argument is unused:
+  CC.nextField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:18: warning: This simp argument is unused:
+  CC.bitalignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:33: warning: This simp argument is unused:
+  CC.bitsizeof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:47: warning: This simp argument is unused:
+  CC.alignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:59: warning: This simp argument is unused:
+  CC.sizeof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:76:70: warning: This simp argument is unused:
+  CC.alignAttr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:4: warning: This simp argument is unused:
+  CC.Ty.attr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:16: warning: This simp argument is unused:
+  CC.align
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.zdiv, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:26: warning: This simp argument is unused:
+  CC.zdiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.tptr, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:35: warning: This simp argument is unused:
+  CC.tptr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tarray, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:44: warning: This simp argument is unused:
+  CC.tarray
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:55: warning: This simp argument is unused:
+  CC.noattr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, valueLayout,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:66: warning: This simp argument is unused:
+  valueLayout
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr,
+    value_size, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:79: warning: This simp argument is unused:
+  value_size
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr,
+    valueLayout, value_align]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:77:91: warning: This simp argument is unused:
+  value_align
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.tarray, CC.noattr,
+    valueLayout, value_size]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:84:16: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.0.KProgFormal.ClightRefinement.X86ProducerHeaderAddress.valueMembers' first
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:82:67: error: unsolved goals
+ce : CC.CompositeEnv
+⊢ CC.fieldOffsetRec ce X86_program_profile_bpf._pointer 0 valueMembers = CC.Res.OK (0, CC.Bitfield.Full)
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:84:46: warning: This simp argument is unused:
+  CC.fieldOffsetRec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.layoutField, CC.nextField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:84:65: warning: This simp argument is unused:
+  CC.layoutField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.nextField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:4: warning: This simp argument is unused:
+  CC.nextField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.bitalignof, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:18: warning: This simp argument is unused:
+  CC.bitalignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitsizeof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:33: warning: This simp argument is unused:
+  CC.bitsizeof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:47: warning: This simp argument is unused:
+  CC.alignof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:59: warning: This simp argument is unused:
+  CC.sizeof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:85:70: warning: This simp argument is unused:
+  CC.alignAttr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:86:4: warning: This simp argument is unused:
+  CC.Ty.attr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:86:16: warning: This simp argument is unused:
+  CC.align
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.zdiv, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:86:26: warning: This simp argument is unused:
+  CC.zdiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.tptr, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:86:35: warning: This simp argument is unused:
+  CC.tptr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.noattr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerHeaderAddress.lean:86:44: warning: This simp argument is unused:
+  CC.noattr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField, CC.nextField, CC.bitalignof,
+    CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr, CC.align, CC.zdiv, CC.tptr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
