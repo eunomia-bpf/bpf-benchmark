@@ -2947,11 +2947,11 @@ do { \
 		goto LABEL;                                                \
 	} while (0)
 
-/* Preserve the native conditional backedge with its exit as fallthrough. */
+/* Keep the native condition and fallthrough with a long-distance BPF edge. */
 #if defined(__bpf__) || defined(__BPF__)
 #define ARM64_SIM_A64_JCC_BACKWARD(COND, LABEL, ID) \
     do { \
-        asm goto("if %0 != 0 goto %l1" \
+        asm goto("if %0 == 0 goto +1\n\tgotol %l1" \
                  : : "r"((__u64)!!ARM64_SIM_L_EVAL_COND(COND)) : : LABEL); \
     } while (0)
 #else
@@ -2971,8 +2971,8 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
 	do {                                                               \
 		if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) {                                \
 			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
-		} else if (ARM64_SIM_L_EVAL_COND(COND)) {                  \
-			ARM64_SIM_A64_JMP((CURRENT), (TARGET), LABEL);     \
+		} else {                  \
+			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
 		}                                                          \
 	} while (0)
 
