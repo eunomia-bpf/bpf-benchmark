@@ -121,6 +121,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     copy_reads = []
     representative_writes = set()
     unknown_read_words = {}
+    known_read_words = {}
     active = None
     definitions = set()
 
@@ -142,6 +143,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 stack_accesses[active]["reads"].add(None)
         elif location % 8 == 0:
             words = set(range(location, location + width // 8, 8))
+            known_read_words.setdefault(active, set()).update(words & incoming.pointers.keys())
             stack_reads.update(words)
             if stack_accesses is not None:
                 stack_accesses[active]["reads"].update(words)
@@ -626,15 +628,17 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             words = {position for position in (set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
                                       if layout_unknown or None in representative_writes else available)
                      if start <= position and position + 8 <= end}
+            known_read_words.setdefault(pc, set()).update(words)
             stack_reads.update(words)
             if stack_accesses is not None:
                 stack_accesses[pc]['reads'].update(words)
     if source_states is not None:
         source_states.update(states)
-    if stack_reads is not None and stack_accesses is not None and None in stack_reads and None not in representative_writes and not layout_unknown:
-        stack_reads.remove(None)
-        for pc, words in unknown_read_words.items():
-            stack_reads.update(words)
-            stack_accesses[pc]["reads"].discard(None)
-            stack_accesses[pc]["reads"].update(words)
+    if stack_reads is not None and stack_accesses is not None and None not in representative_writes and not layout_unknown:
+        # A fixed read after an overlapping or helper write uses architectural
+        # bytes. Only still-saved complete words need auxiliary storage.
+        stack_reads.clear()
+        for pc, access in stack_accesses.items():
+            access["reads"] = known_read_words.get(pc, set()) | unknown_read_words.get(pc, set())
+            stack_reads.update(access["reads"])
     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
