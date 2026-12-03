@@ -1,0 +1,89 @@
+
+/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-5sOQk2/generated/request.native.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000087a0 <generic_kprobe_process_filter>:
+    8b78: 52820008     	mov	w8, #0x1000             // =4096
+    8b7c: aa0003f7     	mov	x23, x0
+    8b80: b90553a8     	str	w8, [x29, #0x550]
+    8b84: 94000000     	bl	0x8b84 <generic_kprobe_process_filter+0x3e4>
+		0000000000008b84:  R_AARCH64_CALL26	bpf_get_current_task
+    8b88: b12cc002     	adds	x2, x0, #0xb30
+    8b8c: 54000105     	b.pl	0x8bac <generic_kprobe_process_filter+0x40c>
+    8b90: b6f802a2     	tbz	x2, #0x3f, 0x8be4 <generic_kprobe_process_filter+0x444>
+    8b94: f940005b     	ldr	x27, [x2]
+    8b98: f9002bfb     	str	x27, [sp, #0x50]
+    8b9c: 914006f9     	add	x25, x23, #0x1, lsl #12 // =0x1000
+    8ba0: b1012275     	adds	x21, x19, #0x48
+    8ba4: 54000124     	b.mi	0x8bc8 <generic_kprobe_process_filter+0x428>
+    8ba8: 14000014     	b	0x8bf8 <generic_kprobe_process_filter+0x458>
+    8bac: 910143e0     	add	x0, sp, #0x50
+    8bb0: 52800101     	mov	w1, #0x8                // =8
+    8bb4: 94000000     	bl	0x8bb4 <generic_kprobe_process_filter+0x414>
+		0000000000008bb4:  R_AARCH64_CALL26	bpf_probe_read_user
+    8bb8: f9402bfb     	ldr	x27, [sp, #0x50]
+    8bbc: 914006f9     	add	x25, x23, #0x1, lsl #12 // =0x1000
+    8bc0: b1012275     	adds	x21, x19, #0x48
+    8bc4: 540001a5     	b.pl	0x8bf8 <generic_kprobe_process_filter+0x458>
+    8bc8: aa1503e8     	mov	x8, x21
+    8bcc: b6f802c8     	tbz	x8, #0x3f, 0x8c24 <generic_kprobe_process_filter+0x484>
+    8bd0: f9400118     	ldr	x24, [x8]
+    8bd4: f9002ff8     	str	x24, [sp, #0x58]
+    8bd8: b1004302     	adds	x2, x24, #0x10
+    8bdc: 540001c4     	b.mi	0x8c14 <generic_kprobe_process_filter+0x474>
+    8be0: 14000015     	b	0x8c34 <generic_kprobe_process_filter+0x494>
+    8be4: aa1f03fb     	mov	x27, xzr
+    8be8: f9002bff     	str	xzr, [sp, #0x50]
+    8bec: 914006f9     	add	x25, x23, #0x1, lsl #12 // =0x1000
+    8bf0: b1012275     	adds	x21, x19, #0x48
+    8bf4: 54fffea4     	b.mi	0x8bc8 <generic_kprobe_process_filter+0x428>
+    8bf8: 910163e0     	add	x0, sp, #0x58
+    8bfc: 52800101     	mov	w1, #0x8                // =8
+    8c00: aa1503e2     	mov	x2, x21
+    8c04: 94000000     	bl	0x8c04 <generic_kprobe_process_filter+0x464>
+		0000000000008c04:  R_AARCH64_CALL26	bpf_probe_read_user
+    8c08: f9402ff8     	ldr	x24, [sp, #0x58]
+    8c0c: b1004302     	adds	x2, x24, #0x10
+    8c10: 54000125     	b.pl	0x8c34 <generic_kprobe_process_filter+0x494>
+    8c14: b6f801a2     	tbz	x2, #0x3f, 0x8c48 <generic_kprobe_process_filter+0x4a8>
+    8c18: f9400048     	ldr	x8, [x2]
+    8c1c: b5000588     	cbnz	x8, 0x8ccc <generic_kprobe_process_filter+0x52c>
+    8c20: 1400000a     	b	0x8c48 <generic_kprobe_process_filter+0x4a8>
+    8c24: aa1f03f8     	mov	x24, xzr
+    8c28: f9002fff     	str	xzr, [sp, #0x58]
+    8c2c: b1004302     	adds	x2, x24, #0x10
+    8c30: 54ffff24     	b.mi	0x8c14 <generic_kprobe_process_filter+0x474>
+    8c34: 910183e0     	add	x0, sp, #0x60
+    8c38: 52800101     	mov	w1, #0x8                // =8
+    8c3c: 94000000     	bl	0x8c3c <generic_kprobe_process_filter+0x49c>
+		0000000000008c3c:  R_AARCH64_CALL26	bpf_probe_read_user
+    8c40: f94033e8     	ldr	x8, [sp, #0x60]
+    8c44: b5000448     	cbnz	x8, 0x8ccc <generic_kprobe_process_filter+0x52c>
+    8c48: b1006302     	adds	x2, x24, #0x18
+    8c4c: 540000c5     	b.pl	0x8c64 <generic_kprobe_process_filter+0x4c4>
+    8c50: b6f80182     	tbz	x2, #0x3f, 0x8c80 <generic_kprobe_process_filter+0x4e0>
+    8c54: f9400048     	ldr	x8, [x2]
+    8c58: eb18011f     	cmp	x8, x24
+    8c5c: 54000181     	b.ne	0x8c8c <generic_kprobe_process_filter+0x4ec>
+    8c60: 1400001b     	b	0x8ccc <generic_kprobe_process_filter+0x52c>
+    8c64: 910183e0     	add	x0, sp, #0x60
+    8c68: 52800101     	mov	w1, #0x8                // =8
+    8c6c: 94000000     	bl	0x8c6c <generic_kprobe_process_filter+0x4cc>
+		0000000000008c6c:  R_AARCH64_CALL26	bpf_probe_read_user
+    8c70: f94033e8     	ldr	x8, [sp, #0x60]
+    8c74: eb18011f     	cmp	x8, x24
+    8c78: 540000a1     	b.ne	0x8c8c <generic_kprobe_process_filter+0x4ec>
+    8c7c: 14000014     	b	0x8ccc <generic_kprobe_process_filter+0x52c>
+    8c80: aa1f03e8     	mov	x8, xzr
+    8c84: eb1803ff     	cmp	xzr, x24
+    8c88: 54000220     	b.eq	0x8ccc <generic_kprobe_process_filter+0x52c>
+    8c8c: b94553a8     	ldr	w8, [x29, #0x550]
+    8c90: 51002918     	sub	w24, w8, #0xa
+    8c94: 7100251f     	cmp	w8, #0x9
+    8c98: b90553b8     	str	w24, [x29, #0x550]
+    8c9c: 540000ac     	b.gt	0x8cb0 <generic_kprobe_process_filter+0x510>
+    8ca0: 12800468     	mov	w8, #-0x24              // =-36
+    8ca4: aa1903f7     	mov	x23, x25
+    8ca8: b90557a8     	str	w8, [x29, #0x554]
+    8cac: 1400013b     	b	0x9198 <generic_kprobe_process_filter+0x9f8>
