@@ -3,6 +3,8 @@
 The ISA adapters supply their existing frontend flags. Native compilation
 continues to consume the original frontend, before these B-only passes.
 """
+from __future__ import annotations
+
 from pathlib import Path
 from collections import deque
 from functools import cache
@@ -705,3 +707,708 @@ if __name__ == '__main__':
         source=str(args.mir), low=args.low, high=args.high, changes=changes,
         narrowed_scalar_slots=normalizations,
         scope='Compiler-private spill storage transformation; actual stock verification follows.'), indent=2) + '\n')
+
+
+class Arm64RangeProvenance:
+    """Pass 2 source facts and their existing arm64 representation, in order."""
+
+    def __init__(self, isa, insns, incoming, headlen_incoming, targets_by_addr,
+                 all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings):
+        self.isa = isa
+        self.insns, self.incoming = insns, incoming
+        self.all_addrs, self.next_by_addr = all_addrs, next_by_addr
+        self.targets_by_addr = targets_by_addr
+        self.rodata_idents, self.reloc_idents = rodata_idents, reloc_idents
+        headlen = self.entry_skb_headlen_branch(insns, headlen_incoming) if packet else None
+        guards = self.skb_headlen_guards(insns, headlen_incoming, targets_by_addr) if packet else []
+        if headlen is not None:
+            guards = [(*headlen, ()), *(g for g in guards if g[0] != headlen[0])]
+        self.branches = {g[0]: g for g in guards}
+        self.loads = {g[3]: g for g in guards}
+        self.intervals = self.map_value_intervals(insns, bindings, targets_by_addr)
+
+    def csel_signed_min(self, insns: list[self.isa.NativeInsn], index: int, incoming: set[int]):
+        """Recover an unchanged W comparison feeding a scalar LT select."""
+        select = insns[index]
+        if (select.mnemonic != "csel" or select.operands[3] != "lt"
+                or self.isa.reg_width(select.operands[0]) != 4
+                or self.isa.reg_width(select.operands[1]) != 4):
+            return None
+        source = self.isa.reg_const(select.operands[1])
+        for previous in reversed(insns[:index]):
+            if select.addr in incoming:
+                return None
+            if previous.mnemonic == "cmp":
+                args = previous.operands
+                if (self.isa.reg_width(args[0]) == 4 and self.isa.reg_const(args[0]) == source
+                        and len(args) == 2 and args[1].startswith("#")):
+                    return self.isa.parse_imm(args[1]) & 0xffffffff
+                return None
+            # These register-only operations preserve NZCV and have one destination.
+            if (previous.mnemonic not in {"mov", "movk", "and", "orr", "eor", "bic",
+                                         "add", "sub", "lsl", "lsr", "asr"}
+                    or self.isa.reg_const(previous.operands[0]) == source):
+                return None
+            select = previous
+        return None
+
+
+    def entry_skb_headlen_branch(self, insns: list[self.isa.NativeInsn], incoming: dict[int, set[int | None]],
+                                 contexts=None, joined=False, start=0):
+        """Track an entry headlen guard through independent instructions.
+
+        The kernel's data_end is data + (len - data_len). Until the data read,
+        only stack and SKB cb stores are permitted; neither changes that relation.
+        Register definitions and alternate entries terminate the corresponding facts.
+        """
+        contexts = {"ARM64_X0"} if contexts is None else set(contexts)
+        values = {}
+        comparison = None
+        guard = None
+        success = None
+        data_register = None
+        by_addr = {i.addr: n for n, i in enumerate(insns)}
+        index, path = start, []
+        while index < len(insns):
+            insn = insns[index]
+            index += 1
+            op, args = insn.mnemonic, insn.operands
+            if guard is not None and insn.addr < success and not joined:
+                continue
+            if insn.addr in incoming and insn.addr != success and not (joined and guard):
+                return None
+            if guard is not None and joined:
+                if insn.addr in path:
+                    return None
+                path.append(insn.addr)
+                if op == "b" and not insn.reloc_symbol:
+                    if self.isa.branch_target(args[0]) not in by_addr:
+                        return None
+                    index = by_addr[self.isa.branch_target(args[0])]
+                    continue
+            if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo", "b.hi", "b.ne"}:
+                if comparison is None or (not joined and self.isa.branch_target(args[0]) <= insn.addr):
+                    return None
+                if op in {"b.hi", "b.ne"} and (data_register is None or not isinstance(comparison, int)):
+                    return None
+                if isinstance(comparison, str) and (index < 2 or insns[index - 2].mnemonic != "cmp"):
+                    return None
+                at_least = op in {"b.cs", "b.hs", "b.hi"}
+                if op == "b.hi":
+                    comparison += 1
+                if data_register is not None:
+                    if index < 2 or insns[index - 2].mnemonic != "cmp":
+                        return None
+                    return (insn.addr, comparison, at_least, insn.addr, data_register, ()) if joined else None
+                success = self.isa.branch_target(args[0]) if at_least else insn.addr + 4
+                # Neither a branch/return nor failure-path fallthrough may enter
+                # the successful path without executing the native length guard.
+                if not joined and incoming.get(success, set()) - {insn.addr}:
+                    return None
+                if at_least and not joined:
+                    previous = next((i for i in insns if i.addr == success - 4), None)
+                    if previous is None or previous.mnemonic not in {"b", "br", "ret"}:
+                        return None
+                guard = (insn.addr, comparison, at_least)
+                if joined:
+                    if success not in by_addr:
+                        return None
+                    index = by_addr[success]
+                continue
+            if op not in {"adr", "adrp", "mov", "movk", "add", "sub", "cmp",
+                          "ldr", "ldrb", "ldur", "ldp", "str", "strh", "stur", "stp", "and", "cbz", "cbnz"}:
+                return None
+            memory = next((self.isa.parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+            if memory is not None:
+                if memory.flags:
+                    return None
+                if op in {"str", "strh", "stur", "stp"}:
+                    width = 2 if op == "strh" else 8 if args[0].startswith("x") else 4
+                    width *= 2 if op == "stp" else 1
+                    if memory.index != "ARM64_REG_NONE" or not (
+                            memory.base == "ARM64_SP" or
+                            memory.base in contexts and (48 <= memory.offset and memory.offset + width <= 68
+                                                        or memory.offset == 134 and width == 2)):
+                        return None
+                if (guard is None and op == "ldr" and args[0].startswith("x") and
+                        memory in {self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                                   for base in contexts}):
+                    data_register = self.isa.reg_const(args[0])
+                if (guard is not None and op == "ldr" and args[0].startswith("x") and
+                        memory in {self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                                   for base in contexts}):
+                    found = (*guard, insn.addr, self.isa.reg_const(args[0]))
+                    return (*found, tuple(path)) if joined else found
+            result = None
+            if (op == "ldp" and len(args) == 3 and args[0] != args[1] and
+                    all(re.fullmatch(r"w(?:[0-9]|[12][0-9]|30)", r) for r in args[:2]) and
+                    memory in {self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0)
+                               for base in contexts}):
+                result = ("len", "data_len")
+            elif (op == "sub" and len(args) == 3 and args[0].startswith("w") and
+                  values.get(args[1]) == "len" and values.get(args[2]) == "data_len"):
+                result = ("headlen",)
+            elif op == "cmp":
+                comparison = (self.isa.parse_imm(args[1]) if len(args) == 2 and
+                              values.get(args[0]) == "headlen" and args[1].startswith("#") else
+                              f"(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(args[1])})" if
+                              len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("w") else None)
+                if isinstance(comparison, int) and not 0 < comparison < 2**32:
+                    return None
+            copied_context = (op == "mov" and len(args) == 2 and
+                              args[0].startswith("x") and args[1].startswith("x") and
+                              self.isa.reg_const(args[1]) in contexts)
+            if op not in {"str", "strh", "stur", "stp", "cmp", "cbz", "cbnz"}:
+                writes = args[:2] if op == "ldp" else args[:1]
+                for register in writes:
+                    if register in {"sp", "wsp"} and not (
+                            op == "sub" and len(args) == 3 and args[:2] == ("sp", "sp") and
+                            args[2].startswith("#") and self.isa.parse_imm(args[2]) >= 0):
+                        return None
+                    if re.fullmatch(r"[xw](?:[0-9]|[12][0-9]|30)", register):
+                        if data_register == self.isa.reg_const(register) and not (
+                                op == "ldr" and register.startswith("x") and
+                                memory in {self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) for base in contexts}):
+                            data_register = None
+                        contexts.discard(self.isa.reg_const(register))
+                        values.pop("w" + register[1:], None)
+                if copied_context:
+                    contexts.add(self.isa.reg_const(args[0]))
+                if result:
+                    values.update(zip(args, result))
+        return None
+
+
+    def skb_headlen_guards(self, insns, incoming, indirect):
+        """Carry native headlen guards through joins only when every entry is checked."""
+        by_addr = {i.addr: i for i in insns}
+        following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+        contexts = {insns[0].addr: {"ARM64_X0"}}
+        queue = deque(contexts)
+        # Context provenance is a must fact. Unknown callees erase it; native BPF
+        # helper calls preserve the AAPCS callee-saved registers.
+        predecessors = {a: set(v) for a, v in incoming.items()}
+        successors_by_addr = {}
+        while queue:
+            addr = queue.popleft()
+            i = by_addr[addr]
+            op, args = i.mnemonic, i.operands
+            before, after = contexts[addr], set(contexts[addr])
+            if op in self.isa.GPR_WRITE_OPS or op == "adr":
+                written = args[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else args[:1]
+                for r in written:
+                    if self.isa.target_register(r) is not None:
+                        after.discard(self.isa.reg_const(r))
+            if (op == "mov" and args[0].startswith("x") and args[1].startswith("x")
+                    and self.isa.reg_const(args[1]) in before):
+                after.add(self.isa.reg_const(args[0]))
+            for n, a in enumerate(args):
+                if a.startswith("["):
+                    mem = self.isa.parse_mem(args, n)
+                    if mem.flags:
+                        after.discard(mem.base)
+            successors = []
+            if op in {"bl", "blr"}:
+                if op == "bl" and (self.isa.is_helper_symbol(i.reloc_symbol) or self.isa.is_kfunc_symbol(i.reloc_symbol)):
+                    after -= {f"ARM64_X{n}" for n in (*range(19), 30)}
+                else:
+                    after.clear()
+                    successors.extend(v for k, v in indirect.get(addr, ()) if k == "code")
+                    if op == "bl" and not i.reloc_symbol:
+                        successors.append(self.isa.branch_target(args[0]))
+            if op == "b":
+                if not i.reloc_symbol:
+                    successors.append(self.isa.branch_target(args[0]))
+            elif op == "br":
+                successors.extend(v for k, v in indirect.get(addr, ()) if k == "code")
+            elif op != "ret":
+                if op.startswith("b.") or op in {"cbz", "cbnz", "tbz", "tbnz"}:
+                    successors.append(self.isa.branch_target(args[-1]))
+                if addr in following:
+                    successors.append(following[addr])
+            successors_by_addr[addr] = successors
+            for dest in successors:
+                if dest not in by_addr:
+                    continue
+                predecessors.setdefault(dest, set()).add(addr)
+                old = contexts.get(dest)
+                merged = after if old is None else old & after
+                if old != merged:
+                    contexts[dest] = set(merged)
+                    queue.append(dest)
+        # Keep the paired length snapshot and its lower bound across native CFG
+        # edges. Packet-shape side effects erase the relation to the data pointer.
+        facts = {insns[0].addr: {}}
+        queue = deque(facts)
+        while queue:
+            addr = queue.popleft()
+            i = by_addr[addr]
+            op, args = i.mnemonic, i.operands
+            before, after = facts[addr], dict(facts[addr])
+            memory = next((self.isa.parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+            if op in self.isa.GPR_WRITE_OPS or op == "adr":
+                written = args[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else args[:1]
+                for r in written:
+                    after.pop(self.isa.reg_const(r), None)
+            if memory is not None and memory.flags:
+                after.pop(memory.base, None)
+            if op in {"bl", "blr"} or (memory is not None and op.startswith(("st", "ldadd", "ldclr", "ldset")) and not (
+                    not op.startswith(("ldadd", "ldclr", "ldset", "stadd", "stclr", "stset")) and
+                    (memory.base == "ARM64_SP" or memory.base in contexts.get(addr, ()) and
+                    memory.index == "ARM64_REG_NONE" and not memory.flags and
+                    (48 <= memory.offset <= 60 or memory.offset == 134 and op == "strh")))):
+                after.clear()
+            elif (op == "ldp" and args[0].startswith("w") and args[1].startswith("w") and
+                  args[0] != args[1] and memory in {
+                      self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0)
+                      for base in contexts.get(addr, ())}):
+                after[self.isa.reg_const(args[0])] = ("len", addr, 0)
+                after[self.isa.reg_const(args[1])] = ("data_len", addr, 0)
+            elif (op == "ldr" and args[0].startswith("x") and memory in {
+                    self.isa.MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                    for base in contexts.get(addr, ())}):
+                after[self.isa.reg_const(args[0])] = ("data", 0, 0)
+            elif op == "sub" and len(args) == 3 and all(a.startswith("w") for a in args):
+                left, right = (before.get(self.isa.reg_const(r)) for r in args[1:])
+                if left and right and left[:2] == ("len", right[1]) and right[0] == "data_len":
+                    after[self.isa.reg_const(args[0])] = ("headlen", left[1], 0)
+            elif op == "mov" and len(args) == 2 and args[0][0] == args[1][0] and args[1][0] in "wx":
+                if self.isa.reg_const(args[1]) in before:
+                    after[self.isa.reg_const(args[0])] = before[self.isa.reg_const(args[1])]
+            compare = by_addr.get(addr - 4)
+            for dest in successors_by_addr.get(addr, ()):
+                edge = dict(after)
+                if (op in {"b.hi", "b.cs", "b.hs", "b.eq", "b.ne"} and not incoming.get(addr) and
+                        compare is not None and compare.mnemonic == "cmp" and
+                        len(compare.operands) == 2 and compare.operands[0].startswith("w") and
+                        compare.operands[1].startswith("#")):
+                    reg = self.isa.reg_const(compare.operands[0])
+                    value = before.get(reg)
+                    bound = self.isa.parse_imm(compare.operands[1])
+                    if value and value[0] == "headlen" and 0 <= bound < 2**32 - 1:
+                        taken = dest == self.isa.branch_target(args[0])
+                        lower = value[2]
+                        if taken and op in {"b.hi", "b.cs", "b.hs"}:
+                            lower = max(lower, bound + (op == "b.hi"))
+                        elif op in {"b.eq", "b.ne"}:
+                            equal = taken == (op == "b.eq")
+                            lower = max(lower, bound if equal else bound + 1 if lower >= bound else lower)
+                        edge[reg] = (*value[:2], lower)
+                if dest not in by_addr:
+                    continue
+                old = facts.get(dest)
+                merged = edge if old is None else {
+                    r: (*v[:2], min(v[2], edge[r][2])) for r, v in old.items()
+                    if r in edge and v[:2] == edge[r][:2]}
+                if old != merged:
+                    facts[dest] = merged
+                    queue.append(dest)
+        candidates = []
+        for i in insns:
+            compare = by_addr.get(i.addr - 4)
+            if (i.mnemonic not in {"b.hi", "b.cs", "b.hs", "b.eq", "b.ne"} or incoming.get(i.addr) or
+                    compare is None or compare.mnemonic != "cmp" or len(compare.operands) != 2 or
+                    not compare.operands[0].startswith("w") or not compare.operands[1].startswith("#")):
+                continue
+            state = facts.get(i.addr, {})
+            value = state.get(self.isa.reg_const(compare.operands[0]))
+            data = next((r for r, v in state.items() if v[0] == "data"), None)
+            bound = self.isa.parse_imm(compare.operands[1])
+            if value and value[0] == "headlen" and data and 0 < bound < 2**32 - 1:
+                if i.mnemonic in {"b.hi", "b.cs", "b.hs"}:
+                    candidates.append((i.addr, bound + (i.mnemonic == "b.hi"), True, i.addr, data, ()))
+                elif value[2] >= bound:
+                    candidates.append((i.addr, bound + 1, i.mnemonic == "b.ne", i.addr, data, ()))
+        for n, i in enumerate(insns):
+            if i.mnemonic != "ldp" or not contexts.get(i.addr):
+                continue
+            # The length load itself may be a block entry; later flag/data facts
+            # must come from this same straight-line prefix.
+            entries = {a: v for a, v in incoming.items() if a != i.addr}
+            guard = self.entry_skb_headlen_branch(insns, entries, contexts[i.addr], joined=True, start=n)
+            if guard is not None:
+                candidates.append(guard)
+                branch = by_addr[guard[0]]
+                following_branch = by_addr.get(following.get(branch.addr))
+                # HI falls through with headlen <= N. The following NE leaves
+                # exactly N bytes on its fallthrough, using the same NZCV flags.
+                if (guard[0] == guard[3] and branch.mnemonic == "b.hi" and
+                        following_branch is not None and following_branch.mnemonic == "b.ne" and
+                        not incoming.get(following_branch.addr)):
+                    candidates.append((following_branch.addr, guard[1] - 1, False,
+                                       following_branch.addr, guard[4], ()))
+        # A shared data reload may have multiple guarded predecessors. Remove a
+        # candidate if any edge into its suffix has no matching successful guard.
+        # Repeat because removing one path can uncover an unchecked join entry.
+        while True:
+            edges = {}
+            for branch, size, at_least, load, dst, path in candidates:
+                edges.setdefault(load, set()).update(zip((branch, *path), path))
+            kept = [g for g in candidates if all(
+                (src, dest) in edges[g[3]] for dest in g[5] for src in predecessors.get(dest, ()))]
+            if len(kept) == len(candidates):
+                return candidates
+            candidates = kept
+
+
+    def map_value_intervals(self, insns, bindings, indirect=None):
+        """Must facts for nonnull per-CPU array values and in-object offsets.
+
+        Linux arm64 kernel allocations have bit 63 set. A value's entire allocation
+        lies below address wrap, so offsets inside value_size keep that bit and
+        cannot carry. Keep the lookup identity separate from generic pointer tags.
+        """
+        from collections import deque
+        shapes = {m["native_symbol"]: m["value_size"] for m in bindings
+                  if m.get("map_type") == 6 and m.get("value_offset") is None
+                  and 0 < m.get("value_size", 0) < (1 << 63)}
+        if not shapes or not insns:
+            return {}
+        by = {i.addr: i for i in insns}
+        roots = {insns[0].addr}
+        roots.update(self.isa.branch_target(i.operands[-1]) for i in insns
+                     if i.mnemonic == "bl" and not i.reloc_symbol)
+        roots.update(v for values in (indirect or {}).values() for k, v in values if k == "code")
+        facts = {addr: {} for addr in roots if addr in by}
+        queue = deque(facts)
+        while queue:
+            addr = queue.popleft()
+            i = by[addr]; op, a = i.mnemonic, i.operands
+            before = facts[addr]; after = dict(before)
+            if op in self.isa.GPR_WRITE_OPS or op in {"adr", "adrp"}:
+                written = a[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else a[:1]
+                for r in written:
+                    after.pop(self.isa.reg_const(r), None)
+            for n, operand in enumerate(a):
+                if operand.startswith("["):
+                    mem = self.isa.parse_mem(a, n)
+                    if mem.flags:
+                        after.pop(mem.base, None)
+            if i.reloc_symbol in shapes and op in {"adrp", "ldr", "add"}:
+                after[self.isa.reg_const(a[0])] = ("map", i.reloc_symbol)
+            elif op == "mov" and len(a) == 2:
+                if a[1].startswith("#"):
+                    value = self.isa.parse_imm(a[1]) & ((1 << (8 * self.isa.reg_width(a[0]))) - 1)
+                    after[self.isa.reg_const(a[0])] = ("scalar", value, value)
+                elif a[0].startswith("x") and a[1].startswith("x") and self.isa.reg_const(a[1]) in before:
+                    after[self.isa.reg_const(a[0])] = before[self.isa.reg_const(a[1])]
+            elif op == "and" and len(a) == 3 and a[2].startswith("#"):
+                mask = self.isa.parse_imm(a[2]) & ((1 << (8 * self.isa.reg_width(a[0]))) - 1)
+                after[self.isa.reg_const(a[0])] = ("scalar", 0, mask)
+            elif op in {"add", "adds"} and len(a) == 3 and a[0].startswith("x"):
+                lhs = before.get(self.isa.reg_const(a[1]))
+                rhs = (("scalar", self.isa.parse_imm(a[2]), self.isa.parse_imm(a[2])) if a[2].startswith("#")
+                       else before.get(self.isa.reg_const(a[2])))
+                if lhs and rhs and lhs[0] == "value" and rhs[0] == "scalar":
+                    _, origin, size, low, high, nonnull = lhs
+                    low, high = low + rhs[1], high + rhs[2]
+                    if nonnull and 0 <= low <= high < size:
+                        after[self.isa.reg_const(a[0])] = ("value", origin, size, low, high, True)
+            if op in {"bl", "blr"}:
+                lookup = before.get("ARM64_X0")
+                if op == "bl" and i.reloc_symbol:
+                    for n in (*range(19), 30):
+                        after.pop(f"ARM64_X{n}", None)
+                    if i.reloc_symbol == "bpf_map_lookup_elem" and lookup and lookup[0] == "map":
+                        after["ARM64_X0"] = ("value", addr, shapes[lookup[1]], 0, 0, False)
+                else:
+                    after.clear()
+            if op == "b":
+                successors = [] if i.reloc_symbol else [self.isa.branch_target(a[-1])]
+            elif op in {"ret", "br"}:
+                successors = []
+            else:
+                successors = [addr + 4]
+                if op.startswith("b.") or op in {"cbz", "cbnz", "tbz", "tbnz"}:
+                    successors.append(self.isa.branch_target(a[-1]))
+            for dest in successors:
+                if dest not in by:
+                    continue
+                edge = dict(after)
+                if (op in {"cbz", "cbnz"} and a[0].startswith("x")
+                        and self.isa.branch_target(a[-1]) != addr + 4):
+                    tested = before.get(self.isa.reg_const(a[0]))
+                    if tested and tested[0] == "value" and tested[3:5] == (0, 0):
+                        nonnull = (dest == addr + 4) == (op == "cbz")
+                        for key, value in list(edge.items()):
+                            if value == tested:
+                                if nonnull:
+                                    edge[key] = (*value[:-1], True)
+                                else:
+                                    edge.pop(key)
+                old = facts.get(dest)
+                merged = edge if old is None else {k:v for k,v in old.items() if edge.get(k) == v}
+                if old != merged:
+                    facts[dest] = merged
+                    queue.append(dest)
+        return facts
+
+
+    def append_access_range(self, lines, index, fused):
+        insn = self.insns[index]
+        state = self.intervals.get(insn.addr, {})
+        if insn.mnemonic == "adds" and len(insn.operands) == 3 and insn.operands[2].startswith("#"):
+            dst, src = map(self.isa.reg_const, insn.operands[:2])
+            value = state.get(src)
+            amount = self.isa.parse_imm(insn.operands[2])
+            if (insn.operands[0].startswith("x") and value and value[0] == "value"
+                    and value[-1] and 0 <= amount and value[4] + amount < value[2]):
+                lines.extend([
+                    "\t/* Nonnull lookup allocation and in-object ADDS preserve bit 63. */",
+                    f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({src}), {amount}ULL), ARM64_SIM_TAG_MAP_VALUE);",
+                    "\t__a64_n = 1; __a64_z = 0; __a64_c = 0; __a64_v = 0;",
+                ])
+                return True
+        if insn.mnemonic in {"tbz", "tbnz"} and self.isa.parse_imm(insn.operands[1]) == 63:
+            value = state.get(self.isa.reg_const(insn.operands[0]))
+            if insn.operands[0].startswith("x") and value and value[0] == "value" and value[-1]:
+                if insn.mnemonic == "tbnz":
+                    lines.append(f"\tgoto {self.isa.label(self.isa.branch_target(insn.operands[-1]))};")
+                else:
+                    lines.append("\t/* Bit 63 is set throughout this lookup allocation. */")
+                return True
+        if insn.addr in self.branches:
+            guard = self.branches[insn.addr]
+            size, at_least = guard[1:3]
+            bound = f"{size}ULL" if isinstance(size, int) else f"({size})"
+            preloaded = guard[0] == guard[3]
+            data = f"__a64_guard_data_{guard[3]:x}"
+            # Keep the bounded pointer until the native data load, while
+            # emitting every intervening native instruction in order.
+            condition = self.isa.COND[insn.mnemonic.split(".", 1)[1]]
+            failed = ("!" if at_least else "") + f"ARM64_SIM_L_EVAL_COND({condition})"
+            failed_addr = insn.addr + 4 if at_least else self.isa.branch_target(insn.operands[0])
+            success_addr = self.isa.branch_target(insn.operands[0]) if at_least else insn.addr + 4
+            lines.extend([
+                "\t/* Existing native headlen guard and its successful data load. */",
+                "\t{",
+                "\t\t__u64 __a64_guard_end;",
+                (f"\t\t{data} = (__u64)(long)ARM64_SIM_L_READ_REG_PTR({guard[4]});" if preloaded else
+                f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);"),
+                "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_end, ctx, data_end);",
+                f"\t\tif ({failed} || {data} + {bound} > __a64_guard_end) "
+                f"goto {self.isa.label(failed_addr)};",
+                *([f"\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({guard[4]}, (void *)(long){data}, ARM64_SIM_TAG_PACKET);"] if preloaded else []),
+                f"\t\tgoto {self.isa.label(success_addr)};",
+                "\t}",
+            ])
+            return True
+        if insn.addr in self.loads:
+            guard = self.loads[insn.addr]
+            lines.extend([
+                f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({guard[4]}, "
+                f"(void *)(long)__a64_guard_data_{guard[3]:x}, ARM64_SIM_TAG_PACKET);",
+                f"\tgoto {self.isa.label(insn.addr + 4)};",
+            ])
+            return True
+        if insn.mnemonic == 'cmp' and index + 2 < len(self.insns):
+            move, branch = self.insns[index + 1:index + 3]
+            if (move.mnemonic == 'mov' and not move.operands[1].startswith('#')
+                    and branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'}
+                    and move.addr not in self.incoming and branch.addr not in self.incoming):
+                enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
+                effect = []
+                self.isa.append_insn(effect, move, self.all_addrs, self.next_by_addr.get(move.addr),
+                            self.targets_by_addr.get(move.addr), self.rodata_idents, self.reloc_idents)
+                # A register MOV preserves NZCV. Capture both CMP operands
+                # before emitting it, including when it overwrites either.
+                lines.extend([
+                    f"\t/* 0x{insn.addr:x}: CMP across a flag-preserving MOV. */",
+                    f"\tARM64_SIM_A64_CMP_BRANCH_AFTER({enc.op}, {enc.dst}, {enc.src}, "
+                    f"{enc.width}, {enc.aux}, {enc.imm}, "
+                    f"{self.isa.COND[branch.mnemonic[2:]]}, "
+                    f"{self.isa.label(self.isa.branch_target(branch.operands[0]))},",
+                    *effect,
+                    "\t);",
+                ])
+                fused.update((move.addr, branch.addr))
+                return True
+        # Keep a native W mask as the scalar operand of its next ADD.
+        # This retains the mask's nonnegative range at memory-call sites.
+        if (insn.mnemonic == 'and' and len(insn.operands) == 3
+                and insn.operands[0].startswith('w') and insn.operands[2].startswith('#')
+                and index + 1 < len(self.insns)):
+            following = self.insns[index + 1]
+            if (following.mnemonic == 'add' and len(following.operands) == 3
+                    and following.operands[2].startswith('x')
+                    and self.isa.reg_const(following.operands[2]) == self.isa.reg_const(insn.operands[0])
+                    and following.addr == insn.addr + 4):
+                self.isa.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                            self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+                lines.extend(['    {',
+                              f'        __u64 __a64_masked_offset = ARM64_SIM_L_READ_REG({self.isa.reg_const(insn.operands[0])});',
+                              '        asm volatile("" : "+r"(__a64_masked_offset));',
+                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(insn.operands[0])}, __a64_masked_offset, ARM64_WIDTH_32);',
+                              '    }'])
+                return True
+        # Keep the low-halfword tested by UBFX/CMP as the operand of
+        # the following UXTH ADD, including joins at the UBFX itself.
+        # The original source register and the CMP flags remain intact.
+        if (insn.mnemonic == 'cmp' and index and index + 2 < len(self.insns)
+                and len(insn.operands) == 2 and insn.operands[0].startswith('w')
+                and insn.operands[1].startswith('#')):
+            extract, branch, address = self.insns[index - 1], self.insns[index + 1], self.insns[index + 2]
+            if (extract.mnemonic == 'ubfx' and len(extract.operands) == 4
+                    and all(r.startswith('w') for r in extract.operands[:2])
+                    and extract.operands[0] == insn.operands[0]
+                    and extract.operands[0] != extract.operands[1]
+                    and branch.mnemonic == 'b.hi'
+                    and address.mnemonic == 'add' and len(address.operands) == 4
+                    and all(r.startswith('x') for r in address.operands[:2])
+                    and address.operands[2] == extract.operands[1]
+                    and address.operands[3] == 'uxth'
+                    and all(i.addr not in self.incoming for i in (insn, branch, address))
+                    and (extract.addr + 4, insn.addr + 4, branch.addr + 4)
+                        == (insn.addr, branch.addr, address.addr)):
+                amount, bits = map(self.isa.parse_imm, extract.operands[2:])
+                bound = self.isa.parse_imm(insn.operands[1])
+                if 0 < amount < 16 and amount + bits == 16 and 0 <= bound < (1 << bits) - 1:
+                    source = self.isa.reg_const(extract.operands[1])
+                    lhs = self.isa.reg_const(insn.operands[0])
+                    dst, base = map(self.isa.reg_const, address.operands[:2])
+                    limit = ((bound + 1) << amount) - 1
+                    lines.extend([
+                        '\t/* Existing halfword slice guard and its UXTH address. */',
+                        '\t{',
+                        f'\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({lhs}), {bound}U, ARM64_WIDTH_32);',
+                        f'\t\t__u64 __a64_halfword_offset = ARM64_SIM_L_READ_REG({source}) & 65535U;',
+                        '\t\tasm volatile("" : "+r"(__a64_halfword_offset));',
+                        f'{self.isa.label(branch.addr)}:',
+                        f'\t\tif (__a64_halfword_offset > {limit}U) {{',
+                        '#if defined(__bpf__) || defined(__BPF__)',
+                        f'\t\t\tasm goto("gotol %l0" : : : : {self.isa.label(self.isa.branch_target(branch.operands[0]))});',
+                        '#else',
+                        f'\t\t\tgoto {self.isa.label(self.isa.branch_target(branch.operands[0]))};',
+                        '#endif',
+                        '\t\t}',
+                        f'{self.isa.label(address.addr)}:',
+                        f'\t\t__u8 __a64_halfword_tag = ARM64_SIM_L_REG_TAG({base});',
+                        '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_halfword_tag == ARM64_SIM_TAG_SCALAR))',
+                        f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_halfword_offset), KPROG_PTR_ADD64_TAG(__a64_halfword_tag));',
+                        '\t\telse',
+                        f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_halfword_offset, ARM64_WIDTH_64);',
+                        '\t}',
+                    ])
+                    fused.update((branch.addr, address.addr))
+                    return True
+        # MOV and fixed SP stores leave NZCV and the compared register
+        # unchanged. Keep a following W CSEL's comparison on that value.
+        if (insn.mnemonic == 'csel' and len(insn.operands) == 4
+                and all(r.startswith('w') for r in insn.operands[:3])
+                and insn.operands[3] in {'cc', 'lo', 'cs', 'hs'}):
+            start = index - 1
+            while start >= 0 and self.insns[start].mnemonic in {'mov', 'stp'}:
+                start -= 1
+            compare = self.insns[start] if start >= 0 else None
+            middle = self.insns[start + 1:index]
+            if (compare is not None and compare.mnemonic == 'cmp'
+                    and len(compare.operands) == 2 and compare.operands[0].startswith('w')
+                    and compare.operands[1].startswith('#')
+                    and all(i.addr not in self.incoming for i in self.insns[start + 1:index + 1])
+                    and all(i.addr == compare.addr + 4 * (j + 1)
+                            for j, i in enumerate(self.insns[start + 1:index + 1]))
+                    and all((i.mnemonic == 'mov' and self.isa.reg_const(i.operands[0]) != self.isa.reg_const(compare.operands[0]))
+                            or (i.mnemonic == 'stp' and len(i.operands) == 3
+                                and i.operands[2].startswith('[sp') and i.operands[2].endswith(']'))
+                            for i in middle)):
+                dst, src, other, cond = insn.operands
+                compared = self.isa.reg_const(compare.operands[0])
+                first = '__a64_select_input' if self.isa.reg_const(src) == compared else f'(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(src)})'
+                second = '__a64_select_input' if self.isa.reg_const(other) == compared else f'(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(other)})'
+                operator = '<' if cond in {'cc', 'lo'} else '>='
+                bound = self.isa.parse_imm(compare.operands[1])
+                if 0 <= bound < (1 << 32):
+                    lines.extend([f'\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                                  '\t{',
+                                  f'\t\t__u64 __a64_select_input = (__u32)ARM64_SIM_L_READ_REG({compared});',
+                                  '\t\tasm volatile("" : "+r"(__a64_select_input));',
+                                  '\t\t__u64 __a64_select_value;',
+                                  f'\t\tif (__a64_select_input {operator} {bound}U) {{',
+                                  f'\t\t\t__a64_select_value = {first};',
+                                  '\t\t} else {',
+                                  f'\t\t\t__a64_select_value = {second};',
+                                  '\t\t}',
+                                  f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(dst)}, __a64_select_value, ARM64_WIDTH_32);',
+                                  '\t}'])
+                    return True
+        return False
+
+
+    def append_compare_range(self, lines, index, fused):
+        insn = self.insns[index]
+        # Recognized headlen guards must emit their bounded data pointer.
+        if (insn.mnemonic == 'cmp' and index + 1 < len(self.insns)
+                and self.insns[index + 1].addr not in self.branches):
+            branch = self.insns[index + 1]
+            # Power-of-two CS bounds retain the existing flag lowering:
+            # LLVM can turn a direct comparison into a masked temporary.
+            cs_limit = (self.isa.parse_imm(insn.operands[1])
+                        if branch.mnemonic in {'b.hs', 'b.cs'} and
+                        insn.operands[1].startswith('#') else 0)
+            if (branch.mnemonic in {'b.eq', 'b.ne', 'b.cc', 'b.lo', 'b.hi', 'b.ls',
+                                   'b.ge', 'b.lt', 'b.gt', 'b.le'} or
+                    cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in self.incoming:
+                enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
+                # Compare a high-bit slice by its equivalent bound on
+                # the original W value, preserving the slice and CMP flags.
+                range_source = None
+                if (index and insn.addr not in self.incoming and len(insn.operands) == 2
+                        and insn.operands[1].startswith('#')):
+                    shift_index = index - 1
+                    while shift_index > 0:
+                        between = self.insns[shift_index]
+                        if (between.addr in self.incoming or between.mnemonic not in
+                                {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw'} or
+                                len(between.operands) != 2 or not between.operands[1].endswith(']')):
+                            break
+                        shift_index -= 1
+                    shift = self.insns[shift_index]
+                    if (shift.mnemonic in {'lsr', 'ubfx'} and
+                            all(self.isa.reg_const(i.operands[0]) not in
+                                {self.isa.reg_const(shift.operands[0]), self.isa.reg_const(shift.operands[1])}
+                                for i in self.insns[shift_index + 1:index]) and
+                            shift.operands[2].startswith('#') and
+                            self.isa.reg_const(shift.operands[0]) == enc.dst and
+                            insn.operands[0].startswith('w') and
+                            self.isa.reg_const(shift.operands[0]) != self.isa.reg_const(shift.operands[1])):
+                        amount = self.isa.parse_imm(shift.operands[2])
+                        if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
+                                (shift.mnemonic == 'ubfx' and
+                                 self.isa.parse_imm(shift.operands[3]) == 32 - amount)):
+                            adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
+                            limit = ((self.isa.parse_imm(insn.operands[1]) + adjust) << amount) - 1
+                            if 0 < amount < 32 and 0 <= limit < (1 << 32):
+                                range_source = (self.isa.reg_const(shift.operands[1]), limit)
+                if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
+                    source, limit = range_source
+                    lines.extend([f'{self.isa.label(branch.addr)}:',
+                                  f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
+                                  f'{self.isa.COND[branch.mnemonic[2:]]}, '
+                                  f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
+                    fused.add(branch.addr)
+                    return True
+                lines.extend([f'\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)}; '
+                              f'0x{branch.addr:x}: {self.isa.c_comment(branch.raw)} */',
+                              f'{self.isa.label(branch.addr)}:',
+                              f'\tARM64_SIM_A64_CMP_BRANCH({enc.op}, {enc.dst}, {enc.src}, '
+                              f'{enc.width}, {enc.aux}, {enc.imm}, '
+                              f'{self.isa.COND[branch.mnemonic[2:]]}, '
+                              f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
+                fused.add(branch.addr)
+                return True
+        limit = self.csel_signed_min(self.insns, index, self.incoming)
+        if limit is not None:
+            dst, lhs, rhs = map(self.isa.reg_const, insn.operands[:3])
+            lines.extend([
+                f"\t/* 0x{insn.addr:x}: unchanged signed CMP operand and CSEL. */",
+                "\t{",
+                f"\t\t__u32 __a64_min = (__u32)ARM64_SIM_L_READ_REG({lhs});",
+                f"\t\t__u32 __a64_other = (__u32)ARM64_SIM_L_READ_REG({rhs});",
+                f"\t\tif ((__s32)__a64_min < (__s32){limit}U) {{",
+                f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_TRUNC32(__a64_min), ARM64_WIDTH_32);",
+                "\t\t} else",
+                f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_other, ARM64_WIDTH_32);",
+                "\t}",
+            ])
+            return True
+        return False
