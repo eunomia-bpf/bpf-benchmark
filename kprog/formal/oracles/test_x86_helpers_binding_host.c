@@ -164,9 +164,9 @@ static void output_alias(void)
 	const unsigned sizes[]={0,1,8,9,256};
 	for (refuse=0;refuse<2;++refuse) for (volatile unsigned s=0;s<5;++s) for (volatile int bound=0;bound<2;++bound) {
 		requested_size=sizes[s];initialize(376,1,0);
-		state.rdi.ptr=storage.b;state.rdi_tag=X86_SIM_TAG_STACK;
+		state.rdi.ptr=(void *)(intptr_t)-376;state.rdi_tag=X86_SIM_TAG_STACK;
 		state.rsi.ptr=(void *)(uintptr_t)(0x100000000ULL+requested_size);state.rsi_tag=X86_SIM_TAG_SCALAR;
-		state.rdx.ptr=storage.b+4;state.rdx_tag=X86_SIM_TAG_STACK;
+		state.rdx.ptr=(void *)(intptr_t)(4-376);state.rdx_tag=X86_SIM_TAG_STACK;
 		for (unsigned i=0;i<47;++i) cells[i].tag=X86_SIM_TAG_STACK;
 		entropy=1;draws=0;
 		if (!setjmp(refusal)) {
