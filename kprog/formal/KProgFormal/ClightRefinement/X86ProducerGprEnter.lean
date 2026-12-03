@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerGprSites
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerGprEnter
 open X86ProducerGprSites
 open X86ProducerHeaderSource (producer)

@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerGprStore
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerGprSites
 
 structure Site where
@@ -59,7 +61,7 @@ theorem source_route (i : Fin 16) : (site i).whole =
 
 theorem source_stores (i : Fin 16) :
     (site i).destination = X86ProducerGprStore.assignment (valueRow i) (site i).savedName ∧
-    (site i).tag = X86ProducerGprStore.assignment (tagRow i) (site i).savedName := by
+    (site i).tag = .Sloop (X86ProducerGprStore.assignment (tagRow i) (site i).savedName) .Sbreak := by
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals constructor <;> rfl
 

@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerGprPair
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerGprExecute
 open X86ProducerGprSites
 open X86ProducerHeaderSource (producer)
@@ -42,12 +44,12 @@ theorem ordinary (before memory supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Con
   simpa only [CC.E0, CC.Eapp, List.nil_append, List.append_nil] using
     star_trans (star_trans entered.sound call) (returned.trans written).sound
 
-/-- The genuine RSP branch stores its raw zero pointer and tag0 in10 internal
+/-- The genuine RSP branch stores its raw zero pointer and tag0 in13 internal
 transitions, with no external outcome or invented provider call. -/
 theorem rsp (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     (gprs : SourceLocal ge.genv_cenv before 0)
     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
-    ∃ after, InternalRun ge 10
+    ∃ after, InternalRun ge 13
       (.State producer (site 4).whole k (allocation ge.genv_cenv before).1 le memory)
       (.State producer (site 4).following k (allocation ge.genv_cenv before).1
         (le.set (site 4).savedName (.Vlong 0)) after) ∧
